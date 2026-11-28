@@ -1,0 +1,22 @@
+{
+ "slug": "deviance-w-g4",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-02T18:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "2a3fa72bc4f78e188510d2e4ab0c75819e1a67d805730a2c6d6ac69c3195d7ca",
+ "hashes": {
+  "short": "5cef67b667fdb1c1cbcde559bb574d03321632e91088881a1f2862434f5e4e10",
+  "reel": "3d3f4faf6cd9d6412bc74d936ee822806a2a6a4f25ee65ff0a5a025b40c3b86c"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "deviance-g2-h",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-04T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "1553df83f4b9ffd34124580ddd0e3ddcb9a9939a09c1dc573f7f388eddcdd12a",
+ "hashes": {
+  "short": "36c3fe2c399613e0fce63d747ecd1c1ec81dfc12c54d8c0fbb3873527c52586d"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

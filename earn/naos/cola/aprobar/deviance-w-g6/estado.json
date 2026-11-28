@@ -1,0 +1,22 @@
+{
+ "slug": "deviance-w-g6",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-11-30T18:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "1daf0e25395fe0c7ec1ea83ce10daa800be7aea858117a628e0a34a4a100662c",
+ "hashes": {
+  "short": "37693f6a114640ce52393adc6a49f786402fa28465c6beed52218294530e26c3",
+  "reel": "2be2e9d32f06dedd9928675c6acc47e9f42043ff81c5f31814c52bf473fc4101"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "deviance-g4a-h",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-02T16:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "d941cbef31d93701b8511d14ed657d5d0d8c29f2344f51d474cbe4853d8d2357",
+ "hashes": {
+  "short": "c2562aff7923c77b2ce669e84fad50626e7807beb00c1d68e7a7c12b2ca1ffc4"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}
