@@ -25,3 +25,70 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-11-27T18:08:30Z,naos,languages-r4-topo,instagram,publicar,now,ok,https://www.instagram.com/reel/DgQSXbwBuyS/
 2026-11-27T18:08:58Z,naos,languages-r4-topo,instagram,publicar,now,despachado,"https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46046659651 (completed, success)"
 2026-11-27T20:04:27Z,naos,deviance-g4b,instagram,publicar,now,ok,https://www.instagram.com/reel/DgQfomQBvQg/
+2026-11-28T20:11:01Z,naos,deviance-g7,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:11:01Z,naos,deviance-g7,youtube,programar,now,ok,
+2026-11-28T20:11:01Z,naos,deviance-g7,instagram,programar,now,ok,
+2026-11-28T20:11:25Z,naos,languages-r4-recorte,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:11:25Z,naos,languages-r4-recorte,youtube,programar,now,ok,
+2026-11-28T20:11:25Z,naos,languages-r4-recorte,instagram,programar,now,ok,
+2026-11-28T20:11:27Z,naos,deviance-g4c,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:11:27Z,naos,deviance-g4c,instagram,programar,now,ok,
+2026-11-28T20:11:36Z,naos,deviance-g2,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:11:36Z,naos,deviance-g2,youtube,programar,now,ok,
+2026-11-28T20:11:36Z,naos,deviance-g2,instagram,programar,now,ok,
+2026-11-28T20:11:45Z,naos,deviance-w-g6,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:11:45Z,naos,deviance-w-g6,youtube,programar,now,ok,
+2026-11-28T20:11:45Z,naos,deviance-w-g6,instagram,programar,now,ok,
+2026-11-28T20:11:53Z,naos,deviance-h1,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:11:53Z,naos,deviance-h1,youtube,programar,now,ok,
+2026-11-28T20:11:53Z,naos,deviance-h1,instagram,programar,now,ok,
+2026-11-28T20:12:04Z,naos,deviance-h2,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:04Z,naos,deviance-h2,youtube,programar,now,ok,
+2026-11-28T20:12:04Z,naos,deviance-h2,instagram,programar,now,ok,
+2026-11-28T20:12:15Z,naos,languages-r4-lapiz,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:15Z,naos,languages-r4-lapiz,youtube,programar,now,ok,
+2026-11-28T20:12:15Z,naos,languages-r4-lapiz,instagram,programar,now,ok,
+2026-11-28T20:12:24Z,naos,deviance-w-g2,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:24Z,naos,deviance-w-g2,youtube,programar,now,ok,
+2026-11-28T20:12:24Z,naos,deviance-w-g2,instagram,programar,now,ok,
+2026-11-28T20:12:33Z,naos,deviance-g4a-h,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:33Z,naos,deviance-g4a-h,youtube,programar,now,ok,
+2026-11-28T20:12:34Z,naos,deviance-g4a-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:34Z,naos,deviance-g4a-h-ig,instagram,programar,now,ok,
+2026-11-28T20:12:43Z,naos,deviance-w-g4,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:43Z,naos,deviance-w-g4,youtube,programar,now,ok,
+2026-11-28T20:12:43Z,naos,deviance-w-g4,instagram,programar,now,ok,
+2026-11-28T20:12:52Z,naos,deviance-g5-h,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:52Z,naos,deviance-g5-h,youtube,programar,now,ok,
+2026-11-28T20:12:54Z,naos,deviance-g5-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:12:54Z,naos,deviance-g5-h-ig,instagram,programar,now,ok,
+2026-11-28T20:13:03Z,naos,deviance-g1-h,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:03Z,naos,deviance-g1-h,youtube,programar,now,ok,
+2026-11-28T20:13:05Z,naos,deviance-g1-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:05Z,naos,deviance-g1-h-ig,instagram,programar,now,ok,
+2026-11-28T20:13:16Z,naos,languages-r4-voz,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:16Z,naos,languages-r4-voz,youtube,programar,now,ok,
+2026-11-28T20:13:16Z,naos,languages-r4-voz,instagram,programar,now,ok,
+2026-11-28T20:13:17Z,naos,deviance-g4b-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:17Z,naos,deviance-g4b-h-ig,instagram,programar,now,ok,
+2026-11-28T20:13:27Z,naos,deviance-g7-h,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:27Z,naos,deviance-g7-h,youtube,programar,now,ok,
+2026-11-28T20:13:28Z,naos,deviance-g7-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:28Z,naos,deviance-g7-h-ig,instagram,programar,now,ok,
+2026-11-28T20:13:37Z,naos,languages-r4-cella,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:37Z,naos,languages-r4-cella,youtube,programar,now,ok,
+2026-11-28T20:13:37Z,naos,languages-r4-cella,instagram,programar,now,ok,
+2026-11-28T20:13:46Z,naos,deviance-g2-h,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:46Z,naos,deviance-g2-h,youtube,programar,now,ok,
+2026-11-28T20:13:47Z,naos,deviance-g2-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:47Z,naos,deviance-g2-h-ig,instagram,programar,now,ok,
+2026-11-28T20:13:57Z,naos,deviance-h1-h,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:57Z,naos,deviance-h1-h,youtube,programar,now,ok,
+2026-11-28T20:13:58Z,naos,deviance-h1-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:13:58Z,naos,deviance-h1-h-ig,instagram,programar,now,ok,
+2026-11-28T20:14:08Z,naos,deviance-h2-h,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:14:08Z,naos,deviance-h2-h,youtube,programar,now,ok,
+2026-11-28T20:14:09Z,naos,deviance-h2-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:14:09Z,naos,deviance-h2-h-ig,instagram,programar,now,ok,
+2026-11-28T20:14:11Z,naos,deviance-g4c-h-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 46184612931 (2026-11-28T20:06:18Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/46184612931
+2026-11-28T20:14:11Z,naos,deviance-g4c-h-ig,instagram,programar,now,ok,
