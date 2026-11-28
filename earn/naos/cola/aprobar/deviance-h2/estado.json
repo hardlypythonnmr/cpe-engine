@@ -2,7 +2,7 @@
  "slug": "deviance-h2",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-01T16:00:00Z",
  "datos_utc": "",
  "hash_contenido": "773922c69342d559f855e5a649a470eb4419a07f7739bdc88d09b669c381417c",
@@ -18,5 +18,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-11-28T19:46:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "just make sure that everything goes out as planned. So we take all of what we have, plan it for the next 7 days",
+  "decidido_utc": "2026-11-28T19:46:00Z",
+  "version": 1,
+  "hash_contenido": "773922c69342d559f855e5a649a470eb4419a07f7739bdc88d09b669c381417c",
+  "leyenda": "aprobado por N en la mesa, 2026-11-28T19:46:00Z: just make sure that everything goes out as planned. So we take all of what we have, plan it for the next 7 days",
+  "registrado_utc": "2026-11-28T20:05:52Z"
+ }
 }
