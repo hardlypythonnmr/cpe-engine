@@ -2,7 +2,7 @@
  "slug": "naos-style-weighted-line-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-04T23:00:00Z",
  "datos_utc": "",
  "hash_contenido": "ddfa03949ac0209364ab3512b97a8ac282fe17d67773dcc62f2b0cabe94c883b",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-02T16:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "N, 2-dec-2026 ~16:00Z, after COPIES.md and the slots: \"All 8 as drafted\". ~16:20Z, in the desk session, to schedule them: \"go\"",
+  "decidido_utc": "2026-12-02T16:20:00Z",
+  "version": 1,
+  "hash_contenido": "ddfa03949ac0209364ab3512b97a8ac282fe17d67773dcc62f2b0cabe94c883b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-02T16:20:00Z: N, 2-dec-2026 ~16:00Z, after COPIES.md and the slots: \"All 8 as drafted\". ~16:20Z, in the desk session, to schedule them: \"go\"",
+  "registrado_utc": "2026-12-02T16:22:15Z"
+ }
 }
