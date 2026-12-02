@@ -1,0 +1,51 @@
+{
+ "slug": "naos-style-loop-construction-yt",
+ "titulo": "Construction Lines Drawn in 3D: A Nine-Second Loop",
+ "clave": "2026-12-07|naos-style-loop-construction-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (naos-style-loop-construction-ig).",
+ "descripcion": "A table, a night and a window, built the way a draughtsman builds: volumes and axes that run far past the object, firm edges, hatching on the lit faces, black cast shadows.\nThe loop builds from empty air and rubs back out to it. Hand 1 of three.\nA style sketch for NAOS, not a finished episode.\n\nCredits\nMade by NAOS in our own engine: every stroke is 3D geometry, no generated images.\n\n#Shorts #LineAnimation #MotionDesign",
+ "sintetico": true,
+ "alt": "A nine-second loop on a dark ground. Pale construction lines and axes run far past a wooden table, chairs, a pendant lamp and a four-pane window, which build up as see-through volumes with hatching on lit faces and black cast shadows on the floor, then rub back out to empty air.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "style",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC; 16:9 source in the middle band on #252321; sound bed added after N approved it (2-dec ~16:03Z)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credits and descriptions from style.md section 10 and the Amy Wilde README; the naos-verificador checkpoint was NOT run by Lauren, run it before approval"
+  },
+  {
+   "que": "Sound",
+   "estado": "OK",
+   "nota": "ElevenLabs music bed (music_v1, instrumental), approved by N 2-dec ~16:03Z; -16 LUFS; see SOUND-BEDS.md"
+  }
+ ],
+ "sale_utc": "2026-12-07T17:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "line animation",
+  "construction drawing",
+  "architectural drawing",
+  "3D line drawing",
+  "seamless loop",
+  "motion design",
+  "NAOS"
+ ],
+ "silencioso": false
+}

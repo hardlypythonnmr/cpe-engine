@@ -1,0 +1,38 @@
+{
+ "slug": "naos-style-the-gap-ig",
+ "titulo": "The Gap: A Word Made of What the Scribble Leaves",
+ "clave": "2026-12-06|naos-style-the-gap-ig",
+ "caption": "The Gap: A Word Made of What the Scribble Leaves\n\nThe night through the window is scribbled in with a marker, and the question is whatever the marker leaves open.\nThen the camera falls through single-colour rooms with the vanishing point held at the centre, and the last word takes the only colour in the piece.\nSketch C of four on the same nine seconds. A style sketch for NAOS, not a finished episode.\n\nSource: Amy Wilde, \"This Is How You Have A Threesome.\", Substack, 8 Jun 2025: https://amylwilde.substack.com/p/this-is-how-you-have-a-threesome . The lines in the video retell her first step, and \"Do I actually want to do this?\" is hers. Voices and music are synthetic (ElevenLabs). Amy Wilde did not make or endorse this video.\n\nMore from NAOS: link in bio.\n\n#typography #lineart #animation #motiondesign #creativecoding",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Line animation, small white captions at the bottom. A window onto the night is scribbled in with a marker on a dark ground, leaving the question do I actually want to do this as gaps in three rows of heavy letters. The ground turns cream and the camera falls down through square rooms, an empty chair in each, a line falling with it. Back on dark, a marker tangle wraps an invisible word; the word why reads as the empty space and then takes a red accent.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "style",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC; 16:9 source in the middle band on #252321; stereo AAC from the Stage 1 mix"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credits and descriptions from style.md section 10 and the Amy Wilde README; the naos-verificador checkpoint was NOT run by Lauren, run it before approval"
+  }
+ ],
+ "sale_utc": "2026-12-06T20:15:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false
+}

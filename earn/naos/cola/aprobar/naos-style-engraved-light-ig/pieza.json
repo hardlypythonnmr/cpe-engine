@@ -1,0 +1,38 @@
+{
+ "slug": "naos-style-engraved-light-ig",
+ "titulo": "Engraved Light: Hatching Only Where the Lamp Falls",
+ "clave": "2026-12-05|naos-style-engraved-light-ig",
+ "caption": "Engraved Light: Hatching Only Where the Lamp Falls\n\nA one-line skeleton, with engraving only where light falls: rings that swell toward the lamp, level lines across its pools, moonlight through the panes.\nOne cut slips past the glass at peak camera speed into a light frame.\nSketch B of four on the same nine seconds. A style sketch for NAOS, not a finished episode.\n\nSource: Amy Wilde, \"This Is How You Have A Threesome.\", Substack, 8 Jun 2025: https://amylwilde.substack.com/p/this-is-how-you-have-a-threesome . The lines in the video retell her first step, and \"Do I actually want to do this?\" is hers. Voices and music are synthetic (ElevenLabs). Amy Wilde did not make or endorse this video.\n\nMore from NAOS: link in bio.\n\n#engraving #lineart #animation #motiondesign #creativecoding",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Line animation, small white captions at the bottom. A room drawn as a thin line skeleton on a dark ground, with engraved rings swelling around a table lamp and level hatch lines across the walls where the light lands. The camera pushes to the window and cuts through the glass into a cream frame of engraved lamp pools and light cones, with a tangle of line and a caption set between two rules. Back on dark, one white line stays fixed on the frame while the street moves under it, and the word why sits on a small plate.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "style",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC; 16:9 source in the middle band on #252321; stereo AAC from the Stage 1 mix"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credits and descriptions from style.md section 10 and the Amy Wilde README; the naos-verificador checkpoint was NOT run by Lauren, run it before approval"
+  }
+ ],
+ "sale_utc": "2026-12-05T22:50:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false
+}

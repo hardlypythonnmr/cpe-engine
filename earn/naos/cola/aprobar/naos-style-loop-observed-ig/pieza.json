@@ -1,0 +1,43 @@
+{
+ "slug": "naos-style-loop-observed-ig",
+ "titulo": "Observed Sketch Loop: Hidden Lines and Cross-Hatching",
+ "clave": "2026-12-08|naos-style-loop-observed-ig",
+ "caption": "Observed Sketch Loop: Hidden Lines and Cross-Hatching\n\nThe same table and night drawn as an observed sketch: three loose searching passes per line, cross-hatching, no visible construction.\nSolids hide what is behind them, so it reads as seen things, heavier and warmer than the construction hand.\nHand 2 of three. A style sketch for NAOS, not a finished episode.\n\nMade by NAOS in our own engine: every stroke is 3D geometry, no generated images.\n\nMore from NAOS: link in bio.\n\n#sketch #lineart #animation #loop #motiondesign",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A nine-second loop on a dark ground. A table with chairs, a pendant lamp and a four-pane window are sketched in loose repeated passes with cross-hatching and a dark pool of shadow on the floor. Nearer objects hide the lines behind them. The sketch rubs back out to empty air.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "style",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC; 16:9 source in the middle band on #252321; sound bed added after N approved it (2-dec ~16:03Z)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credits and descriptions from style.md section 10 and the Amy Wilde README; the naos-verificador checkpoint was NOT run by Lauren, run it before approval"
+  },
+  {
+   "que": "Sound",
+   "estado": "OK",
+   "nota": "ElevenLabs music bed (music_v1, instrumental), approved by N 2-dec ~16:03Z; -16 LUFS; see SOUND-BEDS.md"
+  }
+ ],
+ "sale_utc": "2026-12-08T23:50:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false
+}

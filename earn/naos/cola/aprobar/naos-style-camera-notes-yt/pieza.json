@@ -1,0 +1,48 @@
+{
+ "slug": "naos-style-camera-notes-yt",
+ "titulo": "Camera Notes Drawn Into the Scene: One Red Point",
+ "clave": "2026-12-06|naos-style-camera-notes-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (naos-style-camera-notes-ig).",
+ "descripcion": "The drawing carries a cinematographer's notes: pencil frame corners, dotted framing lines and one red point that holds the centre while the scale changes around it.\nSketch D of four on the same nine seconds.\nA style sketch for NAOS, not a finished episode.\n\nCredits\nSource: Amy Wilde, \"This Is How You Have A Threesome.\", Substack, 8 Jun 2025: https://amylwilde.substack.com/p/this-is-how-you-have-a-threesome . The lines in the video retell her first step, and \"Do I actually want to do this?\" is hers. Voices and music are synthetic (ElevenLabs). Amy Wilde did not make or endorse this video.\n\n#Shorts #LineAnimation #MotionDesign",
+ "sintetico": true,
+ "alt": "Line animation with film-notation marks. Pencil corner brackets frame the picture, dotted blue lines run through the space, and one small red point stays at the centre while a chair, a night window, a tangle of line and a lit window seen from the street change scale around it. On the cream frame a label in the corner reads pull back from the knot with a lens note, and small captions sit in the corners.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "style",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC; 16:9 source in the middle band on #252321; stereo AAC from the Stage 1 mix"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credits and descriptions from style.md section 10 and the Amy Wilde README; the naos-verificador checkpoint was NOT run by Lauren, run it before approval"
+  }
+ ],
+ "sale_utc": "2026-12-06T22:30:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "cinematography animation",
+  "camera notes",
+  "line animation",
+  "film framing",
+  "motion design",
+  "3D line drawing",
+  "Amy Wilde",
+  "NAOS",
+  "red point"
+ ],
+ "silencioso": false
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "naos-style-loop-observed-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-08T23:50:00Z",
+ "datos_utc": "",
+ "hash_contenido": "0f3ec0d587ab7d70cbe76d78c9994a673135459c4a25b300becfc5b3b3746431",
+ "hashes": {
+  "short": "097ddc0229f56a77543b7df4aee2f4ad618642edae8d1de9497efc69e088c34c"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

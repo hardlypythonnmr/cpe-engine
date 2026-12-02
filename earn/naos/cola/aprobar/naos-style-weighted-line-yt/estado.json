@@ -1,0 +1,20 @@
+{
+ "slug": "naos-style-weighted-line-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-04T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "6570ac7380b70ebaedd96b579d8879b1d83f36738536558a5e5037aacf163d31",
+ "hashes": {
+  "short": "1a1737f520c957cbce3389c4ae1195776a6c37460ff6888d72a4be6f37888d5d"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}
