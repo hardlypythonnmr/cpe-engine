@@ -2,7 +2,7 @@
  "slug": "naos-style-the-gap-yt",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-06T20:15:00Z",
  "datos_utc": "",
  "hash_contenido": "a32d3d8c3cd655a63b586a9b37e95a566914cef2214030200fbfb54397448cfe",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-02T16:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "N, 2-dec-2026 ~16:00Z, after COPIES.md and the slots: \"All 8 as drafted\". ~16:20Z, in the desk session, to schedule them: \"go\"",
+  "decidido_utc": "2026-12-02T16:20:00Z",
+  "version": 1,
+  "hash_contenido": "a32d3d8c3cd655a63b586a9b37e95a566914cef2214030200fbfb54397448cfe",
+  "leyenda": "aprobado por N en la mesa, 2026-12-02T16:20:00Z: N, 2-dec-2026 ~16:00Z, after COPIES.md and the slots: \"All 8 as drafted\". ~16:20Z, in the desk session, to schedule them: \"go\"",
+  "registrado_utc": "2026-12-02T16:22:13Z"
+ }
 }
