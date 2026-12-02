@@ -1,13 +1,13 @@
 {
  "slug": "deviance-g5-h-ig",
  "issue": null,
- "version": 1,
- "estado": "aprobado",
+ "version": 2,
+ "estado": "por-aprobar",
  "sale_utc": "2026-12-02T20:05:00Z",
  "datos_utc": "",
- "hash_contenido": "96b476c4e225a2d06d2fb0833616cfeeb598cf2e785311eed5b598deba00f1bc",
+ "hash_contenido": "1ea1e2a1b9ca7c336418690f280e2201e51663bfa211b57da34d434830e79852",
  "hashes": {
-  "reel": "5a12ed908cdb0769eff3de6297db84737bf8161dceb3a531d8175b4a14cb6d4c"
+  "reel": "d136be9abefcfdc4f9b2e4f93e09fb573d56e0437adaef6cd0725eb6d3129e46"
  },
  "canales": [
   "reel"
@@ -16,16 +16,5 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue",
- "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-11-28T19:46:00Z",
- "mesa": {
-  "decision": "aprobar",
-  "cita": "just make sure that everything goes out as planned. So we take all of what we have, plan it for the next 7 days",
-  "decidido_utc": "2026-11-28T19:46:00Z",
-  "version": 1,
-  "hash_contenido": "96b476c4e225a2d06d2fb0833616cfeeb598cf2e785311eed5b598deba00f1bc",
-  "leyenda": "aprobado por N en la mesa, 2026-11-28T19:46:00Z: just make sure that everything goes out as planned. So we take all of what we have, plan it for the next 7 days",
-  "registrado_utc": "2026-11-28T20:05:54Z"
- }
+ "preparado": "sin-issue"
 }
