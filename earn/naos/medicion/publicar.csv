@@ -108,3 +108,7 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-02T20:13:59Z,naos,deviance-g5-h-ig,instagram,publicar,now,ok,https://www.instagram.com/reel/DgdYsa3MbDS/
 2026-12-02T22:36:55Z,naos,deviance-g4a-h-ig,instagram,publicar,now,ok,https://www.instagram.com/reel/DgdpD0jBHKy/
 2026-12-03T16:15:19Z,naos,deviance-g1-h-ig,instagram,publicar,now,ok,https://www.instagram.com/reel/DgfiNNkxURA/
+2026-12-03T16:43:35Z,naos,naos-style-amy-cold-open-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47153466204 (2026-12-03T16:40:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47153466204
+2026-12-03T16:43:35Z,naos,naos-style-amy-cold-open-yt,youtube,programar,now,fallo,upload private with publishAt 2026-12-03T22:50:00Z (exit 1)
+2026-12-03T16:46:02Z,naos,naos-style-amy-cold-open-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47153466204 (2026-12-03T16:40:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47153466204
+2026-12-03T16:46:02Z,naos,naos-style-amy-cold-open-yt,youtube,programar,now,ocupada,
