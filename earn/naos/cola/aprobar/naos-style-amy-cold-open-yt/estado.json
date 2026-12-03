@@ -1,13 +1,13 @@
 {
  "slug": "naos-style-amy-cold-open-yt",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "por-aprobar",
  "sale_utc": "2026-12-03T22:50:00Z",
  "datos_utc": "",
- "hash_contenido": "38233e81123ff9c2e18f9188bce7625570257b0ed650e81bea6ca8abe4723667",
+ "hash_contenido": "4ef70800dae218586a1229a71a672f301a5742b86ff506f77ec9abc1535d53c3",
  "hashes": {
-  "short": "2b4ffa26a5b303a6c46003e50744f1f428d7d41add3885ca95f4ffdcf4a44e35"
+  "short": "f15b451590fa6e3be783913206ad78f2341caa651bb6a5ea751443906a622ef3"
  },
  "canales": [
   "short"
@@ -16,16 +16,5 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue",
- "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-02T16:20:00Z",
- "mesa": {
-  "decision": "aprobar",
-  "cita": "N, 2-dec-2026 ~16:00Z, after COPIES.md and the slots: \"All 8 as drafted\". ~16:20Z, in the desk session, to schedule them: \"go\"",
-  "decidido_utc": "2026-12-02T16:20:00Z",
-  "version": 1,
-  "hash_contenido": "38233e81123ff9c2e18f9188bce7625570257b0ed650e81bea6ca8abe4723667",
-  "leyenda": "aprobado por N en la mesa, 2026-12-02T16:20:00Z: N, 2-dec-2026 ~16:00Z, after COPIES.md and the slots: \"All 8 as drafted\". ~16:20Z, in the desk session, to schedule them: \"go\"",
-  "registrado_utc": "2026-12-02T16:21:43Z"
- }
+ "preparado": "sin-issue"
 }
