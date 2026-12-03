@@ -112,3 +112,17 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-03T16:43:35Z,naos,naos-style-amy-cold-open-yt,youtube,programar,now,fallo,upload private with publishAt 2026-12-03T22:50:00Z (exit 1)
 2026-12-03T16:46:02Z,naos,naos-style-amy-cold-open-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47153466204 (2026-12-03T16:40:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47153466204
 2026-12-03T16:46:02Z,naos,naos-style-amy-cold-open-yt,youtube,programar,now,ocupada,
+2026-12-03T16:49:04Z,naos,naos-style-amy-cold-open-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47154727690 (2026-12-03T16:47:14Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47154727690
+2026-12-03T16:49:04Z,naos,naos-style-amy-cold-open-yt,youtube,programar,now,ok,
+2026-12-03T16:49:21Z,naos,naos-style-weighted-line-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47153045238 (2026-12-03T16:38:49Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47153045238
+2026-12-03T16:49:21Z,naos,naos-style-weighted-line-yt,youtube,programar,now,ok,
+2026-12-03T16:49:41Z,naos,naos-style-loop-oneline-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47153331946 (2026-12-03T16:40:15Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47153331946
+2026-12-03T16:49:41Z,naos,naos-style-loop-oneline-yt,youtube,programar,now,ok,
+2026-12-03T16:52:44Z,naos,naos-style-engraved-light-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47155345764 (2026-12-03T16:50:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47155345764
+2026-12-03T16:52:44Z,naos,naos-style-engraved-light-yt,youtube,programar,now,ok,
+2026-12-03T16:54:23Z,naos,naos-style-the-gap-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47155829433 (2026-12-03T16:52:45Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47155829433
+2026-12-03T16:54:23Z,naos,naos-style-the-gap-yt,youtube,programar,now,ok,
+2026-12-03T16:57:05Z,naos,naos-style-camera-notes-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47156162862 (2026-12-03T16:54:25Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47156162862
+2026-12-03T16:57:05Z,naos,naos-style-camera-notes-yt,youtube,programar,now,fallo,upload private with publishAt 2026-12-06T22:30:00Z (exit 1)
+2026-12-03T16:58:55Z,naos,naos-style-loop-construction-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 47156689073 (2026-12-03T16:57:06Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/47156689073
+2026-12-03T16:58:55Z,naos,naos-style-loop-construction-yt,youtube,programar,now,ok,
