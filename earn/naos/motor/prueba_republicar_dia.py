@@ -105,5 +105,38 @@ class TestHecho(unittest.TestCase):
         self.assertIn("claimed", rd.hecho("y", "youtube", {"version": 1}, self.pub, refs={"refs/heads/claims/y-youtube-v1"}, workflows=self.wf))
 
 
+class TestPuntero(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.bytes = b"real video bytes"
+        import hashlib
+        self.oid = hashlib.sha256(self.bytes).hexdigest()
+        self.puntero = os.path.join(self.tmp, "video.mp4")
+        with open(self.puntero, "w") as f:
+            f.write(f"version https://git-lfs.github.com/spec/v1\noid sha256:{self.oid}\nsize {len(self.bytes)}\n")
+        self.sitio, self.lfs = os.path.join(self.tmp, "sitio"), os.path.join(self.tmp, "lfs")
+        os.makedirs(os.path.join(self.sitio, "assets", "reels"))
+        self.viejo = (rd.SITIO, rd.LFS_OBJETOS)
+        rd.SITIO, rd.LFS_OBJETOS = self.sitio, self.lfs
+
+    def tearDown(self):
+        rd.SITIO, rd.LFS_OBJETOS = self.viejo
+
+    def test_pages_con_la_misma_huella(self):
+        ruta = os.path.join(self.sitio, "assets", "reels", "x.mp4")
+        open(ruta, "wb").write(self.bytes)
+        self.assertEqual(rd.bytes_de_puntero(self.puntero, "x", "video.mp4"), ruta)
+
+    def test_otra_huella_no_vale(self):
+        open(os.path.join(self.sitio, "assets", "reels", "x.mp4"), "wb").write(b"other bytes")
+        self.assertEqual(rd.bytes_de_puntero(self.puntero, "x", "video.mp4"), "")
+
+    def test_objeto_lfs_ya_traido(self):
+        d = os.path.join(self.lfs, self.oid[:2], self.oid[2:4])
+        os.makedirs(d)
+        open(os.path.join(d, self.oid), "wb").write(self.bytes)
+        self.assertEqual(rd.bytes_de_puntero(self.puntero, "x", "video.mp4"), os.path.join(d, self.oid))
+
+
 if __name__ == "__main__":
     unittest.main()
