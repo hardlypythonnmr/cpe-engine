@@ -34,7 +34,7 @@ en motor/instagram/publicados.csv (contrato en registro.py) y ig.py y subir.py s
   python3 aprobar.py agente <nombre> [--veto <slug>... --cita "<palabras de N>"] [--sin-git]
                                                  el agente aprueba su tanda (idempotente), o pasa un veto de N de la mesa
   python3 aprobar.py preparar <slug> [--seco]       org v3: estado.json por-aprobar (versión y huellas) desde pieza.json, sin issue
-  python3 aprobar.py preparar <slug> --reabrir [--retirado] [--seco]
+  python3 aprobar.py preparar <slug> --reabrir [--retirado] [--cita "<N: Que entren también>"] [--seco]
                                                  una pieza aprobado sin fila de la mesa vigente: vence sus filas y queda v+1 por-aprobar
   python3 aprobar.py mesa <slug> --decision aprobar|aprobar_con_nota --version <n> --hash <hash_contenido> --decidido-utc <ISO UTC>
                          --cita "<palabras de N>" [--seco] [--sin-git]
@@ -2936,14 +2936,24 @@ def aprobar_mesa(slug, decision, hash_contenido, cita, decidido_utc, version, co
 # Org v3 retired the issue as the approval surface: N approves in conversation and `mesa` records it. `mesa` needs estado.json
 # in por-aprobar with the version and the per-channel hashes; `preparar` writes exactly that from pieza.json, and opens nothing.
 
-def motivo_no_reabrir(slug, e, retirado=False, filas=None):
+# N, decisions page, 4-dic-2026 13:05:56Z, on the pieces he retired: "Que entren también". Only with these words, in the
+# cita, does --reabrir take a `vetada` piece; anything else stays as it was.
+VETADA_ENTRA = "Que entren también"
+
+
+def motivo_no_reabrir(slug, e, retirado=False, filas=None, cita=""):
     """'' when an `aprobado` piece may be reopened (preparar --reabrir); else why not. Reopening is for pieces approved by
     the retired issue route (whose rows the line refuses) or whose mesa approval already expired, so they can take a new
     version and N's row via mesa (N, 4-dic-2026: "Everything that's built", the republishing). It never overrides a mesa
     approval still in force, and a piece with a Short already uploaded needs --retirado (that upload was deleted or made
     private in Studio), as `version` does."""
-    if (e or {}).get("estado") != "aprobado":
-        return f"--reabrir only takes a piece in aprobado (this one is {(e or {}).get('estado') or 'without estado.json'})"
+    estado = (e or {}).get("estado")
+    if estado == "vetada":
+        if VETADA_ENTRA not in (cita or ""):
+            return (f"a vetada piece reopens only with --cita carrying N's literal \"{VETADA_ENTRA}\" (decisions page, "
+                    "4-dic-2026 13:05:56Z)")
+    elif estado != "aprobado":
+        return f"--reabrir only takes a piece in aprobado, or vetada with N's words (this one is {estado or 'without estado.json'})"
     filas = registro.leer() if filas is None else filas
     ahora = registro.a_utc(registro.ahora())
     vivas = [r for r in filas if r["slug"] == slug and r["version"] == str(e["version"]) and r["vence_utc"] > ahora and registro.es_mesa(r)]
@@ -2957,7 +2967,7 @@ def motivo_no_reabrir(slug, e, retirado=False, filas=None):
     return ""
 
 
-def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False):
+def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False, cita=""):
     """Writes estado.json in por-aprobar (version, hash_contenido, per-channel hashes) from pieza.json, with no issue and no
     network. Refuses a piece that is approved or going out, or one that still has open Fix revisions. Returns the state.
     reabrir (4-dic-2026): an `aprobado` piece whose approval is not a mesa row in force (motivo_no_reabrir) expires its old
@@ -2965,7 +2975,7 @@ def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False):
     p = cargar(slug, cola)
     previo = leer_estado(slug, cola)
     if reabrir:
-        razon = motivo_no_reabrir(slug, previo, retirado)
+        razon = motivo_no_reabrir(slug, previo, retirado, cita=cita)
         if razon:
             sys.exit(f"NO SE REABRE {slug}: {razon}. Nada se escribió.")
     elif previo and previo.get("estado") in ("aprobado", "subiendo"):
@@ -2994,6 +3004,8 @@ def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False):
     if reabrir:
         e["reabierto"] = {"utc": registro.a_utc(registro.ahora()), "de_version": previo["version"], "de_estado": previo["estado"],
                           "de_hash": previo.get("hash_contenido"), "retirado": bool(retirado)}
+        if previo["estado"] == "vetada":
+            e["reabierto"]["cita"] = cita.strip()
     if seco:
         print(f"escribiría {slug} v{version} por-aprobar ({'+'.join(p['canales'])}), sale {p['sale_utc']}, "
               f"hash_contenido {h['contenido']}{' (reabre v' + str(previo['version']) + ', vence sus filas)' if reabrir else ''} "
@@ -3066,6 +3078,7 @@ def main():
     pp.add_argument("--reabrir", action="store_true", help="una pieza aprobado por el camino viejo (o con la aprobación de la mesa ya vencida): "
                     "vence sus filas y pasa a versión nueva por-aprobar, para la fila de N en la mesa")
     pp.add_argument("--retirado", action="store_true", help="con --reabrir: el Short subido antes ya se borró o quedó privado en Studio")
+    pp.add_argument("--cita", default="", help=f"con --reabrir de una pieza vetada: las palabras literales de N («{VETADA_ENTRA}»)")
     ms = sub.add_parser("mesa", help="N aprobó la pieza en la mesa: se registra con la firma de la mesa (via mesa), con sus palabras literales")
     ms.add_argument("slug")
     ms.add_argument("--decision", required=True, help="la decisión de N en el artefacto: aprobar o aprobar_con_nota")
@@ -3128,7 +3141,7 @@ def main():
         mover_fecha(a.slug, a.a, a.seco, cola)
         return
     if a.orden == "preparar":  # sin GitHub ni git: Lauren hace commit y push de la carpeta (con su LFS) a mano
-        preparar(a.slug, cola, a.seco, reabrir=a.reabrir, retirado=a.retirado)
+        preparar(a.slug, cola, a.seco, reabrir=a.reabrir, retirado=a.retirado, cita=a.cita)
         return
     if a.orden == "mesa":  # sin GitHub: ni token ni comentarios; el libro de la compuerta es publicados.csv
         con_git_mesa = not (a.seco or cola or a.sin_git or os.environ.get("NAOS_SIN_GIT") == "1")

@@ -14,8 +14,10 @@ before --ig-hasta (the NAOS Instagram token window; it expires 2026-12-15, N ren
   1. skip with the reason: file changed since approval, stale or Ekadashi, private on YouTube with no date (mover-or-studio),
      Dee Dee, already live or scheduled, slot passed, Instagram slot outside the token window (YouTube still goes)
   2. quota: the YouTube upload must fit in today's quota (cuota_yt.puede "shorts"); if not, the day stops before touching it
-  3. media: copy into cola/aprobar/<slug>/ when missing (never an LFS pointer)
-  4. pieza.json sale_utc = the slot; aprobar.py preparar --reabrir [--retirado] (dry first)
+  3. media: copy into cola/aprobar/<slug>/ when missing; an LFS pointer only through bytes whose sha256 is its oid
+     (naos-site Pages assets/reels/<slug>.mp4, or an object already fetched into n-system's LFS store)
+  4. pieza.json sale_utc = the slot; aprobar.py preparar --reabrir [--retirado] (dry first; a vetada piece with N's
+     "Que entren también" in --cita); the content hash must stay the approved one
   5. aprobar.py mesa with the row's mesa_cita plus N's words above (dry first; it commits and pushes to main itself)
   6. publicar.py --modo programar --cuando now --cron, dry, then live (YouTube private with publishAt; the Reel by one-off cron)
   7. commit and push main: the ledgers, quota, the one-off cron file
@@ -23,7 +25,7 @@ Idempotent: a piece already reopened and approved goes on from where it stopped;
 scheduled or with its cron file is skipped. The first live failure or refusal stops the day; the summary says where.
 --seco writes nothing: it runs every dry step it can (preparar --seco, publicar dry) and prints the rest.
 """
-import argparse, csv, datetime as dt, json, os, re, shutil, subprocess, sys
+import argparse, csv, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 for _p in (AQUI, os.path.join(AQUI, "aprobar")):
@@ -45,7 +47,9 @@ REPUB_UTC = "2026-12-04T12:34:59Z"
 VETO_UTC = "2026-12-04T13:05:56Z"
 CITA_REPUB = ("N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. "
               "Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"")
-CITA_VETO = "N, 4-dic-2026 13:05Z, decisions page, veto: \"Que entren también\""
+CITA_VETO = "N, 4-dic-2026 13:05Z, decisions page, veto: \"Que entren también\""  # aprobar.VETADA_ENTRA opens vetada
+SITIO = "/home/user/naos-site"  # naos-site checkout: Pages copies of the Reels (assets/reels/<slug>.mp4)
+LFS_OBJETOS = "/home/user/n-system/.git/lfs/objects"  # objects already fetched from n-system's LFS server (git lfs fetch)
 # Left out for N to see: the file changed since his approval (REPUBLISH-PLAN-2026-12-04.md section 0)
 CAMBIADAS = {"manifesting-or-avoiding", "quick-check-47", "closer-or-space-both-sides", "lokah-samastah-16-minutes-for-study"}
 IG_HASTA = "2026-12-15T00:00:00Z"  # the token expires on 15-dic (hour unknown): only slots before that day
@@ -225,16 +229,26 @@ def copiar_medios(slug, r, seco):
     if not fuente:
         return f"media missing in the queue ({', '.join(os.path.basename(f) for f in falta[:3])}) and no source folder to copy from"
     nuevos = [n for n in os.listdir(fuente) if os.path.isfile(os.path.join(fuente, n)) and not os.path.exists(os.path.join(destino, n))]
-    punteros = [n for n in nuevos if registro.es_puntero_lfs(os.path.join(fuente, n))]
-    if punteros:
-        return f"the source {fuente} holds LFS pointers ({', '.join(punteros[:3])}): pull the objects first"
+    origen = {}
+    for n in nuevos:
+        f = os.path.join(fuente, n)
+        if registro.es_puntero_lfs(f):
+            real = bytes_de_puntero(f, slug, n)
+            if not real:
+                return (f"the source {fuente} holds an LFS pointer ({n}) and no copy with that sha256 was found on naos-site Pages "
+                        f"({SITIO}/assets/reels/{slug}.mp4) or among the fetched LFS objects ({LFS_OBJETOS})")
+            origen[n] = real
+        else:
+            origen[n] = f
     if seco:
-        print(f"    would copy {len(nuevos)} file(s) from {fuente}")
+        COPIADOS.append(None)  # marks "would copy": the dry preparar cannot see files that are not there yet
+        print(f"    would copy {len(nuevos)} file(s) from {fuente}" + "".join(f"; {n} from {o} (sha256 = oid)" for n, o in origen.items()
+                                                                          if not o.startswith(fuente)))
         return ""
     nuevo_dir = not os.path.isdir(destino)
     os.makedirs(destino, exist_ok=True)
     for n in nuevos:
-        shutil.copy2(os.path.join(fuente, n), os.path.join(destino, n))
+        shutil.copy2(origen[n], os.path.join(destino, n))
         COPIADOS.append(os.path.join(destino, n))
     if nuevo_dir:
         COPIADOS.append(destino)
@@ -242,11 +256,38 @@ def copiar_medios(slug, r, seco):
     return f"still missing after the copy: {', '.join(falta[:3])}" if falta else ""
 
 
+def oid_de(puntero):
+    with open(puntero, encoding="utf-8", errors="replace") as f:
+        m = re.search(r"^oid sha256:([0-9a-f]{64})$", f.read(), re.M)
+    return m.group(1) if m else ""
+
+
+def sha256(ruta):
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def bytes_de_puntero(puntero, slug, nombre):
+    """The real file behind an LFS pointer, only when its sha256 equals the pointer's oid: first naos-site Pages
+    (assets/reels/<slug>.mp4, the bad-hider route), then an object already fetched into n-system's LFS store. '' if none."""
+    oid = oid_de(puntero)
+    if not oid:
+        return ""
+    candidatos = ([os.path.join(SITIO, "assets", "reels", f"{slug}.mp4")] if nombre.endswith(".mp4") else []) + \
+                 [os.path.join(LFS_OBJETOS, oid[:2], oid[2:4], oid)]
+    return next((c for c in candidatos if os.path.isfile(c) and sha256(c) == oid), "")
+
+
 COPIADOS = []  # what copiar_medios wrote for the piece in hand, so a refusal leaves the queue as it was
 
 
 def deshacer_copia():
     for f in reversed(COPIADOS):
+        if f is None:
+            continue
         if os.path.isdir(f):
             try:
                 os.rmdir(f)
@@ -323,9 +364,10 @@ def una(slug, donde, slot, r, a, refs, informe):
         return (f"skip {slug}: N's mesa approval of v{e.get('version')} is in force outside this queue (sale {e.get('sale_utc')}); "
                 "not touched")
     fuente_e = e or leer_json(os.path.join(fuente_de(r, slug) or "", "estado.json"))
-    if not nuestra and (fuente_e or {}).get("estado") != "aprobado":
-        return (f"refused {slug} (preparar --reabrir only takes aprobado): estado is {(fuente_e or {}).get('estado') or 'missing'}; "
-                "nothing copied or written")
+    if not nuestra and (fuente_e or {}).get("estado") not in ("aprobado", "vetada"):
+        return (f"refused {slug} (preparar --reabrir takes aprobado, or vetada with N's words): estado is "
+                f"{(fuente_e or {}).get('estado') or 'missing'}; nothing copied or written")
+    vetada = vetada or (fuente_e or {}).get("estado") == "vetada"
     if "youtube" in pendientes and not cuota_yt.puede("shorts", COSTO_SHORT):
         raise Alto(f"YouTube quota: {COSTO_SHORT} u. do not fit today (project left {cuota_yt.saldo()} u., Pacific day); "
                    f"{slug} and the rest wait for the next Pacific day")
@@ -338,18 +380,26 @@ def una(slug, donde, slot, r, a, refs, informe):
             deshacer_copia()
             return f"skip {slug}: {falta}"
         ret = ["--retirado"] if retirado(slug, r) else []
-        if a.seco and not os.path.exists(os.path.join(COLA, slug, "pieza.json")):
-            return f"seco {slug}: would copy the media, then preparar --reabrir{' --retirado' if ret else ''} on the copy"
+        if a.seco and (None in COPIADOS or not os.path.exists(os.path.join(COLA, slug, "pieza.json"))):
+            COPIADOS.clear()
+            return f"seco {slug}: would copy the media, then preparar --reabrir{' --retirado' if '--retirado' in ret else ''} on the copy"
+        ret += ["--cita", CITA_VETO] if vetada else []
         rc, sal = correr([PY, APROBAR, "preparar", slug, "--reabrir", *ret, "--seco"])
-        if rc:  # nothing of the engine was written: this piece stops here, the day goes on (the guard is not patched)
+        if rc:  # nothing of the engine was written: this piece stops here, the day goes on
             deshacer_copia()
             return f"refused {slug} (preparar --reabrir): {sal.strip().splitlines()[-1] if sal.strip() else rc}"
+        nueva = (re.findall(r"hash_contenido ([0-9a-f]{64})", sal) or [""])[0]
+        vieja = (leer_json(ruta_e) or {}).get("hash_contenido", "")
+        if nueva and vieja and nueva != vieja:  # what goes out has to be what N approved
+            deshacer_copia()
+            return f"skip {slug}: its content hash today ({nueva[:12]}) is not the approved one ({vieja[:12]}): N sees it first"
         if a.seco:
-            print(f"    would set pieza.json sale_utc {slot}; preparar --reabrir{' --retirado' if ret else ''}; mesa --decidido-utc "
+            print(f"    would set pieza.json sale_utc {slot}; preparar --reabrir{' --retirado' if '--retirado' in ret else ''}"
+                  f"{' --cita <veto words>' if vetada else ''}; mesa --decidido-utc "
                   f"{VETO_UTC if vetada else REPUB_UTC} --cita <mesa_cita + N's repub words + Dale{' + veto' if vetada else ''}>")
             rc, sal = correr([PY, PUBLICAR, *publicar_args(slug, pendientes, a)], eco=False)
             checks = [x.strip() for x in sal.splitlines() if x.strip().startswith("NO ")]
-            return (f"seco {slug}: {'+'.join(pendientes)} {slot}{' --retirado' if ret else ''}; publicar dry before the mesa row: "
+            return (f"seco {slug}: {'+'.join(pendientes)} {slot}{' --retirado' if '--retirado' in ret else ''}; publicar dry before the mesa row: "
                     + ("; ".join(checks) if checks else "all checks ok"))
         previo = fijar_sale(slug, slot)
         rc, sal = correr([PY, APROBAR, "preparar", slug, "--reabrir", *ret])

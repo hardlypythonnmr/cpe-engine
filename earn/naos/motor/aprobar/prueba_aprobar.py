@@ -3716,6 +3716,46 @@ class TestPrepararReabrir(Base):
             aprobar.preparar("otra", self.cola, reabrir=True)
         self.assertIn("only takes a piece in aprobado", str(cm.exception.code))
 
+    def vetar(self):
+        self.como_camino_viejo()
+        ruta = os.path.join(self.cola, "cierre", "estado.json")
+        e = json.load(open(ruta, encoding="utf-8"))
+        e.update(estado="vetada", retirado_utc="2026-11-18T21:02:33Z", retirado_por="N (D-530)")
+        json.dump(e, open(ruta, "w", encoding="utf-8"))
+
+    def test_vetada_sin_las_palabras_de_n_no_se_reabre(self):
+        self.vetar()
+        for cita in ("", "Que entren", "go all of it"):
+            with self.assertRaises(SystemExit) as cm:
+                aprobar.preparar("cierre", self.cola, reabrir=True, cita=cita)
+            self.assertIn("Que entren también", str(cm.exception.code))
+        self.assertEqual(aprobar.leer_estado("cierre", self.cola)["estado"], "vetada")
+
+    def test_vetada_con_las_palabras_de_n_se_reabre_y_la_mesa_la_aprueba(self):
+        self.vetar()
+        cita = 'N, 4-dic-2026 13:05Z, decisions page, veto: "Que entren también"'
+        e = aprobar.preparar("cierre", self.cola, reabrir=True, cita=cita)
+        self.assertEqual((e["estado"], e["version"], e["reabierto"]["de_estado"], e["reabierto"]["cita"]), ("por-aprobar", 2, "vetada", cita))
+        self.assertNotIn("retirado_utc", e)
+        aprobar.aprobar_mesa("cierre", "aprobar", e["hash_contenido"], cita, self.decidido, 2, self.cola)
+        p = aprobar.cargar("cierre", self.cola)
+        ok, r = registro.verificar("cierre", "reel", aprobar.huellas(p, self.cola)["reel"], ruta=self.csv)
+        self.assertTrue(ok, r)
+
+    def test_vetada_con_short_subido_pide_retirado(self):
+        self.vetar()
+        self.cambiar_filas(url_short="https://www.youtube.com/shorts/AbCdEfGhIjK")
+        with self.assertRaises(SystemExit) as cm:
+            aprobar.preparar("cierre", self.cola, reabrir=True, cita="Que entren también")
+        self.assertIn("--retirado", str(cm.exception.code))
+
+    def test_la_cita_no_abre_otros_estados(self):
+        pieza_falsa(self.cola, slug="otra")
+        aprobar.preparar("otra", self.cola)
+        with self.assertRaises(SystemExit) as cm:
+            aprobar.preparar("otra", self.cola, reabrir=True, cita="Que entren también")
+        self.assertIn("only takes a piece in aprobado", str(cm.exception.code))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
