@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Tests of republicar_dia.py's pure parts (selection, skips, platforms, the cita, done detection). No network, no git."""
+import csv, os, sys, tempfile, unittest
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import republicar_dia as rd  # noqa: E402
+
+
+def fila(**k):
+    base = {"name": "x", "in_option_all": "yes", "needs_youtube": "yes", "youtube_route": "upload", "youtube_live": "none",
+            "needs_instagram": "yes", "youtube_slug": "x", "instagram_slug": "x", "draft_upload_day": "2026-12-05",
+            "draft_youtube_publish_at": "2026-12-06T14:00:00Z", "draft_instagram_at": "2026-12-06T14:05:00Z",
+            "queue_estado": "aprobado", "stale_class": "evergreen", "hash_recomputed_matches": "yes", "canales": "reel+short",
+            "mesa_cita": "N words"}
+    base.update(k)
+    return base
+
+
+class TestElegir(unittest.TestCase):
+    def test_dia_y_ig_sola(self):
+        filas = [fila(name="a"), fila(name="b", draft_upload_day="2026-12-06"),
+                 fila(name="c", needs_youtube="no", draft_upload_day="", draft_instagram_at="2026-12-06T15:00:00Z"),
+                 fila(name="d", needs_youtube="no", draft_upload_day="", draft_instagram_at="2026-12-08T15:00:00Z"),
+                 fila(name="e", needs_youtube="no", draft_upload_day="", draft_instagram_at="2026-12-15T15:00:00Z")]
+        self.assertEqual([r["name"] for r in rd.elegir(filas, "2026-12-05")], ["a", "c"])
+        self.assertEqual([r["name"] for r in rd.elegir(filas, "2026-12-14")], [])  # e is on 15-dic: outside the token window
+
+    def test_leer_csv_solo_opcion_all(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(fila()))
+            w.writeheader()
+            w.writerow(fila(name="si"))
+            w.writerow(fila(name="no", in_option_all="no"))
+        try:
+            self.assertEqual([r["name"] for r in rd.leer_csv(f.name)], ["si"])
+        finally:
+            os.unlink(f.name)
+
+
+class TestSalto(unittest.TestCase):
+    def test_razones(self):
+        self.assertIn("changed", rd.salto(fila(name="quick-check-47")))
+        self.assertIn("changed", rd.salto(fila(hash_recomputed_matches="no")))
+        self.assertIn("Ekadashi", rd.salto(fila(name="ekadashi-bet")))
+        self.assertIn("stale", rd.salto(fila(stale_class="drop")))
+        self.assertIn("private", rd.salto(fila(youtube_route="mover-or-studio")))
+        self.assertIn("Dee Dee", rd.salto(fila(name="dd-thing")))
+        self.assertEqual(rd.salto(fila()), "")
+        self.assertEqual(rd.salto(fila(queue_estado="vetada")), "")  # N, 13:05Z: "Que entren también"
+
+
+class TestPlataformas(unittest.TestCase):
+    def test_short_y_reel_juntos(self):
+        self.assertEqual(rd.plataformas(fila())[0], [("x", ["youtube", "instagram"], "2026-12-06T14:00:00Z")])
+
+    def test_ig_fuera_de_ventana(self):
+        p, avisos = rd.plataformas(fila(draft_youtube_publish_at="2027-01-01T14:00:00Z", draft_instagram_at="2027-01-01T14:05:00Z"))
+        self.assertEqual(p, [("x", ["youtube"], "2027-01-01T14:00:00Z")])
+        self.assertIn("token window", avisos[0])
+
+    def test_youtube_ya_programado(self):
+        p, avisos = rd.plataformas(fila(youtube_live="scheduled", needs_youtube="yes"))
+        self.assertEqual(p, [("x", ["instagram"], "2026-12-06T14:05:00Z")])
+        self.assertTrue(avisos)
+
+    def test_slugs_distintos(self):
+        p, _ = rd.plataformas(fila(youtube_slug="x-yt", instagram_slug="x-ig"))
+        self.assertEqual([s for s, _, _ in p], ["x-yt", "x-ig"])
+
+    def test_solo_medio(self):
+        p, _ = rd.plataformas(fila(needs_instagram="no", draft_instagram_at=""))
+        self.assertEqual(p, [("x", ["youtube"], "2026-12-06T14:00:00Z")])
+
+
+class TestCita(unittest.TestCase):
+    def test_cita(self):
+        c = rd.cita_de(fila(), False)
+        self.assertTrue(c.startswith("N words"))
+        self.assertIn("go all of it", c)
+        self.assertIn('"Dale"', c)
+        self.assertNotIn("Que entren", c)
+        self.assertIn("Que entren también", rd.cita_de(fila(queue_estado="vetada"), True))
+
+
+class TestHecho(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.pub = os.path.join(self.tmp, "publicados.csv")
+        cols = "slug,canal,issue,version,aprobado_por,aprobado_utc,via,cita,hash,sale_utc,vence_utc,url_short,url_reel,contenedor,media_id,publicado_utc"
+        with open(self.pub, "w", encoding="utf-8") as f:
+            f.write(cols + "\n")
+            f.write("x,short,,3,mesa,2026-12-04T12:34:59Z,mesa,c,h,2026-12-06T14:00:00Z,2026-12-06T17:00:00Z,https://www.youtube.com/shorts/abcdefghijk,,,,\n")
+        self.wf = os.path.join(self.tmp, "wf")
+        os.makedirs(self.wf)
+
+    def test_youtube_hecho_por_version(self):
+        self.assertIn("abcdefghijk", rd.hecho("x", "youtube", {"version": 3}, self.pub, workflows=self.wf))
+        self.assertEqual(rd.hecho("x", "youtube", {"version": 4}, self.pub, workflows=self.wf), "")
+
+    def test_instagram_cron_y_reclamo(self):
+        self.assertEqual(rd.hecho("x", "instagram", {"version": 3}, self.pub, workflows=self.wf), "")
+        open(os.path.join(self.wf, "publicar-una-vez-x.yml"), "w").close()
+        self.assertIn("cron", rd.hecho("x", "instagram", {"version": 3}, self.pub, workflows=self.wf))
+        self.assertIn("claimed", rd.hecho("y", "youtube", {"version": 1}, self.pub, refs={"refs/heads/claims/y-youtube-v1"}, workflows=self.wf))
+
+
+if __name__ == "__main__":
+    unittest.main()
