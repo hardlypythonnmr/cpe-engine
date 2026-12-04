@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-s3-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-12T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "ddb2356ea13361544afeadb1d205e9acd2d8709d0cd861d395698957fd96ceec",
+ "hashes": {
+  "reel": "c4deb0f7fd4efc0f31b08bee2389ceb3599ac6069c765de6a9d416ec6e6e4e9a"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

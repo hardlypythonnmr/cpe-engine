@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-s4-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-10T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "9e75c36a4708d28cbf9644c282ee44914a918a2656e6d10282198fc2841f7f90",
+ "hashes": {
+  "reel": "7ffa3b9e09f6dc4e6687275e454f8c9cfc9fa4c05d8f7124a41174a171c4439c"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

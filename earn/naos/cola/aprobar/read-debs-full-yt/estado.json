@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-full-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-16T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "04eed417dacabe552f2c1d3c5fc19e732536adb62c9e889421ddaf7a4e011364",
+ "hashes": {
+  "short": "bdf80a794bf71f22aa281967ba646e5ac96ff9d5d54f01b5e265485370f5bee3"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

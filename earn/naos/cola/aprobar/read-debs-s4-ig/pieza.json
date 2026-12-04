@@ -1,0 +1,48 @@
+{
+ "titulo": "Debs, 1918: \"I could have been in Congress long ago\"",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. Above, small white text: EUGENE V. DEBS, Statement to the Court, 1918. A black freight engine with a red cab runs at night past hills and telegraph poles; a young fox in the cab fires the boiler; a domed building passes and the engine keeps on. White captions on black below follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "readings",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "24.96 s, 1080x1920, 24 fps, H.264 + AAC, -16.0 LUFS integrated (ffmpeg ebur128), 2.59 MB; cut S4 of CUTS.md"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate.py: max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py --fps 24 with the paragraph cuts of SHOTS.md: limpio. Read frame by frame: the 7 in M4 (70.0 to 191.6 s) are caption cues changing size; 40.1 s on the long is the seal slamming on 'despotic' (SHOTS.md 2). None is a flash"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "CHECKPOINT.md (3-dic-2026), a checkpoint pass by a run that did not write the piece: text identical to the source page, 'They feel' supported by three printings, date 14 September 1918, public domain in Colombia and the US, credit line as used here. Not read by it: the rendered video, its captions and this description (maker's check only, Lauren 4-dic)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice (diseno-b1, eleven_v4); code-drawn pixel art (RULES 5); no person depicted; the credits card in the film says 'Read by a synthetic voice (ElevenLabs)'"
+  }
+ ],
+ "sale_utc": "2026-12-10T23:00:00Z",
+ "silencioso": false,
+ "slug": "read-debs-s4-ig",
+ "clave": "2026-12-10|read-debs-s4-ig",
+ "caption": "Debs, 1918: \"I could have been in Congress long ago\"\n\nEugene V. Debs to the court on the day he was sentenced to ten years, 14 September 1918: \"At fourteen I went to work in a railroad shop; at sixteen I was firing a freight engine on a railroad. I could have been in Congress long ago. I have preferred to go to prison...\"\n\nExcerpt 2 of 5. The whole statement, read in full, goes up on NAOS on Wednesday 16 December.\n\nText: Eugene V. Debs, \"Statement to the Court\", before Judge Westenhaver, 14 September 1918 (the source page gives 18 September; two 1920s printings give the 14th). As published by the Marxists Internet Archive, which gives its source as the court stenographer and its transcription as John Metz (Illinois Socialist Party Debs Archive) and David Walters (Marxists Internet Archive): https://www.marxists.org/archive/debs/works/1918/court.htm . Abridged as printed there; \"...\" marks the page's own cuts. One correction in the reading: \"They feel\" for the page's \"The feel\", as in the Socialist Party pamphlet \"Debs and the War\" and two other printings. Public domain.\nVoices are synthetic (ElevenLabs). Pixel animation drawn in code; no person is depicted.\n\nMore from NAOS: link in bio.\n\n#eugenedebs #debs #1918 #speech #pixelart",
+ "descripcion": "",
+ "canales": [
+  "reel"
+ ],
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": []
+}

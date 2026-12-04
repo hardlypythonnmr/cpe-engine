@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-s5-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-14T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "3d2e4cd2a4000f39b46548e886b0c02b0d0ec213df626bdb45fb2bd8ba99211b",
+ "hashes": {
+  "short": "a27054a007e89a505538d11ed139e66acb6c9fbb9b631ac0290f3f34f446ac41"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

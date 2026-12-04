@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-x1-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-16T23:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "1a8b92bab37f0cd9091439790a68e65cfb232ea94cc89fda18eb25ced1892981",
+ "hashes": {
+  "short": "2e9b9afaae4b9a1fc72aee0b7603afac8f0f400086d1d067ccc5acdf35966572"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

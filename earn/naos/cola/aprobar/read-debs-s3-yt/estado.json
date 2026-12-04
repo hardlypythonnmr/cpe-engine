@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-s3-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-12T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "494bd2f9276c36ea05c4ce101179ac5a672cae6c86e28efb77bfe561a9fe7c2d",
+ "hashes": {
+  "short": "3dd0ff075d640c11fb32d0665fbd720b7b7ce5980434e87a0590bdbde6541480"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

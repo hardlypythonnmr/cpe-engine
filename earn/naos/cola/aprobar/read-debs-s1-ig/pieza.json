@@ -1,0 +1,48 @@
+{
+ "titulo": "Debs, 1918: \"While there is a soul in prison, I am not free\"",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. Above, small white text: EUGENE V. DEBS, Statement to the Court, 1918. A grey tabby cat walks into a brick courtroom with tall arched windows; owls sit at the bench and hens, crows, foxes and pigeons fill the gallery. The cat joins the lowest bench and shadow bars fall over everyone. White captions on black below follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "readings",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "24.12 s, 1080x1920, 24 fps, H.264 + AAC, -15.7 LUFS integrated (ffmpeg ebur128), 1.87 MB; cut S1 of CUTS.md"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate.py: max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py --fps 24 with the paragraph cuts of SHOTS.md: limpio. Read frame by frame: the 7 in M4 (70.0 to 191.6 s) are caption cues changing size; 40.1 s on the long is the seal slamming on 'despotic' (SHOTS.md 2). None is a flash"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "CHECKPOINT.md (3-dic-2026), a checkpoint pass by a run that did not write the piece: text identical to the source page, 'They feel' supported by three printings, date 14 September 1918, public domain in Colombia and the US, credit line as used here. Not read by it: the rendered video, its captions and this description (maker's check only, Lauren 4-dic)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice (diseno-b1, eleven_v4); code-drawn pixel art (RULES 5); no person depicted; the credits card in the film says 'Read by a synthetic voice (ElevenLabs)'"
+  }
+ ],
+ "sale_utc": "2026-12-07T23:00:00Z",
+ "silencioso": false,
+ "slug": "read-debs-s1-ig",
+ "clave": "2026-12-07|read-debs-s1-ig",
+ "caption": "Debs, 1918: \"While there is a soul in prison, I am not free\"\n\nEugene V. Debs to the court on the day he was sentenced to ten years, 14 September 1918: \"while there is a lower class, I am in it, and while there is a criminal element I am of it, and while there is a soul in prison, I am not free.\"\n\nExcerpt 1 of 5. The whole statement, read in full, goes up on NAOS on Wednesday 16 December.\n\nText: Eugene V. Debs, \"Statement to the Court\", before Judge Westenhaver, 14 September 1918 (the source page gives 18 September; two 1920s printings give the 14th). As published by the Marxists Internet Archive, which gives its source as the court stenographer and its transcription as John Metz (Illinois Socialist Party Debs Archive) and David Walters (Marxists Internet Archive): https://www.marxists.org/archive/debs/works/1918/court.htm . Abridged as printed there; \"...\" marks the page's own cuts. One correction in the reading: \"They feel\" for the page's \"The feel\", as in the Socialist Party pamphlet \"Debs and the War\" and two other printings. Public domain.\nVoices are synthetic (ElevenLabs). Pixel animation drawn in code; no person is depicted.\n\nMore from NAOS: link in bio.\n\n#eugenedebs #debs #1918 #speech #pixelart",
+ "descripcion": "",
+ "canales": [
+  "reel"
+ ],
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": []
+}

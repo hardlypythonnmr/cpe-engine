@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-s1-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-07T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "e5caedc3e73b7da7afc35e01a3e6a2e34eb601d0dbba1861c50216136eeb5282",
+ "hashes": {
+  "reel": "7fa1c4d2d5aac115dd0dac98979b5ff0b6ad69a1b710a91daf7c116de45dda38"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

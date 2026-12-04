@@ -1,0 +1,20 @@
+{
+ "slug": "read-debs-s5-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-14T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "9e51aa7ab9859b5da2fd3ea40bd0d71ca782d9231dbac00c85b6a1f0366a0937",
+ "hashes": {
+  "reel": "e6c7b68dfc11691ef5141916b36f34cc3905a70a3bf64417b6a81215f946315c"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

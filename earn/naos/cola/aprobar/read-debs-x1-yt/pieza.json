@@ -1,0 +1,62 @@
+{
+ "slug": "read-debs-x1-yt",
+ "titulo": "Eugene V. Debs to the court, 1918: \"I can see the dawn of the better day\"",
+ "clave": "2026-12-16|read-debs-x1-yt",
+ "caption": "YouTube only (a medio in 16:9, no Short and no Reel). What goes out is the YouTube title and the description.",
+ "descripcion": "From Eugene V. Debs's statement to the court on the day he was sentenced to ten years: from \"one man who does absolutely nothing that is useful\" to the southern cross and the morning. Paragraphs 8 to 14 of the text as printed, read whole. The full reading (7 minutes) is on NAOS, posted the same evening.\n\nChapters\n0:00 One man who does nothing useful\n0:17 Multiplied thousands of others\n0:50 Common cause\n1:54 \"I ask no mercy\"\n2:16 The dawn of the better day\n2:27 The southern cross\n3:11 Credits\n\nText: Eugene V. Debs, \"Statement to the Court\", before Judge Westenhaver, 14 September 1918 (the source page gives 18 September; two 1920s printings give the 14th). As published by the Marxists Internet Archive, which gives its source as the court stenographer and its transcription as John Metz (Illinois Socialist Party Debs Archive) and David Walters (Marxists Internet Archive): https://www.marxists.org/archive/debs/works/1918/court.htm . Abridged as printed there; \"...\" marks the page's own cuts. One correction in the reading: \"They feel\" for the page's \"The feel\", as in the Socialist Party pamphlet \"Debs and the War\" and two other printings. Public domain.\nVoices are synthetic (ElevenLabs). Pixel animation drawn in code; no person is depicted.\n\n#EugeneDebs #Debs #NAOS",
+ "sintetico": true,
+ "alt": "Pixel art, 16:9. Under a pink and orange sky one small figure sits on a growing pile of gold while many carry it up and come down with a crumb. One light becomes thousands over a turning globe; animals of every kind fill a road; arcs join every nation. In a brick courtroom a grey tabby cat stands before owls at the bench as the gallery rises. The sun clears a hill and a rooster calls. The cat sits on a small sailboat under the southern cross as the stars wheel and morning comes. White captions on black follow the voice; a credits card closes it.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "formato": "medio",
+ "familia": "pelicula",
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "readings",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "200.96 s, 1920x1080, 24 fps, H.264 + AAC, -16.0 LUFS integrated (ffmpeg ebur128), 19.96 MB; cut M4 of CUTS.md, 03:41.58 to 07:02.54 of the long"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate.py: max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py --fps 24 with the paragraph cuts of SHOTS.md: 7 fallas. Read frame by frame: the 7 in M4 (70.0 to 191.6 s) are caption cues changing size; 40.1 s on the long is the seal slamming on 'despotic' (SHOTS.md 2). None is a flash"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "CHECKPOINT.md (3-dic-2026), a checkpoint pass by a run that did not write the piece: text identical to the source page, 'They feel' supported by three printings, date 14 September 1918, public domain in Colombia and the US, credit line as used here. Not read by it: the rendered video, its captions and this description (maker's check only, Lauren 4-dic)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice (diseno-b1, eleven_v4); code-drawn pixel art (RULES 5); no person depicted; the credits card in the film says 'Read by a synthetic voice (ElevenLabs)'"
+  }
+ ],
+ "sale_utc": "2026-12-16T23:30:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Eugene V. Debs",
+  "Eugene Debs",
+  "Statement to the Court",
+  "1918",
+  "Espionage Act",
+  "speech",
+  "public domain",
+  "reading",
+  "pixel art",
+  "NAOS"
+ ],
+ "silencioso": false,
+ "subtitulos": "subtitulos.srt"
+}
