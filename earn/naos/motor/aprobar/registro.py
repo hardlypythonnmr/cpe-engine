@@ -142,6 +142,27 @@ def materializar(rutas):
     return [r for r in faltan if not os.path.exists(r)]
 
 
+def ruta_video(p, carpeta):
+    """The piece's mp4: `video_externo` (an absolute path outside git, YouTube from a session only) or `video` in its folder.
+    4-dic-2026: the almanac long (3.4 GB) is over GitHub's 100 MB per file, so it cannot live in cola/aprobar."""
+    externo = str((p or {}).get("video_externo") or "").strip()
+    return externo or os.path.join(carpeta, (p or {}).get("video") or "video.mp4")
+
+
+def falla_video_externo(p):
+    """'' when the piece has no `video_externo` or it is usable; else why not. Only YouTube runs in the session that holds the
+    file; Instagram and Facebook need it on Pages through the Action, which checks out the repo and never sees it."""
+    if "video_externo" not in (p or {}):
+        return ""
+    v = p.get("video_externo")
+    if not isinstance(v, str) or not v.strip() or not os.path.isabs(v.strip()):
+        return f"video_externo has to be an absolute path to the mp4 (got {v!r})"
+    if (p.get("canales") or []) != ["short"]:
+        return (f"a piece with video_externo goes to YouTube only (pieza.json canales [\"short\"], got {p.get('canales')}): "
+                "Instagram and Facebook take the video from Pages through the Action, which cannot see a file outside git")
+    return ""
+
+
 def sha_archivo(ruta, puntero_ok=False):
     """sha256 del archivo. Se niega (PunteroLFS) si es un puntero de LFS: el 31-oct las huellas v2 de lote-orden-3 se
     calcularon sobre el puntero y la Action, que sí baja el video, se negó a publicar. puntero_ok solo para diagnosticar."""

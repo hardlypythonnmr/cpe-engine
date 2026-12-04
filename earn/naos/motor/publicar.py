@@ -294,6 +294,8 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
     usables = [d for d in donde if d not in apagadas or a.modo == "comprobar"]
     fuera = [d for d in usables if faltan_llaves(cfg, [d], a.modo, entorno)] if rutear else []
     plan.fuera = fuera
+    if a.modo in ("publicar", "programar") and (pieza or {}).get("video_externo"):
+        plan.chequeo("video externo", falla_externo(pieza, donde, fuera, entorno))
     locales = [d for d in donde if d not in fuera]
     if a.modo != "comprobar" or a.de_verdad:
         faltan = faltan_llaves(cfg, [d for d in usables if d not in fuera], a.modo, entorno)
@@ -320,6 +322,26 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
     if a.modo == "perfil" and "youtube" in donde:
         plan.manual.append(AVATAR_YT)
     return plan
+
+
+def falla_externo(pieza, donde, fuera, entorno):
+    """'' when a piece whose video lives outside git (pieza.json video_externo, 4-dic-2026) can go this way; else why not.
+    Only YouTube, only from the session that holds the file: the Action checks out the repo, and Instagram and Facebook
+    take the video from Pages, so none of them can see it."""
+    v = pieza.get("video_externo")
+    if entorno.get("GITHUB_ACTIONS") == "true":
+        return (f"the video of this piece lives outside git ({v}) and the Action only has the repo: run it from the session "
+                "that holds the file (publicar.py --donde youtube)")
+    otras = [d for d in donde if d != "youtube"]
+    if otras:
+        return (f"the video of this piece lives outside git ({v}): {', '.join(otras)} cannot take it (they need it on Pages "
+                "through the Action). Only --donde youtube, from this session")
+    if "youtube" in fuera:
+        return (f"the video of this piece lives outside git ({v}) and this session has no YouTube keys: the Action cannot "
+                "take it instead. Run it where GOOGLE_OAUTH_* and the file are")
+    if not os.path.isfile(v):
+        return f"video_externo {v} is not on this machine"
+    return ""
 
 
 def orden_despacho(a, donde, t, repo=REPO_LINEA):

@@ -40,11 +40,15 @@ Procedimiento probado en la segunda investigación (frentes/f-gestion-claude.md 
 Familias (D-329): medios en rotación recopilacion, satira, explicador, ejemplos, pelicula; largos noche, musica, slowtv y dormir.
 Las listas viven en listas.json (familia -> id de la lista); si el id está vacío el video sube igual y sale un AVISO.
 
+Subida reanudable por partes de 32 MiB (subir_por_partes, 4-dic-2026: el largo del almanaque pesa 3,4 GB): una parte en
+memoria a la vez; tras un corte de red, un 5xx o un 401 pregunta a YouTube cuánto tiene y sigue desde ahí. Antes de la
+última parte compara el sha256 de lo leído con el aprobado: si no es el mismo, no la manda y YouTube no crea nada.
+
 Cuota: ~51 unidades por Short (insert, miniatura, lectura) y ~101 por medio o largo (más la lista). Usa el token de yt.py.
 La cuenta común es cuota_yt.py (medicion/cuota-yt.csv, consumidor "shorts"): antes de subir pregunta si cabe y cada llamada se anota.
 Sin cuota sale con "AVISO: sin cuota de YouTube" y no sube nada; programador.py lo reintenta en la ronda siguiente.
 """
-import argparse, json, os, sys, urllib.error, urllib.request
+import argparse, hashlib, http.client, json, os, re, sys, time, urllib.error, urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "investigacion"))
@@ -201,6 +205,104 @@ def llamar(metodo, url, data=None, headers=None):
         raise urllib.error.HTTPError(e.url, e.code, f"{e.reason} ({motivo})", e.headers, None) from None
 
 
+PARTE = 32 * 1024 * 1024  # 128 x 256 KiB: the resumable upload takes parts in multiples of 256 KiB; one part in memory at a time
+REINTENTOS = 8  # failures in a row without progress before the upload gives up
+
+
+class SubidaRota(Exception):
+    """The upload did not finish. YouTube creates the video only when the last byte arrives."""
+
+
+class BytesDistintos(SubidaRota):
+    """The bytes read for the upload are not the ones N approved: the last part is never sent, so no video exists."""
+
+
+def renovar_token():
+    """An access token lasts about an hour and a 3.4 GB upload can take longer: drop the cached one so the next call refreshes."""
+    if CANAL == "naos":
+        yt._token = None
+    elif _cliente is not None:
+        _cliente._tok = None
+
+
+def put_parte(destino, datos, cabeceras):
+    """(status, headers, json) of one PUT to the upload session. 308 (Resume Incomplete) is an answer here, not an error."""
+    try:
+        return llamar("PUT", destino, datos, cabeceras)
+    except urllib.error.HTTPError as e:
+        if e.code == 308:
+            return 308, dict(e.headers or {}), {}
+        raise
+
+
+def siguiente_byte(cabeceras):
+    """'Range: bytes=0-N' -> N + 1 (what YouTube already holds); no Range -> 0."""
+    rango = {k.lower(): v for k, v in (cabeceras or {}).items()}.get("range") or ""
+    m = re.match(r"bytes=0-(\d+)$", rango.strip())
+    return int(m.group(1)) + 1 if m else 0
+
+
+def subir_por_partes(destino, ruta, tam, sha_esperado, put=None, parte=None, esperar=time.sleep):
+    """Sends the file to the resumable session `destino` in parts of `parte` bytes (Content-Range) and returns YouTube's JSON
+    (with the video id). A file that fits in one part goes in one PUT without Content-Range, as before 4-dic-2026. After a
+    network error, a 5xx or a 401 (token renewed) it asks YouTube how much it holds (Content-Range: bytes */tam) and resumes
+    there. The sha256 of the bytes read is checked against `sha_esperado` (the one N's approval was computed from) before the
+    last part goes: if they differ the last part is never sent and YouTube creates nothing (BytesDistintos)."""
+    put, parte = put or put_parte, parte or PARTE
+    h, hasheado, pos, fallos, preguntar = hashlib.sha256(), 0, 0, 0, False
+    with open(ruta, "rb") as f:
+        while True:
+            antes, era_pregunta = pos, preguntar
+            try:
+                if preguntar:
+                    status, cab, cuerpo = put(destino, b"", {"Content-Range": f"bytes */{tam}"})
+                    preguntar = False
+                else:
+                    f.seek(pos)
+                    datos = f.read(parte)
+                    if not datos:
+                        raise SubidaRota(f"{ruta} se acabó en el byte {pos} y la subida esperaba {tam}: el archivo cambió")
+                    fin = pos + len(datos)
+                    if fin > hasheado:
+                        h.update(datos[hasheado - pos:])
+                        hasheado = fin
+                    if fin >= tam and h.hexdigest() != sha_esperado:
+                        raise BytesDistintos(f"el sha256 de los bytes leídos ({h.hexdigest()[:12]}) no es el aprobado "
+                                             f"({sha_esperado[:12]}): {ruta} cambió. La última parte no se mandó; YouTube no creó nada")
+                    cabeceras = {"Content-Type": "video/mp4"}
+                    if tam > parte:
+                        cabeceras["Content-Range"] = f"bytes {pos}-{fin - 1}/{tam}"
+                    status, cab, cuerpo = put(destino, datos, cabeceras)
+                if status in (200, 201):
+                    return cuerpo
+                if status != 308:
+                    raise SubidaRota(f"YouTube contestó {status} a una parte")
+                pos = siguiente_byte(cab)
+                if era_pregunta:  # the answer to "how much do you hold": send from there
+                    continue
+                if pos > antes:
+                    fallos = 0
+                    print(f"subida: {pos / 1e6:.0f} de {tam / 1e6:.0f} MB ({pos / tam:.0%})", file=sys.stderr)
+                    continue
+                motivo = f"YouTube sigue en el byte {pos}"
+            except SubidaRota:
+                raise
+            except urllib.error.HTTPError as e:
+                if e.code == 401:
+                    renovar_token()
+                elif e.code < 500 and e.code not in (408, 429):
+                    raise SubidaRota(f"YouTube cerró la subida: HTTP {e.code} {e.reason}") from None
+                motivo = f"HTTP {e.code}"
+            except (urllib.error.URLError, http.client.HTTPException, OSError) as e:
+                motivo = f"{type(e).__name__}: {e}"
+            fallos += 1
+            if fallos > REINTENTOS:
+                raise SubidaRota(f"{REINTENTOS} intentos seguidos sin avanzar (último: {motivo}); YouTube tiene {pos} de {tam} bytes")
+            print(f"subida: {motivo}; pregunto cuánto tiene YouTube y sigo (intento {fallos} de {REINTENTOS})", file=sys.stderr)
+            esperar(min(2 ** fallos, 60))
+            preguntar = True
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("video", nargs="?")
@@ -288,7 +390,8 @@ def main():
     if falla_video:
         ok, r = False, falla_video
     elif os.path.exists(o.video) and (not o.miniatura or os.path.exists(o.miniatura)):
-        huella = registro.hash_canal("short", o.video, desc, o.titulo, o.miniatura)
+        sha_video = registro.sha_archivo(o.video)  # una lectura por bloques; la misma cifra cierra la subida (subir_por_partes)
+        huella = registro.hash_canal("short", o.video, desc, o.titulo, o.miniatura, sha_video=sha_video)
         ok, r = registro.verificar(o.slug, "short", huella, None if o.publico else o.publicar_en)
         if ok and r.get("url_short"):  # nunca dos veces el mismo Short: lo que programador.py reintenta cada hora termina aquí
             ok, r = False, f"{o.slug} ya está subido ({r['url_short']}); no se duplica"
@@ -352,8 +455,11 @@ def main():
                                                  "X-Upload-Content-Type": "video/mp4",
                                                  "X-Upload-Content-Length": str(tam)})
     destino = h.get("Location") or h.get("location")
-    with open(o.video, "rb") as f:
-        _, _, v = llamar("PUT", destino, f.read(), {"Content-Type": "video/mp4"})
+    try:
+        v = subir_por_partes(destino, o.video, tam, sha_video)
+    except SubidaRota as e:
+        sys.exit(f"NO SE SUBIÓ: {e}. YouTube solo crea el video cuando llega el último byte; antes de reintentar, mirá en Studio "
+                 "que no esté.")
     vid = v["id"]
     gasto("videos.insert", 1)
     # el enlace se anota apenas el video existe: si la miniatura o la lectura fallan, el siguiente intento (programador.py,

@@ -202,6 +202,9 @@ def datos(slug, d, cola=COLA, ruta=None):
     e = leer_json(os.path.join(cola, slug, "estado.json"))
     if not pieza or not e:
         sys.exit(f"{slug}: falta pieza.json o estado.json en cola/aprobar (la pieza no pasó por aprobar.py abrir)")
+    if pieza.get("video_externo"):  # 4-dic-2026: el video vive fuera de git; Pages y esta Action no lo ven
+        sys.exit(f"{slug}: pieza.json trae video_externo ({pieza['video_externo']}): esa pieza va solo a YouTube desde la sesión. "
+                 "Instagram y Facebook necesitan el video dentro de la cola para subirlo a Pages")
     if tipo_de(pieza):
         return datos_imagen(slug, d, pieza, e, cola, ruta)
     marca, pages, _ = paginas_de(pieza, slug)

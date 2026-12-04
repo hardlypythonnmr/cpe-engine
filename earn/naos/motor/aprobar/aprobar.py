@@ -235,6 +235,9 @@ def cargar(slug, cola=None):
             sys.exit('una historia va sola: "canales": ["historia"]')
         if not isinstance(p.get("archivo"), str) or not p["archivo"]:
             sys.exit('pieza.json de una historia trae "archivo": "historia.jpg" (JPEG 1080x1920) o "historia.mp4" (dentro de la carpeta de la pieza)')
+    falla = registro.falla_video_externo(p)
+    if falla:
+        sys.exit(f"pieza.json de {slug}: {falla}")
     p.setdefault("caption", "")
     p.setdefault("video", "video.mp4")
     p.setdefault("portada", "portada.jpg")
@@ -279,16 +282,20 @@ def archivos_de(p, cola=None):
     d = dir_pieza(p["slug"], cola)
     if "historia" in p["canales"] or "imagen" in p["canales"]:
         return [os.path.join(d, p["archivo"])]
-    return [os.path.join(d, l) for l in p["laminas"]] if "carrusel" in p["canales"] else [os.path.join(d, p["video"])]
+    return [os.path.join(d, l) for l in p["laminas"]] if "carrusel" in p["canales"] else [registro.ruta_video(p, d)]
 
 
 def huellas(p, cola=None):
     """Huella por canal (la misma cuenta que hacen ig.py y subir.py con sus argumentos) y la de toda la pieza.
     Si un archivo es un puntero de LFS (copia con GIT_LFS_SKIP_SMUDGE=1) lo baja antes; si no puede, aborta."""
     d = dir_pieza(p["slug"], cola)
-    video, portada = os.path.join(d, p["video"]), os.path.join(d, p["portada"])
-    registro.materializar(archivos_de(p, cola) + [video, portada])  # clon parcial de la operadora (21-nov)
-    punteros = [f for f in dict.fromkeys(archivos_de(p, cola) + [video, portada]) if registro.es_puntero_lfs(f)]
+    video, portada = registro.ruta_video(p, d), os.path.join(d, p["portada"])
+    en_git = [f for f in archivos_de(p, cola) + [video, portada] if not (p.get("video_externo") and f == video)]
+    if p.get("video_externo") and not os.path.isfile(video):  # fuera de git: no hay LFS ni clon parcial que lo traiga
+        sys.exit(f"NO SE CALCULA LA HUELLA de {p['slug']}: video_externo {video} no está en esta máquina. Corré esto en la "
+                 "sesión que tiene el archivo (la Action no lo ve).")
+    registro.materializar(en_git)  # clon parcial de la operadora (21-nov)
+    punteros = [f for f in dict.fromkeys(en_git) if registro.es_puntero_lfs(f)]
     if punteros:
         codigo, salida = registro.bajar_lfs(punteros)
         quedan = [f for f in punteros if registro.es_puntero_lfs(f)]
@@ -305,13 +312,14 @@ def huellas(p, cola=None):
         h["historia"] = registro.hash_historia(archivos_de(p, cola)[0])
     if not os.path.exists(video) and h:
         video = archivos_de(p, cola)[0]  # sin video, la huella de la pieza se ancla en el primer archivo (el resto va en h[canal])
+    sha_v = registro.sha_archivo(video)  # una sola lectura por bloques del mp4 (el largo del almanaque pesa 3,4 GB)
     if "short" in p["canales"]:
         h["short"] = registro.hash_canal("short", video, p["descripcion"], p["titulo"],
-                                         portada if os.path.exists(portada) else None)
+                                         portada if os.path.exists(portada) else None, sha_video=sha_v)
     if "reel" in p["canales"]:
-        h["reel"] = registro.hash_canal("reel", video, p["caption"])
+        h["reel"] = registro.hash_canal("reel", video, p["caption"], sha_video=sha_v)
     h["contenido"] = registro.hash_canal("pieza", video, json.dumps(p["canales"]) + "".join(h.values()),
-                                         p["titulo"], portada if os.path.exists(portada) else None)
+                                         p["titulo"], portada if os.path.exists(portada) else None, sha_video=sha_v)
     return h
 
 

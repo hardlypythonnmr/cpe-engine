@@ -78,7 +78,7 @@ would stop it; the output names every check (`ok` or `NO` with the reason) and p
 | What | Who | How |
 |---|---|---|
 | Open the valve | N | repo variable `PUBLICAR_NAOS` or `PUBLICAR_DEEDEE` = `on` (Settings > Secrets and variables > Actions > Variables). Off or unset stops every write mode |
-| Put the piece in `por-aprobar` | Lauren | copy the piece to `earn/naos/cola/aprobar/<slug>/` (`pieza.json` and its files), then `python3 earn/naos/motor/aprobar/aprobar.py preparar <slug> --seco`, then without `--seco`. It writes `estado.json` (`por-aprobar`, version, `hash_contenido`, the per-channel hashes) from `pieza.json` and opens no issue. It refuses Fix revisions and a release time that already passed. Then commit the folder on the branch the line runs from and push the media with LFS (`git lfs push origin <branch>`). `abrir` (the GitHub issue) is the retired route |
+| Put the piece in `por-aprobar` | Lauren | copy the piece to `earn/naos/cola/aprobar/<slug>/` (`pieza.json` and its files), then `python3 earn/naos/motor/aprobar/aprobar.py preparar <slug> --seco`, then without `--seco`. It writes `estado.json` (`por-aprobar`, version, `hash_contenido`, the per-channel hashes) from `pieza.json` and opens no issue. It refuses Fix revisions and a release time that already passed. Then commit the folder on the branch the line runs from and push the media with LFS (`git lfs push origin <branch>`). `abrir` (the GitHub issue) is the retired route. A YouTube piece over 100 MB keeps its video outside git with `video_externo` (section 3) |
 | Approve the piece in conversation | Lauren, with N's literal words | `python3 earn/naos/motor/aprobar/aprobar.py mesa <slug> --decision aprobar --version <n> --hash <hash_contenido from estado.json> --decidido-utc <ISO UTC> --cita "<N's words>" --seco`, then the same without `--seco`. The line accepts only this row (via mesa). See `earn/naos/motor/aprobar/LEEME-MESA.md`. Without `--sin-git`, `mesa` pulls and pushes to `main` and refuses any other branch; the Action reads the rows from `main` |
 | Keys present | N | the secret names below. Values never go in chat or in a file |
 
@@ -143,6 +143,29 @@ YouTube `youtube/subir.py` (private with `publishAt`), `aprobar.py mover-fecha`,
   `sale_utc` that already passed, so set `pieza.json` `sale_utc` to now plus about 20 minutes before `preparar`, approve,
   then fire `modo publicar` before `sale_utc` plus the grace window (3 hours, `registro.GRACIA`), when the row expires.
 - **Facebook**: never scheduled by the line; fire `modo publicar` at the time, as for Instagram.
+
+### A YouTube piece whose video lives outside git (`video_externo`, 4-dic-2026)
+
+GitHub refuses files over 100 MB, so a long video (the almanac long is 3.4 GB) cannot sit in `cola/aprobar/<slug>/`. Its
+`pieza.json` names the file instead, and the folder keeps everything else (`pieza.json`, `portada.jpg`, `estado.json`):
+
+```
+"canales": ["short"], "formato": "largo", "familia": "<a largo family>",
+"video_externo": "/absolute/path/to/the.mp4"
+```
+
+- Only `"canales": ["short"]` (the YouTube row; medio and largo use it too), and the path must be absolute. `aprobar.py`
+  refuses anything else when it loads the piece.
+- `preparar`, `mesa` and the gate hash the bytes of that file (one streamed read; about a minute for 3.4 GB), so N's
+  approval is of the file that goes up. Run them in the session that holds the file.
+- `publicar.py` sends it to YouTube from that session only. It refuses with `video externo: ...` when `--donde` names
+  Instagram or Facebook, when it runs inside the Action (`GITHUB_ACTIONS=true`), and when the session lacks the YouTube
+  keys (it never dispatches such a piece to the Action). `accion_reel.py` refuses it too.
+- `subir.py` uploads every video by the resumable protocol in 32 MiB parts, one part in memory at a time; after a network
+  error, a 5xx or an expired token it asks YouTube how much it holds and resumes there. Before the last part it compares
+  the sha256 of what it read with the approved one: if the file changed, the last part is never sent and YouTube creates
+  nothing. A file under 32 MiB goes in one PUT, as before.
+- A long upload outlasts a 10-minute foreground command: run the live command in the background and read its output.
 
 ## 4. Instagram at a time: the self-removing one-off cron
 
