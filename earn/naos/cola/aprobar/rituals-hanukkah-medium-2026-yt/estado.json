@@ -2,7 +2,7 @@
  "slug": "rituals-hanukkah-medium-2026-yt",
  "issue": null,
  "version": 2,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-08T23:00:00Z",
  "datos_utc": "",
  "hash_contenido": "e9033b780efea78518f2c1439fad9593e2ede0949809927314c88fd5a8d5f7a2",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T11:45:03Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "ritos: \"Hanukkah medio el 8, Sabbath el 11\" (decisions page, 2026-12-04T11:45:03Z); chat ~12:15Z: \"Programa todo lo hecho lo más pronto posible.\"; chat 4-dic: \"Dale\"",
+  "decidido_utc": "2026-12-04T11:45:03Z",
+  "version": 2,
+  "hash_contenido": "e9033b780efea78518f2c1439fad9593e2ede0949809927314c88fd5a8d5f7a2",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T11:45:03Z: ritos: \"Hanukkah medio el 8, Sabbath el 11\" (decisions page, 2026-12-04T11:45:03Z); chat ~12:15Z: \"Programa todo lo hecho lo más pronto posible.\"; chat 4-dic: \"Dale\"",
+  "registrado_utc": "2026-12-04T12:58:00Z"
+ }
 }
