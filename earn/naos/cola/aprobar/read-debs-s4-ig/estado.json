@@ -2,7 +2,7 @@
  "slug": "read-debs-s4-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-10T23:00:00Z",
  "datos_utc": "",
  "hash_contenido": "9e75c36a4708d28cbf9644c282ee44914a918a2656e6d10282198fc2841f7f90",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T11:44:59Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "debs: \"Prográmalos para el 16\" (decisions page, 2026-12-04T11:44:59Z); chat ~12:15Z: \"Programa todo lo hecho lo más pronto posible.\"; chat 4-dic: \"Dale\"",
+  "decidido_utc": "2026-12-04T11:44:59Z",
+  "version": 1,
+  "hash_contenido": "9e75c36a4708d28cbf9644c282ee44914a918a2656e6d10282198fc2841f7f90",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T11:44:59Z: debs: \"Prográmalos para el 16\" (decisions page, 2026-12-04T11:44:59Z); chat ~12:15Z: \"Programa todo lo hecho lo más pronto posible.\"; chat 4-dic: \"Dale\"",
+  "registrado_utc": "2026-12-04T12:57:43Z"
+ }
 }
