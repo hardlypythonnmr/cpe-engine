@@ -290,7 +290,7 @@ def comando_short(f, cola, tmp, seco=False):
     desc = Path(tmp) / f"{f['slug']}-descripcion.txt"
     desc.write_text(p.get("descripcion", ""), encoding="utf-8")
     cuando = ["--publico", "--sin-preguntar"] if f.get("_viva") == "publico" else ["--publicar-en", f["sale_utc"]]  # carril de cifra viva: la hora llegó
-    cmd = [sys.executable, str(SUBIR), str(d / p.get("video", "video.mp4")), "--slug", f["slug"], "--titulo", p["titulo"],
+    cmd = [sys.executable, str(SUBIR), registro.ruta_video(p, str(d)), "--slug", f["slug"], "--titulo", p["titulo"],
            "--descripcion", str(desc), "--miniatura", str(d / p.get("portada", "portada.jpg")),
            *cuando, "--seccion", "humanity", "--pieza", str(d / "pieza.json")]  # formato y familia (D-329)
     delata = registro.marca_delatada(p, f["slug"], registro.reglas_agente())

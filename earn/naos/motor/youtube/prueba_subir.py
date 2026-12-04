@@ -220,10 +220,6 @@ class TestSubirMedio(unittest.TestCase):
         self.assertEqual(subir.costo_estimado(None, ""), 2)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestMotivoHttp(unittest.TestCase):
     """17-nov: el log decía solo "HTTP Error 400: Bad Request"; el motivo viene en el cuerpo del error de YouTube."""
 
@@ -247,3 +243,159 @@ class TestMotivoHttp(unittest.TestCase):
                 subir.llamar("POST", "https://example.invalid/upload")
         self.assertEqual(cm.exception.code, 400)
         self.assertIn("uploadLimitExceeded: Bad", str(cm.exception))
+
+
+class Sesion:
+    """A fake YouTube resumable session: keeps the bytes it took, answers 308 with Range until the last byte, then 200.
+    `fallas` maps the number of a PUT (1, 2, ...) to what that PUT does instead: an exception to raise, or "corta" (YouTube
+    keeps only half of the part and answers 308)."""
+
+    def __init__(self, tam, fallas=None):
+        self.tam, self.tiene, self.fallas, self.puts, self.partes = tam, b"", dict(fallas or {}), 0, []
+
+    def rango(self):
+        return {"Range": f"bytes=0-{len(self.tiene) - 1}"} if self.tiene else {}
+
+    def put(self, destino, datos, cab):
+        self.puts += 1
+        self.partes.append((len(datos), cab.get("Content-Range")))
+        falla = self.fallas.pop(self.puts, None)
+        if isinstance(falla, Exception):
+            raise falla
+        rango = cab.get("Content-Range")
+        if rango and rango.startswith("bytes */"):  # status query
+            return (200, {}, {"id": "vid12345678"}) if len(self.tiene) == self.tam else (308, self.rango(), {})
+        inicio = int(rango.split()[1].split("-")[0]) if rango else 0
+        assert inicio == len(self.tiene), (inicio, len(self.tiene))
+        self.tiene += datos[: len(datos) // 2] if falla == "corta" else datos
+        return (200, {}, {"id": "vid12345678"}) if len(self.tiene) == self.tam else (308, self.rango(), {})
+
+
+class TestSubidaPorPartes(unittest.TestCase):
+    """4-dic-2026: the almanac long is 3.4 GB. subir.py used to read the whole file into memory and send it in one PUT."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.ruta = os.path.join(self.tmp.name, "largo.mp4")
+        self.datos = os.urandom(5 * 1024 + 123)
+        open(self.ruta, "wb").write(self.datos)
+        self.sha = __import__("hashlib").sha256(self.datos).hexdigest()
+        self.esperas = []
+
+    def subir(self, sesion, parte=1024, sha=None):
+        return subir.subir_por_partes("https://upload.example/s", self.ruta, len(self.datos), sha or self.sha, put=sesion.put,
+                                      parte=parte, esperar=self.esperas.append)
+
+    def test_manda_por_partes_con_content_range_y_nunca_mas_de_una_parte(self):
+        s = Sesion(len(self.datos))
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(self.subir(s)["id"], "vid12345678")
+        self.assertEqual(s.tiene, self.datos)
+        self.assertTrue(all(n <= 1024 for n, _ in s.partes))
+        self.assertEqual(s.partes[0][1], f"bytes 0-1023/{len(self.datos)}")
+        self.assertEqual(s.partes[-1][1], f"bytes 5120-{len(self.datos) - 1}/{len(self.datos)}")
+        self.assertEqual(self.esperas, [])
+
+    def test_un_archivo_que_cabe_en_una_parte_va_como_antes(self):
+        s = Sesion(len(self.datos))
+        self.subir(s, parte=1 << 20)
+        self.assertEqual(s.partes, [(len(self.datos), None)])  # one PUT, no Content-Range: the request of before 4-dic
+
+    def test_un_corte_de_red_pregunta_cuanto_tiene_y_sigue(self):
+        import urllib.error
+        s = Sesion(len(self.datos), {3: urllib.error.URLError("reset"), 6: urllib.error.HTTPError("u", 503, "x", {}, None)})
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.subir(s)
+        self.assertEqual(s.tiene, self.datos)
+        self.assertEqual(sum(1 for _, r in s.partes if r == f"bytes */{len(self.datos)}"), 2)
+        self.assertEqual(self.esperas, [2, 2])
+        self.assertIn("pregunto cuánto tiene YouTube", err.getvalue())
+
+    def test_si_youtube_guardo_menos_sigue_desde_lo_que_tiene(self):
+        s = Sesion(len(self.datos), {2: "corta"})
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.subir(s)
+        self.assertEqual(s.tiene, self.datos)
+        self.assertEqual(s.partes[2][1], f"bytes 1536-2559/{len(self.datos)}")
+
+    def test_un_401_renueva_el_token_y_sigue(self):
+        import urllib.error
+        s = Sesion(len(self.datos), {2: urllib.error.HTTPError("u", 401, "x", {}, None)})
+        with mock.patch.object(subir, "CANAL", "naos"), mock.patch.object(subir.yt, "_token", "viejo"), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.subir(s)
+            self.assertIsNone(subir.yt._token)
+        self.assertEqual(s.tiene, self.datos)
+
+    def test_bytes_distintos_no_mandan_la_ultima_parte(self):
+        s = Sesion(len(self.datos))
+        with self.assertRaises(subir.BytesDistintos), contextlib.redirect_stderr(io.StringIO()):
+            self.subir(s, sha="0" * 64)
+        self.assertLess(len(s.tiene), len(self.datos))  # the session never completes: YouTube creates no video
+        self.assertEqual(len(s.tiene), 5120)
+
+    def test_sesion_cerrada_para_en_seguida(self):
+        import urllib.error
+        s = Sesion(len(self.datos), {2: urllib.error.HTTPError("u", 404, "Not Found", {}, None)})
+        with self.assertRaises(subir.SubidaRota) as cm, contextlib.redirect_stderr(io.StringIO()):
+            self.subir(s)
+        self.assertIn("HTTP 404", str(cm.exception))
+        self.assertEqual(self.esperas, [])
+
+    def test_sin_avanzar_se_rinde(self):
+        import urllib.error
+        s = Sesion(len(self.datos), {i: urllib.error.URLError("caido") for i in range(1, 40)})
+        with self.assertRaises(subir.SubidaRota) as cm, contextlib.redirect_stderr(io.StringIO()):
+            self.subir(s)
+        self.assertIn(f"{subir.REINTENTOS} intentos seguidos", str(cm.exception))
+
+    def test_put_parte_toma_el_308_como_respuesta(self):
+        import urllib.error
+        def llamar(*a, **k):
+            raise urllib.error.HTTPError("u", 308, "Resume Incomplete", {"Range": "bytes=0-99"}, None)
+        with mock.patch.object(subir, "llamar", llamar):
+            status, cab, _ = subir.put_parte("u", b"x", {})
+        self.assertEqual((status, subir.siguiente_byte(cab)), (308, 100))
+        self.assertEqual(subir.siguiente_byte({}), 0)
+
+    def test_la_parte_es_multiplo_de_256_kib(self):
+        self.assertEqual(subir.PARTE % (256 * 1024), 0)
+
+
+class TestSubirPorPartesEnMain(TestSubirMedio):
+    """subir.py main with parts of 4 KB: the 12 KB fake video goes in four PUTs with Content-Range and lands as one video."""
+
+    def llamar(self, metodo, url, data=None, headers=None):
+        import urllib.error
+        if metodo == "PUT" and (headers or {}).get("Content-Range"):
+            self.llamadas.append((metodo, url, (headers or {}).get("Content-Range")))
+            fin, tam = (int(x) for x in headers["Content-Range"].split()[1].split("-")[1].split("/"))
+            if fin + 1 < tam:
+                raise urllib.error.HTTPError(url, 308, "Resume Incomplete", {"Range": f"bytes=0-{fin}"}, None)
+            return 200, {}, {"id": "abcdefghijk"}
+        return super().llamar(metodo, url, data, headers)
+
+    def test_sube_por_partes_y_anota_el_video(self):
+        with mock.patch.object(subir, "PARTE", 4096), contextlib.redirect_stderr(io.StringIO()):
+            self.correr()
+        rangos = [c[2] for c in self.llamadas if c[0] == "PUT"]
+        self.assertEqual(rangos, ["bytes 0-4095/12000", "bytes 4096-8191/12000", "bytes 8192-11999/12000"])
+        self.assertEqual(registro.leer(self.csv)[0]["url_short"], "https://www.youtube.com/watch?v=abcdefghijk")
+
+    def test_el_video_cambia_despues_de_la_compuerta_y_no_sube(self):
+        real = subir.subir_por_partes
+        def cambia(destino, ruta, tam, sha, **kw):
+            with open(ruta, "r+b") as fh:  # after the gate read it, before the upload reads it
+                fh.write(b"Z")
+            return real(destino, ruta, tam, sha, **kw)
+        with mock.patch.object(subir, "PARTE", 4096), mock.patch.object(subir, "subir_por_partes", cambia), \
+                self.assertRaises(SystemExit) as cm, contextlib.redirect_stderr(io.StringIO()):
+            self.correr()
+        self.assertIn("NO SE SUBIÓ", str(cm.exception))
+        self.assertNotIn("bytes 8192-11999/12000", [c[2] for c in self.llamadas if c[0] == "PUT"])
+        self.assertEqual(registro.leer(self.csv)[0]["url_short"], "")
+
+
+if __name__ == "__main__":
+    unittest.main()
