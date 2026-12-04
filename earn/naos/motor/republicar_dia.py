@@ -45,6 +45,7 @@ PY = sys.executable or "python3"
 # N's words and their times (n-words, 4-dic-2026). The repub row of the decisions page DB is 12:34:59Z; the veto answer 13:05:56Z.
 REPUB_UTC = "2026-12-04T12:34:59Z"
 VETO_UTC = "2026-12-04T13:05:56Z"
+PRIV_UTC = "2026-12-04T13:26:27Z"  # N on the 14 private pieces: "Súbelos de nuevo"
 CITA_REPUB = ("N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. "
               "Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"")
 CITA_VETO = "N, 4-dic-2026 13:05Z, decisions page, veto: \"Que entren también\""  # aprobar.VETADA_ENTRA opens vetada
@@ -109,11 +110,16 @@ def salto(r):
     return ""
 
 
+def sin_copia_viva(r):
+    """No live copy on YouTube: never uploaded, gone, or left private (a private copy is not seen, so the piece goes up again)."""
+    return r.get("youtube_live") in ("", "none", "private")
+
+
 def plataformas(r, ig_hasta=IG_HASTA):
     """[(slug, plataformas, slot, aviso)] for the row. YouTube and Instagram of one piece share a slug when the CSV says so;
     else each goes as its own piece. An Instagram slot after ig_hasta is dropped with a warning (YouTube still goes)."""
     tope = utc(ig_hasta)
-    yt = r.get("needs_youtube") == "yes" and r.get("youtube_route") == "upload" and r.get("youtube_live") in ("", "none")
+    yt = r.get("needs_youtube") == "yes" and r.get("youtube_route") == "upload" and sin_copia_viva(r)
     ig = r.get("needs_instagram") == "yes"
     avisos = []
     if r.get("needs_youtube") == "yes" and not yt:
@@ -168,9 +174,16 @@ def hecho(slug, plataforma, e, publicados=None, refs=frozenset(), workflows=WORK
     return ""
 
 
+def decidido_de(r, vetada):
+    """N's time for the mesa row: the veto words, the private pieces' words, or the republish words."""
+    if vetada:
+        return VETO_UTC
+    return PRIV_UTC if r.get("youtube_live") == "private" else REPUB_UTC
+
+
 def retirado(slug, r, publicados=None):
     """--retirado when an old Short of the piece was uploaded and is gone (the CSV's live check says none)."""
-    return r.get("youtube_live") in ("", "none") and any(f.get("url_short") for f in filas_de(slug, publicados))
+    return sin_copia_viva(r) and any(f.get("url_short") for f in filas_de(slug, publicados))
 
 
 def cita_de(r, vetada):
@@ -396,7 +409,7 @@ def una(slug, donde, slot, r, a, refs, informe):
         if a.seco:
             print(f"    would set pieza.json sale_utc {slot}; preparar --reabrir{' --retirado' if '--retirado' in ret else ''}"
                   f"{' --cita <veto words>' if vetada else ''}; mesa --decidido-utc "
-                  f"{VETO_UTC if vetada else REPUB_UTC} --cita <mesa_cita + N's repub words + Dale{' + veto' if vetada else ''}>")
+                  f"{decidido_de(r, vetada)} --cita <mesa_cita + N's repub words + Dale{' + veto' if vetada else ''}>")
             rc, sal = correr([PY, PUBLICAR, *publicar_args(slug, pendientes, a)], eco=False)
             checks = [x.strip() for x in sal.splitlines() if x.strip().startswith("NO ")]
             return (f"seco {slug}: {'+'.join(pendientes)} {slot}{' --retirado' if '--retirado' in ret else ''}; publicar dry before the mesa row: "
@@ -413,7 +426,7 @@ def una(slug, donde, slot, r, a, refs, informe):
         if e.get("sale_utc") != slot:
             raise Alto(f"{slug} is por-aprobar for {e.get('sale_utc')}, not the slot {slot}: fix by hand")
         mesa = [PY, APROBAR, "mesa", slug, "--decision", "aprobar", "--version", str(e["version"]), "--hash", e["hash_contenido"],
-                "--decidido-utc", VETO_UTC if vetada else REPUB_UTC, "--cita", cita_de(r, vetada)]
+                "--decidido-utc", decidido_de(r, vetada), "--cita", cita_de(r, vetada)]
         for extra in (["--seco"], []):
             rc, sal = correr(mesa + extra)
             if rc:

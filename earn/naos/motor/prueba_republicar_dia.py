@@ -73,6 +73,14 @@ class TestPlataformas(unittest.TestCase):
         self.assertEqual(p, [("x", ["youtube"], "2026-12-06T14:00:00Z")])
 
 
+    def test_privado_sube_de_nuevo(self):
+        p, _ = rd.plataformas(fila(youtube_live="private", needs_youtube="yes"))
+        self.assertIn("youtube", p[0][1])
+        self.assertEqual(rd.decidido_de(fila(youtube_live="private"), False), rd.PRIV_UTC)
+        self.assertEqual(rd.decidido_de(fila(youtube_live="private"), True), rd.VETO_UTC)
+        self.assertEqual(rd.decidido_de(fila(), False), rd.REPUB_UTC)
+
+
 class TestCita(unittest.TestCase):
     def test_cita(self):
         c = rd.cita_de(fila(), False)
