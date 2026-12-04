@@ -34,6 +34,8 @@ en motor/instagram/publicados.csv (contrato en registro.py) y ig.py y subir.py s
   python3 aprobar.py agente <nombre> [--veto <slug>... --cita "<palabras de N>"] [--sin-git]
                                                  el agente aprueba su tanda (idempotente), o pasa un veto de N de la mesa
   python3 aprobar.py preparar <slug> [--seco]       org v3: estado.json por-aprobar (versión y huellas) desde pieza.json, sin issue
+  python3 aprobar.py preparar <slug> --reabrir [--retirado] [--seco]
+                                                 una pieza aprobado sin fila de la mesa vigente: vence sus filas y queda v+1 por-aprobar
   python3 aprobar.py mesa <slug> --decision aprobar|aprobar_con_nota --version <n> --hash <hash_contenido> --decidido-utc <ISO UTC>
                          --cita "<palabras de N>" [--seco] [--sin-git]
                                                  N aprobó esa pieza en el artefacto de la mesa: la mesa lo registra con SU firma
@@ -2934,12 +2936,39 @@ def aprobar_mesa(slug, decision, hash_contenido, cita, decidido_utc, version, co
 # Org v3 retired the issue as the approval surface: N approves in conversation and `mesa` records it. `mesa` needs estado.json
 # in por-aprobar with the version and the per-channel hashes; `preparar` writes exactly that from pieza.json, and opens nothing.
 
-def preparar(slug, cola=None, seco=False):
+def motivo_no_reabrir(slug, e, retirado=False, filas=None):
+    """'' when an `aprobado` piece may be reopened (preparar --reabrir); else why not. Reopening is for pieces approved by
+    the retired issue route (whose rows the line refuses) or whose mesa approval already expired, so they can take a new
+    version and N's row via mesa (N, 4-dic-2026: "Everything that's built", the republishing). It never overrides a mesa
+    approval still in force, and a piece with a Short already uploaded needs --retirado (that upload was deleted or made
+    private in Studio), as `version` does."""
+    if (e or {}).get("estado") != "aprobado":
+        return f"--reabrir only takes a piece in aprobado (this one is {(e or {}).get('estado') or 'without estado.json'})"
+    filas = registro.leer() if filas is None else filas
+    ahora = registro.a_utc(registro.ahora())
+    vivas = [r for r in filas if r["slug"] == slug and r["version"] == str(e["version"]) and r["vence_utc"] > ahora and registro.es_mesa(r)]
+    if vivas:
+        return (f"N's mesa approval of v{e['version']} is still in force (until {vivas[0]['vence_utc']}): publish it with the line or "
+                "retire it (aprobar.py retirar) first")
+    subidos = [u for r in filas if r["slug"] == slug and (r.get("url_short") or "").strip() for u in [r["url_short"]]]
+    if subidos and not retirado:
+        return (f"a Short of this piece is already uploaded ({' '.join(sorted(set(subidos)))}); if it was deleted or made private in "
+                "Studio, repeat with --retirado")
+    return ""
+
+
+def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False):
     """Writes estado.json in por-aprobar (version, hash_contenido, per-channel hashes) from pieza.json, with no issue and no
-    network. Refuses a piece that is approved or going out, or one that still has open Fix revisions. Returns the state."""
+    network. Refuses a piece that is approved or going out, or one that still has open Fix revisions. Returns the state.
+    reabrir (4-dic-2026): an `aprobado` piece whose approval is not a mesa row in force (motivo_no_reabrir) expires its old
+    rows and takes version + 1 in por-aprobar, even with the same hash, so N's new mesa row is for a new version."""
     p = cargar(slug, cola)
     previo = leer_estado(slug, cola)
-    if previo and previo.get("estado") in ("aprobado", "subiendo"):
+    if reabrir:
+        razon = motivo_no_reabrir(slug, previo, retirado)
+        if razon:
+            sys.exit(f"NO SE REABRE {slug}: {razon}. Nada se escribió.")
+    elif previo and previo.get("estado") in ("aprobado", "subiendo"):
         sys.exit(f"NO SE PREPARA {slug}: ya está {previo['estado']} (v{previo.get('version')}). Nada se escribió.")
     if previo and previo.get("estado") == "por-aprobar" and previo.get("issue"):
         sys.exit(f"NO SE PREPARA {slug}: tiene el issue #{previo['issue']} abierto (camino viejo); usar `version`. Nada se escribió.")
@@ -2962,10 +2991,20 @@ def preparar(slug, cola=None, seco=False):
          "datos_utc": datos_utc_de(p, cola, h["contenido"]), "hash_contenido": h["contenido"],
          "hashes": {k: v for k, v in h.items() if k != "contenido"}, "canales": p["canales"], "fix": False,
          "aprobador": "N", "sin_cifras": bool(p["sin_cifras"]), "datos_max_h": datos_max_h(p), "preparado": "sin-issue"}
+    if reabrir:
+        e["reabierto"] = {"utc": registro.a_utc(registro.ahora()), "de_version": previo["version"], "de_estado": previo["estado"],
+                          "de_hash": previo.get("hash_contenido"), "retirado": bool(retirado)}
     if seco:
         print(f"escribiría {slug} v{version} por-aprobar ({'+'.join(p['canales'])}), sale {p['sale_utc']}, "
-              f"hash_contenido {h['contenido']} [--seco: no se escribió nada]")
+              f"hash_contenido {h['contenido']}{' (reabre v' + str(previo['version']) + ', vence sus filas)' if reabrir else ''} "
+              "[--seco: no se escribió nada]")
         return e
+    if reabrir:  # the old rows of that version stop being valid now, as anular_pieza does
+        filas, ahora = registro.leer(), registro.a_utc(registro.ahora())
+        for r in filas:
+            if r["slug"] == slug and r["version"] == str(previo["version"]) and r["vence_utc"] > ahora:
+                r["vence_utc"] = ahora
+        registro.escribir(filas)
     guardar_estado(e, cola)
     print(f"{slug} v{version} por-aprobar ({'+'.join(p['canales'])}), sale {p['sale_utc']}, hash_contenido {h['contenido']}\n"
           f"Sigue: aprobar.py mesa {slug} --decision aprobar --version {version} --hash {h['contenido']} "
@@ -3024,6 +3063,9 @@ def main():
     pp = sub.add_parser("preparar", help="org v3: deja la pieza por-aprobar (estado.json con versión y huellas) sin abrir issue")
     pp.add_argument("slug")
     pp.add_argument("--seco", action="store_true", help="solo dice qué escribiría")
+    pp.add_argument("--reabrir", action="store_true", help="una pieza aprobado por el camino viejo (o con la aprobación de la mesa ya vencida): "
+                    "vence sus filas y pasa a versión nueva por-aprobar, para la fila de N en la mesa")
+    pp.add_argument("--retirado", action="store_true", help="con --reabrir: el Short subido antes ya se borró o quedó privado en Studio")
     ms = sub.add_parser("mesa", help="N aprobó la pieza en la mesa: se registra con la firma de la mesa (via mesa), con sus palabras literales")
     ms.add_argument("slug")
     ms.add_argument("--decision", required=True, help="la decisión de N en el artefacto: aprobar o aprobar_con_nota")
@@ -3086,7 +3128,7 @@ def main():
         mover_fecha(a.slug, a.a, a.seco, cola)
         return
     if a.orden == "preparar":  # sin GitHub ni git: Lauren hace commit y push de la carpeta (con su LFS) a mano
-        preparar(a.slug, cola, a.seco)
+        preparar(a.slug, cola, a.seco, reabrir=a.reabrir, retirado=a.retirado)
         return
     if a.orden == "mesa":  # sin GitHub: ni token ni comentarios; el libro de la compuerta es publicados.csv
         con_git_mesa = not (a.seco or cola or a.sin_git or os.environ.get("NAOS_SIN_GIT") == "1")
