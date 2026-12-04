@@ -3631,5 +3631,91 @@ class TestPreparar(Base):
         self.assertIsNone(aprobar.leer_estado("otra", self.cola))
 
 
+class TestPrepararReabrir(Base):
+    """preparar --reabrir (4-dic-2026, the republishing: N "Everything that's built"): an `aprobado` piece without a mesa row in
+    force takes v+1 por-aprobar, its old rows expire, and mesa can register N's new row. A live mesa approval is never overridden."""
+
+    def setUp(self):
+        super().setUp()
+        self.dec = os.path.join(self.tmp.name, "decisiones-sistema.csv")
+        open(self.dec, "w", encoding="utf-8").write(DEC_CAB)
+        p = mock.patch.object(registro, "DECISIONES", self.dec)
+        p.start()
+        self.addCleanup(p.stop)
+        pieza_falsa(self.cola)
+        self.e = aprobar.preparar("cierre", self.cola)
+        self.decidido = registro.a_utc(registro.ahora() - dt.timedelta(minutes=1))
+        aprobar.aprobar_mesa("cierre", "aprobar", self.e["hash_contenido"], "Sale", self.decidido, 1, self.cola)
+
+    def filas(self):
+        return [r for r in registro.leer(self.csv) if r["slug"] == "cierre"]
+
+    def cambiar_filas(self, **kw):
+        filas = registro.leer(self.csv)
+        for r in filas:
+            if r["slug"] == "cierre":
+                r.update(kw)
+        registro.escribir(filas, self.csv)
+
+    def como_camino_viejo(self):
+        self.cambiar_filas(aprobado_por="hardlypythonnmr", via="reaccion", cita="👍 de N en el issue")
+
+    def test_sin_reabrir_sigue_negandose(self):
+        self.como_camino_viejo()
+        with self.assertRaises(SystemExit) as cm:
+            aprobar.preparar("cierre", self.cola)
+        self.assertIn("NO SE PREPARA", str(cm.exception.code))
+
+    def test_no_pisa_una_aprobacion_de_la_mesa_vigente(self):
+        antes = open(self.csv, "rb").read()
+        with self.assertRaises(SystemExit) as cm:
+            aprobar.preparar("cierre", self.cola, reabrir=True)
+        self.assertIn("NO SE REABRE", str(cm.exception.code))
+        self.assertIn("still in force", str(cm.exception.code))
+        self.assertEqual(open(self.csv, "rb").read(), antes)
+        self.assertEqual(aprobar.leer_estado("cierre", self.cola)["estado"], "aprobado")
+
+    def test_seco_no_escribe(self):
+        self.como_camino_viejo()
+        antes = (open(self.csv, "rb").read(), open(os.path.join(self.cola, "cierre", "estado.json"), "rb").read())
+        e = aprobar.preparar("cierre", self.cola, seco=True, reabrir=True)
+        self.assertEqual(e["version"], 2)
+        self.assertEqual((open(self.csv, "rb").read(), open(os.path.join(self.cola, "cierre", "estado.json"), "rb").read()), antes)
+
+    def test_camino_viejo_reabre_v2_misma_huella_y_la_mesa_la_aprueba(self):
+        self.como_camino_viejo()
+        e = aprobar.preparar("cierre", self.cola, reabrir=True)
+        self.assertEqual((e["estado"], e["version"], e["hash_contenido"]), ("por-aprobar", 2, self.e["hash_contenido"]))
+        self.assertEqual(e["reabierto"]["de_version"], 1)
+        ahora = registro.a_utc(registro.ahora())
+        self.assertTrue(all(r["vence_utc"] <= ahora for r in self.filas()))
+        aprobar.aprobar_mesa("cierre", "aprobar", e["hash_contenido"], "Sale otra vez", self.decidido, 2, self.cola)
+        p = aprobar.cargar("cierre", self.cola)
+        ok, r = registro.verificar("cierre", "reel", aprobar.huellas(p, self.cola)["reel"], ruta=self.csv)
+        self.assertTrue(ok, r)
+        self.assertEqual(r["version"], "2")
+        self.assertTrue(registro.es_mesa(r))
+
+    def test_mesa_vencida_se_reabre(self):
+        self.cambiar_filas(vence_utc=registro.a_utc(registro.ahora() - dt.timedelta(hours=1)))
+        self.assertEqual(aprobar.preparar("cierre", self.cola, reabrir=True)["version"], 2)
+
+    def test_short_ya_subido_pide_retirado(self):
+        self.como_camino_viejo()
+        self.cambiar_filas(url_short="https://www.youtube.com/shorts/AbCdEfGhIjK")
+        with self.assertRaises(SystemExit) as cm:
+            aprobar.preparar("cierre", self.cola, reabrir=True)
+        self.assertIn("--retirado", str(cm.exception.code))
+        e = aprobar.preparar("cierre", self.cola, reabrir=True, retirado=True)
+        self.assertEqual((e["version"], e["reabierto"]["retirado"]), (2, True))
+
+    def test_solo_reabre_aprobado(self):
+        pieza_falsa(self.cola, slug="otra")
+        aprobar.preparar("otra", self.cola)
+        with self.assertRaises(SystemExit) as cm:
+            aprobar.preparar("otra", self.cola, reabrir=True)
+        self.assertIn("only takes a piece in aprobado", str(cm.exception.code))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
