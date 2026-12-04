@@ -2,7 +2,7 @@
  "slug": "rituals-hanukkah-2026-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-04T22:00:00Z",
  "datos_utc": "",
  "hash_contenido": "c1c4dbcf817a5b3ae795d0a80c6897f73bb618acb26e7c1d8e9473be83f13609",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T00:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Approve, post today",
+  "decidido_utc": "2026-12-04T00:20:00Z",
+  "version": 1,
+  "hash_contenido": "c1c4dbcf817a5b3ae795d0a80c6897f73bb618acb26e7c1d8e9473be83f13609",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T00:20:00Z: Approve, post today",
+  "registrado_utc": "2026-12-04T00:32:57Z"
+ }
 }
