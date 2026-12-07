@@ -2,7 +2,7 @@
  "slug": "deviance-g12",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-16T18:00:00Z",
  "datos_utc": "",
  "hash_contenido": "577571eb7eaf301f788a397e6c6a9659752f71b114d5422a9c546ab57d782631",
@@ -18,5 +18,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T16:04:53Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "G12: \"Sale con la voz de stand-in\" (interactive, 7-dic-2026, recorded 16:04:53Z; option: his phrase \"what are you keeping strange?\" (26-nov) as the first line, with the voice it has)",
+  "decidido_utc": "2026-12-07T16:04:53Z",
+  "version": 1,
+  "hash_contenido": "577571eb7eaf301f788a397e6c6a9659752f71b114d5422a9c546ab57d782631",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T16:04:53Z: G12: \"Sale con la voz de stand-in\" (interactive, 7-dic-2026, recorded 16:04:53Z; option: his phrase \"what are you keeping strange?\" (26-nov) as the first line, with the voice it has)",
+  "registrado_utc": "2026-12-07T16:15:50Z"
+ }
 }
