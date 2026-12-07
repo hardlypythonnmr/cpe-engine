@@ -2,7 +2,7 @@
  "slug": "world-2027-01-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-30T16:05:00Z",
  "datos_utc": "",
  "hash_contenido": "e33989879774e598e622672fd7af12193f2fa19c8dbdb3e6278a75350f172f5e",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T18:17:12Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "wlook: \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; the January Short as shown there, Instagram Reel out 2026-12-30T16:05:00Z)",
+  "decidido_utc": "2026-12-07T18:17:12Z",
+  "version": 1,
+  "hash_contenido": "e33989879774e598e622672fd7af12193f2fa19c8dbdb3e6278a75350f172f5e",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T18:17:12Z: wlook: \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; the January Short as shown there, Instagram Reel out 2026-12-30T16:05:00Z)",
+  "registrado_utc": "2026-12-07T18:17:44Z"
+ }
 }
