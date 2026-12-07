@@ -2,7 +2,7 @@
  "slug": "almanac-story-s03-t2",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-15T13:20:00Z",
  "datos_utc": "",
  "hash_contenido": "81b94590dae3611f2671e6cd40b876f51e06f33e96c6621d0d9c60a7c6cf8c45",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T16:55:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "clips10: \"Stories, 2 a 3 al día desde el 14 (como propongo)\" (la planta, 7-dic-2026 16:54 to 16:55Z; clip S03-t2 as cut and shown there, out 2026-12-15T13:20:00Z); interactive ~17:45Z: \"Sí, escríbelas y programa las 4 (Recommended)\"",
+  "decidido_utc": "2026-12-07T16:55:00Z",
+  "version": 1,
+  "hash_contenido": "81b94590dae3611f2671e6cd40b876f51e06f33e96c6621d0d9c60a7c6cf8c45",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T16:55:00Z: clips10: \"Stories, 2 a 3 al día desde el 14 (como propongo)\" (la planta, 7-dic-2026 16:54 to 16:55Z; clip S03-t2 as cut and shown there, out 2026-12-15T13:20:00Z); interactive ~17:45Z: \"Sí, escríbelas y programa las 4 (Recommended)\"",
+  "registrado_utc": "2026-12-07T17:33:21Z"
+ }
 }
