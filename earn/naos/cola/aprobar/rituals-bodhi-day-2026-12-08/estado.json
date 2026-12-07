@@ -2,7 +2,7 @@
  "slug": "rituals-bodhi-day-2026-12-08",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-08T15:00:00Z",
  "datos_utc": "",
  "hash_contenido": "aa917dd9f0a2dadd2daae7e6d8403775a71d88ac3e44b877a190720ddfcf80f6",
@@ -18,5 +18,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T14:02:20Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "rit4v3: \"Me gustan, así\" (decisions page, 2026-12-07T14:02:20Z)",
+  "decidido_utc": "2026-12-07T14:02:20Z",
+  "version": 1,
+  "hash_contenido": "aa917dd9f0a2dadd2daae7e6d8403775a71d88ac3e44b877a190720ddfcf80f6",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T14:02:20Z: rit4v3: \"Me gustan, así\" (decisions page, 2026-12-07T14:02:20Z)",
+  "registrado_utc": "2026-12-07T14:30:52Z"
+ }
 }
