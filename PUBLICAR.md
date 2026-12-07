@@ -201,6 +201,16 @@ late and sometimes drops them. The session way does not depend on that:
 
 The session dispatches on N's word only, like every live run; the scheduled message is a reminder to Lauren, not a publisher.
 
+### 4c. The hourly check for missed crons (N, 7-dic-2026, la planta, cronh: "Sí")
+
+The one-off crons fired 6 to 8 hours late on 4 to 6 dic, after the 3-hour approval window (dtt-the-aux-cord-theirs was lost
+on 6-dic; dtt-i-dont-know-ill-find-out went out on 7-dic only by hand). `earn/naos/motor/revisar_crons.py` runs every
+hour: for each `publicar-una-vez-*.yml` whose time passed more than 15 minutes ago (and N's approved time too), with no
+instagram.com link for that version in `publicados.csv`, a valid mesa approval (`publicar.compuerta_real`), no Reel claim
+and no live `publicar.yml` run of that slug, it dispatches `publicar.yml` (`modo publicar`, `cuando now`, `seco false`).
+Once the link is in `publicados.csv` it runs `publicar.py --quitar-cron S`, commits and pushes. Expired ones are reported,
+never dispatched. Dry by default; `--de-verdad` acts. Tests: `prueba_revisar_crons.py`.
+
 ## 5. What N does by hand (no API)
 
 | What | Where |
