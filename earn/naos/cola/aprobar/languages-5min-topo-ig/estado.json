@@ -1,13 +1,13 @@
 {
  "slug": "languages-5min-topo-ig",
  "issue": null,
- "version": 1,
- "estado": "por-aprobar",
- "sale_utc": "2026-12-06T16:00:00Z",
+ "version": 2,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-07T16:00:00Z",
  "datos_utc": "",
- "hash_contenido": "c7702a07d4492a98839a0ee1f16d52f386f72595b65d435b87f67291e5967b27",
+ "hash_contenido": "cdf5f32cf8e3cf2af47f346d79e0d76c31c898d1a3eefeab637825a1ee01d1c3",
  "hashes": {
-  "reel": "41a29dddd842f21ed269e643c9039b9cb10f7d8086675e46c12e3cb29d45852b"
+  "reel": "30b5cd3ff54ba6e9ecab97bd38d3b36009e598ff9da5395e1958e54e8011743b"
  },
  "canales": [
   "reel"
@@ -18,14 +18,14 @@
  "datos_max_h": 12.0,
  "preparado": "sin-issue",
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-11-27T16:50:00Z",
+ "aprobado_evento_utc": "2026-12-07T14:42:53Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "love them, post them",
-  "decidido_utc": "2026-11-27T16:50:00Z",
-  "version": 1,
-  "hash_contenido": "c7702a07d4492a98839a0ee1f16d52f386f72595b65d435b87f67291e5967b27",
-  "leyenda": "aprobado por N en la mesa, 2026-11-27T16:50:00Z: love them, post them",
-  "registrado_utc": "2026-11-27T17:54:55Z"
+  "cita": "N, 7-dec-2026 14:42Z, decisions page (dk1), asked whether to make the 5-min topo and lapiz Reels 9:16 (16:9 centred on black), topo today and lapiz in its 8-dec 16:00Z slot: \"Sí, los dos en 9:16\"",
+  "decidido_utc": "2026-12-07T14:42:53Z",
+  "version": 2,
+  "hash_contenido": "cdf5f32cf8e3cf2af47f346d79e0d76c31c898d1a3eefeab637825a1ee01d1c3",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T14:42:53Z: N, 7-dec-2026 14:42Z, decisions page (dk1), asked whether to make the 5-min topo and lapiz Reels 9:16 (16:9 centred on black), topo today and lapiz in its 8-dec 16:00Z slot: \"Sí, los dos en 9:16\"",
+  "registrado_utc": "2026-12-07T15:06:20Z"
  }
 }

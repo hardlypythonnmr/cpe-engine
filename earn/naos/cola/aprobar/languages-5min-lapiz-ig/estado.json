@@ -1,13 +1,13 @@
 {
  "slug": "languages-5min-lapiz-ig",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "por-aprobar",
  "sale_utc": "2026-12-08T16:00:00Z",
  "datos_utc": "",
- "hash_contenido": "7d6880d0f0f31f7c7783b26bef456a78a9eb5e604898bbf7ab51ba666b6f36d7",
+ "hash_contenido": "52036351124b78da18f67edc009814196a7980e89ab686d732833b8bcb7b48ee",
  "hashes": {
-  "reel": "3fb64d6c7d1ff252e629829c1259cf492a88541e4e52a5c36795e3448ccd82aa"
+  "reel": "a53bd67f9f05afeb5e9855c287908c485100f4eb69d38e9da8b6bd2b5db8d141"
  },
  "canales": [
   "reel"
@@ -16,16 +16,5 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue",
- "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-11-27T16:50:00Z",
- "mesa": {
-  "decision": "aprobar",
-  "cita": "love them, post them",
-  "decidido_utc": "2026-11-27T16:50:00Z",
-  "version": 1,
-  "hash_contenido": "7d6880d0f0f31f7c7783b26bef456a78a9eb5e604898bbf7ab51ba666b6f36d7",
-  "leyenda": "aprobado por N en la mesa, 2026-11-27T16:50:00Z: love them, post them",
-  "registrado_utc": "2026-11-27T17:55:00Z"
- }
+ "preparado": "sin-issue"
 }
