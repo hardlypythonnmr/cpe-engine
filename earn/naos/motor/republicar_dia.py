@@ -338,6 +338,22 @@ def fijar_sale(slug, slot):
     return texto
 
 
+def restaurar_pieza(slug, texto):
+    with open(os.path.join(COLA, slug, "pieza.json"), "w", encoding="utf-8") as f:
+        f.write(texto)
+
+
+def preparar_en_slot(slug, slot, ret, seco):
+    """The dry preparar --reabrir, with pieza.json already on the new slot: preparar checks the release time in pieza.json,
+    so a piece whose old sale_utc has passed (the 14 private ones) was refused before the slot was ever set.
+    Returns (rc, output, the pieza.json text before). pieza.json goes back to that text on a refusal, and always in seco."""
+    previo = fijar_sale(slug, slot)
+    rc, sal = correr([PY, APROBAR, "preparar", slug, "--reabrir", *ret, "--seco"])
+    if rc or seco:
+        restaurar_pieza(slug, previo)
+    return rc, sal, previo
+
+
 def guardar_main(mensaje, slug):
     rama = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if rama != "main":
@@ -397,13 +413,14 @@ def una(slug, donde, slot, r, a, refs, informe):
             COPIADOS.clear()
             return f"seco {slug}: would copy the media, then preparar --reabrir{' --retirado' if '--retirado' in ret else ''} on the copy"
         ret += ["--cita", CITA_VETO] if vetada else []
-        rc, sal = correr([PY, APROBAR, "preparar", slug, "--reabrir", *ret, "--seco"])
-        if rc:  # nothing of the engine was written: this piece stops here, the day goes on
+        rc, sal, previo = preparar_en_slot(slug, slot, ret, a.seco)
+        if rc:  # nothing of the engine was written (pieza.json is back as it was): this piece stops here, the day goes on
             deshacer_copia()
             return f"refused {slug} (preparar --reabrir): {sal.strip().splitlines()[-1] if sal.strip() else rc}"
         nueva = (re.findall(r"hash_contenido ([0-9a-f]{64})", sal) or [""])[0]
         vieja = (leer_json(ruta_e) or {}).get("hash_contenido", "")
         if nueva and vieja and nueva != vieja:  # what goes out has to be what N approved
+            restaurar_pieza(slug, previo)
             deshacer_copia()
             return f"skip {slug}: its content hash today ({nueva[:12]}) is not the approved one ({vieja[:12]}): N sees it first"
         if a.seco:
@@ -414,11 +431,9 @@ def una(slug, donde, slot, r, a, refs, informe):
             checks = [x.strip() for x in sal.splitlines() if x.strip().startswith("NO ")]
             return (f"seco {slug}: {'+'.join(pendientes)} {slot}{' --retirado' if '--retirado' in ret else ''}; publicar dry before the mesa row: "
                     + ("; ".join(checks) if checks else "all checks ok"))
-        previo = fijar_sale(slug, slot)
         rc, sal = correr([PY, APROBAR, "preparar", slug, "--reabrir", *ret])
         if rc:
-            with open(os.path.join(COLA, slug, "pieza.json"), "w", encoding="utf-8") as f:
-                f.write(previo)
+            restaurar_pieza(slug, previo)
             deshacer_copia()
             raise Alto(f"preparar --reabrir refused {slug}: {sal.strip().splitlines()[-1] if sal.strip() else rc}")
         e = leer_json(ruta_e)
