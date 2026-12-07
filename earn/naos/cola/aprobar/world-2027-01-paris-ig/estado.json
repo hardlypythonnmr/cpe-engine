@@ -2,7 +2,7 @@
  "slug": "world-2027-01-paris-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2027-01-25T16:05:00Z",
  "datos_utc": "",
  "hash_contenido": "7c5648f106f2e01b510456639f3186b44aab86f1fe19dd6c9b5835dae31b8195",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T18:17:12Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "wlook: \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; clip Paris couture as shown there, Instagram Reel out 2027-01-25T16:05:00Z, the day the shows open)",
+  "decidido_utc": "2026-12-07T18:17:12Z",
+  "version": 1,
+  "hash_contenido": "7c5648f106f2e01b510456639f3186b44aab86f1fe19dd6c9b5835dae31b8195",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T18:17:12Z: wlook: \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; clip Paris couture as shown there, Instagram Reel out 2027-01-25T16:05:00Z, the day the shows open)",
+  "registrado_utc": "2026-12-07T18:18:08Z"
+ }
 }
