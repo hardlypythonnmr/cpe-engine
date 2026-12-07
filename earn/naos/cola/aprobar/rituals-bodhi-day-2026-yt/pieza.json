@@ -1,0 +1,66 @@
+{
+ "slug": "rituals-bodhi-day-2026-yt",
+ "titulo": "Bodhi Day, explained: the night under the tree, Rohatsu in Japan, and why others mark it in May",
+ "clave": "2026-12-08|rituals-bodhi-day-2026-yt",
+ "caption": "YouTube only (Short). No Instagram piece prepared.",
+ "descripcion": "Today, Tuesday 8 December, is Bodhi Day for many Buddhists, called Rohatsu in Japan: the awakening of the Buddha under the Bodhi tree. Bodh Gaya, the Zen retreat that ends in an all-night sit, why Japan keeps it on the eighth of December, and why Sri Lanka, Thailand and Myanmar mark it on Vesak in May.\n\nSources: Wikipedia, \"Bodhi Day\"; UNESCO World Heritage Centre, \"Mahabodhi Temple Complex at Bodh Gaya\", https://whc.unesco.org/en/list/1056/; Shinge Sherry Chayat Roshi, \"2024 Year-end Offering from Shinge Roshi\", Zen Studies Society, https://zenstudies.org/an-offering-from-shinge-roshi/; Red Cedar Zen Community, \"Buddha's Enlightenment: Night Sit, Morning Ceremony\", https://redcedarzen.org/event-2395344; sky times computed by NAOS with skyfield (JPL DE440s). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\n#BodhiDay #Rohatsu #NAOS",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on the sill of an arched stone window in a dark brick wall on a night with no moon; behind the roof stands a fig tree with heart-shaped leaves, and ROHATSU 8TH DAY, 12TH MONTH types on. The leaves move and their edges catch a soft light with BODHI TREE; a small clay oil lamp lights on the sill with BODH GAYA INDIA and UNESCO 2002. Seven nights pass as the sky eases to dusk and back with ZEN RETREAT 7 NIGHTS, and dawn comes up. A plain page on the wall turns from a ring of moons to a month grid with the eighth marked, 8 DEC MEIJI ERA and VESAK MAY. NEW MOON 8 DEC and MEDELLIN; in a close-up the cat meows softly by the lamp, then RITUALS, EXPLAINED and NAOS. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "rituals",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "57.417 s, 1080x1920, 24 fps, H.264 + AAC, -14.3 LUFS, -2.3 dBTP, 2.54 MB (numbers.json of bodhi-day-short)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3); revisar: limpio"
+  },
+  {
+   "que": "Voice QA",
+   "estado": "OK",
+   "nota": "whisper diff flags read by the workshop: digits for spoken numbers, scripted laugh tags, and names re-heard on a tight cut (check.md)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "maker's check.md and the independent checkpoint read CHECKPOINT-2026-12-04.md, its fixes applied before the voice (After the checkpoint, check.md)"
+  },
+  {
+   "que": "Open",
+   "estado": "AVISO",
+   "nota": "the UNESCO page (list 1056) answers 403 to our tools; someone with a browser confirms 2002 before release (check.md)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; code-drawn pixel art (RULES 5) whose window arch is digitized from Higgsfield still P16-b (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-08T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Bodhi Day",
+  "Rohatsu",
+  "Buddhism",
+  "Bodhi tree",
+  "Bodh Gaya",
+  "Zen",
+  "sesshin",
+  "Vesak",
+  "rituals explained",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "silencioso": false
+}

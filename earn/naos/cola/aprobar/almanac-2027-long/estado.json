@@ -2,7 +2,7 @@
  "slug": "almanac-2027-long",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-10T21:15:00Z",
  "datos_utc": "",
  "hash_contenido": "67fb8d6d96d5549a98462cf2e6a26a60b6ba045f70f4d6224d458c3d57f7d7c9",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T17:10:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "almanac long: \"Súbelo a YouTube como privado y agendado para salir este jueves\" (interactive, 7-dic-2026 ~17:10Z, of the rebuilt long 1:43:30, sha256 485d4dbc5b5c95a96f23fd478e59c49d3eedb2f073a22448cdf32915f7703dad; Thursday 10 Dec, hour 21:15Z set by the workshop between the day's other releases)",
+  "decidido_utc": "2026-12-07T17:10:00Z",
+  "version": 1,
+  "hash_contenido": "67fb8d6d96d5549a98462cf2e6a26a60b6ba045f70f4d6224d458c3d57f7d7c9",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T17:10:00Z: almanac long: \"Súbelo a YouTube como privado y agendado para salir este jueves\" (interactive, 7-dic-2026 ~17:10Z, of the rebuilt long 1:43:30, sha256 485d4dbc5b5c95a96f23fd478e59c49d3eedb2f073a22448cdf32915f7703dad; Thursday 10 Dec, hour 21:15Z set by the workshop between the day's other releases)",
+  "registrado_utc": "2026-12-07T17:24:15Z"
+ }
 }

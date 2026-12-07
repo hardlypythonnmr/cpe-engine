@@ -1,0 +1,73 @@
+{
+ "slug": "rituals-sabbath-medium-2026-yt",
+ "titulo": "The Sabbath, explained: why it starts at sundown, the 39 kinds of work, and the night it closes Hanukkah",
+ "clave": "2026-12-11|rituals-sabbath-medium-2026-yt",
+ "caption": "YouTube only (a medio in 16:9, no Short and no Reel). What goes out is the YouTube title and the description.",
+ "descripcion": "The Jewish Sabbath begins tonight, Friday 11 December, at sundown, and this year it falls on the eighth night of Hanukkah. Where the day of rest comes from, its two reasons in the Torah, why the day starts in the evening, the candles, the meal and the loaves, the 39 kinds of work and the rule that sets them aside to save a life, Havdalah, and how it closes Hanukkah. Times are for Medellín.\n\nChapters\n0:00 Friday at sundown\n0:10 To cease\n0:21 Remember and observe\n0:41 Evening, then morning\n0:49 Getting ready\n0:59 The candles\n1:13 The eighth night of Hanukkah\n1:21 The meal and the loaves\n1:50 Thirty-nine kinds of work\n2:09 To save a life\n2:21 Saturday\n2:35 Havdalah\n2:59 How people keep it\n\n\"Remember the sabbath day, to keep it holy.\" Exodus 20:8 (King James Version), https://www.sefaria.org/Exodus.20.8\n\"Keep the sabbath day to sanctify it, as the LORD thy God hath commanded thee.\" Deuteronomy 5:12 (King James Version), https://www.sefaria.org/Deuteronomy.5.12\n\"bake that which ye will bake to day, and seethe that ye will seethe\" Exodus 16:23 (King James Version), https://www.sefaria.org/Exodus.16.23\n\nTimes: Hebcal.com (CC BY 4.0). Sources: Genesis 1, 2 and 41; Exodus 16 and 20; Deuteronomy 4 and 5; Mishnah Shabbat 7:2 and Yoma 8:6; Babylonian Talmud, Shabbat 49b, 117b and 118a, Yoma 85b, Pesachim 103b; Shulchan Arukh, Orach Chayim 263, 274, 291, 293, 296, 298, 679; via Sefaria.org. My Jewish Learning, \"Shabbat 101\" and Claudia Roden, \"Challah\". Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\n#Sabbath #Shabbat #NAOS",
+ "sintetico": true,
+ "alt": "Pixel art, 16:9. A grey tabby cat sits in an arched stone window in a dark brick wall at dusk beside a brass Hanukkah lamp with eight candles placed; FRI 11 DEC 2026 SUNDOWN and SHABBAT type on and three stars come out over the roof. Seven lights cross the sky, the seventh stays, with TO CEASE GENESIS 2:2-3. Two blank stone tablets lean on the sill with REMEMBER EXODUS 20:8 and OBSERVE DEUT. 5:12; the camera tilts down to a street with a cart and a still bell on a post. Evening turns to morning with GENESIS 1:5; a pot steams while pale flakes fall past the window with EXODUS 16:23 KJV. A clock runs to 17:30, then the shamash lights all eight lights left to right and two Sabbath candles light after them, HANUKKAH NIGHT 8 FRI 11 DEC. A cup fills, two loaves are covered by a plain cloth, dew catches the light, three plates with TODAY TODAY TODAY. A counter runs to 39 KINDS OF WORK with small signs, a plain tent and 39 marks with SHABBAT 49b, a lamp hurries down the street and a door opens with YOMA 85b. Ears of grain rise, seven full and seven thin, with MIKETZ GENESIS 41. Three stars, a cup, a spice box and a braided two-wick candle: HAVDALAH SAT 12 DEC. A line of light crosses the window, far windows some lit some dark, HANUKKAH ENDS SAT 12 DEC, then RITUALS, EXPLAINED and NAOS. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "rituals",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "199.75 s, 1920x1080, 24 fps, H.264 + AAC, -16.1 LUFS, -1.7 dBTP, 7.92 MB (numbers.json of sabbath-medium)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3); revisar: 15 fallas"
+  },
+  {
+   "que": "Voice QA",
+   "estado": "AVISO",
+   "nota": "turn 3 'because you were slaves in Egypt' (0:32 to 0:35): whisper small and small.en hear 'you are slaves', medium.en hears 'were' (p 0.60). N listens; if it is 'are', a one-line re-voice of turn 3 (about 80 credits) and a new version. Other flags are digits and spellings (check.md)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "maker's check.md and the independent checkpoint read CHECKPOINT-2026-12-04.md, its fixes applied before the voice (After the checkpoint, check.md)"
+  },
+  {
+   "que": "Shot list change",
+   "estado": "OK",
+   "nota": "turn 6 sets out the Sabbath candles; they light in turn 7, after the eight Hanukkah lights, so the picture keeps the order the voice gives (build.py header)"
+  },
+  {
+   "que": "Translations",
+   "estado": "OK",
+   "nota": "Exodus 16:23 voiced in the King James Version (public domain); the checkpoint's open note: the three KJV lines link Sefaria, which serves other versions"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; code-drawn pixel art (RULES 5) whose window arch is digitized from Higgsfield still P16-b (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-11T22:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Sabbath",
+  "Shabbat",
+  "Havdalah",
+  "39 melachot",
+  "Hanukkah",
+  "Hanukkah 2026",
+  "Jewish rituals",
+  "Miketz",
+  "rituals explained",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "silencioso": false,
+ "formato": "medio",
+ "familia": "explicador"
+}

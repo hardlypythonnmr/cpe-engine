@@ -1,0 +1,65 @@
+{
+ "slug": "rituals-guadalupe-2026-yt",
+ "titulo": "Our Lady of Guadalupe, explained: Tepeyac, the roses in December, and the debate over the account",
+ "clave": "2026-12-12|rituals-guadalupe-2026-yt",
+ "caption": "YouTube only (Short). No Instagram piece prepared.",
+ "descripcion": "Today, Saturday 12 December, is the feast of Our Lady of Guadalupe. The account of December 1531 on the hill of Tepeyac as it is told, the roses and the cloak kept in the basilica in Mexico City, Juan Diego named a saint in 2002, and the historians who still question the account.\n\nSources: Wikipedia, \"Our Lady of Guadalupe\"; Wikipedia, \"Juan Diego\"; Joaquín García Icazbalceta, \"Carta acerca del origen de la imagen de Nuestra Señora de Guadalupe de México\" (1883), https://biblioteca-antologica.org/es/wp-content/uploads/2020/11/GARC%C3%8DA-ICAZBALCETA-Carta-acerca-del-origen-de-la-imagen-de-N.-S.-de-G.-YA.pdf. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\n#Guadalupe #Mexico #NAOS",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on the sill of an arched stone window in a dark brick wall at night; far off a domed basilica stands on a low rise and 12 DEC GUADALUPE and MEXICO CITY type on. Dawn comes up and a soft light rests on a hilltop with DEC 1531 and TEPEYAC; no figure is drawn. Frost spreads along the sill, red roses grow and open, and a plain folded cloak of rough cloth lies closed beside them with roses at its fold. The basilica's windows glow with SAINT 2002. A closed book and an inkwell take the cloak's place and a question mark of light fades over them, HISTORIANS ARGUE. In a close-up the cat meows at the roses, then RITUALS, EXPLAINED and NAOS. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "rituals",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "51.792 s, 1080x1920, 24 fps, H.264 + AAC, -14.2 LUFS, -2.5 dBTP, 1.93 MB (numbers.json of guadalupe-short)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3); revisar: limpio"
+  },
+  {
+   "que": "Voice QA",
+   "estado": "OK",
+   "nota": "whisper diff flags read by the workshop: digits for spoken numbers, scripted laugh tags, and names re-heard on a tight cut (check.md)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "maker's check.md and the independent checkpoint read CHECKPOINT-2026-12-04.md, its fixes applied before the voice (After the checkpoint, check.md)"
+  },
+  {
+   "que": "Picture rule",
+   "estado": "OK",
+   "nota": "the cloak is never shown open and no image of any kind is drawn on cloth or hill"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; code-drawn pixel art (RULES 5) whose window arch is digitized from Higgsfield still P16-b (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-12T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Our Lady of Guadalupe",
+  "Virgen de Guadalupe",
+  "12 December",
+  "Tepeyac",
+  "Juan Diego",
+  "Basilica of Guadalupe",
+  "Mexico",
+  "rituals explained",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "silencioso": false
+}

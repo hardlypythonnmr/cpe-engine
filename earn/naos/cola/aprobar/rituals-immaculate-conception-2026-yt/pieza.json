@@ -1,0 +1,60 @@
+{
+ "slug": "rituals-immaculate-conception-2026-yt",
+ "titulo": "The Immaculate Conception, explained: whose conception it is, 1854, and who disagrees",
+ "clave": "2026-12-08|rituals-immaculate-conception-2026-yt",
+ "caption": "YouTube only (Short). No Instagram piece prepared.",
+ "descripcion": "Today, Tuesday 8 December, is the feast of the Immaculate Conception, a public holiday in Colombia. It is about Mary's own conception, not the birth of Jesus: what Catholic teaching holds, when Pius IX defined it in 1854, and which churches disagree.\n\nSources: Pius IX, Ineffabilis Deus (8 Dec 1854); Wikipedia, \"Immaculate Conception\". Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\n#ImmaculateConception #Colombia #NAOS",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on the sill of an arched stone window in a dark brick wall in the morning, beside white lilies in a plain glass jar; a far bell tower stands on a hill under a pale blue sky and 8 DEC INMACULADA types on. One clear light rises in the sky and a pale haze drifts past it without covering it. The far bell swings with INEFFABILIS DEUS and 8 DEC 1854 PIUS IX. The camera tilts down to a row of burnt-down candles along the kerb with HOLIDAY COLOMBIA and THE NIGHT BEFORE: VELITAS. Two more far towers rise on two hills, a dome and a spire, their windows lit at different strengths. In a close-up the cat trills by the lilies, then RITUALS, EXPLAINED and NAOS. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "rituals",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "46.333 s, 1080x1920, 24 fps, H.264 + AAC, -14.2 LUFS, -2.4 dBTP, 1.8 MB (numbers.json of immaculate-conception-short)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3); revisar: limpio"
+  },
+  {
+   "que": "Voice QA",
+   "estado": "OK",
+   "nota": "whisper diff flags read by the workshop: digits for spoken numbers, scripted laugh tags, and names re-heard on a tight cut (check.md)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "maker's check.md and the independent checkpoint read CHECKPOINT-2026-12-04.md, its fixes applied before the voice (After the checkpoint, check.md)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; code-drawn pixel art (RULES 5) whose window arch is digitized from Higgsfield still P16-b (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-08T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Immaculate Conception",
+  "Inmaculada Concepción",
+  "8 December",
+  "Ineffabilis Deus",
+  "Pius IX",
+  "Catholic feast",
+  "Colombia holiday",
+  "rituals explained",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "silencioso": false
+}

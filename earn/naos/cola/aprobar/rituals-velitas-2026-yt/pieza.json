@@ -1,0 +1,71 @@
+{
+ "slug": "rituals-velitas-2026-yt",
+ "titulo": "Day of the Little Candles, explained: why Colombia lights candles on the night of 7 December",
+ "clave": "2026-12-07|rituals-velitas-2026-yt",
+ "caption": "YouTube only (Short). No Instagram piece prepared.",
+ "descripcion": "Tonight, Monday 7 December, Colombia lights the Day of the Little Candles: candles and paper lanterns on windowsills, balconies, sidewalks and streets, on the eve of the Immaculate Conception. Why the seventh, what it opens, the Festival de Velas y Faroles in Quimbaya, and how to keep the candles safe.\n\nSources: Wikipedia, \"Día de las velitas\" (Spanish); Wikipedia, \"Christmas in Colombia\"; Pius IX, Ineffabilis Deus (8 Dec 1854); Vanessa Sánchez, \"1.500 faroles se encenderán en Quimbaya, Quindío, este fin de semana\", Radio Nacional de Colombia, 7 Dec 2025, https://radionacional.co/noticias-colombia/festival-de-velas-y-faroles-2025-quimbaya-encendera-1500-faroles-este-fin-de; Andrés Sabogal, \"Un municipio del Eje Cafetero celebrará su reconocido Festival de Velas y Faroles este 7 y 8 de diciembre\", La Patria, 3 Dec 2026, https://www.lapatria.com/eje-cafetero/un-municipio-del-eje-cafetero-celebrara-su-reconocido-festival-de-velas-y-faroles-este; \"El terremoto no apagó su tradición: Quimbaya alista su tradicional Festival de Velas y Faroles, el más reconocido de la región\", Semana, 2 Dec 2026, https://www.semana.com/turismo/articulo/el-terremoto-no-apago-su-tradicion-quimbaya-alista-su-reconocido-festival-de-velas-y-faroles-el-mas-reconocido-de-la-region/202657/. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\n#Velitas #Colombia #NAOS",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on the sill of an arched stone window in a dark brick wall as dusk turns to night. Small candles in glasses light one by one on the sill, three plain paper lanterns glow on a line across the window, and the camera tilts down to a row of small candles along the kerb, then back up as VELITAS 7 DEC types on. A far bell tower on a hill catches light with 8 DEC INMACULADA and 1854 PIUS IX; a string of small lights wakes across the sky; one light on far hills opens into small lit blocks with QUIMBAYA, QUINDIO and FESTIVAL DE VELAS Y FAROLES. In a close-up the cat meows near a candle at a distance. The wall reads AWAY FROM CURTAINS AND PAPER and NEVER LEAVE THEM ALONE, then RITUALS, EXPLAINED and NAOS. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "rituals",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "47.5 s, 1080x1920, 24 fps, H.264 + AAC, -14.3 LUFS, -2.3 dBTP, 1.89 MB (numbers.json of velitas-short)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3); revisar: limpio"
+  },
+  {
+   "que": "Voice QA",
+   "estado": "OK",
+   "nota": "whisper diff flags read by the workshop: digits for spoken numbers, scripted laugh tags, and names re-heard on a tight cut (check.md)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "maker's check.md and the independent checkpoint read CHECKPOINT-2026-12-04.md, its fixes applied before the voice (After the checkpoint, check.md)"
+  },
+  {
+   "que": "Quimbaya 2026",
+   "estado": "OK",
+   "nota": "La Patria (3 Dec 2026) and Semana (2 Dec 2026): the Alcaldía confirmed the 2026 festival for 7 and 8 Dec; the neighbourhood contest itself is sourced to the 2025 Radio Nacional report (check.md)"
+  },
+  {
+   "que": "Safety line",
+   "estado": "OK",
+   "nota": "voice turn 5 and on screen: away from curtains and paper, never left alone"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; code-drawn pixel art (RULES 5) whose window arch is digitized from Higgsfield still P16-b (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-07T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Día de las velitas",
+  "Day of the Little Candles",
+  "Velitas",
+  "Colombia",
+  "Christmas in Colombia",
+  "Quimbaya",
+  "Festival de Velas y Faroles",
+  "Immaculate Conception",
+  "rituals explained",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "silencioso": false
+}
