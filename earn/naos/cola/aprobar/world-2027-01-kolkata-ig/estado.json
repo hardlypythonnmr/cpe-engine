@@ -2,7 +2,7 @@
  "slug": "world-2027-01-kolkata-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2027-01-22T15:05:00Z",
  "datos_utc": "",
  "hash_contenido": "b0f6dfec2b9a363d7938ee9d70d3a4f073f32a54f553f89ef946b8bc927759b0",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T18:17:12Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "wlook: \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; clip Kolkata Book Fair as shown there, Instagram Reel out 2027-01-22T15:05:00Z, the day it opens)",
+  "decidido_utc": "2026-12-07T18:17:12Z",
+  "version": 1,
+  "hash_contenido": "b0f6dfec2b9a363d7938ee9d70d3a4f073f32a54f553f89ef946b8bc927759b0",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T18:17:12Z: wlook: \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; clip Kolkata Book Fair as shown there, Instagram Reel out 2027-01-22T15:05:00Z, the day it opens)",
+  "registrado_utc": "2026-12-07T18:18:02Z"
+ }
 }
