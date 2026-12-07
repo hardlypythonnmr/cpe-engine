@@ -1,0 +1,57 @@
+{
+ "slug": "rituals-sabbath-medium-2026-12-11",
+ "titulo": "The Sabbath, explained: why it starts at sundown, the 39 kinds of work, and the night it closes Hanukkah",
+ "clave": "2026-12-11|rituals-sabbath-medium-2026-12-11",
+ "sintetico": true,
+ "alt": "Pixel art, 16:9. A grey tabby cat walks a street of white houses at dusk with the card FRI 11 DEC 2026, FROM SUNDOWN TO THREE STARS. A workshop with TO CEASE, a red desert canyon with TEN COMMANDMENTS and THE DAY STARTS IN THE EVENING, a stable with an ox and a donkey with DEUTERONOMY: OBSERVE, a kitchen with FRIDAY AFTERNOON, tents in a desert with THE MANNA, EXODUS 16 and THE LOAVES UNDER A CLOTH. A table with two candles, wine and two loaves under a cloth at sunset with CANDLES BEFORE SUNSET, KIDDUSH, OVER WINE, THREE MEALS and THE THIRD MEAL; a Hanukkah lamp with eight lights in a window with HANUKKAH, NIGHT 8. A wall of old tools with WHAT COUNTS AS WORK? and a counter to 39, a desert tent with WHY 39?, a lit doorway at night with ONE RULE ABOVE THEM ALL, a synagogue with SATURDAY MORNING. A braided candle, a spice tower and a cup with HAVDALAH: SEPARATION and THE LINES IT DRAWS, then HOW PEOPLE KEEP IT, HANUKKAH ENDS and RITUALS, EXPLAINED, NAOS. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "rituals",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "199.750 s, 1920x1080, 24 fps, H.264 + AAC, -16.1 LUFS, -1.7 dBTP, 13.17 MB (numbers.json of sabbath-medium-v3); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 5 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "sources and credits in the description (description.txt of the v3 folder); independent naos-verificador read of the v3 render still owed (rituals OPEN.md)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; code-drawn pixel art (RULES 5) digitized from Higgsfield stills (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-11T20:00:00Z",
+ "silencioso": false,
+ "descripcion": "Tonight, Friday 11 December 2026, the Jewish Sabbath begins at sundown, on the eighth night of Hanukkah. Why it starts in the evening, the two reasons the Torah gives, the 39 kinds of work, the three meals and Havdalah.\n\n\"Remember the sabbath day, to keep it holy.\" Exodus 20:8 (King James Version), https://www.sefaria.org/Exodus.20.8\n\"Keep the sabbath day to sanctify it, as the LORD thy God hath commanded thee.\" Deuteronomy 5:12 (King James Version), https://www.sefaria.org/Deuteronomy.5.12\n\"bake that which ye will bake to day, and seethe that ye will seethe\" Exodus 16:23 (King James Version), https://www.sefaria.org/Exodus.16.23\n\nTimes: Hebcal.com (CC BY 4.0). Sources: Genesis 1, 2 and 41; Exodus 16 and 20; Deuteronomy 4 and 5; Mishnah Shabbat 7:2 and Yoma 8:6; Babylonian Talmud, Shabbat 49b, 117b and 118a, Yoma 85b, Pesachim 103b; Shulchan Arukh, Orach Chayim 263, 274, 291, 293, 296, 298, 679; via Sefaria.org. My Jewish Learning, \"Shabbat 101\" and Claudia Roden, \"Challah\". Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\n#rituals #NAOS",
+ "tags_youtube": [
+  "Sabbath",
+  "Shabbat",
+  "Havdalah",
+  "39 melachot",
+  "Hanukkah",
+  "Hanukkah 2026",
+  "Jewish rituals",
+  "rituals explained",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "formato": "medio",
+ "familia": "explicador",
+ "pie": "",
+ "caption": "YouTube only (a medio in 16:9, no Short and no Reel). What goes out is the YouTube title and the description."
+}

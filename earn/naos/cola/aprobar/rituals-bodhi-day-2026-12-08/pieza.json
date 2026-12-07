@@ -1,0 +1,56 @@
+{
+ "slug": "rituals-bodhi-day-2026-12-08",
+ "titulo": "Bodhi Day, explained: the night under the tree, Rohatsu in Japan, and why others mark it in May",
+ "clave": "2026-12-08|rituals-bodhi-day-2026-12-08",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits under a great tree hung with a saffron cloth, with the card 8 DEC. A snowy Japanese temple veranda with JAPAN: ROHATSU, a fig tree at night with its roots below the ground, THE BODHI TREE, a map of India by a lamp with BODH GAYA, INDIA, the Mahabodhi temple with 2002 and WORLD HERITAGE SITE, a dark meditation hall with ZEN: SESSHIN, a room with a calendar and a wall clock with MEIJI JAPAN, 1873, a map of Sri Lanka, Thailand and Myanmar, a white stupa under a full moon with lanterns and VESAK, THE MAY, and the lights of a valley city with MEDELLIN 8 DEC. The cat sits on a tatami floor by an open screen, then RITUALS, EXPLAINED, NAOS. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "rituals",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "57.417 s, 1080x1920, 24 fps, H.264 + AAC, -14.3 LUFS, -2.3 dBTP, 3.98 MB (numbers.json of bodhi-day-short-v3); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 7 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "sources and credits in the description (description.txt of the v3 folder); independent naos-verificador read of the v3 render still owed (rituals OPEN.md)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; code-drawn pixel art (RULES 5) digitized from Higgsfield stills (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-08T15:00:00Z",
+ "silencioso": false,
+ "descripcion": "Today, 8 December, many Buddhists mark Bodhi Day, the awakening of the Buddha under the Bodhi tree. In Japan it is Rohatsu; in Sri Lanka, Thailand and Myanmar the awakening is marked on Vesak, in May.\n\nSources: Wikipedia, \"Bodhi Day\"; UNESCO World Heritage Centre, \"Mahabodhi Temple Complex at Bodh Gaya\", https://whc.unesco.org/en/list/1056/; Shinge Sherry Chayat Roshi, \"2024 Year-end Offering from Shinge Roshi\", Zen Studies Society, https://zenstudies.org/an-offering-from-shinge-roshi/; Red Cedar Zen Community, \"Buddha's Enlightenment: Night Sit, Morning Ceremony\", https://redcedarzen.org/event-2395344; sky times computed by NAOS with skyfield (JPL DE440s). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\n#Shorts #rituals #NAOS",
+ "tags_youtube": [
+  "Bodhi Day",
+  "Rohatsu",
+  "Buddha",
+  "Bodh Gaya",
+  "Bodhi tree",
+  "Zen",
+  "Vesak",
+  "rituals explained",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "Bodhi Day, explained: the night under the tree, Rohatsu in Japan, and why others mark it in May\n\nToday, 8 December, many Buddhists mark Bodhi Day, the awakening of the Buddha under the Bodhi tree. In Japan it is Rohatsu; in Sri Lanka, Thailand and Myanmar the awakening is marked on Vesak, in May.\n\nSources: Wikipedia, \"Bodhi Day\"; UNESCO World Heritage Centre, \"Mahabodhi Temple Complex at Bodh Gaya\", https://whc.unesco.org/en/list/1056/; Shinge Sherry Chayat Roshi, \"2024 Year-end Offering from Shinge Roshi\", Zen Studies Society, https://zenstudies.org/an-offering-from-shinge-roshi/; Red Cedar Zen Community, \"Buddha's Enlightenment: Night Sit, Morning Ceremony\", https://redcedarzen.org/event-2395344; sky times computed by NAOS with skyfield (JPL DE440s). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\nVoices are synthetic (ElevenLabs).\n\nMore from NAOS: link in bio.\n\n#bodhiday #rohatsu #buddhism #zen #pixelart #rituals"
+}

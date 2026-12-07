@@ -1,0 +1,22 @@
+{
+ "slug": "rituals-guadalupe-2026-12-12",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-12T17:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "b88647504ac9e1c0621e4ed47fb735292ed9403f97db6a26ed9ffe4de9df64a8",
+ "hashes": {
+  "short": "566ffadf656ba44e9ea8368b26dca4c5cc6b80e4e502838680a227ae426113d3",
+  "reel": "a4bb159c4ed38e2a77fd675b4c1ce6b874b553f87c2d4e3178ec892d53b8ac52"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}
