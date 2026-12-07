@@ -2,7 +2,7 @@
  "slug": "read-cordoba-x1-yt",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-30T23:30:00Z",
  "datos_utc": "",
  "hash_contenido": "c89a43bccd191bdbdca813f289287cd10f391709d573e27e51f606cb99c76b45",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T18:17:12Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "cord3: \"Sale así\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; Córdoba v3 as recorded, the three ear spots left as they are; extract, cut M4 09:39.38 to 13:14.83, out 2026-12-30T23:30:00Z per 4-dic \"Prográmalos para el 30\")",
+  "decidido_utc": "2026-12-07T18:17:12Z",
+  "version": 1,
+  "hash_contenido": "c89a43bccd191bdbdca813f289287cd10f391709d573e27e51f606cb99c76b45",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T18:17:12Z: cord3: \"Sale así\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; Córdoba v3 as recorded, the three ear spots left as they are; extract, cut M4 09:39.38 to 13:14.83, out 2026-12-30T23:30:00Z per 4-dic \"Prográmalos para el 30\")",
+  "registrado_utc": "2026-12-07T18:18:14Z"
+ }
 }
