@@ -2,7 +2,7 @@
  "slug": "rituals-sabbath-medium-2026-12-11",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-11T20:00:00Z",
  "datos_utc": "",
  "hash_contenido": "b3fbfafe58e856004b18297ff5493e57f98f341e825181e5fc37ed84d41be930",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T14:02:20Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "rit4v3: \"Me gustan, así\" (decisions page, 2026-12-07T14:02:20Z)",
+  "decidido_utc": "2026-12-07T14:02:20Z",
+  "version": 1,
+  "hash_contenido": "b3fbfafe58e856004b18297ff5493e57f98f341e825181e5fc37ed84d41be930",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T14:02:20Z: rit4v3: \"Me gustan, así\" (decisions page, 2026-12-07T14:02:20Z)",
+  "registrado_utc": "2026-12-07T14:31:06Z"
+ }
 }
