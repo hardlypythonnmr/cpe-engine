@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s07-t1",
+ "titulo": "Almanac Story S07-t1: So go one step at a time. This week favours the earth signs: Taurus, V",
+ "clave": "2026-12-28|almanac-story-s07-t1",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 7 s: a clip of the NAOS almanac Short S07-2026-12-25 with its own voice and small white captions: \"So go one step at a time. This week favours the earth signs: Taurus, Virgo and Capricorn.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "7.17 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S07-2026-12-25/S07-2026-12-25-v4.mp4 at 36.808 to 43.948 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S07-2026-12-25); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-28T16:50:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

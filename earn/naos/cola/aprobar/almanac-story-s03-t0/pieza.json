@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s03-t0",
+ "titulo": "Almanac Story S03-t0: Our reading of Western astrology. The Sun is in Sagittarius, the arche",
+ "clave": "2026-12-14|almanac-story-s03-t0",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 8 s: a clip of the NAOS almanac Short S03-2026-12-11 with its own voice and small white captions: \"Our reading of Western astrology. The Sun is in Sagittarius, the archer, read as a week for big questions.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "8.50 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S03-2026-12-11/S03-2026-12-11-v4-rooms.mp4 at 19.793 to 28.293 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S03-2026-12-11); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-14T13:20:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

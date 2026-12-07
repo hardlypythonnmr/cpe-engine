@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s05-t0",
+ "titulo": "Almanac Story S05-t0: Our reading of Western astrology. The solstice is the Sun entering Cap",
+ "clave": "2026-12-21|almanac-story-s05-t0",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 11 s: a clip of the NAOS almanac Short S05-2026-12-18 with its own voice and small white captions: \"Our reading of Western astrology. The solstice is the Sun entering Capricorn, read as the season for long goals. Pick one and start it that night.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "10.58 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S05-2026-12-18/S05-2026-12-18-v4.mp4 at 8.44 to 19.02 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S05-2026-12-18); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-21T13:20:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s04-t2",
+ "titulo": "Almanac Story S04-t2: Gemini, one to one: dates may slip. Test your memory: remember one bir",
+ "clave": "2026-12-17|almanac-story-s04-t2",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 8 s: a clip of the NAOS almanac Short S04-2026-12-13 with its own voice and small white captions: \"Gemini, one to one: dates may slip. Test your memory: remember one birthday without your phone.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "7.71 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S04-2026-12-13/S04-2026-12-13-v4.mp4 at 38.455 to 46.155 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S04-2026-12-13); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-17T13:20:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

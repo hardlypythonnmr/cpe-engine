@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s06-t3",
+ "titulo": "Almanac Story S06-t3: Libra, your work may be ready. Let it be seen: put a finished piece on",
+ "clave": "2026-12-23|almanac-story-s06-t3",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 6 s: a clip of the NAOS almanac Short S06-2026-12-20 with its own voice and small white captions: \"Libra, your work may be ready. Let it be seen: put a finished piece on show.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "5.79 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S06-2026-12-20/S06-2026-12-20-v4.mp4 at 44.905 to 50.685 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S06-2026-12-20); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-23T19:50:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

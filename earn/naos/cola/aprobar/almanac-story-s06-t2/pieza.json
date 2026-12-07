@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s06-t2",
+ "titulo": "Almanac Story S06-t2: Virgo, friends: you might miss one. Write a short note for a friend wh",
+ "clave": "2026-12-22|almanac-story-s06-t2",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 6 s: a clip of the NAOS almanac Short S06-2026-12-20 with its own voice and small white captions: \"Virgo, friends: you might miss one. Write a short note for a friend who's leaving.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "5.88 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S06-2026-12-20/S06-2026-12-20-v4.mp4 at 39.465 to 45.325 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S06-2026-12-20); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-22T19:50:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

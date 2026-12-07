@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s04-t3",
+ "titulo": "Almanac Story S04-t3: Cancer, routines: yours may feel stale. Borrow a better way: watch som",
+ "clave": "2026-12-17|almanac-story-s04-t3",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 7 s: a clip of the NAOS almanac Short S04-2026-12-13 with its own voice and small white captions: \"Cancer, routines: yours may feel stale. Borrow a better way: watch someone else do a chore.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "7.08 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S04-2026-12-13/S04-2026-12-13-v4.mp4 at 45.735 to 52.795 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S04-2026-12-13); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-17T19:50:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

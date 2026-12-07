@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s05-t1",
+ "titulo": "Almanac Story S05-t1: This week favours the water signs. Cancer, it's your full moon: you ma",
+ "clave": "2026-12-21|almanac-story-s05-t1",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 10 s: a clip of the NAOS almanac Short S05-2026-12-18 with its own voice and small white captions: \"This week favours the water signs. Cancer, it's your full moon: you may feel done. Mark it: finish the sketchbook page with your name on it.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "9.79 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S05-2026-12-18/S05-2026-12-18-v4.mp4 at 42.507 to 52.287 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S05-2026-12-18); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-21T19:50:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

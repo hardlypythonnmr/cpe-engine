@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s08-t3",
+ "titulo": "Almanac Story S08-t3: Pisces, friends: notice who you feel lighter around.",
+ "clave": "2026-12-30|almanac-story-s08-t3",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 4 s: a clip of the NAOS almanac Short S08-2026-12-27 with its own voice and small white captions: \"Pisces, friends: notice who you feel lighter around.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "4.46 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S08-2026-12-27/S08-2026-12-27-v4.mp4 at 47.533 to 51.953 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S08-2026-12-27); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-30T19:50:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}

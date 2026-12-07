@@ -1,0 +1,36 @@
+{
+ "slug": "almanac-story-s04-t1",
+ "titulo": "Almanac Story S04-t1: Taurus, letting go: you might want less. Empty one box and keep only w",
+ "clave": "2026-12-16|almanac-story-s04-t1",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 7 s: a clip of the NAOS almanac Short S04-2026-12-13 with its own voice and small white captions: \"Taurus, letting go: you might want less. Empty one box and keep only what fits in a shoebox.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "7.33 s, 1080x1920, h264 + aac; Instagram Story video 3 to 60 s, 9:16"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "cut from shorts/S04-2026-12-13/S04-2026-12-13-v4.mp4 at 31.575 to 38.875 s (shorts/clips-10s/cut_clips.py, clips.json), no new voice or picture; the Short is approved on the mesa (s38v4)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S04-2026-12-13); the clip adds no claim"
+  }
+ ],
+ "sale_utc": "2026-12-16T19:50:00Z",
+ "pie": "",
+ "archivo": "historia.mp4"
+}
