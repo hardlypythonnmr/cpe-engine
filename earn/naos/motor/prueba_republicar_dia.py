@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests of republicar_dia.py's pure parts (selection, skips, platforms, the cita, done detection). No network, no git."""
-import csv, os, sys, tempfile, unittest
+import csv, json, os, sys, tempfile, unittest
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -144,6 +144,53 @@ class TestPuntero(unittest.TestCase):
         os.makedirs(d)
         open(os.path.join(d, self.oid), "wb").write(self.bytes)
         self.assertEqual(rd.bytes_de_puntero(self.puntero, "x", "video.mp4"), os.path.join(d, self.oid))
+
+
+class TestPrepararEnSlot(unittest.TestCase):
+    """The dry preparar has to see the new slot: a private piece's old sale_utc has passed (stop-the-beep, 7-dic)."""
+    VIEJO, NUEVO = "2026-11-28T00:00:00Z", "2026-12-30T18:30:00Z"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.cola_antes, self.correr_antes = rd.COLA, rd.correr
+        rd.COLA = self.tmp.name
+        os.makedirs(os.path.join(rd.COLA, "x"))
+        self.ruta = os.path.join(rd.COLA, "x", "pieza.json")
+        with open(self.ruta, "w", encoding="utf-8") as f:
+            json.dump({"slug": "x", "sale_utc": self.VIEJO}, f)
+        self.texto = open(self.ruta, encoding="utf-8").read()
+        self.visto = []
+
+    def tearDown(self):
+        rd.COLA, rd.correr = self.cola_antes, self.correr_antes
+        self.tmp.cleanup()
+
+    def falso(self, rc):
+        def correr(argv, eco=True):  # like aprobar.py: refuses when the release time in pieza.json has passed
+            with open(self.ruta, encoding="utf-8") as f:
+                sale = json.load(f)["sale_utc"]
+            self.visto.append((argv[-1], sale))
+            return (rc, "Release time: The release time already passed") if sale == self.VIEJO or rc else (0, "ok")
+        return correr
+
+    def test_vivo_queda_en_el_slot(self):
+        rd.correr = self.falso(0)
+        rc, _, previo = rd.preparar_en_slot("x", self.NUEVO, [], seco=False)
+        self.assertEqual((rc, self.visto), (0, [("--seco", self.NUEVO)]))
+        self.assertEqual(json.load(open(self.ruta, encoding="utf-8"))["sale_utc"], self.NUEVO)
+        self.assertEqual(previo, self.texto)
+
+    def test_seco_no_deja_nada(self):
+        rd.correr = self.falso(0)
+        rc, _, _ = rd.preparar_en_slot("x", self.NUEVO, [], seco=True)
+        self.assertEqual((rc, self.visto), (0, [("--seco", self.NUEVO)]))
+        self.assertEqual(open(self.ruta, encoding="utf-8").read(), self.texto)
+
+    def test_rechazo_vuelve_como_estaba(self):
+        rd.correr = self.falso(2)
+        rc, _, _ = rd.preparar_en_slot("x", self.NUEVO, [], seco=False)
+        self.assertEqual(rc, 2)
+        self.assertEqual(open(self.ruta, encoding="utf-8").read(), self.texto)
 
 
 if __name__ == "__main__":
