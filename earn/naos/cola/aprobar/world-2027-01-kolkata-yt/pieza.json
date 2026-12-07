@@ -1,0 +1,62 @@
+{
+ "slug": "world-2027-01-kolkata-yt",
+ "titulo": "50th International Kolkata Book Fair, Kolkata: 22 January to 3 February 2027",
+ "clave": "2027-01-22|world-2027-01-kolkata-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (world-2027-01-kolkata-ig).",
+ "descripcion": "January 2027's big fairs, one a week, with Cella the cat.\n\n50th International Kolkata Book Fair, Kolkata: 22 January to 3 February 2027\n\nDates from the organiser's own page, read 7 December 2026:\nInternational Kolkata Book Fair: https://www.kolkatabookfair.net/\nDates can change; check the organiser's page before you travel.\n\n#KolkataBookFair",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 11 s: a clip of the NAOS world almanac January Short with its own voice and small white captions. Book stalls under red lanterns, the cat asleep on a pile of books; on screen: 50th International Kolkata Book Fair · 22 Jan to 3 Feb.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "world-almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "10.583 s, 1080x1920, 24 fps, H.264 + AAC, -16.2 LUFS, -3.0 dBTP (numbers-clip-kolkata.json); captions inside the safe area: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it writes numbers as digits and hears \"Selah\" for the cat; shown to N on la planta before his wlook \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (7-dic-2026 17:31Z); his ear is the check"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "naos-verificador, 7-dic-2026 (SCRIPT-ENERO.md, Checkpoint): dates, weekdays, the 50th edition, the Kolkata quote (attributed) and the CES name check out against the four organiser pages; the four pages archived with leer.py at 17:20 to 17:21Z (world-almanac-2027/sources/2026-12-07/) and re-read 7-dic ~18Z: every claim is in its archive (Kolkata dates in the page heading, kolkatabookfair.html); final frames carry no logos (contact sheets)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (Pam and Chris); Higgsfield stills N approved (wstills \"Así\") redrawn as pixel art in code; Cella's meows CC0; AI label On (D-636), no AI line in the copy (SCRIPT-ENERO.md, Copy)"
+  }
+ ],
+ "sale_utc": "2027-01-22T15:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Kolkata Book Fair",
+  "Boi Mela",
+  "Kolkata",
+  "January 2027",
+  "pixel art",
+  "NAOS"
+ ],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/world-almanac-2027/short-2027-01/short-2027-01-clip-kolkata.mp4",
+  "version": "v1",
+  "sha256_fuente": "78a021cc5068e62ce94934e84dc4b6fbd16ee9112aa8b4a980c60a2c672f153d",
+  "nota": "cut from the January take at caption edges (build.py), no extra voice; video.mp4 is this file remuxed with +faststart (ffmpeg -c copy)"
+ },
+ "subtitulos": "subtitulos.srt"
+}

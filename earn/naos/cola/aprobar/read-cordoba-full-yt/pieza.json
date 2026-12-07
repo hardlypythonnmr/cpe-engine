@@ -1,0 +1,73 @@
+{
+ "slug": "read-cordoba-full-yt",
+ "titulo": "Manifiesto Liminar, Córdoba 1918: \"La juventud ya no pide. Exige\" (lectura completa)",
+ "clave": "2026-12-30|read-cordoba-full-yt",
+ "caption": "YouTube only (a medio in 16:9, no Short and no Reel). What goes out is the YouTube title and the description.",
+ "descripcion": "El Manifiesto Liminar de la Reforma Universitaria (Córdoba, 21 de junio de 1918), leído completo, con las quince firmas.\n\nCapítulos\n0:00 Manifiesto Liminar, 21 de junio de 1918\n0:13 \"Acabamos de romper la última cadena\"\n0:47 \"La rebeldía estalla en Córdoba\"\n1:53 \"Nuestro régimen universitario\"\n2:49 \"Si no existe una vinculación espiritual\"\n3:45 \"Arrancar de raíz\"\n5:12 \"La juventud vive siempre en trance de heroísmo\"\n5:44 \"Ha llegado la hora\"\n7:25 \"El espectáculo que ofrecía la asamblea universitaria\"\n8:36 \"La sanción moral es nuestra\"\n9:11 \"Aún no existe rector\"\n9:39 \"La juventud universitaria de Córdoba afirma\"\n10:53 \"Creímos honradamente\"\n11:07 \"No podemos dejar librada nuestra suerte\"\n12:07 \"La juventud ya no pide. Exige\"\n12:27 A los compañeros de la América toda, y las firmas\n13:04 Créditos\n\n\"Manifiesto Liminar de la Reforma Universitaria\" (\"La Juventud argentina de Córdoba a los Hombres Libres de Sudamérica\"), Federación Universitaria de Córdoba, Córdoba, 21 de junio de 1918 (publicado en La Gaceta Universitaria nº 10, según la nota de Wikisource); redacción atribuida a Deodoro Roca (1890-1942). Texto leído: transcripción de Wikisource en español, https://es.wikisource.org/w/index.php?oldid=1555153 (revisión 1555153; autores en el historial: https://es.wikisource.org/w/index.php?title=Manifiesto_Liminar_de_la_Reforma_Universitaria&action=history ), licencia Creative Commons Atribución-CompartirIgual 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . Otras ediciones modernas difieren en algunas palabras. Una corrección de una letra al leer: \"el primer ciudadano\" (Wikisource: \"ciudadanos\").\nObra publicada en 1918, en dominio público en EE. UU.\nLeído por una voz sintética (ElevenLabs). Animación en pixel dibujada en código. No se dibuja a ninguna persona.\nLas acusaciones del texto son las de sus firmantes en 1918.\n\n#ReformaUniversitaria #ManifiestoLiminar #NAOS",
+ "sintetico": true,
+ "alt": "Pixel art, 16:9. A title card, then young cubs before an old university gate at dawn; the chain across the gate breaks; owls doze in high chairs; the cubs pull an old root out with a rope, choose their teachers by lantern, take the hall and sign the strike paw print by paw print; the rector's chair stands empty; the cubs throw the shutters open; a globe lights up over the continent; one paw print stamps each of the fifteen names. White captions on black follow the voice; a credits card closes it.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "formato": "medio",
+ "familia": "pelicula",
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "readings",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "794.83 s, 1920x1080, 24 fps, H.264 + AAC; long: -16.09 LUFS, -1.35 dBTP, 211 caption cues, text identical (final-render.json)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "no strobe in the shot list; checks-revisar.txt (revisar.py SALTO and DESTELLO, streamed, 24 fps): 0 flashes"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "checks-revisar.txt: 3 SALTO at 463.08, 481.04 and 499.00 s (the assembly perch hops, shot 11), 43 intentional; N saw v3 on la planta before cord3 \"Sale así\""
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "whisper small on tight cuts (VOICE.md v3): three spots for N's ear, \"Reclama a un gobierno\" (2:17), \"equivoca nunca en la elección\" (5:20), \"desconocérselo\" (12:23); N heard them on la planta and answered cord3 \"Sale así\" (7-dic-2026 17:31Z)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "Rights: SIGNERS.md (4-dic) leaves authorship open (Roca alone: free in Colombia and Argentina; with the 15 signers as co-authors: protected to 2041 in Colombia, 2031 in Argentina; US public domain). N was shown that exact question on 4-dic (\"Córdoba Manifiesto: public domain not settled\", Barros 1961) and wrote \"Just do it nobody will care\", then \"Prográmalos para el 30\". Text: CHECKPOINT.md (3-dic), Wikisource rev 1555153, CC BY-SA 4.0, credited"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice (mujer-co, eleven_v4, v3 takes plus three patches, 7,144 credits); pixel art drawn in code; no person depicted; credits card and description say the voice is synthetic"
+  }
+ ],
+ "sale_utc": "2026-12-30T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Manifiesto Liminar",
+  "Reforma Universitaria",
+  "Reforma Universitaria 1918",
+  "Córdoba",
+  "Deodoro Roca",
+  "1918",
+  "lectura",
+  "dominio público",
+  "pixel art",
+  "NAOS"
+ ],
+ "silencioso": false,
+ "subtitulos": "subtitulos.srt",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/readings/cordoba-manifiesto-liminar-1918/long.mp4",
+  "version": "v3",
+  "sha256_fuente": "a1d9cfed240dc68bca6c49268d5ad4ad91c1b08044ad7a5b6810dcb3c6075a4d",
+  "nota": "voice v3 (mujer-co, 41 marks, three patches); subtitulos.srt = captions.srt 211 cues; video.mp4 remuxed with +faststart (ffmpeg -c copy)"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "world-2027-01-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-30T16:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "121591d05bbd2f308741209e8eb2c250c5b88e4809e3ed25c5c2539c49159087",
+ "hashes": {
+  "short": "82323c0619692863518f41f5215e8760192e50aed520d6fca82a8bd4b6babaaf"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "world-2027-01-paris-ig",
+ "titulo": "Cella's January",
+ "clave": "2027-01-25|world-2027-01-paris-ig",
+ "caption": "Cella's January: the cutting table at the Paris haute couture shows for spring-summer 2027 (25 to 28 Jan).\nDates from the organiser's page, read 7 Dec 2026: fhcm.paris. Linked on the NAOS page in the bio.\n#HauteCouture #January2027\n\nMore from NAOS: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, about 11 s: a clip of the NAOS world almanac January Short with its own voice and small white captions. A Paris workshop at night, the cat on the cutting table among dress forms; on screen: Haute Couture SS 2027 · Paris · 25 to 28 Jan.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "world-almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "10.750 s, 1080x1920, 24 fps, H.264 + AAC, -16.0 LUFS, -2.3 dBTP (numbers-clip-paris.json); captions inside the safe area: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it hears \"Haut\" for haute and writes numbers as digits; shown to N on la planta before his wlook \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (7-dic-2026 17:31Z); his ear is the check"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "naos-verificador, 7-dic-2026 (SCRIPT-ENERO.md, Checkpoint): dates, weekdays, the 50th edition, the Kolkata quote (attributed) and the CES name check out against the four organiser pages; the four pages archived with leer.py at 17:20 to 17:21Z (world-almanac-2027/sources/2026-12-07/) and re-read 7-dic ~18Z: every claim is in its archive (Kolkata dates in the page heading, kolkatabookfair.html); final frames carry no logos (contact sheets)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (Pam and Chris); Higgsfield stills N approved (wstills \"Así\") redrawn as pixel art in code; Cella's meows CC0; AI label On (D-636), no AI line in the copy (SCRIPT-ENERO.md, Copy)"
+  }
+ ],
+ "sale_utc": "2027-01-25T16:05:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/world-almanac-2027/short-2027-01/short-2027-01-clip-paris.mp4",
+  "version": "v1",
+  "sha256_fuente": "15941d40962bb1dc9793c2997dcbab60a18e9c4e7f4a717257a1a48bae9dbc8d",
+  "nota": "cut from the January take at caption edges (build.py), no extra voice; video.mp4 is this file remuxed with +faststart (ffmpeg -c copy)"
+ }
+}

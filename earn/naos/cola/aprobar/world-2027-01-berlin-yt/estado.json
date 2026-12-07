@@ -1,0 +1,20 @@
+{
+ "slug": "world-2027-01-berlin-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2027-01-15T17:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "571d813dda11af20f3816294a082bd4deb352cab587834e9a8c0f13ff0711aac",
+ "hashes": {
+  "short": "d97b8cbb7335845bfaf1aad29d1239719bd0dfb66ff041533ee0da41452f6341"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}
