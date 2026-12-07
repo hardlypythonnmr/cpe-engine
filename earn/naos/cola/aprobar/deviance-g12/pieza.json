@@ -1,0 +1,61 @@
+{
+ "slug": "deviance-g12",
+ "titulo": "Weirdness Is a Choice | The Decline of Deviance",
+ "clave": "2026-12-16|deviance-g12",
+ "caption": "what are you keeping strange?\n\nWeirdness Is a Choice | The Decline of Deviance\n\nOn 'The Decline of Deviance' by Adam Mastroianni (Experimental History, 28 Oct 2025). The ideas and the quote are his. Link: https://www.experimental-history.com/p/the-decline-of-deviance . Every strategy, its videos, its summary told by Cella and its sources: the page linked in our bio.\nThe voice and the music are synthetic (ElevenLabs).\n\nMore from NAOS: link in bio.\n\n#declineofdeviance #adammastroianni",
+ "descripcion": "On 'The Decline of Deviance' by Adam Mastroianni (Experimental History, 28 Oct 2025). The ideas and the quote are his.\n\nSource link in this description, under Credits.\n\nCredits\nEssay: Adam Mastroianni, \"The Decline of Deviance\", Experimental History, 28 Oct 2025. https://www.experimental-history.com/p/the-decline-of-deviance\nThe voice and the music are synthetic (ElevenLabs).\n\n#DeclineOfDeviance #AdamMastroianni #WeirdnessIsAChoice",
+ "sintetico": true,
+ "alt": "A plain wall and an empty wooden chair at an oak table, in window light. Above the chair a bowling lane is drawn in black and red line with a red ball; the essay title is set in script on a cream card with its link; small drawings of a knee, a jar and a name badge turn grey; overhead, a ball rolls between two paper bumpers; the words weirdness is a choice sit in red low behind the chair. Captions follow the voice. The end card asks what are you keeping strange? over the credit to Adam Mastroianni, Experimental History.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "deviance",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "41.33 s, 1080x1920, 30 fps, H.264 + AAC 192k 48 kHz, -13.9 LUFS, LRA 6.7, -1.4 dBFS peak, 6.97 MB, faststart (g12_v4_release.mp4, sha256 d5e0e3f0...)"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 3 opposing transitions >= 0.10; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Release cut",
+   "estado": "OK",
+   "nota": "Lauren, 7-dic-2026: the v3 piece (ElevenLabs stand-in voice, mix sha256 92d52f78...) rendered again at 1080x1920 from scene/escena-release.html, which drops the two internal draft marks of v3 (the corner tag 'stand-in · N records this' and the end-card line 'proposal for N · his to keep or replace'). Picture, words, timing and sound otherwise the same as v3. The 1080 master of v3 was lost with big/ (gitignored)"
+  },
+  {
+   "que": "First line",
+   "estado": "OK",
+   "nota": "N, 7-dic-2026 interactive, G12: \"Sale con la voz de stand-in\" (option: his phrase \"what are you keeping strange?\", 26-nov, as the first line, with the voice it has). Cover text and the caption's first line"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "CHECKPOINT-r3 G12 claims 17 to 20 hold with the hedges in the voice (\"He thinks\"); claim 21 (N's slot) is the stand-in line, his 17-nov words, no advice. Title re-set in our own type, no page art"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice (stand-in, not N, not a clone) and ElevenLabs music bed; code-rendered picture; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-16T18:00:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [
+  "the decline of deviance",
+  "adam mastroianni",
+  "experimental history",
+  "weirdness",
+  "bowling bumpers"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "silencioso": false
+}

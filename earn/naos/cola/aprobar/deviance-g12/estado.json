@@ -1,0 +1,22 @@
+{
+ "slug": "deviance-g12",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-16T18:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "577571eb7eaf301f788a397e6c6a9659752f71b114d5422a9c546ab57d782631",
+ "hashes": {
+  "short": "c773e6b45153bc1268add98108ae3e852c35f731d2e8dfa49420fca35f8fbf3c",
+  "reel": "76ec1401b12ce52018bc111f0b6844440ed5a08e446b98d80c8ad1dc465b3aa1"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}
