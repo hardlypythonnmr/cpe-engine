@@ -2,7 +2,7 @@
  "slug": "rituals-velitas-2026-12-07",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-07T21:00:00Z",
  "datos_utc": "",
  "hash_contenido": "b4daf50b9fd0cd51f4bc382338e4ee8329b926ebb08f5416a099075966455ace",
@@ -18,5 +18,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T14:17:16Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "vel3: \"Me gusta, así\" (decisions page, 2026-12-07T14:17:16Z); chat 7-dic, to \"subir Velitas hoy\": \"si las tres ya\"",
+  "decidido_utc": "2026-12-07T14:17:16Z",
+  "version": 1,
+  "hash_contenido": "b4daf50b9fd0cd51f4bc382338e4ee8329b926ebb08f5416a099075966455ace",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T14:17:16Z: vel3: \"Me gusta, así\" (decisions page, 2026-12-07T14:17:16Z); chat 7-dic, to \"subir Velitas hoy\": \"si las tres ya\"",
+  "registrado_utc": "2026-12-07T14:26:59Z"
+ }
 }
