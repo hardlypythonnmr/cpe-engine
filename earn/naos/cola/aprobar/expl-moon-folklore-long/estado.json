@@ -2,7 +2,7 @@
  "slug": "expl-moon-folklore-long",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-22T23:00:00Z",
  "datos_utc": "",
  "hash_contenido": "512cfaa03612e3af479dea601db11539c9b3fe9417c4323a2ea7d43c7051976c",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-07T14:57:53Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "explainers: \"Así, long de luna el 22\" (interactive, 7-dic-2026, recorded 14:57Z; copy and schedule as in expl-copy.md)",
+  "decidido_utc": "2026-12-07T14:57:53Z",
+  "version": 1,
+  "hash_contenido": "512cfaa03612e3af479dea601db11539c9b3fe9417c4323a2ea7d43c7051976c",
+  "leyenda": "aprobado por N en la mesa, 2026-12-07T14:57:53Z: explainers: \"Así, long de luna el 22\" (interactive, 7-dic-2026, recorded 14:57Z; copy and schedule as in expl-copy.md)",
+  "registrado_utc": "2026-12-07T15:08:23Z"
+ }
 }
