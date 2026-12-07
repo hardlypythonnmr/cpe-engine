@@ -1,0 +1,58 @@
+{
+ "slug": "almanac-2027-long",
+ "titulo": "NAOS Almanac 2027: the whole year, week by week",
+ "clave": "2026-12-10|almanac-2027-long",
+ "sintetico": true,
+ "alt": "Pixel art, 16:9. Pam and Chris present every week of 2027 with Cella the cat: the Moon and planets over Medellín, eclipses, holy days and festivals, and the twelve signs, month by month for an hour and 43 minutes.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "video_externo": "/dev/shm/naos-long/almanac-2027-long.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "6210.688 s (1:43:30), 1920x1080 h264 + aac, 3,389,158,337 B, sha256 485d4dbc5b5c95a96f23fd478e59c49d3eedb2f073a22448cdf32915f7703dad (rebuilt 7-dic-2026; checks in n-system almanac-2027/long/almanac-2027-long.checks.md)"
+  },
+  {
+   "que": "Chapters",
+   "estado": "OK",
+   "nota": "the description's chapter lines equal almanac-2027-long.chapters.txt"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "sources and the Freesound CC0 credit in the description (n-system almanac-2027/long/upload/description.txt)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices, pixel art drawn in code from AI reference stills (RULES 5; D-636 label On)"
+  }
+ ],
+ "sale_utc": "2026-12-10T21:15:00Z",
+ "silencioso": false,
+ "descripcion": "Every week of 2027, from 1 January to 31 December: the Moon and the planets as they look from Medellín, the eclipses, the holy days and festivals of many traditions, and our reading of Western astrology for all twelve signs, with Cella the cat in every week. Presented by Pam and Chris.\n\nChapters\n00:00 Cold open and the year ahead\n01:32 January\n01:47 Week 1 · 1 to 10 January\n04:37 Week 2 · 11 to 17 January\n06:32 Week 3 · 18 to 24 January\n08:38 Week 4 · 25 to 31 January\n10:22 February\n10:38 Week 5 · 1 to 7 February\n12:44 Week 6 · 8 to 14 February\n14:56 Week 7 · 15 to 21 February\n17:10 Week 8 · 22 to 28 February\n18:42 March\n18:58 Week 9 · 1 to 7 March\n21:04 Week 10 · 8 to 14 March\n23:01 Week 11 · 15 to 21 March\n25:16 Week 12 · 22 to 28 March\n27:20 April\n27:32 Week 13 · 29 Mar to 4 Apr\n29:15 Week 14 · 5 to 11 April\n30:59 Week 15 · 12 to 18 April\n32:46 Week 16 · 19 to 25 April\n34:38 Week 17 · 26 Apr to 2 May\n36:19 May\n36:33 Week 18 · 3 to 9 May\n38:39 Week 19 · 10 to 16 May\n40:44 Week 20 · 17 to 23 May\n42:36 Week 21 · 24 to 30 May\n44:31 June\n44:44 Week 22 · 31 May to 6 Jun\n46:22 Week 23 · 7 to 13 June\n48:15 Week 24 · 14 to 20 June\n50:01 Week 25 · 21 to 27 June\n51:58 July\n52:13 Week 26 · 28 Jun to 4 Jul\n53:56 Week 27 · 5 to 11 July\n55:52 Week 28 · 12 to 18 July\n57:50 Week 29 · 19 to 25 July\n59:37 Week 30 · 26 Jul to 1 Aug\n1:01:17 August\n1:01:33 Week 31 · 2 to 8 August\n1:03:41 Week 32 · 9 to 15 August\n1:05:49 Week 33 · 16 to 22 August\n1:07:41 Week 34 · 23 to 29 August\n1:09:16 September\n1:09:30 Week 35 · 30 Aug to 5 Sep\n1:11:16 Week 36 · 6 to 12 September\n1:13:05 Week 37 · 13 to 19 September\n1:14:44 Week 38 · 20 to 26 September\n1:16:38 Week 39 · 27 Sep to 3 Oct\n1:18:30 October\n1:18:45 Week 40 · 4 to 10 October\n1:20:33 Week 41 · 11 to 17 October\n1:22:32 Week 42 · 18 to 24 October\n1:24:17 Week 43 · 25 to 31 October\n1:26:38 November\n1:26:52 Week 44 · 1 to 7 November\n1:28:29 Week 45 · 8 to 14 November\n1:30:10 Week 46 · 15 to 21 November\n1:31:56 Week 47 · 22 to 28 November\n1:33:57 December\n1:34:11 Week 48 · 29 Nov to 5 Dec\n1:35:45 Week 49 · 6 to 12 December\n1:37:33 Week 50 · 13 to 19 December\n1:39:27 Week 51 · 20 to 26 December\n1:41:52 Week 52 · 27 to 31 December\n\nHow to read it: times are Medellín time (UTC-5). Dates of festivals that follow a moon sighting can move by a day by region. The signs segment is our own reading of Western astrology for sun or rising signs, offered for reflection; nothing in it is advice on health, money or law.\n\nSources: sky positions computed by us with Skyfield and NASA JPL's DE440s ephemeris, checked against NASA's eclipse catalogue, JPL Horizons, the US Naval Observatory and timeanddate.com. Every claim of every week, with its source, is in our almanac files; the calendar is on our site.\n\nMade with AI: every frame is pixel art drawn in code from reference stills made with AI, and the voices of Pam and Chris are synthetic (ElevenLabs).\nCat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#almanac #2027 #astronomy #eclipse #moon",
+ "tags_youtube": [
+  "almanac",
+  "2027",
+  "astronomy",
+  "eclipse",
+  "moon",
+  "holy days",
+  "festivals",
+  "astrology",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "formato": "medio",
+ "familia": "explicador",
+ "pie": "",
+ "caption": "YouTube only (16:9, no Short and no Reel). What goes out is the YouTube title and the description."
+}
