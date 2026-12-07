@@ -1,0 +1,53 @@
+{
+ "slug": "expl-microseasons-s5",
+ "titulo": "From 12 December, bears shut themselves in their dens: Japan's 72 microseasons",
+ "clave": "2026-12-12|expl-microseasons-s5",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A snowy mountainside with a dark cave mouth above a cold river; a grey tabby cat sits on a rock under the card \"Bears shut themselves in their dens\". Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "25.083 s, 1080x1920, -16.1 LUFS, -2.7 dBTP (numbers.json of microseasons-short-s5-v3, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-12T15:00:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from \"Japan's 72 Microseasons\", the first post of the newsletter 72 Microseasons (byline Kurashi no Koyomi), 5 February 2023: https://72microseasons.substack.com/p/japans-72-microseasons . The names and their meanings follow the list of 72 kō as Japanese Wikipedia gives it (\"七十二候\"), which is also our source for how Edo-period calendar makers fitted the 72 kō to Japan, for the 1874 almanac list and for Hangeshō (\"半夏生\"). The calendar dates (1685, Shibukawa; the switch that took effect in 1873) are from the National Diet Library, \"The Japanese Calendar\": https://www.ndl.go.jp/koyomi/e/history/calendar.html . The English renderings, the 2027 dates, the words and the pictures are ours. The newsletter did not make or endorse this video.\n\nFrom 12 December, Japan's old almanac says bears shut themselves in their dens; next, salmon gather and swim upriver.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #Japan #winter #microseasons #NAOS",
+ "tags_youtube": [
+  "72 microseasons",
+  "Japan",
+  "Japanese calendar",
+  "seasons",
+  "microseasons",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "From 12 December, bears shut themselves in their dens: Japan's 72 microseasons\n\nFrom the twelfth of December, Japan's old almanac says bears shut themselves in their dens. Next, salmon gather and swim upriver. What changed outside your window this week? The newsletter 72 Microseasons follows all seventy-two.\n\nMore from NAOS: link in bio.\n\n#japan #winter #microseasons #pixelart #naos"
+}

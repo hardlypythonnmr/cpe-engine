@@ -1,0 +1,22 @@
+{
+ "slug": "expl-microseasons-s2",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-11T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "2e84f254a25eec30be6e5c40818abf65f895d9c4cd27725ae72b603714b8ab11",
+ "hashes": {
+  "short": "58e495d74ccb0fb3faf24cea33f9f8b6ec2b50d28ff58c930e3bd399f6fafb45",
+  "reel": "9cc1625fb8025c1646105822eedf2cd94ca2f430ac22e9f408615ac20d4e5cc2"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

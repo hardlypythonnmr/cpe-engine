@@ -1,0 +1,53 @@
+{
+ "slug": "expl-microseasons-s2",
+ "titulo": "Rotting grass turns into fireflies: a five-day season in old Japan",
+ "clave": "2026-12-11|expl-microseasons-s2",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. Dusk by a stream with a small wooden bridge; a grey tabby cat sits on the bridge under the ring of 72 tiles and the card \"from 11 Jun 2027, Rotting grass turns into fireflies\". Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "22.833 s, 1080x1920, -16.1 LUFS, -2.7 dBTP (numbers.json of microseasons-short-s2, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-11T23:00:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from \"Japan's 72 Microseasons\", the first post of the newsletter 72 Microseasons (byline Kurashi no Koyomi), 5 February 2023: https://72microseasons.substack.com/p/japans-72-microseasons . The names and their meanings follow the list of 72 kō as Japanese Wikipedia gives it (\"七十二候\"), which is also our source for how Edo-period calendar makers fitted the 72 kō to Japan, for the 1874 almanac list and for Hangeshō (\"半夏生\"). The calendar dates (1685, Shibukawa; the switch that took effect in 1873) are from the National Diet Library, \"The Japanese Calendar\": https://www.ndl.go.jp/koyomi/e/history/calendar.html . The English renderings, the 2027 dates, the words and the pictures are ours. The newsletter did not make or endorse this video.\n\nOne five-day season in June was named 'rotting grass turns into fireflies', the old belief about where fireflies came from. The name is said as history, not biology.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #Japan #fireflies #microseasons #NAOS",
+ "tags_youtube": [
+  "72 microseasons",
+  "Japan",
+  "Japanese calendar",
+  "seasons",
+  "microseasons",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "Rotting grass turns into fireflies: a five-day season in old Japan\n\nIn old Japan, one five-day season in June was called 'rotting grass turns into fireflies'. People believed that's where fireflies came from. One of seventy-two tiny seasons, followed by the newsletter 72 Microseasons.\n\nMore from NAOS: link in bio.\n\n#japan #fireflies #microseasons #pixelart #naos"
+}

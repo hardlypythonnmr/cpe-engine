@@ -1,0 +1,22 @@
+{
+ "slug": "expl-microseasons-s5",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-12T15:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "00d94f32d471c1233d668ad8cad213836adb8381f73ece9cb519f5f164f8bf6f",
+ "hashes": {
+  "short": "5825ce7206fbe049251695a1646932c9ebcce807c7faeb4222e6a6f8739b0ec6",
+  "reel": "b4b86de725cb285a715379a21032bcc383661be6bb1760b8807cf37634590a99"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

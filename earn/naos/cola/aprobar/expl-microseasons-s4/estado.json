@@ -1,0 +1,22 @@
+{
+ "slug": "expl-microseasons-s4",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-14T15:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "4d04a1196688eb76f99b248b9f95d6183f105dd6d83ce0767323fe5576edffb4",
+ "hashes": {
+  "short": "e8f9fef831965d9dd07e606ddc762b89ac5fc21c5c1c4b895cc0b6bbcee1ec96",
+  "reel": "fcb9dd8cea7cd5cbd2d84a477dca0e38aad2a624397eb284cd659f3ed033fca2"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

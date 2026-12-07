@@ -1,0 +1,20 @@
+{
+ "slug": "expl-microseasons-medium",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-10T22:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "6d4909c63cc3302c17e2bdedeb3fd86362ce2053dd5f6aab59ed48dc4b215ed4",
+ "hashes": {
+  "short": "9782904b0ff6043e10b3d7c1027024c25294cc1067d12a1c2ab24da5d974b03b"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

@@ -1,0 +1,55 @@
+{
+ "slug": "expl-moon-folklore-s4",
+ "titulo": "Never point at the moon: the old rule and the rest of her month",
+ "clave": "2026-12-11|expl-moon-folklore-s4",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on a dry-stone wall over a valley village at night, under a starry sky where the moon's phases are marked 8, 12, 17 and 20 Dec; a fence line runs across a dark field. Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "27.333 s, 1080x1920, -16.0 LUFS, -2.8 dBTP (numbers.json of moon-folklore-short-s4, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-11T16:30:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from Icy Sedgwick, \"Moon Folklore: The Monthly Phases and their Superstitions\", Fabulous Folklore, 12 September 2026: https://fabulousfolklore.substack.com/p/moon-folklore-the-monthly-phases . The beliefs are hers to gather and her sources' to record (Opie and Tatem, \"Oxford Dictionary of Superstitions\"; Simpson and Roud, \"A Dictionary of English Folklore\"); the words and pictures are ours. She did not make or endorse this video. Old beliefs, told as history, not advice. Why a moon halo comes before rain: UCAR Center for Science Education, \"Cirrostratus clouds\", https://scied.ucar.edu/image/cirrostratus-clouds .\n\nDo it nine times, one old saying warned, and you won't get into heaven. People in Britain and Ireland had a rule for every phase of the moon's month.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #moon #folklore #superstitions #NAOS",
+ "tags_youtube": [
+  "moon folklore",
+  "moon phases",
+  "full moon",
+  "folklore",
+  "superstitions",
+  "Britain",
+  "Ireland",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "Never point at the moon: the old rule and the rest of her month\n\nNever point at the moon. Do it nine times, one old saying warned, and you won't get into heaven. A rule for every phase of her month, gathered by Icy Sedgwick in Fabulous Folklore.\n\nMore from NAOS: link in bio.\n\n#moon #superstitions #folklore #pixelart #naos"
+}

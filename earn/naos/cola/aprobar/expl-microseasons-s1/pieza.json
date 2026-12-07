@@ -1,0 +1,53 @@
+{
+ "slug": "expl-microseasons-s1",
+ "titulo": "What if your year had 72 seasons? Japan's old almanac",
+ "clave": "2026-12-09|expl-microseasons-s1",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on a wooden veranda over a snowy Japanese garden with a stone lantern; above, a ring of 72 small tiles and the card \"from 4 Feb 2027, The east wind melts the ice\". Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "29.708 s, 1080x1920, -16.1 LUFS, -2.5 dBTP (numbers.json of microseasons-short-s1, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-09T16:30:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from \"Japan's 72 Microseasons\", the first post of the newsletter 72 Microseasons (byline Kurashi no Koyomi), 5 February 2023: https://72microseasons.substack.com/p/japans-72-microseasons . The names and their meanings follow the list of 72 kō as Japanese Wikipedia gives it (\"七十二候\"), which is also our source for how Edo-period calendar makers fitted the 72 kō to Japan, for the 1874 almanac list and for Hangeshō (\"半夏生\"). The calendar dates (1685, Shibukawa; the switch that took effect in 1873) are from the National Diet Library, \"The Japanese Calendar\": https://www.ndl.go.jp/koyomi/e/history/calendar.html . The English renderings, the 2027 dates, the words and the pictures are ours. The newsletter did not make or endorse this video.\n\nOld Japan's almanac counted seventy-two seasons of about five days, each named for something you could see: the east wind melts the ice, swallows arrive, crickets sing at the door, bears shut themselves in their dens.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #Japan #microseasons #seasons #NAOS",
+ "tags_youtube": [
+  "72 microseasons",
+  "Japan",
+  "Japanese calendar",
+  "seasons",
+  "microseasons",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "What if your year had 72 seasons? Japan's old almanac\n\nWhat if your year had seventy-two seasons? Old Japan's almanac counted exactly that, each about five days and named for something outside the door. The newsletter 72 Microseasons follows them one by one. Look out of your window for five days and name what changed.\n\nMore from NAOS: link in bio.\n\n#japan #microseasons #seasons #pixelart #naos"
+}

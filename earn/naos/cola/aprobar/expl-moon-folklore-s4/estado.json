@@ -1,0 +1,22 @@
+{
+ "slug": "expl-moon-folklore-s4",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-11T16:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "102ff0acf7f18bfd4b7567684655ebb055aa0df26db5bcc3110c7075c01a059b",
+ "hashes": {
+  "short": "aed8fcf3fc312bcd7bff2260831eab4cae278fa2a6b019f89ffaa0a012b702d3",
+  "reel": "9b98c189d2c9978287870c6b228d15427bb094b09eebc8a5285358434f641823"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

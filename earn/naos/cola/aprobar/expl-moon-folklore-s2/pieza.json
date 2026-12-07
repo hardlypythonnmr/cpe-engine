@@ -1,0 +1,55 @@
+{
+ "slug": "expl-moon-folklore-s2",
+ "titulo": "Why people turned their coins at the new moon",
+ "clave": "2026-12-09|expl-moon-folklore-s2",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A cottage window at night with a thin crescent moon; on the table below, coins beside a coat and a lit candle; a grey tabby cat watches. Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "32.917 s, 1080x1920, -16.0 LUFS, -2.2 dBTP (numbers.json of moon-folklore-short-s2, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-09T21:30:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from Icy Sedgwick, \"Moon Folklore: The Monthly Phases and their Superstitions\", Fabulous Folklore, 12 September 2026: https://fabulousfolklore.substack.com/p/moon-folklore-the-monthly-phases . The beliefs are hers to gather and her sources' to record (Opie and Tatem, \"Oxford Dictionary of Superstitions\"; Simpson and Roud, \"A Dictionary of English Folklore\"); the words and pictures are ours. She did not make or endorse this video. Old beliefs, told as history, not advice. Why a moon halo comes before rain: UCAR Center for Science Education, \"Cirrostratus clouds\", https://scied.ucar.edu/image/cirrostratus-clouds .\n\nWhen the first thin moon appeared, people across Britain and Ireland turned over the coins in their pocket, so their money would grow as the moon grew.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #newmoon #folklore #moon #NAOS",
+ "tags_youtube": [
+  "moon folklore",
+  "moon phases",
+  "full moon",
+  "folklore",
+  "superstitions",
+  "Britain",
+  "Ireland",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "Why people turned their coins at the new moon\n\nWhen the first thin moon appeared, people across Britain and Ireland turned over the coins in their pocket. The money would grow as the moon grew. One habit in a whole month of them, collected by Icy Sedgwick in Fabulous Folklore. Look up tonight and see where she is.\n\nMore from NAOS: link in bio.\n\n#newmoon #moon #folklore #pixelart #naos"
+}

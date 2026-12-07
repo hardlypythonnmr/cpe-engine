@@ -1,0 +1,53 @@
+{
+ "slug": "expl-microseasons-s3",
+ "titulo": "From 26 March, the cherry trees bloom: Japan's 72 microseasons",
+ "clave": "2026-12-12|expl-microseasons-s3",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A Japanese garden in spring with a cherry tree in pink bloom, a pond and a stone lantern; a grey tabby cat sits on the veranda under the card \"from 26 Mar 2027, Cherry trees begin to bloom\". Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "24.375 s, 1080x1920, -16.1 LUFS, -2.5 dBTP (numbers.json of microseasons-short-s3, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-12T20:00:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from \"Japan's 72 Microseasons\", the first post of the newsletter 72 Microseasons (byline Kurashi no Koyomi), 5 February 2023: https://72microseasons.substack.com/p/japans-72-microseasons . The names and their meanings follow the list of 72 kō as Japanese Wikipedia gives it (\"七十二候\"), which is also our source for how Edo-period calendar makers fitted the 72 kō to Japan, for the 1874 almanac list and for Hangeshō (\"半夏生\"). The calendar dates (1685, Shibukawa; the switch that took effect in 1873) are from the National Diet Library, \"The Japanese Calendar\": https://www.ndl.go.jp/koyomi/e/history/calendar.html . The English renderings, the 2027 dates, the words and the pictures are ours. The newsletter did not make or endorse this video.\n\nFrom 26 March, Japan's old almanac says the cherry trees begin to bloom; five days later far thunder finds its voice; then the swallows arrive.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #Japan #cherryblossom #microseasons #NAOS",
+ "tags_youtube": [
+  "72 microseasons",
+  "Japan",
+  "Japanese calendar",
+  "seasons",
+  "microseasons",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "From 26 March, the cherry trees bloom: Japan's 72 microseasons\n\nFrom the twenty-sixth of March, Japan's old almanac says the cherry trees begin to bloom. Five days later, far thunder finds its voice. Then the swallows arrive. Seventy-two seasons of about five days, followed by the newsletter 72 Microseasons.\n\nMore from NAOS: link in bio.\n\n#japan #sakura #microseasons #pixelart #naos"
+}

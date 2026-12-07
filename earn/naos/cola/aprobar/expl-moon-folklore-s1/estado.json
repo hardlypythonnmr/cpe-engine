@@ -1,0 +1,22 @@
+{
+ "slug": "expl-moon-folklore-s1",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-08T22:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "7cab890465a220ed15a01860c314e4dea85a79a6e31662268cebde2bb583dbfb",
+ "hashes": {
+  "short": "4bfa288185603b2b01af09fae416cd581112d51986c11611af98d9d9444ec604",
+  "reel": "c60277fc97b021d316a2356bdb55c3d78351c99004071f95fe0da65139d51fe1"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

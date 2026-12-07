@@ -1,0 +1,22 @@
+{
+ "slug": "expl-microseasons-s3",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-12T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "64c5e976d97323c0439561b29e16545ef4ecf03ffc312d571f117c24bdefe93c",
+ "hashes": {
+  "short": "fe8a612d468a729a7707cfa0e0fbdbe1aedd495c53639031ecb1cccf197e6cc6",
+  "reel": "52f6868b93212efd95ffaea0b49ea72f0d4a3414d4cf56734da7062c324acb7c"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

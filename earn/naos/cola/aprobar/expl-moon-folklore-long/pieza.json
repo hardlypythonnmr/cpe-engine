@@ -1,0 +1,56 @@
+{
+ "slug": "expl-moon-folklore-long",
+ "titulo": "Moon folklore of Britain and Ireland: the whole month, phase by phase (full telling)",
+ "clave": "2026-12-22|expl-moon-folklore-long",
+ "sintetico": true,
+ "alt": "Pixel art, 16:9. A grey tabby cat on a dry-stone wall above a village of stone cottages at night under the moon; over nine minutes the scenes follow each phase of the moon's month. Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "508.042 s, 1920x1080, -16.0 LUFS, -2.2 dBTP (numbers.json of moon-folklore-long, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-22T23:00:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from Icy Sedgwick, \"Moon Folklore: The Monthly Phases and their Superstitions\", Fabulous Folklore, 12 September 2026: https://fabulousfolklore.substack.com/p/moon-folklore-the-monthly-phases . The beliefs are hers to gather and her sources' to record (Opie and Tatem, \"Oxford Dictionary of Superstitions\"; Simpson and Roud, \"A Dictionary of English Folklore\"); the words and pictures are ours. She did not make or endorse this video. Old beliefs, told as history, not advice. Why a moon halo comes before rain: UCAR Center for Science Education, \"Cirrostratus clouds\", https://scied.ucar.edu/image/cirrostratus-clouds .\n\nBefore calendars hung on walls, the moon was the clock everyone could read. Our full telling of what the folklorist Icy Sedgwick gathered, phase by phase: why a new moon could bring bad luck, why a full moon could be lucky and dangerous in the same night, and what people did as she waned. The next full moon is on the night of Wednesday 23 December.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#moon #folklore #moonphases #fullmoon",
+ "tags_youtube": [
+  "moon folklore",
+  "moon phases",
+  "full moon",
+  "folklore",
+  "superstitions",
+  "Britain",
+  "Ireland",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "formato": "medio",
+ "familia": "explicador",
+ "pie": "",
+ "caption": "YouTube only (16:9, no Short and no Reel). What goes out is the YouTube title and the description."
+}

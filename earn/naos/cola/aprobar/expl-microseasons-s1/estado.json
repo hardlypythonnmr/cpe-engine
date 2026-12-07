@@ -1,0 +1,22 @@
+{
+ "slug": "expl-microseasons-s1",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-09T16:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "0a07571fffe681846894705cc2125ceb68db723268191804bb4a52e85e7d766b",
+ "hashes": {
+  "short": "4f6135ba50431bdda812bc160367bee9989b6b145455305bacc67e2e87991e18",
+  "reel": "d592462e60a8a7953776985c2468c3431836e7818099e39d77f1bbbe199c94fb"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

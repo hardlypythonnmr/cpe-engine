@@ -1,0 +1,54 @@
+{
+ "slug": "expl-microseasons-long",
+ "titulo": "All 72 microseasons of Japan, with their 2027 dates: the whole year in five-day seasons",
+ "clave": "2026-12-13|expl-microseasons-long",
+ "sintetico": true,
+ "alt": "Pixel art, 16:9. A Japanese garden seen from a wooden veranda passes through the whole year, from snow to blossom to autumn, under a ring of 72 tiles that light one by one; a grey tabby cat sits in the corner. Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "355.417 s, 1920x1080, -16.1 LUFS, -2.2 dBTP (numbers.json of microseasons-long, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 11 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-13T23:00:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from \"Japan's 72 Microseasons\", the first post of the newsletter 72 Microseasons (byline Kurashi no Koyomi), 5 February 2023: https://72microseasons.substack.com/p/japans-72-microseasons . The names and their meanings follow the list of 72 kō as Japanese Wikipedia gives it (\"七十二候\"), which is also our source for how Edo-period calendar makers fitted the 72 kō to Japan, for the 1874 almanac list and for Hangeshō (\"半夏生\"). The calendar dates (1685, Shibukawa; the switch that took effect in 1873) are from the National Diet Library, \"The Japanese Calendar\": https://www.ndl.go.jp/koyomi/e/history/calendar.html . The English renderings, the 2027 dates, the words and the pictures are ours. The newsletter did not make or endorse this video.\n\nMost of us count the year in twelve months. In old Japan it could also be counted in seventy-two small seasons of about five days, each named for something you could see out of the door. The whole year, told our way, with the start dates for 2027.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Japan #microseasons #seasons #calendar",
+ "tags_youtube": [
+  "72 microseasons",
+  "Japan",
+  "Japanese calendar",
+  "seasons",
+  "microseasons",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "formato": "medio",
+ "familia": "explicador",
+ "pie": "",
+ "caption": "YouTube only (16:9, no Short and no Reel). What goes out is the YouTube title and the description."
+}

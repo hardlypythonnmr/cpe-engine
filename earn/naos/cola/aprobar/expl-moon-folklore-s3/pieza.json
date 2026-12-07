@@ -1,0 +1,55 @@
+{
+ "slug": "expl-moon-folklore-s3",
+ "titulo": "The bacon test: old farm moon lore from Britain and Ireland",
+ "clave": "2026-12-10|expl-moon-folklore-s3",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A stone farmhouse hearth with copper pans and an iron pot over the fire; a grey tabby cat sits on a wooden chair beside it. Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "30.833 s, 1080x1920, -16.1 LUFS, -2.8 dBTP (numbers.json of moon-folklore-short-s3, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-10T16:30:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from Icy Sedgwick, \"Moon Folklore: The Monthly Phases and their Superstitions\", Fabulous Folklore, 12 September 2026: https://fabulousfolklore.substack.com/p/moon-folklore-the-monthly-phases . The beliefs are hers to gather and her sources' to record (Opie and Tatem, \"Oxford Dictionary of Superstitions\"; Simpson and Roud, \"A Dictionary of English Folklore\"); the words and pictures are ours. She did not make or endorse this video. Old beliefs, told as history, not advice. Why a moon halo comes before rain: UCAR Center for Science Education, \"Cirrostratus clouds\", https://scied.ucar.edu/image/cirrostratus-clouds .\n\nOld farm families believed a pig killed under a growing moon gave bacon that would improve in the pot; under a shrinking moon, the bacon shrank. Begin what should grow as the moon grows, gather what should keep as she wanes.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #moon #folklore #farmlore #NAOS",
+ "tags_youtube": [
+  "moon folklore",
+  "moon phases",
+  "full moon",
+  "folklore",
+  "superstitions",
+  "Britain",
+  "Ireland",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "The bacon test: old farm moon lore from Britain and Ireland\n\nOld farm families believed bacon from a growing moon would improve in the pot. Under a shrinking moon, the bacon shrank. What you wanted to grow, you began as the moon grew; what you wanted to keep, you gathered as she waned. From Icy Sedgwick's Fabulous Folklore.\n\nMore from NAOS: link in bio.\n\n#moon #folklore #farmhouse #pixelart #naos"
+}

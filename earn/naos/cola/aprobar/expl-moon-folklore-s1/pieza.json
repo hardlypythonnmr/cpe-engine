@@ -1,0 +1,55 @@
+{
+ "slug": "expl-moon-folklore-s1",
+ "titulo": "Before calendars, the moon was the clock: a month of old moon habits",
+ "clave": "2026-12-08|expl-moon-folklore-s1",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on a dry-stone wall above a village of stone cottages at night, chimneys smoking, while the moon runs through its phases in the sky with cards dated 8, 12 and 17 Dec. Small white captions on black follow the voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "35.417 s, 1080x1920, -16.1 LUFS, -2.8 dBTP (numbers.json of moon-folklore-short-s1, out-v2); remuxed with +faststart, streams unchanged"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "credit block first in the description (SOURCE.md); checkpoint read 4-dic-2026 (pieces/CHECKPOINT-READINGS-EXPLAINERS-2026-12-04.md, verdict fix) and its fixes applied before voice (SOURCE.md, last section); not read again on the v2 render"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice; code-drawn pixel art (RULES 5) on Higgsfield plates (D-673); D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-08T22:00:00Z",
+ "silencioso": false,
+ "descripcion": "Retold from Icy Sedgwick, \"Moon Folklore: The Monthly Phases and their Superstitions\", Fabulous Folklore, 12 September 2026: https://fabulousfolklore.substack.com/p/moon-folklore-the-monthly-phases . The beliefs are hers to gather and her sources' to record (Opie and Tatem, \"Oxford Dictionary of Superstitions\"; Simpson and Roud, \"A Dictionary of English Folklore\"); the words and pictures are ours. She did not make or endorse this video. Old beliefs, told as history, not advice. Why a moon halo comes before rain: UCAR Center for Science Education, \"Cirrostratus clouds\", https://scied.ucar.edu/image/cirrostratus-clouds .\n\nAt the new moon people bowed to her and turned their coins. While she grew they sowed; under the full moon they married; as she shrank they harvested and stored. A month of habits from Britain and Ireland.\n\nVoice is synthetic (ElevenLabs). Pictures are pixel art drawn in code on AI-generated plates (Higgsfield).\n\n#Shorts #moon #folklore #moonphases #NAOS",
+ "tags_youtube": [
+  "moon folklore",
+  "moon phases",
+  "full moon",
+  "folklore",
+  "superstitions",
+  "Britain",
+  "Ireland",
+  "pixel art",
+  "NAOS"
+ ],
+ "subtitulos": "subtitulos.srt",
+ "pie": "More from NAOS: link in bio.",
+ "caption": "Before calendars, the moon was the clock: a month of old moon habits\n\nBefore wall calendars, the moon was the clock everyone could read. Bow at the new moon, sow while she grows, marry under the full moon, store food as she wanes. Habits from Britain and Ireland, gathered by the folklorist Icy Sedgwick in Fabulous Folklore (her post is linked on our YouTube).\n\nMore from NAOS: link in bio.\n\n#moon #folklore #moonphases #pixelart #naos"
+}
