@@ -1,0 +1,58 @@
+{
+ "slug": "almanac-s04-2026-12-13-ig",
+ "titulo": "Nine nights to Christmas Eve: Colombia's Novena starts Wednesday",
+ "clave": "2026-12-13|almanac-s04-2026-12-13-ig",
+ "caption": "Nine nights to Christmas Eve: Colombia's Novena starts Wednesday\n\nWednesday 16 December, Colombia starts the Novena de Aguinaldos: nine nights up to Christmas Eve, when families and friends pray and sing carols together, with buñuelos and natilla on the table. On that first night the Moon is half lit and up all evening. Then our reading of Western astrology for the week of 14 to 20 December, sun or rising: lines for Taurus, Gemini and Cancer.\n\nSources: Wikipedia, \"Christmas in Colombia\" (https://en.wikipedia.org/wiki/Christmas_in_Colombia); Moon phases for Medellín, timeanddate.com.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#novena #aguinaldos #colombia #astrology #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat on a windowsill at dusk beside a table with nine lights; the caption says Colombia starts the Novena de Aguinaldos on Wednesday. A framed card shows a campfire under a galaxy with Our reading of Western astrology. Then a cut-away house, room by room: TAURUS HOUSE 8, SHARING, LETTING GO, and a box of things with SHOEBOX TEST; GEMINI HOUSE 7, ONE TO ONE, and a tea table with a rotary phone and letters under ONE BIRTHDAY; CANCER HOUSE 6, DAILY ROUTINES, and a map with a magnifying glass under WATCH AND LEARN. Back at the window, NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "57.875 s, 1080x1920, 24 fps, H.264 + AAC, -16.2 LUFS, -2.8 dBTP (numbers-v4.json); captions inside the safe area: True; Cella above the bottom bar: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py flags 4 jumps (12.96 s, 13.12 s, 18.17 s, 25.00 s), almost all at scene cuts to and from the astro plates. Shown to N on la planta with this note before his \"Sí, los seis\" (7-dic-2026 15:59Z); his eye is the check"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it does not know Spanish words and names (for example aguinaldos, natilla, Medellín) and writes numbers as digits; shown to N on la planta with this note before his \"Sí, los seis\""
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "check.md in S04-2026-12-13 (outside source per claim; the scene lines unchanged since v2). The v4 signs lines are our astrology reading, with no figures. Sources and credits in the copy"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills (astro v4 plates, N's astro4 \"Sí, y con los 12 cuartos (250)\") animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-13T23:00:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S04-2026-12-13/S04-2026-12-13-v4.mp4",
+  "version": "v4",
+  "nota": "video.mp4 is this file remuxed with +faststart (ffmpeg -c copy), the line's own fix; picture and sound unchanged"
+ }
+}

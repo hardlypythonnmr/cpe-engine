@@ -1,0 +1,67 @@
+{
+ "slug": "almanac-s03-2026-12-11-yt",
+ "titulo": "The Geminids are at their best Sunday night into Monday, and Cella loses count",
+ "clave": "2026-12-11|almanac-s03-2026-12-11-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (almanac-s03-2026-12-11-ig).",
+ "descripcion": "The Geminids, the best meteor shower of the year, are at their best Sunday night into Monday, 13 to 14 December: up to about 150 an hour under a perfect sky. From Medellín the Moon sets before ten on Sunday night, and the best hour is around two on Monday morning, with the Twins high in the north. Then our reading of Western astrology for the week of 14 to 20 December, sun or rising: the Sun in Sagittarius, the fire signs, and a line for Sagittarius.\n\nSources: peak and rate, IMO Meteor Shower Calendar 2026 (https://www.imo.net/files/meteor-shower/cal2026.pdf); Moon times for Medellín, timeanddate.com; sky positions, our computation on NASA JPL's DE440s ephemeris.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Geminids #NAOSAlmanac",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on a grassy hill under the Milky Way while meteors streak past CASTOR and POLLUX; the label GEMINIDS PEAK MON 14 DEC types on, then a lighthouse cove with BEST 2:00, and a counter that reaches 3 COUNTED and starts again. The label Our reading of Western astrology, sun or rising, types on: three volcanoes burn for the fire signs, a cut-away house shows SAGITTARIUS HOUSE 1, YOU, HOW YOU START, and the cat rests on a blanket in a square of sunlight under TEN MINUTES, DOING NOTHING. Back on the hill, NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "58.292 s, 1080x1920, 24 fps, H.264 + AAC, -16.1 LUFS, -2.4 dBTP (numbers-v4-rooms.json); captions inside the safe area: True; Cella above the bottom bar: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py flags 4 jumps (6.42 s, 16.38 s, 47.50 s, 57.54 s), almost all at scene cuts to and from the astro plates. Shown to N on la planta with this note before his \"Sí, los seis\" (7-dic-2026 15:59Z); his eye is the check"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it does not know Spanish words and names (for example aguinaldos, natilla, Medellín) and writes numbers as digits; shown to N on la planta with this note before his \"Sí, los seis\""
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "check.md in S03-2026-12-11 (outside source per claim; the scene lines unchanged since v2). The v4 signs lines are our astrology reading, with no figures. Sources and credits in the copy"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills (astro v4 plates, N's astro4 \"Sí, y con los 12 cuartos (250)\") animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-11T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Geminids",
+  "Geminids 2026",
+  "meteor shower",
+  "Sagittarius",
+  "weekly astrology",
+  "fire signs",
+  "pixel art",
+  "NAOS Almanac"
+ ],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S03-2026-12-11/S03-2026-12-11-v4-rooms.mp4",
+  "version": "v4",
+  "nota": "video.mp4 is this file remuxed with +faststart (ffmpeg -c copy), the line's own fix; picture and sound unchanged"
+ }
+}

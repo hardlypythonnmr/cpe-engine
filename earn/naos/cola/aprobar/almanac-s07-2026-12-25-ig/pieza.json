@@ -1,0 +1,58 @@
+{
+ "slug": "almanac-s07-2026-12-25-ig",
+ "titulo": "108 bells, soba and a first shrine visit: Japan turns the year",
+ "clave": "2026-12-25|almanac-s07-2026-12-25-ig",
+ "caption": "108 bells, soba and a first shrine visit: Japan turns the year\n\nThursday 31 December is Ōmisoka in Japan: shrines purify the year, families eat long soba noodles, and at midnight temple bells ring 108 times. From Friday to Sunday comes Hatsumōde, when millions make their first shrine visit of the year. Friday 1 January is a holiday in Colombia, and at midnight here, fireworks. Then our reading of Western astrology for the week of 28 December to 3 January, sun or rising: the Sun in Capricorn, the earth signs, and a line for Capricorn.\n\nSources: Wikipedia, \"Ōmisoka\" (https://en.wikipedia.org/wiki/%C5%8Cmisoka) and \"Hatsumōde\" (https://en.wikipedia.org/wiki/Hatsum%C5%8Dde); timeanddate.com, Colombia holidays.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#omisoka #hatsumode #newyear #capricorn #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on a rooftop over a city at night with fireworks, under 28 TO 31 DEC, for the last days of the year. A castle on a sea cliff carries the label Our reading of Western astrology, sun or rising; terraced gardens read EARTH SIGNS FAVOURED; a cut-away house shows CAPRICORN HOUSE 1, YOU, HOW YOU START; a sill with a key, a geranium and an open garden door reads ONE WORD FOR THE MONTH. The rooftop closes it with NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "55.625 s, 1080x1920, 24 fps, H.264 + AAC, -16.1 LUFS, -2.5 dBTP (numbers-v4.json); captions inside the safe area: True; Cella above the bottom bar: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py flags 5 jumps (4.62 s, 15.67 s, 24.71 s, 28.62 s, 39.29 s), almost all at scene cuts to and from the astro plates. Shown to N on la planta with this note before his \"Sí, los seis\" (7-dic-2026 15:59Z); his eye is the check"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it does not know Spanish words and names (for example aguinaldos, natilla, Medellín) and writes numbers as digits; shown to N on la planta with this note before his \"Sí, los seis\""
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "check.md in S07-2026-12-25 (outside source per claim; the scene lines unchanged since v2). The v4 signs lines are our astrology reading, with no figures. Sources and credits in the copy"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills (astro v4 plates, N's astro4 \"Sí, y con los 12 cuartos (250)\") animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-25T23:00:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S07-2026-12-25/S07-2026-12-25-v4.mp4",
+  "version": "v4",
+  "nota": "video.mp4 is this file remuxed with +faststart (ffmpeg -c copy), the line's own fix; picture and sound unchanged"
+ }
+}

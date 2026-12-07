@@ -1,0 +1,69 @@
+{
+ "slug": "almanac-s06-2026-12-20-yt",
+ "titulo": "Wednesday's Cold Moon is the closest full moon of 2026",
+ "clave": "2026-12-20|almanac-s06-2026-12-20-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (almanac-s06-2026-12-20-ig).",
+ "descripcion": "Wednesday 23 December brings the year's last full moon, the Cold Moon: a supermoon and the closest full moon of 2026, full at 20:28 Medellín time and high in the north by midnight. It is still almost full on Christmas Eve. Then our reading of Western astrology for the week of 21 to 27 December, sun or rising: the full moon in Cancer, with lines for Leo, Virgo and Libra.\n\nSources: Moon times and distances, timeanddate.com (Medellín moon phases 2026, supermoons, Moon distances 2026); the name Cold Moon, The Old Farmer's Almanac (https://www.almanac.com/full-moon-names).\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ColdMoon #NAOSAlmanac",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat on a rooftop chimney under a huge full moon reaches for it and meows. A framed card shows a moonlit shell house by the sea with Our reading of Western astrology. Then a cut-away house, room by room: LEO HOUSE 12, REST, TIME ALONE, and boots and a pack by the door under KIND NO; VIRGO HOUSE 11, FRIENDS AND GROUPS, and a lamp with paper and ink under GOODBYE NOTE; LIBRA HOUSE 10, THE WORK PEOPLE SEE, and an easel by a window under SHOW IT. Back on the roof, NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "55.833 s, 1080x1920, 24 fps, H.264 + AAC, -16.1 LUFS, -2.4 dBTP (numbers-v4.json); captions inside the safe area: True; Cella above the bottom bar: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 4 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py flags 6 jumps (4.25 s, 4.42 s, 9.25 s, 20.62 s, 21.12 s, 28.17 s), almost all at scene cuts to and from the astro plates. Shown to N on la planta with this note before his \"Sí, los seis\" (7-dic-2026 15:59Z); his eye is the check"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it does not know Spanish words and names (for example aguinaldos, natilla, Medellín) and writes numbers as digits; shown to N on la planta with this note before his \"Sí, los seis\""
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "check.md in S06-2026-12-20 (outside source per claim; the scene lines unchanged since v2). The v4 signs lines are our astrology reading, with no figures. Sources and credits in the copy"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills (astro v4 plates, N's astro4 \"Sí, y con los 12 cuartos (250)\") animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-20T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Cold Moon",
+  "supermoon",
+  "full moon December 2026",
+  "closest full moon",
+  "Leo",
+  "Virgo",
+  "Libra",
+  "weekly astrology",
+  "pixel art",
+  "NAOS Almanac"
+ ],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S06-2026-12-20/S06-2026-12-20-v4.mp4",
+  "version": "v4",
+  "nota": "video.mp4 is this file remuxed with +faststart (ffmpeg -c copy), the line's own fix; picture and sound unchanged"
+ }
+}

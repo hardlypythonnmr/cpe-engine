@@ -1,0 +1,67 @@
+{
+ "slug": "almanac-s05-2026-12-18-yt",
+ "titulo": "Monday's solstice: the longest night up north, and Cella wants one too",
+ "clave": "2026-12-18|almanac-s05-2026-12-18-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (almanac-s05-2026-12-18-ig).",
+ "descripcion": "Monday 21 December is the December solstice, at 15:50 Medellín time: the longest night in the north and the longest day in the south. That night Iranians keep Yalda, up late with pomegranates and poetry, and on Tuesday Chinese families mark Dongzhi with dumplings and sweet rice balls. Near the equator the night is only about three quarters of an hour longer than in June. Then our reading of Western astrology for the week of 21 to 27 December, sun or rising: the Sun enters Capricorn, the water signs, and Cancer's full moon.\n\nSources: timeanddate.com, \"December Solstice\" (https://www.timeanddate.com/calendar/december-solstice.html); Wikipedia, \"Yalda Night\" (https://en.wikipedia.org/wiki/Yalda_Night) and \"Dongzhi Festival\" (https://en.wikipedia.org/wiki/Dongzhi_Festival).\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Solstice #NAOSAlmanac",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits in a stone circle at sunset as the December solstice is named. A snowy mountain stair above the sea carries the label Our reading of Western astrology, sun or rising. Back in the stone circle it is the longest night in the north. A waterfall under a rainbow reads WATER SIGNS FAVOURED; a cut-away house shows CANCER HOUSE 1, YOU, HOW YOU START; an easel by a window reads YOUR PAGE. The stone circle closes it with NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "57.708 s, 1080x1920, 24 fps, H.264 + AAC, -16.1 LUFS, -2.2 dBTP (numbers-v4.json); captions inside the safe area: True; Cella above the bottom bar: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 0 opposing transitions >= 0.10 rel. luminance; max 0.0 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py flags 7 jumps (33.33 s, 37.58 s, 42.67 s, 43.96 s, 46.29 s, 47.33 s, 53.04 s), almost all at scene cuts to and from the astro plates. Shown to N on la planta with this note before his \"Sí, los seis\" (7-dic-2026 15:59Z); his eye is the check"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it does not know Spanish words and names (for example aguinaldos, natilla, Medellín) and writes numbers as digits; shown to N on la planta with this note before his \"Sí, los seis\""
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "check.md in S05-2026-12-18 (outside source per claim; the scene lines unchanged since v2). The v4 signs lines are our astrology reading, with no figures. Sources and credits in the copy"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills (astro v4 plates, N's astro4 \"Sí, y con los 12 cuartos (250)\") animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-18T23:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "December solstice",
+  "winter solstice 2026",
+  "Yalda",
+  "Dongzhi",
+  "Capricorn",
+  "weekly astrology",
+  "pixel art",
+  "NAOS Almanac"
+ ],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S05-2026-12-18/S05-2026-12-18-v4.mp4",
+  "version": "v4",
+  "nota": "video.mp4 is this file remuxed with +faststart (ffmpeg -c copy), the line's own fix; picture and sound unchanged"
+ }
+}

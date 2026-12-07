@@ -11,22 +11,22 @@
   {
    "que": "Duration",
    "estado": "OK",
-   "nota": "53.833 s, 1080x1920, 24 fps, H.264 + AAC, -16.1 LUFS, -1.8 dBTP, 1.95 MB (numbers.json of sabbath-short-11dic)"
+   "nota": "59.75 s, 1080x1920, 24 fps, H.264 + AAC, -16.1 LUFS, -1.8 dBTP, 2.31 MB (numbers.json of sabbath-short-11dic-v3); video.mp4 is that file remuxed with +faststart (ffmpeg -c copy), the line's own fix"
   },
   {
    "que": "Flash",
    "estado": "OK",
-   "nota": "flash_rate: 0 flashes in any 1 s (limit 3); revisar limpio, the two jumps are the insert's cuts"
+   "nota": "flash_rate: 0 flashes in any 1 s (limit 3); revisar limpio, the two jumps are the insert's cuts (frames 1039 and 1135, marked intentional)"
   },
   {
-   "que": "Re-edit for 11 Dec",
+   "que": "v3 for 11 Dec",
    "estado": "OK",
-   "nota": "Lauren's re-edit of the 4 Dec Short N watched: the line 'This Friday is also the first night of Hanukkah' (false on 11 Dec) is left out, stamps FRI 11 DEC and SAT 12 DEC, the ending shows night 8 beside the Sabbath candles (Hebcal 2026-12-11 '8 Candles'). Same take, no new voice. script.md in the piece folder"
+   "nota": "Lauren's v3 (sabbath-short-11dic-v3/script.md): turn 7 re-voiced by the same voice, Chris, 51 credits: \"This Friday is also the eighth night of Hanukkah. The Hanukkah lights go first, then the Sabbath candles.\"; the original ending restored (the eight lights and the shamash beside the Sabbath candles, HANUKKAH NIGHT 8 FRI 11 DEC). The piece N watched on la planta (sab11, 7-dic-2026)"
   },
   {
    "que": "Credits and facts",
    "estado": "OK",
-   "nota": "maker's check.md and the independent naos-verificador pass verificador.md (4-dic-2026) on the original: claims 0 to 5 hold; claim 7 is no longer said; R1 whole verses (JPS 1917, public domain, read on Sefaria 4-dic by Lauren) and R2 credit line applied here. The re-edit's new date and night label: maker's check only"
+   "nota": "maker's check.md and the independent naos-verificador pass verificador.md (4-dic-2026) on the original: claims 0 to 5 hold; claim 7 is said again, true for 11 Dec (eighth night; OC 679:1 for the order); R1 whole verses (JPS 1917, public domain, read on Sefaria 4-dic by Lauren) and R2 credit line applied here. The v3 line and the night label: maker's check only (Hebcal 2026-12-11 '8 Candles')"
   },
   {
    "que": "AI label",

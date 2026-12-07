@@ -1,0 +1,58 @@
+{
+ "slug": "almanac-s08-2026-12-27-ig",
+ "titulo": "Venus before dawn and the first meteors of 2027, with Cella's alarm",
+ "clave": "2026-12-27|almanac-s08-2026-12-27-ig",
+ "caption": "Venus before dawn and the first meteors of 2027, with Cella's alarm\n\nThe new year's first weekend happens before dawn. Look east: the bright light is Venus, and on Sunday 3 January it is as far from the Sun as it gets, almost 47 degrees. Sunday night the Quadrantids peak, the first meteor shower of the year, about 80 an hour under dark skies; from Medellín the best hour is just before dawn on Monday, under a thin Moon. Then our reading of Western astrology for the week of 28 December to 3 January, sun or rising: lines for Scorpio, Aquarius and Pisces.\n\nSources: Venus, NASA JPL Horizons; Quadrantids, IMO Meteor Shower Calendar 2027 (https://www.imo.net/files/meteor-shower/cal2027.pdf); sunrise and moonrise in Medellín, US Naval Observatory.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#venus #quadrantids #meteorshower #astrology #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on a sea wall before dawn, the first weekend of the new year. A stone courtyard with a sundial carries the label Our reading of Western astrology, sun or rising. Then a cut-away house, room by room: SCORPIO HOUSE 3, MESSAGES, PEOPLE NEARBY, and a notebook by a candle under DAWN SOUNDS; AQUARIUS HOUSE 12, REST, TIME ALONE, and cushions by a window under QUIETEST SOUND; PISCES HOUSE 11, FRIENDS AND GROUPS, and tea by a telephone under LIGHTER WITH. The sea wall closes it with NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "56.875 s, 1080x1920, 24 fps, H.264 + AAC, -16.0 LUFS, -2.7 dBTP (numbers-v4.json); captions inside the safe area: True; Cella above the bottom bar: True"
+  },
+  {
+   "que": "Flash",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "Picture jumps",
+   "estado": "OK",
+   "nota": "revisar.py flags 2 jumps (18.96 s, 23.79 s), almost all at scene cuts to and from the astro plates. Shown to N on la planta with this note before his \"Sí, los seis\" (7-dic-2026 15:59Z); his eye is the check"
+  },
+  {
+   "que": "Listener",
+   "estado": "OK",
+   "nota": "voiceqa (whisper) pass false: it does not know Spanish words and names (for example aguinaldos, natilla, Medellín) and writes numbers as digits; shown to N on la planta with this note before his \"Sí, los seis\""
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "check.md in S08-2026-12-27 (outside source per claim; the scene lines unchanged since v2). The v4 signs lines are our astrology reading, with no figures. Sources and credits in the copy"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills (astro v4 plates, N's astro4 \"Sí, y con los 12 cuartos (250)\") animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-27T23:00:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S08-2026-12-27/S08-2026-12-27-v4.mp4",
+  "version": "v4",
+  "nota": "video.mp4 is this file remuxed with +faststart (ffmpeg -c copy), the line's own fix; picture and sound unchanged"
+ }
+}
