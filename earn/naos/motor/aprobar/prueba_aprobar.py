@@ -3314,6 +3314,26 @@ class TestViaMesa(Base):
         aprobar.guardar_estado(self.e, self.cola)
         self.rechaza("ya está registrada")
 
+    def test_ratifica_una_version_aprobada_por_el_camino_viejo(self):
+        # N, 8-dic-2026: the version approved only by N's 👍 (retired route) and still aprobado takes N's mesa row on top
+        aprobar.registrar(self.e, ("2026-10-15T14:07:11Z", "comentario", True, "nico"), self.gh, self.cola)
+        self.assertEqual(aprobar.leer_estado("cierre", self.cola)["estado"], "aprobado")
+        self.reg()
+        filas = registro.leer(self.csv)
+        self.assertEqual(sorted(f["via"] for f in filas if registro.es_mesa(f)), ["mesa", "mesa"])
+        for canal in ("short", "reel"):
+            ok, f = self.verificar(canal)
+            self.assertTrue(ok, f)
+            self.assertEqual(f["via"], "mesa")  # the mesa row is the one in force
+        self.rechaza("ya está registrada")  # once ratified, never twice
+
+    def test_no_ratifica_si_la_pieza_cambio_despues_del_toque(self):
+        aprobar.registrar(self.e, ("2026-10-15T14:07:11Z", "comentario", True, "nico"), self.gh, self.cola)
+        e = aprobar.leer_estado("cierre", self.cola)
+        e["hashes"] = dict(e["hashes"], reel="0" * 64)  # the old row's hash is no longer the piece's
+        aprobar.guardar_estado(e, self.cola)
+        self.rechaza("ya está registrada")
+
     def test_rechaza_si_el_estado_no_admite_aprobacion(self):
         for estado in ("caducado", "vetada", "publicado", "error", "subiendo"):
             e = aprobar.leer_estado("cierre", self.cola)

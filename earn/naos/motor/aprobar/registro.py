@@ -428,7 +428,8 @@ def anotar(fila, ruta=None):
     filas = leer(ruta)
     clave = (fila["slug"], fila["canal"], str(fila["version"]))
     mismas = [r for r in filas if (r["slug"], r["canal"], r["version"]) == clave]
-    if any(quien_auto(r) == quien_auto(fila) for r in mismas) or (es_auto(fila) and mismas):
+    # the mesa's row is its own signer: it can sit beside N's old 👍 row of the same version (ratify, N 8-dic-2026)
+    if any(quien_auto(r) == quien_auto(fila) and es_mesa(r) == es_mesa(fila) for r in mismas) or (es_auto(fila) and mismas):
         return False
     nueva = {c: str(fila.get(c, "")) for c in COLUMNAS}
     for c in ("url_short", "url_reel", "contenedor", "media_id", "publicado_utc"):  # lo que ya salió con la fila gemela (misma
@@ -500,7 +501,7 @@ def cruce_con_estado(fila, filas, cola=None, estados=("aprobado", "subiendo")):
         if not ap or fila["aprobado_por"].lower() != ap.lower():
             return f"la fila no la aprobó el usuario de N de aprobador.txt ({fila['aprobado_por'] or 'vacío'})"
     gemelas = [r for r in filas if (r["slug"], r["canal"], r["version"]) == (fila["slug"], fila["canal"], fila["version"])
-               and quien_auto(r) == auto]
+               and quien_auto(r) == auto and es_mesa(r) == es_mesa(fila)]  # a mesa row beside N's old 👍 is not a twin
     if len(gemelas) > 1:
         return f"hay {len(gemelas)} filas de la versión {fila['version']}: el libro está alterado"
     e = _estado_json(fila["slug"], cola)

@@ -2859,11 +2859,17 @@ def fallas_mesa(slug, decision, hash_contenido, cita, decidido_utc, version, col
     if not e.get("canales") or sin:
         fallas.append(f"estado.json no trae la huella de {', '.join(sin) or 'ningún canal'}: no se puede registrar")
     previas = [r for r in registro.leer() if r["slug"] == slug and r["version"] == str(e.get("version")) and not registro.es_auto(r)]
-    if previas:
+    # Ratify (N, 8-dic-2026, "Yes, make the change"): a version approved only by the retired issue route (N's 👍) and still
+    # `aprobado` takes N's mesa row on top, same version and same per-channel hashes, nothing else. The line refuses the old
+    # rows; this is how N's yes in conversation reaches a piece whose Short is already uploaded (reopening would need --retirado).
+    hashes_e = e.get("hashes") or {}
+    ratifica = bool(previas) and e.get("estado") == "aprobado" and not any(registro.es_mesa(r) for r in previas) \
+        and all(r["hash"] == hashes_e.get(r["canal"]) for r in previas)
+    if previas and not ratifica:
         r = previas[0]
         fallas.append(f"ya está registrada: la versión {e.get('version')} tiene fila de {r['aprobado_por']} (via {r['via']}, {r['aprobado_utc']}, "
                       f"huella {r['hash'][:12]}); no se vuelve a escribir")
-    elif e.get("estado") != "por-aprobar":
+    elif not ratifica and e.get("estado") != "por-aprobar":
         fallas.append(f"el estado de la pieza es {e.get('estado')!r}: solo se aprueba lo que está por-aprobar")
     if e.get("fix"):
         fallas.append("la pieza tiene revisiones en Fix: no se registra hasta que se arreglen (versión nueva)")
