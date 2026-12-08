@@ -20,6 +20,16 @@
  "sin_cifras": true,
  "datos_max_h": 12.0,
  "tanda": "relleno-dic-0713",
- "aprobado_evento_utc": "2026-11-15T00:04:30Z",
- "issue_n_system": 1252
+ "aprobado_evento_utc": "2026-12-08T17:55:02Z",
+ "issue_n_system": 1252,
+ "aprobacion": "mesa",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "N, 8-dic-2026, artefacto \"Reels de noviembre\" (video, caption y fecha de cada pieza): \"Sí, sale\" · chat: \"Listo respondido todos salen\" · \"arm up to 11 a day\"",
+  "decidido_utc": "2026-12-08T17:55:02Z",
+  "version": 1,
+  "hash_contenido": "4264bca8840f2dbf4cc8ec6a14ae5a4ea8186a06c6cdb9fd2b8529825899752b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-08T17:55:02Z: N, 8-dic-2026, artefacto \"Reels de noviembre\" (video, caption y fecha de cada pieza): \"Sí, sale\" · chat: \"Listo respondido todos salen\" · \"arm up to 11 a day\"",
+  "registrado_utc": "2026-12-08T18:02:01Z"
+ }
 }
