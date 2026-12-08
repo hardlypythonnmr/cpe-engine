@@ -1,0 +1,27 @@
+# One-off dispatch written by publicar.py on N's word (via Lauren). It fires once, dispatches publicar.yml and disables itself.
+# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron leave-while-its-good
+name: publicar una vez leave-while-its-good
+on:
+  schedule:
+    - cron: "20 1 11 12 *"
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only in 2026
+        id: hoy
+        run: |
+          if [ "$(date -u +%Y-%m-%d)" = "2026-12-11" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "si=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Dispatch publicar.yml
+        if: steps.hoy.outputs.si == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=leave-while-its-good -f canal=naos -f donde=instagram -f cuando=2026-12-11T01:20:00Z -f modo=publicar -f seco=false
+      - name: Disable this one-off workflow
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable publicar-una-vez-leave-while-its-good.yml -R "$GITHUB_REPOSITORY"
