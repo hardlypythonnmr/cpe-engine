@@ -114,7 +114,12 @@ jobs:
             timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
             sleep $((i * 20))
           done
-          echo "::warning::ffmpeg could not be installed; the line stops at the Instagram checks if the piece has video"
+          if ls "earn/naos/cola/aprobar/${SLUG}"/*.mp4 >/dev/null 2>&1; then
+            # stop before the line takes the reel-claim tag, so a later run can retry (10-dic: dj-p2 and no-words-the-spare-key burned their claims)
+            echo "::error::ffmpeg could not be installed and the piece has video; stopping before the claim so a later run can retry"
+            exit 1
+          fi
+          echo "::warning::ffmpeg could not be installed; the piece has no video, so the line goes on"
       - name: The channel's Pages repo (media hosting)
         if: ${{ steps.llaves.outputs.hospedar == 'true' && !inputs.seco }}
         uses: actions/checkout@v7
