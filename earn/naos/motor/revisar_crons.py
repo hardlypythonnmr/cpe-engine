@@ -161,6 +161,8 @@ def quitar(slug, url):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--de-verdad", action="store_true", help="dispatch, remove, commit and push (default: dry, print only)")
+    ap.add_argument("--sin-quitar", action="store_true",
+                    help="leave the crons of pieces that are out (the Action: its token cannot change workflow files)")
     ap.add_argument("--ahora", help="ISO UTC time to judge against (tests); default now")
     a = ap.parse_args(argv)
     ahora = registro.de_utc(a.ahora) if a.ahora else registro.ahora()
@@ -201,7 +203,7 @@ def main(argv=None):
                 print(f"      dispatched" if p.returncode == 0 else f"      dispatch failed: {(p.stdout + p.stderr).strip()[:300]}")
         elif estado == "fuera":
             print(f"      python3 earn/naos/motor/publicar.py --quitar-cron {c['slug']}  (then commit and push)")
-            if a.de_verdad:
+            if a.de_verdad and not a.sin_quitar:
                 print("      " + quitar(c["slug"], detalle))
     print("  " + ", ".join(f"{k} {v}" for k, v in sorted(cuenta.items())))
     return 0

@@ -1,0 +1,48 @@
+# revisar-crons: the hourly check for one-off Instagram crons that did not fire, run by GitHub instead of a Claude session
+# (N, 10-dic-2026, la planta, solo2: "Sí, a Actions"; the check itself was approved on 7-dic, cronh: "Sí").
+# It runs earn/naos/motor/revisar_crons.py --de-verdad --sin-quitar: it dispatches publicar.yml for an approved Reel whose
+# one-off cron missed, only inside N's approval window, and every other step of publicar.yml still runs (valve, approval,
+# keys, claim). It never removes crons (this token cannot change workflow files): the crons of pieces that are out stay
+# until Lauren removes them by hand with publicar.py --quitar-cron. It writes nothing to main; the report is the job log.
+# Minutes: one short job an hour (~1 minute, ~730 a month).
+name: revisar-crons
+
+on:
+  schedule:
+    - cron: "12 * * * *"
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "dry: print what it would do, dispatch nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: write  # only to dispatch publicar.yml and read its runs
+
+concurrency: { group: revisar-crons, cancel-in-progress: false }
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SECO: ${{ github.event_name == 'workflow_dispatch' && inputs.seco }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          lfs: false
+      - name: Check the one-off Instagram crons
+        run: |
+          git config user.name "cpe-revisar"; git config user.email "cpe-revisar@users.noreply.github.com"
+          if [ "$SECO" = "true" ]; then
+            python3 earn/naos/motor/revisar_crons.py
+          else
+            python3 earn/naos/motor/revisar_crons.py --de-verdad --sin-quitar
+          fi
