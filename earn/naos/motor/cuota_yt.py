@@ -37,6 +37,9 @@ PRESUPUESTO = {
     "margen": 1200,
 }
 assert sum(PRESUPUESTO.values()) == TOTAL
+# N, 10-dic-2026 (la planta, cuota9): "Sin reparto: 10.000 para el que llegue primero". Con SIN_REPARTO cada consumidor
+# puede gastar lo que quede del proyecto; el reparto de arriba queda solo como referencia en la tabla.
+SIN_REPARTO = True
 
 
 def ruta():
@@ -78,6 +81,8 @@ def saldo(consumidor=None, ahora=None):
     if consumidor is None:
         return TOTAL - gastado(None, ahora)
     _conocido(consumidor)
+    if SIN_REPARTO:
+        return TOTAL - gastado(None, ahora)
     return PRESUPUESTO[consumidor] - gastado(consumidor, ahora)
 
 
@@ -94,7 +99,7 @@ def puede(consumidor, unidades, ahora=None):
     libre = TOTAL - sum(g.values())
     if unidades > libre:
         return False
-    if consumidor == "shorts":
+    if consumidor == "shorts" or SIN_REPARTO:
         return True
     if g.get(consumidor, 0) + unidades > PRESUPUESTO[consumidor]:
         return False

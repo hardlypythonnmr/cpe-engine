@@ -19,8 +19,12 @@ class Base(unittest.TestCase):
         self.libro = os.path.join(self.tmp.name, "medicion", "cuota-yt.csv")
         self.env = mock.patch.dict(os.environ, {"NAOS_CUOTA_YT": self.libro})
         self.env.start()
+        # El reparto por consumidor (apagado desde cuota9, 10-dic-2026) sigue probado por si N lo vuelve a prender.
+        self.reparto = mock.patch.object(Q, "SIN_REPARTO", False)
+        self.reparto.start()
 
     def tearDown(self):
+        self.reparto.stop()
         self.env.stop()
         self.tmp.cleanup()
 
@@ -102,6 +106,18 @@ class PruebasPuede(Base):
     def test_lo_gastado_ayer_no_cuenta_hoy(self):
         Q.anotar("idiomas", "x", 6000, dt.datetime(2026, 11, 8, 20, 0, tzinfo=dt.timezone.utc))
         self.assertTrue(Q.puede("idiomas", 400, LUN))
+
+
+class PruebasSinReparto(Base):
+    def test_el_primero_que_llega_usa_los_10000(self):
+        self.reparto.stop()
+        self.reparto = mock.patch.object(Q, "SIN_REPARTO", True)
+        self.reparto.start()
+        self.assertTrue(Q.puede("idiomas", 9000, LUN))
+        Q.anotar("idiomas", "x", 9000, LUN)
+        self.assertTrue(Q.puede("comentarios", 1000, LUN))
+        self.assertFalse(Q.puede("shorts", 1001, LUN))
+        self.assertEqual(Q.saldo("shorts", LUN), 1000)
 
 
 class PruebasCli(Base):
