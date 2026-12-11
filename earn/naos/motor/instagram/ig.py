@@ -663,9 +663,14 @@ def salud(emitido=None, dias_min=10, ahora=None):
         return 1, f"FAIL: {e.linea()}\nWhat to do: {ARREGLO[e.clase]}"
     except (urllib.error.URLError, OSError, KeyError, IndexError, ValueError) as e:
         return 1, f"FAIL: could not reach Instagram ({type(e).__name__}).\nWhat to do: {ARREGLO['TRANSITORIO']}"
-    if (CUENTA["user_id"] and str(yo.get("user_id")) != CUENTA["user_id"]) or yo.get("username") != CUENTA["username"]:
+    # the account id is the identity, as in the write gate: a handle that differs only warns (a rename N has not done yet in
+    # the app, or one canales.json has not caught up with); without a known id the handle still has to match
+    if (CUENTA["user_id"] and str(yo.get("user_id")) != CUENTA["user_id"]) or (not CUENTA["user_id"] and yo.get("username") != CUENTA["username"]):
         return 1, (f"FAIL: the token is for @{yo.get('username')} ({yo.get('user_id')}), not @{CUENTA['username']}.\n"
                    f"What to do: generate the token again in a browser logged in to Instagram as {CUENTA['username']}.")
+    if yo.get("username") != CUENTA["username"]:
+        print(f"AVISO: the account {CUENTA['user_id']} is @{yo.get('username')}; canales.json expects @{CUENTA['username']} "
+              "(the id matches, so this is only the handle).", file=sys.stderr)
     usadas, tope = cupo.get("quota_usage", "?"), cupo.get("config", {}).get("quota_total", "?")
     vence, fuente = None, ""
     try:  # Instagram Login suele responder 403 aquí; si algún día responde, manda. Facebook: expires_at 0 = no vence

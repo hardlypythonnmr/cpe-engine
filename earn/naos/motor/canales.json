@@ -43,14 +43,15 @@
    }
   },
   "deedee": {
-   "nombre": "Dee Dee",
+   "nombre": "Hallucinated Alpha",
+   "was": {"nombre": "Dee Dee", "instagram": "artdirection_dd", "youtube_handle": "@debtdesiredirection", "youtube_titulo": "Done Damages", "hasta": "2026-12-11"},
    "objetivo": "The cultural and political content N asks for.",
    "marca_motor": "mercury",
    "valvula": "PUBLICAR_DEEDEE",
    "ia_por_defecto": false,
    "ia_nota": "AI disclosure is decided per piece: pieza.json 'sintetico' manda. This is only the default when a piece says nothing.",
    "identidad": "n-system: content-production-enterprise/channels/deedee/canal.json",
-   "nombre_nota": "Current handles until N renames the accounts after the platforms' limit (24-nov): Instagram @artdirection_dd, YouTube @debtdesiredirection.",
+   "nombre_nota": "Renamed in the registry on 11-dec-2026 (N, round 18: 'Hallucinated Alpha'; round 14 handle 'Bare, same both'). The accounts themselves are renamed by N by hand (YouTube Studio > Customization > Basic info; Instagram app > Edit profile); there is no rename API. Until he does, the platform scripts warn that the handle differs and post anyway: the account ids are the identity. The key deedee, the valve PUBLICAR_DEEDEE and the DD_* secret names stay.",
    "pages": {
     "repo_variable": "DD_PAGES_REPO",
     "base_variable": "DD_PAGES_BASE",
@@ -61,7 +62,8 @@
     "youtube": {
      "activo": true,
      "canal_id": "UCytkPYhBZpN_wl9E4o0W19A",
-     "handle": "@debtdesiredirection",
+     "handle": "@hallucinatedalpha",
+     "was": "@debtdesiredirection",
      "canal_motor": "mercury",
      "secretos": ["DD_OAUTH_CLIENT_ID", "DD_OAUTH_CLIENT_SECRET", "DD_OAUTH_REFRESH_TOKEN"],
      "opcionales": ["DD_YOUTUBE_API_KEY"]
@@ -69,7 +71,8 @@
     "instagram": {
      "activo": true,
      "user_id": "17841441415985060",
-     "usuario": "artdirection_dd",
+     "usuario": "hallucinatedalpha",
+     "was": "artdirection_dd",
      "api": "facebook",
      "secretos": ["DD_INSTAGRAM_TOKEN"],
      "opcionales": ["YOUTUBE_API_KEY"],

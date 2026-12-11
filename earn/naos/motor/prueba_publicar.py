@@ -591,8 +591,10 @@ class TestRegistro(unittest.TestCase):
     def test_dos_canales_con_sus_cuentas_y_solo_nombres_de_secretos(self):
         self.assertEqual(set(self.reg), {"naos", "deedee"})
         dd = self.reg["deedee"]["plataformas"]
-        self.assertEqual((dd["instagram"]["usuario"], dd["instagram"]["user_id"]), ("artdirection_dd", "17841441415985060"))
-        self.assertEqual((dd["youtube"]["handle"], dd["youtube"]["canal_id"]), ("@debtdesiredirection", "UCytkPYhBZpN_wl9E4o0W19A"))
+        self.assertEqual((dd["instagram"]["usuario"], dd["instagram"]["user_id"]), ("hallucinatedalpha", "17841441415985060"))
+        self.assertEqual((dd["instagram"]["was"], dd["youtube"]["was"]), ("artdirection_dd", "@debtdesiredirection"))
+        self.assertEqual((self.reg["deedee"]["nombre"], self.reg["deedee"]["was"]["nombre"]), ("Hallucinated Alpha", "Dee Dee"))
+        self.assertEqual((dd["youtube"]["handle"], dd["youtube"]["canal_id"]), ("@hallucinatedalpha", "UCytkPYhBZpN_wl9E4o0W19A"))
         self.assertEqual(dd["facebook"]["pagina_id"], "1460531677137999")
         naos = self.reg["naos"]["plataformas"]
         self.assertEqual((naos["instagram"]["usuario"], naos["youtube"]["canal_id"]), ("naos.v3", "UC7Lo3rK5sEOWuDYhAaQKtNw"))
@@ -615,11 +617,11 @@ class TestRegistro(unittest.TestCase):
 
     def test_ig_y_youtube_toman_las_cuentas_del_registro(self):
         ig = _cargar("ig_registro", os.path.join(AQUI, "instagram", "ig.py"))
-        self.assertEqual(ig.CUENTAS["mercury"]["username"], "artdirection_dd")
+        self.assertEqual(ig.CUENTAS["mercury"]["username"], "hallucinatedalpha")
         self.assertEqual(ig.CUENTAS["naos"]["username"], "naos.v3")
         sys.path.insert(0, os.path.join(AQUI, "youtube"))
         import ytapi
-        self.assertEqual(ytapi.config("mercury")["handle"], "@debtdesiredirection")
+        self.assertEqual(ytapi.config("mercury")["handle"], "@hallucinatedalpha")
         self.assertEqual(ytapi.config("mercury")["canal_id"], "UCytkPYhBZpN_wl9E4o0W19A")
         self.assertEqual(ytapi.config("naos")["canal_id"], "UC7Lo3rK5sEOWuDYhAaQKtNw")
 

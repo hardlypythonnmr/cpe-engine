@@ -1,0 +1,48 @@
+{
+ "_nota": "N's standing yes for Hallucinated Alpha (channel key deedee). The mark sender (remitente.py) posts a piece only when the valve PUBLICAR_DEEDEE is on AND a row here covers its format at that minute. Each row carries N's literal words and where they are logged (n-system history/n-words/naos.md). Only a PR that N merges changes this file. N withdraws a row with a word: the row gets 'retirada' (date and his words), it is never deleted. The valve off stops everything at once. n-system RULES section 2 and D-674.",
+ "filas": [
+  {
+   "id": "SY-1",
+   "tipo": "permanente",
+   "formatos": ["cierre", "jugada", "jugada_del_dia", "semana"],
+   "que": "code-made formats: the close, trade calls (and the call of the day), the weekly scoreboard",
+   "palabras": "Standing yes, code-made",
+   "dicho_utc": "2026-12-11T14:45:00Z",
+   "fuente": "n-words 2026-12-11 ~14:45Z, round 17 (release)",
+   "desde_utc": "2026-12-11T14:45:00Z",
+   "hasta_utc": null,
+   "condicion": "the number check passes (every number on the frame equals the log and the reconciliation; the demo line and the disclaimer are in the post text)",
+   "retirada": null
+  },
+  {
+   "id": "SY-2",
+   "tipo": "permanente",
+   "formatos": ["tablero", "resumen"],
+   "que": "mark boards (and the 08:30 roundup board), as Stories and carousels",
+   "palabras": "yes join and as carrousels as well we should have along the shorts and stories and images",
+   "dicho_utc": "2026-12-11T16:25:00Z",
+   "fuente": "n-words 2026-12-11 ~16:25Z, round 24 (mark boards)",
+   "desde_utc": "2026-12-11T16:25:00Z",
+   "hasta_utc": null,
+   "condicion": "the number check passes, as SY-1",
+   "retirada": null
+  },
+  {
+   "id": "PRE-1",
+   "tipo": "preaprobacion",
+   "formatos": ["*"],
+   "que": "everything made during production and Monday, room-made pieces included",
+   "palabras": "full volume and i preapprove everything during production and monday",
+   "dicho_utc": "2026-12-11T16:25:00Z",
+   "fuente": "n-words 2026-12-11 ~16:25Z, round 24 (volume)",
+   "desde_utc": "2026-12-11T16:25:00Z",
+   "hasta_utc": "2026-12-15T04:59:00Z",
+   "hasta_ny": "2026-12-14T23:59 America/New_York",
+   "condicion": "a code-made piece still passes its number check; a room-made piece still goes through the line with its file hash recorded",
+   "retirada": null
+  }
+ ],
+ "contexto": {
+  "marcas": "N, round 21, 2026-12-11 ~15:45Z: 'we post every open and every close real market and dayes and everything else we already planned plus the school explaining everything'"
+ }
+}

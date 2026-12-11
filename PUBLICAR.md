@@ -13,6 +13,7 @@ other way. Lauren runs it only on N's word, one ask at a time.
 | The ledger of the line's live runs (created on the first live run) | `earn/naos/medicion/publicar.csv` |
 | The old per-channel Actions (do not run) | `archive/github-workflows/` |
 | The daily read-only measurement of both channels (posts nothing) | `.github/workflows/medir.yml`, `earn/naos/motor/medir_diario.py` |
+| Hallucinated Alpha's mark sender, N's standing yes and the marks (code-made formats only; no schedule exists) | `earn/naos/motor/marcas/` (`LEEME.md`) |
 
 **Status on 25-nov-2026:** `publicar.yml` is on `main` (merged in #137), so it can be dispatched. N decided the same day
 (25-nov-2026): a piece goes out with ONE command from a session (section 1), Instagram at a time goes by the

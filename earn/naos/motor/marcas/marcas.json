@@ -1,0 +1,268 @@
+{
+ "_nota": "The marks of Hallucinated Alpha (channel key deedee), as data for the mark sender (remitente.py). Source: n-system earn/content-production-enterprise/channels/trading-desk/lanzamiento/RONDA-lauren-v1.md section 10.2 (slots), 10.3 (what posts where) and 10.5 (room-made slots), from N's round 21 (11-dec-2026): 'we post every open and every close real market and dayes and everything else we already planned plus the school explaining everything'. Every time is New York (America/New_York). Change a slot or an output here, by PR, on N's word.",
+ "zona": "America/New_York",
+ "canal": "deedee",
+ "temporada": {
+  "desde": "2026-12-13",
+  "hasta": "2027-01-12",
+  "cierre_desde": "2026-12-14",
+  "semana_desde": "2026-12-20"
+ },
+ "marcas": {
+  "manana": {
+   "_dias": "Monday to Friday: the 00:00 to 16:00 marks of each trading day",
+   "00:00": [
+    "true daily open"
+   ],
+   "01:30": [
+    "Tokyo closes",
+    "London true session open"
+   ],
+   "02:00": [
+    "London killzone opens"
+   ],
+   "03:00": [
+    "London opens (LSE)"
+   ],
+   "05:00": [
+    "London killzone closes"
+   ],
+   "07:00": [
+    "New York killzone opens"
+   ],
+   "07:30": [
+    "NY AM true session open"
+   ],
+   "08:30": [
+    "N's first open, the US data"
+   ],
+   "09:30": [
+    "N's NY open, the cash open"
+   ],
+   "10:00": [
+    "New York killzone closes",
+    "London close killzone opens"
+   ],
+   "11:30": [
+    "London closes (LSE)"
+   ],
+   "12:00": [
+    "London close killzone closes",
+    "NY lunch opens"
+   ],
+   "13:00": [
+    "NY lunch closes"
+   ],
+   "13:30": [
+    "NY PM true session open"
+   ],
+   "16:00": [
+    "New York closes"
+   ]
+  },
+  "tarde": {
+   "_dias": "Sunday to Thursday evenings: they open the next day's Asian session",
+   "19:00": [
+    "Tokyo opens",
+    "the contest day starts (00:00 UTC)"
+   ],
+   "19:30": [
+    "Asia true session open"
+   ],
+   "20:00": [
+    "Asian killzone opens"
+   ],
+   "22:00": [
+    "Asian killzone closes"
+   ]
+  },
+  "extra": {
+   "_nota": "marks that join a slot on some days only",
+   "martes 00:00": "true weekly open (N, round 21: 'true open is tue 00:00')",
+   "segundo lunes 00:00": "true monthly open"
+  },
+  "clave_renderer": {
+   "_nota": "the --marca key of cierre.py for each slot (the board's title); Tuesday 00:00 takes true-weekly-open and the second Monday's 00:00 true-monthly-open",
+   "00:00": "true-daily-open",
+   "01:30": "tokyo-close",
+   "02:00": "london-kz-open",
+   "03:00": "london-open",
+   "05:00": "london-kz-close",
+   "07:00": "ny-kz-open",
+   "07:30": "ny-am-true-open",
+   "08:30": "us-data",
+   "09:30": "ny-open",
+   "10:00": "ny-kz-close",
+   "11:30": "london-close",
+   "12:00": "ny-lunch",
+   "13:00": "ny-lunch-end",
+   "13:30": "ny-pm-true-open",
+   "16:00": "ny-close",
+   "19:00": "tokyo-open",
+   "19:30": "asia-true-open",
+   "20:00": "asia-kz-open",
+   "22:00": "asia-kz-close"
+  }
+ },
+ "festivos": {
+  "2026-12-24": {
+   "quitar": [
+    "11:30",
+    "16:00",
+    "20:00",
+    "22:00"
+   ],
+   "nota": "LSE closes 07:30 NY (merges into 07:30), NYSE 13:00 (merges into 13:00); that evening only Tokyo's 19:00 open runs",
+   "anadir": {
+    "07:30": "London closes early (LSE half day)",
+    "13:00": "New York closes early (NYSE 13:00)"
+   }
+  },
+  "2026-12-25": {
+   "solo": [
+    "01:30"
+   ],
+   "nota": "London and New York shut; only Tokyo's 01:30 close and the close at 19:30"
+  }
+ },
+ "formatos": {
+  "_nota": "What each format renders with and where it goes. salidas: ig_historia (the 1080x1920 still as a Story), ig_carrusel (the 1080x1350 feed images as one carousel), ig_imagen (the first feed image alone), ig_reel and yt_short (the vertical MP4). origen: codigo (the sender renders it) or sala (a room delivers it).",
+  "tablero": {
+   "nombre": "mark board",
+   "origen": "codigo",
+   "renderer": "cierre.py",
+   "salidas": [
+    "ig_historia",
+    "ig_carrusel"
+   ],
+   "nota": "N, round 24: 'yes join and as carrousels as well'. Add yt_short here if N wants boards as Shorts too (up to 17 more YouTube uploads a weekday)"
+  },
+  "resumen": {
+   "nombre": "overnight roundup (the 08:30 board)",
+   "origen": "codigo",
+   "renderer": "cierre.py",
+   "salidas": [
+    "ig_historia",
+    "ig_carrusel"
+   ],
+   "nota": "no roundup renderer exists: the 08:30 board, with the calls since 22:00 listed in the queue entry"
+  },
+  "cierre": {
+   "nombre": "the close",
+   "origen": "codigo",
+   "renderer": "cierre.py",
+   "salidas": [
+    "ig_reel",
+    "yt_short"
+   ]
+  },
+  "semana": {
+   "nombre": "weekly scoreboard and gap report",
+   "origen": "codigo",
+   "renderer": "semana.py",
+   "salidas": [
+    "ig_carrusel",
+    "yt_short"
+   ]
+  },
+  "jugada": {
+   "nombre": "trade call",
+   "origen": "codigo",
+   "renderer": "jugada.py",
+   "salidas": [
+    "ig_historia"
+   ]
+  },
+  "jugada_del_dia": {
+   "nombre": "call of the day",
+   "origen": "codigo",
+   "renderer": "jugada.py",
+   "salidas": [
+    "ig_reel",
+    "yt_short"
+   ]
+  },
+  "sala": {
+   "nombre": "room-made piece",
+   "origen": "sala",
+   "renderer": "",
+   "salidas": []
+  }
+ },
+ "reglas": {
+  "jugada_espera_min": 60,
+  "jugada_del_dia_ventana": [
+   "07:00",
+   "10:00"
+  ],
+  "cierre_hora": "19:30",
+  "semana_hora": "domingo 20:00",
+  "resumen_hora": "08:30"
+ },
+ "sala": [
+  {
+   "fecha": "2026-12-13",
+   "hora": "18:00",
+   "pieza": "Trailer",
+   "salidas": [
+    "yt_16x9",
+    "yt_short",
+    "ig_reel"
+   ]
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "09:30",
+   "pieza": "The replay short",
+   "salidas": [
+    "yt_short",
+    "ig_reel"
+   ]
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "12:00",
+   "pieza": "Episode 1",
+   "salidas": [
+    "yt_16x9",
+    "ig_reel"
+   ]
+  },
+  {
+   "fecha": "2026-12-14",
+   "hora": "20:00",
+   "pieza": "School S1: What a killzone is",
+   "salidas": [
+    "yt_short",
+    "ig_reel"
+   ]
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "00:00",
+   "pieza": "School S2: What a true open is",
+   "salidas": [
+    "yt_short",
+    "ig_reel"
+   ]
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "12:00",
+   "pieza": "Team intro: Huddle",
+   "salidas": [
+    "yt_short",
+    "ig_reel"
+   ]
+  },
+  {
+   "fecha": "2026-12-15",
+   "hora": "13:30",
+   "pieza": "Origin: Huddle",
+   "salidas": [
+    "yt_16x9",
+    "ig_reel"
+   ]
+  }
+ ]
+}

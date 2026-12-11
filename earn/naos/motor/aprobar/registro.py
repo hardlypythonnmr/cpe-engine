@@ -496,6 +496,10 @@ def cruce_con_estado(fila, filas, cola=None, estados=("aprobado", "subiendo")):
         mal = falla_fila_mesa(fila, _estado_json(fila["slug"], cola))
         if mal:
             return mal
+    elif es_permanente(fila):  # el sí permanente de N (D-674): una fila de si_permanente.json vigente para el formato
+        mal = falla_fila_permanente(fila, _estado_json(fila["slug"], cola), _pieza_json(fila["slug"], cola))
+        if mal:
+            return mal
     else:
         ap = aprobador_versionado()
         if not ap or fila["aprobado_por"].lower() != ap.lower():
@@ -509,7 +513,7 @@ def cruce_con_estado(fila, filas, cola=None, estados=("aprobado", "subiendo")):
         return "no hay estado.json de la pieza: la fila no salió de aprobar.py"
     if e.get("estado") not in estados:
         return f"estado.json dice {e.get('estado')!r}, no aprobado"
-    issue_e = str(e.get("issue") or "") if es_mesa(fila) else str(e.get("issue"))  # la pieza de la mesa puede no tener issue
+    issue_e = str(e.get("issue") or "") if es_mesa(fila) or es_permanente(fila) else str(e.get("issue"))  # la pieza de la mesa (o del sí permanente) puede no tener issue
     if str(e.get("version")) != fila["version"] or issue_e != fila["issue"]:
         return "la versión o el issue de la fila no son los de estado.json"
     if (e.get("hashes") or {}).get(fila["canal"]) != fila["hash"]:
@@ -704,6 +708,57 @@ def falla_fila_mesa(fila, e):
     if m.get("leyenda") != fila.get("cita") or fila.get("cita") != leyenda_mesa(m.get("decidido_utc"), m.get("cita")):
         return "la leyenda de la fila no es la que guardó estado.json con las palabras de N"
     return ""
+
+
+# N's standing yes (n-system RULES section 2 and D-674, 11-dec-2026): a code-made format of Hallucinated Alpha goes out
+# through the mark sender (motor/marcas/remitente.py) on one standing row of motor/marcas/si_permanente.json, which carries
+# N's literal words. The sender writes one row per post, signed "permanente" (never N's user, never the mesa), whose cita
+# starts "permanente <row id>:" and whose piece names its format (pieza.json formato_marca). It is valid only while that
+# row covers that format at the post's time and is not withdrawn.
+VIA_PERMANENTE = "permanente"
+SI_PERMANENTE = os.environ.get("NAOS_SI_PERMANENTE") or os.path.normpath(os.path.join(AQUI, "..", "marcas", "si_permanente.json"))
+
+
+def es_permanente(fila):
+    return VIA_PERMANENTE in ((fila.get("aprobado_por") or "").strip().lower(), (fila.get("via") or "").strip().lower())
+
+
+def fila_permanente(id_, formato, t, ruta=None):
+    """(row, '') when the standing row id_ of si_permanente.json covers formato at t; (None, why) when not."""
+    try:
+        with open(ruta or SI_PERMANENTE, encoding="utf-8") as f:
+            filas = json.load(f).get("filas") or []
+    except (OSError, ValueError) as e:
+        return None, f"no puedo leer si_permanente.json ({e})"
+    f = next((x for x in filas if x.get("id") == id_), None)
+    if not f:
+        return None, f"si_permanente.json no tiene la fila {id_}"
+    if f.get("retirada"):
+        return None, f"N retiró la fila {id_} ({f['retirada']})"
+    if formato not in (f.get("formatos") or []) and "*" not in (f.get("formatos") or []):
+        return None, f"la fila {id_} no cubre el formato {formato!r}"
+    desde, hasta = de_utc(f.get("desde_utc") or ""), de_utc(f.get("hasta_utc") or "") if f.get("hasta_utc") else None
+    if not desde or not t or t < desde or (hasta and t > hasta):
+        return None, f"la fila {id_} no está vigente a las {a_utc(t) if t else '?'} ({f.get('desde_utc')} a {f.get('hasta_utc') or 'sin fin'})"
+    if not str(f.get("palabras") or "").strip():
+        return None, f"la fila {id_} no trae las palabras literales de N"
+    return f, ""
+
+
+def falla_fila_permanente(fila, e, p):
+    """'' si la fila 'permanente' se apoya en una fila vigente de si_permanente.json para el formato de la pieza; si no, la razón."""
+    if (fila.get("aprobado_por") or "").strip().lower() != VIA_PERMANENTE or (fila.get("via") or "").strip().lower() != VIA_PERMANENTE:
+        return "una fila del sí permanente lleva aprobado_por = via = permanente: no vale con el usuario de N ni con otra vía"
+    m = re.match(r"permanente (\S+?):", fila.get("cita") or "")
+    if not m:
+        return "la fila del sí permanente no nombra su fila de si_permanente.json ('permanente <id>: ...')"
+    if (e or {}).get("aprobacion") != VIA_PERMANENTE:
+        return 'la fila es del sí permanente y estado.json no trae aprobacion "permanente": la fila no salió del remitente'
+    formato = str((p or {}).get("formato_marca") or "")
+    if not formato:
+        return "la pieza no dice su formato (pieza.json formato_marca): el sí permanente es por formato"
+    _, razon = fila_permanente(m.group(1), formato, de_utc(fila.get("sale_utc") or ""))
+    return razon
 
 
 def reglas_vp():
