@@ -1,0 +1,57 @@
+{
+ "clave": "2027-01-09|almanac-jan27-18-taurus",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 6.5 s: a night band at the top with the headline \"Taurus in January 2027\", \"work might be on your mind\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"Taurus, Sun in your tenth: work might be on your mind. Watch how someone you admire works.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "6.458 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-18-room10.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 187d0906a2b86e29365bc779d965c0a5242f5e5af3d3d5ae2d463876ef9ff6e3"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-09T20:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-18-room10.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "187d0906a2b86e29365bc779d965c0a5242f5e5af3d3d5ae2d463876ef9ff6e3"
+ },
+ "titulo": "Taurus · late January 2027",
+ "descripcion": "Taurus, Sun in your tenth: work might be on your mind. Watch how someone you admire works.\n\nOur reading of Western astrology for Taurus, sun or rising: the Sun in Aquarius from 20 January, from the NAOS Almanac 2027. It is a reading offered for reflection; nothing in it is advice on health, money or law.\n\nSky positions: our computation with Skyfield on NASA JPL's DE440s ephemeris.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Taurus #January2027 #NAOSAlmanac",
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). The Story of the same day is its own piece.",
+ "tags_youtube": [
+  "Taurus",
+  "Taurus 2027",
+  "January 2027",
+  "astrology 2027",
+  "weekly astrology",
+  "pixel art",
+  "NAOS Almanac"
+ ],
+ "slug": "almanac-jan27-18-taurus-yt",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

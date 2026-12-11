@@ -1,0 +1,48 @@
+{
+ "clave": "2027-01-13|almanac-jan27-25-sagittarius",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 6.1 s: a night band at the top with the headline \"Sagittarius in January 2027\", \"you may notice more around you\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"For Sagittarius, the third: you may notice more around you. Count the cats on your block.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "6.138 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-25-room3.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 41bce8b6d88e57760bc75a3a8b64665bf70e1dda03c93ec47731cdc9d98a9725"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-13T14:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-25-room3.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "41bce8b6d88e57760bc75a3a8b64665bf70e1dda03c93ec47731cdc9d98a9725"
+ },
+ "titulo": "Almanac Story JAN-25-room3: Sagittarius · late January 2027",
+ "descripcion": "",
+ "caption": "",
+ "canales": [
+  "historia"
+ ],
+ "slug": "almanac-jan27-25-sagittarius-story",
+ "video": "historia.mp4",
+ "archivo": "historia.mp4"
+}

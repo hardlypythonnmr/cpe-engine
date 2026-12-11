@@ -1,0 +1,61 @@
+{
+ "clave": "|intl-es-expl-microseasons-s1",
+ "sintetico": true,
+ "idioma": "es",
+ "alt": "Pixel art, 9:16: banda nocturna arriba con el titular \"¿Y si tu año tuviera 72 estaciones?\" los primeros 3 s; el jardín de la veranda en cuatro estaciones con Cella, la gata gris atigrada, el anillo de los 72 kō, el nombre del kō y su fecha de 2027 en español, subtítulos blancos pequeños.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "33.000 s, 1080x1920, 24 fps (EN 29.708 s)"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.1, \"true_peak_dbtp\": -2.6}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Lauren read every flag: each is a spoken number the model wrote as digits, the brand name 72 Microseasons or one accent spelling; no missing, extra or doubled word. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.57, \"expected\": \"setenta y dos\", \"heard\": \"72\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 7.79, \"expected\": \"setenta y dos\", \"heard\": \"72\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.57, \"expected\": \"cinco\", \"heard\": \"5\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 24.01, \"expected\": \"Microseasons las\", \"heard\": \"Micro Seasons la\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 28.15, \"expected\": \"cinco\", \"heard\": \"5\", \"seg\": \"s1 [0, 0]\"}]"
+  },
+  {
+   "que": "Captions inside safe area",
+   "estado": "OK",
+   "nota": "[204, 1356, 876, 1440]"
+  },
+  {
+   "que": "Flash rate",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice (eleven_v4); Higgsfield stills made earlier, animated in code; no new image"
+  },
+  {
+   "que": "Translation",
+   "estado": "OK",
+   "nota": "español (Colombia); second pass line by line (tools/check_text.py: hard 0)"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/es/expl-microseasons-s1/out/microseasons-short-s1.es.mp4",
+  "version": "intl-v1",
+  "sha256": "40e8cb00d0f67b23a9e694446cf8665df42f9ecfdc1251ff225c1d6db40bda59",
+  "en": "content-production-enterprise/channels/naos/pieces/explainers/japans-72-microseasons/out-v2/microseasons-short-s1.mp4"
+ },
+ "titulo": "¿Y si tu año tuviera 72 estaciones? El viejo almanaque de Japón",
+ "descripcion": "Contado a partir de \"Japan's 72 Microseasons\", la primera publicación del boletín 72 Microseasons (firma Kurashi no Koyomi), 5 de febrero de 2023: https://72microseasons.substack.com/p/japans-72-microseasons . Los nombres y su sentido siguen la lista de los 72 kō de la Wikipedia en japonés (\"七十二候\"), que también es nuestra fuente sobre cómo los calendaristas del periodo Edo ajustaron los 72 kō a Japón, la lista del almanaque de 1874 y Hangeshō (\"半夏生\"). Las fechas del calendario (1685, Shibukawa; el cambio que entró en vigor en 1873) son de la Biblioteca Nacional de la Dieta, \"The Japanese Calendar\": https://www.ndl.go.jp/koyomi/e/history/calendar.html . Las versiones en español, las fechas de 2027, las palabras y las imágenes son nuestras. El boletín no hizo ni respalda este video.\n\nEl almanaque del Japón antiguo contaba setenta y dos estaciones de unos cinco días, cada una con el nombre de algo que se podía ver: el viento del este derrite el hielo, llegan las golondrinas.\n\nVoz sintética (ElevenLabs). Imágenes en pixel art dibujadas en código sobre láminas hechas con IA (Higgsfield).\n\nVersión en español de una pieza de NAOS: la voz es una traducción del original en inglés.\n\n#Shorts #microestaciones #japón",
+ "slug": "intl-es-expl-microseasons-s1",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

@@ -1,0 +1,48 @@
+{
+ "clave": "2027-01-04|almanac-jan27-08-leo",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 8.3 s: a night band at the top with the headline \"Leo in January 2027\", \"keep it tiny: one daily habit\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"Leo, your sixth: you might want to fix every habit at once. Keep it tiny: pick one daily habit and tick it on paper.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "8.298 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-08-room6.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 7c6c048b6f9f379bf2b65c840ef5452245a2a259ec58a20e187471677ce4c632"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-04T20:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-08-room6.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "7c6c048b6f9f379bf2b65c840ef5452245a2a259ec58a20e187471677ce4c632"
+ },
+ "titulo": "Almanac Story JAN-08-room6: Leo · January 2027",
+ "descripcion": "",
+ "caption": "",
+ "canales": [
+  "historia"
+ ],
+ "slug": "almanac-jan27-08-leo-story",
+ "video": "historia.mp4",
+ "archivo": "historia.mp4"
+}

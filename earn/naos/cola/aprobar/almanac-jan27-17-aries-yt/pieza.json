@@ -1,0 +1,57 @@
+{
+ "clave": "2027-01-09|almanac-jan27-17-aries",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 6.4 s: a night band at the top with the headline \"Aries in January 2027\", \"friends may be on your mind\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"Aries, the eleventh: friends may be on your mind. Notice which friend you think of first.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "6.378 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-17-room11.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 1e9347c155e061ab0612f284ee6c9e339ea3d9bf74dc953d856a5a5a962ccda8"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-09T14:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-17-room11.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "1e9347c155e061ab0612f284ee6c9e339ea3d9bf74dc953d856a5a5a962ccda8"
+ },
+ "titulo": "Aries · late January 2027",
+ "descripcion": "Aries, the eleventh: friends may be on your mind. Notice which friend you think of first.\n\nOur reading of Western astrology for Aries, sun or rising: the Sun in Aquarius from 20 January, from the NAOS Almanac 2027. It is a reading offered for reflection; nothing in it is advice on health, money or law.\n\nSky positions: our computation with Skyfield on NASA JPL's DE440s ephemeris.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Aries #January2027 #NAOSAlmanac",
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). The Story of the same day is its own piece.",
+ "tags_youtube": [
+  "Aries",
+  "Aries 2027",
+  "January 2027",
+  "astrology 2027",
+  "weekly astrology",
+  "pixel art",
+  "NAOS Almanac"
+ ],
+ "slug": "almanac-jan27-17-aries-yt",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

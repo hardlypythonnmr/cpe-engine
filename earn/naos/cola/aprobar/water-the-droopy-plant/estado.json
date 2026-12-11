@@ -1,9 +1,9 @@
 {
  "slug": "water-the-droopy-plant",
- "issue": 70,
- "version": 1,
+ "issue": null,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-11-27T19:00:00Z",
+ "sale_utc": "2026-12-31T17:00:00Z",
  "datos_utc": "",
  "hash_contenido": "5b4c62e4d879a3f0f7e1290927c9c0a95256f3e19a27642db5374f3191282aa5",
  "hashes": {
@@ -14,12 +14,27 @@
   "short",
   "reel"
  ],
- "comentario_vista_previa_id": 6866435062,
  "fix": false,
- "aprobador": "hardlypythonnmr",
+ "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "tanda": "llenado-2730",
- "aprobado_evento_utc": "2026-11-13T22:32:12Z",
- "issue_n_system": 1215
+ "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-11T09:15:56Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "5b4c62e4d879a3f0f7e1290927c9c0a95256f3e19a27642db5374f3191282aa5",
+  "retirado": true
+ },
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T13:26:27Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "N, 4-dic-2026 13:26:27Z, decisions page, privados: \"Súbelos de nuevo\" (option he picked: \"Que yo los vuelva a subir como nuevos en su día de la cola y tú borres los viejos privados cuando quieras.\") · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "decidido_utc": "2026-12-04T13:26:27Z",
+  "version": 2,
+  "hash_contenido": "5b4c62e4d879a3f0f7e1290927c9c0a95256f3e19a27642db5374f3191282aa5",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T13:26:27Z: N, 4-dic-2026 13:26:27Z, decisions page, privados: \"Súbelos de nuevo\" (option he picked: \"Que yo los vuelva a subir como nuevos en su día de la cola y tú borres los viejos privados cuando quieras.\") · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "registrado_utc": "2026-12-11T09:15:57Z"
+ }
 }

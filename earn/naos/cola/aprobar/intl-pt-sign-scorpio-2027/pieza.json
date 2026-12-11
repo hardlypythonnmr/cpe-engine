@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-pt-sign-scorpio-2027",
+ "sintetico": true,
+ "idioma": "pt",
+ "alt": "Pixel art, 9:16: faixa noturna no alto com a manchete \"Escorpião em janeiro de 2027\" o clipe todo; embaixo, os cômodos das casas de Escorpião como janelas acesas na casa à noite e as naturezas-mortas dos conselhos, com Cella, a gata cinza rajada, e legendas brancas pequenas.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "36.583 s, 1080x1920, 24 fps; clips JAN-11-room3 + JAN-24-room4 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.1, \"true_peak_dbtp\": -1.9}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.87, \"expected\": \"dois mil e vinte e sete. Nossa\", \"heard\": \"2027. Massa\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.17, \"expected\": \"sete\", \"heard\": \"7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 13.69, \"expected\": \"três:\", \"heard\": \"3.\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 19.01, \"expected\": \"ouvir\", \"heard\": \"ouviu\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 21"
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "5 fallas; 5 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/pt/sign-scorpio-2027/out/sign-scorpio-2027.pt.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "fa8f9b79846bab48f8d90eb61cd1260bb6fa14800b9208eaaeb0f3bf4f0f1b02"
+ },
+ "titulo": "Escorpião 2027: o seu janeiro na nossa leitura da astrologia ocidental",
+ "descripcion": "Com a lua nova em Capricórnio, em 7 de janeiro: Para Escorpião, a casa três: os vizinhos podem ter mais a dizer. Guarde uma página de frases que você ouvir por acaso.\n\nA partir de 20 de janeiro, com o Sol em Aquário: Escorpião, na sua casa quatro: o lar pode puxar você para dentro. Cozinhe em casa uma noite, sem telas.\n\nNossa leitura da astrologia ocidental para Escorpião, signo solar ou ascendente, do Almanaque NAOS 2027. É uma leitura para reflexão; nada do que ela diz é conselho de saúde, de dinheiro ou jurídico.\n\nPosições do céu: nosso cálculo com Skyfield sobre a efeméride DE440s do JPL da NASA.\nImagens: quadros feitos com Higgsfield, animados em código. As vozes são sintéticas (ElevenLabs).\nVersão em português do Almanaque NAOS, publicado em inglês.\n\n#Shorts #Escorpião2027 #Janeiro2027 #AlmanaqueNAOS",
+ "caption_instagram": "Escorpião em janeiro de 2027. Para Escorpião, a casa três: os vizinhos podem ter mais a dizer. Guarde uma página de frases que você ouvir por acaso.\n\nNossa leitura da astrologia ocidental, sol ou ascendente. Vozes sintéticas (ElevenLabs).\n\n#Escorpião2027 #AlmanaqueNAOS",
+ "slug": "intl-pt-sign-scorpio-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

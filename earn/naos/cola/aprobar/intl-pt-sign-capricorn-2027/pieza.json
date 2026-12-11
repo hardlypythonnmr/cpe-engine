@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-pt-sign-capricorn-2027",
+ "sintetico": true,
+ "idioma": "pt",
+ "alt": "Pixel art, 9:16: faixa noturna no alto com a manchete \"Capricórnio em janeiro de 2027\" o clipe todo; embaixo, os cômodos das casas de Capricórnio como janelas acesas na casa à noite e as naturezas-mortas dos conselhos, com Cella, a gata cinza rajada, e legendas brancas pequenas.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "37.708 s, 1080x1920, 24 fps; clips JAN-13-room1 + JAN-26-room2 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.0, \"true_peak_dbtp\": -1.9}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.89, \"expected\": \"dois mil e vinte e sete.\", \"heard\": \"2027.\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"delete\", \"t\": 7.24, \"expected\": \"o\", \"heard\": \"\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.07, \"expected\": \"sete\", \"heard\": \"7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 14.85, \"expected\": \"um:\", \"heard\": \"1.\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 22.67, \"expected\": \"vinte\","
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "9 fallas; 9 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/pt/sign-capricorn-2027/out/sign-capricorn-2027.pt.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "d0840952b78d018374ac0df8105bb4208e364395df1c08221802a6d6a282d2fa"
+ },
+ "titulo": "Capricórnio 2027: o seu janeiro na nossa leitura da astrologia ocidental",
+ "descripcion": "Com a lua nova em Capricórnio, em 7 de janeiro: Capricórnio, é a sua lua nova, na sua casa um: talvez dê vontade de começar de novo. Escreva o seu nome de outro jeito, só nesta semana.\n\nA partir de 20 de janeiro, com o Sol em Aquário: Capricórnio, sua casa dois: as suas coisas podem chamar a sua atenção. Fotografe o seu canto favorito.\n\nNossa leitura da astrologia ocidental para Capricórnio, signo solar ou ascendente, do Almanaque NAOS 2027. É uma leitura para reflexão; nada do que ela diz é conselho de saúde, de dinheiro ou jurídico.\n\nPosições do céu: nosso cálculo com Skyfield sobre a efeméride DE440s do JPL da NASA.\nImagens: quadros feitos com Higgsfield, animados em código. As vozes são sintéticas (ElevenLabs).\nVersão em português do Almanaque NAOS, publicado em inglês.\n\n#Shorts #Capricórnio2027 #Janeiro2027 #AlmanaqueNAOS",
+ "caption_instagram": "Capricórnio em janeiro de 2027. Capricórnio, é a sua lua nova, na sua casa um: talvez dê vontade de começar de novo. Escreva o seu nome de outro jeito, só nesta semana.\n\nNossa leitura da astrologia ocidental, sol ou ascendente. Vozes sintéticas (ElevenLabs).\n\n#Capricórnio2027 #AlmanaqueNAOS",
+ "slug": "intl-pt-sign-capricorn-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

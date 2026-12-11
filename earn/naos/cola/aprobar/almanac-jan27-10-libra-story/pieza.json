@@ -1,0 +1,48 @@
+{
+ "clave": "2027-01-05|almanac-jan27-10-libra",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 7.0 s: a night band at the top with the headline \"Libra in January 2027\", \"home might ask for a change\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"Libra, in your fourth: home might ask for a change. Move one piece of furniture a hand's width.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "6.978 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-10-room4.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 d08cf22567d60a8cb152aa7c65c503c13d1ea0ed42d188752f037bb51562fc7b"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-05T20:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-10-room4.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "d08cf22567d60a8cb152aa7c65c503c13d1ea0ed42d188752f037bb51562fc7b"
+ },
+ "titulo": "Almanac Story JAN-10-room4: Libra · January 2027",
+ "descripcion": "",
+ "caption": "",
+ "canales": [
+  "historia"
+ ],
+ "slug": "almanac-jan27-10-libra-story",
+ "video": "historia.mp4",
+ "archivo": "historia.mp4"
+}

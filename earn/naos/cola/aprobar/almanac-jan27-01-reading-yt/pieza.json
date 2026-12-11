@@ -1,0 +1,55 @@
+{
+ "clave": "2027-01-01|almanac-jan27-01-reading",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 6.5 s: a night band at the top with the headline \"January 2027\", \"say one goal in one plain sentence\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"Take advantage of it: pick one goal you'd still want in December and say it in one plain sentence.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "6.538 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-01-advice-say_it_plainly.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 258d3a0be9339e8763951608f971301ac37d117326819cc0120056851798084e"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-01T14:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-01-advice-say_it_plainly.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "258d3a0be9339e8763951608f971301ac37d117326819cc0120056851798084e"
+ },
+ "titulo": "January 2027 · our reading of Western astrology",
+ "descripcion": "Take advantage of it: pick one goal you'd still want in December and say it in one plain sentence.\n\nOur reading of Western astrology for January 2027, sun or rising: the new moon in Capricorn on 7 January, from the NAOS Almanac 2027. It is a reading offered for reflection; nothing in it is advice on health, money or law.\n\nSky positions: our computation with Skyfield on NASA JPL's DE440s ephemeris.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #astrology #January2027 #NAOSAlmanac",
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). The Story of the same day is its own piece.",
+ "tags_youtube": [
+  "January 2027",
+  "astrology 2027",
+  "weekly astrology",
+  "pixel art",
+  "NAOS Almanac"
+ ],
+ "slug": "almanac-jan27-01-reading-yt",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

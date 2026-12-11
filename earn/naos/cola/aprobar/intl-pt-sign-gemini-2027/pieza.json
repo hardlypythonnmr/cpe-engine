@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-pt-sign-gemini-2027",
+ "sintetico": true,
+ "idioma": "pt",
+ "alt": "Pixel art, 9:16: faixa noturna no alto com a manchete \"Gêmeos em janeiro de 2027\" o clipe todo; embaixo, os cômodos das casas de Gêmeos como janelas acesas na casa à noite e as naturezas-mortas dos conselhos, com Cella, a gata cinza rajada, e legendas brancas pequenas.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "36.750 s, 1080x1920, 24 fps; clips JAN-06-room8 + JAN-19-room9 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.0, \"true_peak_dbtp\": -1.4}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.65, \"expected\": \"dois mil e vinte e sete.\", \"heard\": \"2027.\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.11, \"expected\": \"sete\", \"heard\": \"7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 10.57, \"expected\": \"nova\", \"heard\": \"9,\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 10.99, \"expected\": \"Capricórnio.\", \"heard\": \"Capricórnia,\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 1"
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "2 fallas; 2 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/pt/sign-gemini-2027/out/sign-gemini-2027.pt.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "15ce587a610e97f64df44f532177d3d060ed78d4f88ab33dcc68f7d5631f5e7a"
+ },
+ "titulo": "Gêmeos 2027: o seu janeiro na nossa leitura da astrologia ocidental",
+ "descripcion": "Com a lua nova em Capricórnio, em 7 de janeiro: Para Gêmeos, a casa oito: desapegar pode ficar mais fácil. Monte uma prateleira onde os outros possam levar coisas.\n\nA partir de 20 de janeiro, com o Sol em Aquário: Gêmeos, na sua casa nove: a curiosidade pode bater. Pesquise a história de uma palavra que você usa todo dia.\n\nNossa leitura da astrologia ocidental para Gêmeos, signo solar ou ascendente, do Almanaque NAOS 2027. É uma leitura para reflexão; nada do que ela diz é conselho de saúde, de dinheiro ou jurídico.\n\nPosições do céu: nosso cálculo com Skyfield sobre a efeméride DE440s do JPL da NASA.\nImagens: quadros feitos com Higgsfield, animados em código. As vozes são sintéticas (ElevenLabs).\nVersão em português do Almanaque NAOS, publicado em inglês.\n\n#Shorts #Gêmeos2027 #Janeiro2027 #AlmanaqueNAOS",
+ "caption_instagram": "Gêmeos em janeiro de 2027. Para Gêmeos, a casa oito: desapegar pode ficar mais fácil. Monte uma prateleira onde os outros possam levar coisas.\n\nNossa leitura da astrologia ocidental, sol ou ascendente. Vozes sintéticas (ElevenLabs).\n\n#Gêmeos2027 #AlmanaqueNAOS",
+ "slug": "intl-pt-sign-gemini-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

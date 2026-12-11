@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-es-sign-aries-2027",
+ "sintetico": true,
+ "idioma": "es",
+ "alt": "Pixel art, 9:16: banda nocturna arriba con el titular \"Aries en enero de 2027\" en todo el clip; debajo, los cuartos de las casas de Aries como ventanas iluminadas en la casa de noche y las naturalezas muertas de los consejos, con Cella, la gata gris atigrada, y subtítulos blancos pequeños.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "37.542 s, 1080x1920, 24 fps; clips JAN-04-room10 + JAN-17-room11 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.1, \"true_peak_dbtp\": -1.8}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"splice\", \"src\": \"sign\", \"turns\": [0, 0], \"start\": 0.4, \"end\": 7.906, \"speech_db\": -21.9, \"head_db\": 3.3, \"tail_db\": -62.7, \"click_ratio\": 16.1, \"cut_in_sound\": false, \"level_jump_db\": 0.1}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 0.25, \"expected\": \"Aries\", \"heard\": \"Ares\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.57, \"expected\": \"dos mil veintisiete.\", \"heard\": \"2027.\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 8.58, \"expected\": \"siete\", \"h"
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "6 fallas; 6 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/es/sign-aries-2027/out/sign-aries-2027.es.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "05c0fc3b2101ce9996bbdffede5e0731d44056ea2e670fdbae3db76673f3a2ac"
+ },
+ "titulo": "Aries 2027: tu enero en nuestra lectura de la astrología occidental",
+ "descripcion": "Con la luna nueva en Capricornio, el 7 de enero: Aries, tu casa diez: el trabajo te puede pedir un comienzo nuevo. Dilo sin rodeos: reescribe la frase que cuenta a qué te dedicas.\n\nDesde el 20 de enero, con el Sol en Acuario: Aries, la casa once: puede que tengas a tus amigos en la cabeza. Fíjate en qué amistad te viene primero a la cabeza.\n\nNuestra lectura de la astrología occidental para Aries, signo solar o ascendente, del Almanaque NAOS 2027. Es una lectura para reflexionar; nada de lo que dice es consejo de salud, de dinero ni legal.\n\nPosiciones del cielo: nuestro cálculo con Skyfield sobre la efeméride DE440s del JPL de la NASA.\nImágenes: fotogramas hechos con Higgsfield, animados en código. Las voces son sintéticas (ElevenLabs).\nVersión en español del Almanaque NAOS, que se publica en inglés.\n\n#Shorts #Aries2027 #Enero2027 #AlmanaqueNAOS",
+ "caption_instagram": "Aries en enero de 2027. Aries, tu casa diez: el trabajo te puede pedir un comienzo nuevo. Dilo sin rodeos: reescribe la frase que cuenta a qué te dedicas.\n\nNuestra lectura de la astrología occidental, sol o ascendente. Voces sintéticas (ElevenLabs).\n\n#Aries2027 #AlmanaqueNAOS",
+ "slug": "intl-es-sign-aries-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

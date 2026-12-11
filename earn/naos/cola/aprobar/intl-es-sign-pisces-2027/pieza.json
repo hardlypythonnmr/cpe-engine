@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-es-sign-pisces-2027",
+ "sintetico": true,
+ "idioma": "es",
+ "alt": "Pixel art, 9:16: banda nocturna arriba con el titular \"Piscis en enero de 2027\" en todo el clip; debajo, los cuartos de las casas de Piscis como ventanas iluminadas en la casa de noche y las naturalezas muertas de los consejos, con Cella, la gata gris atigrada, y subtítulos blancos pequeños.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "35.542 s, 1080x1920, 24 fps; clips JAN-15-room11 + JAN-28-room12 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.1, \"true_peak_dbtp\": -1.7}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 0.25, \"expected\": \"Piscis\", \"heard\": \"Pisis\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.59, \"expected\": \"dos mil veintisiete.\", \"heard\": \"2027,\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 8.08, \"expected\": \"siete\", \"heard\": \"El 7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 11.64, \"expected\": \"Piscis,\", \"heard\": \"Pisces\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 19.48, \""
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "3 fallas; 3 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/es/sign-pisces-2027/out/sign-pisces-2027.es.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "09a26a41eb41dcde7e7ae2610b4cdbeacb87d9373937da401c77088671de527b"
+ },
+ "titulo": "Piscis 2027: tu enero en nuestra lectura de la astrología occidental",
+ "descripcion": "Con la luna nueva en Capricornio, el 7 de enero: Piscis, en tu casa once: puede que quieras amigos nuevos. Empieza un chiste que se repita todo el año.\n\nDesde el 20 de enero, con el Sol en Acuario: Piscis, el Sol en tu casa doce: puede que quieras más tiempo a solas. Empieza por poquito: fíjate en lo que piensas en la ducha.\n\nNuestra lectura de la astrología occidental para Piscis, signo solar o ascendente, del Almanaque NAOS 2027. Es una lectura para reflexionar; nada de lo que dice es consejo de salud, de dinero ni legal.\n\nPosiciones del cielo: nuestro cálculo con Skyfield sobre la efeméride DE440s del JPL de la NASA.\nImágenes: fotogramas hechos con Higgsfield, animados en código. Las voces son sintéticas (ElevenLabs).\nVersión en español del Almanaque NAOS, que se publica en inglés.\n\n#Shorts #Piscis2027 #Enero2027 #AlmanaqueNAOS",
+ "caption_instagram": "Piscis en enero de 2027. Piscis, en tu casa once: puede que quieras amigos nuevos. Empieza un chiste que se repita todo el año.\n\nNuestra lectura de la astrología occidental, sol o ascendente. Voces sintéticas (ElevenLabs).\n\n#Piscis2027 #AlmanaqueNAOS",
+ "slug": "intl-es-sign-pisces-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

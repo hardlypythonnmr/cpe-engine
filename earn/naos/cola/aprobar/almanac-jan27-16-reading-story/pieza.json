@@ -1,0 +1,48 @@
+{
+ "clave": "2027-01-08|almanac-jan27-16-reading",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 5.0 s: a night band at the top with the headline \"January 2027\", \"say the odd idea out loud\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"Lean into it: say out loud the odd idea you usually keep to yourself.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "5.018 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-16-advice-say_it_plainly.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 4aef5abc7128017a91e3fead9701ddcf54cf1b6a5b59db29b41d44bf268a354b"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-08T20:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-16-advice-say_it_plainly.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "4aef5abc7128017a91e3fead9701ddcf54cf1b6a5b59db29b41d44bf268a354b"
+ },
+ "titulo": "Almanac Story JAN-16-advice-say_it_plainly: January 2027 · our reading of Western astrology",
+ "descripcion": "",
+ "caption": "",
+ "canales": [
+  "historia"
+ ],
+ "slug": "almanac-jan27-16-reading-story",
+ "video": "historia.mp4",
+ "archivo": "historia.mp4"
+}

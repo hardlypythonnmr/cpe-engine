@@ -1,0 +1,48 @@
+{
+ "clave": "2027-01-04|almanac-jan27-07-cancer",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, 6.7 s: a night band at the top with the headline \"Cancer in January 2027\", \"one person may matter more\" and \"Our reading of Western astrology · sun or rising\"; below, a clip of the NAOS almanac's January astrology layer with Cella the grey tabby and small white captions: \"Cancer, the seventh: one person may matter more. Propose a weekly walk with one person.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "6.698 s, 1080x1920, 24 fps, h264 + aac (sound copied from the clip)"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "clips-916/JAN-07-room7.mp4 (jan_916.py, 7-dic-2026) with the headline band of headline.py burned on every frame; no new voice; sha256 01f4dd6e1d45ac66665551f4358d0715a9be1a77e918b49650ee83bc50cdf2d7"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4); the band adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2027-01-04T14:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (ene28 answered 10-dic-2026: \"Stories y Shorts\"); no mesa row yet",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/clips-10s/clips-916-headline/JAN-07-room7.mp4",
+  "version": "headline-v1",
+  "sha256_fuente": "01f4dd6e1d45ac66665551f4358d0715a9be1a77e918b49650ee83bc50cdf2d7"
+ },
+ "titulo": "Almanac Story JAN-07-room7: Cancer · January 2027",
+ "descripcion": "",
+ "caption": "",
+ "canales": [
+  "historia"
+ ],
+ "slug": "almanac-jan27-07-cancer-story",
+ "video": "historia.mp4",
+ "archivo": "historia.mp4"
+}

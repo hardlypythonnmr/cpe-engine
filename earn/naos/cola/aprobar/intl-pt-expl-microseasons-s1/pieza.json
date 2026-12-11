@@ -1,0 +1,61 @@
+{
+ "clave": "|intl-pt-expl-microseasons-s1",
+ "sintetico": true,
+ "idioma": "pt",
+ "alt": "Pixel art, 9:16: faixa noturna no alto com a manchete \"E se o seu ano tivesse 72 estações?\" nos primeiros 3 s; o jardim da varanda em quatro estações com Cella, a gata cinza rajada, o anel dos 72 kō, o nome do kō e a data de 2027 em português, legendas brancas pequenas.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "explainers",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "31.958 s, 1080x1920, 24 fps (EN 29.708 s)"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.0, \"true_peak_dbtp\": -3.0}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Lauren read every flag: each is a spoken number the model wrote as digits, the brand name 72 Microseasons or one accent spelling; no missing, extra or doubled word. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.71, \"expected\": \"setenta e duas\", \"heard\": \"72\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 4.19, \"expected\": \"almanaque\", \"heard\": \"almanáquio\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 7.71, \"expected\": \"setenta e duas\", \"heard\": \"72\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.61, \"expected\": \"cinco\", \"heard\": \"5\", \"seg\": \"s1 [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 27.65, \"expected\": \"cinco\", \"heard\": \"5\", \"seg\": \"s1 [0, 0]\"}]"
+  },
+  {
+   "que": "Captions inside safe area",
+   "estado": "OK",
+   "nota": "[212, 1356, 868, 1440]"
+  },
+  {
+   "que": "Flash rate",
+   "estado": "OK",
+   "nota": "flash_rate: 2 opposing transitions >= 0.10 rel. luminance; max 0.5 flashes in any 1 s (limit 3)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voice (eleven_v4); Higgsfield stills made earlier, animated in code; no new image"
+  },
+  {
+   "que": "Translation",
+   "estado": "OK",
+   "nota": "português (Brasil); second pass line by line (tools/check_text.py: hard 0)"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/pt/expl-microseasons-s1/out/microseasons-short-s1.pt.mp4",
+  "version": "intl-v1",
+  "sha256": "cb69f73405b7934f000f6f3fb0023535669c46e937b80edbcacd77f6ef700648",
+  "en": "content-production-enterprise/channels/naos/pieces/explainers/japans-72-microseasons/out-v2/microseasons-short-s1.mp4"
+ },
+ "titulo": "E se o seu ano tivesse 72 estações? O velho almanaque do Japão",
+ "descripcion": "Recontado a partir de \"Japan's 72 Microseasons\", o primeiro post da newsletter 72 Microseasons (assinatura Kurashi no Koyomi), 5 de fevereiro de 2023: https://72microseasons.substack.com/p/japans-72-microseasons . Os nomes e os sentidos seguem a lista dos 72 kō da Wikipédia em japonês (\"七十二候\"), que também é a nossa fonte sobre como os calendaristas do período Edo ajustaram os 72 kō ao Japão, a lista do almanaque de 1874 e Hangeshō (\"半夏生\"). As datas do calendário (1685, Shibukawa; a troca que entrou em vigor em 1873) são da Biblioteca Nacional da Dieta, \"The Japanese Calendar\": https://www.ndl.go.jp/koyomi/e/history/calendar.html . As versões em português, as datas de 2027, as palavras e as imagens são nossas. A newsletter não fez nem endossa este vídeo.\n\nO almanaque do Japão antigo contava setenta e duas estações de uns cinco dias, cada uma com o nome de algo que dava para ver: o vento leste derrete o gelo, as andorinhas chegam.\n\nVoz sintética (ElevenLabs). Imagens em pixel art desenhadas em código sobre placas feitas com IA (Higgsfield).\n\nVersão em português de uma peça do NAOS: a voz é uma tradução do original em inglês.\n\n#Shorts #microestações #japão",
+ "slug": "intl-pt-expl-microseasons-s1",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

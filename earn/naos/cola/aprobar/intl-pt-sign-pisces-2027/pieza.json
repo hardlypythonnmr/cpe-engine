@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-pt-sign-pisces-2027",
+ "sintetico": true,
+ "idioma": "pt",
+ "alt": "Pixel art, 9:16: faixa noturna no alto com a manchete \"Peixes em janeiro de 2027\" o clipe todo; embaixo, os cômodos das casas de Peixes como janelas acesas na casa à noite e as naturezas-mortas dos conselhos, com Cella, a gata cinza rajada, e legendas brancas pequenas.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "36.917 s, 1080x1920, 24 fps; clips JAN-15-room11 + JAN-28-room12 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.0, \"true_peak_dbtp\": -1.9}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.65, \"expected\": \"dois mil e vinte e sete.\", \"heard\": \"2027.\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"delete\", \"t\": 7.36, \"expected\": \"o\", \"heard\": \"\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.17, \"expected\": \"sete\", \"heard\": \"7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 13.55, \"expected\": \"onze:\", \"heard\": \"11.\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 20.46, \"expected\": \"vint"
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "3 fallas; 3 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/pt/sign-pisces-2027/out/sign-pisces-2027.pt.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "01945af496dcd319e0f00dbf68549d78e300acdb4d6e1b5e8392a077206b504d"
+ },
+ "titulo": "Peixes 2027: o seu janeiro na nossa leitura da astrologia ocidental",
+ "descripcion": "Com a lua nova em Capricórnio, em 7 de janeiro: Peixes, na sua casa onze: você pode querer amigos novos. Comece uma piada interna que dure o ano todo.\n\nA partir de 20 de janeiro, com o Sol em Aquário: Peixes, o Sol na sua casa doze: talvez você queira mais tempo só para você. Comece com pouquinho: repare no que você pensa no banho.\n\nNossa leitura da astrologia ocidental para Peixes, signo solar ou ascendente, do Almanaque NAOS 2027. É uma leitura para reflexão; nada do que ela diz é conselho de saúde, de dinheiro ou jurídico.\n\nPosições do céu: nosso cálculo com Skyfield sobre a efeméride DE440s do JPL da NASA.\nImagens: quadros feitos com Higgsfield, animados em código. As vozes são sintéticas (ElevenLabs).\nVersão em português do Almanaque NAOS, publicado em inglês.\n\n#Shorts #Peixes2027 #Janeiro2027 #AlmanaqueNAOS",
+ "caption_instagram": "Peixes em janeiro de 2027. Peixes, na sua casa onze: você pode querer amigos novos. Comece uma piada interna que dure o ano todo.\n\nNossa leitura da astrologia ocidental, sol ou ascendente. Vozes sintéticas (ElevenLabs).\n\n#Peixes2027 #AlmanaqueNAOS",
+ "slug": "intl-pt-sign-pisces-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

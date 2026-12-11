@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-es-sign-cancer-2027",
+ "sintetico": true,
+ "idioma": "es",
+ "alt": "Pixel art, 9:16: banda nocturna arriba con el titular \"Cáncer en enero de 2027\" en todo el clip; debajo, los cuartos de las casas de Cáncer como ventanas iluminadas en la casa de noche y las naturalezas muertas de los consejos, con Cella, la gata gris atigrada, y subtítulos blancos pequeños.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "34.250 s, 1080x1920, 24 fps; clips JAN-07-room7 + JAN-20-room8 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.1, \"true_peak_dbtp\": -2.0}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.47, \"expected\": \"dos mil veintisiete.\", \"heard\": \"2027,\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 8.62, \"expected\": \"siete\", \"heard\": \"7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 13.08, \"expected\": \"siete:\", \"heard\": \"7,\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 16.36, \"expected\": \"Propón\", \"heard\": \"Propone\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 19.97, \"expec"
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "5 fallas; 5 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/es/sign-cancer-2027/out/sign-cancer-2027.es.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "d9d5b341197b4863f15933d090b05c2f0429d8917c46168f9d79c60cc2858e97"
+ },
+ "titulo": "Cáncer 2027: tu enero en nuestra lectura de la astrología occidental",
+ "descripcion": "Con la luna nueva en Capricornio, el 7 de enero: Cáncer, la casa siete: una persona puede importar más. Propón una caminata semanal con una persona.\n\nDesde el 20 de enero, con el Sol en Acuario: Para Cáncer, la casa ocho: puede que quieras hacer limpieza. Busca el archivo más viejo de tu computador.\n\nNuestra lectura de la astrología occidental para Cáncer, signo solar o ascendente, del Almanaque NAOS 2027. Es una lectura para reflexionar; nada de lo que dice es consejo de salud, de dinero ni legal.\n\nPosiciones del cielo: nuestro cálculo con Skyfield sobre la efeméride DE440s del JPL de la NASA.\nImágenes: fotogramas hechos con Higgsfield, animados en código. Las voces son sintéticas (ElevenLabs).\nVersión en español del Almanaque NAOS, que se publica en inglés.\n\n#Shorts #Cáncer2027 #Enero2027 #AlmanaqueNAOS",
+ "caption_instagram": "Cáncer en enero de 2027. Cáncer, la casa siete: una persona puede importar más. Propón una caminata semanal con una persona.\n\nNuestra lectura de la astrología occidental, sol o ascendente. Voces sintéticas (ElevenLabs).\n\n#Cáncer2027 #AlmanaqueNAOS",
+ "slug": "intl-es-sign-cancer-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-pt-sign-libra-2027",
+ "sintetico": true,
+ "idioma": "pt",
+ "alt": "Pixel art, 9:16: faixa noturna no alto com a manchete \"Libra em janeiro de 2027\" o clipe todo; embaixo, os cômodos das casas de Libra como janelas acesas na casa à noite e as naturezas-mortas dos conselhos, com Cella, a gata cinza rajada, e legendas brancas pequenas.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "36.583 s, 1080x1920, 24 fps; clips JAN-10-room4 + JAN-23-room5 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.1, \"true_peak_dbtp\": -1.7}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.73, \"expected\": \"dois mil e vinte e sete.\", \"heard\": \"2027.\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.28, \"expected\": \"sete\", \"heard\": \"7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 10.82, \"expected\": \"nova\", \"heard\": \"9\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 13.42, \"expected\": \"quatro:\", \"heard\": \"4.\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 19.9, \"expected\":"
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "2 fallas; 2 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/pt/sign-libra-2027/out/sign-libra-2027.pt.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "0115a858fb033d01fa3062dc70d31855280e7586740914e39eb6013c9eb792c4"
+ },
+ "titulo": "Libra 2027: o seu janeiro na nossa leitura da astrologia ocidental",
+ "descripcion": "Com a lua nova em Capricórnio, em 7 de janeiro: Libra, na sua casa quatro: o lar pode pedir uma mudança. Mude um móvel um palmo de lugar.\n\nA partir de 20 de janeiro, com o Sol em Aquário: Libra, o Sol na sua casa cinco: talvez você queira brincar mais. Repita: repare na música que você cantarola enquanto trabalha.\n\nNossa leitura da astrologia ocidental para Libra, signo solar ou ascendente, do Almanaque NAOS 2027. É uma leitura para reflexão; nada do que ela diz é conselho de saúde, de dinheiro ou jurídico.\n\nPosições do céu: nosso cálculo com Skyfield sobre a efeméride DE440s do JPL da NASA.\nImagens: quadros feitos com Higgsfield, animados em código. As vozes são sintéticas (ElevenLabs).\nVersão em português do Almanaque NAOS, publicado em inglês.\n\n#Shorts #Libra2027 #Janeiro2027 #AlmanaqueNAOS",
+ "caption_instagram": "Libra em janeiro de 2027. Libra, na sua casa quatro: o lar pode pedir uma mudança. Mude um móvel um palmo de lugar.\n\nNossa leitura da astrologia ocidental, sol ou ascendente. Vozes sintéticas (ElevenLabs).\n\n#Libra2027 #AlmanaqueNAOS",
+ "slug": "intl-pt-sign-libra-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

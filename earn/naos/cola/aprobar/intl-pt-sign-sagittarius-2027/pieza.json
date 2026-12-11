@@ -1,0 +1,56 @@
+{
+ "clave": "|intl-pt-sign-sagittarius-2027",
+ "sintetico": true,
+ "idioma": "pt",
+ "alt": "Pixel art, 9:16: faixa noturna no alto com a manchete \"Sagitário em janeiro de 2027\" o clipe todo; embaixo, os cômodos das casas de Sagitário como janelas acesas na casa à noite e as naturezas-mortas dos conselhos, com Cella, a gata cinza rajada, e legendas brancas pequenas.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "34.875 s, 1080x1920, 24 fps; clips JAN-12-room2 + JAN-25-room3 on the new take"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "{\"integrated_lufs\": -16.1, \"true_peak_dbtp\": -1.8}"
+  },
+  {
+   "que": "Voice QA (faster-whisper small, multilingual)",
+   "estado": "MIRAR",
+   "nota": "Flags are numbers written as digits and the sign name heard as Ares or Arias; the take opens on its first vowel, faded in 20 ms in the master. Lauren could not listen: N's ear on how the voice says the sign name. [{\"kind\": \"words\", \"op\": \"replace\", \"t\": 1.81, \"expected\": \"dois mil e vinte e sete.\", \"heard\": \"2027.\", \"seg\": \"sign [0, 0]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 9.43, \"expected\": \"sete\", \"heard\": \"7\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 10.57, \"expected\": \"lua nova\", \"heard\": \"mula 9\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\", \"t\": 11.33, \"expected\": \"Capricórnio.\", \"heard\": \"Capricórnia.\", \"seg\": \"sign [1, 1]\"}, {\"kind\": \"words\", \"op\": \"replace\""
+  },
+  {
+   "que": "Picture checks (revisar)",
+   "estado": "MIRAR",
+   "nota": "2 fallas; 2 jumps flagged at caption changes and Cella's moves, as the Actor moves in the January clips"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the approved January layer (guion-P27-M01.v4.json), translated; the label said and on screen"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices (eleven_v4); Higgsfield stills made earlier, animated in code"
+  }
+ ],
+ "sale_utc": "",
+ "pie": "",
+ "silencioso": false,
+ "espera": "N's word per piece (gasto9 answered 10-dic-2026: \"A, edición internacional\"); no date, no mesa row",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/international-edition/pt/sign-sagittarius-2027/out/sign-sagittarius-2027.pt.mp4",
+  "version": "intl-signs-v1",
+  "sha256": "4baa76cca9304c1add248fe1c70de3fdda9fcc33fe6bc93c30e40c543e9763d3"
+ },
+ "titulo": "Sagitário 2027: o seu janeiro na nossa leitura da astrologia ocidental",
+ "descripcion": "Com a lua nova em Capricórnio, em 7 de janeiro: Sagitário, a casa dois: você pode ver o que valoriza. Ponha etiqueta no pote que não tem.\n\nA partir de 20 de janeiro, com o Sol em Aquário: Para Sagitário, a casa três: você pode reparar mais no que está em volta. Conte os gatos do seu quarteirão.\n\nNossa leitura da astrologia ocidental para Sagitário, signo solar ou ascendente, do Almanaque NAOS 2027. É uma leitura para reflexão; nada do que ela diz é conselho de saúde, de dinheiro ou jurídico.\n\nPosições do céu: nosso cálculo com Skyfield sobre a efeméride DE440s do JPL da NASA.\nImagens: quadros feitos com Higgsfield, animados em código. As vozes são sintéticas (ElevenLabs).\nVersão em português do Almanaque NAOS, publicado em inglês.\n\n#Shorts #Sagitário2027 #Janeiro2027 #AlmanaqueNAOS",
+ "caption_instagram": "Sagitário em janeiro de 2027. Sagitário, a casa dois: você pode ver o que valoriza. Ponha etiqueta no pote que não tem.\n\nNossa leitura da astrologia ocidental, sol ou ascendente. Vozes sintéticas (ElevenLabs).\n\n#Sagitário2027 #AlmanaqueNAOS",
+ "slug": "intl-pt-sign-sagittarius-2027",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}
