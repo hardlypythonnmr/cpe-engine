@@ -27,8 +27,9 @@ At each wake (n-system RONDA-lauren-v1.md section 10.8):
      the standing row (registro.falla_fila_permanente), then publicar.py --modo publicar for that platform. The line runs
      every check again (valve, row, hash, claim)
 
-No schedule lives here: something has to wake this at :00 and :30 New York (LEEME.md proposes how). It never edits the
-renderers and only reads the contest folder."""
+The Action .github/workflows/marcas.yml wakes it 15 minutes before every :00 and :30 New York (`plan`, then
+`despertar --esperar --de-verdad`); N chose that host on 11-dec-2026, round 27. It never edits the renderers and only
+reads the contest folder."""
 import argparse, csv, datetime as dt, glob, hashlib, importlib.util, json, os, re, shutil, subprocess, sys
 from zoneinfo import ZoneInfo
 
@@ -61,6 +62,7 @@ AVISO = "Not financial advice. DYOR."
 UNIDADES_SHORT = 53
 UNIDADES_16X9 = 103  # the same plus playlistItems.insert 50 (subir.py, medium or long with a family)
 LIMITES = {"meta_24h": 100, "yt_inserts_dia": 100, "yt_unidades_dia": 10_000}
+VIEJA = dt.timedelta(hours=2)  # a round older than this at a wake is not looked at (first run, or after a gap)
 MARGEN_YT = dt.timedelta(minutes=20)  # publishAt has to be 15 minutes ahead or more (publicar.MARGEN_YT)
 CIFRA = re.compile(r"[−+-]?\$[\d,]+(?:\.\d+)?|[−+-]?\d[\d,]*\.\d+%?|[−+-]?\d+%")
 
@@ -177,7 +179,7 @@ def llamadas(t, desfase, rs, hechas, cfg):
         if (r["sub"], r["hora"]) in hechas:
             continue
         fill = r["fill"] + desfase
-        if fill > t:
+        if fill > t or t - fill > VIEJA:  # an old round is never called (the renderer refuses a fill over 60 minutes)
             continue
         prox = siguiente_slot(fill, cfg)
         if prox and prox - fill <= espera and t < prox:
@@ -266,9 +268,11 @@ def cargar_td(renderers=RENDERERS):
 
 
 def aviso_en_cuadro(nj):
-    """True when the renderer says the frame itself draws the demo line and the disclaimer (numeros.json 'aviso')."""
-    a = str(nj.get("aviso") or "").lower()
-    return "demo" in a and "dyor" in a
+    """True when the renderer says its Story still draws the demo line and DYOR (numeros.json "aviso_en_cuadro": true).
+    TODO(studio, N 11-dec-2026 round 27: "Yes, draw them"): the n-system renderers draw both on the Story still and set
+    the field. Until then every Story (mark boards and trade calls) is held here; carousels, Reels and Shorts carry the
+    lines in their post text and go."""
+    return nj.get("aviso_en_cuadro") is True
 
 
 def texto_post(nj):
@@ -417,7 +421,11 @@ def valvula(entorno, suponer=None):
 
 # ---------- live hand-off ----------
 
-def slug_de(t, formato, salida, sub=None):
+def slug_de(t, formato, salida, sub=None, ronda=None):
+    """The piece's slug, so its claim tag is the same in every run: a mark's piece by the mark, a call by its round."""
+    if ronda:
+        r = re.sub(r"[^0-9]", "", ronda)[:14]
+        return f"ha-{formato.replace('_', '-')}-{sub}-{r}-" + salida.replace("_", "-")
     return f"ha-{t.astimezone(NY).strftime('%Y%m%d-%H%M')}-{formato.replace('_', '-')}" + (f"-{sub}" if sub else "") + "-" + salida.replace("_", "-")
 
 
@@ -501,16 +509,44 @@ class Remitente:
         self.td = td or cargar_td(a.renderers)
         self.hechas, self.del_dia = set(), {}
         self.rs = rondas(a.datos)
-        self.cola_marcas = os.path.join(a.salida, "cola") if not a.de_verdad else COLA_MARCAS
+        vivo = a.de_verdad or getattr(a, "orden", "") == "plan"  # plan reads the live queue and never posts
+        self.cola_marcas = COLA_MARCAS if vivo else os.path.join(a.salida, "cola")
         self.libro = os.path.join(a.salida, "publicar-seco.csv") if not a.de_verdad else LIBRO
         self.renders = os.path.join(a.salida, "render")
         self.version = git_hash(a.renderers)
+        self.hechos = set()  # (date, HHMM, format, desk) already in the queue: a rerun or a late run never repeats them
+        if vivo:
+            self.cargar_estado()
+
+    def cargar_estado(self, hoy=None):
+        """What earlier runs already did, from the queue on disk (today and yesterday, New York): the rounds whose call
+        went, the day's call of the day, the marks already recorded. The Action starts fresh each time; the queue is its memory."""
+        hoy = hoy or dt.datetime.now(NY).date()
+        for d in (hoy - dt.timedelta(days=1), hoy):
+            for ruta in sorted(glob.glob(os.path.join(self.cola_marcas, d.isoformat(), "*.json"))):
+                try:
+                    e = cargar(ruta)
+                except (OSError, ValueError):
+                    continue
+                n = os.path.basename(ruta)[:-5].split("-", 2)
+                self.hechos.add((d.isoformat(), n[0], e.get("formato"), e.get("sub")))
+                if e.get("formato") in ("jugada", "jugada_del_dia") and e.get("sub") and e.get("ronda"):
+                    self.hechas.add((e["sub"], e["ronda"]))
+                if e.get("formato") == "jugada_del_dia":
+                    self.del_dia[d.isoformat()] = e.get("sub")
+
+    def pendientes(self, t):
+        """The items due at wake t that no earlier run recorded (state is not changed)."""
+        t = t.astimezone(NY)
+        f, h = t.date().isoformat(), t.strftime("%H:%M").replace(":", "")
+        items = [x for x in debidas(t, self.cfg) if (f, h, x["formato"], None) not in self.hechos]
+        return items, llamadas(t, self.desfase, self.rs, self.hechas, self.cfg)
 
     def despertar(self, t):
         """Every entry of this wake, in order."""
         t = t.astimezone(NY)
-        items = debidas(t, self.cfg)
-        for r in llamadas(t, self.desfase, self.rs, self.hechas, self.cfg):
+        items, rs = self.pendientes(t)
+        for r in rs:
             self.hechas.add((r["sub"], r["hora"]))
             dia = t.date().isoformat()
             del_dia = dia not in self.del_dia and es_del_dia(r["fill_marca"], self.cfg)
@@ -588,12 +624,12 @@ class Remitente:
         else:
             e["decision"] = "enviaria" if not self.a.de_verdad else "enviar"
             e["sale"] = list(buenas)
-            e["linea"] = {k: " ".join(orden_linea(slug_de(t, formato, k, e.get("sub")), k)[1:]) for k in buenas}
+            e["linea"] = {k: " ".join(orden_linea(slug_de(t, formato, k, e.get("sub"), e.get("ronda")), k)[1:]) for k in buenas}
             if self.a.de_verdad:
                 e["envios"] = self.enviar(e, t, formato, buenas, fila, texto)
         for k in sal or {"-": None}:
             va = e["decision"].startswith("envi") and k in e.get("sale", [])
-            anotar_libro({"utc": iso(dt.datetime.now(UTC)), "canal": CANAL, "slug": slug_de(t, formato, k, e.get("sub")) if k != "-" else "",
+            anotar_libro({"utc": iso(dt.datetime.now(UTC)), "canal": CANAL, "slug": slug_de(t, formato, k, e.get("sub"), e.get("ronda")) if k != "-" else "",
                           "plataforma": k, "modo": "marca" + ("" if self.a.de_verdad else "-seco"), "cuando": iso(t),
                           "resultado": e["decision"] if va else "no",
                           "detalle": (e["permiso"] if va else "; ".join(e["no_salen"].get(k, [])) or e.get("razon") or "")[:400]}, self.libro)
@@ -602,7 +638,7 @@ class Remitente:
         """Live: one piece per platform, the standing row applied, then the line. Never runs in a dry run."""
         hechos = {}
         for k, x in sal.items():
-            slug = slug_de(t, formato, k, e.get("sub"))
+            slug = slug_de(t, formato, k, e.get("sub"), e.get("ronda"))
             escenificar(slug, k, x["archivos"], formato, texto, t.astimezone(UTC), f"Hallucinated Alpha · {self.cfg['formatos'][formato]['nombre']}",
                         e.get("fill_utc") or e["datos"]["hora"])
             aprobar_permanente(slug, fila)
@@ -666,11 +702,20 @@ def tabla(entradas):
     return "\n".join(filas)
 
 
+def objetivo(ahora):
+    """The mark a run is for: the :00 or :30 New York at or just after now + 15 minutes, floored. The cron fires 15
+    minutes before each half hour; a run up to 30 minutes late still finds its own mark (and then posts at once)."""
+    t = (ahora + dt.timedelta(minutes=15)).astimezone(NY)
+    return t.replace(minute=0 if t.minute < 30 else 30, second=0, microsecond=0)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("orden", choices=["despertar", "dia", "marcas"])
+    ap.add_argument("orden", choices=["despertar", "dia", "marcas", "plan"])
     ap.add_argument("fecha", nargs="?", help="New York date for dia and marcas (YYYY-MM-DD)")
     ap.add_argument("--ahora", help="the wake's time (ISO); default: now, rounded down to :00 or :30 New York")
+    ap.add_argument("--objetivo", help="the mark (ISO, or HH:MM New York today); default with --esperar: objetivo(now)")
+    ap.add_argument("--esperar", action="store_true", help="sleep until the mark (at most 35 minutes); a late run goes at once")
     ap.add_argument("--datos", default=CONTIENDA, help="the contest folder (read only) or a fixture's contienda folder")
     ap.add_argument("--renderers", default=RENDERERS)
     ap.add_argument("--desfase-dias", type=int, default=0, help="replay: the renderers read the data this many days before the mark")
@@ -693,17 +738,47 @@ def main(argv=None):
             print("NOT LIVE: a replay (--desfase-dias) never posts.")
             return 1
         a.salida = a.salida or os.environ.get("REMITENTE_TRABAJO") or os.path.join(os.path.dirname(REPO), "remitente-trabajo")
+    elif a.orden == "plan":
+        a.salida = a.salida or os.path.join(os.environ.get("RUNNER_TEMP") or "/tmp", "remitente-plan")
     elif not a.salida:
         print("dry runs need --salida (renders, queue entries and the dry ledger go there, outside the repo)")
         return 2
     si = cargar(SI)
     si["_ruta"] = SI
     rem = Remitente(a, cfg, si, os.environ)
-    if a.orden == "despertar":
-        t = de_iso(a.ahora) if a.ahora else dt.datetime.now(UTC)
-        t = t.astimezone(NY)
-        t = t.replace(minute=0 if t.minute < 30 else 30, second=0, microsecond=0)
+    if a.orden in ("despertar", "plan"):
+        ahora = dt.datetime.now(UTC)
+        if a.objetivo and re.fullmatch(r"\d\d:\d\d", a.objetivo):
+            t = en_ny(ahora.astimezone(NY).date(), a.objetivo)
+        elif a.objetivo:
+            t = de_iso(a.objetivo).astimezone(NY)
+        elif a.ahora:
+            t = de_iso(a.ahora).astimezone(NY)
+            t = t.replace(minute=0 if t.minute < 30 else 30, second=0, microsecond=0)
+        else:
+            t = objetivo(ahora) if a.esperar or a.orden == "plan" else ahora.astimezone(NY).replace(
+                minute=0 if ahora.astimezone(NY).minute < 30 else 30, second=0, microsecond=0)
+        if a.orden == "plan":  # for the Action: is anything due at the mark? (GITHUB_OUTPUT lines)
+            items, rs = rem.pendientes(t)
+            print(f"marca={iso(t)}")
+            print(f"marca_ny={t.strftime('%Y-%m-%d %H:%M')}")
+            print(f"hay={'true' if items or rs else 'false'}")
+            print(f"que={','.join([x['formato'] for x in items] + ['jugada ' + r['sub'] for r in rs]) or 'nothing'}")
+            return 0
+        espera = (t - dt.datetime.now(UTC)).total_seconds()
+        if a.esperar and 0 < espera <= 35 * 60:
+            print(f"waiting {espera / 60:.1f} min for the mark {t.strftime('%H:%M')} New York")
+            import time
+            time.sleep(espera)
+        tarde = (dt.datetime.now(UTC) - t).total_seconds() / 60
+        if tarde > 2:
+            print(f"LATE: this run reached the mark {t.strftime('%Y-%m-%d %H:%M')} New York {tarde:.0f} min after it; it posts at once")
         entradas = rem.despertar(t)
+        for e in entradas:
+            e["tarde_min"] = round(max(tarde, 0), 1)
+            if e.get("_ruta"):
+                with open(e["_ruta"], "w", encoding="utf-8") as f:
+                    json.dump({k: v for k, v in e.items() if k != "_ruta"}, f, indent=1, ensure_ascii=False)
     else:
         f = dt.date.fromisoformat(a.fecha)
         entradas = []

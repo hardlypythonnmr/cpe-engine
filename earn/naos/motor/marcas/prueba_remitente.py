@@ -45,7 +45,7 @@ def datos_falsos(d):
         os.makedirs(os.path.join(d, s), exist_ok=True)
         open(os.path.join(d, s, "diario.jsonl"), "w").close()
     ronda = {"tipo": "round", "modo": "envio", "hora": "2026-12-11T13:41:15Z",
-             "fills": [{"instId": "XRP-USDT-SWAP", "fillSz": "0.84", "fillPx": "0.7728", "ts": "1765460478000", "side": "sell"}],
+             "fills": [{"instId": "XRP-USDT-SWAP", "fillSz": "0.84", "fillPx": "0.7728", "ts": "1796996478000", "side": "sell"}],
              "aceptadas": [{"instId": "XRP-USDT-SWAP", "accion": "open", "stop": 0.865}]}
     open(os.path.join(d, "equipo", "diario.jsonl"), "w").write(json.dumps(ronda) + "\n")
 
@@ -103,6 +103,9 @@ class Llamadas(unittest.TestCase):
     def test_sin_slot_cerca_sale_al_despertar(self):
         rs = [self.r("14:05")]  # next slot 16:00 is 115 minutes away
         self.assertEqual(len(R.llamadas(ny("2026-12-14T14:30"), dt.timedelta(0), rs, set(), CFG)), 1)
+
+    def test_ronda_vieja_no_se_llama(self):
+        self.assertEqual(R.llamadas(ny("2026-12-14T17:00"), dt.timedelta(0), [self.r("14:05")], set(), CFG), [])
 
     def test_una_vez_por_ronda(self):
         rs = [self.r("14:05")]
@@ -216,9 +219,45 @@ class Despertar(unittest.TestCase):
         self.assertIn("--donde instagram", e[0]["linea"]["ig_carrusel"])
 
     def test_historia_con_aviso_en_el_cuadro_sale(self):
-        nj = dict(tablero_nj(), aviso="OKX demo account. Not financial advice. DYOR.")
-        self.assertTrue(R.aviso_en_cuadro(nj))
+        self.assertTrue(R.aviso_en_cuadro(dict(tablero_nj(), aviso_en_cuadro=True)))
+        self.assertFalse(R.aviso_en_cuadro(dict(tablero_nj(), aviso_en_cuadro="yes")))
         self.assertFalse(R.aviso_en_cuadro(tablero_nj()))
+
+    def test_una_segunda_corrida_no_repite(self):
+        """The Action starts fresh: the queue on disk is its memory. A rerun of the same mark, or a late run, repeats nothing."""
+        llamadas = []
+
+        def correr(argv, **k):
+            llamadas.append(argv)
+            return subprocess.CompletedProcess(argv, 3, "REFUSED: stale\n", "")
+        a = types.SimpleNamespace(datos=self.d, renderers="/nada", desfase_dias=3, salida=self.sal, suponer_valvula="on",
+                                  de_verdad=False)
+        cola = os.path.join(self.sal, "cola")
+        r1 = R.Remitente(a, CFG, SI, {}, correr=correr, td=TD)
+        t = ny("2026-12-14T09:30")
+        e1 = r1.despertar(t)
+        self.assertEqual(sorted(x["formato"] for x in e1), ["jugada", "jugada_del_dia", "sala", "tablero"])
+        r2 = R.Remitente(a, CFG, SI, {}, correr=correr, td=TD)
+        r2.cola_marcas = cola
+        r2.cargar_estado(hoy=t.date())
+        self.assertEqual(r2.despertar(t), [])
+        self.assertEqual(r2.despertar(ny("2026-12-14T10:00"))[0]["formato"], "tablero")  # the next mark still runs
+
+
+class Objetivo(unittest.TestCase):
+    def test_la_marca_de_cada_corrida(self):
+        f = lambda s: R.objetivo(dt.datetime.fromisoformat(s).replace(tzinfo=UTC)).strftime("%H:%M")
+        self.assertEqual(f("2026-12-14T14:15:00"), "09:30")  # on time, 15 minutes before
+        self.assertEqual(f("2026-12-14T14:42:00"), "09:30")  # 27 minutes late: still its own mark, posts at once
+        self.assertEqual(f("2026-07-14T13:15:00"), "09:30")  # summer time: the same cron line lands on the same NY mark
+
+    def test_slug_de_una_jugada_es_el_de_su_ronda(self):
+        a = R.slug_de(ny("2026-12-14T09:30"), "jugada", "ig_historia", "mix", "2026-12-11T13:34:49Z")
+        b = R.slug_de(ny("2026-12-14T10:00"), "jugada", "ig_historia", "mix", "2026-12-11T13:34:49Z")
+        self.assertEqual(a, b)
+        self.assertRegex(a, r"^[a-z0-9][a-z0-9-]{0,80}$")
+        self.assertRegex(R.slug_de(ny("2026-12-14T09:30"), "jugada_del_dia", "yt_short", "libro16", "2026-12-11T13:35:29Z"),
+                         r"^[a-z0-9][a-z0-9-]{0,80}$")
 
 
 class Compuerta(unittest.TestCase):

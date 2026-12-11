@@ -44,19 +44,46 @@ python3 earn/naos/motor/marcas/remitente.py despertar --de-verdad               
 
 `--desfase-dias N` is a replay: the renderers read the data N days before the mark. A replay never posts.
 
-## How it should run (proposal; no schedule exists, and none is created by this code)
+## How it runs: the Action `marcas.yml`, checked by a recurring session
 
-RULES section 2 forbids crons that produce or publish; the standing-yes clause (D-674) names this sender as the one
-exception, for formats with a standing row. GitHub Actions cron is out: one-off crons ran 6 to 8 hours late on 4 to
-6 Dec (`PUBLICAR.md` 4c). Three ways, best first:
+N chose the host on 11-dec-2026, round 27: "actions and a recurrent session shouyld check all psoting for both naos and
+dd". The Action posts; a recurring session (set up by the coordinator) reads what it did.
 
-| Way | How | For | Against |
-|---|---|---|---|
-| A. A small VM (the Oracle VM the desk design already wants) | systemd timer `OnCalendar=*-*-* *:00,30:00 America/New_York`, `Persistent=false`, runs `remitente.py despertar --de-verdad` from clones of cpe-engine and n-system; DD keys and the Pages token as VM secrets | exact to the minute; keys local, so `publicar.py` posts from the VM with no dispatch and no push to main per post | N has to create the VM and copy the DD keys there (his) |
-| B. A long-running session loop | a Claude session that wakes itself at :00 and :30 and runs the wake | no new machine | DD keys are cpe-engine secrets only, so every post dispatches `publicar.yml`, and the Action reads the piece and its row from `main`: about 40 to 55 pushes to `main` a weekday; sessions end, compact and miss wakes |
-| C. A scheduled task (claude-code-remote trigger) every 30 minutes | the same command | no machine | the same dispatch and push to `main`, and trigger lateness was not measured |
+- **When.** One cron line, `15,45 * * * *` UTC: 15 minutes before every :00 and :30. New York is a whole number of hours
+  from UTC, so it lands 15 minutes before every New York half hour in winter and in summer. The job works out its mark
+  (`remitente.py plan`: now plus 15 minutes, floored to the half hour), installs the render tools only if something is due,
+  waits until the mark (`despertar --esperar`), then renders, checks and posts. A run that reaches its mark late posts at
+  once and logs `LATE` with the minutes; each queue entry keeps `tarde_min`. `workflow_dispatch` takes a `marca`
+  (HH:MM New York today, or an ISO UTC time) so an outside pinger can fire it.
+- **No repeats.** The queue on `main` is the sender's memory: a mark or a desk round already there is skipped, rounds
+  older than 2 hours are never called, and a call's slug comes from its round, so the line's claim tag stops a second post
+  of the same piece even when two runs overlap.
+- **Valve.** With `PUBLICAR_DEEDEE` off the job stops at its first step, logs `valve off` and writes nothing.
+- **What it writes.** Committed to `main` (cpe-engine is public, so the recurring session reads it with no token), the way
+  `publicar.yml` saves: `earn/naos/cola/marcas/<New York date>/<HHMM>-<format>[-<desk>].json`, the ledger
+  `earn/naos/medicion/publicar.csv`, `instagram/publicados.csv` (the `permanente` rows and the links), and the line's
+  error and container files. Never media, never the n-system or Pages checkouts.
+- **Commits a day.** One per run that recorded something; runs with nothing due write nothing. Monday to Thursday: 19
+  mark runs plus 0 to about 10 runs for trade calls that fall between marks, so 19 to about 29. Friday 16 to about 26
+  (15 marks and the close). Saturday 1 to about 11 (the close and calls). Sunday 4 to about 14. Valve off: none.
+- **Scheduled runs start only from `main`**, so nothing fires before N merges the PR.
 
-Recommended: A. Until it exists, B covers the first days.
+### The n-system read token (N does this once; never in the repo, never in chat)
+
+1. GitHub, signed in as hardlypythonnmr: Settings > Developer settings > Personal access tokens > **Fine-grained tokens**
+   > Generate new token.
+2. Name: `cpe-engine reads n-system`. Expiration: 1 Feb 2027 (after the season ends on 12 Jan). Resource owner:
+   hardlypythonnmr.
+3. Repository access: **Only select repositories** > `hardlypythonnmr/n-system`.
+4. Permissions > Repository permissions > **Contents: Read-only**. Leave everything else at No access (Metadata:
+   Read-only is added by GitHub on its own).
+5. Generate token and copy it (GitHub shows it once).
+6. cpe-engine on GitHub > Settings > Secrets and variables > Actions > **Secrets** tab > New repository secret. Name
+   `N_SYSTEM_LECTURA`, paste the token as the value, Add secret.
+
+Without it the job fails with "The secret N_SYSTEM_LECTURA is missing" and renders nothing. The workflow reads n-system's
+branch `claude/modest-thompson-hos9xv` (the renderers and the contest logs); when the contest moves to another branch,
+change `ref` in `.github/workflows/marcas.yml`. The token is never written to the checkout (`persist-credentials: false`).
 
 ## Known gaps
 
@@ -64,8 +91,9 @@ Recommended: A. Until it exists, B covers the first days.
 - Mark boards use `cierre.py --marca <key>` (added by the redesign pass on 11-dec; the slot-to-key map is
   `marcas.json` `clave_renderer`). Without `--marca`, a board within 90 minutes of 00:00 UTC (19:00 and 20:00 New York)
   renders as "Day n close". If the pass renames the flag, every board logs a render error until the map follows.
-- The frames carry no demo line and no disclaimer. Carousels, Reels and Shorts carry them in the post text; a Story has
-  no post text through the API, so every Story (boards and trade calls) is held until the renderer draws them and says
-  so in `numeros.json` (`aviso`).
+- Stories (N, round 27: "Yes, draw them"): the demo line and DYOR go on the Story still, which is studio work in the
+  n-system renderers. Until a Story still's `numeros.json` carries `"aviso_en_cuadro": true`, every Story (boards and
+  trade calls) is held (`aviso_en_cuadro()` in `remitente.py`, marked TODO). Carousels, Reels and Shorts carry the lines
+  in their post text and go.
 - The Reel and Short MP4s are silent.
 - Room-made pieces: the sender only sees what a room delivers to `entregas/`; it never makes them.
