@@ -1,9 +1,9 @@
 {
  "slug": "lost-my-own-point",
- "issue": 67,
- "version": 1,
+ "issue": null,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-11-27T15:00:00Z",
+ "sale_utc": "2026-12-31T20:00:00Z",
  "datos_utc": "",
  "hash_contenido": "780443dd0e5eae376b6b5f607b749752da3928e7d93c938609a4733897f37af7",
  "hashes": {
@@ -14,12 +14,27 @@
   "short",
   "reel"
  ],
- "comentario_vista_previa_id": 6863849336,
  "fix": false,
- "aprobador": "hardlypythonnmr",
+ "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "tanda": "llenado-2230b",
- "aprobado_evento_utc": "2026-11-13T21:17:16Z",
- "issue_n_system": 1196
+ "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-11T09:20:47Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "780443dd0e5eae376b6b5f607b749752da3928e7d93c938609a4733897f37af7",
+  "retirado": true
+ },
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T13:26:27Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "N, 4-dic-2026 13:26:27Z, decisions page, privados: \"Súbelos de nuevo\" (option he picked: \"Que yo los vuelva a subir como nuevos en su día de la cola y tú borres los viejos privados cuando quieras.\") · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "decidido_utc": "2026-12-04T13:26:27Z",
+  "version": 2,
+  "hash_contenido": "780443dd0e5eae376b6b5f607b749752da3928e7d93c938609a4733897f37af7",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T13:26:27Z: N, 4-dic-2026 13:26:27Z, decisions page, privados: \"Súbelos de nuevo\" (option he picked: \"Que yo los vuelva a subir como nuevos en su día de la cola y tú borres los viejos privados cuando quieras.\") · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "registrado_utc": "2026-12-11T09:20:47Z"
+ }
 }
