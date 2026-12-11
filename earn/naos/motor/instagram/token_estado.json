@@ -4,6 +4,11 @@
    "emitido_utc": "2026-10-16T00:00:00Z",
    "vence_utc": "2026-12-15T00:00:00Z",
    "fuente": "salud --emitido"
+  },
+  "a91f2622d2f9": {
+   "emitido_utc": "2026-12-11T00:00:00Z",
+   "vence_utc": "2027-02-09T00:00:00Z",
+   "fuente": "N generated 11-dic in Meta dashboard; fingerprint from medir.yml run 48829158378"
   }
  }
 }
