@@ -1,9 +1,9 @@
 {
  "slug": "the-bag-before-you-ask",
- "issue": 73,
- "version": 1,
+ "issue": null,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-12-10T13:00:00Z",
+ "sale_utc": "2026-12-15T20:00:00Z",
  "datos_utc": "",
  "hash_contenido": "122bc5774a86a4124cfb2cf779a2b39645bc16d6bb0304c7ff97d75cbe625374",
  "hashes": {
@@ -14,22 +14,27 @@
   "short",
   "reel"
  ],
- "comentario_vista_previa_id": 6870915026,
  "fix": false,
- "aprobador": "hardlypythonnmr",
+ "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "tanda": "relleno-dic-0713",
- "aprobado_evento_utc": "2026-12-08T17:54:15Z",
- "issue_n_system": 1252,
+ "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-11T09:17:45Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "122bc5774a86a4124cfb2cf779a2b39645bc16d6bb0304c7ff97d75cbe625374",
+  "retirado": true
+ },
  "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T12:34:59Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "N, 8-dic-2026, artefacto \"Reels de noviembre\" (video, caption y fecha de cada pieza): \"Sí, sale\" · chat: \"Listo respondido todos salen\" · \"arm up to 11 a day\"",
-  "decidido_utc": "2026-12-08T17:54:15Z",
-  "version": 1,
+  "cita": "If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "decidido_utc": "2026-12-04T12:34:59Z",
+  "version": 2,
   "hash_contenido": "122bc5774a86a4124cfb2cf779a2b39645bc16d6bb0304c7ff97d75cbe625374",
-  "leyenda": "aprobado por N en la mesa, 2026-12-08T17:54:15Z: N, 8-dic-2026, artefacto \"Reels de noviembre\" (video, caption y fecha de cada pieza): \"Sí, sale\" · chat: \"Listo respondido todos salen\" · \"arm up to 11 a day\"",
-  "registrado_utc": "2026-12-08T18:02:00Z"
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T12:34:59Z: If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "registrado_utc": "2026-12-11T09:17:46Z"
  }
 }
