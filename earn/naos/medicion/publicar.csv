@@ -624,5 +624,132 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-11T09:27:43Z,naos,thanks-with-a-detail,youtube,programar,now,ok,
 2026-12-11T09:28:04Z,naos,lunch-in-the-bag,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
 2026-12-11T09:28:04Z,naos,lunch-in-the-bag,youtube,programar,now,ok,
+2026-12-11T09:28:21Z,naos,agenda-first,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:28:21Z,naos,agenda-first,youtube,programar,now,fallo,upload private with publishAt 2026-12-21T17:00:00Z (exit 1)
+2026-12-11T15:17:29Z,naos,door-what-changed-while-i-was-out,instagram,publicar,now,ok,https://www.instagram.com/reel/Dg0B87ehrCo/
+2026-12-08T20:19:33Z,naos,cella-s1e03-the-receipt,instagram,publicar,now,ok,https://www.instagram.com/p/Dgs2KTzGa4s/
+2026-12-08T20:31:43Z,naos,rituals-immaculate-conception-2026-12-08,instagram,publicar,now,ok,https://www.instagram.com/reel/Dgs3fbLOJEP/
+2026-12-08T22:17:49Z,naos,7-fixes-you-keep-skipping-reel,instagram,publicar,now,ok,https://www.instagram.com/reel/DgtDrF5Orqt/
+2026-12-08T23:18:54Z,naos,expl-moon-folklore-s1,instagram,publicar,now,ok,https://www.instagram.com/reel/DgtKpRrBwq2/
+2026-12-09T00:17:06Z,naos,naos-style-loop-observed-ig,instagram,publicar,now,ok,https://www.instagram.com/reel/DgtRWXfxNIV/
+2026-12-09T02:16:33Z,naos,big-ones-first,instagram,publicar,now,fallo,publish the reel (ig.py through accion_reel publicar) (exit 1)
+2026-12-09T09:16:42Z,naos,packing-light,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T09:16:42Z,naos,packing-light,youtube,programar,now,ok,
+2026-12-09T09:16:59Z,naos,cella-s1e03-takeout,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T09:16:59Z,naos,cella-s1e03-takeout,youtube,programar,now,ok,
+2026-12-09T09:16:59Z,naos,cella-s1e03-takeout,instagram,programar,now,ok,
+2026-12-09T09:17:17Z,naos,watch-the-seedling-c,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T09:17:17Z,naos,watch-the-seedling-c,youtube,programar,now,ok,
+2026-12-09T09:17:17Z,naos,watch-the-seedling-c,instagram,programar,now,ok,
+2026-12-09T09:17:36Z,naos,watch-the-seedling-l,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T09:17:36Z,naos,watch-the-seedling-l,youtube,programar,now,ok,
+2026-12-09T09:17:36Z,naos,watch-the-seedling-l,instagram,programar,now,ok,
+2026-12-09T09:17:55Z,naos,check-it-off-on-paper-l,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T09:17:55Z,naos,check-it-off-on-paper-l,youtube,programar,now,ok,
+2026-12-09T09:17:55Z,naos,check-it-off-on-paper-l,instagram,programar,now,ok,
+2026-12-09T09:18:13Z,naos,check-it-off-on-paper-c,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T09:18:13Z,naos,check-it-off-on-paper-c,youtube,programar,now,ok,
+2026-12-09T09:18:13Z,naos,check-it-off-on-paper-c,instagram,programar,now,ok,
+2026-12-09T09:18:23Z,naos,did-you-see-it,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T09:18:23Z,naos,did-you-see-it,instagram,programar,now,ok,
+2026-12-09T10:31:54Z,naos,world-2027-01-kolkata-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T10:31:54Z,naos,world-2027-01-kolkata-yt,youtube,programar,now,ok,
+2026-12-09T10:32:10Z,naos,world-2027-01-paris-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48268771733 (2026-12-09T09:14:56Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48268771733
+2026-12-09T10:32:10Z,naos,world-2027-01-paris-yt,youtube,programar,now,ok,
+2026-12-09T15:20:14Z,naos,that-part-was-yours,instagram,publicar,now,ok,https://www.instagram.com/reel/Dgu4rUlJD4b/
+2026-12-09T16:24:44Z,naos,5-five-minute-frictions-reel,instagram,publicar,now,ok,https://www.instagram.com/reel/DgvADlYCmAk/
+2026-12-09T16:36:50Z,naos,oven-on-first,instagram,publicar,now,ok,https://www.instagram.com/reel/DgvBc4Hy0kL/
+2026-12-09T17:23:55Z,naos,expl-microseasons-s1,instagram,publicar,now,ok,https://www.instagram.com/reel/DgvG1YmSvDy/
+2026-12-09T18:18:25Z,naos,no-words-the-note-in-the-middle,instagram,publicar,now,ok,https://www.instagram.com/reel/DgvNGUEyFOS/
+2026-12-09T19:29:18Z,naos,dj-p1,instagram,publicar,now,fallo,host media on Pages (hardlypythonnmr/naos-site) (exit 1)
+2026-12-09T19:46:02Z,naos,dtt-the-end-time-up-front,instagram,publicar,now,fallo,host media on Pages (hardlypythonnmr/naos-site) (exit 1)
+2026-12-10T09:16:50Z,naos,walk-them-to-the-door-l,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48512590319 (2026-12-10T09:15:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48512590319
+2026-12-10T09:16:50Z,naos,walk-them-to-the-door-l,youtube,programar,now,ok,
+2026-12-10T09:16:50Z,naos,walk-them-to-the-door-l,instagram,programar,now,ok,
+2026-12-10T09:17:10Z,naos,walk-them-to-the-door-c,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48512590319 (2026-12-10T09:15:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48512590319
+2026-12-10T09:17:10Z,naos,walk-them-to-the-door-c,youtube,programar,now,ok,
+2026-12-10T09:17:10Z,naos,walk-them-to-the-door-c,instagram,programar,now,ok,
+2026-12-10T09:17:17Z,naos,did-you-see-it,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48512590319 (2026-12-10T09:15:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48512590319
+2026-12-10T09:17:17Z,naos,did-you-see-it,instagram,programar,now,ok,
+2026-12-10T14:17:24Z,naos,first-five-minutes,instagram,publicar,now,fallo,publish the reel (ig.py through accion_reel publicar) (exit 1)
+2026-12-10T14:34:04Z,naos,the-bag-before-you-ask,instagram,publicar,now,fallo,host media on Pages (hardlypythonnmr/naos-site) (exit 1)
+2026-12-10T15:29:28Z,naos,dtt-the-ask-before-the-fix,instagram,publicar,now,fallo,host media on Pages (hardlypythonnmr/naos-site) (exit 1)
+2026-12-10T16:17:50Z,naos,door-eight-oh-five,instagram,publicar,now,ok,https://www.instagram.com/reel/DgxkEQSzPUE/
+2026-12-10T16:22:27Z,naos,dtt-the-ask-before-the-fix,instagram,publicar,now,ok,https://www.instagram.com/reel/Dgxkm28B0gi/
+2026-12-10T18:19:42Z,naos,expl-moon-folklore-s3,instagram,publicar,now,ok,https://www.instagram.com/reel/DgxyAhhwy62/
+2026-12-10T18:39:39Z,naos,no-words-the-spare-key,instagram,publicar,now,fallo,publish the reel (ig.py through accion_reel publicar) (exit 1)
+2026-12-10T19:29:27Z,naos,dj-p2,instagram,publicar,now,fallo,publish the reel (ig.py through accion_reel publicar) (exit 1)
+2026-12-10T19:46:40Z,naos,door-one-pebble,instagram,publicar,now,fallo,host media on Pages (hardlypythonnmr/naos-site) (exit 1)
+2026-12-10T20:20:33Z,naos,door-one-pebble,instagram,publicar,now,ok,https://www.instagram.com/reel/Dgx_1NUOD62/
+2026-12-11T09:17:42Z,naos,water-the-droopy-plant,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:17:42Z,naos,water-the-droopy-plant,youtube,programar,now,ok,
+2026-12-11T09:18:01Z,naos,the-bag-before-you-ask,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:18:01Z,naos,the-bag-before-you-ask,youtube,programar,now,ok,
+2026-12-11T09:18:18Z,naos,first-five-minutes,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:18:18Z,naos,first-five-minutes,youtube,programar,now,ok,
+2026-12-11T09:18:38Z,naos,warm-before-they-arrive,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:18:38Z,naos,warm-before-they-arrive,youtube,programar,now,ok,
+2026-12-11T09:18:56Z,naos,list-instead,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:18:56Z,naos,list-instead,youtube,programar,now,ok,
+2026-12-11T09:19:15Z,naos,take-your-time-keys,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:19:15Z,naos,take-your-time-keys,youtube,programar,now,ok,
+2026-12-11T09:19:33Z,naos,let-the-soup-simmer,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:19:33Z,naos,let-the-soup-simmer,youtube,programar,now,ok,
+2026-12-11T09:19:50Z,naos,cella-s1e01-six-am,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:19:50Z,naos,cella-s1e01-six-am,youtube,programar,now,ok,
+2026-12-11T09:20:08Z,naos,socks-before-the-dial,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:20:08Z,naos,socks-before-the-dial,youtube,programar,now,ok,
+2026-12-11T09:20:25Z,naos,no-rush-on-the-container,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:20:25Z,naos,no-rush-on-the-container,youtube,programar,now,ok,
+2026-12-11T09:20:44Z,naos,let-them-finish,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:20:44Z,naos,let-them-finish,youtube,programar,now,ok,
+2026-12-11T09:21:01Z,naos,lost-my-own-point,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:21:01Z,naos,lost-my-own-point,youtube,programar,now,ok,
+2026-12-11T09:21:18Z,naos,guessing-your-name,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:21:18Z,naos,guessing-your-name,youtube,programar,now,ok,
+2026-12-11T09:21:36Z,naos,the-room-made-ready,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:21:36Z,naos,the-room-made-ready,youtube,programar,now,ok,
+2026-12-11T09:21:54Z,naos,warm-the-mug-first,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:21:54Z,naos,warm-the-mug-first,youtube,programar,now,ok,
+2026-12-11T09:22:11Z,naos,a-book-with-a-star,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:22:11Z,naos,a-book-with-a-star,youtube,programar,now,ok,
+2026-12-11T09:22:29Z,naos,note-by-hand,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:22:29Z,naos,note-by-hand,youtube,programar,now,ok,
+2026-12-11T09:22:47Z,naos,snack-on-the-table,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:22:47Z,naos,snack-on-the-table,youtube,programar,now,ok,
+2026-12-11T09:23:04Z,naos,read-the-recipe-to-the-end,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:23:04Z,naos,read-the-recipe-to-the-end,youtube,programar,now,ok,
+2026-12-11T09:23:21Z,naos,the-book-in-the-middle,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:23:21Z,naos,the-book-in-the-middle,youtube,programar,now,ok,
+2026-12-11T09:23:41Z,naos,the-last-twenty-pages,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:23:41Z,naos,the-last-twenty-pages,youtube,programar,now,ok,
+2026-12-11T09:24:00Z,naos,say-it-another-way,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:24:00Z,naos,say-it-another-way,youtube,programar,now,ok,
+2026-12-11T09:24:19Z,naos,date-on-the-lid,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:24:19Z,naos,date-on-the-lid,youtube,programar,now,ok,
+2026-12-11T09:24:36Z,naos,the-dumb-question,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:24:36Z,naos,the-dumb-question,youtube,programar,now,ok,
+2026-12-11T09:24:53Z,naos,the-heavier-bag,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:24:53Z,naos,the-heavier-bag,youtube,programar,now,ok,
+2026-12-11T09:25:11Z,naos,tea-needs-three-minutes,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:25:11Z,naos,tea-needs-three-minutes,youtube,programar,now,ok,
+2026-12-11T09:25:34Z,naos,let-her-do-the-lid,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:25:34Z,naos,let-her-do-the-lid,youtube,programar,now,ok,
+2026-12-11T09:25:51Z,naos,apology-in-five-words,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:25:51Z,naos,apology-in-five-words,youtube,programar,now,ok,
+2026-12-11T09:26:12Z,naos,top-shelf-for-her,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:26:12Z,naos,top-shelf-for-her,youtube,programar,now,ok,
+2026-12-11T09:26:30Z,naos,in-the-way-of-the-door,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:26:30Z,naos,in-the-way-of-the-door,youtube,programar,now,ok,
+2026-12-11T09:26:46Z,naos,got-it-reply,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:26:46Z,naos,got-it-reply,youtube,programar,now,ok,
+2026-12-11T09:27:04Z,naos,fill-in-todays-dot,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:27:04Z,naos,fill-in-todays-dot,youtube,programar,now,ok,
+2026-12-11T09:27:22Z,naos,square-the-pile,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:27:22Z,naos,square-the-pile,youtube,programar,now,ok,
+2026-12-11T09:27:43Z,naos,thanks-with-a-detail,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:27:43Z,naos,thanks-with-a-detail,youtube,programar,now,ok,
+2026-12-11T09:28:04Z,naos,lunch-in-the-bag,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 48752177996 (2026-12-11T09:14:17Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/48752177996
+2026-12-11T09:28:04Z,naos,lunch-in-the-bag,youtube,programar,now,ok,
 2026-12-11T15:17:29Z,naos,door-what-changed-while-i-was-out,instagram,publicar,now,ok,https://www.instagram.com/reel/Dg0B87ehrCo/
 2026-12-11T16:26:04Z,naos,dtt-the-squeak,instagram,publicar,now,ok,https://www.instagram.com/reel/Dg0JzuzzgWU/
