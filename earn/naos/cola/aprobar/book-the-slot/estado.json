@@ -1,9 +1,9 @@
 {
  "slug": "book-the-slot",
- "issue": 90,
- "version": 2,
+ "issue": null,
+ "version": 3,
  "estado": "aprobado",
- "sale_utc": "2026-12-02T19:45:00Z",
+ "sale_utc": "2026-12-22T18:30:00Z",
  "datos_utc": "",
  "hash_contenido": "fb955ed1f0efe73670af0be9ee83f1c36bc9a3ac305ceebc29cbb437c446d3cb",
  "hashes": {
@@ -14,13 +14,27 @@
   "short",
   "reel"
  ],
- "comentario_vista_previa_id": 6886841054,
  "fix": false,
- "aprobador": "hardlypythonnmr",
+ "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "tanda": "dicl-0205",
- "caducado_utc": "2026-11-15T00:47:57Z",
- "aprobado_evento_utc": "2026-11-15T01:02:12Z",
- "issue_n_system": 1362
+ "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-12T09:17:23Z",
+  "de_version": 2,
+  "de_estado": "aprobado",
+  "de_hash": "fb955ed1f0efe73670af0be9ee83f1c36bc9a3ac305ceebc29cbb437c446d3cb",
+  "retirado": true
+ },
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T12:34:59Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "decidido_utc": "2026-12-04T12:34:59Z",
+  "version": 3,
+  "hash_contenido": "fb955ed1f0efe73670af0be9ee83f1c36bc9a3ac305ceebc29cbb437c446d3cb",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T12:34:59Z: If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "registrado_utc": "2026-12-12T09:17:24Z"
+ }
 }
