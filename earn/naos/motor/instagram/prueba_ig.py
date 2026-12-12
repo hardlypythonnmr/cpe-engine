@@ -611,7 +611,7 @@ class AccionReelImagen(unittest.TestCase):
 
 
 TOKEN_M = "IGAAtokenFALSOdeMERCURY0987654321"
-YO_M = {"user_id": "999", "username": "artdirection_dd", "account_type": "MEDIA_CREATOR"}
+YO_M = {"user_id": "999", "username": "hallucinatedalpha", "account_type": "MEDIA_CREATOR"}
 
 
 class Mercury(Base):
@@ -696,7 +696,7 @@ class Mercury(Base):
         with mock.patch.object(self.ig.urllib.request, "urlopen", red), self.assertRaises(SystemExit) as cm:
             self.ig.llamar_crudo("POST", "me/media", {"media_type": "REELS"})
         self.assertIn("NO SE PUBLICA", str(cm.exception))
-        self.assertIn("artdirection_dd", str(cm.exception))
+        self.assertIn("hallucinatedalpha", str(cm.exception))
         self.assertEqual(len(red.llamadas), 1)  # solo la lectura de `me`
 
     def test_token_de_la_cuenta_de_naos_no_escribe(self):
@@ -757,18 +757,18 @@ class Mercury(Base):
         with mock.patch.object(self.ig.urllib.request, "urlopen", red):
             codigo, texto = self.ig.salud()
         self.assertEqual(codigo, 1)
-        self.assertIn("not @artdirection_dd", texto)
+        self.assertIn("not @hallucinatedalpha", texto)
         red = meta({"me": YO_M, "me/content_publishing_limit": CUPO, "debug_token": (403, err(10))})
         with mock.patch.object(self.ig.urllib.request, "urlopen", red):
             codigo, texto = self.ig.salud(emitido="2026-11-11", ahora=dt.datetime(2026, 11, 13, tzinfo=UTC))
         self.assertEqual(codigo, 0, texto)
-        self.assertIn("@artdirection_dd", texto)
+        self.assertIn("@hallucinatedalpha", texto)
         self.assertTrue(os.path.exists(os.path.join(self.tmp.name, "token_estado-mercury.json")))
         self.sin_token_en(os.path.join(self.tmp.name, "token_estado-mercury.json"))
 
 
 IDM = "17841400000000999"
-YO_FB = {"id": IDM, "username": "artdirection_dd"}
+YO_FB = {"id": IDM, "username": "hallucinatedalpha"}
 
 
 class MercuryFacebook(Base):
@@ -877,11 +877,11 @@ class MercuryFacebook(Base):
             with self.assertRaises(SystemExit) as cm:
                 self.ig.llamar_crudo("POST", "me/media", {"media_type": "REELS"})
             self.assertIn("NO SE PUBLICA", str(cm.exception))
-            self.assertIn("artdirection_dd", str(cm.exception))
+            self.assertIn("hallucinatedalpha", str(cm.exception))
             self.assertEqual(len(red.llamadas), 1)  # solo la lectura de identidad; el POST nunca salió
 
     def test_misma_cuenta_con_otro_usuario_avisa_y_no_frena(self):
-        # 19-nov: difficultdecisionhq pasó a artdirection_dd; el número de la cuenta manda, el usuario solo avisa
+        # 19-nov: difficultdecisionhq pasó a hallucinatedalpha; el número de la cuenta manda, el usuario solo avisa
         self.ig._cuenta_vista = False
         self.red({IDM: {"id": IDM, "username": "otro_nombre"}})
         self.ig.comprobar_cuenta()
@@ -919,15 +919,24 @@ class MercuryFacebook(Base):
         codigo, texto = self.ig.salud()
         self.assertEqual(codigo, 0, texto)
         self.assertIn("does not expire", texto)
-        self.assertIn("@artdirection_dd", texto)
+        self.assertIn("@hallucinatedalpha", texto)
         self.assertFalse(os.path.exists(self.ig.TOKEN_ESTADO))
         self.assertFalse(any("graph.instagram.com" in u for u in red.llamadas))
 
     def test_salud_cuenta_equivocada_falla(self):
-        self.red({IDM: {"id": IDM, "username": "otra"}, IDM + "/content_publishing_limit": CUPO})
+        self.red({IDM: {"id": "17841499999999999", "username": "otra"}, IDM + "/content_publishing_limit": CUPO})
         codigo, texto = self.ig.salud()
         self.assertEqual(codigo, 1)
-        self.assertIn("not @artdirection_dd", texto)
+        self.assertIn("not @hallucinatedalpha", texto)
+
+    def test_salud_mismo_id_handle_viejo_solo_avisa(self):
+        # 11-dec-2026: canales.json says @hallucinatedalpha before N renames @artdirection_dd in the app; the id is the identity
+        self.red({IDM: {"id": IDM, "username": "artdirection_dd"}, IDM + "/content_publishing_limit": CUPO,
+                  "debug_token": {"data": {"expires_at": 0}}})
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            codigo, texto = self.ig.salud()
+        self.assertEqual(codigo, 0, texto)
+        self.assertIn("only the handle", err.getvalue())
 
     def test_salud_token_rechazado_falla(self):
         self.red({IDM: (400, err(190, msg="Error validating access token: Session has expired"))})
@@ -954,11 +963,11 @@ class MercuryFacebook(Base):
 
     def test_comando_cuenta_por_paginas(self):
         red = self.red({"me": {"id": "U1", "name": "sistema"}, "me/permissions": PERMS,
-                        "me/accounts": {"data": [{"id": "P1", "instagram_business_account": {"id": IDM, "username": "artdirection_dd"}}, {"id": "P2"}]},
+                        "me/accounts": {"data": [{"id": "P1", "instagram_business_account": {"id": IDM, "username": "hallucinatedalpha"}}, {"id": "P2"}]},
                         "P2": {"id": "P2"}, "me/businesses": {"data": []}})
         codigo, salida = self.cli("--marca", "mercury", "cuenta")
         self.assertEqual(codigo, 0, salida)
-        self.assertIn(IDM + "  @artdirection_dd   <- esta es", salida)
+        self.assertIn(IDM + "  @hallucinatedalpha   <- esta es", salida)
         self.assertIn("DD_INSTAGRAM_USER_ID = " + IDM, salida)
         self.assertIn("[me] ", salida)
         self.assertNotIn(TOKEN_M, salida)
@@ -970,11 +979,11 @@ class MercuryFacebook(Base):
         self.ig.usar_marca("mercury")
         red = self.red({"me": {"id": "U1", "name": "sistema"}, "me/permissions": PERMS, "me/accounts": {"data": [{"id": "P1"}]}, "P1": {"id": "P1"},
                         "me/businesses": {"data": [{"id": "B1", "name": "Difficult Decision"}]},
-                        "B1/owned_instagram_accounts": {"data": [{"id": IDM, "username": "artdirection_dd"}, {"id": "55", "username": "otra"}]},
+                        "B1/owned_instagram_accounts": {"data": [{"id": IDM, "username": "hallucinatedalpha"}, {"id": "55", "username": "otra"}]},
                         "B1/instagram_accounts": {"data": []}})
         codigo, salida = self.cli("--marca", "mercury", "cuenta")
         self.assertEqual(codigo, 0, salida)
-        self.assertIn(IDM + "  @artdirection_dd   <- esta es", salida)
+        self.assertIn(IDM + "  @hallucinatedalpha   <- esta es", salida)
         self.assertIn("55  @otra", salida)
         self.assertEqual(self.rutas_llamadas(red), ["me", "me/permissions", "me/accounts", "P1", "me/businesses", "B1/owned_instagram_accounts", "B1/instagram_accounts"])
 
@@ -982,7 +991,7 @@ class MercuryFacebook(Base):
         red = self.red({"me": {"id": "U1", "name": "sistema"}, "me/permissions": PERMS, "me/accounts": {"data": []},
                         "me/businesses": (403, err(200, msg="(#200) business_management")),
                         "B9/owned_instagram_accounts": (400, err(100, msg="Unsupported get request")),
-                        "B9/instagram_accounts": {"data": [{"id": IDM, "username": "artdirection_dd"}]}})
+                        "B9/instagram_accounts": {"data": [{"id": IDM, "username": "hallucinatedalpha"}]}})
         codigo, salida = self.cli("--marca", "mercury", "cuenta", "--negocio", "B9")
         self.assertEqual(codigo, 0, salida)
         self.assertIn("[me/businesses] error de Meta: code=200", salida)
@@ -1012,7 +1021,7 @@ class MercuryFacebook(Base):
                   "me/businesses": (403, err(200, msg="(#200) permission"))})
         codigo, salida = self.cli("--marca", "mercury", "cuenta")
         self.assertEqual(codigo, 1)
-        self.assertIn("No encontré @artdirection_dd", salida)
+        self.assertIn("No encontré @hallucinatedalpha", salida)
         self.assertIn("pages_show_list", salida)
         self.assertIn("business_management", salida)
         self.assertIn("--negocio", salida)
@@ -1028,7 +1037,7 @@ class MercuryFacebook(Base):
 
     def test_comando_cuenta_pagina_por_id_sin_business_management(self):
         red = self.red({"me": {"id": "U1", "name": "sistema"}, "me/permissions": PERMS, "me/accounts": {"data": [{"id": "P1", "name": "Done Damages"}]},
-                        "P1": {"id": "P1", "instagram_business_account": {"id": IDM, "username": "artdirection_dd"}},
+                        "P1": {"id": "P1", "instagram_business_account": {"id": IDM, "username": "hallucinatedalpha"}},
                         "me/businesses": (403, err(200, msg="(#200) Requires business_management permission to manage the object"))})
         codigo, salida = self.cli("--marca", "mercury", "cuenta")
         self.assertEqual(codigo, 0, salida)
@@ -1040,7 +1049,7 @@ class MercuryFacebook(Base):
                   "me/businesses": {"data": []}})
         codigo, salida = self.cli("--marca", "mercury", "cuenta")
         self.assertEqual(codigo, 1)
-        self.assertIn("ninguna es @artdirection_dd", salida)
+        self.assertIn("ninguna es @hallucinatedalpha", salida)
 
     def test_comando_cuenta_para_naos_no_llama(self):
         red = self.red({})
