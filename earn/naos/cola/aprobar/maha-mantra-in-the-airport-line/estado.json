@@ -1,9 +1,9 @@
 {
  "slug": "maha-mantra-in-the-airport-line",
- "issue": 63,
- "version": 1,
+ "issue": null,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-11-26T00:10:00Z",
+ "sale_utc": "2027-01-03T15:30:00Z",
  "datos_utc": "",
  "hash_contenido": "f64da6f8612dfb6193d9b95954ef2dd1dc358ccd301bea656858076153f493eb",
  "hashes": {
@@ -14,12 +14,27 @@
   "short",
   "reel"
  ],
- "comentario_vista_previa_id": 6856872927,
  "fix": false,
- "aprobador": "hardlypythonnmr",
+ "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "tanda": "mantra-2225",
- "aprobado_evento_utc": "2026-11-13T15:08:39Z",
- "issue_n_system": 1093
+ "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-12T09:33:08Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "f64da6f8612dfb6193d9b95954ef2dd1dc358ccd301bea656858076153f493eb",
+  "retirado": true
+ },
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T12:34:59Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "decidido_utc": "2026-12-04T12:34:59Z",
+  "version": 2,
+  "hash_contenido": "f64da6f8612dfb6193d9b95954ef2dd1dc358ccd301bea656858076153f493eb",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T12:34:59Z: If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\"",
+  "registrado_utc": "2026-12-12T09:33:08Z"
+ }
 }
