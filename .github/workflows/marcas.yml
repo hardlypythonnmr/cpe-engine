@@ -13,8 +13,6 @@ name: marcas
 run-name: marcas ${{ inputs.marca || 'next half hour' }}
 
 on:
-  schedule:
-    - cron: "15,45 * * * *"
   workflow_dispatch:
     inputs:
       marca:

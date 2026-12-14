@@ -1,5 +1,7 @@
 # The mark sender of Hallucinated Alpha
 
+**Paused until plan v2 (14-dec-2026):** `marcas.yml` has no `schedule:` trigger, so nothing fires on its own; only `workflow_dispatch` remains.
+
 What this is: the code that posts Hallucinated Alpha's code-made pieces at the marks (every open and close of Tokyo,
 London and New York, ICT's killzones and Daye's true opens) through the single publishing line. Who reads it: Lauren
 (infrastructure hat) and the workshop. Built 11-dec-2026 by the workshop from n-system
