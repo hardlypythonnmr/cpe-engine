@@ -1,38 +1,49 @@
-# marcas: Hallucinated Alpha's mark sender (earn/naos/motor/marcas/LEEME.md). N, 11-dec-2026, round 27: "actions and a
-# recurrent session shouyld check all psoting for both naos and dd". This is the Actions side; a recurring session checks it.
-# The cron fires 15 minutes before every :00 and :30. New York is always a whole number of hours from UTC, so the same
-# two UTC minutes land 15 minutes before every New York half hour in winter and in summer; the job works out which mark
-# it is for (remitente.py objetivo), waits until that minute, then runs the sender. GitHub starts scheduled runs late at
-# times: the 15 minutes absorb small delays, a run that reaches its mark late posts at once and logs "LATE", and a mark or
-# a desk round already in the queue is never repeated (the queue on main is the sender's memory; the line's claim tags stop
-# a second post of the same piece). With the valve PUBLICAR_DEEDEE off the job does nothing and logs "valve off".
-# Only code-made formats with a standing row in marcas/si_permanente.json post (RULES section 2, D-674).
+# marcas: Hallucinated Alpha's Season 1 sender, plan v2.1 (earn/naos/motor/marcas/LEEME.md). N, 14-dec-2026 ~21:45Z:
+# "Update it to v2"; ~22:04Z, the report card: "Its own post". Four code-made slots, New York time, which is EST (UTC-5)
+# the whole season (15 Dec to 13 Jan): 08:30 first call (13:30Z), 19:30 the close (00:30Z the next UTC day), Sunday 20:00
+# the scoreboard (Monday 01:00Z), Sunday 20:30 Pilot's report card (Monday 01:30Z).
+# Each cron fires 15 minutes ahead. The job works out its slot (remitente.py plan), installs the render tools, waits for the
+# slot, then checks out n-system read only: first the renderers, to read the folders their 1v1 contract declares, then
+# those folders. The contest's hourly tick commits its board about 13 to 35 minutes past the hour, so a slot whose files
+# are not fresh yet is tried again after 5 and after 12 minutes; on the last try it is refused (exit 3) and never
+# back-filled. A slot already in the queue on main is never repeated. The 11 Dec schedule (19 marks, four desks) is gone.
+# Nothing posts until N signs the standing row SY-3 in marcas/si_permanente.json (today a draft in
+# si_permanente_borrador.json, which no code reads): until then every piece that passes its checks is held at the gate.
+# With the valve PUBLICAR_DEEDEE off the job does nothing and logs "valve off".
 # Security: the mark input reaches the sender through env, checked for format first. The n-system token is read-only and
-# is not kept in the checkout (persist-credentials: false). Secrets are named here and read only in the steps that use them.
+# is not kept in the checkouts (persist-credentials: false). The renderers run with no credential in their environment.
 name: marcas
-run-name: marcas ${{ inputs.marca || 'next half hour' }}
+run-name: marcas ${{ inputs.marca || 'next v2 slot' }}
 
 on:
   schedule:
-    - cron: "15,45 * * * *"
+    - cron: "15 13 * * *"  # 08:30 New York: the first call
+    - cron: "15 0 * * *"   # 19:30 New York (the day before in UTC): the close
+    - cron: "45 0 * * 1"   # Sunday 20:00 New York (Monday 01:00Z): the scoreboard
+    - cron: "15 1 * * 1"   # Sunday 20:30 New York (Monday 01:30Z): Pilot's report card (skipped until boleta.py lands)
   workflow_dispatch:
     inputs:
       marca:
-        description: "the mark: HH:MM New York today, or an ISO UTC time (2026-12-14T14:30:00Z); empty: the next half hour"
+        description: "the slot: HH:MM New York today, or an ISO UTC time (2026-12-17T13:30:00Z); empty: the next v2 slot"
         type: string
         default: ""
 
 permissions:
   contents: write  # the queue and ledger rows on main, and the line's claim tags
 
+concurrency:
+  group: marcas
+  cancel-in-progress: false
+
 jobs:
   marca:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     env:
       PUBLICAR_DEEDEE: ${{ vars.PUBLICAR_DEEDEE }}
       MARCA: ${{ inputs.marca }}
       N_SYSTEM: ${{ github.workspace }}/n-system
+      RENDERERS: earn/content-production-enterprise/channels/trading-desk/renderers
       NAOS_SIN_GIT: "1"
       PYTHONUNBUFFERED: "1"
     steps:
@@ -45,7 +56,7 @@ jobs:
             echo "valve off: PUBLICAR_DEEDEE is '${PUBLICAR_DEEDEE:-unset}'; nothing runs, nothing is written"
             echo "abierta=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: The mark input (format only)
+      - name: The slot input (format only)
         if: ${{ steps.valvula.outputs.abierta == 'true' }}
         run: |
           python3 - <<'PY'
@@ -66,40 +77,26 @@ jobs:
           LECTURA: ${{ secrets.N_SYSTEM_LECTURA }}
         run: |
           if [ -z "$LECTURA" ]; then
-            echo "::error::The secret N_SYSTEM_LECTURA is missing. The sender cannot read the renderers or marcador.json in hardlypythonnmr/n-system, so nothing was rendered or posted. N makes a fine-grained token (n-system only, Contents: Read-only) and saves it as the cpe-engine Actions secret N_SYSTEM_LECTURA: earn/naos/motor/marcas/LEEME.md, 'The n-system read token'."
+            echo "::error::The secret N_SYSTEM_LECTURA is missing. The sender cannot read the renderers or the 1v1 files in hardlypythonnmr/n-system, so nothing was rendered or posted (earn/naos/motor/marcas/LEEME.md, 'N's steps')."
             exit 1
           fi
-      - name: n-system, read only (renderers, render engine, contest logs)
-        if: ${{ steps.valvula.outputs.abierta == 'true' }}
-        uses: actions/checkout@v7
-        with:
-          repository: hardlypythonnmr/n-system
-          ref: claude/modest-thompson-hos9xv
-          token: ${{ secrets.N_SYSTEM_LECTURA }}
-          path: n-system
-          fetch-depth: 1
-          lfs: false
-          persist-credentials: false
-          sparse-checkout: |
-            earn/content-production-enterprise/channels/trading-desk/renderers
-            earn/content-production-enterprise/rooms/studio/navegador
-            earn/trading-desk/regimen5/mesa/contienda
-      - name: What is due at the mark
+      - name: What is due (from marcas.json and the queue on main)
         id: plan
         if: ${{ steps.valvula.outputs.abierta == 'true' }}
         run: |
           python3 earn/naos/motor/marcas/remitente.py plan ${MARCA:+--objetivo "$MARCA"} | tee -a "$GITHUB_OUTPUT"
-      - name: Render tools (ffmpeg, Pillow, Chromium through Playwright)
+      - name: Render tools (ffmpeg, Pillow, numpy for the bed, Chromium through Playwright)
         if: ${{ steps.plan.outputs.hay == 'true' }}
         run: |
           for i in 1 2 3; do
-            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil >/dev/null 2>&1 && break
+            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil python3-numpy >/dev/null 2>&1 && break
             timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
             sleep $((i * 15))
           done
-          command -v ffprobe >/dev/null && python3 -c "import PIL" || { echo "::error::ffmpeg or Pillow could not be installed; nothing was rendered"; exit 1; }
+          command -v ffprobe >/dev/null && python3 -c "import PIL, numpy" || { echo "::error::ffmpeg, Pillow or numpy could not be installed; nothing was rendered"; exit 1; }
           npm install -g --silent playwright >/dev/null
           playwright install --with-deps chromium >/dev/null
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
       - name: The channel's Pages repo (Instagram fetches media from it)
         if: ${{ steps.plan.outputs.hay == 'true' && vars.DD_PAGES_REPO != '' }}
         uses: actions/checkout@v7
@@ -112,7 +109,6 @@ jobs:
           sparse-checkout: |
             /data/
             /assets/reels/ha-*
-            /assets/historias/ha-*/
             /assets/carruseles/ha-*/
             /assets/imagenes/ha-*/
       - name: Git identity
@@ -120,8 +116,41 @@ jobs:
         run: |
           git config --global user.name "cpe-marcas"
           git config --global user.email "cpe-marcas@users.noreply.github.com"
-      - name: The sender (waits for the mark, then renders, checks and posts through the line)
-        id: remitente
+      - name: Wait for the slot
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        env:
+          OBJETIVO: ${{ steps.plan.outputs.marca }}
+        run: python3 earn/naos/motor/marcas/remitente.py esperar --objetivo "$OBJETIVO"
+      - name: n-system renderers, read only (their 1v1 contract)
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system-contrato
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: earn/content-production-enterprise/channels/trading-desk/renderers
+      - name: The folders the renderers need
+        id: carpetas
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: python3 earn/naos/motor/marcas/remitente.py carpetas --renderers "n-system-contrato/$RENDERERS" | tee -a "$GITHUB_OUTPUT"
+      - name: n-system, read only (try 1)
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: ${{ steps.carpetas.outputs.lista }}
+      - name: The sender (try 1)
+        id: r1
         if: ${{ steps.plan.outputs.hay == 'true' }}
         env:
           OBJETIVO: ${{ steps.plan.outputs.marca }}
@@ -134,9 +163,69 @@ jobs:
           DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
           DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
           DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
-        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --esperar --de-verdad
+        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad
+      - name: Wait 5 minutes for the contest's tick
+        if: ${{ steps.r1.outputs.reintentar == 'true' }}
+        run: sleep 300
+      - name: n-system, read only (try 2)
+        if: ${{ steps.r1.outputs.reintentar == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: ${{ steps.carpetas.outputs.lista }}
+      - name: The sender (try 2)
+        id: r2
+        if: ${{ steps.r1.outputs.reintentar == 'true' }}
+        env:
+          OBJETIVO: ${{ steps.plan.outputs.marca }}
+          PUBLICAR_SITIO: sitio
+          REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
+          DD_INSTAGRAM_TOKEN: ${{ secrets.DD_INSTAGRAM_TOKEN }}
+          DD_PAGINA_TOKEN: ${{ secrets.DD_PAGINA_TOKEN }}
+          DD_OAUTH_CLIENT_ID: ${{ secrets.DD_OAUTH_CLIENT_ID }}
+          DD_OAUTH_CLIENT_SECRET: ${{ secrets.DD_OAUTH_CLIENT_SECRET }}
+          DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
+          DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
+          DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
+        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad
+      - name: Wait 7 minutes for the contest's tick
+        if: ${{ steps.r2.outputs.reintentar == 'true' }}
+        run: sleep 420
+      - name: n-system, read only (try 3, the last)
+        if: ${{ steps.r2.outputs.reintentar == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: ${{ steps.carpetas.outputs.lista }}
+      - name: The sender (try 3, the last)
+        id: r3
+        if: ${{ steps.r2.outputs.reintentar == 'true' }}
+        env:
+          OBJETIVO: ${{ steps.plan.outputs.marca }}
+          PUBLICAR_SITIO: sitio
+          REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
+          DD_INSTAGRAM_TOKEN: ${{ secrets.DD_INSTAGRAM_TOKEN }}
+          DD_PAGINA_TOKEN: ${{ secrets.DD_PAGINA_TOKEN }}
+          DD_OAUTH_CLIENT_ID: ${{ secrets.DD_OAUTH_CLIENT_ID }}
+          DD_OAUTH_CLIENT_SECRET: ${{ secrets.DD_OAUTH_CLIENT_SECRET }}
+          DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
+          DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
+          DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
+        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad --ultimo
       - name: Save to main (the queue, the ledgers, the claims' rows)
-        if: ${{ always() && steps.plan.outputs.hay == 'true' && steps.remitente.outcome != 'skipped' }}
+        if: ${{ always() && steps.plan.outputs.hay == 'true' && steps.r1.outcome != 'skipped' }}
         env:
           MARCA_NY: ${{ steps.plan.outputs.marca_ny }}
         run: |
@@ -146,7 +235,7 @@ jobs:
             git add -- "$f" 2>/dev/null || true
           done
           git diff --cached --quiet && { echo "nothing to save"; exit 0; }
-          git commit -q -m "marcas: Hallucinated Alpha, mark $MARCA_NY New York"
+          git commit -q -m "marcas: Hallucinated Alpha, slot $MARCA_NY New York"
           for i in 1 2 3 4; do
             git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))

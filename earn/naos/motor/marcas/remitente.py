@@ -1,39 +1,49 @@
 #!/usr/bin/env python3
-"""remitente.py: the mark sender of Hallucinated Alpha (channel key deedee, valve PUBLICAR_DEEDEE).
+"""remitente.py: the sender of Hallucinated Alpha's code-made Season 1 pieces, plan v2.1 (channel key deedee, valve PUBLICAR_DEEDEE).
 
-  python3 earn/naos/motor/marcas/remitente.py despertar [--ahora ISO]            one wake (:00 or :30 New York)
-  python3 earn/naos/motor/marcas/remitente.py dia 2026-12-14 --salida DIR        every wake of one New York day, dry
-          [--datos <contienda folder>] [--desfase-dias N] [--suponer-valvula on]
-  python3 earn/naos/motor/marcas/remitente.py marcas 2026-12-14                  the slots of a day, nothing else
+  python3 earn/naos/motor/marcas/remitente.py marcas 2026-12-20                       the slots of a New York date
+  python3 earn/naos/motor/marcas/remitente.py dia 2026-12-20 --salida DIR [--datos <contienda>] [--renderers DIR]
+          [--suponer-valvula on]                                                    every slot of one New York date, dry
+  python3 earn/naos/motor/marcas/remitente.py despertar --objetivo ISO --salida DIR  one slot, dry
+  python3 earn/naos/motor/marcas/remitente.py plantillas [--renderers DIR]           each format's renderer and template version
+  the Action (.github/workflows/marcas.yml): plan, esperar, carpetas, then despertar --objetivo ISO --de-verdad [--ultimo]
 
 Dry by default. Nothing reaches a platform without --de-verdad, and --de-verdad stops unless the valve is on.
 
-At each wake (n-system RONDA-lauren-v1.md section 10.8):
-  1. what is due: the marks of marcas.json at this minute (mark board, 08:30 roundup, 19:30 close, Sunday 20:00 weekly),
-     the trade calls whose desk round filled (one per desk round, never per fill; a call waits for the next slot when
-     one falls within 60 minutes of the fill, else goes at this wake), the call of the day (the first call whose fill
-     lands in 07:00 to 10:00 on a weekday), and room-made pieces a room delivered for this slot
-  2. the renderer (n-system channels/trading-desk/renderers, called as a CLI, never edited): exit 3 is a refusal (stale
-     scoreboard, frozen desk, nothing to show) and means no post, with the reason logged
-  3. the number check: every number the frame draws for the scoreboard, the reconciliation and the fill equals the source
-     file, every figure in the captions is one the frame draws, and the post text carries the demo line and the disclaimer
-  4. the outputs per platform: IG Story (the 1080x1920 still as JPEG), IG carousel (the 1080x1350 feed images; one image
-     alone goes as a feed image), Reel and YouTube Short (the vertical MP4), each checked with registro's own
-     platform checks (fallas_historia, fallas_laminas, fallas_imagen)
-  5. a dated queue entry: cola/marcas/<New York date>/<HHMM>-<format>.json (dry: under --salida)
-  6. the gate: the valve is on AND a row of si_permanente.json covers the format at that minute (N's standing yes for the
-     code-made formats and the mark boards, or his dated preapproval until Mon 14 Dec 23:59 New York). Otherwise no post
-  7. live only: one piece per platform in cola/aprobar/<slug>/, aprobar.preparar, one row signed "permanente" that names
-     the standing row (registro.falla_fila_permanente), then publicar.py --modo publicar for that platform. The line runs
-     every check again (valve, row, hash, claim)
+The slots (N, 14-dec-2026 ~21:45Z: "Update it to v2"; ~22:04Z, the report card: "Its own post"; n-system
+atc/lanzamiento/PLAN-temporada-1.md v2.1; marcas.json). Times are New York, which is EST (UTC-5) all season:
+  08:30 (13:30Z)             primera_llamada  First call: Pilot's first real call from the wakes before it (7:05 PM, 3:05 AM,
+                                              8:05 AM), with its odds, as logged; or "no call yet". A later call shows in the close
+  19:30 (00:30Z next day)    cierre_1v1       The close: the day from the record, from the board made after 7 PM
+  Sunday 20:00 (Mon 01:00Z)  semana_1v1       The week's scoreboard
+  Sunday 20:30 (Mon 01:30Z)  boleta           Pilot's report card (boleta.py; skipped until it lands)
 
-The Action .github/workflows/marcas.yml wakes it 15 minutes before every :00 and :30 New York (`plan`, then
-`despertar --esperar --de-verdad`); N chose that host on 11-dec-2026, round 27. It never edits the renderers and only
-reads the contest folder."""
-import argparse, csv, datetime as dt, glob, hashlib, importlib.util, json, os, re, shutil, subprocess, sys
+At a slot:
+  1. the renderer: the one file in n-system channels/trading-desk/renderers that declares the 1v1 contract for the format,
+     a module-level literal CONTRATO_1V1 = {"formato": ..., "carpetas": [...]} (read with ast, never run), or the file
+     marcas.json names. None: REFUSED (boleta: skipped while boleta.py has not landed)
+  2. the 1v1 files, fresh for the slot (the board made at or after the day's end; for the first call, a real call or Pilot's
+     last wake before the slot on record). Stale: in the Action a later checkout tries again; on the last try, REFUSED
+  3. the render: the renderer as a CLI, with no credential in its environment; its exit 3 is a refusal
+  4. the number check (fails closed; LEEME.md, "The number check"): the sender re-derives every figure it can from the 1v1
+     files with its own code and compares it with what the frame draws; any other figure with a digit needs the renderer's
+     named source; every figure in the captions, the post text and the title is drawn or given by the files; the frame
+     draws the demo line and "Not financial advice. DYOR."; the post text ends with them; a dry render never goes live
+  5. the outputs per platform, with the line's own checks (registro, ig.py's caption foot, ffprobe)
+  6. a dated queue entry: cola/marcas/<New York date>/<HHMM>-<format>.json (dry: under --salida)
+  7. the gate: the valve is on AND a row of si_permanente.json "filas" covers the format at that minute AND the row names
+     the template version N approved for it ("plantillas"), which must be this renderer's version. Otherwise no post.
+     Until N signs SY-3 no row covers a v2 format, so every piece is held (si_permanente_borrador.json is never read)
+  8. live only: one piece per platform in cola/aprobar/<slug>/ with "sintetico": true (N's AI info), aprobar.preparar, one
+     row signed "permanente" naming the standing row and the template, then publicar.py --modo publicar. The line checks again
+
+Exit codes of despertar and dia: 0 ran (posted, held by the gate, skipped, or nothing due); 3 REFUSED (no renderer with the
+1v1 contract, stale files, the renderer refused, or a check failed); 1 an error. Nothing is posted on 3 or 1.
+It never reads the four-desk marcador.json, datos/full or cache_sellado, never runs n-system code in its own process,
+and never writes in n-system."""
+import argparse, ast, csv, datetime as dt, glob, hashlib, json, math, os, re, shutil, subprocess, sys, time
 from zoneinfo import ZoneInfo
 
-sys.dont_write_bytecode = True  # importing the renderers' td.py must not leave __pycache__ in n-system
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MOTOR = os.path.dirname(AQUI)
 RAIZ = os.path.dirname(MOTOR)  # earn/naos
@@ -43,39 +53,74 @@ for _p in (MOTOR, os.path.join(MOTOR, "aprobar"), os.path.join(MOTOR, "instagram
         sys.path.insert(0, _p)
 import registro  # noqa: E402
 
-NY, UTC = ZoneInfo("America/New_York"), dt.timezone.utc
+NY, UTC, LON = ZoneInfo("America/New_York"), dt.timezone.utc, ZoneInfo("Europe/London")
 MARCAS = os.path.join(AQUI, "marcas.json")
 SI = os.environ.get("NAOS_SI_PERMANENTE") or os.path.join(AQUI, "si_permanente.json")
 COLA_MARCAS = os.path.join(RAIZ, "cola", "marcas")
 COLA = os.path.join(RAIZ, "cola", "aprobar")
 LIBRO = os.path.join(RAIZ, "medicion", "publicar.csv")
-N_SYSTEM = os.environ.get("N_SYSTEM") or os.path.join(os.path.dirname(REPO), "n-system")
-RENDERERS = os.environ.get("TD_RENDERERS") or os.path.join(N_SYSTEM, "earn/content-production-enterprise/channels/trading-desk/renderers")
-CONTIENDA = os.path.join(N_SYSTEM, "earn/trading-desk/regimen5/mesa/contienda")
-MESAS = ("equipo", "escaner", "mix", "libro16")
+RENDERERS_REL = "earn/content-production-enterprise/channels/trading-desk/renderers"
+CONTIENDA_REL = "earn/trading-desk/regimen5/mesa/contienda"
+
 CANAL = "deedee"
 VALVULA = "PUBLICAR_DEEDEE"
-DEMO = "Four AI desks trade an OKX demo account, paper money, to 12 Jan."
+DEMO = "Demo account, simulated dollars."
 AVISO = "Not financial advice. DYOR."
+COLA_TEXTO = DEMO + " " + AVISO  # every Season 1 caption ends with this line (plan v2)
+PIE_IG = "Link in bio."  # ig.py refuses a Reel or a carousel whose caption lacks "link in bio" (ig.PIE_MIN, D-263)
+PROHIBIDO = ("datos/full", "cache_sellado")
+CONTRATO = "CONTRATO_1V1"
+ARCHIVOS_1V1 = {"marcador": "1v1/marcador_1v1.json", "inicio": "1v1/inicio.json", "regla": "1v1/regla.json",
+                "piloto": "piloto/estado.json", "asignador": "asignador/estado.json", "nucleo": "piloto/nucleo.json",
+                "cio": "asignador/cio_estado.json"}
+DECISIONES = "piloto/decisiones.jsonl"  # never piloto/seco/: a dry run's files never count
+HUELLA = (("piloto", "decisiones.jsonl"), ("asignador", "decisiones.jsonl"), ("piloto", "equidad.jsonl"),
+          ("asignador", "equidad.jsonl"))  # the record's fingerprint: these raw lines, in this order (cierre_1v1.huella)
+MESAS_1V1 = (("piloto", "Pilot"), ("asignador", "Allocator"))
+MANGAS = (("rulebook", "Rulebook"), ("twin", "Twin Engine"), ("quick", "Quick"))
+PISOS = (("TRIM", 0.125), ("STUN", 0.25), ("K.O.", 0.35))  # contienda envolvente.PARAMS: freno_desde, freno_plano, kill
+ACCION = {"take": "take", "skip": "skip", "skip_refused": "skip refused", "own": "own idea"}
+SIN_LLAMADA = "no call yet"
+MINUS = "−"
 # YouTube units of one Short as subir.py logged each DD Short on 23-nov-2026 (cuota-yt-mercury.csv): channels.list 1,
 # videos.insert 1, thumbnails.set 50, videos.list 1. videos.insert also counts in its own bucket of 100 a day (cuota_yt.py).
 UNIDADES_SHORT = 53
-UNIDADES_16X9 = 103  # the same plus playlistItems.insert 50 (subir.py, medium or long with a family)
 LIMITES = {"meta_24h": 100, "yt_inserts_dia": 100, "yt_unidades_dia": 10_000}
-VIEJA = dt.timedelta(hours=2)  # a round older than this at a wake is not looked at (first run, or after a gap)
 MARGEN_YT = dt.timedelta(minutes=20)  # publishAt has to be 15 minutes ahead or more (publicar.MARGEN_YT)
-CIFRA = re.compile(r"[−+-]?\$[\d,]+(?:\.\d+)?|[−+-]?\d[\d,]*\.\d+%?|[−+-]?\d+%")
+CIFRA = re.compile(r"[−+-]?\$[\d,]+(?:\.\d+)?|[−+-]?\d[\d,]*\.\d+%?|[−+-]?\d+%|\b(?:Day|Week) \d+\b")
 
 
-# ---------- time and the marks ----------
+def n_system():
+    return os.environ.get("N_SYSTEM") or os.path.join(os.path.dirname(REPO), "n-system")
+
+
+def renderers_por_defecto():
+    return os.environ.get("TD_RENDERERS") or os.path.join(n_system(), RENDERERS_REL)
+
+
+# ---------- time and the slots ----------
 
 def iso(t):
     return t.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def de_iso(s):
-    t = registro.de_utc(s) if s else None
-    return t.astimezone(UTC) if t else None
+    """A time string as UTC, read the way the renderers read the contest's times (td.hora): '2026-12-10T21:47:28Z',
+    '2026-12-10 13:15:12.305953+00:00', '2026-12-15T13:05Z', epoch seconds or milliseconds. None when it cannot be read."""
+    if s is None or s == "" or isinstance(s, bool):
+        return None
+    try:
+        if isinstance(s, (int, float)):
+            return dt.datetime.fromtimestamp(s / 1000 if s > 1e11 else s, UTC)
+        s = str(s).strip().replace(" ", "T")
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        if len(s) == 22 and s[16] in "+-":
+            s = s[:16] + ":00" + s[16:]
+        t = dt.datetime.fromisoformat(s)
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=UTC)).astimezone(UTC)
 
 
 def cargar(ruta):
@@ -83,171 +128,244 @@ def cargar(ruta):
         return json.load(f)
 
 
-def slots(fecha, cfg):
-    """{'HH:MM': [marks]} of one New York date (marcas.json; RONDA 10.2): morning marks Monday to Friday, evening marks
-    Sunday to Thursday, Tuesday's true weekly open and the second Monday's true monthly open at 00:00, the holidays."""
-    tmp = cfg["temporada"]
-    if not (tmp["desde"] <= fecha.isoformat() <= tmp["hasta"]):
-        return {}
-    wd, out = fecha.weekday(), {}
-    if wd <= 4:
-        out.update({k: list(v) for k, v in cfg["marcas"]["manana"].items() if not k.startswith("_")})
-    if wd in (6, 0, 1, 2, 3):
-        out.update({k: list(v) for k, v in cfg["marcas"]["tarde"].items() if not k.startswith("_")})
-    if "00:00" in out and wd == 1:
-        out["00:00"].append("true weekly open")
-    if "00:00" in out and wd == 0 and 8 <= fecha.day <= 14:
-        out["00:00"].append("true monthly open")
-    f = cfg.get("festivos", {}).get(fecha.isoformat())
-    if f:
-        if "solo" in f:
-            out = {k: v for k, v in out.items() if k in f["solo"]}
-        for k in f.get("quitar", []):
-            out.pop(k, None)
-        for k, v in f.get("anadir", {}).items():
-            out.setdefault(k, []).append(v)
-    return dict(sorted(out.items()))
-
-
 def en_ny(fecha, hhmm):
     h, m = map(int, hhmm.split(":"))
     return dt.datetime(fecha.year, fecha.month, fecha.day, h, m, tzinfo=NY)
 
 
-def siguiente_slot(t, cfg):
-    """The first slot at or after t (New York), today or tomorrow."""
-    t = t.astimezone(NY)
-    for d in (t.date(), t.date() + dt.timedelta(days=1)):
-        for h in slots(d, cfg):
-            s = en_ny(d, h)
-            if s >= t:
-                return s
-    return None
+def slots(fecha, cfg):
+    """[(HH:MM, format)] of one New York date in the season (marcas.json "slots")."""
+    f, tmp = fecha.isoformat(), cfg["temporada"]
+    if not (tmp["desde"] <= f <= tmp["hasta"]):
+        return []
+    out = []
+    for s in cfg["slots"]:
+        if (s.get("desde") and f < s["desde"]) or (s.get("hasta") and f > s["hasta"]):
+            continue
+        if s["dias"] == "domingo" and fecha.weekday() != 6:
+            continue
+        out.append((s["hora"], s["formato"]))
+    return sorted(out)
 
 
 def debidas(t, cfg):
-    """What the marks put due at wake t (New York): board or roundup, close, weekly, room-made."""
+    """The formats due at the minute t (New York)."""
     t = t.astimezone(NY)
-    f, h = t.date(), t.strftime("%H:%M")
-    s, r, tmp = slots(f, cfg), cfg["reglas"], cfg["temporada"]
-    domingo = f.weekday() == 6
-    out = []
-    if h in s and h != r["cierre_hora"] and not (domingo and h == "20:00"):
-        out.append({"formato": "resumen" if h == r["resumen_hora"] and f.weekday() <= 4 else "tablero", "marcas": s[h], "t_marca": t})
-    if h == r["cierre_hora"] and tmp["cierre_desde"] <= f.isoformat() <= tmp["hasta"]:
-        out.append({"formato": "cierre", "marcas": s.get(h, []) + ["the close (posts at 19:30, 30 minutes after the contest day ends)"]})
-    if domingo and h == "20:00" and f.isoformat() >= tmp["semana_desde"]:
-        out.append({"formato": "semana", "marcas": s.get(h, []) + ["weekly scoreboard"]})
-    for x in cfg.get("sala", []):
-        if x["fecha"] == f.isoformat() and x["hora"] == h:
-            out.append({"formato": "sala", "pieza": x["pieza"], "salidas": x["salidas"], "marcas": s.get(h, [])})
+    return [f for h, f in slots(t.date(), cfg) if h == t.strftime("%H:%M")]
+
+
+def marcas_entre(a, b, cfg):
+    """[(slot time in New York, format)] with a <= time <= b, oldest first."""
+    out, d = [], a.astimezone(NY).date() - dt.timedelta(days=1)
+    while d <= b.astimezone(NY).date():
+        out += [(en_ny(d, h), f) for h, f in slots(d, cfg) if a <= en_ny(d, h) <= b]
+        d += dt.timedelta(days=1)
+    return sorted(out)
+
+
+def clave(t, formato):
+    t = t.astimezone(NY)
+    return (t.date().isoformat(), t.strftime("%H%M"), formato)
+
+
+def objetivo(ahora, cfg, hechos=()):
+    """The slot a run is for: the oldest slot from tarde_max_min before now to adelanto_min after now that the queue does
+    not hold yet (the cron fires 15 minutes ahead; a late start still finds its slot). None when there is none."""
+    r = cfg["reglas"]
+    for t, f in marcas_entre(ahora - dt.timedelta(minutes=r["tarde_max_min"]), ahora + dt.timedelta(minutes=r["adelanto_min"]), cfg):
+        if clave(t, f) not in hechos:
+            return t
+    return None
+
+
+def fin_del_dia(t):
+    """The end of the contest day at or before t: 00:00 UTC of t's UTC date (7 PM New York all season)."""
+    return t.astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+
+
+def hechos_de_cola(cola_marcas, hoy):
+    """(New York date, HHMM, format) of every queue entry of today and yesterday: the Action starts fresh each time, and the
+    queue on main is its memory, so a rerun or a late run never repeats a slot."""
+    out = set()
+    for d in (hoy - dt.timedelta(days=1), hoy):
+        for ruta in glob.glob(os.path.join(cola_marcas, d.isoformat(), "*.json")):
+            n = os.path.basename(ruta)[:-5].split("-", 1)
+            if len(n) == 2:
+                out.add((d.isoformat(), n[0], n[1]))
     return out
 
 
-# ---------- the trade calls ----------
+# ---------- the renderers and the 1v1 contract ----------
 
-def leer_jsonl(ruta):
-    out = []
+def declaracion(ruta):
+    """The literal CONTRATO_1V1 = {...} of a renderer file (read with ast, never run), or None."""
     try:
-        for l in open(ruta, encoding="utf-8"):
-            try:
-                out.append(json.loads(l))
-            except ValueError:
-                continue
-    except OSError:
-        pass
-    return out
-
-
-def rondas(datos):
-    """Desk rounds whose orders filled on the account (tipo round, modo envio, fills), oldest fill first."""
-    out = []
-    for sub in MESAS:
-        for x in leer_jsonl(os.path.join(datos, sub, "diario.jsonl")):
-            if x.get("tipo") == "round" and x.get("fills") and x.get("modo") == "envio":
-                fill = dt.datetime.fromtimestamp(max(int(f["ts"]) for f in x["fills"]) / 1000, UTC)
-                out.append({"sub": sub, "hora": x["hora"], "fill": fill})
-    return sorted(out, key=lambda r: r["fill"])
-
-
-def llamadas(t, desfase, rs, hechas, cfg):
-    """Rounds whose call is due at wake t (mark clock). A call waits for the next slot when one falls within the wait
-    (60 minutes) of its fill; else it goes at the first wake after the fill."""
-    espera = dt.timedelta(minutes=cfg["reglas"]["jugada_espera_min"])
-    out = []
-    for r in rs:
-        if (r["sub"], r["hora"]) in hechas:
-            continue
-        fill = r["fill"] + desfase
-        if fill > t or t - fill > VIEJA:  # an old round is never called (the renderer refuses a fill over 60 minutes)
-            continue
-        prox = siguiente_slot(fill, cfg)
-        if prox and prox - fill <= espera and t < prox:
-            continue
-        out.append(dict(r, fill_marca=fill))
-    return out
-
-
-def es_del_dia(fill_marca, cfg):
-    a, b = cfg["reglas"]["jugada_del_dia_ventana"]
-    t = fill_marca.astimezone(NY)
-    return t.weekday() <= 4 and a <= t.strftime("%H:%M") < b
-
-
-# ---------- render ----------
-
-def git_hash(carpeta):
-    try:
-        r = subprocess.run(["git", "-C", carpeta, "log", "-1", "--format=%h", "--", "."], capture_output=True, text=True, timeout=20)
-        sucio = subprocess.run(["git", "-C", carpeta, "status", "--porcelain", "--", "."], capture_output=True, text=True, timeout=20)
-        return (r.stdout.strip() or "?") + ("+cambios" if sucio.stdout.strip() else "")
-    except (OSError, subprocess.SubprocessError):
-        return "?"
-
-
-def clave_marca(t, cfg):
-    """cierre.py's --marca key for the slot at t (New York): the board's title."""
-    if t is None:
+        with open(ruta, encoding="utf-8") as f:
+            arbol = ast.parse(f.read(), filename=ruta)
+    except (OSError, SyntaxError, ValueError):
         return None
-    t = t.astimezone(NY)
-    h = t.strftime("%H:%M")
-    if h == "00:00" and t.weekday() == 1:
-        return "true-weekly-open"
-    if h == "00:00" and t.weekday() == 0 and 8 <= t.day <= 14:
-        return "true-monthly-open"
-    return cfg["marcas"].get("clave_renderer", {}).get(h)
+    for n in arbol.body:
+        if isinstance(n, ast.Assign) and any(isinstance(x, ast.Name) and x.id == CONTRATO for x in n.targets):
+            try:
+                v = ast.literal_eval(n.value)
+            except ValueError:
+                return None
+            return v if isinstance(v, dict) else None
+    return None
 
 
-def orden_render(formato, item, t_datos, datos, salida, cfg, video, renderers=RENDERERS, py=None):
-    argv = [py or sys.executable, os.path.join(renderers, cfg["formatos"][formato]["renderer"]),
-            "--datos", datos, "--ahora", iso(t_datos), "--salida", salida]
-    if formato in ("tablero", "resumen"):
-        argv += ["--cierre", iso(t_datos)]
-        clave = clave_marca(item.get("t_marca"), cfg)
-        if clave:
-            argv += ["--marca", clave]
-    elif formato == "cierre":
-        argv += ["--cierre", iso(t_datos.astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0))]
-    elif formato in ("jugada", "jugada_del_dia"):
-        argv += ["--mesa", item["sub"], "--hora", item["hora"]]
-    if not video:
-        argv.append("--sin-video")
-    return argv
+def formatos_de(dcl):
+    return list(dcl.get("formatos") or ([dcl["formato"]] if dcl.get("formato") else []))
+
+
+def renderer_de(formato, renderers, nombre=None):
+    """(path, declaration, '') of the one renderer that declares the 1v1 contract for the format (only the file marcas.json
+    names, when it names one); else (None, None, why)."""
+    if not os.path.isdir(renderers):
+        return None, None, f"renderer missing: no renderers folder at {renderers}"
+    if nombre and not os.path.isfile(os.path.join(renderers, nombre)):
+        return None, None, f"renderer missing: {nombre} has not landed in {RENDERERS_REL}"
+    hay = []
+    for p in sorted(glob.glob(os.path.join(renderers, nombre or "*.py"))):
+        dcl = declaracion(p)
+        if dcl and formato in formatos_de(dcl):
+            hay.append((p, dcl))
+    if not hay:
+        return None, None, (f"renderer missing: no file in {RENDERERS_REL} declares {CONTRATO} for {formato!r} (the 1v1 "
+                            "contract, marcas/LEEME.md)" if not nombre else
+                            f"renderer missing: {nombre} does not declare {CONTRATO} for {formato!r} (marcas/LEEME.md)")
+    if len(hay) > 1:
+        return None, None, f"two renderers declare {formato!r}: {', '.join(os.path.basename(p) for p, _ in hay)}"
+    return hay[0][0], hay[0][1], ""
+
+
+def carpeta_valida(c):
+    """A folder a renderer may ask the Action to check out: n-system relative, under the rooms or the contest folder, never
+    datos/full or cache_sellado."""
+    c = str(c).strip().strip("/")
+    return (bool(re.fullmatch(r"earn/[A-Za-z0-9._/-]+", c)) and ".." not in c.split("/") and not any(x in c for x in PROHIBIDO)
+            and (c.startswith("earn/content-production-enterprise/") or c.startswith(CONTIENDA_REL + "/")))
+
+
+def carpetas(cfg, renderers):
+    """The n-system folders the Action checks out: marcas.json's own list plus what the 1v1 renderers declare."""
+    out, malas = list(cfg["n_system"]["carpetas"]), []
+    for p in sorted(glob.glob(os.path.join(renderers, "*.py"))):
+        dcl = declaracion(p)
+        for c in (dcl or {}).get("carpetas") or []:
+            if not carpeta_valida(c):
+                malas.append(f"{os.path.basename(p)}: {c}")
+            elif c.strip().strip("/") not in out:
+                out.append(c.strip().strip("/"))
+    return out, malas
+
+
+FUERA_DE_PLANTILLA = ("__pycache__", ".trabajo", "node_modules", "salidas", "fixtures", "muestras")
+
+
+def raiz_de(renderers):
+    return os.path.abspath(os.path.join(renderers, *[".."] * len(RENDERERS_REL.split("/"))))
+
+
+def importados(ruta, renderers, vistos=None):
+    """The renderers-folder modules a renderer imports, at any depth (read with ast, never run): cierre.py brings
+    cierre_1v1.py, td_1v1.py and td.py."""
+    vistos = vistos if vistos is not None else {os.path.abspath(ruta)}
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            arbol = ast.parse(f.read(), filename=ruta)
+    except (OSError, SyntaxError, ValueError):
+        return []
+    nombres = set()
+    for n in ast.walk(arbol):
+        if isinstance(n, ast.Import):
+            nombres |= {a.name.split(".")[0] for a in n.names}
+        elif isinstance(n, ast.ImportFrom) and n.module and not n.level:
+            nombres.add(n.module.split(".")[0])
+    out = []
+    for m in sorted(nombres):
+        p = os.path.abspath(os.path.join(renderers, m + ".py"))
+        if os.path.isfile(p) and p not in vistos:
+            vistos.add(p)
+            out += [p] + importados(p, renderers, vistos)
+    return out
+
+
+def archivos_plantilla(ruta, dcl, renderers, raiz=None):
+    """The files that make the template (code, look, words, sound; never data): the renderer and every renderers-folder
+    module it imports, the *.json words at the top of the renderers folder, comun/, escenas/, arcade/ and s1/ (the pinned
+    look), or the contract's own "plantilla" list (paths relative to the renderers folder), plus every folder it declares
+    outside the contest folder."""
+    raiz = raiz or raiz_de(renderers)
+    if dcl.get("plantilla"):
+        bases = [ruta] + [os.path.join(renderers, p) for p in dcl["plantilla"] if ".." not in str(p).split("/")]
+    else:
+        bases = [ruta] + importados(ruta, renderers) + sorted(glob.glob(os.path.join(renderers, "*.json")))
+        bases += [os.path.join(renderers, x) for x in ("comun", "escenas", "arcade", "s1")]
+    bases += [os.path.join(raiz, c.strip().strip("/")) for c in dcl.get("carpetas") or []
+              if carpeta_valida(c) and not c.strip().strip("/").startswith(CONTIENDA_REL)]
+    out = []
+    for b in bases:
+        if os.path.isfile(b):
+            out.append(b)
+            continue
+        for d, subs, archivos in os.walk(b):
+            subs[:] = sorted(s for s in subs if s not in FUERA_DE_PLANTILLA and not s.startswith("."))
+            out += [os.path.join(d, a) for a in sorted(archivos) if not a.startswith(".") and not a.endswith(".pyc")]
+    return list(dict.fromkeys(out))
+
+
+def version_plantilla(ruta, dcl, renderers, raiz=None):
+    """The template's version: sha256 over its files' paths (relative to n-system) and contents, first 12 hex digits. The
+    same commit gives the same version in the Action and in a session."""
+    raiz = raiz or raiz_de(renderers)
+    h = hashlib.sha256()
+    for a in archivos_plantilla(ruta, dcl, renderers, raiz):
+        h.update(os.path.relpath(a, raiz).replace(os.sep, "/").encode() + b"\0")
+        with open(a, "rb") as f:
+            h.update(hashlib.sha256(f.read()).digest())
+    return h.hexdigest()[:12]
+
+
+ENTORNO_RENDER = {"PATH", "HOME", "USER", "LANG", "LANGUAGE", "TZ", "TMPDIR", "TMP", "TEMP", "SHELL", "TERM", "DISPLAY",
+                  "NODE_PATH", "NODE_OPTIONS", "NODE_EXTRA_CA_CERTS", "PLAYWRIGHT_BROWSERS_PATH", "CHROME_PATH", "CHROME_BIN",
+                  "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "FONTCONFIG_PATH", "FONTCONFIG_FILE",
+                  "PYTHONUNBUFFERED", "PYTHONIOENCODING", "CI", "GITHUB_ACTIONS", "RUNNER_TEMP", "N_SYSTEM",
+                  "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy"}
+SECRETO = re.compile(r"TOKEN|SECRET|PASS|KEY|OAUTH|CREDENTIAL|PRIVATE|LECTURA|AUTH", re.I)
+
+
+def entorno_render():
+    """The renderer's environment (it is n-system code): only what a render needs (an allowlist), never a credential,
+    a token or a channel secret, even under an allowed name."""
+    e = {k: v for k, v in os.environ.items() if (k in ENTORNO_RENDER or k.startswith(("LC_", "XDG_", "TD_"))) and not SECRETO.search(k)}
+    e["PYTHONDONTWRITEBYTECODE"] = "1"
+    return e
+
+
+def orden_render(ruta, formato, t, datos, salida, cfg, video, py=None):
+    """The renderer CLI: --datos --ahora --salida, the format's own arguments from marcas.json, --sin-video when no MP4 is wanted."""
+    f = cfg["formatos"][formato]
+    valores = {"ahora": iso(t), "fin_dia": iso(fin_del_dia(t))}
+    argv = [py or sys.executable, ruta, "--datos", datos, "--ahora", iso(t), "--salida", salida]
+    argv += [str(x).format(**valores) for x in f.get("argumentos") or []]
+    return argv + ([] if video else ["--sin-video"])
 
 
 def renderizar(argv, salida, correr=subprocess.run):
     """{'rc', 'rechazo' or 'error', 'numeros' (path), 'id'}. Exit 3 is the renderer's refusal: no post."""
     os.makedirs(salida, exist_ok=True)
     try:
-        r = correr(argv, capture_output=True, text=True, timeout=900)
+        r = correr(argv, capture_output=True, text=True, timeout=1200, env=entorno_render())
     except subprocess.TimeoutExpired:
-        return {"rc": -1, "error": "the renderer ran past 15 minutes"}
+        return {"rc": -1, "error": "the renderer ran past 20 minutes"}
     out = {"rc": r.returncode}
     if r.returncode == 3:
-        out["rechazo"] = next((l[len("REFUSED:"):].strip() for l in r.stdout.splitlines() if l.startswith("REFUSED:")), "refused")
+        out["rechazo"] = next((l[len("REFUSED:"):].strip() for l in (r.stdout or "").splitlines() if l.startswith("REFUSED:")),
+                              ((r.stderr or "").strip().splitlines() or ["refused"])[-1][:300])
         return out
     if r.returncode:
-        out["error"] = ((r.stderr or r.stdout).strip().splitlines() or ["?"])[-1][:300]
+        out["error"] = ((r.stderr or r.stdout or "").strip().splitlines() or ["?"])[-1][:300]
         return out
     nj = sorted(glob.glob(os.path.join(salida, "*.numeros.json")), key=os.path.getmtime)
     if not nj:
@@ -258,89 +376,682 @@ def renderizar(argv, salida, correr=subprocess.run):
     return out
 
 
+# ---------- the 1v1 files (read only) ----------
+
+def seguro(ruta):
+    r = ruta.replace(os.sep, "/")
+    if any(x in r for x in PROHIBIDO) or "/seco/" in r:
+        raise ValueError(f"never read: {ruta}")
+    return ruta
+
+
+def leer_jsonl(ruta):
+    out = []
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            for l in f:
+                try:
+                    out.append(json.loads(l))
+                except ValueError:
+                    continue
+    except OSError:
+        pass
+    return out
+
+
+def leer_1v1(datos):
+    """The 1v1 files the sender reads, under the contest folder: never the four-desk marcador.json."""
+    d = {}
+    for k, rel in ARCHIVOS_1V1.items():
+        try:
+            d[k] = cargar(seguro(os.path.join(datos, rel)))
+        except (OSError, ValueError):
+            d[k] = None
+    d["decisiones"] = leer_jsonl(seguro(os.path.join(datos, DECISIONES)))
+    d["decisiones_asignador"] = leer_jsonl(seguro(os.path.join(datos, "asignador", "decisiones.jsonl")))
+    d["postmortems"] = leer_jsonl(seguro(os.path.join(datos, "piloto", "postmortems.jsonl")))
+    d["equidad"], d["envios"], d["crudo"] = {}, {}, {}
+    for k, _ in MESAS_1V1:
+        lin = []
+        for x in leer_jsonl(seguro(os.path.join(datos, k, "equidad.jsonl"))):
+            h = de_iso(x.get("hora")) if x.get("hora") else None
+            if h is not None and x.get("equity") is not None:
+                lin.append((h, float(x["equity"])))
+        d["equidad"][k] = sorted(lin, key=lambda z: z[0])
+        d["envios"][k] = leer_jsonl(seguro(os.path.join(datos, k, "envios.jsonl")))
+    for k, f in HUELLA:
+        try:
+            with open(seguro(os.path.join(datos, k, f)), encoding="utf-8") as h:
+                d["crudo"][f"{k}/{f}"] = h.read().splitlines()
+        except OSError:
+            d["crudo"][f"{k}/{f}"] = None
+    return d
+
+
+def inicio_temporada(d):
+    i = d.get("inicio") or {}
+    return de_iso((i.get("temporada") or {}).get("inicio") or (d.get("marcador") or {}).get("inicio") or "")
+
+
+def llamadas_reales(decisiones, desde, hasta):
+    """Pilot's real calls (rows tipo "agent": a take, a skip, a refused skip or its own idea; never a default or a plan),
+    with desde <= hora < hasta, in the file's order (the order the tick logged them): the first is the day's first call."""
+    out = []
+    for x in decisiones:
+        h = de_iso(x.get("hora")) if x.get("tipo") == "agent" else None
+        if h and desde <= h < hasta:
+            out.append(x)
+    return out
+
+
+def dia_de(t, ini):
+    """(Day n that holds t, its start): Day n runs 24 hours from the season start plus n - 1 days (primera.py's clock)."""
+    n = math.floor((t.astimezone(UTC) - ini).total_seconds() / 86400) + 1
+    return n, ini + dt.timedelta(days=n - 1)
+
+
+def dia_del_cierre(fin, ini):
+    """The day whose close is fin (td_1v1.dia_de of the second before it)."""
+    return math.ceil(((fin - dt.timedelta(seconds=1)) - ini).total_seconds() / 86400 - 1e-9)
+
+
+def despertares(desde, hasta, cfg):
+    """Pilot's wake keys ("2026-12-15T13:05Z", contienda nucleo.json slots_hechos) with desde < wake <= hasta."""
+    out, d = [], desde.date()
+    while d <= hasta.date():
+        for h in cfg["reglas"]["despertares_piloto_utc"]:
+            w = dt.datetime.combine(d, dt.time(int(h[:2]), int(h[3:])), UTC)
+            if desde < w <= hasta:
+                out.append(w.strftime("%Y-%m-%dT%H:%MZ"))
+        d += dt.timedelta(days=1)
+    return out
+
+
+def frescura(formato, t, d, cfg):
+    """('', False) when the 1v1 files can carry the piece at slot t; else (why, whether a later checkout may fix it)."""
+    if not inicio_temporada(d):
+        return "the 1v1 has not started: no 1v1/inicio.json", True
+    fin = fin_del_dia(t)
+    if formato in ("cierre_1v1", "semana_1v1", "boleta"):
+        m = d.get("marcador") or {}
+        h = de_iso(m.get("hora") or "")
+        tope = cfg["reglas"]["cierre_tope_min" if formato == "cierre_1v1" else "semana_tope_min"]
+        if not h:
+            return "stale: no 1v1/marcador_1v1.json", True
+        if h < fin:
+            return f"stale: the board was made {iso(h)}, before the day's end {iso(fin)}", True
+        if h > fin + dt.timedelta(minutes=tope):
+            return f"stale: the board was made {iso(h)}, more than {tope} minutes after the day's end", False
+        if not set((m.get("mesas") or {}).keys()) >= {k for k, _ in MESAS_1V1}:
+            return "the board has no row for Pilot or Allocator", False
+        return "", False
+    if formato == "primera_llamada":
+        _, t0 = dia_de(t, inicio_temporada(d))
+        if llamadas_reales(d.get("decisiones") or [], t0, t.astimezone(UTC)):
+            return "", False  # the first real call is on record: a later wake cannot come before it
+        w = despertares(t0, t.astimezone(UTC), cfg)
+        hechos = set((d.get("nucleo") or {}).get("slots_hechos") or [])
+        if w and w[-1] not in hechos:
+            return f"stale: Pilot's {w[-1][11:]} wake is not on record yet (piloto/nucleo.json), so 'no call yet' cannot be told", True
+        return "", False
+    return f"unknown format {formato!r}", False
+
+
+# ---------- the strings the frame may draw (own formatters, copied from the renderers' rules: the check never runs their code) ----------
+
+def usd(x, dec=2):
+    """$1,034.20, −$12.00 (as td.usd)."""
+    return (MINUS if round(x, dec) < 0 else "") + f"${abs(x):,.{dec}f}"
+
+
+def usd_s(x, dec=2):
+    """+$4.10, −$4.10, $0.00 (as td.usd_s)."""
+    r = round(x, dec)
+    if r == 0:
+        return f"${0:.{dec}f}"
+    return ("+" if r > 0 else MINUS) + f"${abs(r):,.{dec}f}"
+
+
+def pct_s(x, dec=2):
+    """+1.23%, −1.23%, 0.00% (x in percent, as td.pct_s)."""
+    r = round(x, dec)
+    if r == 0:
+        return f"{0:.{dec}f}%"
+    return ("+" if r > 0 else MINUS) + f"{abs(r):.{dec}f}%"
+
+
+def precio(x):
+    """48,332.04 / 440.75 / 0.7761 / 0.04716 (as td.precio)."""
+    a = abs(x)
+    dec = 2 if a >= 100 else 3 if a >= 10 else 4 if a >= 0.1 else 5
+    return f"{x:,.{dec}f}".replace("-", MINUS)
+
+
+def px_frame(x):
+    """A price as the first call draws it (arcade_s1.px_frame, LOOK-codigo.md): 92,610 / 186.42 / 0.1843."""
+    v = float(x)
+    a = abs(v)
+    if a >= 1000:
+        return f"{v:,.0f}"
+    if a >= 1:
+        return f"{v:,.2f}"
+    if a == 0:
+        return "0"
+    return f"{v:.{3 - math.floor(math.log10(a))}f}"
+
+
+def pct_entero(x):
+    """0.58 -> 58%."""
+    return f"{100 * float(x):.0f}%"
+
+
+def pct_firmado(x, dec=1):
+    """-0.064 -> -6.4% (arcade_s1.pct_firmado: an ASCII minus), 0 -> 0%."""
+    r = round(100 * float(x), dec)
+    return "0%" if r == 0 else ("+" if r > 0 else "-") + f"{abs(r):.{dec}f}%"
+
+
+def activo(inst):
+    return str(inst or "").replace("-USDT-SWAP", "").replace("-USDT", "")
+
+
+def _h12(x):
+    return x.strftime("%I:%M %p").lstrip("0").replace(":00", "")
+
+
+def hora_vista(d, con_dia=True, londres=True):
+    """'Tue 15 Dec · 3:08 AM ET · 8:08 AM London' (as td.hora_vista)."""
+    n = d.astimezone(NY)
+    t = _h12(n) + " ET"
+    if londres:
+        l = d.astimezone(LON)
+        if l.hour == 0 and l.minute == 0 and l.date() != n.date():
+            t += " · midnight London"
+        else:
+            t += " · " + _h12(l) + (" " + l.strftime("%a") if l.date() != n.date() else "") + " London"
+    return (n.strftime("%a ") + str(n.day) + n.strftime(" %b · ") + t) if con_dia else t
+
+
+def reloj_txt(t):
+    """'3:05 AM ET' (arcade_s1.reloj_txt)."""
+    n = t.astimezone(NY)
+    return f"{n.hour % 12 or 12}:{n.minute:02d} {'AM' if n.hour < 12 else 'PM'} ET"
+
+
+def fecha_frame(t):
+    """'TUE 15 DEC' (the New York date)."""
+    n = t.astimezone(NY)
+    return f"{n.strftime('%a').upper()} {n.day} {n.strftime('%b').upper()}"
+
+
+def formas_hora(*ts):
+    out = set()
+    for t in ts:
+        if t:
+            out.add(reloj_txt(t))
+            out |= {hora_vista(t, c, l) for c in (True, False) for l in (True, False)}
+    return out
+
+
+def formas_caida(x):
+    """A fall (a fraction) as a frame may write it: 3.2%, 3.21%, −3.2%, −3.21%."""
+    p = 100 * float(x)
+    return {pct_s(-p), pct_s(-p, 1), f"{p:.2f}%", f"{p:.1f}%"}
+
+
+def formas_num(x, decs=(2,)):
+    x = float(x)
+    out = set()
+    for k in decs:
+        out |= {f"{x:+.{k}f}", f"{x:.{k}f}"}
+    return out
+
+
+def lado(x):
+    return "long" if float(x.get("lado") or 0) > 0 else "short"
+
+
+def texto_llamada(x):
+    return f"{ACCION.get(x.get('accion'), x.get('accion'))} {activo(x.get('inst'))} {lado(x)}"
+
+
+def odds(p):
+    return "n/a" if p is None else pct_entero(p)
+
+
+SI_NO = {True: {"hit", "win", "won", "right", "yes"}, False: {"miss", "loss", "lost", "wrong", "no"}}
+FRENO_FORMAS = {None: {"none", "no brake", "-"}, "TRIM": {"TRIM"}, "STUN": {"STUN"}, "K.O.": {"K.O.", "KO"}}
+
+
+# ---------- the facts of one slot, from the 1v1 files ----------
+
+def veredicto(d):
+    """(the board's call per unit of risk, as the frame may word it; the desk it names or None): the rule N picked
+    (marcador ganador.regla, else 1v1/regla.json), else the 'desk' rule, and that duel's verdict (td_1v1.leer_dia)."""
+    m = d.get("marcador") or {}
+    regla = (m.get("ganador") or {}).get("regla") or (d.get("regla") or {}).get("regla") or "desk"
+    du = (m.get("candidatos") or {}).get(regla) or m.get("duelo") or {}
+    v = du.get("veredicto")
+    if v in ("A", "B") and du.get(v) in dict(MESAS_1V1):
+        nombre = dict(MESAS_1V1)[du[v]]
+        return {f"{nombre} ahead", f"{nombre} leads"}, du[v]
+    if v == "too close to call":
+        return {"too close to call"}, None
+    if v == "too early":
+        return {"too early", "too early to call"}, None
+    return {"no call yet", "n/a"}, None
+
+
+def equity_en(lin, t):
+    prev = None
+    for h, e in lin:
+        if h > t:
+            break
+        prev = e
+    return prev
+
+
+def caida_hasta(lin, t):
+    pico = ult = None
+    for h, e in lin:
+        if h > t:
+            break
+        pico = e if pico is None else max(pico, e)
+        ult = e
+    return max(0.0, 1.0 - ult / pico) if pico and ult is not None else None
+
+
+def mesa_dia(d, k, fin, ini):
+    """One desk at the close fin, as td_1v1.leer_dia reads it: equity, the day's change (against the previous close's tick),
+    the fall from the season high (its envelope, else its equity lines), the brake, the orders sent that day."""
+    f = d["marcador"]["mesas"][k]
+    est = d.get(k) or {}
+    lin = [(h, e) for h, e in (d.get("equidad") or {}).get(k) or [] if h >= ini - dt.timedelta(seconds=120)]
+    eq = float(f["equity"])
+    base = float(f.get("base") or est.get("equity_inicio") or 1000.0)
+    ref = fin - dt.timedelta(days=1)
+    r0 = equity_en(lin, ref + dt.timedelta(minutes=15)) if ref > ini else None
+    e_ref = r0 if r0 is not None else base
+    caida = (est.get("envolvente") or {}).get("caida_temporada")
+    if caida is None:
+        caida = caida_hasta(lin, fin + dt.timedelta(hours=2))
+    caida = float(caida or 0.0)
+    banda = "K.O." if est.get("muerto") else next((n for n, p in sorted(PISOS, key=lambda x: -x[1]) if caida >= p - 1e-12), None)
+    t0 = fin - dt.timedelta(days=1)
+    ordenes = sum(1 for x in (d.get("envios") or {}).get(k) or []
+                  if x.get("accion") == "enviar" and de_iso(x.get("hora")) and t0 <= de_iso(x.get("hora")) < fin)
+    return {"equity": eq, "base": base, "usd": float(f.get("usd", eq - base)), "ret": float(f.get("ret", eq / base - 1)),
+            "dia": eq / e_ref - 1 if e_ref else 0.0, "caida": caida, "banda": banda, "menos_g1": f.get("desk_menos_g1_usd"),
+            "ordenes": ordenes, "caida_max": float(f.get("caida_max") or 0.0), "rpc": f.get("ret_por_caida")}
+
+
+def hora_slot(k):
+    """A wake key '2026-12-15T13:05Z' as UTC."""
+    try:
+        return dt.datetime.strptime(str(k), "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
+    except ValueError:
+        return de_iso(k)
+
+
+def huella(d, fin):
+    """The record's fingerprint (cierre_1v1.huella): sha256 over the raw lines of both desks' decisiones.jsonl, then both
+    equidad.jsonl, whose hora is before the close, in file order. First 12 hex digits."""
+    h = hashlib.sha256()
+    for k, f in HUELLA:
+        for l in (d.get("crudo") or {}).get(f"{k}/{f}") or []:
+            try:
+                t = de_iso(json.loads(l).get("hora"))
+            except (ValueError, AttributeError):
+                continue
+            if t is not None and t < fin:
+                h.update(l.encode() + b"\n")
+    return h.hexdigest()[:12]
+
+
+def pesos_del_dia(d, t0, fin):
+    """Allocator's weights the close shows: its first accepted CIO row of the day (asignador/decisiones.jsonl), else the
+    weights in force (cio_estado.json vigente)."""
+    for x in d.get("decisiones_asignador") or []:
+        h = de_iso(x.get("hora"))
+        if x.get("tipo") == "cio" and x.get("ok") and h and t0 <= h < fin:
+            return {k: float((x.get("pesos") or {}).get(k, 1.0)) for k, _ in MANGAS}
+    vig = (d.get("cio") or {}).get("vigente") or {}
+    return {k: float(vig.get(k, 1.0)) for k, _ in MANGAS}
+
+
+def semana_de(fin, ini):
+    n = dia_del_cierre(fin, ini)
+    return n, (n - 1) // 7 + 1
+
+
+class Hechos:
+    """What the frame may draw at one slot: label (any alias, compared without case) -> the strings allowed, word or figure;
+    what it must draw; the day and the week a text may name; per-row facts (the report card's postmortem rows)."""
+
+    def __init__(self):
+        self.E, self.R, self.dias, self.semanas, self.filas, self.patrones = {}, [], set(), set(), {}, []
+
+    def pon(self, etiquetas, valores, palabra=False, req=False):
+        etiquetas = (etiquetas,) if isinstance(etiquetas, str) else tuple(etiquetas)
+        vals = {valores} if isinstance(valores, str) else {str(v) for v in valores}
+        for e in etiquetas:
+            self.E[clave_etq(e)] = (vals, palabra)
+        if req:
+            self.R.append([(clave_etq(e),) for e in etiquetas])
+
+    def todos(self):
+        out = set()
+        for vals, palabra in self.E.values():
+            if not palabra:
+                out |= vals
+        for f in self.filas.values():
+            for vals, palabra in f.values():
+                if not palabra:
+                    out |= vals
+        return out
+
+
+def clave_etq(s):
+    return " ".join(str(s).replace("’", "'").replace("‘", "'").split()).lower()
+
+
+def esperado(formato, t, d):
+    """The facts of the slot t from the 1v1 files (LEEME.md, "The number check", is this function in words)."""
+    H = Hechos()
+    ini = inicio_temporada(d)
+    if formato == "primera_llamada":
+        n, t0 = dia_de(t, ini)
+        H.dias |= {n, n + 1}
+        H.pon(("day",), {str(n), f"Day {n}"}, req=True)
+        H.pon(("date",), fecha_frame(t), palabra=True)
+        H.patrones.append((re.compile(r"^wake (\d\d):(\d\d)z$"), t0))
+        r = llamadas_reales(d.get("decisiones") or [], t0, t.astimezone(UTC))
+        if not r:
+            H.pon(("call", "first call", "action"), {SIN_LLAMADA, "no call", "none"}, palabra=True)
+            H.pon(("odds", "market"), {"n/a"}, palabra=True)
+            return H
+        x = r[0]
+        acc = str(x.get("accion"))
+        H.pon(("call", "action"), {acc, ACCION.get(acc, acc)}, palabra=True, req=True)
+        H.pon(("market",), f"{activo(x.get('inst'))} {lado(x)}", palabra=True, req=True)
+        H.pon(("asset",), activo(x.get("inst")), palabra=True)
+        H.pon(("side",), lado(x), palabra=True)
+        H.pon(("first call",), texto_llamada(x), palabra=True)
+        H.pon(("odds",), odds(x.get("p")), req=True)
+        H.pon(("wake", "first call time"), formas_hora(hora_slot(x.get("slot")) if x.get("slot") else None,
+                                                     de_iso(x.get("hora"))), palabra=True)
+        nuc = d.get("nucleo") or {}
+        ep = (nuc.get("episodios") or {}).get(x.get("signal_id")) or {}
+        st = (nuc.get("insts") or {}).get(x.get("inst")) or {}
+        px = stop = None
+        if ep.get("px") and ep.get("stop"):
+            px, stop = float(ep["px"]), float(ep["stop"])
+        elif st.get("signal_id") == x.get("signal_id") and st.get("stop_nominal") and st.get("px_entrada"):
+            px, stop = float(st["px_entrada"]), float(st["stop_nominal"])
+        if px:
+            H.pon(("signal price", "entry"), {px_frame(px), precio(px)})
+            H.pon(("stop",), {px_frame(stop), precio(stop)})
+            H.pon(("stop distance",), {pct_firmado(stop / px - 1), pct_s(100 * (stop / px - 1), 1)})
+        manga = x.get("manga") or ep.get("manga")
+        if manga in dict(MANGAS):
+            H.pon(("sleeve",), dict(MANGAS)[manga], palabra=True)
+        if acc != "skip":
+            tilt = float(x["tilt"]) if x.get("tilt") is not None else 1.0
+            k = round(100 * (tilt - 1))
+            H.pon(("lean",), "0%" if k == 0 else f"{k:+d}%")
+            H.pon(("size",), {f"{tilt:.2f}x", f"{tilt:.2f}×", f"{tilt:.2f}"})
+        if acc in ("skip", "skip_refused"):
+            dec = d.get("decisiones") or []
+            i = next(j for j, y in enumerate(dec) if y is x)
+            dia_utc = de_iso(x.get("hora")).date()
+            usados = sum(1 for y in dec[: i + 1] if y.get("tipo") == "agent" and y.get("accion") == "skip"
+                         and de_iso(y.get("hora")) and de_iso(y.get("hora")).date() == dia_utc)
+            H.pon(("skips used",), str(usados))
+        return H
+
+    fin = fin_del_dia(t)
+    n, w = semana_de(fin, ini)
+    H.dias |= {n, n + 1}
+    H.semanas |= {w, w + 1}
+    vv, _ = veredicto(d)
+    H.pon(("the board's call (per unit of risk)", "verdict", "the board's call"), vv, palabra=True, req=True)
+    ms = {k: mesa_dia(d, k, fin, ini) for k, _ in MESAS_1V1}
+    H.pon(("lead in dollars", "lead"), usd(abs(ms["piloto"]["equity"] - ms["asignador"]["equity"])),
+          req=formato != "boleta")
+    H.pon(("board time",), formas_hora(de_iso((d.get("marcador") or {}).get("hora"))), palabra=True)
+    for k, nombre in MESAS_1V1:
+        x = ms[k]
+        g = x["menos_g1"]
+        H.pon((f"{nombre} equity",), usd(x["equity"]), req=formato != "boleta")
+        H.pon((f"{nombre} minus its no-agent twin (G1)", f"{nombre} minus ghost", f"{nombre} minus its twin"),
+              "n/a" if g is None else usd_s(float(g)), palabra=g is None, req=formato != "boleta")
+        H.pon((f"{nombre} season in dollars", f"{nombre} P&L"), usd_s(x["usd"]), req=formato == "semana_1v1")
+        H.pon((f"{nombre} return",), {pct_s(100 * x["ret"]), pct_s(100 * x["ret"], 1)})
+        H.pon((f"{nombre} brake",), FRENO_FORMAS[x["banda"]], palabra=True)
+    if formato == "cierre_1v1":
+        t0 = fin - dt.timedelta(days=1)
+        H.pon(("day",), {str(n), f"Day {n}"}, req=True)
+        for k, nombre in MESAS_1V1:
+            x = ms[k]
+            H.pon((f"{nombre} today", f"{nombre} day"), {pct_s(100 * x["dia"], 1), pct_s(100 * x["dia"])}, req=True)
+            H.pon((f"{nombre} fall from its season high", f"{nombre} fall from high"), formas_caida(x["caida"]), req=True)
+            H.pon((f"{nombre} orders sent today",), str(x["ordenes"]))
+        dec = d.get("decisiones") or []
+        H.pon(("pilot skips today",), str(sum(1 for y in llamadas_reales(dec, t0, fin) if y.get("accion") == "skip")))
+        en_dia = [y for y in llamadas_reales(dec, t0, fin + dt.timedelta(hours=1))
+                  if y.get("slot") and hora_slot(y["slot"]) and t0 <= hora_slot(y["slot"]) < fin]
+        H.pon(("pilot's calls taken today",), str(sum(1 for y in en_dia if y.get("accion") in ("take", "own", "skip_refused"))))
+        H.pon(("pilot's calls skipped today",), str(sum(1 for y in en_dia if y.get("accion") == "skip")))
+        primera = llamadas_reales(dec, t0, fin)
+        H.pon(("pilot's first call, odds",), odds(primera[0].get("p")) if primera else "n/a", palabra=not primera)
+        ini_j = d.get("inicio") or {}
+        cap = float(ini_j.get("capital") or d["marcador"]["mesas"]["piloto"].get("base") or 1000.0)
+        H.pon(("each book at the start",), {usd(cap, 0), usd(cap)})
+        p = pesos_del_dia(d, t0, fin)
+        for k, nombre in MANGAS:
+            H.pon((f"allocator weight, {nombre}", f"allocator {nombre}"), {f"{p[k]:.2f}", f"{p[k]:.2f}x", f"{p[k]:.2f}×"})
+        H.pon(("the record's fingerprint (sha256, first 12)", "the record's fingerprint"), huella(d, fin), palabra=True)
+    elif formato == "semana_1v1":
+        H.pon(("week",), {str(w), f"Week {w}"})
+        for k, nombre in MESAS_1V1:
+            x = ms[k]
+            H.pon((f"{nombre} worst fall from its season high", f"{nombre} max fall"), formas_caida(x["caida_max"]), req=True)
+            H.pon((f"{nombre} return per unit of fall", f"{nombre} return per fall"),
+                  "n/a" if x["rpc"] is None else formas_num(x["rpc"]), palabra=x["rpc"] is None)
+    elif formato == "boleta":
+        H.pon(("week",), {str(w), f"Week {w}"})
+        ag = ((((d.get("marcador") or {}).get("mesas") or {}).get("piloto") or {}).get("aprendizaje") or {}).get("agentes") or {}
+        pm = ag.get("pm") or {}
+        for etqs, v in ((("brier", "brier score"), pm.get("brier")), (("brier skill", "brier skill score", "bss"), pm.get("bss")),
+                        (("lambda", "λ"), pm.get("lam"))):
+            H.pon(etqs, "n/a" if v is None else formas_num(v, (2, 3)), palabra=v is None, req=etqs[0] == "brier")
+        if pm.get("n") is not None:
+            H.pon(("brier n", "calls scored"), str(int(pm["n"])))
+        desde = ini + dt.timedelta(days=7 * (w - 1))
+        filas = [x for x in d.get("postmortems") or [] if de_iso(x.get("closed")) and desde <= de_iso(x.get("closed")) < fin]
+        H.pon(("calls closed",), str(len(filas)))
+        H.pon(("hits",), str(sum(1 for x in filas if x.get("y"))))
+        ps = [float((x.get("stated") or {}).get("p_win")) for x in filas if (x.get("stated") or {}).get("p_win") is not None]
+        H.pon(("expected hits", "hits the odds expected"), {f"{sum(ps):.1f}", f"{sum(ps):.2f}"})
+        for x in d.get("postmortems") or []:
+            p = (x.get("stated") or {}).get("p_win")
+            f = {"odds": ({"n/a"} if p is None else {pct_entero(p)}, p is None),
+                 "outcome": (SI_NO[bool(x.get("y"))], True), "what happened": (SI_NO[bool(x.get("y"))], True),
+                 "market": ({activo(x.get("inst"))}, True), "side": ({str(x.get("side"))}, True)}
+            dias = {str(dia_de(de_iso(x[c]), ini)[0]) for c in ("opened", "closed") if de_iso(x.get(c))}
+            f["day"] = (dias | {f"Day {k}" for k in dias}, False)
+            for c in ("signal_id", "trade_id"):
+                if x.get(c):
+                    H.filas[str(x[c])] = f
+        H.R.append([("odds@fila",)])
+    return H
+
+
 # ---------- the number check ----------
 
-def cargar_td(renderers=RENDERERS):
-    spec = importlib.util.spec_from_file_location("td_renderers", os.path.join(renderers, "td.py"))
-    td = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(td)
-    return td
+def _norm(s):
+    return re.sub(r"-(?=[\$\d])", MINUS, str(s))
 
 
-def aviso_en_cuadro(nj):
-    """True when the renderer says its Story still draws the demo line and DYOR (numeros.json "aviso_en_cuadro": true).
-    TODO(studio, N 11-dec-2026 round 27: "Yes, draw them"): the n-system renderers draw both on the Story still and set
-    the field. Until then every Story (mark boards and trade calls) is held here; carousels, Reels and Shorts carry the
-    lines in their post text and go."""
-    return nj.get("aviso_en_cuadro") is True
+def _cifra(s):
+    return _norm(str(s)).replace(" ", "")
 
 
-def texto_post(nj):
-    """The post text: the renderer's captions, then the demo line and the disclaimer."""
-    return " ".join(c[2] for c in nj.get("captions") or []) + "\n\n" + DEMO + "\n" + AVISO
+def _palabra(s):
+    return " ".join(str(s).replace("_", " ").replace("’", "'").replace("*", "").split()).lower().rstrip(".")
 
 
-def chequeo_numeros(formato, nj, datos, td, texto, vivo=False):
-    """Failures, one line each; [] when every check passes."""
-    fallas = []
-    dib = dict((a, b) for a, b in nj.get("numeros") or [])
-    todo = " ".join(dib.values())
-    for c in nj.get("captions") or []:
-        for x in CIFRA.findall(c[2]):
-            if x.lstrip("+") not in todo:
-                fallas.append(f"caption figure {x!r} is not one the frame draws")
-    if DEMO not in texto or AVISO not in texto:
-        fallas.append("the post text lacks the demo line or the disclaimer")
-    if vivo and nj.get("seco"):
-        fallas.append(f"a dry render ({nj['seco']}) never goes out live")
-
-    def igual(etiqueta, esperado, obligatoria=True):
-        if etiqueta not in dib:
-            if obligatoria:
-                fallas.append(f"{etiqueta}: not drawn")
-            return
-        if dib[etiqueta] != esperado:
-            fallas.append(f"{etiqueta}: frame {dib[etiqueta]} vs source {esperado}")
-
-    m = td.leer_json(os.path.join(datos, "marcador.json")) or {}
-    if formato in ("tablero", "resumen", "cierre", "semana"):
-        for sub, nombre in td.MESAS:
-            f = td.fila_marcador(m, sub)
-            if f is None:
-                fallas.append(f"the scoreboard has no row for {sub}")
+def figuras(nj):
+    """[(label, value, source or None, row or None)] of what the frame draws, from either numeros.json shape: pairs [label,
+    value], triples [label, value, source], or {"que", "valor", "fuente", "dibujado", "fila"} (dibujado false: not drawn)."""
+    out = []
+    for x in nj.get("numeros") or []:
+        if isinstance(x, dict):
+            if x.get("dibujado") is False or x.get("valor") is None:
                 continue
-            igual(f"{nombre} equity", td.usd(float(f["equity"])))
-            if not (f.get("sombra_na") or f.get("sombra_usd") is None):
-                if formato != "semana":
-                    igual(f"{nombre} ghost equity", td.usd(float(f["equity_inicio"]) + float(f["sombra_usd"])))
-                igual(f"{nombre} agent minus ghost", td.usd_s(float(f["valor_agente_usd"])))
-        q = (m.get("cuenta") or {}).get("cuadre")
-        if q:
-            igual("account", td.usd(float(m["cuenta"]["equidad"])), formato != "semana")
-            igual("buffer", td.usd(float(q["colchon"])), formato != "semana")
-            igual("books", td.usd(float(q["suma_libros"])), formato != "semana")
-            igual("gap" if formato != "semana" else "gap now", td.usd_s(float(q["hueco"])))
-    elif formato in ("jugada", "jugada_del_dia"):
-        mm = re.match(r"td-race-call-([a-z0-9]+)-([a-z0-9]+)-", nj.get("id") or "")
-        hora = next((re.search(r"\(round ([^)]+)\)", s).group(1) for s in nj.get("fuentes") or [] if "(round " in s), None)
-        if not mm or not hora:
-            return fallas + ["the call does not name its desk, asset and round"]
-        sub, activo = mm.group(1), mm.group(2).upper()
-        r = next((x for x in leer_jsonl(os.path.join(datos, sub, "diario.jsonl")) if x.get("tipo") == "round" and x.get("hora") == hora), None)
-        if not r:
-            return fallas + [f"round {hora} is not in {sub}/diario.jsonl"]
-        inst = f"{activo}-USDT-SWAP"
-        fills = [f for f in r.get("fills") or [] if f.get("instId") == inst]
-        if not fills:
-            return fallas + [f"no {inst} fill in {sub}'s round {hora}"]
-        tam = sum(float(f["fillSz"]) for f in fills)
-        px = sum(float(f["fillSz"]) * float(f["fillPx"]) for f in fills) / tam
-        igual("fill size", f"{tam:g} contracts")
-        igual("fill price", td.precio(px))
-        igual("entry", td.precio(px))
-        z = next((z for z in r.get("aceptadas") or [] if z.get("instId") == inst and z.get("stop") is not None), None)
-        if z and "stop" in dib:
-            igual("stop", td.precio(float(z["stop"])))
+            out.append((str(x.get("que")), str(x["valor"]), x.get("fuente") or None, x.get("fila")))
+        elif isinstance(x, (list, tuple)) and len(x) >= 2 and x[1] is not None:
+            out.append((str(x[0]), str(x[1]), (str(x[2]) if len(x) > 2 and x[2] else None), None))
+    return out
+
+
+def aviso_de(nj):
+    """(whether the renderer says every output draws the legal line, the text it reports): "aviso_en_cuadro" true or
+    {"ok": true, "lineas": [{"t": ...}]}, the text from "aviso" or those lines."""
+    a = nj.get("aviso_en_cuadro")
+    ok = a is True or (isinstance(a, dict) and a.get("ok") is True)
+    txt = str(nj.get("aviso") or "")
+    if isinstance(a, dict):
+        txt += " " + " ".join(str(l.get("t") if isinstance(l, dict) else l) for l in a.get("lineas") or [])
+    return ok, " ".join(txt.split())
+
+
+def leer_srt(ruta):
+    out, cur = [], []
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            lineas = f.read().splitlines()
+    except OSError:
+        return []
+    for l in lineas + [""]:
+        l = l.strip()
+        if not l:
+            if cur:
+                out.append(" ".join(cur))
+            cur = []
+        elif "-->" in l or (l.isdigit() and not cur):
+            continue
+        else:
+            cur.append(l)
+    return out
+
+
+def captions_de(nj, srt=None):
+    """The burned captions: numeros.json "captions" [[start, end, text]], else the .srt beside it."""
+    caps = [str(c[2]) for c in nj.get("captions") or [] if isinstance(c, (list, tuple)) and len(c) > 2]
+    return caps or (leer_srt(srt) if srt else [])
+
+
+def texto_base(nj, caps=()):
+    """The renderer's post text (texto_post or caption_post, else its burned captions joined), without the closing line."""
+    base = str(nj.get("texto_post") or nj.get("caption_post") or " ".join(str(c).replace("*", "") for c in caps)).strip()
+    if base.endswith(COLA_TEXTO):
+        base = base[: -len(COLA_TEXTO)].rstrip()
+    return base
+
+
+def lleva_pie(texto):
+    return "link in bio" in " ".join((texto or "").split()).lower()
+
+
+def texto_para(salida, nj, caps=()):
+    """The post text of one output: the renderer's text, "Link in bio." on Instagram when it lacks it (ig.py refuses a Reel
+    or a carousel without it), then the demo line and the disclaimer."""
+    base = texto_base(nj, caps)
+    partes = [base] if base else []
+    if salida.startswith("ig_") and not lleva_pie(base):
+        partes.append(PIE_IG)
+    return "\n\n".join(partes + [COLA_TEXTO])
+
+
+def en(valor, permitidos, palabra):
+    if palabra:
+        return _palabra(valor) in {_palabra(v) for v in permitidos}
+    return _cifra(valor) in {_cifra(v) for v in permitidos}
+
+
+def chequeo(formato, nj, t, d, textos, vivo=False, caps=(), notas=None):
+    """Failures, one line each; [] when every check passes. It fails closed. textos: [(where, text)] that go out with the
+    piece (the post texts, the title). notas: a list that gets the figures accepted on the renderer's named source only."""
+    fallas = []
+    ok, txt = aviso_de(nj)
+    if not ok:
+        fallas.append("the frame does not draw the legal line (numeros.json aviso_en_cuadro is not true)")
+    elif DEMO.lower() not in txt.lower() or AVISO.lower() not in txt.lower():
+        fallas.append(f"the legal line the frame draws ({txt!r}) lacks {DEMO!r} or {AVISO!r}")
+    for fuente, s in textos:
+        if fuente.startswith("post text") and not s.rstrip().endswith(COLA_TEXTO):
+            fallas.append(f"the {fuente} does not end with the demo line and the disclaimer")
+    if isinstance(nj.get("reglas"), dict) and nj["reglas"].get("pasa") is False:
+        fallas.append("the frames fail the reel rules (reglas_reel.mjs)")
+    seco = nj.get("seco") or nj.get("fixture")
+    if vivo and seco:
+        fallas.append(f"a dry render ({seco}) never goes out live")
+    try:
+        H = esperado(formato, t, d)
+    except (KeyError, TypeError, ValueError, AttributeError, ZeroDivisionError, StopIteration) as e:
+        return fallas + [f"the 1v1 files cannot carry the check ({type(e).__name__}: {e})"]
+    figs = figuras(nj)
+    vistos = set()
+    for etq, v, fuente, fila in figs:
+        k = clave_etq(etq)
+        if fila is not None and H.filas:
+            f = H.filas.get(str(fila))
+            if f is None:
+                fallas.append(f"{etq}: row {fila!r} is not in piloto/postmortems.jsonl")
+            elif k in f:
+                if not en(v, *f[k]):
+                    fallas.append(f"{etq} (row {fila}): frame {v!r} vs postmortems.jsonl {sorted(f[k][0])[0]!r}")
+                vistos.add(k + "@fila")
+                continue
+        if formato == "boleta" and k in ("odds", "outcome", "what happened") and fila is None:
+            fallas.append(f"{etq}: the frame draws {v!r} without its postmortem row (numeros.json \"fila\")")
+            continue
+        vistos.add(k)
+        if k in H.E:
+            if not en(v, *H.E[k]):
+                fallas.append(f"{etq}: frame {v!r} vs the 1v1 files {sorted(H.E[k][0])[0]!r}")
+            continue
+        m = next(((p, t0) for p, t0 in H.patrones if p.match(k)), None)
+        if m:
+            hh, mm = (int(x) for x in m[0].match(k).groups())
+            w = m[1].replace(hour=hh, minute=mm)
+            w = w if w >= m[1] else w + dt.timedelta(days=1)
+            if not en(v, {reloj_txt(w)}, True):
+                fallas.append(f"{etq}: frame {v!r} vs {reloj_txt(w)!r}")
+            continue
+        if re.search(r"\d", v):
+            if fuente:
+                if notas is not None:
+                    notas.append(f"{etq} = {v} (the renderer's source: {str(fuente)[:160]})")
+            else:
+                fallas.append(f"{etq}: the frame draws {v!r} and neither the sender nor the renderer names its source")
+    for alts in H.R:
+        if not any(all(k in vistos for k in alt) for alt in alts):
+            fallas.append(f"{' or '.join(' + '.join(alt) for alt in alts)}: not drawn")
+    def llano(x):
+        return _cifra(x).lstrip("+").replace("$", "")
+
+    fuentes_txt = [v for _, v, _, _ in figs] + sorted(H.todos())
+    dib = {llano(v) for v in fuentes_txt} | {llano(x) for v in fuentes_txt for x in CIFRA.findall(_norm(v))}
+    for fuente, s in [("caption", c) for c in caps] + list(textos):
+        for x in CIFRA.findall(s):
+            dw = re.fullmatch(r"(Day|Week) (\d+)", x)
+            if dw:
+                if int(dw.group(2)) not in (H.dias if dw.group(1) == "Day" else H.semanas):
+                    fallas.append(f"{fuente} names {x!r}, not this piece's day or week")
+            elif llano(x) not in dib:
+                fallas.append(f"{fuente} figure {x!r} is not one the frame draws or the 1v1 files give")
     return fallas
 
 
@@ -353,60 +1064,107 @@ def a_jpeg(png, jpg):
 
 
 def sondear(mp4):
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                        "-show_entries", "format=duration", "-of", "json", mp4], capture_output=True, text=True)
+    """{'w', 'h', 'dur', 'vcodec', 'acodec'} or None."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height",
+                        "-show_entries", "format=duration", "-of", "json", mp4], capture_output=True, text=True,
+                       env=registro.entorno_limpio())
     try:
-        j = json.loads(r.stdout)
-        return int(j["streams"][0]["width"]), int(j["streams"][0]["height"]), float(j["format"]["duration"])
-    except (ValueError, KeyError, IndexError):
+        j = json.loads(r.stdout or "{}")
+        v = next(s for s in j["streams"] if s.get("codec_type") == "video")
+        a = next((s for s in j["streams"] if s.get("codec_type") == "audio"), {})
+        return {"w": int(v["width"]), "h": int(v["height"]), "dur": float(j["format"]["duration"]),
+                "vcodec": v.get("codec_name"), "acodec": a.get("codec_name")}
+    except (ValueError, KeyError, StopIteration):
         return None
 
 
-def salidas_de(formato_cfg, carpeta, ident, quiero=None):
-    """{output: {'archivos': [...], 'fallas': [...]}} from the renderer's files, checked with registro's own platform checks."""
+def _orden_lamina(p):
+    m = re.search(r"-feed-?(\d+)\.png$", p)
+    return (int(m.group(1)) if m else 0, p)
+
+
+def salidas_de(salidas, carpeta, ident, textos, titulo):
+    """{output: {'archivos': [...], 'fallas': [...]}} from the renderer's files, with the line's own platform checks."""
     import aprobar
-    still, mp4 = os.path.join(carpeta, ident + ".png"), os.path.join(carpeta, ident + ".mp4")
-    feeds = sorted(glob.glob(os.path.join(carpeta, ident + "-feed*.png")))
+    mp4 = os.path.join(carpeta, ident + ".mp4")
+    feeds = sorted(glob.glob(os.path.join(carpeta, ident + "-feed*.png")), key=_orden_lamina)
     out = {}
-    for s in quiero or formato_cfg["salidas"]:
-        if s == "ig_historia":
-            j = a_jpeg(still, os.path.join(carpeta, "historia.jpg"))
-            out[s] = {"archivos": [j], "fallas": registro.fallas_historia(j)}
-        elif s in ("ig_carrusel", "ig_imagen"):
+    for s in salidas:
+        texto = textos[s]
+        f = []
+        if s.startswith("ig_"):
+            if len(texto) > 2200:
+                f.append(f"caption of {len(texto)} characters (Instagram's cap is 2,200)")
+            if len(re.findall(r"#\w+", texto)) > 30:
+                f.append("more than 30 hashtags")
+            if not lleva_pie(texto):
+                f.append('the caption lacks "link in bio" (ig.py refuses it)')
+        if s == "ig_carrusel":
             jpgs = [a_jpeg(p, os.path.join(carpeta, f"{k}.jpg")) for k, p in enumerate(feeds, 1)]
-            if s == "ig_carrusel" and len(jpgs) >= 2:
-                out[s] = {"archivos": jpgs, "fallas": registro.fallas_laminas(jpgs)}
+            if len(jpgs) >= 2:
+                out[s] = {"archivos": jpgs, "fallas": f + registro.fallas_laminas(jpgs)}
             elif jpgs:
-                out["ig_imagen"] = {"archivos": jpgs[:1], "fallas": registro.fallas_imagen(jpgs[0])}
+                out["ig_imagen"] = {"archivos": jpgs[:1], "fallas": f + registro.fallas_imagen(jpgs[0])}
+                textos["ig_imagen"] = texto
             else:
                 out[s] = {"archivos": [], "fallas": ["the renderer wrote no feed image"]}
         elif s in ("ig_reel", "yt_short"):
             if not os.path.exists(mp4):
-                out[s] = {"archivos": [], "fallas": ["no MP4 (rendered with --sin-video)"]}
+                out[s] = {"archivos": [], "fallas": ["no MP4"]}
                 continue
-            f = []
             p = sondear(mp4)
-            if not p or p[0] >= p[1]:
-                f.append(f"the MP4 is not vertical ({p})")
-            elif p[2] > 90 and s == "ig_reel":
-                f.append(f"the Reel runs {p[2]:.0f} s")
-            elif p[2] > 180:
-                f.append(f"the Short runs {p[2]:.0f} s (a Short is 3 minutes at most)")
+            if not p:
+                f.append("ffprobe cannot read the MP4")
+            else:
+                if abs(p["w"] / p["h"] - 9 / 16) > 0.02:
+                    f.append(f"{p['w']}x{p['h']} is not 9:16")
+                if p["vcodec"] not in ("h264", "hevc"):
+                    f.append(f"video codec {p['vcodec']}, not H.264 or HEVC")
+                if p["acodec"] and p["acodec"] != "aac":
+                    f.append(f"audio codec {p['acodec']}, not AAC")
+                if p["dur"] < 3:
+                    f.append(f"it runs {p['dur']:.1f} s (3 s at least)")
+                if s == "ig_reel" and p["dur"] > 90:
+                    f.append(f"the Reel runs {p['dur']:.0f} s (90 s at most)")
+                if s == "yt_short" and p["dur"] > 180:
+                    f.append(f"the Short runs {p['dur']:.0f} s (a Short is 3 minutes at most)")
             if s == "ig_reel" and aprobar.moov_al_final(mp4):
                 f.append("moov at the end (no faststart); fix with ffmpeg -c copy -movflags +faststart")
+            if s == "yt_short" and not 0 < len(titulo) <= 100:
+                f.append(f"a YouTube title of {len(titulo)} characters (1 to 100)")
+            if s == "yt_short" and len(texto) > 5000:
+                f.append(f"a description of {len(texto)} characters (YouTube's cap is 5,000)")
             out[s] = {"archivos": [mp4], "fallas": f}
+        else:
+            out[s] = {"archivos": [], "fallas": [f"unknown output {s!r}"]}
     return out
 
 
 # ---------- the gate ----------
 
-def permiso(formato, t, si):
-    """(standing row, '') when a row of si_permanente.json covers formato at t (permanent rows first); else (None, why)."""
+def permiso(formato, tiempos, si):
+    """(standing row, '') when one row of si_permanente.json "filas" covers the format at every time in tiempos (the slot
+    and the latest a platform posts it); else (None, why). si_permanente_borrador.json is never read: a draft is not N's word."""
+    tiempos = tiempos if isinstance(tiempos, (list, tuple)) else [tiempos]
     for f in sorted(si.get("filas") or [], key=lambda x: x.get("tipo") != "permanente"):
-        fila, razon = registro.fila_permanente(f.get("id"), formato, t, ruta=si.get("_ruta"))
-        if fila:
-            return fila, ""
-    return None, f"no standing row of si_permanente.json covers {formato} at {iso(t)}: it needs N's word"
+        filas = [registro.fila_permanente(f.get("id"), formato, t, ruta=si.get("_ruta"))[0] for t in tiempos]
+        if all(filas):
+            return filas[0], ""
+    return None, (f"no standing row of si_permanente.json covers {formato} at {iso(tiempos[0])}: it needs N's word "
+                  "(SY-3 is a draft until he signs it)")
+
+
+def pin_plantilla(fila, formato, version):
+    """'' when the standing row names this template version for the format; else why the piece waits for N. A v2 format
+    posts only on a template N approved by name after seeing its first instance (SY-3)."""
+    v = (((fila or {}).get("plantillas") or {}).get(formato) or {}).get("version")
+    if not v:
+        return (f"the standing row {(fila or {}).get('id')} names no approved template version for {formato}: N approves its "
+                "first instance, then the row names the version")
+    if v != version:
+        return (f"the template changed: version {version} is not the {v} N approved in {fila.get('id')}; it needs N's "
+                "approval of one new instance")
+    return ""
 
 
 def valvula(entorno, suponer=None):
@@ -421,26 +1179,21 @@ def valvula(entorno, suponer=None):
 
 # ---------- live hand-off ----------
 
-def slug_de(t, formato, salida, sub=None, ronda=None):
-    """The piece's slug, so its claim tag is the same in every run: a mark's piece by the mark, a call by its round."""
-    if ronda:
-        r = re.sub(r"[^0-9]", "", ronda)[:14]
-        return f"ha-{formato.replace('_', '-')}-{sub}-{r}-" + salida.replace("_", "-")
-    return f"ha-{t.astimezone(NY).strftime('%Y%m%d-%H%M')}-{formato.replace('_', '-')}" + (f"-{sub}" if sub else "") + "-" + salida.replace("_", "-")
+def slug_de(t, formato, salida):
+    """The piece's slug, the same in every run for the same slot, so the line's claim tag stops a second post."""
+    return f"ha-{t.astimezone(NY).strftime('%Y%m%d-%H%M')}-{formato.replace('_', '-')}-{salida.replace('_', '-')}"
 
 
-def escenificar(slug, salida, archivos, formato, texto, t, titulo, datos_utc, cola=COLA):
-    """One piece per platform in cola/aprobar/<slug>/ (pieza.json and its files), the way aprobar.cargar reads it. A Story
-    carries no caption through the API; datos_utc is the time of the numbers (the scoreboard or the fill)."""
+def escenificar(slug, salida, archivos, formato, texto, t, titulo, datos_utc, sintetico=True, cola=COLA):
+    """One piece per platform in cola/aprobar/<slug>/ (pieza.json and its files), the way aprobar.cargar reads it. t is when
+    it goes (YouTube 20 minutes later: publishAt needs 15 ahead); datos_utc is the time of the numbers; "sintetico" carries
+    N's AI info to the line (Meta is_ai_generated, YouTube containsSyntheticMedia)."""
     d = os.path.join(cola, slug)
     os.makedirs(d, exist_ok=True)
     sale = t + (MARGEN_YT if salida == "yt_short" else dt.timedelta(minutes=2))
     p = {"slug": slug, "titulo": titulo, "sale_utc": iso(sale), "caption": texto, "marca": "mercury", "formato_marca": formato,
-         "origen": "remitente de marcas", "descripcion": texto, "datos_utc": datos_utc}
-    if salida == "ig_historia":
-        shutil.copy(archivos[0], os.path.join(d, "historia.jpg"))
-        p.update(canales=["historia"], archivo="historia.jpg", caption="")
-    elif salida == "ig_carrusel":
+         "origen": "remitente de marcas (v2)", "descripcion": texto, "datos_utc": datos_utc, "sintetico": bool(sintetico)}
+    if salida == "ig_carrusel":
         nombres = []
         for k, a in enumerate(archivos, 1):
             shutil.copy(a, os.path.join(d, f"{k}.jpg"))
@@ -457,13 +1210,13 @@ def escenificar(slug, salida, archivos, formato, texto, t, titulo, datos_utc, co
     return p
 
 
-def aprobar_permanente(slug, fila_si, cola=COLA, publicados=None, cuando=None):
+def aprobar_permanente(slug, fila_si, cola=COLA, publicados=None, cuando=None, plantilla=""):
     """estado.json to aprobado with aprobacion 'permanente' and one row per channel signed 'permanente', naming the
-    standing row and N's words. It is the standing yes applied to this file (its hash), never N's approval of it."""
+    standing row, N's words and the template. It is the standing yes applied to this file (its hash), never N's approval of it."""
     import aprobar
     e = aprobar.preparar(slug, cola)
     cita = (f"permanente {fila_si['id']}: N, {fila_si['dicho_utc']}, \"{fila_si['palabras']}\" ({fila_si['fuente']}); "
-            f"applied by the mark sender to this file, number check passed")
+            f"applied by the mark sender to this file, number check passed" + (f"; template {plantilla}" if plantilla else ""))
     ahora = registro.a_utc(cuando or registro.ahora())
     sale = registro.de_utc(e["sale_utc"])
     for canal in e["canales"]:
@@ -481,7 +1234,7 @@ def orden_linea(slug, salida):
             "--modo", "publicar", "--de-verdad"]
 
 
-# ---------- one wake ----------
+# ---------- one slot ----------
 
 def anotar_libro(fila, ruta):
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
@@ -499,301 +1252,311 @@ def sha(ruta):
     with open(ruta, "rb") as f:
         for b in iter(lambda: f.read(1 << 20), b""):
             h.update(b)
-    return h.hexdigest()[:16]
+    return h.hexdigest()
 
 
 class Remitente:
-    def __init__(self, a, cfg, si, entorno, correr=subprocess.run, td=None):
+    def __init__(self, a, cfg, si, entorno, correr=subprocess.run, ahora=None):
         self.a, self.cfg, self.si, self.entorno, self.correr = a, cfg, si, entorno, correr
-        self.desfase = dt.timedelta(days=a.desfase_dias or 0)
-        self.td = td or cargar_td(a.renderers)
-        self.hechas, self.del_dia = set(), {}
-        self.rs = rondas(a.datos)
-        vivo = a.de_verdad or getattr(a, "orden", "") == "plan"  # plan reads the live queue and never posts
+        self.ahora = ahora or (lambda: dt.datetime.now(UTC))
+        vivo = bool(a.de_verdad)
         self.cola_marcas = COLA_MARCAS if vivo else os.path.join(a.salida, "cola")
-        self.libro = os.path.join(a.salida, "publicar-seco.csv") if not a.de_verdad else LIBRO
+        self.libro = LIBRO if vivo else os.path.join(a.salida, "publicar-seco.csv")
         self.renders = os.path.join(a.salida, "render")
-        self.version = git_hash(a.renderers)
-        self.hechos = set()  # (date, HHMM, format, desk) already in the queue: a rerun or a late run never repeats them
-        if vivo:
-            self.cargar_estado()
+        self.hechos = hechos_de_cola(self.cola_marcas, self.ahora().astimezone(NY).date()) if vivo else set()
+        self.reintentar = []
 
-    def cargar_estado(self, hoy=None):
-        """What earlier runs already did, from the queue on disk (today and yesterday, New York): the rounds whose call
-        went, the day's call of the day, the marks already recorded. The Action starts fresh each time; the queue is its memory."""
-        hoy = hoy or dt.datetime.now(NY).date()
-        for d in (hoy - dt.timedelta(days=1), hoy):
-            for ruta in sorted(glob.glob(os.path.join(self.cola_marcas, d.isoformat(), "*.json"))):
-                try:
-                    e = cargar(ruta)
-                except (OSError, ValueError):
-                    continue
-                n = os.path.basename(ruta)[:-5].split("-", 2)
-                self.hechos.add((d.isoformat(), n[0], e.get("formato"), e.get("sub")))
-                if e.get("formato") in ("jugada", "jugada_del_dia") and e.get("sub") and e.get("ronda"):
-                    self.hechas.add((e["sub"], e["ronda"]))
-                if e.get("formato") == "jugada_del_dia":
-                    self.del_dia[d.isoformat()] = e.get("sub")
-
-    def pendientes(self, t):
-        """The items due at wake t that no earlier run recorded (state is not changed)."""
+    def despertar(self, t, ultimo=True):
+        """Every entry of the slot t. A slot whose files are not fresh yet is left for the next checkout (self.reintentar)
+        unless this is the last try."""
         t = t.astimezone(NY)
-        f, h = t.date().isoformat(), t.strftime("%H:%M").replace(":", "")
-        items = [x for x in debidas(t, self.cfg) if (f, h, x["formato"], None) not in self.hechos]
-        return items, llamadas(t, self.desfase, self.rs, self.hechas, self.cfg)
-
-    def despertar(self, t):
-        """Every entry of this wake, in order."""
-        t = t.astimezone(NY)
-        items, rs = self.pendientes(t)
-        for r in rs:
-            self.hechas.add((r["sub"], r["hora"]))
-            dia = t.date().isoformat()
-            del_dia = dia not in self.del_dia and es_del_dia(r["fill_marca"], self.cfg)
-            if del_dia:
-                self.del_dia[dia] = r["sub"]
-            items.append({"formato": "jugada", "sub": r["sub"], "hora": r["hora"], "fill": iso(r["fill"]),
-                          "marcas": [f"{r['sub']} round {r['hora']}"], "del_dia": del_dia})
         out = []
-        for it in items:
-            out += self.una(t, it)
+        for formato in debidas(t, self.cfg):
+            if clave(t, formato) in self.hechos:
+                continue
+            e = self.una(t, formato, ultimo)
+            if e is None:
+                self.reintentar.append(formato)
+                continue
+            self.hechos.add(clave(t, formato))
+            out.append(e)
         return out
 
-    def una(self, t, it):
-        formato, cfg = it["formato"], self.cfg
-        fcfg = cfg["formatos"][formato]
-        t_datos = t.astimezone(UTC) - self.desfase
-        base = {"marca_ny": t.strftime("%Y-%m-%d %H:%M"), "marca_utc": iso(t), "marcas": it.get("marcas", []), "formato": formato,
-                "origen": fcfg["origen"], "datos": {"carpeta": self.a.datos, "hora": iso(t_datos), "desfase_dias": self.a.desfase_dias or 0},
-                "renderer_version": self.version}
-        if formato == "sala":
-            e = dict(base, pieza=it["pieza"], salidas_plan=it["salidas"])
-            fila, razon = permiso("sala", t.astimezone(UTC), self.si)
-            entregada = glob.glob(os.path.join(self.cola_marcas, "entregas", t.strftime("%Y-%m-%d"), t.strftime("%H%M") + "-*"))
-            e["permiso"] = fila["id"] if fila else razon
-            e.update(decision="no", razon="room-made piece not delivered to the sender (entregas/<date>/<HHMM>-<slug>/): nothing to post"
-                     if not entregada else "room-made piece delivered: it goes through the line with its own gate row")
-            return [self.guardar(e, t, formato)]
-        sub = it.get("sub")
-        carpeta = os.path.join(self.renders, t.strftime("%Y%m%d-%H%M"), formato + (f"-{sub}" if sub else ""))
-        quiere = list(fcfg["salidas"]) + (list(cfg["formatos"]["jugada_del_dia"]["salidas"]) if it.get("del_dia") else [])
-        video = any(s in ("ig_reel", "yt_short") for s in quiere)
-        argv = orden_render(formato, it, t_datos, self.a.datos, carpeta, cfg, video, self.a.renderers)
+    def base(self, t, formato):
+        return {"marca_ny": t.strftime("%Y-%m-%d %H:%M"), "marca_utc": iso(t), "formato": formato,
+                "nombre": self.cfg["formatos"][formato]["nombre"], "datos": {"carpeta": self.a.datos},
+                "sintetico": bool(self.cfg.get("sintetico"))}
+
+    def tarde(self, t, minutos):
+        """A live run that reaches its slot more than tarde_max_min late refuses it: a slot is never back-filled."""
+        t, out = t.astimezone(NY), []
+        for formato in debidas(t, self.cfg):
+            if clave(t, formato) not in self.hechos:
+                self.hechos.add(clave(t, formato))
+                out.append(self.cerrar(dict(self.base(t, formato), decision="no", resultado="rechazado",
+                                            razon=f"REFUSED: this run reached the slot {minutos:.0f} min late (more than "
+                                                  f"{self.cfg['reglas']['tarde_max_min']}); a slot is never back-filled"), t, formato))
+        return out
+
+    def una(self, t, formato, ultimo):
+        fcfg = self.cfg["formatos"][formato]
+        base = self.base(t, formato)
+        ruta, dcl, falta = renderer_de(formato, self.a.renderers, fcfg.get("renderer"))
+        if falta and fcfg.get("sin_renderer") == "saltar" and "has not landed" in falta:
+            return self.cerrar(dict(base, decision="no", resultado="saltado", razon="skipped: " + falta +
+                                    " (plan v2.1: until it lands, the sender skips the format)"), t, formato)
+        if falta:
+            return self.cerrar(dict(base, decision="no", resultado="rechazado", razon="REFUSED: " + falta), t, formato)
+        base["plantilla"] = {"renderer": os.path.basename(ruta), "version": version_plantilla(ruta, dcl, self.a.renderers)}
+        d = leer_1v1(self.a.datos)
+        motivo, puede = frescura(formato, t, d, self.cfg)
+        if motivo:
+            if puede and not ultimo:
+                print(f"not fresh yet for {formato} at {t.strftime('%H:%M')} New York: {motivo}; a later checkout tries again")
+                return None
+            return self.cerrar(dict(base, decision="no", resultado="rechazado", razon="REFUSED: " + motivo), t, formato)
+        base["datos"]["hora"] = (d.get("marcador") or {}).get("hora") if formato != "primera_llamada" else iso(t)
+        carpeta = os.path.join(self.renders, t.strftime("%Y%m%d-%H%M"), formato)
+        video = any(s in ("ig_reel", "yt_short") for s in fcfg["salidas"])
+        argv = orden_render(ruta, formato, t, self.a.datos, carpeta, self.cfg, video)
         r = renderizar(argv, carpeta, self.correr)
-        e = dict(base, sub=sub, ronda=it.get("hora"), fill_utc=it.get("fill"),
-                 render={"orden": " ".join(argv[1:]).replace(self.a.renderers + "/", ""), "rc": r["rc"]})
-        if "rechazo" in r or "error" in r:
-            e.update(decision="no", razon=("REFUSED by the renderer: " + r["rechazo"]) if "rechazo" in r else ("render error: " + r["error"]))
-            out = [self.guardar(e, t, formato, sub)]
-            if it.get("del_dia"):
-                out.append(self.guardar(dict(e, formato="jugada_del_dia"), t, "jugada_del_dia", sub))
-            return out
+        e = dict(base, render={"orden": " ".join(argv[1:]), "rc": r["rc"]})
+        if "rechazo" in r:
+            return self.cerrar(dict(e, decision="no", resultado="rechazado", razon="REFUSED by the renderer: " + r["rechazo"]), t, formato)
+        if "error" in r:
+            return self.cerrar(dict(e, decision="no", resultado="error", razon="render error: " + r["error"]), t, formato)
         nj = cargar(r["numeros"])
-        texto = texto_post(nj)
-        fallas = chequeo_numeros(formato, nj, self.a.datos, self.td, texto, vivo=self.a.de_verdad)
-        e.update(id=r["id"], seco=nj.get("seco"), texto=texto, chequeo="ok" if not fallas else fallas)
-        out = []
-        for fmt, salidas in [(formato, fcfg["salidas"])] + ([("jugada_del_dia", cfg["formatos"]["jugada_del_dia"]["salidas"])] if it.get("del_dia") else []):
-            ef = dict(e, formato=fmt)
-            sal = salidas_de({"salidas": salidas}, carpeta, r["id"])
-            if "ig_historia" in sal and not aviso_en_cuadro(nj):
-                sal["ig_historia"]["fallas"].append("a Story carries no text through the API, and the frame does not draw the "
-                                                    "demo line and the disclaimer (numeros.json has no 'aviso')")
-            ef["salidas"] = {k: {"archivos": [os.path.relpath(x, self.a.salida) + f" sha256:{sha(x)}" for x in v["archivos"]],
-                                 "fallas": v["fallas"]} for k, v in sal.items()}
-            self.decidir(ef, t, fmt, sal, fallas, texto)
-            out.append(self.guardar(ef, t, fmt, sub))
-        return out
+        caps = captions_de(nj, os.path.join(carpeta, r["id"] + ".srt"))
+        titulo = " ".join(str(nj.get("titulo") or f"Hallucinated Alpha · {fcfg['nombre']}").split())[:100]
+        textos = {s: texto_para(s, nj, caps) for s in fcfg["salidas"]}
+        revisar = [(f"post text ({s})", x) for s, x in textos.items()] + [("title", titulo)]
+        notas = []
+        fallas = chequeo(formato, nj, t, d, revisar, vivo=self.a.de_verdad, caps=caps, notas=notas)
+        sal = salidas_de(fcfg["salidas"], carpeta, r["id"], textos, titulo)
+        e.update(id=r["id"], seco=nj.get("seco") or nj.get("fixture"), titulo=titulo, textos={k: textos[k] for k in sal},
+                 chequeo="ok" if not fallas else fallas, solo_fuente_del_renderer=notas,
+                 salidas={k: {"archivos": [os.path.relpath(x, self.a.salida) + f" sha256:{sha(x)}" for x in v["archivos"]],
+                              "fallas": v["fallas"]} for k, v in sal.items()})
+        self.decidir(e, t, formato, sal, fallas, textos, titulo)
+        return self.cerrar(e, t, formato)
 
-    def decidir(self, e, t, formato, sal, fallas, texto):
-        """The decision per output: the ones whose checks pass go when the valve is on and a standing row covers the format."""
+    def decidir(self, e, t, formato, sal, fallas, textos, titulo):
+        """The decision: the outputs whose checks pass go when the valve is on, a standing row covers the format and the
+        template is the one the row names."""
         v, fuente = valvula(self.entorno, None if self.a.de_verdad else self.a.suponer_valvula)
-        fila, razon = permiso(formato, t.astimezone(UTC), self.si)
+        cuando = max(t.astimezone(UTC), self.ahora())
+        fila, razon = permiso(formato, [t.astimezone(UTC), cuando + MARGEN_YT], self.si)
+        pin = pin_plantilla(fila, formato, e["plantilla"]["version"]) if fila else ""
         e["valvula"] = f"{v} ({fuente})"
         e["permiso"] = f"{fila['id']}: \"{fila['palabras']}\"" if fila else razon
         buenas = {k: x for k, x in sal.items() if not x["fallas"]}
         e["no_salen"] = {k: x["fallas"] for k, x in sal.items() if x["fallas"]}
         if fallas:
-            e.update(decision="no", razon="number check failed: " + "; ".join(fallas))
+            e.update(decision="no", resultado="rechazado", razon="REFUSED: number check failed: " + "; ".join(fallas))
         elif not buenas:
-            e.update(decision="no", razon="platform check failed: " + json.dumps(e["no_salen"], ensure_ascii=False))
+            e.update(decision="no", resultado="rechazado", razon="REFUSED: platform check failed: " + json.dumps(e["no_salen"], ensure_ascii=False))
         elif v != "on":
-            e.update(decision="no", razon=f"the valve {VALVULA} is {v}")
+            e.update(decision="no", resultado="retenido", razon=f"the valve {VALVULA} is {v}")
         elif not fila:
-            e.update(decision="no", razon=razon)
+            e.update(decision="no", resultado="retenido", razon=razon)
+        elif pin:
+            e.update(decision="no", resultado="retenido", razon=pin)
         else:
-            e["decision"] = "enviaria" if not self.a.de_verdad else "enviar"
+            e["decision"] = "enviar" if self.a.de_verdad else "enviaria"
+            e["resultado"] = e["decision"]
             e["sale"] = list(buenas)
-            e["linea"] = {k: " ".join(orden_linea(slug_de(t, formato, k, e.get("sub"), e.get("ronda")), k)[1:]) for k in buenas}
+            e["linea"] = {k: " ".join(orden_linea(slug_de(t, formato, k), k)[1:]) for k in buenas}
             if self.a.de_verdad:
-                e["envios"] = self.enviar(e, t, formato, buenas, fila, texto)
-        for k in sal or {"-": None}:
-            va = e["decision"].startswith("envi") and k in e.get("sale", [])
-            anotar_libro({"utc": iso(dt.datetime.now(UTC)), "canal": CANAL, "slug": slug_de(t, formato, k, e.get("sub"), e.get("ronda")) if k != "-" else "",
-                          "plataforma": k, "modo": "marca" + ("" if self.a.de_verdad else "-seco"), "cuando": iso(t),
-                          "resultado": e["decision"] if va else "no",
-                          "detalle": (e["permiso"] if va else "; ".join(e["no_salen"].get(k, [])) or e.get("razon") or "")[:400]}, self.libro)
+                e["envios"] = self.enviar(e, t, formato, buenas, fila, textos, titulo, cuando)
+                if any(x["rc"] for x in e["envios"].values()):
+                    e["resultado"] = "error"
 
-    def enviar(self, e, t, formato, sal, fila, texto):
+    def enviar(self, e, t, formato, sal, fila, textos, titulo, cuando):
         """Live: one piece per platform, the standing row applied, then the line. Never runs in a dry run."""
         hechos = {}
+        plantilla = f"{e['plantilla']['renderer']} {e['plantilla']['version']}"
         for k, x in sal.items():
-            slug = slug_de(t, formato, k, e.get("sub"), e.get("ronda"))
-            escenificar(slug, k, x["archivos"], formato, texto, t.astimezone(UTC), f"Hallucinated Alpha · {self.cfg['formatos'][formato]['nombre']}",
-                        e.get("fill_utc") or e["datos"]["hora"])
-            aprobar_permanente(slug, fila)
-            r = self.correr(orden_linea(slug, k), capture_output=True, text=True, timeout=1800)
-            hechos[k] = {"rc": r.returncode, "fin": (r.stdout.strip().splitlines() or [""])[-1][:200]}
+            slug = slug_de(t, formato, k)
+            try:
+                escenificar(slug, k, x["archivos"], formato, textos[k], cuando, titulo, e["datos"].get("hora") or iso(t),
+                            sintetico=bool(self.cfg.get("sintetico")))
+                aprobar_permanente(slug, fila, plantilla=plantilla)
+                r = self.correr(orden_linea(slug, k), capture_output=True, text=True, timeout=1800)
+                hechos[k] = {"rc": r.returncode, "fin": (r.stdout.strip().splitlines() or [""])[-1][:200]}
+            except SystemExit as ex:  # aprobar stops with sys.exit: record it and go on with the other platform
+                hechos[k] = {"rc": 2, "fin": f"stopped before the line: {ex}"[:200]}
         return hechos
 
-    def guardar(self, e, t, formato, sub=None):
+    def cerrar(self, e, t, formato):
+        """The queue entry and the ledger rows of one slot."""
+        for k in e.get("salidas") or {"-": None}:
+            va = e.get("decision", "").startswith("envi") and k in e.get("sale", [])
+            anotar_libro({"utc": iso(self.ahora()), "canal": CANAL, "slug": slug_de(t, formato, k) if k != "-" else "",
+                          "plataforma": k, "modo": "marca" + ("" if self.a.de_verdad else "-seco"), "cuando": iso(t),
+                          "resultado": e["decision"] if va else "no",
+                          "detalle": (e.get("permiso") if va else "; ".join((e.get("no_salen") or {}).get(k, [])) or e.get("razon") or "")[:400]},
+                         self.libro)
         d = os.path.join(self.cola_marcas, t.strftime("%Y-%m-%d"))
         os.makedirs(d, exist_ok=True)
-        ruta = os.path.join(d, f"{t.strftime('%H%M')}-{formato}" + (f"-{sub}" if sub else "") + ".json")
-        with open(ruta, "w", encoding="utf-8") as f:
-            json.dump(e, f, indent=1, ensure_ascii=False)
-        e["_ruta"] = ruta
+        e["_ruta"] = os.path.join(d, f"{t.strftime('%H%M')}-{formato}.json")
+        self.guardar(e)
         return e
 
+    @staticmethod
+    def guardar(e):
+        with open(e["_ruta"], "w", encoding="utf-8") as f:
+            json.dump({k: v for k, v in e.items() if k != "_ruta"}, f, indent=1, ensure_ascii=False)
 
-# ---------- the day report ----------
+
+# ---------- reports ----------
 
 def recuento(entradas):
-    """What would go out per platform, to set against the limits (Meta: 100 API posts in 24 hours, Stories counted;
-    YouTube: 100 videos.insert a day and 10,000 units a day on DD's own Google project)."""
+    """What would go out per platform, to set against the limits (Meta: 100 API posts in 24 hours; YouTube: 100
+    videos.insert a day and 10,000 units a day on DD's own Google project)."""
     sale = [k for e in entradas if e.get("decision", "").startswith("envi") for k in e.get("sale", [])]
     yt = sum(1 for k in sale if k.startswith("yt_"))
     return {"ig": sum(1 for k in sale if k.startswith("ig_")), "yt_inserts": yt, "yt_unidades": yt * UNIDADES_SHORT}
 
 
-def plena(fecha, cfg, llamadas_n=(2, 15), tablero_short=False):
-    """The full-volume count of a day if every mark passed (no refusals), from marcas.json alone."""
-    ig = yt = un = 0
-    s = slots(fecha, cfg)
-    salas = [x["hora"] for x in cfg.get("sala", []) if x["fecha"] == fecha.isoformat()]
-    for h in sorted(set(list(s) + [cfg["reglas"]["cierre_hora"], "20:00"] + salas)):
-        t = en_ny(fecha, h)
-        for it in debidas(t, cfg):
-            sal = it["salidas"] if it["formato"] == "sala" else list(cfg["formatos"][it["formato"]]["salidas"])
-            if it["formato"] in ("tablero", "resumen") and tablero_short:
-                sal = sal + ["yt_short"]
-            ig += sum(1 for x in sal if x.startswith("ig_"))
-            yts = [x for x in sal if x.startswith("yt_")]
-            yt += len(yts)
-            un += sum(UNIDADES_16X9 if x == "yt_16x9" else UNIDADES_SHORT for x in yts)
-    dd = 1 if fecha.weekday() <= 4 else 0  # the call of the day: Reel + Short
-    return {"ig": (ig + llamadas_n[0] + dd, ig + llamadas_n[1] + dd), "yt_inserts": yt + dd, "yt_unidades": un + dd * UNIDADES_SHORT}
+def plena(fecha, cfg):
+    """The day's posts if every slot passed, from marcas.json alone."""
+    sal = [s for _, f in slots(fecha, cfg) for s in cfg["formatos"][f]["salidas"]]
+    yt = sum(1 for s in sal if s.startswith("yt_"))
+    return {"ig": sum(1 for s in sal if s.startswith("ig_")), "yt_inserts": yt, "yt_unidades": yt * UNIDADES_SHORT}
 
 
 def tabla(entradas):
-    filas = ["| NY | format | render | check | outputs | gate | result |", "|---|---|---|---|---|---|---|"]
+    filas = ["| NY | format | renderer | check | outputs | gate | result |", "|---|---|---|---|---|---|---|"]
     for e in entradas:
         sal = ", ".join(e.get("sale") or []) or "-"
         if e.get("no_salen"):
             sal += " (held: " + ", ".join(e["no_salen"]) + ")"
         ch = e.get("chequeo")
         ch = "-" if ch is None else "ok" if ch == "ok" else f"{len(ch)} fail"
-        rnd = "refused" if (e.get("razon") or "").startswith("REFUSED") else ("ok" if e.get("id") else "-")
-        res = e["decision"] if e["decision"] != "no" else "no: " + (e.get("razon") or "")[:150]
-        if e["decision"] != "no" and e.get("no_salen"):
-            res += "; Story held: no demo line or disclaimer on the frame" if "ig_historia" in e["no_salen"] else "; some outputs held"
-        filas.append(f"| {e['marca_ny'][11:]} | {e['formato']}{' ' + e['sub'] if e.get('sub') else ''} | {rnd} | {ch} | {sal} | "
-                     f"{(e.get('permiso') or '-').split(':')[0]} | {res} |")
+        p = e.get("plantilla") or {}
+        rnd = f"{p['renderer']} {p['version']}" if p else "missing"
+        res = e["decision"] if e["decision"] != "no" else f"no ({e.get('resultado')}): " + (e.get("razon") or "")[:200]
+        filas.append(f"| {e['marca_ny'][11:]} | {e['formato']} | {rnd} | {ch} | {sal} | {(e.get('permiso') or '-').split(':')[0]} | {res} |")
     return "\n".join(filas)
 
 
-def objetivo(ahora):
-    """The mark a run is for: the :00 or :30 New York at or just after now + 15 minutes, floored. The cron fires 15
-    minutes before each half hour; a run up to 30 minutes late still finds its own mark (and then posts at once)."""
-    t = (ahora + dt.timedelta(minutes=15)).astimezone(NY)
-    return t.replace(minute=0 if t.minute < 30 else 30, second=0, microsecond=0)
+def codigo_salida(entradas):
+    r = {e.get("resultado") for e in entradas}
+    return 1 if "error" in r else 3 if "rechazado" in r else 0
+
+
+def salida_github(linea):
+    print(linea)
+    if os.environ.get("GITHUB_OUTPUT") and "\n" not in linea:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(linea + "\n")
+
+
+def leer_objetivo(s, ahora):
+    if re.fullmatch(r"\d\d:\d\d", s or ""):
+        return en_ny(ahora.astimezone(NY).date(), s)
+    t = de_iso(s)
+    return t.astimezone(NY) if t else None
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("orden", choices=["despertar", "dia", "marcas", "plan"])
+    ap.add_argument("orden", choices=["marcas", "plan", "esperar", "carpetas", "plantillas", "despertar", "dia"])
     ap.add_argument("fecha", nargs="?", help="New York date for dia and marcas (YYYY-MM-DD)")
-    ap.add_argument("--ahora", help="the wake's time (ISO); default: now, rounded down to :00 or :30 New York")
-    ap.add_argument("--objetivo", help="the mark (ISO, or HH:MM New York today); default with --esperar: objetivo(now)")
-    ap.add_argument("--esperar", action="store_true", help="sleep until the mark (at most 35 minutes); a late run goes at once")
-    ap.add_argument("--datos", default=CONTIENDA, help="the contest folder (read only) or a fixture's contienda folder")
-    ap.add_argument("--renderers", default=RENDERERS)
-    ap.add_argument("--desfase-dias", type=int, default=0, help="replay: the renderers read the data this many days before the mark")
+    ap.add_argument("--objetivo", help="the slot: ISO UTC, or HH:MM New York today")
+    ap.add_argument("--datos", default=None, help="the contest folder (read only), or a fixture's")
+    ap.add_argument("--renderers", default=None, help="the renderers folder (read only)")
     ap.add_argument("--salida", default=None, help="dry runs: renders, queue entries and the dry ledger go here")
-    ap.add_argument("--suponer-valvula", choices=["on", "off"], help="dry runs only: the valve to suppose when the session cannot read it")
+    ap.add_argument("--suponer-valvula", choices=["on", "off"], help="dry runs only: the valve to suppose")
     ap.add_argument("--de-verdad", action="store_true", help="live: post what passes. Stops unless the valve is on")
+    ap.add_argument("--ultimo", action="store_true", help="the last try: stale files are refused, never left for later")
     a = ap.parse_args(argv)
+    a.renderers = os.path.abspath(a.renderers or renderers_por_defecto())
+    a.datos = os.path.abspath(a.datos or os.path.join(n_system(), CONTIENDA_REL))
     cfg = cargar(MARCAS)
+    ahora = dt.datetime.now(UTC)
     if a.orden == "marcas":
         f = dt.date.fromisoformat(a.fecha)
-        for h, m in slots(f, cfg).items():
-            print(f"{h}  {'; '.join(m)}  ->  {', '.join(x['formato'] for x in debidas(en_ny(f, h), cfg)) or '-'}")
+        for h, fm in slots(f, cfg):
+            print(f"{h} New York  {iso(en_ny(f, h))}  {fm} ({cfg['formatos'][fm]['nombre']}): {', '.join(cfg['formatos'][fm]['salidas'])}")
+        return 0
+    if a.orden == "plan":  # for the Action, before any n-system checkout: is a slot due? (GITHUB_OUTPUT lines)
+        hechos = hechos_de_cola(COLA_MARCAS, ahora.astimezone(NY).date())
+        t = leer_objetivo(a.objetivo, ahora) if a.objetivo else objetivo(ahora, cfg, hechos)
+        que = debidas(t, cfg) if t else []
+        nuevos = [f for f in que if clave(t, f) not in hechos]
+        print(f"marca={iso(t) if t else ''}")
+        print(f"marca_ny={t.strftime('%Y-%m-%d %H:%M') if t else ''}")
+        print(f"hay={'true' if nuevos else 'false'}")
+        print(f"que={','.join(nuevos) or ('already in the queue: ' + ','.join(que) if que else 'no v2 slot')}")
+        return 0
+    if a.orden == "esperar":
+        t = leer_objetivo(a.objetivo, ahora)
+        espera = (t - dt.datetime.now(UTC)).total_seconds() if t else 0
+        if espera > 35 * 60:
+            print(f"the slot {t.strftime('%H:%M')} New York is {espera / 60:.0f} min ahead: dispatch it within 35 minutes of it")
+            return 1
+        if espera > 0:
+            print(f"waiting {espera / 60:.1f} min for the slot {t.strftime('%H:%M')} New York")
+            time.sleep(espera)
+        return 0
+    if a.orden == "carpetas":  # for the Action: the sparse checkout list (GITHUB_OUTPUT, multi-line)
+        lista, malas = carpetas(cfg, a.renderers)
+        for m in malas:
+            print(f"::warning::a renderer asks for a folder the sender never checks out: {m}", file=sys.stderr)
+        print("lista<<FIN_DE_LISTA\n" + "\n".join(lista) + "\nFIN_DE_LISTA")
+        return 0
+    if a.orden == "plantillas":
+        for fm in cfg["formatos"]:
+            ruta, dcl, falta = renderer_de(fm, a.renderers, cfg["formatos"][fm].get("renderer"))
+            print(f"{fm}: " + (falta if falta else f"{os.path.basename(ruta)} version {version_plantilla(ruta, dcl, a.renderers)}"))
         return 0
     if a.de_verdad:
         v, _ = valvula(os.environ)
         if v != "on":
             print(f"NOT LIVE: the valve {VALVULA} is {v} in this environment. Nothing was rendered or posted.")
             return 1
-        if a.desfase_dias:
-            print("NOT LIVE: a replay (--desfase-dias) never posts.")
-            return 1
         a.salida = a.salida or os.environ.get("REMITENTE_TRABAJO") or os.path.join(os.path.dirname(REPO), "remitente-trabajo")
-    elif a.orden == "plan":
-        a.salida = a.salida or os.path.join(os.environ.get("RUNNER_TEMP") or "/tmp", "remitente-plan")
     elif not a.salida:
         print("dry runs need --salida (renders, queue entries and the dry ledger go there, outside the repo)")
         return 2
+    a.salida = os.path.abspath(a.salida)
     si = cargar(SI)
     si["_ruta"] = SI
     rem = Remitente(a, cfg, si, os.environ)
-    if a.orden in ("despertar", "plan"):
-        ahora = dt.datetime.now(UTC)
-        if a.objetivo and re.fullmatch(r"\d\d:\d\d", a.objetivo):
-            t = en_ny(ahora.astimezone(NY).date(), a.objetivo)
-        elif a.objetivo:
-            t = de_iso(a.objetivo).astimezone(NY)
-        elif a.ahora:
-            t = de_iso(a.ahora).astimezone(NY)
-            t = t.replace(minute=0 if t.minute < 30 else 30, second=0, microsecond=0)
-        else:
-            t = objetivo(ahora) if a.esperar or a.orden == "plan" else ahora.astimezone(NY).replace(
-                minute=0 if ahora.astimezone(NY).minute < 30 else 30, second=0, microsecond=0)
-        if a.orden == "plan":  # for the Action: is anything due at the mark? (GITHUB_OUTPUT lines)
-            items, rs = rem.pendientes(t)
-            print(f"marca={iso(t)}")
-            print(f"marca_ny={t.strftime('%Y-%m-%d %H:%M')}")
-            print(f"hay={'true' if items or rs else 'false'}")
-            print(f"que={','.join([x['formato'] for x in items] + ['jugada ' + r['sub'] for r in rs]) or 'nothing'}")
-            return 0
-        espera = (t - dt.datetime.now(UTC)).total_seconds()
-        if a.esperar and 0 < espera <= 35 * 60:
-            print(f"waiting {espera / 60:.1f} min for the mark {t.strftime('%H:%M')} New York")
-            import time
-            time.sleep(espera)
+    if a.orden == "despertar":
+        t = leer_objetivo(a.objetivo, ahora) if a.objetivo else None
+        if not t:
+            print("despertar needs --objetivo (the slot, ISO UTC or HH:MM New York)")
+            return 2
         tarde = (dt.datetime.now(UTC) - t).total_seconds() / 60
-        if tarde > 2:
-            print(f"LATE: this run reached the mark {t.strftime('%Y-%m-%d %H:%M')} New York {tarde:.0f} min after it; it posts at once")
-        entradas = rem.despertar(t)
+        if tarde > 2 and a.de_verdad:
+            print(f"LATE: this run reached the slot {t.strftime('%Y-%m-%d %H:%M')} New York {tarde:.0f} min after it")
+        if a.de_verdad and tarde > cfg["reglas"]["tarde_max_min"]:
+            entradas = rem.tarde(t, tarde)
+        else:
+            entradas = rem.despertar(t, ultimo=a.ultimo or not a.de_verdad)
         for e in entradas:
-            e["tarde_min"] = round(max(tarde, 0), 1)
-            if e.get("_ruta"):
-                with open(e["_ruta"], "w", encoding="utf-8") as f:
-                    json.dump({k: v for k, v in e.items() if k != "_ruta"}, f, indent=1, ensure_ascii=False)
+            e["tarde_min"] = round(max(tarde, 0), 1) if a.de_verdad else None
+            rem.guardar(e)
+        if rem.reintentar:
+            salida_github("reintentar=true")
     else:
         f = dt.date.fromisoformat(a.fecha)
         entradas = []
-        for k in range(48):
-            entradas += rem.despertar(en_ny(f, "00:00") + dt.timedelta(minutes=30 * k))
+        for h, _ in slots(f, cfg):
+            entradas += rem.despertar(en_ny(f, h), ultimo=True)
     print(tabla(entradas))
     c = recuento(entradas)
     print(f"\nthis run would post: Instagram {c['ig']}, YouTube {c['yt_inserts']} uploads ({c['yt_unidades']} units)")
     if a.orden == "dia":
-        for corto in (False, True):
-            p = plena(f, cfg, tablero_short=corto)
-            print(f"full volume if every mark passed{' (boards also as Shorts)' if corto else ''}: Instagram {p['ig'][0]} to {p['ig'][1]} "
-                  f"of {LIMITES['meta_24h']} in 24 h; YouTube {p['yt_inserts']} of {LIMITES['yt_inserts_dia']} inserts, "
-                  f"{p['yt_unidades']} of {LIMITES['yt_unidades_dia']:,} units")
-    return 0
+        p = plena(f, cfg)
+        print(f"full volume if every slot passed: Instagram {p['ig']} of {LIMITES['meta_24h']} in 24 h; YouTube {p['yt_inserts']} of "
+              f"{LIMITES['yt_inserts_dia']} inserts, {p['yt_unidades']} of {LIMITES['yt_unidades_dia']:,} units")
+    for e in entradas:
+        if e.get("resultado") == "rechazado":
+            print(f"REFUSED: {e['formato']} at {e['marca_ny']} New York: {e.get('razon', '')[:400]}")
+    return codigo_salida(entradas)
 
 
 if __name__ == "__main__":
