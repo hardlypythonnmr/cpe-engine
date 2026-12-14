@@ -12,6 +12,8 @@ Steps, in a straight line, for every mode:
   2. valve      the repo variable named in canales.json (PUBLICAR_NAOS, PUBLICAR_DEEDEE) must be "on" (comprobar skips it)
   3. approval   publicar, programar, comentario: N's approval row in publicados.csv for this slug, version and hash, written
                 by `aprobar.py mesa` (approve in conversation, via mesa). A row from the old GitHub issue path does not count.
+                Or, for Hallucinated Alpha's code-made formats only, a row signed "permanente" written by the mark sender
+                (marcas/remitente.py) on a row of N's standing yes in marcas/si_permanente.json (D-674)
                 retirar, mover, perfil: N's literal words in --cita (taking down, moving and profile edits have no row)
   4. keys       the secret names come from canales.json; the line checks they are present (names only, never values).
                 Each platform script checks the token belongs to the expected account before it writes
@@ -226,9 +228,10 @@ def compuerta_real(slug, fila, cola, publicados=None):
     ok, r = registro.verificar(slug, fila, huella, ruta=publicados)
     if not ok:
         return r, registro.vigente(slug, fila, registro.leer(publicados))
-    if not registro.es_mesa(r):
+    if not registro.es_mesa(r) and not registro.es_permanente(r):
         return (f"the approval row of {slug} ({fila}) is via {r.get('via') or '?'}, not via mesa: the line takes only N's approval "
-                "in conversation (aprobar.py mesa). Old GitHub issue approvals do not publish"), r
+                "in conversation (aprobar.py mesa) or a row of N's standing yes (marcas/si_permanente.json, D-674). "
+                "Old GitHub issue approvals do not publish"), r
     return None, r
 
 

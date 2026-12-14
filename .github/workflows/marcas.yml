@@ -1,0 +1,155 @@
+# marcas: Hallucinated Alpha's mark sender (earn/naos/motor/marcas/LEEME.md). N, 11-dec-2026, round 27: "actions and a
+# recurrent session shouyld check all psoting for both naos and dd". This is the Actions side; a recurring session checks it.
+# The cron fires 15 minutes before every :00 and :30. New York is always a whole number of hours from UTC, so the same
+# two UTC minutes land 15 minutes before every New York half hour in winter and in summer; the job works out which mark
+# it is for (remitente.py objetivo), waits until that minute, then runs the sender. GitHub starts scheduled runs late at
+# times: the 15 minutes absorb small delays, a run that reaches its mark late posts at once and logs "LATE", and a mark or
+# a desk round already in the queue is never repeated (the queue on main is the sender's memory; the line's claim tags stop
+# a second post of the same piece). With the valve PUBLICAR_DEEDEE off the job does nothing and logs "valve off".
+# Only code-made formats with a standing row in marcas/si_permanente.json post (RULES section 2, D-674).
+# Security: the mark input reaches the sender through env, checked for format first. The n-system token is read-only and
+# is not kept in the checkout (persist-credentials: false). Secrets are named here and read only in the steps that use them.
+name: marcas
+run-name: marcas ${{ inputs.marca || 'next half hour' }}
+
+on:
+  schedule:
+    - cron: "15,45 * * * *"
+  workflow_dispatch:
+    inputs:
+      marca:
+        description: "the mark: HH:MM New York today, or an ISO UTC time (2026-12-14T14:30:00Z); empty: the next half hour"
+        type: string
+        default: ""
+
+permissions:
+  contents: write  # the queue and ledger rows on main, and the line's claim tags
+
+jobs:
+  marca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PUBLICAR_DEEDEE: ${{ vars.PUBLICAR_DEEDEE }}
+      MARCA: ${{ inputs.marca }}
+      N_SYSTEM: ${{ github.workspace }}/n-system
+      NAOS_SIN_GIT: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Valve
+        id: valvula
+        run: |
+          if [ "$(printf '%s' "$PUBLICAR_DEEDEE" | tr '[:upper:]' '[:lower:]')" = "on" ]; then
+            echo "abierta=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "valve off: PUBLICAR_DEEDEE is '${PUBLICAR_DEEDEE:-unset}'; nothing runs, nothing is written"
+            echo "abierta=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: The mark input (format only)
+        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          m = os.environ["MARCA"]
+          ok = re.fullmatch(r"(\d\d:\d\d|\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z)?", m)
+          sys.exit(0 if ok else "marca is not HH:MM or an ISO UTC time; nothing ran")
+          PY
+      - uses: actions/checkout@v7
+        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+        with:
+          ref: main
+          fetch-depth: 1
+          lfs: false
+      - name: The n-system read token
+        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+        env:
+          LECTURA: ${{ secrets.N_SYSTEM_LECTURA }}
+        run: |
+          if [ -z "$LECTURA" ]; then
+            echo "::error::The secret N_SYSTEM_LECTURA is missing. The sender cannot read the renderers or marcador.json in hardlypythonnmr/n-system, so nothing was rendered or posted. N makes a fine-grained token (n-system only, Contents: Read-only) and saves it as the cpe-engine Actions secret N_SYSTEM_LECTURA: earn/naos/motor/marcas/LEEME.md, 'The n-system read token'."
+            exit 1
+          fi
+      - name: n-system, read only (renderers, render engine, contest logs)
+        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            earn/content-production-enterprise/channels/trading-desk/renderers
+            earn/content-production-enterprise/rooms/studio/navegador
+            earn/trading-desk/regimen5/mesa/contienda
+      - name: What is due at the mark
+        id: plan
+        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+        run: |
+          python3 earn/naos/motor/marcas/remitente.py plan ${MARCA:+--objetivo "$MARCA"} | tee -a "$GITHUB_OUTPUT"
+      - name: Render tools (ffmpeg, Pillow, Chromium through Playwright)
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: |
+          for i in 1 2 3; do
+            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil >/dev/null 2>&1 && break
+            timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
+            sleep $((i * 15))
+          done
+          command -v ffprobe >/dev/null && python3 -c "import PIL" || { echo "::error::ffmpeg or Pillow could not be installed; nothing was rendered"; exit 1; }
+          npm install -g --silent playwright >/dev/null
+          playwright install --with-deps chromium >/dev/null
+      - name: The channel's Pages repo (Instagram fetches media from it)
+        if: ${{ steps.plan.outputs.hay == 'true' && vars.DD_PAGES_REPO != '' }}
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ vars.DD_PAGES_REPO }}
+          token: ${{ secrets.DD_PAGINA_TOKEN }}
+          path: sitio
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /assets/reels/ha-*
+            /assets/historias/ha-*/
+            /assets/carruseles/ha-*/
+            /assets/imagenes/ha-*/
+      - name: Git identity
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: |
+          git config --global user.name "cpe-marcas"
+          git config --global user.email "cpe-marcas@users.noreply.github.com"
+      - name: The sender (waits for the mark, then renders, checks and posts through the line)
+        id: remitente
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        env:
+          OBJETIVO: ${{ steps.plan.outputs.marca }}
+          PUBLICAR_SITIO: sitio
+          REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
+          DD_INSTAGRAM_TOKEN: ${{ secrets.DD_INSTAGRAM_TOKEN }}
+          DD_PAGINA_TOKEN: ${{ secrets.DD_PAGINA_TOKEN }}
+          DD_OAUTH_CLIENT_ID: ${{ secrets.DD_OAUTH_CLIENT_ID }}
+          DD_OAUTH_CLIENT_SECRET: ${{ secrets.DD_OAUTH_CLIENT_SECRET }}
+          DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
+          DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
+          DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
+        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --esperar --de-verdad
+      - name: Save to main (the queue, the ledgers, the claims' rows)
+        if: ${{ always() && steps.plan.outputs.hay == 'true' && steps.remitente.outcome != 'skipped' }}
+        env:
+          MARCA_NY: ${{ steps.plan.outputs.marca_ny }}
+        run: |
+          # one path at a time, never the n-system or Pages checkouts, never media (the queue entry keeps each file's sha256)
+          for f in earn/naos/cola/marcas earn/naos/medicion/publicar.csv earn/naos/motor/instagram/publicados.csv \
+            earn/naos/motor/instagram/errores*.csv earn/naos/motor/instagram/contenedores*.json earn/naos/medicion/cuota-yt-mercury.csv; do
+            git add -- "$f" 2>/dev/null || true
+          done
+          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+          git commit -q -m "marcas: Hallucinated Alpha, mark $MARCA_NY New York"
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not save to main after 4 tries; the queue entries are in this run's log"
+          exit 1
