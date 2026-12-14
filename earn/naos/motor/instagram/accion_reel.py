@@ -29,6 +29,9 @@ la cita de N) nunca pasa por el shell: viaja en archivos y en listas de argument
                                                          estado.json con el resultado (idempotente) y suma los errores de Meta
   python3 accion_reel.py fallo <slug> --dir D --log L    comenta en el issue de la pieza el error exacto de Meta (code, subcode)
                                                          con @mención a N y pone la etiqueta resp:n
+  python3 accion_reel.py archivar <slug> --sitio S [--seco]  C1: un Reel que ya salió (url_reel en publicados.csv) deja el sitio
+                                                         servido: assets/reels/<slug>.mp4 pasa a _reels-publicados/ en el checkout S
+                                                         del repo de Pages de su marca (commit y push). Nunca borra y nunca falla
 
 Historias, carruseles e imágenes sueltas (decisión de N del 19-oct, literal: "Las historias se aprueban igual que lo demas"): el tipo
 sale de los canales de pieza.json (["historia"], ["carrusel"] o ["imagen"]; lo demás es Reel) y los mismos pasos cambian así:
@@ -467,6 +470,83 @@ def pagina_despues(info, naos=None, d=None):
         if d:
             with open(os.path.join(d, "pages-pendiente.txt"), "a", encoding="utf-8") as f:
                 f.write(f"{info['slug']}: {e.code}\n")
+
+
+ARCHIVO_REELS = "_reels-publicados"  # Jekyll skips folders that start with "_": a Reel here stays in the repo, out of the served site
+
+
+def archivar(slug, sitio, cola=COLA, ruta=None, seco=False):
+    """C1 (14-dic-2026): a Reel that is out leaves the served site, so the Pages artifact stays under GitHub's 1 GB (naos-site
+    was 1.22 GB on 10-dic and its deploys outran the 15 minutes `pagina` waits). In the checkout of the piece's own Pages
+    repo it moves assets/reels/<slug>.mp4 to _reels-publicados/<slug>.mp4 (the folder of the one-off cut, naos-site 0bfbdaf),
+    commits and pushes. A move, never a delete: the same blob under a new path, and the master stays in cola/aprobar. Nothing
+    moves, and the line says why, when the approved version has no url_reel in publicados.csv, when a file in data/ links
+    the mp4 (data/invita.json does), when the repo has .nojekyll (the folder would be served), or when the checkout is not
+    the piece's site. It never fails a run (the Reel is already live): it returns one line. seco: says what it would do."""
+    try:
+        return _archivar(slug, sitio, cola, ruta, seco)
+    except SystemExit as e:  # git() stops with sys.exit
+        return f"::warning::{slug}: nothing moved ({e.code})"
+
+
+def _archivar(slug, sitio, cola, ruta, seco):
+    pieza = leer_json(os.path.join(cola, slug, "pieza.json"))
+    if not pieza or tipo_de(pieza):
+        return f"{slug}: not a Reel of the queue; nothing moved"
+    fila = registro.vigente(slug, "reel", registro.leer(ruta))
+    if not fila or not fila["url_reel"]:
+        return f"{slug}: v{(fila or {}).get('version', '?')} has no Instagram link in publicados.csv; nothing moved"
+    if not sitio or not os.path.isdir(sitio):
+        return f"{slug}: no checkout of the Pages repo; nothing moved"
+    marca = "mercury" if registro.marca_delatada(pieza, slug, registro.reglas_agente()) else registro.marca_de(pieza)
+    origen = re.sub(r"(\.git)?/*$", "", git(sitio, "remote", "get-url", "origin", check=False).stdout.strip()).lower()
+    es_naos = any(re.search(r"[/:]" + re.escape(r.lower()) + "$", origen) for r in (REPO_NAOS, REPO_NAOS_ANTES))
+    if es_naos != (marca == "naos"):
+        return f"{slug}: the checkout {sitio} is not the site of {marca}; nothing moved"
+    preparado = git(sitio, "diff", "--cached", "--quiet", check=False).returncode
+    if preparado:
+        return f"{slug}: the checkout {sitio} " + ("has staged changes" if preparado == 1 else "is not a work tree") + "; nothing moved"
+    if not seco and git(sitio, "pull", "-q", "--rebase", "origin", "main", check=False).returncode:
+        git(sitio, "rebase", "--abort", check=False)
+    rel = f"assets/reels/{slug}.mp4"
+    sha = git(sitio, "rev-parse", "-q", "--verify", f"HEAD:{rel}", check=False).stdout.strip()
+    if not sha:
+        return f"{slug}: {rel} is not in the site; nothing to move"
+    if git(sitio, "cat-file", "-e", "HEAD:.nojekyll", check=False).returncode == 0:
+        return f"{slug}: the site has .nojekyll, so {ARCHIVO_REELS}/ would still be served; nothing moved"
+    enlaces = git(sitio, "grep", "-l", "-F", "-e", rel, "HEAD", "--", "data", check=False)
+    if enlaces.returncode not in (0, 1):
+        return f"{slug}: could not read the site's data/ for links to {rel}; nothing moved"
+    if enlaces.stdout.strip():
+        return f"{slug}: the site links {rel} ({' '.join(l.split(':', 1)[-1] for l in enlaces.stdout.split())}); it stays served"
+    destino = f"{ARCHIVO_REELS}/{slug}.mp4"
+    ya = git(sitio, "rev-parse", "-q", "--verify", f"HEAD:{destino}", check=False).stdout.strip()
+    if ya and ya != sha:  # an earlier version was archived under the plain name: keep both
+        destino = f"{ARCHIVO_REELS}/{slug}-v{fila['version']}.mp4"
+        ya = git(sitio, "rev-parse", "-q", "--verify", f"HEAD:{destino}", check=False).stdout.strip()
+        if ya and ya != sha:
+            return f"{slug}: {destino} already holds another file; nothing moved"
+    if seco:
+        return f"{slug}: would move {rel} -> {destino} (v{fila['version']} is out: {fila['url_reel']})"
+    # An index edit (same blob, new path): it works in the Action's sparse checkout, where _reels-publicados/ is not checked out
+    p = _g(sitio, "update-index", "--index-info", entrada=f"0 {'0' * 40}\t{rel}\n" + ("" if ya else f"100644 {sha} 0\t{destino}\n"))
+    if p.returncode:
+        return f"::warning::{slug}: git update-index failed ({p.stderr.strip()[:200]}); nothing moved"
+    origen_wt, destino_wt = os.path.join(sitio, rel), os.path.join(sitio, destino)
+    if os.path.exists(origen_wt) and not os.path.exists(destino_wt):
+        os.makedirs(os.path.dirname(destino_wt), exist_ok=True)
+        os.replace(origen_wt, destino_wt)
+    if not os.path.exists(destino_wt):  # not checked out here (sparse): keep the tree clean so pull --rebase works
+        git(sitio, "update-index", "--skip-worktree", "--", destino)
+    git(sitio, "commit", "-q", "-m", f"reels: {slug}.mp4 to {ARCHIVO_REELS}/, out on Instagram ({fila['url_reel']}); "
+        "the served site stays under 1 GB")
+    for i in range(3):
+        if git(sitio, "push", "-q", "origin", "HEAD:main", check=False).returncode == 0:
+            return f"{slug}: moved {rel} -> {destino} and pushed"
+        if git(sitio, "pull", "-q", "--rebase", "origin", "main", check=False).returncode:
+            git(sitio, "rebase", "--abort", check=False)
+        time.sleep(5 * (i + 1))
+    return f"::warning::{slug}: moved {rel} -> {destino} and committed, but the push failed; the Reel stays served until it is pushed"
 
 
 def pagina_imagenes(info, naos=None, tope_s=900, pausa=20, sin_espera=False):
@@ -1032,6 +1112,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="orden", required=True)
     sub.add_parser("pendientes")
+    p = sub.add_parser("archivar")
+    p.add_argument("slug")
+    p.add_argument("--sitio", required=True, help="checkout del repo de Pages de la marca de la pieza (naos-site o el suyo)")
+    p.add_argument("--seco", action="store_true", help="solo dice qué movería")
     for o in ("datos", "pagina", "pagina-despues", "esperar", "short", "publicar", "cerrar", "aplicar", "fallo", "sin-ffmpeg", "necesita-ffmpeg", "reclamar"):
         p = sub.add_parser(o)
         p.add_argument("slug")
@@ -1047,6 +1131,9 @@ def main():
     a = ap.parse_args()
     if a.orden == "pendientes":
         print("\n".join(pendientes()))
+        return
+    if a.orden == "archivar":  # C1; sale 0 siempre: el Reel ya salió
+        print(archivar(slug_ok(a.slug), a.sitio, seco=a.seco))
         return
     slug = slug_ok(a.slug)
     naos = a.naos if a.naos and os.path.isdir(a.naos) else None
