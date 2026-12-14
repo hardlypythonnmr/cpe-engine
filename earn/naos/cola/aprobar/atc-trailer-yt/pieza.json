@@ -1,0 +1,40 @@
+{
+ "slug": "atc-trailer-yt",
+ "titulo": "Pilot v Allocator: Season 1 of the Agentic Trading Competition",
+ "clave": "2026-12-15|atc-trailer-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-trailer-ig).",
+ "descripcion": "Season 1 trailer. Two desks run by AI agents, Pilot and Allocator, trade the same three engines for 30 days: Rulebook, Twin Engine and Quick, with $1,000 in demo dollars each on one OKX demo account. Pilot can lean into its mix or skip trades at six set times a day; Allocator shifts its weights once a day and never adds risk. The winner earns more for every unit of risk, with the costs it actually paid.\n\nDay 1 began Monday 14 Dec at 7 PM ET, midnight in London. The close posts every night at 7:30 PM ET, and the finale is Wed 13 Jan.\n\nPick your desk: Pilot or Allocator. We read the tally on Day 30.\n\nBacktest figures on screen are simulated. Pixel art drawn in code with AI; the voices are synthetic (ElevenLabs).\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, in one burgundy ink on an arcade handheld: Pilot the hummingbird and Allocator the pangolin. It opens on Pilot's first call typed on a slip, walks through the three engines, the weights, the test ladder, the brake and the score, with captions under two synthetic voices, and ends on Pick your desk below and the demo-account line.",
+ "datos_utc": "",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [],
+ "sale_utc": "2026-12-15T02:30:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "risk parity",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "",
+  "sha256": "",
+  "version": "trailer v7.1, final",
+  "nota": "filled by atc_trailer.py stage from the Arcade fork's final file; empty until then"
+ }
+}
