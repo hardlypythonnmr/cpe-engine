@@ -9,16 +9,19 @@
 #                      this workflow, with the slot, 12 minutes before it
 #               pieza  one room piece N approved in the 10 AM batch: publicar.yml (N's approval row, the hash, the valve and
 #                      the claim, unchanged), 2 minutes before its time; YouTube as soon as it lands (the upload carries publishAt)
-#   dispatch  a slot (from disparar, or N by hand): the job renders from n-system read only, runs the number check and posts
-#             through the line when the gate holds (valve on, a standing row of si_permanente.json filas, the template N
-#             approved). Today no row covers a v2 key: every piece is held until N signs SY-3.
-# The runs that post start at the minute, so they read the valve, N's rows and the queue then. A tick outside its window is
-# refused and never back-filled; one per job, with its own concurrency group, so a duplicate waits and finds its slot in the
-# queue (a slot) or its claim taken (a piece). Results: the push's check-runs (disparar <date>-<HHMM>-<name>), the queue
-# entry and the ledger rows on main.
+#   dispatch  a slot (from disparar, or N by hand): the job renders from n-system read only and runs the number check; when
+#             the gate holds (valve on, a standing row of si_permanente.json filas, the template N approved) it stages one
+#             piece per platform, commits them to main, then dispatches publicar.yml for each, one at a time, Instagram
+#             first. Today no row covers a v2 key: every piece is held until N signs SY-3.
+# Every post goes through publicar.yml, which starts at the minute it posts: it reads the valve, N's rows and main then, and
+# checks the approval row, the hash and the claim. publicar.yml has one concurrency group, where a waiting run is replaced
+# by the next: remitente.py despachar dispatches only when the line is free and dispatches again a run replaced before it
+# started, never after its window. A tick outside its window is refused and never back-filled; one per job, with its own
+# concurrency group, so a duplicate waits and finds its slot in the queue (a slot) or its claim taken (a piece). Results:
+# the push's check-runs (disparar <date>-<HHMM>-<name>), the queue entry (linea_resultado) and the line's ledger rows.
 # Security: tick values are checked by remitente.py ticks before any job uses them and reach shell lines only through env.
-# The n-system token is read-only and is not kept in the checkouts. The renderers run with no credential in their
-# environment.
+# No job here holds a channel key: only publicar.yml does. The n-system token is read-only and is not kept in the
+# checkouts. The renderers run with no credential in their environment.
 name: marcas
 run-name: marcas ${{ inputs.marca || 'ticks pushed to main' }}
 
@@ -102,7 +105,7 @@ jobs:
     needs: leer
     if: ${{ !cancelled() && github.event_name == 'push' && needs.leer.outputs.ticks != '' && needs.leer.outputs.ticks != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 355  # 260 minutes of waiting at most (remitente.ESPERA_MAX_MIN), then the dispatch and its result
+    timeout-minutes: 355  # 220 minutes of waiting at most (remitente.ESPERA_MAX_MIN), then the dispatch and its result
     permissions:
       actions: write  # dispatch marcas.yml (a slot) or publicar.yml (a piece), and read that run
       contents: read
@@ -114,15 +117,17 @@ jobs:
       group: disparar-${{ matrix.tick.clave }}
       cancel-in-progress: false
     env:
-      TIPO: ${{ matrix.tick.tipo }}
-      MARCA_UTC: ${{ matrix.tick.marca_utc }}
-      SLUG: ${{ matrix.tick.slug }}
-      DONDE: ${{ matrix.tick.donde }}
-      CUANDO: ${{ matrix.tick.cuando }}
       DISPARO: ${{ matrix.tick.disparo_utc }}
       HASTA: ${{ matrix.tick.hasta_utc }}
-      GH_TOKEN: ${{ github.token }}
+      NAOS_SIN_GIT: "1"
+      PYTHONUNBUFFERED: "1"
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          lfs: false
+          sparse-checkout: earn/naos/motor
       - name: Wait for its minute, only until its limit
         run: |
           ahora=$(date -u +%s); desde=$(date -u -d "$DISPARO" +%s); hasta=$(date -u -d "$HASTA" +%s)
@@ -131,45 +136,11 @@ jobs:
             echo "::error::too late: its window closed $HASTA; never back-filled" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-      - name: Dispatch the run that posts (it reads the valve, N's rows and main as of now)
-        id: run
-        run: |
-          if [ "$TIPO" = "marca" ]; then
-            flujo=marcas.yml; ficha="$MARCA_UTC"; campos=(-f marca="$MARCA_UTC")
-          else
-            flujo=publicar.yml; ficha="$SLUG"
-            campos=(-f slug="$SLUG" -f canal=deedee -f donde="$DONDE" -f cuando="$CUANDO" -f modo=publicar -f seco=false)
-          fi
-          t0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          ok=""
-          for i in 1 2 3; do
-            gh workflow run "$flujo" -R "$GITHUB_REPOSITORY" --ref main "${campos[@]}" && { ok=1; break; }
-            sleep $((i * 10))
-          done
-          [ -n "$ok" ] || { echo "::error::could not dispatch $flujo for $ficha after 3 tries" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
-          id=""
-          for i in $(seq 1 20); do
-            sleep 6
-            id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$flujo" --event workflow_dispatch --limit 30 \
-                   --json databaseId,createdAt,displayTitle \
-                 | jq -r --arg f "$ficha" --arg t "$t0" '[.[] | select(.createdAt >= $t and any(.displayTitle | split(" ")[]; . == $f))]
-                                                          | sort_by(.createdAt) | .[0].databaseId // empty')
-            [ -n "$id" ] && break
-          done
-          echo "flujo=$flujo" >> "$GITHUB_OUTPUT"
-          echo "id=$id" >> "$GITHUB_OUTPUT"
-          echo "dispatched $flujo for $ficha at $t0: run ${id:-not found}" | tee -a "$GITHUB_STEP_SUMMARY"
-          [ -n "$id" ] || { echo "::error::the dispatched run did not show in 2 minutes; see the $flujo runs"; exit 1; }
-      - name: Its result (this job ends as the run it dispatched ended)
+      - name: Dispatch the run that posts and watch it (again if publicar.yml's group replaced it while it waited)
         env:
-          FLUJO: ${{ steps.run.outputs.flujo }}
-          RUN_ID: ${{ steps.run.outputs.id }}
-        run: |
-          if [ "$TIPO" = "marca" ]; then limite=4500; else limite=2700; fi
-          rc=0
-          timeout "$limite" gh run watch "$RUN_ID" -R "$GITHUB_REPOSITORY" --exit-status --interval 30 >/dev/null || rc=$?
-          echo "$FLUJO run $RUN_ID: exit $rc, $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
-          exit $rc
+          TICK: ${{ toJSON(matrix.tick) }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 earn/naos/motor/marcas/remitente.py despachar --tick "$TICK" | tee -a "$GITHUB_STEP_SUMMARY"
 
   marca:
     name: marca ${{ matrix.tick.clave }}
@@ -178,7 +149,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     permissions:
-      contents: write  # the queue and ledger rows on main, and the line's claim tags
+      contents: write  # the staged pieces, the queue and the ledger rows on main
+      actions: write   # dispatch publicar.yml for each staged piece, and read its run
     strategy:
       fail-fast: false
       matrix:
@@ -225,20 +197,6 @@ jobs:
           npm install -g --silent playwright >/dev/null
           playwright install --with-deps chromium >/dev/null
           echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
-      - name: The channel's Pages repo (Instagram fetches media from it)
-        if: ${{ steps.plan.outputs.hay == 'true' && vars.DD_PAGES_REPO != '' }}
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ vars.DD_PAGES_REPO }}
-          token: ${{ secrets.DD_PAGINA_TOKEN }}
-          path: sitio
-          fetch-depth: 1
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /data/
-            /assets/reels/ha-*
-            /assets/carruseles/ha-*/
-            /assets/imagenes/ha-*/
       - name: Git identity
         if: ${{ steps.plan.outputs.hay == 'true' }}
         run: |
@@ -286,15 +244,7 @@ jobs:
         if: ${{ steps.plan.outputs.hay == 'true' }}
         env:
           OBJETIVO: ${{ matrix.tick.marca_utc }}
-          PUBLICAR_SITIO: sitio
           REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
-          DD_INSTAGRAM_TOKEN: ${{ secrets.DD_INSTAGRAM_TOKEN }}
-          DD_PAGINA_TOKEN: ${{ secrets.DD_PAGINA_TOKEN }}
-          DD_OAUTH_CLIENT_ID: ${{ secrets.DD_OAUTH_CLIENT_ID }}
-          DD_OAUTH_CLIENT_SECRET: ${{ secrets.DD_OAUTH_CLIENT_SECRET }}
-          DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
-          DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
-          DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
         run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad
       - name: Wait 5 minutes for the contest's tick
         if: ${{ steps.r1.outputs.reintentar == 'true' }}
@@ -316,15 +266,7 @@ jobs:
         if: ${{ steps.r1.outputs.reintentar == 'true' }}
         env:
           OBJETIVO: ${{ matrix.tick.marca_utc }}
-          PUBLICAR_SITIO: sitio
           REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
-          DD_INSTAGRAM_TOKEN: ${{ secrets.DD_INSTAGRAM_TOKEN }}
-          DD_PAGINA_TOKEN: ${{ secrets.DD_PAGINA_TOKEN }}
-          DD_OAUTH_CLIENT_ID: ${{ secrets.DD_OAUTH_CLIENT_ID }}
-          DD_OAUTH_CLIENT_SECRET: ${{ secrets.DD_OAUTH_CLIENT_SECRET }}
-          DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
-          DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
-          DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
         run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad
       - name: Wait 7 minutes for the contest's tick
         if: ${{ steps.r2.outputs.reintentar == 'true' }}
@@ -346,26 +288,23 @@ jobs:
         if: ${{ steps.r2.outputs.reintentar == 'true' }}
         env:
           OBJETIVO: ${{ matrix.tick.marca_utc }}
-          PUBLICAR_SITIO: sitio
           REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
-          DD_INSTAGRAM_TOKEN: ${{ secrets.DD_INSTAGRAM_TOKEN }}
-          DD_PAGINA_TOKEN: ${{ secrets.DD_PAGINA_TOKEN }}
-          DD_OAUTH_CLIENT_ID: ${{ secrets.DD_OAUTH_CLIENT_ID }}
-          DD_OAUTH_CLIENT_SECRET: ${{ secrets.DD_OAUTH_CLIENT_SECRET }}
-          DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
-          DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
-          DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
         run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad --ultimo
-      - name: Save to main (the queue, the ledgers, the claims' rows; ticks older than 3 days are removed)
+      - name: Save to main (the staged pieces, the queue, the ledgers; ticks older than 3 days are removed)
+        id: guardar
         if: ${{ always() && steps.plan.outputs.hay == 'true' && steps.r1.outcome != 'skipped' }}
         env:
           MARCA_NY: ${{ steps.plan.outputs.marca_ny }}
+          PREFIJO: ${{ steps.plan.outputs.prefijo }}
         run: |
-          # one path at a time, never the n-system or Pages checkouts, never media (the queue entry keeps each file's sha256)
-          for f in earn/naos/cola/marcas earn/naos/medicion/publicar.csv earn/naos/motor/instagram/publicados.csv \
-            earn/naos/motor/instagram/errores*.csv earn/naos/motor/instagram/contenedores*.json earn/naos/medicion/cuota-yt-mercury.csv; do
+          # one path at a time, never the n-system checkouts; the pieces this slot staged (cola/aprobar/<prefijo>*) go in
+          # normal git like every piece of the queue (D9), so publicar.yml finds them on main
+          for f in earn/naos/cola/marcas earn/naos/medicion/publicar.csv earn/naos/motor/instagram/publicados.csv; do
             git add -- "$f" 2>/dev/null || true
           done
+          if [[ "$PREFIJO" =~ ^ha-[0-9]{8}-[0-9]{4}-$ ]]; then
+            for d in earn/naos/cola/aprobar/"$PREFIJO"*/; do if [ -d "$d" ]; then git add -- "$d"; fi; done
+          fi
           limite=$(TZ=America/New_York date -d "-3 days" +%F)
           for d in earn/naos/cola/disparos/*/; do
             [ -d "$d" ] || continue
@@ -378,5 +317,25 @@ jobs:
             git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done
-          echo "::error::could not save to main after 4 tries; the queue entries are in this run's log"
+          echo "::error::could not save to main after 4 tries; nothing was dispatched to the line"
+          exit 1
+      - name: The line, one piece at a time (publicar.yml reads the valve, N's rows and main when it posts)
+        id: linea
+        if: ${{ always() && steps.guardar.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 earn/naos/motor/marcas/remitente.py linea --objetivo "$OBJETIVO" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the line's results to the queue entries
+        if: ${{ always() && (steps.linea.outcome == 'success' || steps.linea.outcome == 'failure') }}
+        env:
+          MARCA_NY: ${{ steps.plan.outputs.marca_ny }}
+        run: |
+          git add -- earn/naos/cola/marcas
+          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+          git commit -q -m "marcas: Hallucinated Alpha, slot $MARCA_NY New York, the line's runs"
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not save the line's results to main after 4 tries; they are in this run's log"
           exit 1

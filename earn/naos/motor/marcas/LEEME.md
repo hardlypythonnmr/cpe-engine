@@ -57,7 +57,12 @@ asset, graveyard, longs) never go through this sender: N approves them in his 10
    this renderer's template version. Otherwise the piece is held (`retenido`), exit 0.
 8. **Live only**: one piece per platform in `earn/naos/cola/aprobar/<slug>/` with `"sintetico": true` (Instagram's AI
    info, YouTube's synthetic media), `aprobar.preparar`, one gate row per channel signed `permanente` naming the standing
-   row, N's words and the template, then `publicar.py --modo publicar --de-verdad`. The line checks the row again.
+   row, N's words and the template. A Reel's text opens with its Short's title (aprobar refuses a Reel without it). The
+   sender posts nothing itself: the Action commits the pieces to `main`, then `remitente.py linea` dispatches
+   `publicar.yml` for each, one at a time, Instagram first (2 minutes after staging), then the Short (publishAt 30
+   minutes after staging). `publicar.yml` starts at the minute it posts, so the valve, N's rows (withdrawn, format, in
+   force) and `main` are read then, with the hash and the claim. Each run's result goes into the queue entry
+   (`linea_resultado`).
 
 A slot reached more than 60 minutes late is refused and never back-filled. A slot already in the queue on `main` is never
 repeated.
@@ -152,35 +157,42 @@ nothing here uses `schedule`. A push to `main` starts a workflow in seconds (22:
   to commit. A second try inside the window is the same file with `--intento 2` (the changed file runs again).
 - **The push run.** `leer` checks every tick the push added or changed (`remitente.py ticks`): it sits where its time and
   name put it, it is byte for byte what the writer writes, it names a v2 slot of `marcas.json` or a valid piece, its
-  window is open, and it waits 4 h 20 min at most. A refused tick fails `leer`; the others still run. Then one
+  window is open, and it waits 3 h 40 min at most. A refused tick fails `leer`; the others still run. Then one
   `disparar` job per tick (its own concurrency group) waits for its minute and dispatches the run that posts:
   - a slot: this workflow with `marca=<slot>`, 12 minutes before the slot;
   - a piece: `publicar.yml` (`modo publicar`, `seco false`) 2 minutes before its time; YouTube as soon as the tick lands
     and no later than 20 minutes before (the upload carries publishAt; the line refuses under 15).
 
   It then watches that run and ends as it ended. The push run holds no secret and posts nothing itself.
+- **One post at a time.** `publicar.yml` has one concurrency group, `publicar`, where a waiting run is replaced by the
+  next one. `remitente.py despachar` (pieces) and `linea` (a slot's pieces) dispatch only when no run of it is queued or
+  going (60 minutes at most), and dispatch again a run that was replaced before any job started, never after its window.
+  A staged piece whose run failed can go again inside its window with a piece tick (`remitente.py pieza` with its slug and
+  time): it is an approved piece on `main`, and the line checks it as any other.
 - **The slot run** (`workflow_dispatch`, from `disparar` or from N by hand): the valve (off: it logs "valve off" and
   stops); `plan` (is the slot still due: the queue on `main` is the memory); the render tools (ffmpeg, Pillow, numpy for the
-  bed, Chromium through Playwright); the Pages repo; `esperar` until the slot; `main` again, so N's rows and the queue are
-  read as of the slot (it fails closed); the read-only n-system checkouts (`carpetas`, then the folders); `despertar
-  --objetivo <slot> --de-verdad`. Files not fresh yet: a new checkout 5 minutes later, then 7 more, and the last try
-  (`--ultimo`) refuses. The queue, the ledgers and the claims' rows are committed to `main`, and tick folders older than 3
-  days are removed in the same commit.
+  bed, Chromium through Playwright); `esperar` until the slot; `main` again, so N's rows and the queue are read as of the
+  slot (it fails closed); the read-only n-system checkouts (`carpetas`, then the folders); `despertar --objetivo <slot>
+  --de-verdad`, which stages the pieces that pass. Files not fresh yet: a new checkout 5 minutes later, then 7 more, and
+  the last try (`--ultimo`) refuses. The staged pieces, the queue and the ledgers are committed to `main` (tick folders
+  older than 3 days are removed in the same commit); then `linea` dispatches `publicar.yml` for each piece and the results
+  are committed to the queue entry. The job holds no channel key.
 - **Windows.** A slot runs from its minute to 60 minutes after it; an Instagram or Facebook piece from 2 minutes before its
-  time to 60 after (`--hasta-min`, 180 at most, the line's grace). Outside its window a tick is refused and nothing is
+  time to 60 after (`--hasta-min`, 60 at most). Outside its window a tick is refused and nothing is
   back-filled.
 - **Duplicates.** Each tick is one job with its own concurrency group, so a second copy waits; the slot's second run finds
   the slot in the queue, and the line refuses a piece whose claim is taken. The valve, N's approval row, the hash and the
   claim are the line's, unchanged.
 - **Results**, read-only: `gh api repos/hardlypythonnmr/cpe-engine/commits/<pushed sha>/check-runs` lists `leer` and
   `disparar <date>-<HHMM>-<name>` with their conclusions; each `disparar` summary names the run it dispatched. Then the
-  queue entry `earn/naos/cola/marcas/<date>/<HHMM>-<format>.json` (posted, held, skipped or refused, and why),
+  queue entry `earn/naos/cola/marcas/<date>/<HHMM>-<format>.json` (sent, held, skipped or refused, and why; each
+  `publicar.yml` run and its conclusion under `linea_resultado`),
   `earn/naos/medicion/publicar.csv` and `earn/naos/motor/instagram/publicados.csv`. A `disparar` success means the run
   ended without a refusal: a slot held by the gate is a success, and its queue entry says "retenido".
   `remitente.py faltan <date>` lists the slots whose window closed with no queue entry (exit 3).
-- **Settings it reads** (N's, never changed by the workshop): the valve `PUBLICAR_DEEDEE` (a repo variable), the secret
-  `N_SYSTEM_LECTURA` (a fine-grained token, n-system Contents read-only, kept out of the checkouts), the channel secrets
-  the line already uses, and the variables `DD_PAGES_REPO` and `DD_PAGES_BASE`.
+- **Settings it reads** (N's, never changed by the workshop): the valve `PUBLICAR_DEEDEE` (a repo variable) and the secret
+  `N_SYSTEM_LECTURA` (a fine-grained token, n-system Contents read-only, kept out of the checkouts). The channel keys and
+  the Pages repo stay with `publicar.yml`.
 - **Nothing runs before N merges**: the workflow starts only on a push to `main` under `earn/naos/cola/disparos/` or on
   N's dispatch.
 
@@ -201,16 +213,19 @@ inside its window still posts late, with its minutes late in the queue entry (`t
 
 Whoever can push to `main` can start a post attempt for a v2 slot or for a piece N approved, inside its window. That is
 the switch N chose. What still holds: a tick is data, checked against the writer's exact bytes and the slot calendar; it
-runs nothing outside a window; the valve; for a slot, a standing row of SY-3 and the template version N approved; for a
-piece, N's approval row, the hash and the claim; and nothing is ever posted twice or back-filled.
+runs nothing outside a window; for a slot, a standing row of SY-3 and the template version N approved; every post goes
+through `publicar.yml`, which reads the valve and N's rows at its minute and checks the approval row, the hash and the
+claim; and nothing is ever posted twice or back-filled.
 
 ## Known limits
 
 - **No renderer declares the contract yet** (14 Dec, 23:00Z): every first call, close and scoreboard is refused with exit
   3 until the renderer lines add `CONTRATO_1V1`; the report card is skipped until `boleta.py` lands.
-- **The valve is read 12 minutes before a slot**, when its run starts (GITHUB_TOKEN cannot read repo variables later), and
-  by `publicar.yml` when a piece is dispatched. N turning it off in those last minutes does not stop that run.
-- **A waiting `disparar` job holds a runner** until its minute (4 h 20 min at most); the repo is public, so the minutes are
+- **A slot's pieces go one after the other.** The Reel posts about 4 minutes after staging (a `publicar.yml` run); the
+  Short's upload follows and goes public 30 minutes after staging. A run of another piece already going makes them wait.
+- **The template is pinned at staging**, against `main` as of the slot; when it posts, the line re-reads N's row
+  (withdrawn, format, in force), the hash and the claim, and not the template version.
+- **A waiting `disparar` job holds a runner** until its minute (3 h 40 min at most); the repo is public, so the minutes are
   free; the account's limit on jobs at once (20 on GitHub Free) bounds how many wait together.
 - **The piece ticks come from the batch's approval rows by hand**: no command reads the approval book yet.
 - **Retries cover about 12 minutes.** A tick that commits its board later than that refuses the slot; nothing back-fills it.

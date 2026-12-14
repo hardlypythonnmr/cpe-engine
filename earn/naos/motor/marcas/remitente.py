@@ -11,8 +11,8 @@
           the ticks Claude pushes to main to run the Action (N, 14-dec-2026 ~22:55Z: the line "needs to run from claude
           not from me"; "Tonight and the season (Recommended)"): one file per mark under earn/naos/cola/disparos/
   python3 earn/naos/motor/marcas/remitente.py faltan 2026-12-20                       slots whose window closed unrun (exit 3)
-  the Action (.github/workflows/marcas.yml): on a push, ticks checks them and each waits and dispatches its run; a slot's
-  run: plan, esperar, carpetas, then despertar --objetivo ISO --de-verdad [--ultimo]
+  the Action (.github/workflows/marcas.yml): on a push, ticks checks them and despachar --tick runs each at its minute; a
+  slot's run: plan, esperar, carpetas, despertar --objetivo ISO --de-verdad [--ultimo], the commit, then linea --objetivo ISO
 
 Dry by default. Nothing reaches a platform without --de-verdad, and --de-verdad stops unless the valve is on.
 
@@ -41,10 +41,13 @@ At a slot:
      the template version N approved for it ("plantillas"), which must be this renderer's version. Otherwise no post.
      Until N signs SY-3 no row covers a v2 format, so every piece is held (si_permanente_borrador.json is never read)
   8. live only: one piece per platform in cola/aprobar/<slug>/ with "sintetico": true (N's AI info), aprobar.preparar, one
-     row signed "permanente" naming the standing row and the template, then publicar.py --modo publicar. The line checks again
+     row signed "permanente" naming the standing row and the template, staged in the checkout and never posted from here.
+     The Action commits them to main, then `linea` dispatches publicar.yml for each, one at a time, Instagram first: the
+     line reads the valve, N's rows and main at the minute it posts, and checks the row, the hash and the claim again
 
-Exit codes of despertar and dia: 0 ran (posted, held by the gate, skipped, or nothing due); 3 REFUSED (no renderer with the
-1v1 contract, stale files, the renderer refused, or a check failed); 1 an error. Nothing is posted on 3 or 1.
+Exit codes of despertar and dia: 0 ran (staged for the line, held by the gate, skipped, or nothing due); 3 REFUSED (no
+renderer with the 1v1 contract, stale files, the renderer refused, or a check failed); 1 an error. Nothing is staged on 3
+or 1. linea and despachar: 0 when every run they dispatched succeeded, else 1.
 It never reads the four-desk marcador.json, datos/full or cache_sellado, never runs n-system code in its own process,
 and never writes in n-system."""
 import argparse, ast, csv, datetime as dt, glob, hashlib, json, math, os, re, shutil, subprocess, sys, time
@@ -92,7 +95,8 @@ MINUS = "−"
 # videos.insert 1, thumbnails.set 50, videos.list 1. videos.insert also counts in its own bucket of 100 a day (cuota_yt.py).
 UNIDADES_SHORT = 53
 LIMITES = {"meta_24h": 100, "yt_inserts_dia": 100, "yt_unidades_dia": 10_000}
-MARGEN_YT = dt.timedelta(minutes=20)  # publishAt has to be 15 minutes ahead or more (publicar.MARGEN_YT)
+MARGEN_YT = dt.timedelta(minutes=30)  # a Short's publishAt, after the slot's pieces are staged: the line runs one piece at a
+# time (publicar.yml's concurrency group), Instagram first, and refuses an upload less than 15 minutes ahead (publicar.MARGEN_YT)
 CIFRA = re.compile(r"[−+-]?\$[\d,]+(?:\.\d+)?|[−+-]?\d[\d,]*\.\d+%?|[−+-]?\d+%|\b(?:Day|Week) \d+\b")
 
 
@@ -208,13 +212,14 @@ TICKS_REL = "earn/naos/cola/disparos"
 TICKS = os.path.join(REPO, TICKS_REL)
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{2,90}")
 DONDE = ("youtube", "instagram", "facebook")  # the line's platforms, in the order a list is written
-ESPERA_MAX_MIN = 260  # a GitHub-hosted job runs 6 hours at most: it waits 4 h 20 min at most, then dispatches and watches
+ESPERA_MAX_MIN = 220  # a GitHub-hosted job runs 6 hours at most: it waits 3 h 40 min at most, then dispatches and watches
+LIBRE_MAX_MIN = 60    # and waits for publicar.yml to be free 60 minutes at most (inside the piece's window)
 ANTES_MARCA_MIN = 12  # a slot's run is dispatched 12 minutes before it (tools, then the wait), and reads the valve then
 ESPERA_SLOT_MAX_MIN = 300  # esperar: a slot's run (or N's own dispatch) waits 5 hours at most, then renders within its 6
 IG_ANTES_MIN = 2      # Instagram and Facebook have no native scheduling: publicar.yml is dispatched 2 minutes before the time
 YT_ANTES_H = 24       # YouTube schedules itself (publishAt = N's approved time): the upload goes when the tick lands, a day ahead at most
 YT_LIMITE_MIN = 20    # and no later than 20 minutes before (the line refuses under 15, publicar.MARGEN_YT)
-HASTA_MAX_MIN = 180   # a piece is never dispatched more than 3 hours after its time (the line's grace, registro.GRACIA)
+HASTA_MAX_MIN = 60    # a piece is never dispatched more than an hour after its time, like a slot (no back-fill)
 INTENTOS = range(1, 10)
 CAMPOS_PIEZA = {"tipo", "canal", "slug", "donde", "cuando", "desde_utc", "hasta_utc"}
 
@@ -1107,11 +1112,14 @@ def lleva_pie(texto):
     return "link in bio" in " ".join((texto or "").split()).lower()
 
 
-def texto_para(salida, nj, caps=()):
+def texto_para(salida, nj, caps=(), titulo=""):
     """The post text of one output: the renderer's text, "Link in bio." on Instagram when it lacks it (ig.py refuses a Reel
-    or a carousel without it), then the demo line and the disclaimer."""
+    or a carousel without it), then the demo line and the disclaimer. A Reel's text opens with the Short's title when it
+    lacks it (aprobar.fallas_de: a Reel's caption carries the title of its Short)."""
     base = texto_base(nj, caps)
     partes = [base] if base else []
+    if salida == "ig_reel" and titulo and " ".join(titulo.split()).casefold() not in " ".join(base.split()).casefold():
+        partes.insert(0, titulo)
     if salida.startswith("ig_") and not lleva_pie(base):
         partes.append(PIE_IG)
     return "\n\n".join(partes + [COLA_TEXTO])
@@ -1329,11 +1337,11 @@ def slug_de(t, formato, salida):
 
 def escenificar(slug, salida, archivos, formato, texto, t, titulo, datos_utc, sintetico=True, cola=COLA):
     """One piece per platform in cola/aprobar/<slug>/ (pieza.json and its files), the way aprobar.cargar reads it. t is when
-    it goes (YouTube 20 minutes later: publishAt needs 15 ahead); datos_utc is the time of the numbers; "sintetico" carries
-    N's AI info to the line (Meta is_ai_generated, YouTube containsSyntheticMedia)."""
+    it is staged; it goes 2 minutes later on Instagram, with publishAt 30 minutes later on YouTube (sale_de); datos_utc is
+    the time of the numbers; "sintetico" carries N's AI info to the line (Meta is_ai_generated, YouTube containsSyntheticMedia)."""
     d = os.path.join(cola, slug)
     os.makedirs(d, exist_ok=True)
-    sale = t + (MARGEN_YT if salida == "yt_short" else dt.timedelta(minutes=2))
+    sale = sale_de(salida, t)
     p = {"slug": slug, "titulo": titulo, "sale_utc": iso(sale), "caption": texto, "marca": "mercury", "formato_marca": formato,
          "origen": "remitente de marcas (v2)", "descripcion": texto, "datos_utc": datos_utc, "sintetico": bool(sintetico)}
     if salida == "ig_carrusel":
@@ -1371,10 +1379,133 @@ def aprobar_permanente(slug, fila_si, cola=COLA, publicados=None, cuando=None, p
     return e, cita
 
 
-def orden_linea(slug, salida):
-    donde = "youtube" if salida.startswith("yt_") else "instagram"
-    return [sys.executable, os.path.join(MOTOR, "publicar.py"), "--slug", slug, "--canal", CANAL, "--donde", donde,
-            "--modo", "publicar", "--de-verdad"]
+def sale_de(salida, t):
+    """When a staged piece goes: Instagram 2 minutes after t; a Short's publishAt MARGEN_YT after it."""
+    return t.astimezone(UTC) + (MARGEN_YT if salida.startswith("yt_") else dt.timedelta(minutes=2))
+
+
+def donde_de_salida(salida):
+    return "youtube" if salida.startswith("yt_") else "instagram"
+
+
+def campos_linea(slug, salida, sale):
+    """The inputs of publicar.yml for one staged piece: the line itself reads the valve, N's rows and main when it runs."""
+    return [("slug", slug), ("canal", CANAL), ("donde", donde_de_salida(salida)), ("cuando", iso(sale)), ("modo", "publicar"),
+            ("seco", "false")]
+
+
+# ---------- the dispatch: a run of publicar.yml (or of marcas.yml for a slot), found, watched, and dispatched again when its
+# concurrency group replaced it while it waited ----------
+
+OCUPADA = ("queued", "in_progress", "pending", "waiting", "requested")
+DESPACHOS_MAX = 6
+
+
+def repo_gh():
+    return os.environ.get("GITHUB_REPOSITORY") or "hardlypythonnmr/cpe-engine"
+
+
+def _gh(gh, argv, timeout=120):
+    try:
+        r = gh(["gh"] + argv, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None
+    return r
+
+
+def _gh_json(gh, argv):
+    r = _gh(gh, argv)
+    if r is None or r.returncode:
+        return None
+    try:
+        return json.loads(r.stdout or "null")
+    except ValueError:
+        return None
+
+
+def despachar(flujo, campos, ficha, hasta, gh=subprocess.run, dormir=time.sleep, reloj=None, repo=None, esperar_libre=False,
+              mirar_s=2700):
+    """Dispatches flujo with campos ([(input, value)]) on main, finds the new run by ficha (a word of its title: the slug for
+    publicar.yml, the slot for marcas.yml), watches it to its end and returns {"run", "conclusion", "url", "despachos"}.
+    publicar.yml has one concurrency group for every post, where a waiting run is replaced by the next one: with
+    esperar_libre it dispatches only when no run of it is queued or going, and a run that was cancelled before any of its
+    jobs started is dispatched again, never after hasta. Nothing is dispatched after hasta."""
+    reloj = reloj or (lambda: dt.datetime.now(UTC))
+    repo = repo or repo_gh()
+    vistos, n, out = set(), 0, {"run": None, "conclusion": "", "url": "", "despachos": 0}
+    while n < DESPACHOS_MAX:
+        if esperar_libre:
+            while reloj() < hasta:
+                runs = _gh_json(gh, ["run", "list", "-R", repo, "--workflow", flujo, "--limit", "20", "--json", "status"])
+                if runs is not None and not any((x or {}).get("status") in OCUPADA for x in runs):
+                    break
+                dormir(15)
+        if reloj() >= hasta:
+            out.update(conclusion="too late", detalle=f"its window closed {iso(hasta)}; nothing is dispatched after it"
+                       + (f" (run {out['run']} was replaced while it waited)" if out.get("run") else ""))
+            return out
+        n += 1
+        t0 = reloj()
+        argv = ["workflow", "run", flujo, "-R", repo, "--ref", "main"] + [x for c, v in campos for x in ("-f", f"{c}={v}")]
+        r = _gh(gh, argv)
+        if r is None or r.returncode:
+            out.update(conclusion="not dispatched", detalle=((r.stderr if r else "timeout") or "").strip()[-300:])
+            dormir(10 * n)
+            continue
+        out["despachos"] = n
+        run = None
+        for _ in range(20):
+            dormir(6)
+            runs = _gh_json(gh, ["run", "list", "-R", repo, "--workflow", flujo, "--event", "workflow_dispatch", "--limit", "30",
+                                 "--json", "databaseId,createdAt,displayTitle"]) or []
+            nuevos = sorted((x for x in runs if x.get("databaseId") not in vistos and ficha in str(x.get("displayTitle") or "").split()
+                             and (de_iso(x.get("createdAt")) or t0) >= t0 - dt.timedelta(seconds=60)), key=lambda x: x.get("createdAt") or "")
+            if nuevos:
+                run = nuevos[0]["databaseId"]
+                break
+        if not run:
+            out.update(conclusion="not found", detalle=f"{flujo} was dispatched for {ficha} and its run did not show in 2 minutes")
+            return out
+        vistos.add(run)
+        out["run"] = run
+        _gh(gh, ["run", "watch", str(run), "-R", repo, "--exit-status", "--interval", "30"], timeout=mirar_s)
+        v = _gh_json(gh, ["run", "view", str(run), "-R", repo, "--json", "status,conclusion,url,jobs"]) or {}
+        out.update(conclusion=v.get("conclusion") or v.get("status") or "unknown", url=v.get("url") or "")
+        empezo = any((j or {}).get("steps") for j in v.get("jobs") or [])
+        if out["conclusion"] == "cancelled" and not empezo:
+            out["detalle"] = f"run {run} was replaced while it waited (the concurrency group of {flujo}); dispatched again"
+            continue
+        out.pop("detalle", None)
+        return out
+    return out
+
+
+def linea(t, cola_marcas, cfg, gh=subprocess.run, dormir=time.sleep, reloj=None, repo=None):
+    """For the Action, after the slot's commit to main: every piece the slot staged (its queue entries' "despacho") goes to
+    publicar.yml, one at a time and Instagram first, each only inside its window (the slot's tarde_max_min; a Short also 16
+    minutes before its publishAt). The result of each run goes into the queue entry. 0 when every run succeeded, else 1."""
+    t = t.astimezone(NY)
+    fin = t.astimezone(UTC) + dt.timedelta(minutes=cfg["reglas"]["tarde_max_min"])
+    rc = 0
+    for ruta in sorted(glob.glob(os.path.join(cola_marcas, t.strftime("%Y-%m-%d"), t.strftime("%H%M") + "-*.json"))):
+        e = cargar(ruta)
+        if not e.get("despacho") or e.get("linea_resultado"):
+            continue
+        res = {}
+        for d in e["despacho"]:
+            sale = de_iso(d["cuando"])
+            hasta = min(fin, sale - dt.timedelta(minutes=16)) if d["donde"] == "youtube" else fin
+            r = despachar("publicar.yml", campos_linea(d["slug"], d["salida"], sale), d["slug"], hasta, gh=gh, dormir=dormir,
+                          reloj=reloj, repo=repo, esperar_libre=True)
+            res[d["slug"]] = r
+            print(f"{d['slug']} ({d['donde']}): publicar.yml run {r.get('run') or '-'}: {r.get('conclusion')}"
+                  + (f" ({r['detalle']})" if r.get("detalle") else "") + (f" {r['url']}" if r.get("url") else ""))
+        e["linea_resultado"] = res
+        if any(r.get("conclusion") != "success" for r in res.values()):
+            e["resultado"], rc = "error", 1
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(e, f, indent=1, ensure_ascii=False)
+    return rc
 
 
 # ---------- one slot ----------
@@ -1404,6 +1535,7 @@ class Remitente:
         self.ahora = ahora or (lambda: dt.datetime.now(UTC))
         vivo = bool(a.de_verdad)
         self.cola_marcas = COLA_MARCAS if vivo else os.path.join(a.salida, "cola")
+        self.cola = COLA if vivo else os.path.join(a.salida, "aprobar")  # a dry run never stages a piece for the line
         self.libro = LIBRO if vivo else os.path.join(a.salida, "publicar-seco.csv")
         self.renders = os.path.join(a.salida, "render")
         self.hechos = hechos_de_cola(self.cola_marcas, self.ahora().astimezone(NY).date()) if vivo else set()
@@ -1471,7 +1603,7 @@ class Remitente:
         nj = cargar(r["numeros"])
         caps = captions_de(nj, os.path.join(carpeta, r["id"] + ".srt"))
         titulo = " ".join(str(nj.get("titulo") or f"Hallucinated Alpha · {fcfg['nombre']}").split())[:100]
-        textos = {s: texto_para(s, nj, caps) for s in fcfg["salidas"]}
+        textos = {s: texto_para(s, nj, caps, titulo) for s in fcfg["salidas"]}
         revisar = [(f"post text ({s})", x) for s, x in textos.items()] + [("title", titulo)]
         notas = []
         fallas = chequeo(formato, nj, t, d, revisar, vivo=self.a.de_verdad, caps=caps, notas=notas)
@@ -1507,28 +1639,32 @@ class Remitente:
         else:
             e["decision"] = "enviar" if self.a.de_verdad else "enviaria"
             e["resultado"] = e["decision"]
-            e["sale"] = list(buenas)
-            e["linea"] = {k: " ".join(orden_linea(slug_de(t, formato, k), k)[1:]) for k in buenas}
+            e["sale"] = sorted(buenas, key=lambda k: k.startswith("yt_"))  # Instagram first: the Short carries its publishAt
+            e["linea"] = {k: "publicar.yml " + " ".join(f"{c}={v}" for c, v in campos_linea(slug_de(t, formato, k), k, sale_de(k, cuando)))
+                          for k in e["sale"]}
             if self.a.de_verdad:
-                e["envios"] = self.enviar(e, t, formato, buenas, fila, textos, titulo, cuando)
+                e["envios"], e["despacho"] = self.enviar(e, t, formato, {k: buenas[k] for k in e["sale"]}, fila, textos, titulo, cuando)
                 if any(x["rc"] for x in e["envios"].values()):
                     e["resultado"] = "error"
 
     def enviar(self, e, t, formato, sal, fila, textos, titulo, cuando):
-        """Live: one piece per platform, the standing row applied, then the line. Never runs in a dry run."""
-        hechos = {}
+        """Live: one piece per platform with the standing row applied, staged in this checkout and never posted from here.
+        The Action commits the pieces to main and then dispatches publicar.yml for each, one at a time, Instagram first
+        (remitente.py linea): the line reads the valve, N's rows and main at the minute it posts. Never runs in a dry run.
+        Returns ({output: {rc, fin}}, [the pieces for the line, in order])."""
+        hechos, despacho = {}, []
         plantilla = f"{e['plantilla']['renderer']} {e['plantilla']['version']}"
         for k, x in sal.items():
             slug = slug_de(t, formato, k)
             try:
-                escenificar(slug, k, x["archivos"], formato, textos[k], cuando, titulo, e["datos"].get("hora") or iso(t),
-                            sintetico=bool(self.cfg.get("sintetico")))
-                aprobar_permanente(slug, fila, plantilla=plantilla)
-                r = self.correr(orden_linea(slug, k), capture_output=True, text=True, timeout=1800)
-                hechos[k] = {"rc": r.returncode, "fin": (r.stdout.strip().splitlines() or [""])[-1][:200]}
+                p = escenificar(slug, k, x["archivos"], formato, textos[k], cuando, titulo, e["datos"].get("hora") or iso(t),
+                                sintetico=bool(self.cfg.get("sintetico")), cola=self.cola)
+                aprobar_permanente(slug, fila, cola=self.cola, plantilla=plantilla)
+                hechos[k] = {"rc": 0, "fin": "staged; publicar.yml posts it after the commit to main"}
+                despacho.append({"slug": slug, "salida": k, "donde": donde_de_salida(k), "cuando": p["sale_utc"]})
             except SystemExit as ex:  # aprobar stops with sys.exit: record it and go on with the other platform
                 hechos[k] = {"rc": 2, "fin": f"stopped before the line: {ex}"[:200]}
-        return hechos
+        return hechos, despacho
 
     def cerrar(self, e, t, formato):
         """The queue entry and the ledger rows of one slot."""
@@ -1605,7 +1741,7 @@ def leer_objetivo(s, ahora):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("orden", choices=["marcas", "plan", "esperar", "carpetas", "plantillas", "despertar", "dia", "disparos",
-                                      "pieza", "ticks", "faltan"])
+                                      "pieza", "ticks", "faltan", "linea", "despachar"])
     ap.add_argument("fecha", nargs="?", help="New York date for dia and marcas (YYYY-MM-DD)")
     ap.add_argument("--objetivo", help="the slot: ISO UTC, or HH:MM New York today")
     ap.add_argument("--datos", default=None, help="the contest folder (read only), or a fixture's")
@@ -1625,6 +1761,7 @@ def main(argv=None):
     ap.add_argument("--intento", type=int, default=1, choices=list(INTENTOS),
                     help="disparos, pieza: 2 to 9 runs a tick again inside its window (a job that died before the queue held it)")
     ap.add_argument("--lista", help="ticks: a file with the tick paths of the push, one a line, relative to the repo")
+    ap.add_argument("--tick", help="despachar: one checked tick, as JSON (the Action's matrix item)")
     a = ap.parse_args(argv)
     a.renderers = os.path.abspath(a.renderers or renderers_por_defecto())
     a.datos = os.path.abspath(a.datos or os.path.join(n_system(), CONTIENDA_REL))
@@ -1643,6 +1780,7 @@ def main(argv=None):
         print(f"marca={iso(t) if t else ''}")
         print(f"marca_ny={t.strftime('%Y-%m-%d %H:%M') if t else ''}")
         print(f"hay={'true' if nuevos else 'false'}")
+        print(f"prefijo={'ha-' + t.strftime('%Y%m%d-%H%M') + '-' if t else ''}")  # the slugs this slot stages (slug_de)
         print(f"que={','.join(nuevos) or ('already in the queue: ' + ','.join(que) if que else 'no v2 slot')}")
         return 0
     if a.orden == "esperar":
@@ -1703,6 +1841,43 @@ def main(argv=None):
         for t, fm in perdidas:
             print(f"MISSED: {fm} at {t:%Y-%m-%d %H:%M} New York: no queue entry and its window closed; it is never back-filled")
         return 3 if perdidas else 0
+    if a.orden == "linea":  # for the Action, after the slot's commit to main: publicar.yml for each staged piece
+        t = leer_objetivo(a.objetivo, ahora) if a.objetivo else None
+        if not t:
+            print("linea needs --objetivo (the slot)")
+            return 2
+        return linea(t, COLA_MARCAS, cfg)
+    if a.orden == "despachar":  # for the Action's disparar job: one checked tick's run, dispatched and watched
+        try:
+            x = json.loads(a.tick or "")
+        except ValueError:
+            x = None
+        if not isinstance(x, dict):
+            print("despachar needs --tick (a checked tick, as JSON)")
+            return 2
+        hasta = de_iso(x.get("hasta_utc"))
+        if x.get("tipo") == "marca":
+            t = de_iso(x.get("marca_utc"))
+            if not (t and hasta and debidas(t, cfg)):
+                print("despachar: the tick names no v2 slot")
+                return 2
+            flujo, campos, ficha, libre, mirar = "marcas.yml", [("marca", iso(t))], iso(t), False, 6000
+        elif x.get("tipo") == "pieza":
+            slug, donde, cuando = str(x.get("slug") or ""), donde_de(x.get("donde")), de_iso(x.get("cuando"))
+            if not (SLUG.fullmatch(slug) and donde and donde == x.get("donde") and cuando and hasta):
+                print("despachar: the tick is not a valid piece")
+                return 2
+            flujo, ficha, libre, mirar = "publicar.yml", slug, True, 2700
+            campos = [("slug", slug), ("canal", CANAL), ("donde", donde), ("cuando", iso(cuando)), ("modo", "publicar"), ("seco", "false")]
+        else:
+            print("despachar: tipo must be marca or pieza")
+            return 2
+        if libre:  # the job's 6 hours: the wait for its minute, then a free line, then the run
+            hasta = min(hasta, ahora + dt.timedelta(minutes=LIBRE_MAX_MIN))
+        r = despachar(flujo, campos, ficha, hasta, esperar_libre=libre, mirar_s=mirar)
+        print(f"{flujo} for {ficha}: run {r.get('run') or '-'}, {r.get('conclusion')}" + (f" ({r['detalle']})" if r.get("detalle") else "")
+              + (f", {r['url']}" if r.get("url") else "") + (f", dispatched {r['despachos']} times" if r.get("despachos", 0) > 1 else ""))
+        return 0 if r.get("conclusion") == "success" else 1
     if a.orden == "carpetas":  # for the Action: the sparse checkout list (GITHUB_OUTPUT, multi-line)
         lista, malas = carpetas(cfg, a.renderers)
         for m in malas:

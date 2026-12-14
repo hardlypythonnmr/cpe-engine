@@ -271,8 +271,13 @@ class Franjas(unittest.TestCase):
         self.assertEqual(j["disparar"]["concurrency"]["group"], "disparar-${{ matrix.tick.clave }}")
         self.assertEqual(j["marca"]["concurrency"]["group"], "marcas-${{ matrix.tick.clave }}")
         self.assertEqual(j["disparar"]["permissions"], {"actions": "write", "contents": "read"})
+        self.assertEqual(j["marca"]["permissions"], {"contents": "write", "actions": "write"})
         self.assertNotIn("secrets.", yaml.safe_dump(j["disparar"]) + yaml.safe_dump(j["leer"]))  # the push path holds no key
-        self.assertGreaterEqual(j["disparar"]["timeout-minutes"], R.ESPERA_MAX_MIN + 75 + 10)
+        import re
+        self.assertEqual(set(re.findall(r"secrets\.(\w+)", texto)), {"N_SYSTEM_LECTURA"})  # no channel key: publicar.yml holds them
+        self.assertNotIn("publicar.py", yaml.safe_dump(j["marca"]))  # nothing posts from the slot's job itself
+        self.assertGreaterEqual(j["disparar"]["timeout-minutes"], R.ESPERA_MAX_MIN + max(100, R.LIBRE_MAX_MIN + 45) + 10)
+        self.assertIn("remitente.py despachar --tick", yaml.safe_dump(j["disparar"]))
         for nombre, job in j.items():  # tick values reach a shell line only through env
             for st in job["steps"]:
                 self.assertNotIn("${{ matrix", st.get("run", ""), f"{nombre}: {st.get('name')}")
@@ -281,6 +286,12 @@ class Franjas(unittest.TestCase):
         pasos = [st.get("name", "") for st in j["marca"]["steps"]]
         self.assertLess(pasos.index("Wait for the slot"), pasos.index("Main as of the slot (N's rows and the queue; fails closed)"))
         self.assertLess(pasos.index("Main as of the slot (N's rows and the queue; fails closed)"), pasos.index("The sender (try 1)"))
+        guardar = [st for st in j["marca"]["steps"] if st.get("id") == "guardar"][0]
+        linea = [st for st in j["marca"]["steps"] if st.get("id") == "linea"][0]
+        self.assertLess(pasos.index(guardar["name"]), pasos.index(linea["name"]))  # on main before the line runs
+        self.assertIn("steps.guardar.outcome == 'success'", linea["if"])
+        self.assertIn("remitente.py linea --objetivo", linea["run"])
+        self.assertIn('earn/naos/cola/aprobar/"$PREFIJO"*/', guardar["run"])
 
     def test_cada_corrida_encuentra_su_franja(self):
         f = lambda s, hechos=(): R.objetivo(utc(s), CFG, hechos)
@@ -743,7 +754,8 @@ class Dia(unittest.TestCase):
             if x["formato"] == "boleta":
                 continue
             self.assertEqual(x["decision"], "enviaria", x.get("razon"))
-            self.assertIn("--modo publicar --de-verdad", " ".join(x["linea"].values()))
+            self.assertTrue(all(v.startswith("publicar.yml slug=ha-") and v.endswith("modo=publicar seco=false") for v in x["linea"].values()))
+            self.assertTrue(x["sale"][-1].startswith("yt_"))  # Instagram first: the Short carries its own publishAt
         self.assertEqual(sorted(os.listdir(COLA_T)), self.cola_antes)
 
     def test_una_plantilla_cambiada_espera_a_n(self):
@@ -1083,6 +1095,197 @@ class Disparos(unittest.TestCase):
         self.assertIn("at most", out)
         rc, _, _ = self.correr("esperar", "--objetivo", z(ahora - dt.timedelta(minutes=5)))
         self.assertEqual(rc, 0)
+
+
+class GhFalso:
+    """A fake gh: dispatches become runs titled like publicar.yml's and marcas.yml's run-name; each run ends as planned."""
+
+    def __init__(self, finales=None, ocupada=0, falla_despacho=0):
+        self.finales = list(finales or [])  # per dispatched run: {"conclusion": ..., "jobs": [...]}
+        self.ocupada, self.falla_despacho = ocupada, falla_despacho
+        self.runs, self.despachos, self.llamadas = [], [], []
+        self.reloj = utc("2026-12-21T00:37:00")
+
+    def __call__(self, argv, **k):
+        self.llamadas.append(argv)
+        r = lambda out="", rc=0: types.SimpleNamespace(returncode=rc, stdout=out, stderr="" if rc == 0 else "HTTP 500")
+        if argv[1:3] == ["workflow", "run"]:
+            if self.falla_despacho:
+                self.falla_despacho -= 1
+                return r(rc=1)
+            campos = dict(argv[i + 1].split("=", 1) for i, x in enumerate(argv) if x == "-f")
+            self.despachos.append((argv[3], campos))
+            n = 900 + len(self.runs)
+            titulo = (f"publicar deedee publicar {campos['slug']} " if argv[3] == "publicar.yml" else f"marcas {campos['marca']}")
+            self.runs.append({"databaseId": n, "createdAt": z(self.reloj), "displayTitle": titulo, "status": "completed"})
+            return r()
+        if argv[1:3] == ["run", "list"]:
+            if "status" in argv[-1].split(",") and argv[-1] == "status":
+                if self.ocupada:
+                    self.ocupada -= 1
+                    return r(json.dumps([{"status": "in_progress"}]))
+                return r(json.dumps([{"status": "completed"}]))
+            return r(json.dumps(list(reversed(self.runs)) + [{"databaseId": 1, "createdAt": "2026-12-20T00:00:00Z",
+                                                              "displayTitle": "publicar deedee publicar ha-otra-pieza "}]))
+        if argv[1:3] == ["run", "watch"]:
+            return r()
+        if argv[1:3] == ["run", "view"]:
+            n = int(argv[3])
+            fin = self.finales[n - 900] if n - 900 < len(self.finales) else {"conclusion": "success", "jobs": [{"steps": [1]}]}
+            return r(json.dumps(dict(fin, url=f"https://github.com/o/r/actions/runs/{n}", status="completed")))
+        raise AssertionError(argv)
+
+
+class Linea(unittest.TestCase):
+    """The slot's pieces are staged and committed by the Action, never posted from the sender's job: publicar.yml posts each,
+    reading the valve, N's rows and main at its minute. One run at a time, Instagram first, again if replaced, never late."""
+
+    def setUp(self):
+        self.dormidas = []
+        self.dormir = self.dormidas.append
+
+    def test_en_vivo_se_escenifica_y_nada_sale_de_aqui(self):
+        if not FFMPEG:
+            self.skipTest("ffmpeg")
+        datos = contienda(tempfile.mkdtemp(dir=TMP))
+        rend = renderers(tempfile.mkdtemp(dir=TMP))
+        sal = tempfile.mkdtemp(dir=TMP)
+        t = Chequeo.T["cierre_1v1"]
+        escribir_plan(rend, {("cierre_1v1", t): plan_de("cierre_1v1", t, datos)})
+        cola, cola_marcas, libro = COLA_T, os.path.join(TMP, "marcas-vivo"), os.path.join(TMP, "libro-vivo.csv")  # the line's test cola
+        orig = R.COLA, R.COLA_MARCAS, R.LIBRO
+        R.COLA, R.COLA_MARCAS, R.LIBRO = cola, cola_marcas, libro
+        corridas = []
+
+        def correr(argv, **k):
+            corridas.append(list(argv))
+            return subprocess.run(argv, **k)
+        try:
+            a = types.SimpleNamespace(datos=datos, renderers=rend, salida=sal, suponer_valvula=None, de_verdad=True)
+            rem = R.Remitente(a, CFG, si_firmado(rend), {"PUBLICAR_DEEDEE": "on"}, correr=correr, ahora=lambda: t.astimezone(UTC))
+            e = rem.despertar(t, ultimo=True)[0]
+        finally:
+            R.COLA, R.COLA_MARCAS, R.LIBRO = orig
+        self.assertEqual((e["decision"], e["resultado"]), ("enviar", "enviar"), e.get("razon") or e.get("envios"))
+        self.assertFalse([x for x in corridas if any("publicar" in str(p) for p in x)])  # the line never runs from here
+        self.assertEqual([(d["salida"], d["donde"]) for d in e["despacho"]], [("ig_reel", "instagram"), ("yt_short", "youtube")])
+        self.assertEqual([d["cuando"] for d in e["despacho"]], [z(t + dt.timedelta(minutes=2)), z(t + R.MARGEN_YT)])
+        for d in e["despacho"]:
+            self.assertTrue(R.cargar(os.path.join(cola, d["slug"], "pieza.json"))["sintetico"])
+            self.assertEqual(R.cargar(os.path.join(cola, d["slug"], "estado.json"))["aprobacion"], "permanente")
+            self.assertTrue(os.path.isfile(os.path.join(cola, d["slug"], "video.mp4")))
+        filas = [f for f in registro.leer() if f["slug"] in {d["slug"] for d in e["despacho"]}]
+        self.assertEqual(sorted(f["canal"] for f in filas), ["reel", "short"])
+        self.assertTrue(all(f["via"] == "permanente" and f["cita"].startswith("permanente SY-T:") for f in filas))
+        guardada = R.cargar(os.path.join(cola_marcas, "2026-12-20", "1930-cierre_1v1.json"))
+        self.assertEqual(guardada["despacho"], e["despacho"])
+        reel = R.cargar(os.path.join(cola, e["despacho"][0]["slug"], "pieza.json"))
+        self.assertTrue(reel["caption"].startswith(reel["titulo"]))  # aprobar: a Reel's caption carries its Short's title
+        orig_a, orig_si = registro.ahora, registro.SI_PERMANENTE  # what publicar.yml will check on main at its minute
+        registro.ahora, registro.SI_PERMANENTE = (lambda: t.astimezone(UTC) + dt.timedelta(minutes=2)), rem.si["_ruta"]
+        try:
+            for d, canal in zip(e["despacho"], ("reel", "short")):
+                est = R.cargar(os.path.join(cola, d["slug"], "estado.json"))
+                ok, r = registro.verificar(d["slug"], canal, est["hashes"][canal], cuando=t.astimezone(UTC) + dt.timedelta(minutes=2))
+                self.assertTrue(ok, r)
+                self.assertIsNone(publicar.compuerta_real(d["slug"], canal, cola)[0])
+            si = json.loads(json.dumps({k: v for k, v in rem.si.items() if k != "_ruta"}))
+            si["filas"][0]["retirada"] = "test: N withdrew it after the staging"
+            escribir(rem.si["_ruta"], si)
+            ok, r = registro.verificar(e["despacho"][0]["slug"], "reel", R.cargar(os.path.join(cola, e["despacho"][0]["slug"],
+                                       "estado.json"))["hashes"]["reel"], cuando=t.astimezone(UTC) + dt.timedelta(minutes=2))
+            self.assertFalse(ok)  # the line reads N's rows when it runs: a row withdrawn after the staging stops the post
+        finally:
+            registro.ahora, registro.SI_PERMANENTE = orig_a, orig_si
+
+    def entrada(self, despacho, t=None):
+        t = t or ny("2026-12-20T19:30")
+        cola_marcas = tempfile.mkdtemp(dir=TMP)
+        ruta = os.path.join(cola_marcas, "2026-12-20", "1930-cierre_1v1.json")
+        escribir(ruta, {"formato": "cierre_1v1", "decision": "enviar", "resultado": "enviar", "despacho": despacho})
+        return t, cola_marcas, ruta
+
+    def despacho(self, t, yt_min=30):
+        return [{"slug": "ha-20261220-1930-cierre-1v1-ig-reel", "salida": "ig_reel", "donde": "instagram", "cuando": z(t + dt.timedelta(minutes=8))},
+                {"slug": "ha-20261220-1930-cierre-1v1-yt-short", "salida": "yt_short", "donde": "youtube", "cuando": z(t + dt.timedelta(minutes=6 + yt_min))}]
+
+    def test_la_linea_de_a_una_e_instagram_primero(self):
+        t = ny("2026-12-20T19:30")
+        _, cola_marcas, ruta = self.entrada(self.despacho(t), t)
+        gh = GhFalso()
+        rc = R.linea(t, cola_marcas, CFG, gh=gh, dormir=self.dormir, reloj=lambda: gh.reloj, repo="o/r")
+        self.assertEqual(rc, 0)
+        self.assertEqual([c["slug"] for _, c in gh.despachos], ["ha-20261220-1930-cierre-1v1-ig-reel", "ha-20261220-1930-cierre-1v1-yt-short"])
+        ig = gh.despachos[0][1]
+        self.assertEqual((gh.despachos[0][0], ig["canal"], ig["donde"], ig["modo"], ig["seco"], ig["cuando"]),
+                         ("publicar.yml", "deedee", "instagram", "publicar", "false", z(t + dt.timedelta(minutes=8))))
+        self.assertEqual(gh.despachos[1][1]["donde"], "youtube")
+        e = R.cargar(ruta)
+        self.assertEqual({k: v["conclusion"] for k, v in e["linea_resultado"].items()},
+                         {"ha-20261220-1930-cierre-1v1-ig-reel": "success", "ha-20261220-1930-cierre-1v1-yt-short": "success"})
+        self.assertEqual(e["resultado"], "enviar")
+        self.assertEqual(R.linea(t, cola_marcas, CFG, gh=gh, dormir=self.dormir, reloj=lambda: gh.reloj, repo="o/r"), 0)
+        self.assertEqual(len(gh.despachos), 2)  # a second call dispatches nothing again
+
+    def test_un_run_reemplazado_se_despacha_otra_vez(self):
+        gh = GhFalso(finales=[{"conclusion": "cancelled", "jobs": []}])
+        r = R.despachar("publicar.yml", [("slug", "ha-x")], "ha-x", utc("2026-12-21T01:30:00"), gh=gh, dormir=self.dormir,
+                        reloj=lambda: gh.reloj, repo="o/r", esperar_libre=True)
+        self.assertEqual((r["conclusion"], r["run"], r["despachos"]), ("success", 901, 2))
+        gh = GhFalso(finales=[{"conclusion": "cancelled", "jobs": [{"steps": [{"name": "Inputs"}]}]}])  # cancelled by hand once it ran
+        r = R.despachar("publicar.yml", [("slug", "ha-x")], "ha-x", utc("2026-12-21T01:30:00"), gh=gh, dormir=self.dormir,
+                        reloj=lambda: gh.reloj, repo="o/r", esperar_libre=True)
+        self.assertEqual((r["conclusion"], r["despachos"]), ("cancelled", 1))
+
+    def test_espera_que_la_linea_este_libre(self):
+        gh = GhFalso(ocupada=2)
+        r = R.despachar("publicar.yml", [("slug", "ha-x")], "ha-x", utc("2026-12-21T01:30:00"), gh=gh, dormir=self.dormir,
+                        reloj=lambda: gh.reloj, repo="o/r", esperar_libre=True)
+        self.assertEqual(r["conclusion"], "success")
+        self.assertEqual(self.dormidas[:2], [15, 15])
+        primero = [i for i, x in enumerate(gh.llamadas) if x[1:3] == ["workflow", "run"]][0]
+        self.assertEqual(sum(1 for x in gh.llamadas[:primero] if x[-1] == "status"), 3)
+
+    def test_nada_despues_de_su_ventana(self):
+        gh = GhFalso()
+        r = R.despachar("publicar.yml", [("slug", "ha-x")], "ha-x", utc("2026-12-21T00:30:00"), gh=gh, dormir=self.dormir,
+                        reloj=lambda: gh.reloj, repo="o/r", esperar_libre=True)
+        self.assertEqual((r["conclusion"], gh.despachos), ("too late", []))
+        t = ny("2026-12-20T19:30")
+        _, cola_marcas, ruta = self.entrada(self.despacho(t, yt_min=15), t)  # the Short's publishAt 21 minutes out: too near
+        gh = GhFalso()
+        self.assertEqual(R.linea(t, cola_marcas, CFG, gh=gh, dormir=self.dormir, reloj=lambda: gh.reloj, repo="o/r"), 1)
+        self.assertEqual([c["donde"] for _, c in gh.despachos], ["instagram"])
+        e = R.cargar(ruta)
+        self.assertEqual((e["resultado"], e["linea_resultado"]["ha-20261220-1930-cierre-1v1-yt-short"]["conclusion"]), ("error", "too late"))
+
+    def test_un_despacho_que_falla_se_intenta_otra_vez(self):
+        gh = GhFalso(falla_despacho=2)
+        r = R.despachar("marcas.yml", [("marca", "2026-12-21T00:30:00Z")], "2026-12-21T00:30:00Z", utc("2026-12-21T01:30:00"),
+                        gh=gh, dormir=self.dormir, reloj=lambda: gh.reloj, repo="o/r")
+        self.assertEqual((r["conclusion"], r["run"]), ("success", 900))
+        self.assertEqual(gh.despachos, [("marcas.yml", {"marca": "2026-12-21T00:30:00Z"})])
+
+    def test_la_orden_despachar_del_action(self):
+        vistos = []
+        orig = R.despachar
+        R.despachar = lambda *a, **k: (vistos.append((a, k)), {"conclusion": "success", "run": 7, "url": "u", "despachos": 1})[1]
+        try:
+            marca = {"tipo": "marca", "formato": "cierre_1v1", "marca_utc": "2026-12-21T00:30:00Z", "hasta_utc": "2026-12-21T01:30:00Z"}
+            self.assertEqual(R.main(["despachar", "--tick", json.dumps(marca)]), 0)
+            pieza = {"tipo": "pieza", "slug": "ha-cold-open", "donde": "instagram,facebook", "cuando": "2099-01-01T17:00:00Z",
+                     "hasta_utc": "2099-01-01T18:00:00Z"}
+            self.assertEqual(R.main(["despachar", "--tick", json.dumps(pieza)]), 0)
+            self.assertEqual(R.main(["despachar", "--tick", json.dumps(dict(pieza, slug="../x"))]), 2)
+            self.assertEqual(R.main(["despachar", "--tick", json.dumps(dict(marca, marca_utc="2026-12-21T00:31:00Z"))]), 2)
+        finally:
+            R.despachar = orig
+        (a1, k1), (a2, k2) = vistos
+        self.assertEqual((a1[0], a1[1], a1[2], k1["esperar_libre"]), ("marcas.yml", [("marca", "2026-12-21T00:30:00Z")], "2026-12-21T00:30:00Z", False))
+        self.assertEqual((a2[0], a2[2], k2["esperar_libre"]), ("publicar.yml", "ha-cold-open", True))
+        self.assertEqual(dict(a2[1]), {"slug": "ha-cold-open", "canal": "deedee", "donde": "instagram,facebook",
+                                       "cuando": "2099-01-01T17:00:00Z", "modo": "publicar", "seco": "false"})
+        self.assertLessEqual(a2[3], dt.datetime.now(UTC) + dt.timedelta(minutes=R.LIBRE_MAX_MIN))  # within the job's hours
 
 
 if __name__ == "__main__":
