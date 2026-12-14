@@ -14,10 +14,11 @@ v2 (commit 37db05d3) and v2.1 (commit 4e914867), sections 4.1 and 4.3.
 | The sender | `remitente.py` |
 | Its tests (no network, no n-system) | `prueba_remitente.py` |
 | The Action | `.github/workflows/marcas.yml` |
+| The ticks Claude pushes to run it | `earn/naos/cola/disparos/<New York date>/` |
 
 ## The slots
 
-New York time, which is EST (UTC-5) the whole season, so the crons are fixed UTC.
+New York time, which is EST (UTC-5) the whole season, so every slot is a fixed UTC time.
 
 | New York | UTC | Format key | Piece | Outputs | Renderer |
 |---|---|---|---|---|---|
@@ -29,7 +30,8 @@ New York time, which is EST (UTC-5) the whole season, so the crons are fixed UTC
 On Tue 15 and Wed 16 the first call and the close go on N's word in his conversation and the 10 AM batch (plan 4.1); the
 sender, once merged, renders and checks them and holds them, since no standing row covers a v2 key yet. Day 30's close
 (13 Jan) is the final board (`final.py`) and has no key here yet. Room pieces (trailer, cold open, explainer, School,
-asset, graveyard, longs) never go through this sender: they go in N's 10 AM batch.
+asset, graveyard, longs) never go through this sender: N approves them in his 10 AM batch, and at their time a piece tick
+(below) dispatches the line, which checks his approval row as it always does.
 
 ## What it does at a slot
 
@@ -125,35 +127,94 @@ outside the contest) has a new version and is held until N approves one new inst
     python3 earn/naos/motor/marcas/remitente.py dia 2026-12-20 --salida /tmp/x --datos <contienda> --renderers <dir> \
             --suponer-valvula on                                              # a whole day, dry: renders, checks, holds
     python3 earn/naos/motor/marcas/remitente.py despertar --objetivo 2026-12-20T00:30:00Z --salida /tmp/x
+    python3 earn/naos/motor/marcas/remitente.py disparos 2026-12-20 --desde 19:30 --raiz <checkout>   # the ticks of slots
+    python3 earn/naos/motor/marcas/remitente.py pieza --slug <slug> --donde instagram,facebook --cuando 2026-12-15T17:00:00Z \
+            --raiz <checkout>                                                 # the tick of an approved piece
+    python3 earn/naos/motor/marcas/remitente.py faltan 2026-12-20                # slots whose window closed with no queue entry
     python3 earn/naos/motor/marcas/prueba_remitente.py                         # the tests
 
 Exit codes: 0 ran (held, skipped, sent, or nothing due), 3 refused, 1 an error. A dry run never stages a piece for the
 line and never writes in n-system or in `earn/naos/cola`.
 
-## How it runs: the Action `marcas.yml`
+## How it runs: ticks Claude pushes to `main`
 
-- **When.** Four crons, each 15 minutes before its slot: `15 13 * * *` (first call), `15 0 * * *` (the close), `45 0 * * 1`
-  (scoreboard), `15 1 * * 1` (report card). `workflow_dispatch` takes a `marca` (HH:MM New York today, or ISO UTC). One
-  concurrency group, `marcas`, never cancelled in progress. The 11 Dec schedule (19 marks, four desks) is gone.
-- **Steps.** The valve (off: the job logs "valve off" and stops); `remitente.py plan` finds the slot (the oldest not in the
-  queue from 60 minutes ago to 20 minutes ahead); the render tools (ffmpeg, node, Playwright with Chromium, Pillow,
-  numpy for the bed); the Pages repo; `esperar` until the slot; a read-only n-system checkout of the renderers to read the contracts
-  (`carpetas`); a sparse checkout of those folders; then `despertar --objetivo <slot> --de-verdad`. Files not fresh yet:
-  a new checkout 5 minutes later, then 7 more, and the last try (`--ultimo`) refuses. The queue, the ledger and the claim
-  rows are committed to `main`.
+N, 14 Dec ~22:55Z: the line "needs to run from claude not from me"; then "Tonight and the season (Recommended)". The
+session's proxy refuses the Actions dispatch API, and timed crons ran 26 to 142 minutes late since 8 Dec (median 77), so
+nothing here uses `schedule`. A push to `main` starts a workflow in seconds (22:58Z, the one-off of 9da150ca5).
+
+- **The tick.** One small JSON file per mark under `earn/naos/cola/disparos/<New York date>/` (data: a tick runs no code):
+  - a slot, `<HHMM>-<format>.json`: `remitente.py disparos <date> [--desde HH:MM] [--hasta HH:MM] --raiz <checkout>`;
+  - a room piece N approved, `<HHMM>-<slug>-<platforms>.json`: `remitente.py pieza --slug <slug> --donde <platforms>
+    --cuando <the time N approved for that platform> --raiz <checkout>`; platforms are `youtube`, `instagram`, `facebook`
+    or `instagram,facebook` (one run of the line, Facebook after Instagram).
+
+  The bytes are fixed by the mark (sorted keys, no clock, no author), so a second pusher writing the same tick has nothing
+  to commit. A second try inside the window is the same file with `--intento 2` (the changed file runs again).
+- **The push run.** `leer` checks every tick the push added or changed (`remitente.py ticks`): it sits where its time and
+  name put it, it is byte for byte what the writer writes, it names a v2 slot of `marcas.json` or a valid piece, its
+  window is open, and it waits 4 h 20 min at most. A refused tick fails `leer`; the others still run. Then one
+  `disparar` job per tick (its own concurrency group) waits for its minute and dispatches the run that posts:
+  - a slot: this workflow with `marca=<slot>`, 12 minutes before the slot;
+  - a piece: `publicar.yml` (`modo publicar`, `seco false`) 2 minutes before its time; YouTube as soon as the tick lands
+    and no later than 20 minutes before (the upload carries publishAt; the line refuses under 15).
+
+  It then watches that run and ends as it ended. The push run holds no secret and posts nothing itself.
+- **The slot run** (`workflow_dispatch`, from `disparar` or from N by hand): the valve (off: it logs "valve off" and
+  stops); `plan` (is the slot still due: the queue on `main` is the memory); the render tools (ffmpeg, Pillow, numpy for the
+  bed, Chromium through Playwright); the Pages repo; `esperar` until the slot; `main` again, so N's rows and the queue are
+  read as of the slot (it fails closed); the read-only n-system checkouts (`carpetas`, then the folders); `despertar
+  --objetivo <slot> --de-verdad`. Files not fresh yet: a new checkout 5 minutes later, then 7 more, and the last try
+  (`--ultimo`) refuses. The queue, the ledgers and the claims' rows are committed to `main`, and tick folders older than 3
+  days are removed in the same commit.
+- **Windows.** A slot runs from its minute to 60 minutes after it; an Instagram or Facebook piece from 2 minutes before its
+  time to 60 after (`--hasta-min`, 180 at most, the line's grace). Outside its window a tick is refused and nothing is
+  back-filled.
+- **Duplicates.** Each tick is one job with its own concurrency group, so a second copy waits; the slot's second run finds
+  the slot in the queue, and the line refuses a piece whose claim is taken. The valve, N's approval row, the hash and the
+  claim are the line's, unchanged.
+- **Results**, read-only: `gh api repos/hardlypythonnmr/cpe-engine/commits/<pushed sha>/check-runs` lists `leer` and
+  `disparar <date>-<HHMM>-<name>` with their conclusions; each `disparar` summary names the run it dispatched. Then the
+  queue entry `earn/naos/cola/marcas/<date>/<HHMM>-<format>.json` (posted, held, skipped or refused, and why),
+  `earn/naos/medicion/publicar.csv` and `earn/naos/motor/instagram/publicados.csv`. A `disparar` success means the run
+  ended without a refusal: a slot held by the gate is a success, and its queue entry says "retenido".
+  `remitente.py faltan <date>` lists the slots whose window closed with no queue entry (exit 3).
 - **Settings it reads** (N's, never changed by the workshop): the valve `PUBLICAR_DEEDEE` (a repo variable), the secret
   `N_SYSTEM_LECTURA` (a fine-grained token, n-system Contents read-only, kept out of the checkouts), the channel secrets
   the line already uses, and the variables `DD_PAGES_REPO` and `DD_PAGES_BASE`.
-- **Scheduled runs start only from `main`**, so nothing fires before N merges.
+- **Nothing runs before N merges**: the workflow starts only on a push to `main` under `earn/naos/cola/disparos/` or on
+  N's dispatch.
+
+### Who pushes (proposal; the main desk sets it up on N's word)
+
+| Mark, New York | What is pushed | Pushed by | Backup |
+|---|---|---|---|
+| 08:30 first call | `disparos <date> --desde 08:30 --hasta 08:30` | a Claude scheduled task of the main desk, 07:50 | the same task, 08:10 |
+| 12 PM, 2 PM, 4 PM room pieces | `pieza` for each post N approved for that time (YouTube may go right after the batch) | the task, 40 minutes before each | 20 minutes before |
+| 19:30 close (Sunday: with 20:00 and 20:30) | `disparos <date> --desde 19:30` | the task, 18:50 | 19:10 |
+
+Each run of the task pulls `main`, writes the ticks, commits and pushes (fetch and merge on a refusal, never force),
+then reads the push's check-runs. A backup run finds the same bytes already on `main` and pushes nothing. If both runs
+miss, the window closes and nothing posts; the next run reports it (`faltan`) and the desk tells N. A tick pushed late
+inside its window still posts late, with its minutes late in the queue entry (`tarde_min`).
+
+### The risk N accepted
+
+Whoever can push to `main` can start a post attempt for a v2 slot or for a piece N approved, inside its window. That is
+the switch N chose. What still holds: a tick is data, checked against the writer's exact bytes and the slot calendar; it
+runs nothing outside a window; the valve; for a slot, a standing row of SY-3 and the template version N approved; for a
+piece, N's approval row, the hash and the claim; and nothing is ever posted twice or back-filled.
 
 ## Known limits
 
 - **No renderer declares the contract yet** (14 Dec, 23:00Z): every first call, close and scoreboard is refused with exit
   3 until the renderer lines add `CONTRATO_1V1`; the report card is skipped until `boleta.py` lands.
+- **The valve is read 12 minutes before a slot**, when its run starts (GITHUB_TOKEN cannot read repo variables later), and
+  by `publicar.yml` when a piece is dispatched. N turning it off in those last minutes does not stop that run.
+- **A waiting `disparar` job holds a runner** until its minute (4 h 20 min at most); the repo is public, so the minutes are
+  free; the account's limit on jobs at once (20 on GitHub Free) bounds how many wait together.
+- **The piece ticks come from the batch's approval rows by hand**: no command reads the approval book yet.
 - **Retries cover about 12 minutes.** A tick that commits its board later than that refuses the slot; nothing back-fills it.
 - **Figures on the renderer's source only** (rules constants, the calendar) are listed, not re-derived.
 - **"Link in bio."** is added to an Instagram text that lacks it, because ig.py refuses a Reel or a carousel without it.
 - **A carousel with one image** goes as an Instagram image.
-- **Sunday's runs share one concurrency group**: if the close's run were still going at 01:15Z, the report card's run
-  would replace the waiting scoreboard run and take the scoreboard slot first.
 - **Day 30's final board** (`final.py`) has no key.

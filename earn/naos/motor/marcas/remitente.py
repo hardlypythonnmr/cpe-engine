@@ -6,7 +6,13 @@
           [--suponer-valvula on]                                                    every slot of one New York date, dry
   python3 earn/naos/motor/marcas/remitente.py despertar --objetivo ISO --salida DIR  one slot, dry
   python3 earn/naos/motor/marcas/remitente.py plantillas [--renderers DIR]           each format's renderer and template version
-  the Action (.github/workflows/marcas.yml): plan, esperar, carpetas, then despertar --objetivo ISO --de-verdad [--ultimo]
+  python3 earn/naos/motor/marcas/remitente.py disparos 2026-12-20 [--desde HH:MM] [--hasta HH:MM] [--intento N] --raiz DIR
+  python3 earn/naos/motor/marcas/remitente.py pieza --slug S --donde instagram,facebook --cuando ISO [--hasta-min M] --raiz DIR
+          the ticks Claude pushes to main to run the Action (N, 14-dec-2026 ~22:55Z: the line "needs to run from claude
+          not from me"; "Tonight and the season (Recommended)"): one file per mark under earn/naos/cola/disparos/
+  python3 earn/naos/motor/marcas/remitente.py faltan 2026-12-20                       slots whose window closed unrun (exit 3)
+  the Action (.github/workflows/marcas.yml): on a push, ticks checks them and each waits and dispatches its run; a slot's
+  run: plan, esperar, carpetas, then despertar --objetivo ISO --de-verdad [--ultimo]
 
 Dry by default. Nothing reaches a platform without --de-verdad, and --de-verdad stops unless the valve is on.
 
@@ -170,7 +176,7 @@ def clave(t, formato):
 
 def objetivo(ahora, cfg, hechos=()):
     """The slot a run is for: the oldest slot from tarde_max_min before now to adelanto_min after now that the queue does
-    not hold yet (the cron fires 15 minutes ahead; a late start still finds its slot). None when there is none."""
+    not hold yet (a run may start up to adelanto_min ahead; a late start still finds its slot). None when there is none."""
     r = cfg["reglas"]
     for t, f in marcas_entre(ahora - dt.timedelta(minutes=r["tarde_max_min"]), ahora + dt.timedelta(minutes=r["adelanto_min"]), cfg):
         if clave(t, f) not in hechos:
@@ -192,6 +198,143 @@ def hechos_de_cola(cola_marcas, hoy):
             n = os.path.basename(ruta)[:-5].split("-", 1)
             if len(n) == 2:
                 out.add((d.isoformat(), n[0], n[1]))
+    return out
+
+
+# ---------- the push trigger: one tick file per mark (N, 14-dec-2026 ~22:55Z: the line "needs to run from claude not
+# from me"; then "Tonight and the season (Recommended)") ----------
+
+TICKS_REL = "earn/naos/cola/disparos"
+TICKS = os.path.join(REPO, TICKS_REL)
+SLUG = re.compile(r"[a-z0-9][a-z0-9-]{2,90}")
+DONDE = ("youtube", "instagram", "facebook")  # the line's platforms, in the order a list is written
+ESPERA_MAX_MIN = 260  # a GitHub-hosted job runs 6 hours at most: it waits 4 h 20 min at most, then dispatches and watches
+ANTES_MARCA_MIN = 12  # a slot's run is dispatched 12 minutes before it (tools, then the wait), and reads the valve then
+ESPERA_SLOT_MAX_MIN = 300  # esperar: a slot's run (or N's own dispatch) waits 5 hours at most, then renders within its 6
+IG_ANTES_MIN = 2      # Instagram and Facebook have no native scheduling: publicar.yml is dispatched 2 minutes before the time
+YT_ANTES_H = 24       # YouTube schedules itself (publishAt = N's approved time): the upload goes when the tick lands, a day ahead at most
+YT_LIMITE_MIN = 20    # and no later than 20 minutes before (the line refuses under 15, publicar.MARGEN_YT)
+HASTA_MAX_MIN = 180   # a piece is never dispatched more than 3 hours after its time (the line's grace, registro.GRACIA)
+INTENTOS = range(1, 10)
+CAMPOS_PIEZA = {"tipo", "canal", "slug", "donde", "cuando", "desde_utc", "hasta_utc"}
+
+
+def donde_de(s):
+    """The line's platform list, written one way: 'youtube', 'instagram', 'facebook' or 'instagram,facebook' (Facebook posts
+    after Instagram in the same run). YouTube goes alone: it schedules itself. None for anything else."""
+    p = [x.strip() for x in str(s or "").split(",") if x.strip()]
+    if not p or len(set(p)) != len(p) or any(x not in DONDE for x in p) or ("youtube" in p and len(p) > 1):
+        return None
+    return ",".join(sorted(p, key=DONDE.index))
+
+
+def ruta_tick(t, nombre, raiz=None):
+    """earn/naos/cola/disparos/<New York date>/<HHMM>-<name>.json: the format for a slot, <slug>-<platforms> for a piece."""
+    t = t.astimezone(NY)
+    return os.path.join(raiz or TICKS, t.strftime("%Y-%m-%d"), f"{t.strftime('%H%M')}-{nombre}.json")
+
+
+def nombre_pieza(slug, donde):
+    return f"{slug}-{donde.replace(',', '-')}"
+
+
+def _intento(tick, intento):
+    if intento != 1:  # a second try is the same file with "intento": 2 (a modified file runs again); a first try has no key
+        tick["intento"] = intento
+    return tick
+
+
+def tick_marca(t, formato, cfg, intento=1):
+    """The tick of one sender slot: from the slot to tarde_max_min after it."""
+    t = t.astimezone(UTC)
+    return _intento({"tipo": "marca", "formato": formato, "marca_utc": iso(t), "desde_utc": iso(t),
+                     "hasta_utc": iso(t + dt.timedelta(minutes=cfg["reglas"]["tarde_max_min"]))}, intento)
+
+
+def tick_pieza(slug, donde, cuando, hasta_min=60, intento=1):
+    """The tick of one room piece N approved in the batch (its approval row and hash are the line's). Instagram, Facebook:
+    publicar.yml is dispatched 2 minutes before cuando and never more than hasta_min after it. YouTube: dispatched when the
+    tick lands (a day ahead at most) and no later than 20 minutes before cuando, since the upload carries publishAt."""
+    cuando = cuando.astimezone(UTC)
+    if donde == "youtube":
+        desde, hasta = cuando - dt.timedelta(hours=YT_ANTES_H), cuando - dt.timedelta(minutes=YT_LIMITE_MIN)
+    else:
+        desde, hasta = cuando - dt.timedelta(minutes=IG_ANTES_MIN), cuando + dt.timedelta(minutes=hasta_min)
+    return _intento({"tipo": "pieza", "canal": CANAL, "slug": slug, "donde": donde, "cuando": iso(cuando),
+                     "desde_utc": iso(desde), "hasta_utc": iso(hasta)}, intento)
+
+
+def escribir_tick(ruta, tick):
+    """Deterministic bytes (sorted keys, no clock, no author): a second pusher writing the same tick has nothing to commit,
+    so nothing runs twice."""
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(json.dumps(tick, sort_keys=True, indent=1, ensure_ascii=True) + "\n")
+    return ruta
+
+
+def leer_tick(ruta, cfg, ahora, raiz_repo=REPO):
+    """(the Action's matrix item, '') or (None, why). Refused: a tick that is not where its time and name put it, names no
+    v2 slot or no piece, is not byte for byte what the writer writes, or whose window is past or more than 5.5 hours ahead."""
+    raiz_ticks = os.path.join(raiz_repo, TICKS_REL)
+    rel = os.path.relpath(os.path.abspath(ruta), raiz_repo).replace(os.sep, "/")
+    if not rel.startswith(TICKS_REL + "/") or ".." in rel.split("/"):
+        return None, f"{rel}: not under {TICKS_REL}"
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            crudo = fh.read()
+        x = json.loads(crudo)
+    except (OSError, ValueError) as e:
+        return None, f"{rel}: unreadable ({type(e).__name__})"
+    if not isinstance(x, dict):
+        return None, f"{rel}: not a JSON object"
+    intento = x.get("intento", 1)
+    if isinstance(intento, bool) or not isinstance(intento, int) or intento not in INTENTOS:
+        return None, f"{rel}: intento is a whole number from 2 to 9 (no key on a first try)"
+    if x.get("tipo") == "marca":
+        f, t = x.get("formato"), de_iso(x.get("marca_utc"))
+        if f not in cfg["formatos"] or not t or f not in debidas(t, cfg):
+            return None, f"{rel}: names no v2 slot of marcas.json"
+        debe_ser, nombre = tick_marca(t, f, cfg, intento), f
+        item = {"tipo": "marca", "formato": f, "marca_utc": iso(t)}
+    elif x.get("tipo") == "pieza":
+        slug, donde, t = str(x.get("slug") or ""), donde_de(x.get("donde")), de_iso(x.get("cuando"))
+        hasta = de_iso(x.get("hasta_utc"))
+        if set(x) - {"intento"} != CAMPOS_PIEZA or x.get("canal") != CANAL or not SLUG.fullmatch(slug) or donde != x.get("donde") \
+                or not t or not hasta:
+            return None, (f"{rel}: a piece tick has exactly {', '.join(sorted(CAMPOS_PIEZA))}, canal {CANAL}, a slug (a-z, 0-9, -) "
+                          "and youtube, instagram, facebook or instagram,facebook")
+        hasta_min = round((hasta - t).total_seconds() / 60)
+        if donde != "youtube" and not 1 <= hasta_min <= HASTA_MAX_MIN:
+            return None, f"{rel}: a piece goes no later than {HASTA_MAX_MIN} minutes after its time"
+        debe_ser, nombre = tick_pieza(slug, donde, t, hasta_min, intento), nombre_pieza(slug, donde)
+        item = {"tipo": "pieza", "slug": slug, "donde": donde, "cuando": iso(t)}
+    else:
+        return None, f"{rel}: tipo must be marca or pieza"
+    if x != debe_ser or crudo != json.dumps(debe_ser, sort_keys=True, indent=1, ensure_ascii=True) + "\n":
+        return None, f"{rel}: not the tick remitente.py writes for it (remitente.py disparos or pieza); nothing ran"
+    debe = ruta_tick(t, nombre, raiz_ticks)
+    if os.path.abspath(ruta) != os.path.abspath(debe):
+        return None, f"{rel}: misnamed; it belongs at {os.path.relpath(debe, raiz_repo)}"
+    desde, hasta = de_iso(x["desde_utc"]), de_iso(x["hasta_utc"])
+    disparo = desde - dt.timedelta(minutes=ANTES_MARCA_MIN) if item["tipo"] == "marca" else desde
+    if ahora > hasta:
+        return None, f"{rel}: too late, its window closed {iso(hasta)}; never back-filled"
+    if disparo - ahora > dt.timedelta(minutes=ESPERA_MAX_MIN):
+        return None, f"{rel}: too early, it would wait more than {ESPERA_MAX_MIN} minutes (a job runs 6 hours at most)"
+    item.update(clave=f"{t.astimezone(NY):%Y-%m-%d-%H%M}-{nombre}", disparo_utc=iso(disparo), hasta_utc=iso(hasta),
+                intento=intento, ruta=rel)
+    return item, ""
+
+
+def faltan(fecha, cfg, cola_marcas, ahora):
+    """The slots of a New York date whose window has closed with no queue entry on main: the misses to report."""
+    hechos = hechos_de_cola(cola_marcas, fecha + dt.timedelta(days=1))
+    out = []
+    for h, fm in slots(fecha, cfg):
+        t = en_ny(fecha, h)
+        if clave(t, fm) not in hechos and ahora > t + dt.timedelta(minutes=cfg["reglas"]["tarde_max_min"]):
+            out.append((t, fm))
     return out
 
 
@@ -1461,7 +1604,8 @@ def leer_objetivo(s, ahora):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("orden", choices=["marcas", "plan", "esperar", "carpetas", "plantillas", "despertar", "dia"])
+    ap.add_argument("orden", choices=["marcas", "plan", "esperar", "carpetas", "plantillas", "despertar", "dia", "disparos",
+                                      "pieza", "ticks", "faltan"])
     ap.add_argument("fecha", nargs="?", help="New York date for dia and marcas (YYYY-MM-DD)")
     ap.add_argument("--objetivo", help="the slot: ISO UTC, or HH:MM New York today")
     ap.add_argument("--datos", default=None, help="the contest folder (read only), or a fixture's")
@@ -1470,6 +1614,17 @@ def main(argv=None):
     ap.add_argument("--suponer-valvula", choices=["on", "off"], help="dry runs only: the valve to suppose")
     ap.add_argument("--de-verdad", action="store_true", help="live: post what passes. Stops unless the valve is on")
     ap.add_argument("--ultimo", action="store_true", help="the last try: stale files are refused, never left for later")
+    ap.add_argument("--antes", type=float, default=0, help="esperar: wait until this many minutes before the slot (5 hours at most)")
+    ap.add_argument("--raiz", default=None, help="disparos, pieza, ticks: the cpe-engine checkout the ticks are in (default: this one)")
+    ap.add_argument("--desde", help="disparos: the first HH:MM New York (default: all the date's slots)")
+    ap.add_argument("--hasta", help="disparos: the last HH:MM New York")
+    ap.add_argument("--slug", help="pieza: the approved piece (cola/aprobar/<slug>)")
+    ap.add_argument("--donde", help="pieza: youtube, instagram, facebook, or instagram,facebook (one run, Facebook after Instagram)")
+    ap.add_argument("--cuando", help="pieza: the time N approved for that platform, ISO UTC or HH:MM New York today")
+    ap.add_argument("--hasta-min", type=int, default=60, help="pieza (Instagram, Facebook): the minutes after cuando it may still go")
+    ap.add_argument("--intento", type=int, default=1, choices=list(INTENTOS),
+                    help="disparos, pieza: 2 to 9 runs a tick again inside its window (a job that died before the queue held it)")
+    ap.add_argument("--lista", help="ticks: a file with the tick paths of the push, one a line, relative to the repo")
     a = ap.parse_args(argv)
     a.renderers = os.path.abspath(a.renderers or renderers_por_defecto())
     a.datos = os.path.abspath(a.datos or os.path.join(n_system(), CONTIENDA_REL))
@@ -1492,14 +1647,62 @@ def main(argv=None):
         return 0
     if a.orden == "esperar":
         t = leer_objetivo(a.objetivo, ahora)
-        espera = (t - dt.datetime.now(UTC)).total_seconds() if t else 0
-        if espera > 35 * 60:
-            print(f"the slot {t.strftime('%H:%M')} New York is {espera / 60:.0f} min ahead: dispatch it within 35 minutes of it")
+        meta = t - dt.timedelta(minutes=a.antes) if t else None
+        espera = (meta - dt.datetime.now(UTC)).total_seconds() if meta else 0
+        if espera > ESPERA_SLOT_MAX_MIN * 60:
+            print(f"the slot {t.strftime('%H:%M')} New York is {espera / 60:.0f} min ahead: a run waits {ESPERA_SLOT_MAX_MIN} min at most")
             return 1
         if espera > 0:
-            print(f"waiting {espera / 60:.1f} min for the slot {t.strftime('%H:%M')} New York")
+            print(f"waiting {espera / 60:.1f} min, until {a.antes:g} min before the slot {t.strftime('%H:%M')} New York")
             time.sleep(espera)
         return 0
+    if a.orden == "disparos":  # for the pusher: the ticks of a New York date's slots, written into a cpe-engine checkout
+        f = dt.date.fromisoformat(a.fecha)
+        raiz = os.path.join(os.path.abspath(a.raiz or REPO), TICKS_REL)
+        for h, fm in slots(f, cfg):
+            if (a.desde and h < a.desde) or (a.hasta and h > a.hasta):
+                continue
+            t = en_ny(f, h)
+            print(escribir_tick(ruta_tick(t, fm, raiz), tick_marca(t, fm, cfg, a.intento)))
+        return 0
+    if a.orden == "pieza":  # for the main desk, after N's word in the batch: one tick per approved post and time
+        t = leer_objetivo(a.cuando, ahora) if a.cuando else None
+        donde = donde_de(a.donde)
+        if not (t and a.slug and SLUG.fullmatch(a.slug) and donde and 1 <= a.hasta_min <= HASTA_MAX_MIN):
+            print("pieza needs --slug (a-z, 0-9, -), --donde (youtube, instagram, facebook or instagram,facebook), --cuando, "
+                  f"and --hasta-min from 1 to {HASTA_MAX_MIN}")
+            return 2
+        raiz = os.path.join(os.path.abspath(a.raiz or REPO), TICKS_REL)
+        print(escribir_tick(ruta_tick(t, nombre_pieza(a.slug, donde), raiz), tick_pieza(a.slug, donde, t, a.hasta_min, a.intento)))
+        return 0
+    if a.orden == "ticks":  # for the Action (GITHUB_OUTPUT lines on stdout): a push's ticks, checked; or a dispatched slot
+        marcas_, ticks, malos = [], [], []
+        if a.objetivo:  # workflow_dispatch: N's own slot, as a tick that was never written
+            t = leer_objetivo(a.objetivo, ahora)
+            for fm in debidas(t, cfg) if t else []:
+                marcas_.append({"tipo": "marca", "formato": fm, "marca_utc": iso(t), "clave": f"{t:%Y-%m-%d-%H%M}-{fm}",
+                                "hasta_utc": tick_marca(t, fm, cfg)["hasta_utc"], "ruta": "workflow_dispatch"})
+            if not marcas_:
+                malos.append(f"{a.objetivo}: no v2 slot at that minute")
+        raiz_repo = os.path.abspath(a.raiz or REPO)
+        for r in ([l.strip() for l in open(a.lista, encoding="utf-8") if l.strip()] if a.lista else []):
+            item, por_que = leer_tick(r if os.path.isabs(r) else os.path.join(raiz_repo, r), cfg, ahora, raiz_repo)
+            if por_que:
+                malos.append(por_que)
+            else:
+                ticks.append(item)
+        for m in malos:
+            print(f"::error::tick refused: {m}", file=sys.stderr)
+        print("ticks=" + json.dumps(ticks, separators=(",", ":")))
+        print("marcas=" + json.dumps(marcas_, separators=(",", ":")))
+        print(f"malos={len(malos)}")
+        return 0
+    if a.orden == "faltan":  # for the pusher: the slots of a date that closed with no queue entry (report them; never back-fill)
+        f = dt.date.fromisoformat(a.fecha)
+        perdidas = faltan(f, cfg, COLA_MARCAS, ahora)
+        for t, fm in perdidas:
+            print(f"MISSED: {fm} at {t:%Y-%m-%d %H:%M} New York: no queue entry and its window closed; it is never back-filled")
+        return 3 if perdidas else 0
     if a.orden == "carpetas":  # for the Action: the sparse checkout list (GITHUB_OUTPUT, multi-line)
         lista, malas = carpetas(cfg, a.renderers)
         for m in malas:

@@ -253,26 +253,34 @@ class Franjas(unittest.TestCase):
         boletas = [d for d in (dt.date(2026, 12, 15) + dt.timedelta(days=i) for i in range(31)) if ("20:30", "boleta") in R.slots(d, CFG)]
         self.assertEqual(boletas, domingos)
 
-    def test_los_crons_caen_15_minutos_antes_de_cada_franja(self):
+    def test_sin_cron_corre_por_disparos(self):
         import yaml
         with open(FLUJO, encoding="utf-8") as f:
-            flujo = yaml.safe_load(f)
+            texto = f.read()
+        flujo = yaml.safe_load(texto)
         on = flujo.get(True) or flujo.get("on")
-        crons = [c["cron"] for c in on["schedule"]]
-        self.assertEqual(sorted(crons), ["15 0 * * *", "15 1 * * 1", "15 13 * * *", "45 0 * * 1"])
-        self.assertNotIn("15,45 * * * *", crons)  # the 11 Dec schedule stays off
+        self.assertNotIn("schedule", on)  # timed crons ran 26 to 142 minutes late; the 11 Dec schedule stays off
+        self.assertNotIn("cron:", texto)
+        self.assertEqual(on["push"], {"branches": ["main"], "paths": ["earn/naos/cola/disparos/**"]})
         self.assertIn("marca", on["workflow_dispatch"]["inputs"])
-        self.assertEqual(flujo["concurrency"]["group"], "marcas")
-
-        def dispara(c, t):
-            m, h, _, _, dow = c.split()
-            return t.minute == int(m) and t.hour == int(h) and (dow == "*" or t.isoweekday() % 7 == int(dow))
-        d = dt.date(2026, 12, 15)
-        while d <= dt.date(2027, 1, 13):
-            for h, fm in R.slots(d, CFG):
-                antes = R.en_ny(d, h).astimezone(UTC) - dt.timedelta(minutes=15)
-                self.assertTrue(any(dispara(c, antes) for c in crons), f"no cron 15 minutes before {d} {h} {fm}")
-            d += dt.timedelta(days=1)
+        self.assertNotIn("concurrency", flujo)  # a waiting push run never blocks a slot's run
+        j = flujo["jobs"]
+        self.assertEqual(sorted(j), ["disparar", "leer", "marca"])
+        self.assertIn("github.event_name == 'push'", j["disparar"]["if"])
+        self.assertIn("github.event_name == 'workflow_dispatch'", j["marca"]["if"])
+        self.assertEqual(j["disparar"]["concurrency"]["group"], "disparar-${{ matrix.tick.clave }}")
+        self.assertEqual(j["marca"]["concurrency"]["group"], "marcas-${{ matrix.tick.clave }}")
+        self.assertEqual(j["disparar"]["permissions"], {"actions": "write", "contents": "read"})
+        self.assertNotIn("secrets.", yaml.safe_dump(j["disparar"]) + yaml.safe_dump(j["leer"]))  # the push path holds no key
+        self.assertGreaterEqual(j["disparar"]["timeout-minutes"], R.ESPERA_MAX_MIN + 75 + 10)
+        for nombre, job in j.items():  # tick values reach a shell line only through env
+            for st in job["steps"]:
+                self.assertNotIn("${{ matrix", st.get("run", ""), f"{nombre}: {st.get('name')}")
+                self.assertNotIn("${{ inputs", st.get("run", ""), f"{nombre}: {st.get('name')}")
+                self.assertNotIn("${{ steps", st.get("run", ""), f"{nombre}: {st.get('name')}")
+        pasos = [st.get("name", "") for st in j["marca"]["steps"]]
+        self.assertLess(pasos.index("Wait for the slot"), pasos.index("Main as of the slot (N's rows and the queue; fails closed)"))
+        self.assertLess(pasos.index("Main as of the slot (N's rows and the queue; fails closed)"), pasos.index("The sender (try 1)"))
 
     def test_cada_corrida_encuentra_su_franja(self):
         f = lambda s, hechos=(): R.objetivo(utc(s), CFG, hechos)
@@ -888,6 +896,193 @@ class Compuerta(unittest.TestCase):
         ok, r = self.verificar("ha-prueba-retirada", e, ruta)
         self.assertFalse(ok)
         self.assertIn("retiró", r)
+
+
+class Disparos(unittest.TestCase):
+    """The push trigger: the tick files Claude pushes to main, the check the Action runs on them, and the misses."""
+
+    def raiz(self):
+        return tempfile.mkdtemp(dir=TMP)
+
+    def escribir_marca(self, raiz, t, formato, intento=1):
+        return R.escribir_tick(R.ruta_tick(t, formato, os.path.join(raiz, R.TICKS_REL)), R.tick_marca(t, formato, CFG, intento))
+
+    def escribir_pieza(self, raiz, slug, donde, cuando, hasta_min=60, intento=1):
+        return R.escribir_tick(R.ruta_tick(cuando, R.nombre_pieza(slug, donde), os.path.join(raiz, R.TICKS_REL)),
+                               R.tick_pieza(slug, donde, cuando, hasta_min, intento))
+
+    def test_el_escritor_es_determinista(self):
+        raiz = self.raiz()
+        r1 = self.escribir_marca(raiz, ny("2026-12-17T08:30"), "primera_llamada")
+        with open(r1, "rb") as f:
+            b1 = f.read()
+        r2 = self.escribir_marca(raiz, ny("2026-12-17T08:30"), "primera_llamada")
+        with open(r2, "rb") as f:
+            self.assertEqual(f.read(), b1)  # a second pusher has nothing to commit
+        self.assertEqual(os.path.relpath(r1, raiz), "earn/naos/cola/disparos/2026-12-17/0830-primera_llamada.json")
+        self.assertEqual(json.loads(b1), {"tipo": "marca", "formato": "primera_llamada", "marca_utc": "2026-12-17T13:30:00Z",
+                                          "desde_utc": "2026-12-17T13:30:00Z", "hasta_utc": "2026-12-17T14:30:00Z"})
+        r3 = self.escribir_pieza(raiz, "ha-cold-open", "instagram", utc("2026-12-15T17:00:00"))
+        self.assertEqual(os.path.relpath(r3, raiz), "earn/naos/cola/disparos/2026-12-15/1200-ha-cold-open-instagram.json")
+
+    def test_un_tick_de_franja_y_su_ventana(self):
+        raiz = self.raiz()
+        rutas = {}
+        for h, fm in R.slots(dt.date(2026, 12, 20), CFG):
+            rutas[fm] = self.escribir_marca(raiz, R.en_ny(dt.date(2026, 12, 20), h), fm)
+        item, falla = R.leer_tick(rutas["primera_llamada"], CFG, utc("2026-12-20T12:40:00"), raiz)  # 07:40 New York
+        self.assertEqual(falla, "")
+        self.assertEqual(item, {"tipo": "marca", "formato": "primera_llamada", "marca_utc": "2026-12-20T13:30:00Z",
+                                "clave": "2026-12-20-0830-primera_llamada", "disparo_utc": "2026-12-20T13:18:00Z",
+                                "hasta_utc": "2026-12-20T14:30:00Z", "intento": 1,
+                                "ruta": "earn/naos/cola/disparos/2026-12-20/0830-primera_llamada.json"})
+        item, falla = R.leer_tick(rutas["primera_llamada"], CFG, utc("2026-12-20T14:10:00"), raiz)  # 40 minutes late: still
+        self.assertEqual(falla, "")
+        _, falla = R.leer_tick(rutas["primera_llamada"], CFG, utc("2026-12-20T14:31:00"), raiz)
+        self.assertIn("too late", falla)
+        _, falla = R.leer_tick(rutas["cierre_1v1"], CFG, utc("2026-12-20T12:40:00"), raiz)  # the close, pushed at 07:40
+        self.assertIn("too early", falla)
+        item, falla = R.leer_tick(rutas["boleta"], CFG, utc("2026-12-21T00:00:00"), raiz)  # Sunday 19:00 New York
+        self.assertEqual((falla, item["clave"], item["disparo_utc"]), ("", "2026-12-20-2030-boleta", "2026-12-21T01:18:00Z"))
+
+    def test_ticks_que_se_niegan(self):
+        raiz = self.raiz()
+        ahora = utc("2026-12-17T12:40:00")
+        bueno = self.escribir_marca(raiz, ny("2026-12-17T08:30"), "primera_llamada")
+        with open(bueno, encoding="utf-8") as f:
+            x = json.load(f)
+        carpeta = os.path.dirname(bueno)
+
+        def niega(nombre, contenido, crudo=None, donde=carpeta):
+            ruta = os.path.join(donde, nombre)
+            os.makedirs(donde, exist_ok=True)
+            with open(ruta, "w", encoding="utf-8") as f:
+                f.write(crudo if crudo is not None else json.dumps(contenido, sort_keys=True, indent=1) + "\n")
+            item, falla = R.leer_tick(ruta, CFG, ahora, raiz)
+            self.assertIsNone(item, nombre)
+            return falla
+
+        self.assertIn("not the tick", niega("0830-primera_llamada.json", dict(x, hasta_utc="2026-12-17T18:30:00Z")))
+        self.assertIn("not the tick", niega("0830-primera_llamada.json", x, crudo=json.dumps(x)))  # not the writer's bytes
+        self.assertIn("not the tick", niega("0830-primera_llamada.json", dict(x, intento=1)))  # a first try has no key
+        self.assertIn("intento", niega("0830-primera_llamada.json", dict(x, intento=True)))
+        self.assertIn("intento", niega("0830-primera_llamada.json", dict(x, intento=10)))
+        self.assertIn("misnamed", niega("0831-primera_llamada.json", x))
+        self.assertIn("misnamed", niega("0830-primera_llamada.json", x, donde=os.path.join(raiz, R.TICKS_REL, "2026-12-18")))
+        no_franja = R.tick_marca(ny("2026-12-17T09:00"), "primera_llamada", CFG)
+        self.assertIn("no v2 slot", niega("0900-primera_llamada.json", no_franja))
+        self.assertIn("no v2 slot", niega("1930-cierre_1v1.json", R.tick_marca(ny("2026-12-14T19:30"), "cierre_1v1", CFG),
+                                          donde=os.path.join(raiz, R.TICKS_REL, "2026-12-14")))
+        self.assertIn("tipo", niega("0830-otro.json", dict(x, tipo="otro")))
+        self.assertIn("not under", niega("0830-primera_llamada.json", x, donde=os.path.join(raiz, "earn", "naos", "cola", "otros")))
+        self.assertIn("unreadable", niega("0830-roto.json", None, crudo="{no"))
+        pieza = R.tick_pieza("ha-cold-open", "instagram", utc("2026-12-17T17:00:00"))
+        self.assertIn("a piece tick", niega("1200-HA-instagram.json", dict(pieza, slug="HA")))
+        self.assertIn("a piece tick", niega("1200-ha-cold-open-instagram.json", dict(pieza, canal="naos")))
+        self.assertIn("a piece tick", niega("1200-ha-cold-open-instagram.json", dict(pieza, extra=1)))
+        self.assertIn("a piece tick", niega("1200-ha-cold-open-youtube-instagram.json", dict(pieza, donde="youtube,instagram")))
+        self.assertIn("a piece tick", niega("1200-ha-cold-open-facebook-instagram.json", dict(pieza, donde="facebook,instagram")))
+        self.assertIn("no later than", niega("1200-ha-cold-open-instagram.json", dict(pieza, hasta_utc="2026-12-17T21:01:00Z")))
+        self.assertIn("not the tick", niega("1200-ha-cold-open-instagram.json", dict(pieza, desde_utc="2026-12-17T16:00:00Z")))
+
+    def test_las_piezas_de_la_sala(self):
+        self.assertEqual(R.donde_de("facebook, instagram"), "instagram,facebook")  # one run: Facebook after Instagram
+        self.assertEqual(R.donde_de("youtube"), "youtube")
+        for malo in ("youtube,instagram", "instagram,instagram", "tiktok", "", None):
+            self.assertIsNone(R.donde_de(malo), malo)
+        raiz = self.raiz()
+        cuando = ny("2026-12-15T12:00")  # the cold open, in the 10 AM batch (plan v2.1)
+        ig = self.escribir_pieza(raiz, "ha-cold-open", "instagram,facebook", cuando)
+        yt = self.escribir_pieza(raiz, "ha-cold-open", "youtube", cuando)
+        a_las_1030 = utc("2026-12-15T15:30:00")
+        item, falla = R.leer_tick(ig, CFG, a_las_1030, raiz)
+        self.assertEqual(falla, "")
+        self.assertEqual((item["clave"], item["disparo_utc"], item["hasta_utc"], item["donde"]),
+                         ("2026-12-15-1200-ha-cold-open-instagram-facebook", "2026-12-15T16:58:00Z", "2026-12-15T18:00:00Z",
+                          "instagram,facebook"))
+        item, falla = R.leer_tick(yt, CFG, a_las_1030, raiz)  # YouTube goes when it lands: the upload carries publishAt
+        self.assertEqual(falla, "")
+        self.assertLess(R.de_iso(item["disparo_utc"]), a_las_1030)
+        self.assertEqual(item["hasta_utc"], "2026-12-15T16:40:00Z")  # 20 minutes before (the line needs 15)
+        _, falla = R.leer_tick(yt, CFG, utc("2026-12-15T16:45:00"), raiz)
+        self.assertIn("too late", falla)
+        tarde = self.escribir_pieza(raiz, "ha-room-4pm", "instagram", ny("2026-12-15T16:00"))
+        _, falla = R.leer_tick(tarde, CFG, a_las_1030, raiz)  # 5 h 28 min to wait: pushed later, nearer its time
+        self.assertIn("too early", falla)
+        item, falla = R.leer_tick(tarde, CFG, utc("2026-12-15T19:40:00"), raiz)
+        self.assertEqual((falla, item["disparo_utc"]), ("", "2026-12-15T20:58:00Z"))
+
+    def test_un_segundo_intento(self):
+        raiz = self.raiz()
+        uno = self.escribir_marca(raiz, ny("2026-12-17T19:30"), "cierre_1v1")
+        with open(uno, encoding="utf-8") as f:
+            antes = f.read()
+        dos = self.escribir_marca(raiz, ny("2026-12-17T19:30"), "cierre_1v1", intento=2)
+        self.assertEqual(uno, dos)  # the same file, modified: the push runs it again
+        with open(dos, encoding="utf-8") as f:
+            self.assertNotEqual(f.read(), antes)
+        item, falla = R.leer_tick(dos, CFG, utc("2026-12-18T00:40:00"), raiz)
+        self.assertEqual((falla, item["intento"], item["clave"]), ("", 2, "2026-12-17-1930-cierre_1v1"))
+
+    def correr(self, *argv):
+        import contextlib, io
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = R.main(list(argv))
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_la_orden_ticks_del_action(self):
+        raiz = self.raiz()
+        ahora = dt.datetime.now(UTC).replace(second=0, microsecond=0)
+        rc, out, _ = self.correr("pieza", "--slug", "ha-prueba", "--donde", "instagram", "--cuando", z(ahora + dt.timedelta(minutes=30)),
+                                 "--raiz", raiz)
+        self.assertEqual(rc, 0)
+        bueno = os.path.relpath(out.strip(), raiz)
+        malo = os.path.join(R.TICKS_REL, "2026-12-14", "1930-cierre_1v1.json")
+        escribir(os.path.join(raiz, malo), R.tick_marca(ny("2026-12-14T19:30"), "cierre_1v1", CFG))
+        lista = os.path.join(raiz, "lista.txt")
+        with open(lista, "w", encoding="utf-8") as f:
+            f.write(bueno + "\n" + malo + "\n")
+        rc, out, err = self.correr("ticks", "--lista", lista, "--raiz", raiz)
+        self.assertEqual(rc, 0)
+        lineas = dict(l.split("=", 1) for l in out.strip().splitlines())
+        self.assertEqual(sorted(lineas), ["malos", "marcas", "ticks"])  # GITHUB_OUTPUT lines, one value each
+        ticks = json.loads(lineas["ticks"])
+        self.assertEqual([(t["tipo"], t["slug"], t["donde"]) for t in ticks], [("pieza", "ha-prueba", "instagram")])
+        self.assertEqual((lineas["marcas"], lineas["malos"]), ("[]", "1"))
+        self.assertIn("::error::tick refused", err)
+        rc, out, _ = self.correr("ticks", "--objetivo", "2026-12-17T13:30:00Z")
+        lineas = dict(l.split("=", 1) for l in out.strip().splitlines())
+        self.assertEqual([m["clave"] for m in json.loads(lineas["marcas"])], ["2026-12-17-0830-primera_llamada"])
+        self.assertEqual((lineas["ticks"], lineas["malos"]), ("[]", "0"))
+        rc, out, _ = self.correr("ticks", "--objetivo", "2026-12-17T14:00:00Z")
+        self.assertEqual(dict(l.split("=", 1) for l in out.strip().splitlines())["malos"], "1")
+        rc, out, _ = self.correr("pieza", "--slug", "ha-prueba", "--donde", "youtube,instagram", "--cuando", "12:00", "--raiz", raiz)
+        self.assertEqual(rc, 2)
+
+    def test_disparos_escribe_las_franjas_de_un_dia(self):
+        raiz = self.raiz()
+        rc, out, _ = self.correr("disparos", "2026-12-20", "--raiz", raiz, "--desde", "19:30")
+        self.assertEqual(rc, 0)
+        self.assertEqual([os.path.basename(l) for l in out.split()],
+                         ["1930-cierre_1v1.json", "2000-semana_1v1.json", "2030-boleta.json"])
+        rc, out, _ = self.correr("disparos", "2026-12-14", "--raiz", raiz)  # the switch-over: no v2 slot, no tick
+        self.assertEqual((rc, out), (0, ""))
+
+    def test_lo_que_falto(self):
+        c = os.path.join(tempfile.mkdtemp(dir=TMP), "cola")
+        escribir(os.path.join(c, "2026-12-17", "0830-primera_llamada.json"), {})
+        self.assertEqual(R.faltan(dt.date(2026, 12, 17), CFG, c, utc("2026-12-18T01:00:00")), [])  # the close's window is open
+        self.assertEqual(R.faltan(dt.date(2026, 12, 17), CFG, c, utc("2026-12-18T01:31:00")), [(ny("2026-12-17T19:30"), "cierre_1v1")])
+        self.assertEqual(R.faltan(dt.date(2026, 12, 18), CFG, c, utc("2026-12-18T14:31:00")), [(ny("2026-12-18T08:30"), "primera_llamada")])
+
+    def test_esperar_tiene_tope(self):
+        ahora = dt.datetime.now(UTC)
+        rc, out, _ = self.correr("esperar", "--objetivo", z(ahora + dt.timedelta(minutes=R.ESPERA_SLOT_MAX_MIN + 30)))
+        self.assertEqual(rc, 1)
+        self.assertIn("at most", out)
+        rc, _, _ = self.correr("esperar", "--objetivo", z(ahora - dt.timedelta(minutes=5)))
+        self.assertEqual(rc, 0)
 
 
 if __name__ == "__main__":
