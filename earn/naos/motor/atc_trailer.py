@@ -18,12 +18,14 @@ Their pieza.json (titles, description, caption, AI flags) are already in earn/na
      python3 earn/naos/motor/atc_trailer.py gate --cita "<N's literal words>" --decidido-utc <ISO UTC of his words>
    Prints the two `aprobar.py mesa` rows (D-301: his words, the version, the hash) dry; with --de-verdad it records them
    (mesa pulls and pushes main itself and refuses any other branch).
-3. dispatch (Lauren, GitHub MCP run_workflow, ref main; this script prints the specs with `specs`):
-     YouTube by 02:05Z: atc-trailer-yt, donde youtube, modo programar, cuando 2026-12-15T02:30:00Z, seco false
-       (private with publishAt 02:30Z; the line refuses a publishAt less than 15 minutes ahead).
-     Instagram at 02:27Z: atc-trailer-ig, donde instagram, modo publicar, cuando 2026-12-15T02:35:00Z, seco false
-       (starts at most 10 minutes early; the Pages wait and Meta take about 5 to 10 minutes).
-   The one-off crons publicar-una-vez-atc-trailer-yt.yml (02:06Z) and -ig.yml (02:35Z) are the fallback only.
+3. dispatch (main session, push-triggered; N, 14 Dec ~22:55Z: the line runs from Claude, "Tonight and the season"):
+   after the gate rows are on main, the main session pushes two one-off files to main, each made by the session's
+   disparo.py: publicar-una-vez-atc-trailer-yt.yml (runs at once, until 02:14Z: youtube, modo publicar, cuando
+   2026-12-15T02:30:00Z, private with publishAt; the line refuses a publishAt less than 15 minutes ahead) and
+   publicar-una-vez-atc-trailer-ig.yml (waits for 02:26Z: instagram, modo publicar, cuando 2026-12-15T02:35:00Z;
+   the line starts it at most 10 minutes early). A push starts its run in seconds (tested 22:58Z with the key check).
+   If N's word comes after 9:05 PM ET, the times move 15 minutes (N: "Slip 15 minutes"): 02:45Z and 02:50Z.
+   `specs` still prints the inputs for a by-hand Run workflow, the fallback.
 """
 import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys
 
