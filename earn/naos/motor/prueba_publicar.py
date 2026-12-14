@@ -865,6 +865,25 @@ class TestAction(unittest.TestCase):
             self.assertIn("b", g(bare, "show", "main:earn/naos/medicion/publicar.csv"))
             self.assertEqual(g(bare, "show", "main:earn/naos/motor/investigacion/datos/cuota.json"), "{}")  # lo suelto no se guarda
 
+    def test_c1_el_reel_publicado_sale_del_sitio_despues_de_guardar_y_nunca_tumba_la_corrida(self):
+        """C1 (14-dic-2026): after a live publish the run moves the Reel out of the served Pages site (accion_reel archivar).
+        It comes after the save to main, cannot turn a posted Reel into a failed run, and with no Pages checkout does nothing."""
+        import subprocess
+        pasos = self.wf["jobs"]["linea"]["steps"]
+        nombres = [p.get("name", "") for p in pasos]
+        guardar = next(i for i, n in enumerate(nombres) if n.startswith("Save to main"))
+        mover = next(i for i, n in enumerate(nombres) if n.startswith("Move the posted Reel out of the served site"))
+        self.assertGreater(mover, guardar)
+        paso = pasos[mover]
+        self.assertIs(paso["continue-on-error"], True)
+        self.assertLessEqual(paso["timeout-minutes"], 5)
+        for clave in ("always()", "!inputs.seco", "inputs.modo == 'publicar'", "steps.llaves.outputs.hospedar == 'true'"):
+            self.assertIn(clave, paso["if"])
+        self.assertIn('accion_reel.py archivar "$SLUG" --sitio sitio', paso["run"])
+        with tempfile.TemporaryDirectory() as t:
+            r = subprocess.run(["bash", "-e", "-c", paso["run"]], cwd=t, env=dict(os.environ, SLUG="cierre"), capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, "no Pages checkout; nothing moved"))
+
     def test_ninguna_otra_action_publica_por_su_cuenta(self):
         """After the archive, no workflow left in .github/workflows posts with a schedule."""
         carpeta = os.path.join(REPO, ".github", "workflows")

@@ -22,6 +22,13 @@ The Action's last step saves to `main` the ledger, `publicados.csv`, `estado.jso
 used to leave `contenedores.json` unstaged, so `git pull --rebase` refused four times after the first live Reel; it now stages it and
 uses `--autostash` so another stray file cannot block the save.
 
+After the save, a Reel that is out leaves the served Pages site (C1, 14-dic-2026): `accion_reel.py archivar` moves
+`assets/reels/<slug>.mp4` to `_reels-publicados/` in the channel's Pages repo (Jekyll skips `_` folders), so the site stays
+under GitHub Pages' 1 GB (naos-site was 1.22 GB on 10-dic and its deploys outran the line's 15-minute wait). It moves only a
+Reel whose Instagram link is in `publicados.csv`, never a file the site links in `data/` (the invitations), never deletes,
+and never fails the run. By hand, for a Reel already out: `python3 earn/naos/motor/instagram/accion_reel.py archivar <slug>
+--sitio <checkout of the Pages repo> --seco`, then without `--seco`.
+
 Steps of every run, in order: validate, valve, N's approval, keys, host media on Pages, claim, publish or schedule,
 record. A failing check stops the run before anything is written.
 
@@ -207,7 +214,9 @@ The one-off crons fired 6 to 8 hours late on 4 to 6 dic, after the 3-hour approv
 on 6-dic; dtt-i-dont-know-ill-find-out went out on 7-dic only by hand). `earn/naos/motor/revisar_crons.py` runs every
 hour: for each `publicar-una-vez-*.yml` whose time passed more than 15 minutes ago (and N's approved time too), with no
 instagram.com link for that version in `publicados.csv`, a valid mesa approval (`publicar.compuerta_real`), no Reel claim
-and no live `publicar.yml` run of that slug, it dispatches `publicar.yml` (`modo publicar`, `cuando now`, `seco false`).
+(or only one proven dead: over 20 minutes old, taken by a `publicar.yml` run that is over and whose "Save to main" step
+succeeded, so its link would be on main; B1, 14-dic-2026) and no live `publicar.yml` run of that slug, it dispatches
+`publicar.yml` (`modo publicar`, `cuando now`, `seco false`).
 Once the link is in `publicados.csv` it runs `publicar.py --quitar-cron S`, commits and pushes. Expired ones are reported,
 never dispatched. Dry by default; `--de-verdad` acts. Tests: `prueba_revisar_crons.py`.
 

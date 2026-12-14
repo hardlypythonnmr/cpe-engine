@@ -13,7 +13,11 @@ one-off file this reads its slug and fire time and decides:
   pendiente   the fire time, or N's approved time, has not passed by 15 minutes yet: nothing
   vencida     N's approval window closed (vence_utc) with no link: reported, never dispatched; the file stays for Lauren
   bloqueada   the gate of publicar.py (compuerta_real: the mesa row, its hash, its window) says no: reported
-  reclamada   the Reel claim (tag reel-claim/S-vN or branch claims/S-vN) exists: another run has it, nothing is sent
+  reclamada   the Reel claim (tag reel-claim/S-vN or branch claims/S-vN) exists and is not proven dead: nothing is sent.
+              A claim counts as free only when the check proves it dead (B1, 14-dic-2026, the line's own 20-minute rule in
+              accion_reel.reclamar): it is over 20 minutes old, the publicar.yml run named in it is completed and its
+              "Save to main" step succeeded (so everything that run recorded is on main), and main has no Instagram link and
+              no estado "publicado" for this version. Anything unread or unknown keeps the claim
   en curso    a live publicar.yml run of this slug is queued or running: nothing is sent
   despachar   none of the above: --de-verdad dispatches publicar.yml (modo publicar, cuando now, seco false), which goes
               through every step again (valve, approval, keys, claim)
@@ -61,9 +65,11 @@ def enlace_ig(filas, slug, version):
     return ""
 
 
-def decidir(c, filas, ahora, compuerta, reclamo, en_curso):
-    """(estado, detalle). compuerta(slug, fila) -> (reason or None, row); reclamo(slug, version) -> '' or the claim ref;
-    en_curso(canal, slug) -> True, False or None (could not read the runs)."""
+def decidir(c, filas, ahora, compuerta, reclamo, en_curso, muerto=None):
+    """(estado, detalle). compuerta(slug, fila) -> (reason or None, row); reclamo(slug, version) -> '' or the claim ref(s);
+    en_curso(canal, slug) -> True, False or None (could not read the runs); muerto(slug, version, refs, ahora) -> (True,
+    why) only when the claim is proven to be from a dead run that posted nothing (reclamo_muerto), else (False, why).
+    Without muerto every claim holds (the rule before B1)."""
     if c.get("error"):
         return "error", c["error"]
     if c["canal"] != "naos" or c["donde"] != "instagram":
@@ -92,14 +98,18 @@ def decidir(c, filas, ahora, compuerta, reclamo, en_curso):
     if razon:
         return "bloqueada", razon
     ref = reclamo(slug, vig["version"])
+    libre = ""
     if ref:
-        return "reclamada", f"{ref} exists: another run has this Reel"
+        libre_ok, por_que = muerto(slug, vig["version"], ref, ahora) if muerto else (False, "")
+        if not libre_ok:
+            return "reclamada", f"{ref} exists: another run has this Reel" + (f" ({por_que})" if por_que else "")
+        libre = f"; {ref} is free: {por_que}"  # the dispatched run takes it over (accion_reel.reclamar, same 20 minutes)
     corre = en_curso(c["canal"], slug)
     if corre:
         return "en curso", "a live publicar.yml run of this slug is queued or running"
     if corre is None:
         return "despachar?", f"v{vig['version']}, window to {vig['vence_utc']}; the runs list could not be read, so --de-verdad will not send it"
-    return "despachar", f"v{vig['version']}, cron {registro.a_utc(c['hora'])} missed, window to {vig['vence_utc']}"
+    return "despachar", f"v{vig['version']}, cron {registro.a_utc(c['hora'])} missed, window to {vig['vence_utc']}{libre}"
 
 
 # ---------- the real world (git, gh) ----------
@@ -114,6 +124,63 @@ def reclamo_remoto(slug, version):
     if p.returncode:
         return f"(could not read the claims: {p.stderr.strip()[:120]})"
     return " ".join(l.split()[1] for l in p.stdout.splitlines() if l.strip())
+
+
+GUARDAR = "Save to main"  # the publicar.yml step that commits publicados.csv, estado.json and the ledger to main
+
+
+def gh_json(ruta):
+    """One read-only GET of the GitHub API as JSON, or None."""
+    p = sh(["gh", "api", ruta])
+    try:
+        return json.loads(p.stdout) if p.returncode == 0 and p.stdout.strip() else None
+    except ValueError:
+        return None
+
+
+def reclamo_muerto(slug, version, refs, ahora):
+    """B1: (True, why) only when every claim ref of this Reel is proven to be from a dead run that posted nothing; (False,
+    why) otherwise. Whatever cannot be read counts as alive. The proof, in order:
+      1. the piece is not marked out (accion_reel.ya_salio: url_reel of this version, or estado "publicado")
+      2. the claim is over 20 minutes old (accion_reel.RECLAMO_VIEJO_S: the age at which the line itself takes a claim)
+      3. its commit names the Action run that took it ("corrida <run id>", written by accion_reel.reclamar)
+      4. that run is completed and its "Save to main" step succeeded, so whatever it recorded (a post's link in
+         publicados.csv) is on main: no link on main then means it posted nothing. A run that posted and could not save
+         (the first live run, 26-nov) keeps its claim.
+    Read only: git ls-remote and two gh api GETs per claim."""
+    import accion_reel
+    if accion_reel.ya_salio({"slug": slug, "version": version}, cola=publicar.COLA, ruta=PUBLICADOS):
+        return False, "the piece is marked out (url_reel or estado publicado)"
+    if not refs.split() or any(not r.startswith("refs/") for r in refs.split()):
+        return False, "the claims could not be read"  # reclamo_remoto's "(could not read the claims: ...)"
+    pruebas = []
+    for ref in refs.split():
+        p = sh(["git", "-C", REPO, "ls-remote", "origin", ref])
+        sha = (p.stdout.split() or [""])[0] if p.returncode == 0 else ""
+        if not re.fullmatch(r"[0-9a-f]{40}", sha):
+            return False, f"could not read {ref}"
+        commit = gh_json(f"repos/{LINEA}/git/commits/{sha}") or {}
+        cuando = registro.de_utc(((commit.get("committer") or {}).get("date") or "").replace("+00:00", "Z"))
+        if not cuando:
+            return False, f"could not read the claim commit {sha[:12]}"
+        edad = (ahora - cuando).total_seconds()
+        if edad <= accion_reel.RECLAMO_VIEJO_S:
+            return False, f"the claim is {max(0, int(edad // 60))} min old; it frees after {accion_reel.RECLAMO_VIEJO_S // 60}"
+        m = re.search(r"\bcorrida (\d+)\b", commit.get("message") or "")
+        if not m:
+            return False, "the claim names no Action run (taken from a session): check it by hand"
+        run = m.group(1)
+        jobs = (gh_json(f"repos/{LINEA}/actions/runs/{run}/jobs") or {}).get("jobs")
+        if not jobs:
+            return False, f"could not read run {run}"
+        if any(j.get("status") != "completed" for j in jobs):
+            return False, f"run {run} is not over"
+        guardar = [s for j in jobs for s in (j.get("steps") or []) if (s.get("name") or "").startswith(GUARDAR)]
+        if not guardar or any(s.get("conclusion") != "success" for s in guardar):
+            return False, (f"run {run} did not save to main, so a post it made may be missing there: "
+                           "read its log and the Instagram account by hand")
+        pruebas.append(f"run {run} ended, saved to main and left no link; claim {int(edad // 60)} min old")
+    return True, "; ".join(pruebas)
 
 
 _corridas = None
@@ -190,7 +257,7 @@ def main(argv=None):
 
     cuenta = {}
     for c in crons:
-        estado, detalle = decidir(c, filas, ahora, compuerta, reclamo_remoto, en_curso_real)
+        estado, detalle = decidir(c, filas, ahora, compuerta, reclamo_remoto, en_curso_real, reclamo_muerto)
         cuenta[estado] = cuenta.get(estado, 0) + 1
         if estado == "pendiente":
             continue
