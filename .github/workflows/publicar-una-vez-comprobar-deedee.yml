@@ -1,0 +1,26 @@
+# One-off, push-triggered (N, 14 Dec 2026 ~22:55Z: the line runs from Claude, "Tonight and the season (Recommended)").
+# It runs when this file lands on main: it dispatches publicar.yml in modo comprobar for deedee (read-only: the
+# YouTube channel of the token, Instagram token health, no valve, no post), then disables itself. It also proves that a
+# push from the main session starts a run within about a minute. The main session removes this file after it fired.
+name: publicar una vez comprobar deedee
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/publicar-una-vez-comprobar-deedee.yml"]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch publicar.yml (comprobar, read-only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f canal=deedee -f donde=youtube,instagram -f modo=comprobar -f seco=false
+      - name: Disable this one-off workflow
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable publicar-una-vez-comprobar-deedee.yml -R "$GITHUB_REPOSITORY"
