@@ -1,0 +1,44 @@
+# One-off (15 Dec 2026): retire N's v1 mesa approvals of School 1 (atc-escuela-01-yt, atc-escuela-01-ig) so the caption fix
+# ("so skill is not proven" removed) can be reopened. N, 15 Dec: "Fix it and post (Recommended)". Nothing posts here; disables itself.
+name: retirar mesa una vez atc-escuela-01
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/retirar-mesa-una-vez-atc-escuela-01.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: write
+  issues: write
+jobs:
+  retirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Retire the v1 approvals (aprobar.py retirar)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 earn/naos/motor/aprobar/aprobar.py retirar atc-escuela-01-yt atc-escuela-01-ig --cita "Fix it and post (Recommended)" || echo "retirar exit $? (issue comments have no issue; checking estado next)"
+          for s in atc-escuela-01-yt atc-escuela-01-ig; do
+            python3 -c "import json,sys;d=json.load(open('earn/naos/cola/aprobar/$s/estado.json'));print('$s',d['estado'],d.get('retirado_utc'));sys.exit(0 if d['estado']=='vetada' and d.get('retirado_utc') else 1)"
+          done
+      - name: Save to main
+        run: |
+          git config --global user.name "cpe-publicar"
+          git config --global user.email "cpe-publicar@users.noreply.github.com"
+          git add earn/naos/cola/aprobar/atc-escuela-01-yt/estado.json earn/naos/cola/aprobar/atc-escuela-01-ig/estado.json earn/naos/medicion/decisiones-sistema.csv
+          git add -u earn/naos/medicion/ || true
+          git status --short | head -20
+          git diff --cached --quiet && { echo "nothing to save"; exit 1; }
+          git commit -q -m "retirar: School 1 v1 mesa approvals (N: Fix it and post)"
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          exit 1
+      - name: Disable this one-off workflow
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable retirar-mesa-una-vez-atc-escuela-01.yml -R "$GITHUB_REPOSITORY"
