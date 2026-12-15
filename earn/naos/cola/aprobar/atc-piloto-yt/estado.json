@@ -2,7 +2,7 @@
  "slug": "atc-piloto-yt",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2026-12-17T17:00:00Z",
  "datos_utc": "2026-12-15T09:59:51Z",
  "hash_contenido": "f15197d071bdfe1e73adb16a0d56913198141b982e658eb57f67f79dabec514a",
@@ -27,5 +27,7 @@
   "hash_contenido": "f15197d071bdfe1e73adb16a0d56913198141b982e658eb57f67f79dabec514a",
   "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
   "registrado_utc": "2026-12-15T12:50:49Z"
- }
+ },
+ "retirado_utc": "2026-12-15T14:09:42Z",
+ "retirado_por": "N (D-467): «Post the new cuts (Recommended)»"
 }
