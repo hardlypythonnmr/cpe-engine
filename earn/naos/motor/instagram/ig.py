@@ -153,7 +153,11 @@ CUENTA = {"user_id": "17841452348710663", "username": "naos.v3"}
 # Una cuenta por marca. "token" es el NOMBRE de la variable; el valor nunca se escribe ni se imprime.
 CUENTAS = {"naos": {"token": "INSTAGRAM_TOKEN", "username": "naos.v3", "user_id": "17841452348710663", "sufijo": ""},
            "mercury": {"token": "MERCURY_INSTAGRAM_TOKEN", "username": "artdirection_dd", "user_id_env": "MERCURY_INSTAGRAM_USER_ID",
-                       "sufijo": "-mercury", "api": "facebook"},
+                       "sufijo": "-mercury", "api": "facebook", "id_en": "variable (no secreto) DD_INSTAGRAM_USER_ID"},
+           # Sara Salazar (canales.json "sara"): Facebook Login like Mercury. Her id comes from canales.json through publicar.entorno_motor;
+           # until N pastes it there, every write stops (_ruta_api) and `cuenta` finds it.
+           "sara": {"token": "SARA_INSTAGRAM_TOKEN", "username": "sarasalazar", "user_id_env": "SARA_INSTAGRAM_USER_ID",
+                    "sufijo": "-sara", "api": "facebook", "id_en": "canales.json, canales.sara.plataformas.instagram.user_id (por PR)"},
            # 21-nov (seco): la misma cuenta naos.v3 por Facebook Login, solo para los Reels de NAOS del grupo tendencia (la API de
            # audio no existe en Instagram Login). accion_reel la pide con NAOS_IG_VIA=facebook; apagado mientras audio-ab no la encienda.
            "naos-fb": {"token": "NAOS_FB_TOKEN", "username": "naos.v3", "user_id": "17841452348710663", "sufijo": "-naosfb",
@@ -180,7 +184,8 @@ _cuenta_vista = False
 
 
 def marca_de_slug(slug, cola=None):
-    """La marca de la pieza: mercury si pieza.json lo dice o si algo la delata (registro.marca_delatada); si no, naos."""
+    """La marca de la pieza: mercury si pieza.json lo dice o si algo la delata (registro.marca_delatada); si no, la de pieza.json
+    (naos por defecto; sara)."""
     p = registro._pieza_json(slug, cola) or {}
     return "mercury" if registro.marca_delatada(p, slug, registro.reglas_agente()) else registro.marca_de(p)
 
@@ -595,7 +600,7 @@ def cuenta(negocios_extra=()):
     coinc = [i for i, u in visto.items() if u == esperado]
     if coinc:
         lineas = [f"{i}  @{u}" + ("   <- esta es" if u == esperado else "") for i, u in visto.items()]
-        return 0, "\n".join(salida + [""] + lineas) + f"\nGuárdalo como variable (no secreto) DD_INSTAGRAM_USER_ID = {coinc[0]}"
+        return 0, "\n".join(salida + [""] + lineas) + f"\nGuárdalo como {CUENTAS[MARCA].get('id_en') or CUENTAS[MARCA].get('user_id_env')} = {coinc[0]}"
     d = ["", f"No encontré @{esperado} con este token." if not visto else
          "Encontré " + ", ".join(f"@{u}" for u in visto.values()) + f", pero ninguna es @{esperado}; no guardes ningún ID."]
     if not fallas:
@@ -654,8 +659,8 @@ def salud(emitido=None, dias_min=10, ahora=None):
     fb = API_TIPO == "facebook"
     if fb and not CUENTA["user_id"]:
         return 1, (f"FAIL: {CUENTAS[MARCA]['user_id_env']} is missing (the Instagram business account ID).\n"
-                   f"What to do: run `python3 ig.py --marca {MARCA} cuenta` with the token to find it, then save it as the repo variable "
-                   f"DD_INSTAGRAM_USER_ID.")
+                   f"What to do: run `python3 ig.py --marca {MARCA} cuenta` with the token to find it, then save it in "
+                   f"{CUENTAS[MARCA].get('id_en') or CUENTAS[MARCA].get('user_id_env')}.")
     try:
         yo = llamar_crudo("GET", "me", {"fields": "user_id,username,account_type"})
         cupo = llamar_crudo("GET", "me/content_publishing_limit", {"fields": "config,quota_usage"})["data"][0]

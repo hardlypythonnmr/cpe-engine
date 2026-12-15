@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""publicar.py: the single publishing line (org v3, section 5). One entry point for both channels; the channel is an input.
+"""publicar.py: the single publishing line (org v3, section 5). One entry point for every channel; the channel is an input.
 
-  python3 earn/naos/motor/publicar.py --canal naos|deedee --modo <modo> [--slug S] [--donde youtube,instagram,facebook]
+  python3 earn/naos/motor/publicar.py --canal naos|deedee|sara --modo <modo> [--slug S] [--donde youtube,instagram,facebook]
           [--cuando now|<ISO UTC>] [--cita "<N's literal words>"] [--de-verdad]
 
 Dry by default (seco): every check that needs no network runs, and the exact commands are printed. Nothing reaches a
 platform without --de-verdad. In the Action (publicar.yml) the input `seco` (default true) decides the same thing.
 
 Steps, in a straight line, for every mode:
-  1. validate   slug, canal (in canales.json), donde, cuando, modo; the piece belongs to that channel
-  2. valve      the repo variable named in canales.json (PUBLICAR_NAOS, PUBLICAR_DEEDEE) must be "on" (comprobar skips it)
+  1. validate   slug, canal (in canales.json), donde, cuando, modo; the piece belongs to that channel. A channel with
+                ia_obligatoria (sara) refuses a piece whose pieza.json does not say "sintetico": true
+  2. valve      the repo variable named in canales.json (PUBLICAR_NAOS, PUBLICAR_DEEDEE, PUBLICAR_SARA) must be "on" (comprobar skips it)
   3. approval   publicar, programar, comentario: N's approval row in publicados.csv for this slug, version and hash, written
                 by `aprobar.py mesa` (approve in conversation, via mesa). A row from the old GitHub issue path does not count.
                 Or, for Hallucinated Alpha's code-made formats only, a row signed "permanente" written by the mark sender
@@ -17,8 +18,8 @@ Steps, in a straight line, for every mode:
                 retirar, mover, perfil: N's literal words in --cita (taking down, moving and profile edits have no row)
   4. keys       the secret names come from canales.json; the line checks they are present (names only, never values).
                 Each platform script checks the token belongs to the expected account before it writes
-  5. host       Instagram and Facebook media go to the channel's Pages repo (accion_reel.py pagina; a Dee Dee file never
-                goes to the NAOS site)
+  5. host       Instagram and Facebook media go to the channel's Pages repo (accion_reel.py pagina; a file of one channel
+                never goes to another channel's site)
   6. claim      the atomic tag reel-claim/<slug>-v<N> (Instagram) or reel-claim/<slug>-<platform>-v<N>, so nothing posts twice
   7. publish    YouTube: subir.py, private with publishAt = the time N approved (YouTube makes it public at that time).
                 Instagram: accion_reel.py datos, pagina, publicar (Reel, image, carousel or story, from pieza.json), no waits.
@@ -37,7 +38,9 @@ Modes:
   perfil       YouTube: canal.py <campo> --archivo F (banner, descripcion, palabras, marca-de-agua).
                Facebook Page: dd_perfil.py (fb-about, fb-description, fb-foto, fb-portada; Dee Dee only).
                Instagram bio, name and photo, and the YouTube avatar: no API, manual (PUBLICAR.md)
-  comprobar    read-only: ig.py salud, canal.py estado, the Page id. No valve
+  comprobar    read-only: ig.py salud, canal.py estado, the Page id. No valve. An Instagram account by Facebook Login
+               with no user_id in canales.json yet (sara): ig.py cuenta, which prints the token's scopes, its Pages with
+               their linked Instagram account and the account id N pastes into canales.json
   comentario   the approved first comment of a piece (comentarios/fijar.py)
 
 From a session (N's decision, 25-nov-2026: one route): each platform in --donde runs here when its keys are in this
@@ -155,6 +158,10 @@ def entorno_motor(canal_cfg, entorno):
     pages = canal_cfg["pages"]
     if canal_cfg["marca_motor"] == "naos":
         e.setdefault("NAOS_PAGES_BASE", pages["base"].rstrip("/") + "/assets/reels")
+    elif canal_cfg["marca_motor"] != "mercury":  # sara: the engine reads <MARCA>_* under the registry's own names; only the id comes from here
+        var = canal_cfg["marca_motor"].upper() + "_INSTAGRAM_USER_ID"
+        if not (e.get(var) or "").strip() and canal_cfg["plataformas"]["instagram"].get("user_id"):
+            e[var] = canal_cfg["plataformas"]["instagram"]["user_id"]
     else:
         import nombres_dd
         nombres_dd.alias(e)
@@ -272,6 +279,7 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
         marca = "mercury" if registro.marca_delatada(pieza, a.slug, registro.reglas_agente()) else registro.marca_de(pieza)
         plan.chequeo("canal de la pieza", "" if marca == cfg["marca_motor"] else
                      f"{a.slug} belongs to {marca} in the engine, not to {a.canal} ({cfg['marca_motor']})")
+        plan.chequeo("ia", falla_ia(cfg, a.canal, pieza))
     plan.pieza = pieza
 
     # 2. valve
@@ -325,6 +333,17 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
     if a.modo == "perfil" and "youtube" in donde:
         plan.manual.append(AVATAR_YT)
     return plan
+
+
+def falla_ia(cfg, canal, pieza):
+    """'' when the piece may go out on this channel as far as AI disclosure goes; else why not. A channel with
+    ia_obligatoria (sara, an AI persona) takes only pieces whose pieza.json says "sintetico": true, the field that puts
+    Meta's AI label (is_ai_generated) on Reels, images and carousels and YouTube's containsSyntheticMedia."""
+    if not cfg.get("ia_obligatoria") or (pieza or {}).get("sintetico") is True:
+        return ""
+    valor = (pieza or {}).get("sintetico", "missing")
+    return (f"{canal} is an AI persona: every piece must say \"sintetico\": true in pieza.json (it carries the AI label); "
+            f"this one says {json.dumps(valor) if valor != 'missing' else 'nothing'}. Nothing is written")
 
 
 def falla_externo(pieza, donde, fuera, entorno):
@@ -414,6 +433,9 @@ def pasos_publicar(plan, d, ahora):
                   reclamo={"slug": a.slug, "version": (r or {}).get("version", "?")})
     elif d == "facebook":
         fb = SCRIPTS["fb_pagina"]
+        if cfg["marca_motor"] not in ("naos", "mercury"):
+            plan.chequeo("facebook", f"fb_pagina.py knows only the NAOS and Hallucinated Alpha Pages; {a.canal} has no Facebook route yet")
+            return
         if tipo in ("imagen", "carrusel"):
             plan.paso("facebook", f"post the {tipo} to the Page after Instagram (fb_pagina publicar)",
                       argv=[PY, fb, "publicar", a.slug] + (["--de-verdad"] if a.de_verdad else ["--seco"]),
@@ -512,7 +534,7 @@ def pasos_perfil(plan, d, ahora):
                                                                    campo, "--archivo", archivo] + (["--publicar"] if a.de_verdad else []))
     elif d == "facebook":
         if cfg["marca_motor"] != "mercury":
-            plan.chequeo("facebook perfil", "dd_perfil.py edits only the Dee Dee Page; NAOS has no Page yet")
+            plan.chequeo("facebook perfil", f"dd_perfil.py edits only the Hallucinated Alpha (Dee Dee) Page, not the Page of {a.canal}")
             return
         if campo not in CAMPOS_FB:
             plan.chequeo("campo", f"--campo for the Facebook Page is one of {', '.join(CAMPOS_FB)}")
@@ -532,6 +554,11 @@ def pasos_comprobar(plan, d, ahora):
     cfg = plan.cfg
     p = cfg["plataformas"][d]
     if d == "instagram":
+        if p.get("api") == "facebook" and not p.get("user_id") and not (plan.entorno.get(cfg["marca_motor"].upper() + "_INSTAGRAM_USER_ID") or "").strip():
+            plan.paso("instagram", f"no account id in canales.json yet: read the token's scopes, its Pages and their linked Instagram "
+                                   f"account, and the id of @{p['usuario']} (paste it into canales.json {plan.a.canal} instagram user_id, by PR)",
+                      argv=[PY, SCRIPTS["ig"], "--marca", cfg["marca_motor"], "cuenta"], libro=False)
+            return
         plan.paso("instagram", f"token health and account @{p['usuario']} ({p['user_id']})",
                   argv=[PY, SCRIPTS["ig"], "--marca", cfg["marca_motor"], "salud"], libro=False)
     elif d == "youtube":
@@ -577,7 +604,7 @@ def ruta_una_vez(slug):
 def yml_una_vez(slug, canal, donde, t):
     """A workflow that fires once: a cron for that minute, day and month, a guard on the year, one dispatch of publicar.yml,
     then it disables itself. The file is removed by Lauren after it fired (GITHUB_TOKEN cannot edit workflow files)."""
-    if not SLUG.match(slug or "") or canal not in ("naos", "deedee") or any(d not in PLATAFORMAS for d in donde):
+    if not SLUG.match(slug or "") or canal not in cargar_registro() or any(d not in PLATAFORMAS for d in donde):
         raise ValueError("slug, canal or donde not valid for a one-off dispatch")
     t = t.astimezone(dt.timezone.utc)
     nombre = f"publicar-una-vez-{slug}.yml"
@@ -745,7 +772,8 @@ def correr(plan, ejecutar=correr_orden, reclamar=reclamo_real, libro=LIBRO, ahor
 # ---------- the keys the Action has to pass (names only) ----------
 
 def llaves_para_action(reg, canal, donde, modo):
-    """For publicar.yml: the secret and variable NAMES this run needs, as numbered slots (s1..s8, v1..v4) plus the Pages repo
+    """For publicar.yml: the secret and variable NAMES this run needs, as numbered slots (s1..s8, v1..v4; v5..v8 the other
+    channels' Pages variables, for the guard that keeps each channel's media on its own site) plus the Pages repo
     and its token name. The Action reads secrets[name] and vars[name] with these; the values never pass through here."""
     cfg = reg[canal]
     donde = lista_donde(donde) or [p for p in PLATAFORMAS if cfg["plataformas"][p].get("activo")]
@@ -753,15 +781,30 @@ def llaves_para_action(reg, canal, donde, modo):
     s = secretos_de(cfg, donde, modo) + [n for d in donde for n in cfg["plataformas"][d].get("opcionales", [])]
     s = list(dict.fromkeys(s))
     v = variables_de(cfg, donde, modo)
-    if len(s) > 8 or len(v) > 4:
-        raise ValueError("more keys than the Action's slots (8 secrets, 4 variables)")
+    ajenas = variables_ajenas(reg, canal, donde, modo)
+    if len(s) > 8 or len(v) > 4 or len(ajenas) > 4:
+        raise ValueError("more keys than the Action's slots (8 secrets, 4 variables, 4 variables of the other sites)")
     out = {f"s{i}": n for i, n in enumerate(s + [""] * (8 - len(s)), 1)}
     out.update({f"v{i}": n for i, n in enumerate(v + [""] * (4 - len(v)), 1)})
+    out.update({f"v{i}": n for i, n in enumerate(ajenas + [""] * (4 - len(ajenas)), 5)})
     out["pages_repo"] = cfg["pages"].get("repo", "")
     out["pages_repo_variable"] = cfg["pages"].get("repo_variable", "")
     out["pages_secreto"] = cfg["pages"]["secreto"]
     out["hospedar"] = "true" if modo == "publicar" and set(donde) & {"instagram", "facebook"} else "false"
     return out
+
+
+def variables_ajenas(reg, canal, donde, modo):
+    """The Pages repo and base variable NAMES of the OTHER channels with their own site (deedee, sara), passed to a run that
+    hosts media so accion_reel.py can refuse a repo or base that belongs to another channel. Variables are not secrets."""
+    cfg = reg[canal]
+    if cfg["marca_motor"] == "naos" or not (modo == "publicar" and set(donde) & {"instagram", "facebook"}):
+        return []
+    nombres = []
+    for otro, c in reg.items():
+        if otro != canal:
+            nombres += [c["pages"][k] for k in ("repo_variable", "base_variable") if c["pages"].get(k)]
+    return list(dict.fromkeys(nombres))
 
 
 def entorno_desde_action(entorno):
@@ -918,7 +961,7 @@ def valvula_desde_repo(cfg, entorno, leer=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    ap.add_argument("--canal", help="naos or deedee (canales.json)")
+    ap.add_argument("--canal", help="naos, deedee or sara (canales.json)")
     ap.add_argument("--modo", default="publicar", help=", ".join(MODOS))
     ap.add_argument("--slug", default="")
     ap.add_argument("--donde", default="", help="youtube, instagram, facebook; one or several, comma separated (empty: the active ones)")

@@ -1,6 +1,7 @@
 # PUBLICAR: how Lauren calls the publishing line
 
-One line for both channels. The channel is an input. Nothing posts, schedules, takes down or edits a profile any
+One line for every channel: `naos` (NAOS), `deedee` (Hallucinated Alpha, once Dee Dee) and `sara` (Sara Salazar, added
+15-dec-2026). The channel is an input. Nothing posts, schedules, takes down or edits a profile any
 other way. Lauren runs it only on N's word, one ask at a time.
 
 | Part | Path |
@@ -12,7 +13,7 @@ other way. Lauren runs it only on N's word, one ask at a time.
 | The approval and post ledger (N's rows, links of what went out) | `earn/naos/motor/instagram/publicados.csv` |
 | The ledger of the line's live runs (created on the first live run) | `earn/naos/medicion/publicar.csv` |
 | The old per-channel Actions (do not run) | `archive/github-workflows/` |
-| The daily read-only measurement of both channels (posts nothing) | `.github/workflows/medir.yml`, `earn/naos/motor/medir_diario.py` |
+| The daily read-only measurement of naos and deedee (posts nothing; sara is not in it yet, `"medir": false`) | `.github/workflows/medir.yml`, `earn/naos/motor/medir_diario.py` |
 | Hallucinated Alpha's mark sender, N's standing yes and the marks (code-made formats only) | `earn/naos/motor/marcas/` (`LEEME.md`); the Action `.github/workflows/marcas.yml` (cron 15 minutes before every New York half hour, valve-gated) |
 
 **Status on 25-nov-2026:** `publicar.yml` is on `main` (merged in #137), so it can be dispatched. N decided the same day
@@ -41,14 +42,14 @@ and the approval row from `main`:
 
 ```
 gh workflow run publicar.yml -R hardlypythonnmr/cpe-engine \
-  -f slug=<slug> -f canal=<naos|deedee> -f donde=<youtube,instagram,facebook> \
+  -f slug=<slug> -f canal=<naos|deedee|sara> -f donde=<youtube,instagram,facebook> \
   -f cuando=<now|2026-11-25T21:00:00Z> -f modo=<modo> -f seco=true
 ```
 
 **From a session** (the route Lauren uses; decided by N on 25-nov-2026):
 
 ```
-python3 earn/naos/motor/publicar.py --slug <slug> --canal <naos|deedee> --donde <...> --cuando <...> --modo <modo>
+python3 earn/naos/motor/publicar.py --slug <slug> --canal <naos|deedee|sara> --donde <...> --cuando <...> --modo <modo>
 ```
 
 One command for every platform in `--donde`. For each platform the line looks at the environment: when that platform's
@@ -68,13 +69,14 @@ nothing is dispatched: a missing key stops the run.
 
 The dispatched run checks out `main`, so the piece, `estado.json` and N's approval row must be on `main` first.
 
-The valve from a session: `PUBLICAR_NAOS` and `PUBLICAR_DEEDEE` are repo variables, so they are not in a session's
+The valve from a session: `PUBLICAR_NAOS`, `PUBLICAR_DEEDEE` and `PUBLICAR_SARA` are repo variables, so they are not in a session's
 environment. `publicar.py` reads the variable read-only with `gh api repos/hardlypythonnmr/cpe-engine/actions/variables/<name>`
 when it is not set in the environment, and prints what it read. Never export the valve by hand in a session: that
 sidesteps N's setting. If `gh` cannot read it (the Claude session proxy answers 403 on `actions/variables`), use section 7.
 
 From a session, a live Instagram or Facebook post also needs a checkout of the channel's Pages repo (NAOS:
-`hardlypythonnmr/naos-site`, renamed from `naos` on 25-nov-2026; Dee Dee: the repo in `DD_PAGES_REPO`) at `./sitio`, or at the path in `PUBLICAR_SITIO`. The
+`hardlypythonnmr/naos-site`, renamed from `naos` on 25-nov-2026; Dee Dee: the repo in `DD_PAGES_REPO`; Sara: the repo in
+`SARA_PAGES_REPO`) at `./sitio`, or at the path in `PUBLICAR_SITIO`. The
 Action makes that checkout itself.
 
 The rule for both: run it dry first (`seco=true`, or no `--de-verdad`). Show N what it says. Run it live
@@ -85,17 +87,43 @@ would stop it; the output names every check (`ok` or `NO` with the reason) and p
 
 | What | Who | How |
 |---|---|---|
-| Open the valve | N | repo variable `PUBLICAR_NAOS` or `PUBLICAR_DEEDEE` = `on` (Settings > Secrets and variables > Actions > Variables). Off or unset stops every write mode |
+| Open the valve | N | repo variable `PUBLICAR_NAOS`, `PUBLICAR_DEEDEE` or `PUBLICAR_SARA` = `on` (Settings > Secrets and variables > Actions > Variables). Off or unset stops every write mode |
 | Put the piece in `por-aprobar` | Lauren | copy the piece to `earn/naos/cola/aprobar/<slug>/` (`pieza.json` and its files), then `python3 earn/naos/motor/aprobar/aprobar.py preparar <slug> --seco`, then without `--seco`. It writes `estado.json` (`por-aprobar`, version, `hash_contenido`, the per-channel hashes) from `pieza.json` and opens no issue. It refuses Fix revisions and a release time that already passed. Then commit the folder on the branch the line runs from and push the media with LFS (`git lfs push origin <branch>`). `abrir` (the GitHub issue) is the retired route. A YouTube piece over 100 MB keeps its video outside git with `video_externo` (section 3) |
 | Approve the piece in conversation | Lauren, with N's literal words | `python3 earn/naos/motor/aprobar/aprobar.py mesa <slug> --decision aprobar --version <n> --hash <hash_contenido from estado.json> --decidido-utc <ISO UTC> --cita "<N's words>" --seco`, then the same without `--seco`. The line accepts only this row (via mesa). See `earn/naos/motor/aprobar/LEEME-MESA.md`. Without `--sin-git`, `mesa` pulls and pushes to `main` and refuses any other branch; the Action reads the rows from `main` |
 | Keys present | N | the secret names below. Values never go in chat or in a file |
 
+### 2b. Before the first live run of the sara canal
+
+Sara Salazar is an AI-generated persona and says so. The line refuses any sara piece whose `pieza.json` does not say
+`"sintetico": true` (check `ia`, nothing is written). These steps are N's. Names only; values never go in chat or in a file.
+
+1. Make her Instagram account a professional account and link it to a Facebook Page in the same business portfolio as
+   Hallucinated Alpha.
+2. In Business Settings > Users > System users, assign that Page and that Instagram account to a system user. Generate a
+   token with `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement` and
+   `business_management`.
+3. Add the repo secret `SARA_INSTAGRAM_TOKEN` with that token.
+4. Create her own Pages repo (public, GitHub Pages on, from `main`). Never use naos-site or Hallucinated Alpha's repo: the
+   line refuses both.
+5. Add the repo variables `SARA_PAGES_REPO` (owner/repo) and `SARA_PAGES_BASE` (its https Pages address).
+6. Add the repo secret `SARA_PAGINA_TOKEN`: a fine-grained token with Contents read and write on that repo only.
+7. Optional: the repo variable `SARA_FB_PAGE_ID` with the id of her Page. Facebook stays off for sara.
+8. Ask Lauren to run `-f canal=sara -f modo=comprobar -f seco=false`. It prints the token's scopes, its Pages and the id
+   of her Instagram account. Confirm her handle (the registry has the placeholder `sarasalazar`). Lauren puts the id in
+   `canales.json` (`sara` > `instagram` > `user_id`) and the handle in `usuario`, by PR. Until that id is there, every
+   write stops.
+9. Turn on the AI-generated profile label in the Instagram app (Edit profile). See section 5.
+10. Open the valve: repo variable `PUBLICAR_SARA` = `on`. Off or unset stops every write mode.
+
+`modo comprobar` does not test `SARA_PAGINA_TOKEN`. The first live run is the first push to her Pages repo. If it stops at
+"no pude empujar", the one-off check `comprobar-pagina-deedee.yml` shows how to probe a Pages token without pushing.
+
 ## 3. The cases
 
 **Keys by route** (decided by N, 25-nov-2026: one route from a session). A session's environment holds `INSTAGRAM_TOKEN`,
-`GOOGLE_OAUTH_*` and `YOUTUBE_API_KEY`; it does not hold `NAOS_PAGINA_TOKEN`, any `DD_*` key, `DD_PAGES_REPO` or
-`DD_PAGES_BASE`. cpe-engine's secrets hold the Instagram and Dee Dee keys but not `GOOGLE_OAUTH_*`. So the session
-command sends NAOS YouTube from the session and dispatches NAOS Instagram (`modo publicar`) and all of Dee Dee to the
+`GOOGLE_OAUTH_*` and `YOUTUBE_API_KEY`; it does not hold `NAOS_PAGINA_TOKEN`, any `DD_*` or `SARA_*` key or variable.
+cpe-engine's secrets hold the Instagram, Dee Dee and Sara keys but not `GOOGLE_OAUTH_*`. So the session command sends
+NAOS YouTube from the session and dispatches NAOS Instagram (`modo publicar`), all of Dee Dee and all of Sara to the
 Action, by itself. Nobody copies keys between the two.
 
 The one command Lauren uses for a NAOS piece on both platforms (a Short and a Reel, at the time N approved):
@@ -118,8 +146,9 @@ The table lists the Action form of each case; from a session the same flags (`--
 |---|---|---|---|
 | NAOS Reel now | `-f slug=S -f canal=naos -f donde=instagram -f modo=publicar` | `INSTAGRAM_TOKEN`, `NAOS_PAGINA_TOKEN`; `YOUTUBE_API_KEY` optional | `PUBLICAR_NAOS` |
 | Dee Dee Reel now | `-f slug=S -f canal=deedee -f donde=instagram -f modo=publicar` | `DD_INSTAGRAM_TOKEN`, `DD_PAGINA_TOKEN` | `PUBLICAR_DEEDEE`, `DD_PAGES_REPO`, `DD_PAGES_BASE` |
+| Sara Reel now | `-f slug=S -f canal=sara -f donde=instagram -f modo=publicar` (the piece needs `"sintetico": true`) | `SARA_INSTAGRAM_TOKEN`, `SARA_PAGINA_TOKEN` | `PUBLICAR_SARA`, `SARA_PAGES_REPO`, `SARA_PAGES_BASE` |
 | Image, carousel or story | same as the Reel; the format comes from `pieza.json` `canales` (`["imagen"]`, `["carrusel"]`, `["historia"]`) | same as the Reel | same |
-| YouTube Short | `-f slug=S -f canal=<c> -f donde=youtube -f modo=programar -f cuando=<the approved time>` | NAOS: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`. Dee Dee: `DD_OAUTH_CLIENT_ID`, `DD_OAUTH_CLIENT_SECRET`, `DD_OAUTH_REFRESH_TOKEN` | valve |
+| YouTube Short (naos, deedee; sara has no YouTube) | `-f slug=S -f canal=<c> -f donde=youtube -f modo=programar -f cuando=<the approved time>` | NAOS: `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`. Dee Dee: `DD_OAUTH_CLIENT_ID`, `DD_OAUTH_CLIENT_SECRET`, `DD_OAUTH_REFRESH_TOKEN` | valve |
 | YouTube medium or long | as the Short; `pieza.json` carries `formato` (`medio` or `largo`) and `familia` | as the Short | valve |
 | Short and Reel of one piece | from a session: `--donde youtube,instagram --modo programar --cuando now --cron` (above) | both sets | valve (and Pages vars for Dee Dee) |
 | Instagram at a time N gives | from a session: `--donde instagram --modo programar --cuando <ISO> --cron`; see section 4 | none in the session; the Reel's set in the Action at the time it fires | valve |
@@ -128,13 +157,16 @@ The table lists the Action form of each case; from a session the same flags (`--
 | YouTube channel text or images | `-f canal=<c> -f donde=youtube -f modo=perfil -f campo=<banner\|descripcion\|palabras\|marca-de-agua> -f archivo=<repo path> -f cita="<N's words>"` | the channel's YouTube OAuth | valve |
 | Dee Dee Facebook Page fields | `-f canal=deedee -f donde=facebook -f modo=perfil -f campo=<fb-about\|fb-description\|fb-foto\|fb-portada> [-f opcion=<letter>] -f cita="<N's words>"` | `DD_INSTAGRAM_TOKEN` (and `DD_PAGINA_TOKEN` for images) | valve, `DD_FB_PAGE_ID` |
 | First comment of a piece | `-f slug=S -f canal=<c> -f donde=youtube,instagram -f modo=comentario` | the platform keys | valve |
-| Facebook Page post | `-f slug=S -f canal=<c> -f donde=facebook -f modo=publicar` (image or carousel after Instagram; a Reel from Pages) | Dee Dee: `DD_INSTAGRAM_TOKEN`, `DD_PAGINA_TOKEN`. NAOS: `NAOS_FB_TOKEN` | valve; `DD_FB_PAGE_ID` or `NAOS_FB_PAGE_ID` |
-| Check the accounts and tokens | `-f canal=<c> -f modo=comprobar -f seco=false` (read only; no valve) | the platform keys | none |
+| Facebook Page post | `-f slug=S -f canal=<c> -f donde=facebook -f modo=publicar` (image or carousel after Instagram; a Reel from Pages). Not for sara: the line refuses it | Dee Dee: `DD_INSTAGRAM_TOKEN`, `DD_PAGINA_TOKEN`. NAOS: `NAOS_FB_TOKEN` | valve; `DD_FB_PAGE_ID` or `NAOS_FB_PAGE_ID` |
+| Check the accounts and tokens | `-f canal=<c> -f modo=comprobar -f seco=false` (read only; no valve). For sara with no account id yet it runs `ig.py --marca sara cuenta`: the token's scopes, its Pages with their linked Instagram account, and the account id | the platform keys | none |
 
 From a session, the same with flags: `--slug`, `--canal`, `--donde`, `--cuando`, `--modo`, `--cita`, `--campo`,
 `--archivo`, `--opcion`, `--de-verdad`.
 
 What each platform does underneath (library functions the line calls, not copies):
+Each channel's media goes to its own Pages repo only. `accion_reel.py` refuses a Pages repo or base that is NAOS's or another
+channel's (the Action passes the other channels' `*_PAGES_REPO` and `*_PAGES_BASE` in the slots `v5` to `v8` for that check).
+
 YouTube `youtube/subir.py` (private with `publishAt`), `aprobar.py mover-fecha`, `agente.bajar_shorts` with
 `idiomas.quitar_fecha`, `youtube/canal.py`; Instagram `instagram/accion_reel.py` (`datos`, `pagina`, `publicar`) and
 `instagram/ig.py`; Facebook `fb_pagina.py`, `dd_perfil.py`; first comment `comentarios/fijar.py`.
@@ -258,13 +290,19 @@ python3 earn/naos/motor/armar_reels.py --de-verdad --valvula-run <run id> # writ
 | Pin a comment (Instagram or YouTube) | in the app or in Studio; the API only posts the first comment |
 | Public or unlisted on YouTube (the line only takes private) | YouTube Studio > Content > Visibility |
 | Open the valve, add or rotate a secret | cpe-engine Settings > Secrets and variables > Actions |
+| Sara's AI-generated profile label | Instagram app > Edit profile > AI-generated profile. Instagram asks this of profiles that feature an AI-generated person (Instagram creators blog, 31-aug-2026). There is no API for it |
+| Sara's Stories: AI disclosure | The line sends Meta's AI label (`is_ai_generated`, from `"sintetico": true`) on Reels, images and carousels only. It sends nothing on Stories, so a Story carries no per-post label from the line; the profile label covers the account. Proposed, not built: write the IPTC field DigitalSourceType `trainedAlgorithmicMedia` into every sara image and video file before it goes to her Pages repo, so the files themselves say they are AI made |
 | Refresh the NAOS Instagram token (its end is in `instagram/token_estado.json`; the one issued 11-dic ends 2027-02-09) | `python3 earn/naos/motor/instagram/ig.py refrescar`, from a session, with N's go |
 
 ## 6. Known limits today
 
 - NAOS YouTube from the Action stops at the keys step: `GOOGLE_OAUTH_*` are not cpe-engine secrets. The session command
   sends it from the session, so this only matters when someone dispatches the Action by hand.
-- Facebook is off for both channels in `canales.json` (`activo: false`, org v3). Turning it on is one line there, by PR,
+- sara is not in the daily measurement (`canales.json` `"medir": false`): `medir.yml` holds no `SARA_*` key and `medir.py`
+  reads only naos and mercury. A later PR.
+- Comments and DMs for sara are not built. `comentarios/comentarios.py` knows only `naos` and `dd`.
+- Facebook is off for every channel in `canales.json` (`activo: false`, org v3). For sara the line refuses Facebook even
+  if it is turned on: `fb_pagina.py` and `dd_perfil.py` know only the NAOS and Hallucinated Alpha Pages. Turning it on is one line there, by PR,
   on N's word. NAOS has no Page id and `NAOS_FB_TOKEN` failed its probe on 23-nov.
 - A piece whose `pieza.json` `canales` has both `short` and `reel`: the code still requires the Short to be uploaded
   and public before the Reel (an old rule, PROD-08.7, that org v3 section 5 lists as stripped; the code removal is not
