@@ -2,7 +2,7 @@
  "slug": "show-the-finished-one",
  "issue": 92,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-26T21:30:00Z",
  "datos_utc": "",
  "hash_contenido": "f8a586a26f202f5cb8e2b69b8a4054a9831d63d77b084fc13c8e459b931fd6af",
@@ -22,5 +22,7 @@
  "tanda": "ened-2631",
  "caducado_utc": "2026-11-15T00:51:16Z",
  "aprobado_evento_utc": "2026-11-15T01:02:06Z",
- "issue_n_system": 1367
+ "issue_n_system": 1367,
+ "retirado_utc": "2026-12-15T19:15:13Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

@@ -2,7 +2,7 @@
  "slug": "one-ordinary-workday-in-seven-small-frictions",
  "issue": 102,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-10T20:00:00Z",
  "datos_utc": "",
  "hash_contenido": "1cee0cb107eb715470dd7472472435eef8e1d5529c8960cb4c4ee7819cfade4c",
@@ -20,5 +20,7 @@
  "tanda": "medios-22-dic-a-21-ene",
  "caducado_utc": "2026-11-15T03:11:51Z",
  "aprobado_evento_utc": "2026-11-15T11:55:32Z",
- "issue_n_system": 1415
+ "issue_n_system": 1415,
+ "retirado_utc": "2026-12-15T19:15:11Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

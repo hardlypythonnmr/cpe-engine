@@ -2,7 +2,7 @@
  "slug": "bag-off-the-seat",
  "issue": 95,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-10T22:10:00Z",
  "datos_utc": "",
  "hash_contenido": "6eb67fcb67b348ce1dcb870f87fd96dd34be3580c4a150484d3f8cf8921bed51",
@@ -22,5 +22,7 @@
  "tanda": "febc-0913",
  "caducado_utc": "2026-11-15T00:53:28Z",
  "aprobado_evento_utc": "2026-11-15T01:02:03Z",
- "issue_n_system": 1377
+ "issue_n_system": 1377,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

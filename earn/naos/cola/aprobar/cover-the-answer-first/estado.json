@@ -2,7 +2,7 @@
  "slug": "cover-the-answer-first",
  "issue": 92,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-31T14:30:00Z",
  "datos_utc": "",
  "hash_contenido": "be269ac44876229c22481740096c36fe65423766c4478d95d18735ccac273e19",
@@ -22,5 +22,7 @@
  "tanda": "ened-2631",
  "caducado_utc": "2026-11-15T00:51:16Z",
  "aprobado_evento_utc": "2026-11-15T01:02:06Z",
- "issue_n_system": 1367
+ "issue_n_system": 1367,
+ "retirado_utc": "2026-12-15T19:15:14Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

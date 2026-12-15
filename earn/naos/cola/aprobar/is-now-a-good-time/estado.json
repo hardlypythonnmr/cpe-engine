@@ -2,7 +2,7 @@
  "slug": "is-now-a-good-time",
  "issue": 93,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-03T22:15:00Z",
  "datos_utc": "",
  "hash_contenido": "b8477569f40af0f0bd859fd11233b87e406380078cfd29a42c9a5324f620ae31",
@@ -22,5 +22,7 @@
  "tanda": "feb-0104",
  "caducado_utc": "2026-11-15T00:52:08Z",
  "aprobado_evento_utc": "2026-11-15T01:02:10Z",
- "issue_n_system": 1370
+ "issue_n_system": 1370,
+ "retirado_utc": "2026-12-15T19:15:14Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

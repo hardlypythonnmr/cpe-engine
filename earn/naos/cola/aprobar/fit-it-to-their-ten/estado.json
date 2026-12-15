@@ -2,7 +2,7 @@
  "slug": "fit-it-to-their-ten",
  "issue": 95,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-13T16:05:00Z",
  "datos_utc": "",
  "hash_contenido": "74a8d8bf1342aa988490d702861e5a90c719515f5f61e71a895c0faddcbbff32",
@@ -22,5 +22,7 @@
  "tanda": "febc-0913",
  "caducado_utc": "2026-11-15T00:53:28Z",
  "aprobado_evento_utc": "2026-11-15T01:02:03Z",
- "issue_n_system": 1377
+ "issue_n_system": 1377,
+ "retirado_utc": "2026-12-15T19:15:16Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

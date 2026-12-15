@@ -2,7 +2,7 @@
  "slug": "mark-the-confusing-line",
  "issue": 92,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-28T19:45:00Z",
  "datos_utc": "",
  "hash_contenido": "6061125c0601d705e5d5152bde7217cc4e98335e7b4ae77c9e421f4ca0424ab0",
@@ -22,5 +22,7 @@
  "tanda": "ened-2631",
  "caducado_utc": "2026-11-15T00:51:16Z",
  "aprobado_evento_utc": "2026-11-15T01:02:06Z",
- "issue_n_system": 1367
+ "issue_n_system": 1367,
+ "retirado_utc": "2026-12-15T19:15:13Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

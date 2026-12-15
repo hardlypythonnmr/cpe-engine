@@ -2,7 +2,7 @@
  "slug": "bag-out-before-it-spills",
  "issue": 93,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-04T22:15:00Z",
  "datos_utc": "",
  "hash_contenido": "1396f349373890e45a796ac95dc97e421af550621bc2d49abadb8413f6575608",
@@ -22,5 +22,7 @@
  "tanda": "feb-0104",
  "caducado_utc": "2026-11-15T00:52:08Z",
  "aprobado_evento_utc": "2026-11-15T01:02:10Z",
- "issue_n_system": 1370
+ "issue_n_system": 1370,
+ "retirado_utc": "2026-12-15T19:15:14Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

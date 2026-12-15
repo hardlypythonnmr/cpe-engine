@@ -2,7 +2,7 @@
  "slug": "cover-the-plant",
  "issue": 96,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-16T22:10:00Z",
  "datos_utc": "",
  "hash_contenido": "53277daa237024444db6683d4dba4de33b7994d79b81863826b5b613ce097dc6",
@@ -22,5 +22,7 @@
  "tanda": "febd-1319",
  "caducado_utc": "2026-11-15T00:54:14Z",
  "aprobado_evento_utc": "2026-11-15T01:02:09Z",
- "issue_n_system": 1378
+ "issue_n_system": 1378,
+ "retirado_utc": "2026-12-15T19:15:16Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

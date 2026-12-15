@@ -2,7 +2,7 @@
  "slug": "towel-on-the-pot",
  "issue": 97,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-19T18:30:00Z",
  "datos_utc": "",
  "hash_contenido": "80f5de50653a60b5fada8279c093d2b9dbbe278397f7f773ceaec6ca81188efe",
@@ -22,5 +22,7 @@
  "tanda": "febd-1319-b",
  "caducado_utc": "2026-11-15T00:54:59Z",
  "aprobado_evento_utc": "2026-11-15T01:02:04Z",
- "issue_n_system": 1379
+ "issue_n_system": 1379,
+ "retirado_utc": "2026-12-15T19:15:17Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

@@ -2,7 +2,7 @@
  "slug": "a-bigger-pot",
  "issue": 93,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-03T13:30:00Z",
  "datos_utc": "",
  "hash_contenido": "e0de92aae808e8db268fc1952442c869667d9ce2d3f70bac96b9284940ec17b3",
@@ -22,5 +22,7 @@
  "tanda": "feb-0104",
  "caducado_utc": "2026-11-15T00:52:08Z",
  "aprobado_evento_utc": "2026-11-15T01:02:10Z",
- "issue_n_system": 1370
+ "issue_n_system": 1370,
+ "retirado_utc": "2026-12-15T19:15:14Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

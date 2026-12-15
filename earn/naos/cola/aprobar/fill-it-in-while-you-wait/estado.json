@@ -2,7 +2,7 @@
  "slug": "fill-it-in-while-you-wait",
  "issue": 95,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-09T13:40:00Z",
  "datos_utc": "",
  "hash_contenido": "20c9c2c0266d98e7e84a36f0cb3a7d028c43496e60a0764abb97fac28a76efb2",
@@ -22,5 +22,7 @@
  "tanda": "febc-0913",
  "caducado_utc": "2026-11-15T00:53:28Z",
  "aprobado_evento_utc": "2026-11-15T01:02:03Z",
- "issue_n_system": 1377
+ "issue_n_system": 1377,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

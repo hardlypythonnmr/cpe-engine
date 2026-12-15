@@ -2,7 +2,7 @@
  "slug": "water-on-first",
  "issue": 96,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-15T18:20:00Z",
  "datos_utc": "",
  "hash_contenido": "57276c3863c8f11f98568ac00e88e906b8f561657e5c7253c12e20931ce44c9f",
@@ -22,5 +22,7 @@
  "tanda": "febd-1319",
  "caducado_utc": "2026-11-15T00:54:14Z",
  "aprobado_evento_utc": "2026-11-15T01:02:09Z",
- "issue_n_system": 1378
+ "issue_n_system": 1378,
+ "retirado_utc": "2026-12-15T19:15:16Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

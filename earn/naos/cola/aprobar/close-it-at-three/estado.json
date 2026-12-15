@@ -2,7 +2,7 @@
  "slug": "close-it-at-three",
  "issue": 95,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-11T13:25:00Z",
  "datos_utc": "",
  "hash_contenido": "c4eff88506450ae6165f4058f7cac7b8aa98ccf42460e02898ba8545891be8b1",
@@ -22,5 +22,7 @@
  "tanda": "febc-0913",
  "caducado_utc": "2026-11-15T00:53:28Z",
  "aprobado_evento_utc": "2026-11-15T01:02:03Z",
- "issue_n_system": 1377
+ "issue_n_system": 1377,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

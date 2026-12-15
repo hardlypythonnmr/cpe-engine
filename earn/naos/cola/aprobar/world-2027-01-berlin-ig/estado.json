@@ -2,7 +2,7 @@
  "slug": "world-2027-01-berlin-ig",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-15T17:05:00Z",
  "datos_utc": "",
  "hash_contenido": "a8c6986f179e811fd2f4bfc91b54cb05b56a82394cb183c5b572f3bee1124ce9",
@@ -27,5 +27,7 @@
   "hash_contenido": "a8c6986f179e811fd2f4bfc91b54cb05b56a82394cb183c5b572f3bee1124ce9",
   "leyenda": "aprobado por N en la mesa, 2026-12-07T18:17:12Z: wlook: \"Así: a la mesa, el Short el 30 dic y cada clip el día que abre su feria\" (la planta round 3, 7-dic-2026 17:31 to 17:32Z; copy3 18:17Z, the copy shown: \"Así, a la mesa\"; clip Grüne Woche as shown there, Instagram Reel out 2027-01-15T17:05:00Z, the day it opens)",
   "registrado_utc": "2026-12-07T18:17:56Z"
- }
+ },
+ "retirado_utc": "2026-12-15T19:15:12Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

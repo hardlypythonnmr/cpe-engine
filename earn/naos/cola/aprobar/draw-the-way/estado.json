@@ -2,7 +2,7 @@
  "slug": "draw-the-way",
  "issue": 91,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-23T14:10:00Z",
  "datos_utc": "",
  "hash_contenido": "be78f2e40e27115ae3cf8b9f0fb23107f6b58c82dee05b368b1f32751cdb3521",
@@ -22,5 +22,7 @@
  "tanda": "enec-2226",
  "caducado_utc": "2026-11-15T00:50:31Z",
  "aprobado_evento_utc": "2026-11-15T01:02:07Z",
- "issue_n_system": 1366
+ "issue_n_system": 1366,
+ "retirado_utc": "2026-12-15T19:15:12Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

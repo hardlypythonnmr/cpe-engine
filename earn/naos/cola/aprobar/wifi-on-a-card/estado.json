@@ -2,7 +2,7 @@
  "slug": "wifi-on-a-card",
  "issue": 95,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-13T13:50:00Z",
  "datos_utc": "",
  "hash_contenido": "b6064c6b0886bf36501260c4ab32076898101d02ff3abecc0ca8ac8bd9aff7c1",
@@ -22,5 +22,7 @@
  "tanda": "febc-0913",
  "caducado_utc": "2026-11-15T00:53:28Z",
  "aprobado_evento_utc": "2026-11-15T01:02:03Z",
- "issue_n_system": 1377
+ "issue_n_system": 1377,
+ "retirado_utc": "2026-12-15T19:15:16Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

@@ -2,7 +2,7 @@
  "slug": "look-in-the-oven-first",
  "issue": 94,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-05T22:15:00Z",
  "datos_utc": "",
  "hash_contenido": "7651dda86bfb4a3872dd5d6592134649cf19485e8b7d829df639b7aeb45d2b9f",
@@ -22,5 +22,7 @@
  "tanda": "feb-0508",
  "caducado_utc": "2026-11-15T00:52:51Z",
  "aprobado_evento_utc": "2026-11-15T01:02:11Z",
- "issue_n_system": 1371
+ "issue_n_system": 1371,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

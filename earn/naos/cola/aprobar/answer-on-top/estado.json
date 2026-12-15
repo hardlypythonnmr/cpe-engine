@@ -2,7 +2,7 @@
  "slug": "answer-on-top",
  "issue": 95,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-09T21:50:00Z",
  "datos_utc": "",
  "hash_contenido": "3fca24657b5aafee2ef91a9ec1beebf56513272ed36f0f1eb6854a15baa61654",
@@ -22,5 +22,7 @@
  "tanda": "febc-0913",
  "caducado_utc": "2026-11-15T00:53:28Z",
  "aprobado_evento_utc": "2026-11-15T01:02:03Z",
- "issue_n_system": 1377
+ "issue_n_system": 1377,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

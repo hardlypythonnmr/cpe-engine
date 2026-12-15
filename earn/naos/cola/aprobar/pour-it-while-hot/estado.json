@@ -2,7 +2,7 @@
  "slug": "pour-it-while-hot",
  "issue": 96,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-17T21:50:00Z",
  "datos_utc": "",
  "hash_contenido": "a4e7f762d6fddddc79bda55db45442dbe1fb198c7ebce8d729a43d87403e07ce",
@@ -22,5 +22,7 @@
  "tanda": "febd-1319",
  "caducado_utc": "2026-11-15T00:54:14Z",
  "aprobado_evento_utc": "2026-11-15T01:02:09Z",
- "issue_n_system": 1378
+ "issue_n_system": 1378,
+ "retirado_utc": "2026-12-15T19:15:17Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

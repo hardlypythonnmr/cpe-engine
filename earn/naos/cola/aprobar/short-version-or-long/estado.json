@@ -2,7 +2,7 @@
  "slug": "short-version-or-long",
  "issue": 94,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-05T13:30:00Z",
  "datos_utc": "",
  "hash_contenido": "93c639722d663fc38ecf510bf40e88ccda4c5d945c2b02a8d2e891be882c53f4",
@@ -22,5 +22,7 @@
  "tanda": "feb-0508",
  "caducado_utc": "2026-11-15T00:52:51Z",
  "aprobado_evento_utc": "2026-11-15T01:02:11Z",
- "issue_n_system": 1371
+ "issue_n_system": 1371,
+ "retirado_utc": "2026-12-15T19:15:14Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

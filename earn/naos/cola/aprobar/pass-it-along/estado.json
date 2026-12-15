@@ -2,7 +2,7 @@
  "slug": "pass-it-along",
  "issue": 93,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-04T13:30:00Z",
  "datos_utc": "",
  "hash_contenido": "18c8f4b7a228159d53d948579fd3a86dc44d008fae20c2a4beb24c326b0c29bf",
@@ -22,5 +22,7 @@
  "tanda": "feb-0104",
  "caducado_utc": "2026-11-15T00:52:08Z",
  "aprobado_evento_utc": "2026-11-15T01:02:10Z",
- "issue_n_system": 1370
+ "issue_n_system": 1370,
+ "retirado_utc": "2026-12-15T19:15:14Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

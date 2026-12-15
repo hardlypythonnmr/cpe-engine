@@ -2,7 +2,7 @@
  "slug": "ask-before-moving-it",
  "issue": 93,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-01T22:15:00Z",
  "datos_utc": "",
  "hash_contenido": "fb31d23c04c4232d210f07e089a40b4fcd57e14f7818b164c9c50db9575d1493",
@@ -22,5 +22,7 @@
  "tanda": "feb-0104",
  "caducado_utc": "2026-11-15T00:52:08Z",
  "aprobado_evento_utc": "2026-11-15T01:02:10Z",
- "issue_n_system": 1370
+ "issue_n_system": 1370,
+ "retirado_utc": "2026-12-15T19:15:14Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

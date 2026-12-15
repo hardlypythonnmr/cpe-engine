@@ -2,7 +2,7 @@
  "slug": "plant-in-for-the-night",
  "issue": 97,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-19T13:35:00Z",
  "datos_utc": "",
  "hash_contenido": "56a24e15a3d186ecc2c7d406a1bb0d4d6f1206fd7e3b9bf9a54991e7494bff5e",
@@ -22,5 +22,7 @@
  "tanda": "febd-1319-b",
  "caducado_utc": "2026-11-15T00:54:59Z",
  "aprobado_evento_utc": "2026-11-15T01:02:04Z",
- "issue_n_system": 1379
+ "issue_n_system": 1379,
+ "retirado_utc": "2026-12-15T19:15:17Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

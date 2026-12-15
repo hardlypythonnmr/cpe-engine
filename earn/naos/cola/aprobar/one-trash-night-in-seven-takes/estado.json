@@ -2,7 +2,7 @@
  "slug": "one-trash-night-in-seven-takes",
  "issue": 102,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-17T20:00:00Z",
  "datos_utc": "",
  "hash_contenido": "dcb820d8b95c793aad74d8ef1e8a56b67042d043434d86682225998b94e14149",
@@ -20,5 +20,7 @@
  "tanda": "medios-22-dic-a-21-ene",
  "caducado_utc": "2026-11-15T03:11:51Z",
  "aprobado_evento_utc": "2026-11-15T11:55:32Z",
- "issue_n_system": 1415
+ "issue_n_system": 1415,
+ "retirado_utc": "2026-12-15T19:15:12Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

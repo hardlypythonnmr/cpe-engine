@@ -2,7 +2,7 @@
  "slug": "step-out-of-the-doorway",
  "issue": 94,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-06T22:15:00Z",
  "datos_utc": "",
  "hash_contenido": "fdc70520dfa087e4974a498f8daee328ba83c50a8fa140b39a44419cb907f4d0",
@@ -22,5 +22,7 @@
  "tanda": "feb-0508",
  "caducado_utc": "2026-11-15T00:52:51Z",
  "aprobado_evento_utc": "2026-11-15T01:02:11Z",
- "issue_n_system": 1371
+ "issue_n_system": 1371,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

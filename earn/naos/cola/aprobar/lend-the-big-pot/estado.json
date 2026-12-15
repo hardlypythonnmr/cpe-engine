@@ -2,7 +2,7 @@
  "slug": "lend-the-big-pot",
  "issue": 91,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-23T21:45:00Z",
  "datos_utc": "",
  "hash_contenido": "4fcb2cb4b3e4dc8ced57c2dc77f7174f8a4d792cbd63a639911836d5e1f57303",
@@ -22,5 +22,7 @@
  "tanda": "enec-2226",
  "caducado_utc": "2026-11-15T00:50:31Z",
  "aprobado_evento_utc": "2026-11-15T01:02:07Z",
- "issue_n_system": 1366
+ "issue_n_system": 1366,
+ "retirado_utc": "2026-12-15T19:15:12Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

@@ -2,7 +2,7 @@
  "slug": "you-dropped-this",
  "issue": 91,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-24T21:00:00Z",
  "datos_utc": "",
  "hash_contenido": "89392645aafa20ce48f4b1ddec16c8c4728f31f5a48dfc010bb7e4f65ad40c0a",
@@ -22,5 +22,7 @@
  "tanda": "enec-2226",
  "caducado_utc": "2026-11-15T00:50:31Z",
  "aprobado_evento_utc": "2026-11-15T01:02:07Z",
- "issue_n_system": 1366
+ "issue_n_system": 1366,
+ "retirado_utc": "2026-12-15T19:15:13Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

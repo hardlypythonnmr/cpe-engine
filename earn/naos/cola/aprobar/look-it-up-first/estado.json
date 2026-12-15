@@ -2,7 +2,7 @@
  "slug": "look-it-up-first",
  "issue": 94,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-07T13:30:00Z",
  "datos_utc": "",
  "hash_contenido": "0ee66c1449a7ef829f5a81e5bf9402d2356c75e48bd3cb3de7e21ed099855306",
@@ -22,5 +22,7 @@
  "tanda": "feb-0508",
  "caducado_utc": "2026-11-15T00:52:51Z",
  "aprobado_evento_utc": "2026-11-15T01:02:11Z",
- "issue_n_system": 1371
+ "issue_n_system": 1371,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

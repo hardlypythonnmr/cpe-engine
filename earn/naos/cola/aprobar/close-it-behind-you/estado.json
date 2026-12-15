@@ -2,7 +2,7 @@
  "slug": "close-it-behind-you",
  "issue": 96,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-17T13:20:00Z",
  "datos_utc": "",
  "hash_contenido": "a76cdefb5990ef57149a7de0609210a050f9075be74d2a451dfbb2f925ab3d25",
@@ -22,5 +22,7 @@
  "tanda": "febd-1319",
  "caducado_utc": "2026-11-15T00:54:14Z",
  "aprobado_evento_utc": "2026-11-15T01:02:09Z",
- "issue_n_system": 1378
+ "issue_n_system": 1378,
+ "retirado_utc": "2026-12-15T19:15:16Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

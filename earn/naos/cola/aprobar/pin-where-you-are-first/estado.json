@@ -2,7 +2,7 @@
  "slug": "pin-where-you-are-first",
  "issue": 92,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-27T21:45:00Z",
  "datos_utc": "",
  "hash_contenido": "2061b912ab094ad4f29d793629fa956b3ada16aae0ef1d81bf63c488e8ff9aa3",
@@ -22,5 +22,7 @@
  "tanda": "ened-2631",
  "caducado_utc": "2026-11-15T00:51:16Z",
  "aprobado_evento_utc": "2026-11-15T01:02:06Z",
- "issue_n_system": 1367
+ "issue_n_system": 1367,
+ "retirado_utc": "2026-12-15T19:15:13Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

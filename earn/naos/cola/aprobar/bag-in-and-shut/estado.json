@@ -2,7 +2,7 @@
  "slug": "bag-in-and-shut",
  "issue": 96,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-18T18:25:00Z",
  "datos_utc": "",
  "hash_contenido": "3fa2faa1fa767ea86e06471a96e39e8cc6a277d2252faf1b36f2581bce4fe425",
@@ -22,5 +22,7 @@
  "tanda": "febd-1319",
  "caducado_utc": "2026-11-15T00:54:14Z",
  "aprobado_evento_utc": "2026-11-15T01:02:09Z",
- "issue_n_system": 1378
+ "issue_n_system": 1378,
+ "retirado_utc": "2026-12-15T19:15:17Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

@@ -2,7 +2,7 @@
  "slug": "dtt-the-music-down",
  "issue": 100,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-17T15:15:00Z",
  "datos_utc": "",
  "hash_contenido": "1a6b740d846f6d0a10efd57f399638cf9bf0ca0fe2d9ddad16e58e7eddc61b49",
@@ -20,5 +20,7 @@
  "tanda": "enee-1317",
  "caducado_utc": "2026-11-15T11:59:36Z",
  "aprobado_evento_utc": "2026-11-15T12:02:30Z",
- "issue_n_system": 1411
+ "issue_n_system": 1411,
+ "retirado_utc": "2026-12-15T19:15:12Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

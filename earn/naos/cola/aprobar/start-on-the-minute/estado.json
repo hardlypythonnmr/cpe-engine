@@ -2,7 +2,7 @@
  "slug": "start-on-the-minute",
  "issue": 95,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-09T18:25:00Z",
  "datos_utc": "",
  "hash_contenido": "1820164e3f7d121dd6b764c5b27d16f7ca3211501b28d9bde15ee84da59114eb",
@@ -22,5 +22,7 @@
  "tanda": "febc-0913",
  "caducado_utc": "2026-11-15T00:53:28Z",
  "aprobado_evento_utc": "2026-11-15T01:02:03Z",
- "issue_n_system": 1377
+ "issue_n_system": 1377,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }

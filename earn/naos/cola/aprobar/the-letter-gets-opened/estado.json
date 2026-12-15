@@ -2,7 +2,7 @@
  "slug": "the-letter-gets-opened",
  "issue": 94,
  "version": 2,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-02-08T22:15:00Z",
  "datos_utc": "",
  "hash_contenido": "57d3bbcd91735069b4b032b489de30455cc33766907f330f792f29ea9541ac22",
@@ -22,5 +22,7 @@
  "tanda": "feb-0508",
  "caducado_utc": "2026-11-15T00:52:51Z",
  "aprobado_evento_utc": "2026-11-15T01:02:11Z",
- "issue_n_system": 1371
+ "issue_n_system": 1371,
+ "retirado_utc": "2026-12-15T19:15:15Z",
+ "retirado_por": "N (D-467): «Pull, redraw best»"
 }
