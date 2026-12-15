@@ -1,0 +1,71 @@
+{
+ "slug": "atc-cold-open-v2-ig",
+ "titulo": "The BNB short that opened Pilot's season",
+ "clave": "2026-12-17|atc-cold-open-v2-ig",
+ "caption": "The BNB short that opened Pilot's season\n\nMon 7:15 PM ET, Day 1 of Season 1: Pilot's first call, typed from its journal. It takes the BNB short and puts the odds of a profit at 38%. The slip quotes Pilot's reason in its own words.\n\nFollow for the Day 30 tally of which desk you picked, Pilot or Allocator.\n\nPilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Voice made with AI.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Pilot's first call typed on a slip, take BNB short at odds 0.38, with its own reason in quotes and the stamp Mon 7:15 PM ET, then the two desks and pick your desk below.",
+ "datos_utc": "2026-12-15T01:01:02Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 77fc6757f63e72c9651b2359419728ac811e29fb0f58be3f290dc54e5bf2e028 equals the one named; n-system earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/cold-open-v2-final-cita-entera.mp4 @ 71c1ae885ac07c70b964ad4dfd022ee30d688e6c (branch claude/modest-thompson-hos9xv); video.mp4 is this file, byte for byte"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "13.2 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 0.6 MB, moov first"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.2 LUFS integrated, -1.7 dBFS true peak (ebur128, measured on the mp4)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "the slip, the stamp and the call line are v1's whole-quote cut word for word (checkpoint lote-10am piece 3, cuts 3.1 to 3.12, which passed the slip against Pilot's journal row); v2 only removes two cuts and the line about the test, and adds no claim. Number check by the renderer: REGLAS-cold-open-v2-cita-entera.md, 1,436 figures from their datos, 0 outside, reglas_reel 0 failures. The caption's figures are the slip's: Mon 7:15 PM ET, BNB, short, 38% (P_WIN 0.38); P2, P3, Day 1 and Day 30 are v1's caption words, which the checkpoint passed"
+  },
+  {
+   "que": "Words on screen and in the voice",
+   "estado": "OK",
+   "nota": "read 15 Dec: cortes/cold-open-v2f.json pantalla, the slip, cold4.js V2 scenes, palabras.json and the mp4 frames at 7.0 s and 12.5 s. Voice: 'Pick your desk below.' only. No skill test, not proven, holdout or count of tries on screen, in the voice, the title, the caption or the alt text"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "rooms/writing-room/texto/cta.py passes (0 failures, 0 warnings): voice card comment, 'Pick your desk below.' at 9.375 s of 13.2 s (71 %, S7), 4 words, formato cola; caption card follow-next, 'Follow for the Day 30 tally of which desk you picked, Pilot or Allocator.' (a different card from v3's comment). library/writing/CTA.md rules 1 to 3"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voice (ElevenLabs), pixel art drawn in code with AI; the caption says 'Voice made with AI.'"
+  },
+  {
+   "que": "Platform read",
+   "estado": "Pending",
+   "nota": "3.8: Meta and YouTube engagement-bait read on 'Pick your desk below' is due Thu 17, not done (same open item as v1's)"
+  }
+ ],
+ "sale_utc": "2026-12-17T23:00:00Z",
+ "pie": "Season 1 on YouTube: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/cold-open-v2-final-cita-entera.mp4",
+  "sha256": "77fc6757f63e72c9651b2359419728ac811e29fb0f58be3f290dc54e5bf2e028",
+  "version": "cold open v2, whole-quote cut with the test cut out (cold-open-v2f)",
+  "nota": "N, 15 Dec ~17:50Z: \"Post v2 too\". video.mp4 is this file, byte for byte"
+ }
+}
