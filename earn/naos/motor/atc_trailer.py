@@ -122,7 +122,7 @@ def stage(a):
             sys.exit(f"{slug}: sale_utc {p.get('sale_utc')} is not {SALE[slug]}")
         p["datos_utc"] = datos
         p["fuente"] = {"archivo": a.fuente, "rama": "claude/modest-thompson-hos9xv", "commit": a.commit, "sha256": real,
-                       "version": "trailer v7.1, final",
+                       "version": a.version_texto,
                        "nota": ("video.mp4 is this file remuxed with +faststart (ffmpeg -c copy), the line's own fix; picture "
                                 "and sound unchanged" if remux else "video.mp4 is this file, byte for byte")}
         p["revisiones"] = [
@@ -130,8 +130,7 @@ def stage(a):
             {"que": "Format", "estado": "OK", "nota": f"{n['dur_s']} s, {n['w']}x{n['h']}, {n['fps']} fps, {n['video']} + "
                                                       f"{n['audio']} {n['hz']} Hz, {n['mb']} MB"},
             {"que": "Loudness", "estado": "OK", "nota": f"{n['lufs']} LUFS integrated, {n['dbtp']} dBFS true peak (ebur128)"},
-            {"que": "Facts", "estado": "Pending", "nota": "the checkpoint's re-read of the final against the journal "
-             "(cortes/trailer-v7-verificacion.md, items 1 and 41 were open at 22:20Z); N sees this before his word"},
+            {"que": "Facts", "estado": a.hechos_estado, "nota": a.hechos},
             {"que": "AI label", "estado": "OK", "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram "
              "is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"},
         ]
@@ -187,6 +186,11 @@ def main(argv=None):
     s.add_argument("--commit", default="", help="the n-system commit that carries it")
     s.add_argument("--portada-s", type=float, default=50.8, help="the Short's thumbnail frame (cut 24, Pilot and Allocator)")
     s.add_argument("--datos-utc", default="", help="the time the figures were last read (default: now)")
+    s.add_argument("--version-texto", default="trailer v7.1, final", help="fuente.version in both pieces")
+    s.add_argument("--hechos-estado", default="Pending", help="the Facts check's state")
+    s.add_argument("--hechos", default="the checkpoint's re-read of the final against the journal "
+                   "(cortes/trailer-v7-verificacion.md, items 1 and 41 were open at 22:20Z); N sees this before his word",
+                   help="the Facts check's note")
     s.add_argument("--seco", action="store_true")
     g = sub.add_parser("gate")
     g.add_argument("--cita", required=True)
