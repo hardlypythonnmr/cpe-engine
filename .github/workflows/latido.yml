@@ -1,0 +1,62 @@
+# latido: a heartbeat run by GitHub itself, because the `schedule` trigger stopped firing for this repo after 2026-12-15T14:26Z.
+# Every run checks the one-off Instagram crons (revisar_crons.py), dispatches the one-off posting workflows whose cron time has come
+# (despachar_una_vez.py: due = cron time <= now + 40 min and before its own "hasta", no run yet, at most 12), sleeps until the next
+# :07 or :37 UTC (at most 35 min), then starts itself again. Every step of publicar.yml still runs (valve, approval, keys, claim).
+# N approved it on 15-dic-2026 at about 22:52Z through AskUserQuestion, choosing "Approve the dispatcher (Recommended)":
+# "a small workflow on cpe-engine that runs every 30 min, fires any post whose time has come, then starts itself again.
+#  It runs until 20 Jan, or until a PARAR file exists; free on a public repo."
+# Cost: none in money, the repo is public so Actions minutes are free (about 35 min of runner per half hour, one run at a time).
+# Start/restart it: push a new timestamp to .github/latido/latido, or run this workflow by hand.
+# STOP IT: create the file .github/latido/PARAR on main (any content). The next run ends the chain. It also ends by itself on 2027-01-20.
+name: latido
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/latido/latido"]
+
+permissions:
+  actions: write  # dispatch the one-off workflows and itself
+  contents: read
+
+concurrency: { group: latido, cancel-in-progress: false }
+
+jobs:
+  latir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          lfs: false
+          sparse-checkout: |
+            .github
+            earn/naos/motor
+      - name: Check the one-off Instagram crons
+        continue-on-error: true
+        run: |
+          git config user.name "cpe-latido"; git config user.email "cpe-latido@users.noreply.github.com"
+          python3 earn/naos/motor/revisar_crons.py --de-verdad --sin-quitar
+      - name: Dispatch the one-off workflows that are due
+        run: python3 earn/naos/motor/despachar_una_vez.py --de-verdad
+      - name: Sleep until the next :07 or :37 UTC
+        run: |
+          ahora=$(date -u +%s); m=$(( (ahora / 60) % 30 )); falta=$(( ((7 - m + 30) % 30) * 60 - ahora % 60 ))
+          [ "$falta" -le 0 ] && falta=$((falta + 1800)); [ "$falta" -gt 2100 ] && falta=2100
+          echo "sleeping $falta s"; sleep "$falta"
+      - name: Start the next beat
+        run: |
+          hoy=$(date -u +%Y-%m-%d)
+          if [[ ! "$hoy" < "2027-01-20" ]]; then echo "past 2027-01-20, the chain ends"; exit 0; fi
+          if gh api "repos/$GITHUB_REPOSITORY/contents/.github/latido/PARAR?ref=main" >/dev/null 2>"$RUNNER_TEMP/err"; then
+            echo "PARAR exists, the chain ends"; exit 0
+          fi
+          if ! grep -q "404" "$RUNNER_TEMP/err"; then echo "could not check PARAR: $(head -c 200 "$RUNNER_TEMP/err")"; exit 1; fi
+          gh workflow run latido.yml -R "$GITHUB_REPOSITORY"
