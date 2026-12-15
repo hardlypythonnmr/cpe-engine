@@ -107,7 +107,9 @@ Sara Salazar is an AI-generated persona and says so. The line refuses any sara p
    line refuses both.
 5. Add the repo variables `SARA_PAGES_REPO` (owner/repo) and `SARA_PAGES_BASE` (its https Pages address).
 6. Add the repo secret `SARA_PAGINA_TOKEN`: a fine-grained token with Contents read and write on that repo only.
-7. Optional: the repo variable `SARA_FB_PAGE_ID` with the id of her Page. Facebook stays off for sara.
+7. Optional: the repo variable `SARA_FB_PAGE_ID` with the id of her Page. Without it the line uses the id in
+   `canales.json` (`1566111673246442`, her Page "Sara Salazar"). Facebook is on for sara since 15-dic-2026, for images and
+   carousels (section 3, "Sara Facebook Page post").
 8. Ask Lauren to run `-f canal=sara -f modo=comprobar -f seco=false`. It prints the token's scopes, its Pages and the id
    of her Instagram account. Confirm her handle (the registry has the placeholder `sarasalazar`). Lauren puts the id in
    `canales.json` (`sara` > `instagram` > `user_id`) and the handle in `usuario`, by PR. Until that id is there, every
@@ -158,7 +160,8 @@ The table lists the Action form of each case; from a session the same flags (`--
 | YouTube channel text or images | `-f canal=<c> -f donde=youtube -f modo=perfil -f campo=<banner\|descripcion\|palabras\|marca-de-agua> -f archivo=<repo path> -f cita="<N's words>"` | the channel's YouTube OAuth | valve |
 | Dee Dee Facebook Page fields | `-f canal=deedee -f donde=facebook -f modo=perfil -f campo=<fb-about\|fb-description\|fb-foto\|fb-portada> [-f opcion=<letter>] -f cita="<N's words>"` | `DD_INSTAGRAM_TOKEN` (and `DD_PAGINA_TOKEN` for images) | valve, `DD_FB_PAGE_ID` |
 | First comment of a piece | `-f slug=S -f canal=<c> -f donde=youtube,instagram -f modo=comentario` | the platform keys | valve |
-| Facebook Page post | `-f slug=S -f canal=<c> -f donde=facebook -f modo=publicar` (image or carousel after Instagram; a Reel from Pages). Not for sara: the line refuses it | Dee Dee: `DD_INSTAGRAM_TOKEN`, `DD_PAGINA_TOKEN`. NAOS: `NAOS_FB_TOKEN` | valve; `DD_FB_PAGE_ID` or `NAOS_FB_PAGE_ID` |
+| Facebook Page post | `-f slug=S -f canal=<c> -f donde=facebook -f modo=publicar` (image or carousel after Instagram; a Reel from Pages) | Dee Dee: `DD_INSTAGRAM_TOKEN`, `DD_PAGINA_TOKEN`. NAOS: `NAOS_FB_TOKEN` | valve; `DD_FB_PAGE_ID` or `NAOS_FB_PAGE_ID` |
+| Sara Facebook Page post (N, 15-dic-2026: "Turn the engine on for it") | `-f slug=S -f canal=sara -f donde=instagram,facebook -f modo=publicar`, or `donde=facebook` once Instagram has it. Images and carousels only, after Instagram; the piece needs `"sintetico": true`. The line runs `fb_pagina.py publicar S --marca sara`, then sets Meta's AI label on the post (`POST /{post_id}` `is_ai_generated=true`, Graph API v27.0; Meta takes it only when editing a post, so it goes right after the post is created). If the label call fails, the post is out and recorded, the run fails, and `fb_pagina.py etiquetar S --marca sara --de-verdad` sets it again (or N sets it in Meta Business Suite). The line refuses a sara Reel, Story, profile edit or first comment on Facebook; with `donde` empty, Facebook is left out for those and Instagram goes on | `SARA_INSTAGRAM_TOKEN` (the system user token: `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`; seen in comprobar run 49659204571), `SARA_PAGINA_TOKEN` | `PUBLICAR_SARA`, `SARA_PAGES_REPO`, `SARA_PAGES_BASE`; `SARA_FB_PAGE_ID` optional (default `1566111673246442` from `canales.json`) |
 | Check the accounts and tokens | `-f canal=<c> -f modo=comprobar -f seco=false` (read only; no valve). For sara with no account id yet it runs `ig.py --marca sara cuenta`: the token's scopes, its Pages with their linked Instagram account, and the account id | the platform keys | none |
 
 From a session, the same with flags: `--slug`, `--canal`, `--donde`, `--cuando`, `--modo`, `--cita`, `--campo`,
@@ -293,7 +296,7 @@ python3 earn/naos/motor/armar_reels.py --de-verdad --valvula-run <run id> # writ
 | Public or unlisted on YouTube (the line only takes private) | YouTube Studio > Content > Visibility |
 | Open the valve, add or rotate a secret | cpe-engine Settings > Secrets and variables > Actions |
 | Sara's AI-generated profile label | Instagram app > Edit profile > AI-generated profile. Instagram asks this of profiles that feature an AI-generated person (Instagram creators blog, 31-aug-2026). There is no API for it |
-| Sara's Stories: AI disclosure | The line sends Meta's AI label (`is_ai_generated`, from `"sintetico": true`) on Reels, images and carousels, and for sara also on the Story container. The Story label is not verified live: if Meta rejects it, the container fails and nothing posts. The first sara Story goes as a dry run that N approves before the live one. Stories of naos and deedee still go without it. Proposed, not built: write the IPTC field DigitalSourceType `trainedAlgorithmicMedia` into every sara image and video file before it goes to her Pages repo, so the files themselves say they are AI made |
+| Sara's Stories: AI disclosure | The line sends Meta's AI label (`is_ai_generated`, from `"sintetico": true`) on Reels, images and carousels (on her Facebook Page too, by editing the post right after it is created), and for sara also on the Story container. The Story label is not verified live: if Meta rejects it, the container fails and nothing posts. The first sara Story goes as a dry run that N approves before the live one. Stories of naos and deedee still go without it. Proposed, not built: write the IPTC field DigitalSourceType `trainedAlgorithmicMedia` into every sara image and video file before it goes to her Pages repo, so the files themselves say they are AI made |
 | Refresh the NAOS Instagram token (its end is in `instagram/token_estado.json`; the one issued 11-dic ends 2027-02-09) | `python3 earn/naos/motor/instagram/ig.py refrescar`, from a session, with N's go |
 
 ## 6. Known limits today
@@ -303,9 +306,17 @@ python3 earn/naos/motor/armar_reels.py --de-verdad --valvula-run <run id> # writ
 - sara is not in the daily measurement (`canales.json` `"medir": false`): `medir.yml` holds no `SARA_*` key and `medir.py`
   reads only naos and mercury. A later PR.
 - Comments and DMs for sara are not built. `comentarios/comentarios.py` knows only `naos` and `dd`.
-- Facebook is off for every channel in `canales.json` (`activo: false`, org v3). For sara the line refuses Facebook even
-  if it is turned on: `fb_pagina.py` and `dd_perfil.py` know only the NAOS and Hallucinated Alpha Pages. Turning it on is one line there, by PR,
-  on N's word. NAOS has no Page id and `NAOS_FB_TOKEN` failed its probe on 23-nov.
+- Facebook is off for naos and deedee in `canales.json` (`activo: false`, org v3); turning one on is one line there, by PR,
+  on N's word. NAOS has no Page id and `NAOS_FB_TOKEN` failed its probe on 23-nov. For sara it is on since 15-dic-2026
+  (N: "Turn the engine on for it"), images and carousels only. Her Reels on Facebook, her Page's profile fields
+  (`dd_perfil.py` edits only Hallucinated Alpha's Page) and first comments there are not built. Her Page posts share
+  `instagram/fb-publicados.csv` with Dee Dee (one slug, one post); `medir.py` reads only `dd-*` slugs from it, so they are
+  not measured yet. `fb_pagina.py` refuses a sara piece on the NAOS or Hallucinated Alpha Page (slug and `pieza.json`
+  `marca` rules, and her Page id can never be another brand's), and `fb_ronda.py` never takes a sara piece.
+- Sara's Facebook AI label is not verified live. Facebook has no AI-label parameter when a Page photo or post is
+  created; since Graph API v27.0 (4-nov-2026) `is_ai_generated` exists only when editing a Page post, so the line posts
+  and then edits. Between those two calls the post is out without the label for about a second. The first live sara
+  Facebook post: check the label on the post before the next one.
 - A piece whose `pieza.json` `canales` has both `short` and `reel`: the code still requires the Short to be uploaded
   and public before the Reel (an old rule, PROD-08.7, that org v3 section 5 lists as stripped; the code removal is not
   ported yet). `accion_reel.py datos` needs the Short's `url_short` in `publicados.csv` (on `main`, for the Action), and

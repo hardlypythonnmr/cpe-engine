@@ -23,7 +23,8 @@ Steps, in a straight line, for every mode:
   6. claim      the atomic tag reel-claim/<slug>-v<N> (Instagram) or reel-claim/<slug>-<platform>-v<N>, so nothing posts twice
   7. publish    YouTube: subir.py, private with publishAt = the time N approved (YouTube makes it public at that time).
                 Instagram: accion_reel.py datos, pagina, publicar (Reel, image, carousel or story, from pieza.json), no waits.
-                Facebook: fb_pagina.py (image or carousel after Instagram, or a Reel)
+                Facebook: fb_pagina.py (image or carousel after Instagram, or a Reel; Sara: image or carousel only, with the
+                AI label set on the post after it is created). With --donde empty, Facebook is left out where it has no route
   8. record     publicados.csv (written by the platform scripts) and one row per platform in medicion/publicar.csv
 
 Modes:
@@ -103,6 +104,9 @@ MANUAL = {
     ("mover", "facebook"): "Facebook posts from the line are never scheduled: there is nothing to move.",
 }
 AVATAR_YT = "The YouTube profile photo (avatar) has no API: N changes it in YouTube Studio > Customization > Branding."
+FB_MARCA = {"naos": "naos", "mercury": "dd", "sara": "sara"}  # marca_motor -> the Page fb_pagina.py posts to
+FB_TIPOS = {"naos": ("imagen", "carrusel", "reel"), "mercury": ("imagen", "carrusel", "reel"),
+            "sara": ("imagen", "carrusel")}  # what each Page takes from the line (Sara: no Reels yet, N 15-dic-2026)
 
 
 # ---------- the registry ----------
@@ -282,6 +286,12 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
                      f"{a.slug} belongs to {marca} in the engine, not to {a.canal} ({cfg['marca_motor']})")
         plan.chequeo("ia", falla_ia(cfg, a.canal, pieza))
     plan.pieza = pieza
+    if not lista_donde(a.donde) and "facebook" in donde:  # Facebook by default only where it has a route (Sara: images, carousels)
+        razon = falla_ruta_fb(cfg, a.canal, a.modo, pieza)
+        if razon:
+            donde = [d for d in donde if d != "facebook"]
+            plan.donde = donde
+            plan.manual.append(f"Facebook left out (--donde was empty): {razon}")
 
     # 2. valve
     if a.modo != "comprobar":
@@ -460,12 +470,14 @@ def pasos_publicar(plan, d, ahora):
                   reclamo={"slug": a.slug, "version": (r or {}).get("version", "?")})
     elif d == "facebook":
         fb = SCRIPTS["fb_pagina"]
-        if cfg["marca_motor"] not in ("naos", "mercury"):
-            plan.chequeo("facebook", f"fb_pagina.py knows only the NAOS and Hallucinated Alpha Pages; {a.canal} has no Facebook route yet")
+        razon = falla_ruta_fb(cfg, a.canal, "publicar", plan.pieza)
+        if razon:
+            plan.chequeo("facebook", razon)
             return
         if tipo in ("imagen", "carrusel"):
+            marca = ["--marca", FB_MARCA[cfg["marca_motor"]]] if cfg["marca_motor"] == "sara" else []  # dd: fb_pagina's default
             plan.paso("facebook", f"post the {tipo} to the Page after Instagram (fb_pagina publicar)",
-                      argv=[PY, fb, "publicar", a.slug] + (["--de-verdad"] if a.de_verdad else ["--seco"]),
+                      argv=[PY, fb, "publicar", a.slug] + marca + (["--de-verdad"] if a.de_verdad else ["--seco"]),
                       reclamo={"slug": f"{a.slug}-facebook", "version": (r or {}).get("version", "?")})
         elif tipo == "reel":
             base = cfg["pages"].get("base") or (plan.entorno.get("MERCURY_PAGES_BASE") or "").replace("/assets/reels", "")
@@ -477,8 +489,28 @@ def pasos_publicar(plan, d, ahora):
                             "--video", f"{base.rstrip('/')}/assets/reels/{a.slug}.mp4", "--descripcion-archivo", caption]
                       + (["--de-verdad"] if a.de_verdad else ["--seco"]),
                       reclamo={"slug": f"{a.slug}-facebook", "version": (r or {}).get("version", "?")})
-        else:
-            plan.chequeo("facebook", f"a {tipo} has no Facebook Page route (fb_pagina.py takes images, carousels and Reels)")
+
+
+def falla_ruta_fb(cfg, canal, modo, pieza):
+    """'' when the line has a Facebook route for this channel, mode and piece; else why not. Sara's Page (15-dic-2026) takes
+    images and carousels only: no Reels, no profile edits, no first comments there yet."""
+    m = cfg["marca_motor"]
+    if m not in FB_MARCA:
+        return f"fb_pagina.py has no Page for {canal}"
+    if modo == "publicar":
+        tipo = tipo_ig(pieza)
+        if tipo not in FB_TIPOS[m]:
+            if m == "sara":
+                return (f"a {tipo} has no Facebook route for {canal}: fb_pagina.py takes only images and carousels for her Page "
+                        "(no Reels yet)")
+            return f"a {tipo} has no Facebook Page route (fb_pagina.py takes images, carousels and Reels)"
+    elif modo == "programar":
+        return "the line does not schedule Facebook posts: fire modo publicar at the time, like Instagram"
+    elif modo == "comentario":
+        return "the first comment exists for Instagram and YouTube only (fijar.py)"
+    elif modo == "perfil" and m != "mercury":
+        return f"dd_perfil.py edits only the Hallucinated Alpha (Dee Dee) Page, not the Page of {canal}"
+    return ""
 
 
 def pasos_programar(plan, d, ahora):
@@ -592,7 +624,7 @@ def pasos_comprobar(plan, d, ahora):
         plan.paso("youtube", f"read the channel of the token; expected {p['canal_id']} {p.get('handle') or ''}".rstrip(),
                   argv=[PY, SCRIPTS["canal"], "--canal", p["canal_motor"], "estado"], libro=False)
     elif d == "facebook":
-        pid = p.get("pagina_id") or plan.entorno.get(p.get("pagina_variable") or "", "")
+        pid = plan.entorno.get(p.get("pagina_variable") or "", "") or p.get("pagina_id")  # the variable wins, as in fb_pagina.py
         plan.paso("facebook", f"Page id {pid or 'MISSING (' + p.get('pagina_variable', '') + ')'}; active in canales.json: {bool(p.get('activo'))}",
                   funcion=lambda: 0 if pid else 1, libro=False)
 

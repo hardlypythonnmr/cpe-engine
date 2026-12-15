@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pruebas de fb_pagina.py con dobles: sin red y sin credenciales.   python3 prueba_fb_pagina.py"""
-import csv, json, os, shutil, sys, tempfile, unittest, urllib.parse
+import contextlib, csv, io, json, os, shutil, sys, tempfile, unittest, urllib.parse
+from unittest import mock
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -280,6 +281,226 @@ class Leer(Base):
     def test_leer_sin_post(self):
         with self.assertRaisesRegex(fb.ErrorFb, "no hay post que leer"):
             fb.leer("dd-y", True, http=Http(), fb=self.fbcsv, salida=self.out)
+
+
+PAGINA_SARA = "1566111673246442"
+TOKEN_SARA = "EAAS-SARA-789"
+BASE_SARA = "https://hardlypythonnmr.github.io/sara-media"
+ENTORNO_SARA = {"SARA_INSTAGRAM_TOKEN": TOKEN_SARA, "SARA_PAGES_BASE": BASE_SARA}
+SIN_ENTORNO = ("SARA_INSTAGRAM_TOKEN", "SARA_PAGES_BASE", "SARA_FB_PAGE_ID", "DD_INSTAGRAM_TOKEN", "MERCURY_INSTAGRAM_TOKEN",
+               "DD_FB_PAGE_ID", "NAOS_FB_PAGE_ID", "DD_PAGES_BASE", "MERCURY_PAGES_BASE")
+
+
+class HttpSara(Http):
+    """La misma Graph API de mentira, con la Página de Sara y la edición del post (etiqueta de IA)."""
+
+    def __init__(self, fallar=None, url_muerta=False, pagina=PAGINA_SARA):
+        super().__init__(fallar, url_muerta)
+        self.pagina = pagina
+
+    def __call__(self, metodo, url, datos=None, cab=None):
+        if "graph.facebook.com" in url and not (self.fallar and self.fallar in url):
+            self.llamadas.append((metodo, url, datos))
+            ruta = url.split("graph.facebook.com/")[1].split("?")[0].split("/", 1)[1]
+            if ruta == self.pagina and metodo == "GET":
+                return 200, {"id": self.pagina, "access_token": TOKEN_PAGINA}
+            if ruta.endswith("/photos"):
+                self.n += 1
+                return 200, {"id": f"foto{self.n}", "post_id": f"{self.pagina}_{self.n}"}
+            if ruta.endswith("/feed"):
+                return 200, {"id": f"{self.pagina}_77"}
+            if metodo == "POST" and ruta.startswith(self.pagina + "_"):
+                return 200, {"success": True}
+            if metodo == "GET" and "permalink_url" in url:
+                return 200, {"permalink_url": f"https://www.facebook.com/{self.pagina}/posts/1"}
+            self.llamadas.pop()
+        return super().__call__(metodo, url, datos, cab)
+
+
+class Sara(Base):
+    """N, 15-dic-2026: 'Turn the engine on for it'. La Página de Sara Salazar, imágenes y carruseles, con la etiqueta de IA; nunca
+    una pieza de Sara en la Página de NAOS o de Hallucinated Alpha, ni al revés."""
+
+    def setUp(self):
+        super().setUp()
+        self._antes = {k: os.environ.pop(k) for k in SIN_ENTORNO if k in os.environ}
+        os.environ.update(ENTORNO_SARA)
+
+    def tearDown(self):
+        for k in SIN_ENTORNO:
+            os.environ.pop(k, None)
+        os.environ.update(self._antes)
+        super().tearDown()
+
+    def pieza_sara(self, slug="sara-martes", tipo="imagen", sintetico=True, marca="sara", **kw):
+        s = self.pieza(slug=slug, tipo=tipo, canal="sara", **kw)
+        p = os.path.join(self.cola, s, "pieza.json")
+        d = json.load(open(p))
+        d["marca"] = marca
+        if sintetico is None:
+            d.pop("sintetico", None)
+        else:
+            d["sintetico"] = sintetico
+        json.dump(d, open(p, "w"))
+        return s
+
+    def correr_sara(self, slug, de_verdad=False, http=None, base=None, pagina=None):
+        return fb.publicar(slug, de_verdad, pagina=pagina, http=http or HttpSara(), cola=self.cola, publicados=self.pub, fb=self.fbcsv,
+                           base=base, salida=self.out, marca="sara")
+
+    # ---- se niega
+    def test_se_niega_una_pieza_que_no_es_de_sara(self):
+        for slug, marca in (("dd-cierre", "sara"), ("naos-x", "naos"), ("mercury-x", "mercury")):
+            s = self.pieza_sara(slug=slug, marca=marca)
+            with self.assertRaisesRegex(fb.ErrorFb, "no es de Sara Salazar"):
+                self.correr_sara(s)
+
+    def test_se_niega_si_delata_a_mercury(self):
+        s = self.pieza_sara(slug="mercury-cierre")
+        with self.assertRaisesRegex(fb.ErrorFb, "no es de Sara Salazar"):
+            self.correr_sara(s)
+
+    def test_se_niega_sin_sintetico_true(self):
+        for valor in (False, None, "true", 1):
+            s = self.pieza_sara(sintetico=valor)
+            h = HttpSara()
+            with self.assertRaisesRegex(fb.ErrorFb, 'persona de IA .* no dice "sintetico": true'):
+                self.correr_sara(s, True, h)
+            self.assertEqual(h.llamadas, [])
+
+    def test_se_niega_sin_token(self):
+        s = self.pieza_sara()
+        del os.environ["SARA_INSTAGRAM_TOKEN"]
+        os.environ["DD_INSTAGRAM_TOKEN"] = TOKEN  # el token de DD nunca sirve para la Página de Sara
+        h = HttpSara()
+        with self.assertRaisesRegex(fb.ErrorFb, r"^falta SARA_INSTAGRAM_TOKEN$"):
+            self.correr_sara(s, True, h)
+        self.assertEqual(h.llamadas, [])
+
+    def test_se_niega_sin_id_de_pagina(self):
+        with self.assertRaisesRegex(fb.ErrorFb, "falta el id de la Página de Sara Salazar"):
+            fb.pagina_de("sara", {}, canales={})
+        reg = {"sara": {"plataformas": {"facebook": {"pagina_id": ""}}}}
+        with self.assertRaisesRegex(fb.ErrorFb, "falta el id de la Página de Sara Salazar"):
+            fb.pagina_de("sara", {"SARA_FB_PAGE_ID": "  "}, canales=reg)
+
+    def test_la_pagina_sale_de_la_variable_o_del_registro(self):
+        self.assertEqual(fb.pagina_de("sara", {}), PAGINA_SARA)  # canales.json, el valor de verdad
+        self.assertEqual(fb.pagina_de("sara", {"SARA_FB_PAGE_ID": "1234567"}), "1234567")
+
+    def test_se_niega_la_pagina_de_naos_o_de_hallucinated_alpha(self):
+        s = self.pieza_sara()
+        for pagina in (fb.dp.PAGINA_FB, "1475549812298550"):
+            h = HttpSara(pagina=pagina)
+            with self.assertRaisesRegex(fb.ErrorFb, "es la de otra marca"):
+                self.correr_sara(s, True, h, pagina=pagina)
+            self.assertEqual(h.llamadas, [])
+        for var, val in (("DD_FB_PAGE_ID", "111111"), ("NAOS_FB_PAGE_ID", "999999")):
+            with self.assertRaisesRegex(fb.ErrorFb, "es la de otra marca"):
+                fb.pagina_de("sara", {"SARA_FB_PAGE_ID": val, var: val})
+        with self.assertRaisesRegex(fb.ErrorFb, "es la de otra marca"):
+            fb.pagina_de("sara", {"SARA_FB_PAGE_ID": fb.dp.PAGINA_FB})
+
+    def test_una_pieza_de_sara_nunca_va_a_la_pagina_de_dd(self):
+        s = self.pieza_sara(slug="sara-cierre")
+        p = os.path.join(self.cola, s, "pieza.json")
+        d = json.load(open(p)); d["canal"] = "difficult-decision"; json.dump(d, open(p, "w"))
+        self.pieza_sara(slug="sara-otra")
+        h = Http()
+        for slug in ("sara-cierre", "sara-otra"):
+            with self.assertRaisesRegex(fb.ErrorFb, "no es de Done Damages"):
+                self.correr(slug, True, h)
+        self.assertEqual(h.llamadas, [])
+
+    def test_las_imagenes_nunca_salen_del_sitio_de_naos_o_de_otro_canal(self):
+        s = self.pieza_sara()
+        for base in ("https://hardlypythonnmr.github.io/naos-site", "https://hardlypythonnmr.github.io/naos-site/assets/reels",
+                     "http://hardlypythonnmr.github.io/sara-media"):
+            with self.assertRaisesRegex(fb.ErrorFb, "otro canal|no es una URL https"):
+                self.correr_sara(s, base=base)
+        os.environ["DD_PAGES_BASE"] = "https://hardlypythonnmr.github.io/mercury-now/assets/reels"
+        with self.assertRaisesRegex(fb.ErrorFb, "otro canal"):
+            self.correr_sara(s, base="https://hardlypythonnmr.github.io/mercury-now")
+        del os.environ["SARA_PAGES_BASE"]
+        with self.assertRaisesRegex(fb.ErrorFb, "falta SARA_PAGES_BASE"):
+            self.correr_sara(s, True)
+
+    def test_no_es_imagen_ni_carrusel(self):
+        s = self.pieza_sara()
+        p = os.path.join(self.cola, s, "pieza.json")
+        d = json.load(open(p)); d["canales"] = ["reel"]; json.dump(d, open(p, "w"))
+        with self.assertRaisesRegex(fb.ErrorFb, "solo van a la Página las imágenes y los carruseles"):
+            self.correr_sara(s)
+
+    def test_naos_no_toma_imagenes_por_aqui(self):
+        with self.assertRaisesRegex(fb.ErrorFb, "no toma imágenes ni carruseles"):
+            fb.publicar("x", marca="naos", salida=self.out)
+
+    # ---- sale
+    def test_seco_no_llama_y_dice_la_etiqueta(self):
+        s = self.pieza_sara()
+        h = HttpSara()
+        self.assertEqual(self.correr_sara(s, False, h), 0)
+        self.assertEqual(h.llamadas, [])
+        self.assertFalse(os.path.exists(self.fbcsv))
+        self.assertIn(f"a la Página {PAGINA_SARA} (Sara Salazar)", self.salida[0])
+        self.assertTrue(any("is_ai_generated=true" in l for l in self.salida))
+
+    def test_imagen_de_verdad_con_la_etiqueta_de_ia(self):
+        s = self.pieza_sara()
+        h = HttpSara()
+        self.assertEqual(self.correr_sara(s, True, h), 0)
+        fotos = [p for p in h.posts() if p[1].endswith("/photos")]
+        self.assertEqual(len(fotos), 1)
+        self.assertIn(f"graph.facebook.com/v25.0/{PAGINA_SARA}/photos", fotos[0][1])
+        self.assertEqual(fotos[0][2]["url"], f"{BASE_SARA}/assets/imagenes/{s}/imagen.jpg")
+        self.assertEqual(fotos[0][2]["caption"], "Texto.")
+        etiqueta = [p for p in h.posts() if p[1].endswith(f"/{PAGINA_SARA}_1")]
+        self.assertEqual(len(etiqueta), 1)
+        self.assertIn("graph.facebook.com/v27.0/", etiqueta[0][1])
+        self.assertEqual(etiqueta[0][2]["is_ai_generated"], "true")
+        self.assertEqual(etiqueta[0][2]["access_token"], TOKEN_PAGINA)
+        filas = list(csv.DictReader(open(self.fbcsv)))
+        self.assertEqual((filas[0]["slug"], filas[0]["post_id"]), (s, f"{PAGINA_SARA}_1"))
+        todo = "\n".join(self.salida)
+        self.assertIn("Etiqueta de IA: puesta", todo)
+        for secreto in (TOKEN_SARA, TOKEN_PAGINA):
+            self.assertNotIn(secreto, todo)
+        self.assertFalse(any(fb.dp.PAGINA_FB in l[1] for l in h.llamadas))  # nada toca la Página de Hallucinated Alpha
+
+    def test_carrusel_de_verdad_un_post_y_la_etiqueta(self):
+        s = self.pieza_sara(slug="sara-carrusel", tipo="carrusel")
+        h = HttpSara()
+        self.assertEqual(self.correr_sara(s, True, h, base=BASE_SARA + "/assets/reels"), 0)
+        fotos = [p for p in h.posts() if p[1].endswith("/photos")]
+        self.assertEqual([p[2]["url"] for p in fotos], [f"{BASE_SARA}/assets/carruseles/{s}/{n}" for n in ("1.jpg", "2.jpg", "3.jpg")])
+        self.assertTrue(all(p[2]["published"] == "false" for p in fotos))
+        feed = [p for p in h.posts() if p[1].endswith("/feed")]
+        self.assertEqual(len(feed), 1)
+        self.assertEqual([p[2]["is_ai_generated"] for p in h.posts() if p[1].endswith(f"/{PAGINA_SARA}_77")], ["true"])
+
+    def test_sin_etiqueta_avisa_anota_y_se_puede_repetir(self):
+        s = self.pieza_sara()
+        h = HttpSara(fallar=f"v27.0/{PAGINA_SARA}_1")
+        self.assertEqual(self.correr_sara(s, True, h), 1)  # el post salió: se anota (nunca dos veces) y la corrida falla
+        todo = "\n".join(self.salida)
+        self.assertIn("SIN la etiqueta de IA", todo)
+        self.assertIn(f"fb_pagina.py etiquetar {s} --marca sara --de-verdad", todo)
+        for secreto in (TOKEN_SARA, TOKEN_PAGINA):
+            self.assertNotIn(secreto, todo)
+        self.assertEqual(len(fb.leer_fb(self.fbcsv)), 1)
+        h2 = HttpSara()
+        self.assertEqual(fb.etiquetar(s, "sara", True, http=h2, fb=self.fbcsv, salida=self.out), 0)
+        self.assertEqual([p[2]["is_ai_generated"] for p in h2.posts()], ["true"])
+        with self.assertRaisesRegex(fb.ErrorFb, "solo para las marcas que la exigen"):
+            fb.etiquetar(s, "dd", True, http=h2, fb=self.fbcsv, salida=self.out)
+
+    def test_main_marca_sara_seco(self):
+        s = self.pieza_sara()
+        with mock.patch.object(fb.registro, "COLA_APROBAR", self.cola), mock.patch.object(fb.registro, "PUBLICADOS", self.pub), \
+                mock.patch.object(fb, "FB_PUBLICADOS", self.fbcsv), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(fb.main(["publicar", s, "--marca", "sara"]), 0)
+        self.assertIn("(Sara Salazar)", out.getvalue())
 
 
 class Libro(Base):
