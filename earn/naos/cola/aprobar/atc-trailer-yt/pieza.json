@@ -6,7 +6,7 @@
  "descripcion": "Season 1 trailer. Two desks run by AI agents, Pilot and Allocator, trade the same three engines for 30 days: Rulebook, Twin Engine and Quick, with $1,000 in demo dollars each on one OKX demo account. Pilot can lean into its mix or skip trades at six set times a day; Allocator shifts its weights once a day and never adds risk. The winner earns more for every unit of risk, with the costs it actually paid.\n\nDay 1 began Monday 14 Dec at 7 PM ET, midnight in London. The close posts every night at 7:30 PM ET, and the finale is Wed 13 Jan.\n\nPick your desk: Pilot or Allocator. We read the tally on Day 30.\n\nBacktest figures on screen are simulated. Pixel art drawn in code with AI; the voices are synthetic (ElevenLabs).\nDemo account, simulated dollars. Not financial advice. DYOR.",
  "sintetico": true,
  "alt": "Pixel art, 9:16, in one burgundy ink on an arcade handheld: Pilot the hummingbird and Allocator the pangolin. It opens on Pilot's first call typed on a slip, walks through the three engines, the weights, the test ladder, the brake and the score, with captions under two synthetic voices, and ends on Pick your desk below and the demo-account line.",
- "datos_utc": "",
+ "datos_utc": "2026-12-15T00:24:04Z",
  "sin_cifras": false,
  "cifras_fijas": true,
  "canales": [
@@ -15,7 +15,33 @@
  "video": "video.mp4",
  "portada": "portada.jpg",
  "seccion": "atc",
- "revisiones": [],
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 dafbe28c11ee42923a5a99596a7fee585b3652b4a95493cf071bf9578285f128 equals the Arcade fork's; earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/trailer-v7.1-final.mp4 @ e47f257deba71e517285cae774ca1e2f6f42c74b"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "55.081 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.6 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.2 LUFS integrated, -1.7 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "Pending",
+   "nota": "the checkpoint's re-read of the final against the journal (cortes/trailer-v7-verificacion.md, items 1 and 41 were open at 22:20Z); N sees this before his word"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
  "sale_utc": "2026-12-15T02:30:00Z",
  "pie": "",
  "tags_youtube": [
@@ -30,11 +56,11 @@
  "silencioso": false,
  "marca": "mercury",
  "fuente": {
-  "archivo": "",
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/trailer-v7.1-final.mp4",
   "rama": "claude/modest-thompson-hos9xv",
-  "commit": "",
-  "sha256": "",
+  "commit": "e47f257deba71e517285cae774ca1e2f6f42c74b",
+  "sha256": "dafbe28c11ee42923a5a99596a7fee585b3652b4a95493cf071bf9578285f128",
   "version": "trailer v7.1, final",
-  "nota": "filled by atc_trailer.py stage from the Arcade fork's final file; empty until then"
+  "nota": "video.mp4 is this file, byte for byte"
  }
 }

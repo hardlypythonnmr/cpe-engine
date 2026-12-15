@@ -1,0 +1,20 @@
+{
+ "slug": "atc-trailer-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-15T02:30:00Z",
+ "datos_utc": "2026-12-15T00:24:04Z",
+ "hash_contenido": "3d5c8587c36750956f45c10cdf2dfea2aee45cda0369c8941a3693ef78d81220",
+ "hashes": {
+  "short": "872564c84d77aac947ccc5f97bcbef848fb576e285af8590782cf12fbdc42f53"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue"
+}
