@@ -1,9 +1,9 @@
 {
  "slug": "atc-escuela-01-ig",
  "issue": null,
- "version": 2,
+ "version": 3,
  "estado": "aprobado",
- "sale_utc": "2026-12-15T19:00:00Z",
+ "sale_utc": "2026-12-16T00:15:00Z",
  "datos_utc": "2026-12-15T09:14:05Z",
  "hash_contenido": "def5321d3f5cb7ed7307964b059a9ff7fdaf5d562a93f5cd34c7e293fcccfc88",
  "hashes": {
@@ -18,22 +18,21 @@
  "datos_max_h": 0,
  "preparado": "sin-issue",
  "reabierto": {
-  "utc": "2026-12-15T15:59:29Z",
-  "de_version": 1,
-  "de_estado": "vetada",
-  "de_hash": "f6dcc5b74904ef90ef65329cd7f11825f94bb1334a65afae50b42784e2546f41",
-  "retirado": false,
-  "cita": "Que entren también"
+  "utc": "2026-12-15T23:10:26Z",
+  "de_version": 2,
+  "de_estado": "aprobado",
+  "de_hash": "def5321d3f5cb7ed7307964b059a9ff7fdaf5d562a93f5cd34c7e293fcccfc88",
+  "retirado": true
  },
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-15T16:02:00Z",
+ "aprobado_evento_utc": "2026-12-15T22:52:00Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "Que entren también (Recommended)",
-  "decidido_utc": "2026-12-15T16:02:00Z",
-  "version": 2,
+  "cita": "Post tonight",
+  "decidido_utc": "2026-12-15T22:52:00Z",
+  "version": 3,
   "hash_contenido": "def5321d3f5cb7ed7307964b059a9ff7fdaf5d562a93f5cd34c7e293fcccfc88",
-  "leyenda": "aprobado por N en la mesa, 2026-12-15T16:02:00Z: Que entren también (Recommended)",
-  "registrado_utc": "2026-12-15T16:02:10Z"
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T22:52:00Z: Post tonight",
+  "registrado_utc": "2026-12-15T23:10:35Z"
  }
 }
