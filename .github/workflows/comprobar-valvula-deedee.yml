@@ -1,0 +1,21 @@
+# One-off check (main, 15 Dec ~01:25Z): which valve name the repo holds. N set "Dd_publicar"; the line reads PUBLICAR_DEEDEE.
+# Prints only set/unset and the plain values of two repository variables (variables are not secrets). Removed after it ran.
+name: comprobar valvula deedee
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/comprobar-valvula-deedee.yml"]
+permissions:
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the valve names
+        env:
+          V1: ${{ vars.PUBLICAR_DEEDEE }}
+          V2: ${{ vars.DD_PUBLICAR }}
+        run: |
+          echo "PUBLICAR_DEEDEE=${V1:-unset}"
+          echo "DD_PUBLICAR=${V2:-unset}"
