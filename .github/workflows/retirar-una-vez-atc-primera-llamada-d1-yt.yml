@@ -1,0 +1,29 @@
+# One-off (15 Dec 2026): N asked for changes to this piece at 13:20Z (Kokoro voice and subtitles for the first call; no skill-test line
+# in the cold open). This takes the scheduled YouTube upload back to private with no date (modo retirar), so the old cut never goes public.
+# It runs when this file lands on main, waits until 13:32:00Z (publicar.yml keeps one pending run) and disables itself.
+name: retirar una vez atc-primera-llamada-d1-yt
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/retirar-una-vez-atc-primera-llamada-d1-yt.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Wait for 13:32:00Z
+        run: |
+          ahora=$(date -u +%s); desde=$(date -u -d 2026-12-15T13:32:00Z +%s)
+          if [ "$ahora" -lt "$desde" ]; then sleep $((desde - ahora)); fi
+      - name: Dispatch publicar.yml modo retirar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=atc-primera-llamada-d1-yt -f canal=deedee -f donde=youtube -f cuando=now -f modo=retirar -f seco=false
+      - name: Disable this one-off workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable retirar-una-vez-atc-primera-llamada-d1-yt.yml -R "$GITHUB_REPOSITORY"
