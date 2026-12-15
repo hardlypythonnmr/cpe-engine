@@ -338,5 +338,19 @@ class DoblePublicacion(Pieza):
         self.assertIn("run 222 is not over", detalle)
 
 
+class AlarmaDeArmar(unittest.TestCase):
+    """armar_reels.py writes an alarm row to medicion/publicar.csv; the hourly check prints it while the Reel has no cron."""
+
+    def test_imprime_la_alarma_sin_cron(self):
+        libro = [dict(utc="2026-12-15T09:00:00Z", canal="naos", slug="s", plataforma="instagram", modo="armar",
+                      cuando="2026-12-15T14:00:00Z", resultado="alarma", detalle="Short not uploaded")]
+        lineas = rc.lineas_alarma(libro, [], [fila(slug="s")], T)
+        self.assertEqual(len(lineas), 1)
+        self.assertIn("ALARMA", lineas[0])
+        self.assertIn("Short not uploaded", lineas[0])
+        armado = dict(slug="s", hora=T, canal="naos", donde="instagram", cuando="")
+        self.assertEqual(rc.lineas_alarma(libro, [armado], [fila(slug="s")], T), [])
+
+
 if __name__ == "__main__":
     unittest.main()

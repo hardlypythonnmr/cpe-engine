@@ -10,7 +10,8 @@ this step; and on the veto question, 13:05:56Z, "Que entren también". The queue
   python3 earn/naos/motor/republicar_dia.py --csv <republish-plan.csv> --privados --valvula-run <run id>   (mover dry, the 14)
 
 Which rows: draft_upload_day == --dia, plus the Instagram-only rows whose slot falls on --dia or the next --ig-dias days and
-before --ig-hasta (the NAOS Instagram token window; it expires 2026-12-15, N renews on 8-dic). For each piece, in order:
+before --ig-hasta (the NAOS Instagram token window: by default the end of the token issued last in
+instagram/token_estado.json; the CLI value overrides it). For each piece, in order:
   1. skip with the reason: file changed since approval, stale or Ekadashi, private on YouTube with no date (mover-or-studio),
      Dee Dee, already live or scheduled, slot passed, Instagram slot outside the token window (YouTube still goes)
   2. quota: the YouTube upload must fit in today's quota (cuota_yt.puede "shorts"); if not, the day stops before touching it
@@ -33,6 +34,7 @@ for _p in (AQUI, os.path.join(AQUI, "aprobar")):
         sys.path.insert(0, _p)
 import registro  # noqa: E402
 import cuota_yt  # noqa: E402
+import armar_reels  # noqa: E402  (token_hasta: the Instagram token window)
 
 RAIZ = os.path.normpath(os.path.join(AQUI, ".."))  # earn/naos
 REPO = os.path.normpath(os.path.join(RAIZ, "..", ".."))
@@ -53,7 +55,8 @@ SITIO = "/home/user/naos-site"  # naos-site checkout: Pages copies of the Reels 
 LFS_OBJETOS = "/home/user/n-system/.git/lfs/objects"  # objects already fetched from n-system's LFS server (git lfs fetch)
 # Left out for N to see: the file changed since his approval (REPUBLISH-PLAN-2026-12-04.md section 0)
 CAMBIADAS = {"manifesting-or-avoiding", "quick-check-47", "closer-or-space-both-sides", "lokah-samastah-16-minutes-for-study"}
-IG_HASTA = "2026-12-15T00:00:00Z"  # the token expires on 15-dic (hour unknown): only slots before that day
+IG_HASTA_VIEJO = "2026-12-15T00:00:00Z"  # the first token's end: used only when token_estado.json cannot be read
+IG_HASTA = armar_reels.token_hasta() or IG_HASTA_VIEJO  # the end of the token issued last (token_estado.json)
 COSTO_SHORT = 103  # channels.list 1 + videos.insert 1 + playlistItems 50 + thumbnails 50 + videos.list 1 (Debs, 4-dic)
 MARGEN = dt.timedelta(minutes=20)
 FORMATO_IG = ("reel", "historia", "carrusel", "imagen")
@@ -493,7 +496,7 @@ def privados(filas, a):
     return 0
 
 
-def main(argv=None):
+def argumentos(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("--csv", required=True, help="republish-plan.csv (n-system, channels/naos)")
     ap.add_argument("--dia", help="YYYY-MM-DD: the upload day of the plan")
@@ -504,11 +507,16 @@ def main(argv=None):
     ap.add_argument("--solo", nargs="*", default=[], help="only these slugs (tests)")
     ap.add_argument("--privados", action="store_true", help="dry modo mover for the private uploads with no date, then exit")
     a = ap.parse_args(argv)
+    if not a.privados and (not a.dia or not re.match(r"^\d{4}-\d{2}-\d{2}$", a.dia)):
+        ap.error("--dia YYYY-MM-DD")
+    return a
+
+
+def main(argv=None):
+    a = argumentos(argv)
     filas = leer_csv(a.csv)
     if a.privados:
         return privados(filas, a)
-    if not a.dia or not re.match(r"^\d{4}-\d{2}-\d{2}$", a.dia):
-        ap.error("--dia YYYY-MM-DD")
     if not a.seco:
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
             sys.exit("live: run it from a checkout of main")
