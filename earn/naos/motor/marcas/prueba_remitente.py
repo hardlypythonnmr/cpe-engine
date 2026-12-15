@@ -131,6 +131,7 @@ print("ok")
 """
 
 TODOS = ("primera_llamada", "cierre_1v1", "semana_1v1", "boleta")
+V2 = sorted(TODOS)  # plan v2.1's keys (SY-3's draft); historia_punto is the Stories' checkpoint, under SY-4
 
 
 def nombre_falso(f):
@@ -238,15 +239,16 @@ def si_firmado(rend, formatos=("primera_llamada", "cierre_1v1", "semana_1v1"), v
 class Franjas(unittest.TestCase):
     def test_las_cuatro_franjas_de_la_temporada(self):
         f = lambda s: R.slots(dt.date.fromisoformat(s), CFG)
+        P = [("08:50", "historia_punto"), ("16:40", "historia_punto")]  # the Story checkpoints from Wed 16 (D-677)
         self.assertEqual(f("2026-12-14"), [])  # the switch-over: no v2 slot
         self.assertEqual(f("2026-12-15"), [("08:30", "primera_llamada"), ("19:30", "cierre_1v1")])
-        self.assertEqual(f("2026-12-19"), [("08:30", "primera_llamada"), ("19:30", "cierre_1v1")])
-        self.assertEqual(f("2026-12-20"), [("08:30", "primera_llamada"), ("19:30", "cierre_1v1"), ("20:00", "semana_1v1"),
-                                           ("20:30", "boleta")])
+        self.assertEqual(f("2026-12-19"), sorted([("08:30", "primera_llamada"), ("19:30", "cierre_1v1")] + P))
+        self.assertEqual(f("2026-12-20"), sorted([("08:30", "primera_llamada"), ("19:30", "cierre_1v1"), ("20:00", "semana_1v1"),
+                                                  ("20:30", "boleta")] + P))
         self.assertEqual(CFG["formatos"]["boleta"]["salidas"], ["ig_carrusel", "yt_short"])  # plan v2.1 4.1
         self.assertEqual(CFG["formatos"]["boleta"]["renderer"], "boleta.py")
-        self.assertEqual(f("2027-01-12"), [("08:30", "primera_llamada"), ("19:30", "cierre_1v1")])  # Day 29's close
-        self.assertEqual(f("2027-01-13"), [("08:30", "primera_llamada")])  # Day 30's close is final.py's
+        self.assertEqual(f("2027-01-12"), sorted([("08:30", "primera_llamada"), ("19:30", "cierre_1v1")] + P))  # Day 29's close
+        self.assertEqual(f("2027-01-13"), sorted([("08:30", "primera_llamada")] + P))  # Day 30's close is final.py's
         self.assertEqual(f("2027-01-14"), [])
         domingos = [d for d in (dt.date(2026, 12, 15) + dt.timedelta(days=i) for i in range(31)) if ("20:00", "semana_1v1") in R.slots(d, CFG)]
         self.assertEqual([d.isoformat() for d in domingos], ["2026-12-20", "2026-12-27", "2027-01-03", "2027-01-10"])
@@ -712,13 +714,13 @@ class Puerta(unittest.TestCase):
         b = R.cargar(BORRADOR)
         sy3 = b["borradores"][0]
         self.assertEqual(sy3["id"], "SY-3")
-        self.assertEqual(sorted(sy3["formatos"]), sorted(CFG["formatos"]))
+        self.assertEqual(sorted(sy3["formatos"]), V2)  # the v2 keys; the Story checkpoint is SY-4's (D-677)
         self.assertIsNone(sy3["palabras"])
         self.assertIsNone(sy3["dicho_utc"])
         self.assertNotIn("filas", b)
         self.assertIsNone(registro.fila_permanente("SY-3", "cierre_1v1", utc("2026-12-20T00:30:00"), ruta=BORRADOR)[0])
         self.assertIn("and Pilot's report card (Sunday 8:30 PM ET)", sy3["texto_propuesto"])  # plan v2.1 4.3
-        self.assertEqual(sorted(sy3["plantillas"]), sorted(CFG["formatos"]))
+        self.assertEqual(sorted(sy3["plantillas"]), V2)
         self.assertTrue(all(x["version"] is None for x in sy3["plantillas"].values()))
 
     def test_la_plantilla_aprobada(self):
@@ -774,10 +776,15 @@ class Dia(unittest.TestCase):
             R.cargar = orig
         self.assertEqual(rc, 0)
         e = self.entradas()
-        self.assertEqual(sorted(e), ["0830-primera_llamada.json", "1930-cierre_1v1.json", "2000-semana_1v1.json", "2030-boleta.json"])
+        self.assertEqual(sorted(e), ["0830-primera_llamada.json", "0850-historia_punto.json", "1640-historia_punto.json",
+                                     "1930-cierre_1v1.json", "2000-semana_1v1.json", "2030-boleta.json"])
         b = e.pop("2030-boleta.json")  # boleta.py has not landed: skipped, as plan v2.1 says, not refused
         self.assertEqual((b["resultado"], b["decision"]), ("saltado", "no"))
         self.assertIn("boleta.py has not landed", b["razon"])
+        for k in ("0850-historia_punto.json", "1640-historia_punto.json"):  # no historia_punto.py in these fake renderers
+            b = e.pop(k)
+            self.assertEqual((b["resultado"], b["decision"]), ("saltado", "no"))
+            self.assertIn("historia_punto.py has not landed", b["razon"])
         for x in e.values():
             self.assertEqual(x["chequeo"], "ok", x.get("chequeo"))
             self.assertEqual((x["decision"], x["resultado"]), ("no", "retenido"))
@@ -796,7 +803,7 @@ class Dia(unittest.TestCase):
         rc = self.correr_main("dia", "2026-12-20", "--suponer-valvula", "on", si=si_firmado(self.rend))
         self.assertEqual(rc, 0)
         for x in self.entradas().values():
-            if x["formato"] == "boleta":
+            if x["formato"] in ("boleta", "historia_punto"):
                 continue
             self.assertEqual(x["decision"], "enviaria", x.get("razon"))
             self.assertTrue(all(v.startswith("publicar.yml slug=ha-") and v.endswith("modo=publicar seco=false") for v in x["linea"].values()))
@@ -807,7 +814,7 @@ class Dia(unittest.TestCase):
         rc = self.correr_main("dia", "2026-12-20", "--suponer-valvula", "on", si=si_firmado(self.rend, version="0123456789ab"))
         self.assertEqual(rc, 0)
         for x in self.entradas().values():
-            if x["formato"] == "boleta":
+            if x["formato"] in ("boleta", "historia_punto"):
                 continue
             self.assertEqual(x["resultado"], "retenido")
             self.assertIn("template changed", x["razon"])
@@ -1129,6 +1136,8 @@ class Disparos(unittest.TestCase):
     def test_lo_que_falto(self):
         c = os.path.join(tempfile.mkdtemp(dir=TMP), "cola")
         escribir(os.path.join(c, "2026-12-17", "0830-primera_llamada.json"), {})
+        for k in ("0850", "1640"):  # the Story checkpoints ran
+            escribir(os.path.join(c, "2026-12-17", f"{k}-historia_punto.json"), {})
         self.assertEqual(R.faltan(dt.date(2026, 12, 17), CFG, c, utc("2026-12-18T01:00:00")), [])  # the close's window is open
         self.assertEqual(R.faltan(dt.date(2026, 12, 17), CFG, c, utc("2026-12-18T01:31:00")), [(ny("2026-12-17T19:30"), "cierre_1v1")])
         self.assertEqual(R.faltan(dt.date(2026, 12, 18), CFG, c, utc("2026-12-18T14:31:00")), [(ny("2026-12-18T08:30"), "primera_llamada")])
@@ -1331,6 +1340,357 @@ class Linea(unittest.TestCase):
         self.assertEqual(dict(a2[1]), {"slug": "ha-cold-open", "canal": "deedee", "donde": "instagram,facebook",
                                        "cuando": "2099-01-01T17:00:00Z", "modo": "publicar", "seco": "false"})
         self.assertLessEqual(a2[3], dt.datetime.now(UTC) + dt.timedelta(minutes=R.LIBRE_MAX_MIN))  # within the job's hours
+
+
+# ---------- the Story checkpoints (historia_punto, D-677: N, 15-dec-2026 ~17:10Z, "Yes, all 5 kinds") ----------
+
+def ms(s):
+    return str(int(utc(s).timestamp() * 1000))
+
+
+def fill(ord_id, inst, lado, sz, px, cuando):
+    return {"ordId": ord_id, "instId": inst, "side": lado, "fillSz": str(sz), "fillPx": str(px), "ts": ms(cuando),
+            "fillTime": ms(cuando), "tag": "x"}
+
+
+def contienda_punto(d, edad_min=38, sin_asignador=False):
+    """Demo files for Wed 16 Dec (Day 2): both desks' equity lines and fills. Pilot's newest row before 08:50 New York
+    (13:50Z) is edad_min old at the slot. A pre-season row (1,020) must never be the season high; a fill at exactly 13:50Z
+    belongs to the 08:50 window, not the 16:40 one; a fill under piloto/seco/ is never read."""
+    escribir(os.path.join(d, "1v1", "inicio.json"), {"hora": "2026-12-15T00:11:03Z", "capital": 1000.0,
+                                                     "mesas": {"piloto": {"capital": 1000.0}, "asignador": {"capital": 1000.0}},
+                                                     "temporada": {"k": 0, "inicio": "2026-12-15T00:00:00Z", "fin": "2027-01-14T00:00:00Z"}})
+    reciente = z(utc("2026-12-16T13:50:00") - dt.timedelta(minutes=edad_min))
+    escribir(os.path.join(d, "piloto", "equidad.jsonl"), [
+        {"hora": "2026-12-14T23:30:00Z", "equity": 1020.0}, {"hora": "2026-12-15T00:07:00Z", "equity": 1000.0},
+        {"hora": "2026-12-15T23:12:00Z", "equity": 1004.0}, {"hora": "2026-12-16T08:12:00Z", "equity": 1012.5},
+        {"hora": reciente, "equity": 1007.43}, {"hora": "2026-12-16T21:12:00Z", "equity": 1009.9}])
+    escribir(os.path.join(d, "asignador", "equidad.jsonl"), [] if sin_asignador else [
+        {"hora": "2026-12-15T00:07:00Z", "equity": 1000.0}, {"hora": "2026-12-15T23:12:00Z", "equity": 998.0},
+        {"hora": "2026-12-16T13:12:00Z", "equity": 990.02}, {"hora": "2026-12-16T21:12:00Z", "equity": 985.0}])
+    escribir(os.path.join(d, "piloto", "fills.jsonl"), [
+        fill("p-old", "BTC-USDT-SWAP", "sell", 0.1, 97000, "2026-12-15T22:00:00"),
+        fill("p-a", "BTC-USDT-SWAP", "sell", 0.2, 98000, "2026-12-16T02:00:00"),
+        fill("p-a", "BTC-USDT-SWAP", "sell", 0.3, 98100, "2026-12-16T02:00:05"),
+        fill("p-edge", "XRP-USDT-SWAP", "buy", 10, 0.51234, "2026-12-16T13:50:00"),
+        fill("p-c", "SOL-USDT-SWAP", "buy", 1.5, 190.123, "2026-12-16T15:00:00")])
+    escribir(os.path.join(d, "piloto", "seco", "fills.jsonl"), [fill("seco-1", "ETH-USDT-SWAP", "buy", 1, 3000, "2026-12-16T03:00:00")])
+    escribir(os.path.join(d, "asignador", "fills.jsonl"), [fill("a-d", "ETH-USDT-SWAP", "buy", 1.0, 3000.5, "2026-12-16T05:00:00")])
+    return d
+
+
+def numeros_punto(manana=True):
+    """What historias.punto writes for the fixture, figure by figure, computed by hand (labels as historias.py writes them)."""
+    if manana:
+        return [{"que": "Pilot equity", "valor": "$1,007.43", "fuente": "piloto/equidad.jsonl:5"},
+                {"que": "Pilot since the 7 PM ET close", "valor": "+0.34%", "fuente": "against 1004.0000"},
+                {"que": "Pilot season high", "valor": "$1,012.50", "fuente": "piloto/equidad.jsonl:4"},
+                {"que": "Pilot fall from its season high", "valor": "−0.50%", "fuente": "x"},
+                {"que": "Pilot orders filled in the window", "valor": "2", "fuente": "piloto/fills.jsonl"},
+                {"que": "Allocator equity", "valor": "$990.02", "fuente": "asignador/equidad.jsonl:3"},
+                {"que": "Allocator since the 7 PM ET close", "valor": "−0.80%", "fuente": "against 998.0000"},
+                {"que": "Allocator season high", "valor": "$1,000.00", "fuente": "asignador/equidad.jsonl:1"},
+                {"que": "Allocator fall from its season high", "valor": "−1.00%", "fuente": "x"},
+                {"que": "Allocator orders filled in the window", "valor": "1", "fuente": "asignador/fills.jsonl"},
+                {"que": "Pilot sold BTC, average fill price", "valor": "98,060.00", "fuente": "piloto/fills.jsonl:2,3"},
+                {"que": "Pilot bought XRP, average fill price", "valor": "0.5123", "fuente": "piloto/fills.jsonl:4"},
+                {"que": "Allocator bought ETH, average fill price", "valor": "3,000.50", "fuente": "asignador/fills.jsonl:1"},
+                {"que": "the time of the row read", "valor": "8:12 AM", "fuente": "the equity rows above"},
+                {"que": "the window starts", "valor": "7:00 PM", "fuente": "the plan's window"}]
+    return [{"que": "Pilot equity", "valor": "$1,009.90", "fuente": "x"},
+            {"que": "Pilot since the 7 PM ET close", "valor": "+0.59%", "fuente": "x"},
+            {"que": "Pilot season high", "valor": "$1,012.50", "fuente": "x"},
+            {"que": "Pilot fall from its season high", "valor": "−0.26%", "fuente": "x"},
+            {"que": "Pilot orders filled in the window", "valor": "1", "fuente": "x"},
+            {"que": "Allocator equity", "valor": "$985.00", "fuente": "x"},
+            {"que": "Allocator since the 7 PM ET close", "valor": "−1.30%", "fuente": "x"},
+            {"que": "Allocator season high", "valor": "$1,000.00", "fuente": "x"},
+            {"que": "Allocator fall from its season high", "valor": "−1.50%", "fuente": "x"},
+            {"que": "Allocator orders filled in the window", "valor": "0", "fuente": "x"},
+            {"que": "Pilot bought SOL, average fill price", "valor": "190.12", "fuente": "x"},
+            {"que": "the time of the row read", "valor": "4:12 PM", "fuente": "x"},
+            {"que": "the window starts", "valor": "8:50 AM", "fuente": "x"}]
+
+
+AVISO_HISTORIA = "DEMO ACCOUNT, SIMULATED DOLLARS. NOT FINANCIAL ADVICE. DYOR."
+MANANA, TARDE = ny("2026-12-16T08:50"), ny("2026-12-16T16:40")
+
+RENDERER_PUNTO = """import argparse, json, os, sys
+CONTRATO_1V1 = {"formato": "historia_punto", "carpetas": ["earn/content-production-enterprise/atc/lanzamiento/historias"]}
+AQUI = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser()
+for x in ("--datos", "--ahora", "--salida"):
+    ap.add_argument(x)
+ap.add_argument("--sin-video", action="store_true")
+a = ap.parse_args()
+if not a.sin_video:
+    sys.exit("a Story checkpoint is an image: the sender must pass --sin-video")
+p = json.load(open(os.path.join(AQUI, "plan.json"))).get("historia_punto|" + a.ahora)
+if not p:
+    print("REFUSED: nothing to show")
+    sys.exit(3)
+os.makedirs(a.salida, exist_ok=True)
+from PIL import Image
+Image.new("RGB", tuple(p.get("tam", (1080, 1920))), (90, 10, 20)).save(os.path.join(a.salida, p["id"] + ".jpg"), "JPEG", quality=90)
+nj = {k: v for k, v in p.items() if k != "tam"}
+json.dump(nj, open(os.path.join(a.salida, p["id"] + ".numeros.json"), "w"), ensure_ascii=False)
+print("ok")
+"""
+
+
+def renderer_punto(d):
+    with open(os.path.join(d, "historia_punto.py"), "w") as f:
+        f.write(RENDERER_PUNTO)
+    return d
+
+
+def plan_punto(t, **cambios):
+    p = {"formato": "historia_punto", "id": f"historia-punto-{t.strftime('%Y%m%d-%H%M')}", "aviso_en_cuadro": True,
+         "aviso": AVISO_HISTORIA, "numeros": numeros_punto(t.hour < 12), "titulo": "Hallucinated Alpha Story: Checkpoint"}
+    p.update(cambios)
+    return p
+
+
+class HistoriaPunto(unittest.TestCase):
+    """The Story checkpoint at 08:50 and 16:40 New York: its slots, its dispatcher, its fresh files, its number check, its
+    output (one Story image, no caption) and its staging for the line under N's standing row SY-4."""
+
+    def setUp(self):
+        self.d = contienda_punto(tempfile.mkdtemp(dir=TMP))
+        self.D = R.leer_1v1(self.d)
+
+    def test_las_dos_franjas_y_el_formato(self):
+        self.assertEqual(R.debidas(MANANA, CFG), ["historia_punto"])
+        self.assertEqual(R.debidas(TARDE, CFG), ["historia_punto"])
+        self.assertEqual((R.iso(MANANA), R.iso(TARDE)), ("2026-12-16T13:50:00Z", "2026-12-16T21:40:00Z"))
+        self.assertEqual(R.debidas(ny("2026-12-15T08:50"), CFG), [])  # from Wed 16
+        self.assertEqual(R.debidas(ny("2027-01-13T16:40"), CFG), ["historia_punto"])
+        self.assertEqual(R.debidas(ny("2027-01-14T08:50"), CFG), [])
+        f = CFG["formatos"]["historia_punto"]
+        self.assertEqual((f["nombre"], f["salidas"], f["renderer"], f["sin_renderer"], f["origen"]),
+                         ("Checkpoint Story", ["ig_historia"], "historia_punto.py", "saltar", "codigo"))
+        s = [x for x in CFG["slots"] if x["formato"] == "historia_punto"]
+        self.assertEqual(sorted((x["hora"], x["dias"], x["desde"], x["hasta"]) for x in s),
+                         [("08:50", "todos", "2026-12-16", "2027-01-13"), ("16:40", "todos", "2026-12-16", "2027-01-13")])
+        raiz = tempfile.mkdtemp(dir=TMP)  # a pushed tick works too
+        ruta = R.escribir_tick(R.ruta_tick(MANANA, "historia_punto", os.path.join(raiz, R.TICKS_REL)),
+                               R.tick_marca(MANANA, "historia_punto", CFG))
+        item, por_que = R.leer_tick(ruta, CFG, utc("2026-12-16T12:00:00"), raiz)
+        self.assertEqual((por_que, item["formato"]), ("", "historia_punto"))
+
+    def test_el_despachador_de_los_puntos(self):
+        """historias-punto.yml: a cron 3 hours before each slot (crons ran 26 to 142 min late), a wait to 14 minutes before,
+        then marcas.yml with the slot; nothing before Wed 16 or after 13 Jan; never past the slot's window; no secret."""
+        import re
+        import yaml
+        with open(os.path.join(os.path.dirname(FLUJO), "historias-punto.yml"), encoding="utf-8") as f:
+            texto = f.read()
+        flujo = yaml.safe_load(texto)
+        on = flujo.get(True) or flujo.get("on")
+        self.assertEqual(sorted(on), ["schedule"])
+        crones = [c["cron"] for c in on["schedule"]]
+        self.assertEqual(crones, ["50 10 * * *", "40 18 * * *"])
+        for c, t in zip(crones, (MANANA, TARDE)):  # each cron 3 hours before its slot's UTC minute
+            mm, hh = map(int, c.split()[:2])
+            self.assertEqual((t.astimezone(UTC) - dt.timedelta(hours=3)).strftime("%H:%M"), f"{hh:02d}:{mm:02d}")
+        self.assertEqual(flujo["permissions"], {"contents": "read"})
+        (job,) = flujo["jobs"].values()
+        self.assertEqual(job["permissions"], {"actions": "write", "contents": "read"})
+        self.assertEqual(re.findall(r"secrets\.(\w+)", texto), [])
+        corre = "\n".join(st.get("run", "") for st in job["steps"])
+        self.assertNotIn("publicar.yml", corre)  # it dispatches the sender, never the line itself
+        for st in job["steps"]:
+            self.assertNotIn("${{", st.get("run", ""), st.get("name"))  # values reach the shell only through env
+        self.assertIn('gh workflow run marcas.yml -R "$GITHUB_REPOSITORY" --ref main -f marca="$MARCA"', corre)
+        for x in ('"50 10 * * *") hhmm=13:50', '"40 18 * * *") hhmm=21:40', "2026-12-16", "2027-01-13", "14 * 60", "45 * 60"):
+            self.assertIn(x, corre)
+        self.assertGreaterEqual(job["timeout-minutes"], 200)
+        self.assertLessEqual(job["timeout-minutes"], 355)
+        self.assertIs(job["concurrency"]["cancel-in-progress"], False)
+
+    def test_frescura(self):
+        self.assertEqual(R.frescura("historia_punto", MANANA, self.D, CFG), ("", False))
+        self.assertEqual(R.frescura("historia_punto", TARDE, self.D, CFG), ("", False))
+        d = contienda_punto(tempfile.mkdtemp(dir=TMP), edad_min=98)  # Pilot's newest row 98 min before 08:50
+        m, puede = R.frescura("historia_punto", MANANA, R.leer_1v1(d), CFG)
+        self.assertIn("stale", m)
+        self.assertIn("Pilot", m)
+        self.assertTrue(puede)  # a later checkout may hold the next row
+        d = contienda_punto(tempfile.mkdtemp(dir=TMP), edad_min=90)  # 90 min exactly is still fresh
+        self.assertEqual(R.frescura("historia_punto", MANANA, R.leer_1v1(d), CFG), ("", False))
+        d = contienda_punto(tempfile.mkdtemp(dir=TMP), sin_asignador=True)
+        self.assertIn("Allocator", R.frescura("historia_punto", MANANA, R.leer_1v1(d), CFG)[0])
+
+    def test_lee_los_fills_nunca_seco(self):
+        self.assertEqual(sorted({x["ordId"] for x in self.D["fills"]["piloto"]}), ["p-a", "p-c", "p-edge", "p-old"])
+        self.assertEqual([x["ordId"] for x in self.D["fills"]["asignador"]], ["a-d"])
+        with self.assertRaises(ValueError):
+            R.seguro(os.path.join(self.d, "piloto", "seco", "fills.jsonl"))
+
+    def test_los_hechos(self):
+        E = R.esperado("historia_punto", MANANA, self.D).E
+        for etq, v in (("pilot equity", "$1,007.43"), ("pilot since the 7 pm et close", "+0.34%"), ("pilot season high", "$1,012.50"),
+                       ("pilot fall from its season high", "−0.50%"), ("pilot orders filled in the window", "2"),
+                       ("allocator equity", "$990.02"), ("allocator since the 7 pm et close", "−0.80%"),
+                       ("allocator season high", "$1,000.00"), ("allocator fall from its season high", "−1.00%"),
+                       ("allocator orders filled in the window", "1"), ("pilot sold btc, average fill price", "98,060.00"),
+                       ("pilot bought xrp, average fill price", "0.5123"), ("allocator bought eth, average fill price", "3,000.50"),
+                       ("the time of the row read", "8:12 AM"), ("the window starts", "7:00 PM")):
+            self.assertIn(v, E[etq][0], etq)
+        E = R.esperado("historia_punto", TARDE, self.D).E  # the 16:40 window starts at 08:50: (13:50Z, 21:40Z]
+        self.assertEqual(E["the window starts"][0], {"8:50 AM"})
+        self.assertEqual(E["pilot orders filled in the window"][0], {"1"})
+        self.assertEqual(E["allocator orders filled in the window"][0], {"0"})
+        self.assertNotIn("pilot bought xrp, average fill price", E)  # 13:50:00.000Z is the morning's
+        self.assertEqual(E["pilot bought sol, average fill price"][0], {"190.12"})
+
+    def chequeo(self, numeros, t=MANANA, **cambios):
+        nj = dict({"aviso_en_cuadro": True, "aviso": AVISO_HISTORIA, "numeros": numeros}, **cambios)
+        return R.chequeo("historia_punto", nj, t, self.D, [("title", "Hallucinated Alpha Story: Checkpoint")])
+
+    def test_el_chequeo_pasa_y_falla_con_una_cifra_cambiada(self):
+        self.assertEqual(self.chequeo(numeros_punto()), [])
+        self.assertEqual(self.chequeo(numeros_punto(False), TARDE), [])
+        for etq, malo in (("Pilot equity", "$1,007.44"), ("Allocator since the 7 PM ET close", "−0.79%"),
+                          ("Pilot sold BTC, average fill price", "98,050.00"), ("Pilot orders filled in the window", "3"),
+                          ("the window starts", "8:50 AM"), ("Pilot season high", "$1,020.00")):
+            n = [dict(x, valor=malo) if x["que"] == etq else x for x in numeros_punto()]
+            f = self.chequeo(n)
+            self.assertEqual(len(f), 1, (etq, f))
+            self.assertIn(etq, f[0])
+
+    def test_lo_que_falta_y_lo_que_sobra(self):
+        n = [x for x in numeros_punto() if x["que"] != "Allocator equity"]
+        self.assertTrue(any("allocator equity" in x and "not drawn" in x for x in self.chequeo(n)))
+        n = numeros_punto() + [{"que": "Allocator sold SOL, average fill price", "valor": "191.00", "fuente": "made up"}]
+        self.assertTrue(any("Allocator sold SOL" in x for x in self.chequeo(n)))  # a fill the files do not hold fails
+        self.assertTrue(self.chequeo(numeros_punto(), aviso_en_cuadro=False))
+        self.assertEqual(self.chequeo(numeros_punto(), fixture="x"), [])  # a dry render passes a dry run
+        nj = {"aviso_en_cuadro": True, "aviso": AVISO_HISTORIA, "numeros": numeros_punto(), "fixture": "x"}
+        self.assertTrue(R.chequeo("historia_punto", nj, MANANA, self.D, [], vivo=True))  # never live
+
+    def test_la_salida_es_una_historia_sin_texto(self):
+        from PIL import Image
+        c = tempfile.mkdtemp(dir=TMP)
+        Image.new("RGB", (1080, 1920), (90, 10, 20)).save(os.path.join(c, "h.jpg"), "JPEG", quality=90)
+        self.assertEqual(R.texto_para("ig_historia", {"texto_post": "Day 2 " + R.COLA_TEXTO}), "")
+        sal = R.salidas_de(["ig_historia"], c, "h", {"ig_historia": ""}, "Hallucinated Alpha Story: Checkpoint")
+        self.assertEqual(sal, {"ig_historia": {"archivos": [os.path.join(c, "h.jpg")], "fallas": []}})  # no "link in bio" on a Story
+        Image.new("RGB", (1080, 1350), (90, 10, 20)).save(os.path.join(c, "f.jpg"), "JPEG", quality=90)
+        self.assertTrue(R.salidas_de(["ig_historia"], c, "f", {"ig_historia": ""}, "x")["ig_historia"]["fallas"])
+        self.assertTrue(R.salidas_de(["ig_historia"], c, "nada", {"ig_historia": ""}, "x")["ig_historia"]["fallas"])
+        self.assertEqual(R.sale_de("ig_historia", MANANA), MANANA.astimezone(UTC) + dt.timedelta(minutes=2))
+        self.assertEqual(R.donde_de_salida("ig_historia"), "instagram")
+
+    def test_sy4_la_fila_de_n(self):
+        f = next(x for x in SI["filas"] if x["id"] == "SY-4")
+        self.assertEqual((f["tipo"], f["palabras"], f["dicho_utc"], f["fuente"], f["retirada"]),
+                         ("permanente", "Yes, all 5 kinds", "2026-12-15T17:10:00Z", "n-words 2026-12-15 ~17:10Z (HA Stories)", None))
+        self.assertEqual(f["formatos"], ["historia_noticia", "historia_agenda", "historia_termino", "historia_punto"])
+        for x in ("historias.py", "every check", "fact gate", "number check"):
+            self.assertIn(x, f["condicion"])
+        self.assertRegex(f["plantillas"]["historia_punto"]["version"], r"^[0-9a-f]{12}$")  # remitente.py plantillas, filled before the PR
+        self.assertEqual(f["plantillas"]["historia_punto"]["renderer"], "historia_punto.py")
+        fila, _ = R.permiso("historia_punto", [MANANA.astimezone(UTC), MANANA.astimezone(UTC) + R.MARGEN_YT], SI)
+        self.assertEqual(fila["id"], "SY-4")
+        t = utc("2026-12-17T12:45:00")  # historias.py escenificar --via permanente --fila SY-4 (room Stories, Thu 17 on)
+        for fm in ("historia_noticia", "historia_agenda", "historia_termino"):
+            self.assertEqual(registro.fila_permanente("SY-4", fm, t, ruta=R.SI)[0]["id"], "SY-4")
+        self.assertIsNone(registro.fila_permanente("SY-4", "cierre_1v1", t, ruta=R.SI)[0])
+        self.assertIsNone(registro.fila_permanente("SY-4", "historia_punto", utc("2026-12-15T17:00:00"), ruta=R.SI)[0])
+
+    def test_la_plantilla_fuera_de_los_renderers(self):
+        """plantilla_fuera: only the named files outside the renderers folder make the template, so a day's plan or a studio
+        file in the same folder never moves the version N approved; a name outside the declared folders falls back to them."""
+        raiz = tempfile.mkdtemp(dir=TMP)
+        rend = os.path.join(raiz, R.RENDERERS_REL)
+        h = os.path.join(raiz, "earn/content-production-enterprise/atc/lanzamiento/historias")
+        os.makedirs(os.path.join(h, "plan"))
+        os.makedirs(rend)
+        car = '"earn/content-production-enterprise/atc/lanzamiento/historias"'
+        fuera = '"earn/content-production-enterprise/atc/lanzamiento/historias/historias.py"'
+        for ruta, texto in ((os.path.join(rend, "historia_punto.py"),
+                             f'CONTRATO_1V1 = {{"formato": "historia_punto", "carpetas": [{car}], "plantilla": ["td.py"], '
+                             f'"plantilla_fuera": [{fuera}]}}\n'),
+                            (os.path.join(rend, "td.py"), "x = 1\n"), (os.path.join(rend, "textos_1v1.json"), "{}"),
+                            (os.path.join(h, "historias.py"), "y = 1\n"), (os.path.join(h, "plan", "2026-12-17.json"), "{}")):
+            with open(ruta, "w") as f:
+                f.write(texto)
+        dcl = lambda: R.renderer_de("historia_punto", rend)[:2]
+        v = lambda: R.version_plantilla(*dcl(), rend)
+        self.assertEqual(sorted(os.path.relpath(x, raiz) for x in R.archivos_plantilla(*dcl(), rend)),
+                         ["earn/content-production-enterprise/atc/lanzamiento/historias/historias.py",
+                          R.RENDERERS_REL + "/historia_punto.py", R.RENDERERS_REL + "/td.py"])
+        v0 = v()
+        for ruta in (os.path.join(h, "plan", "2026-12-17.json"), os.path.join(rend, "textos_1v1.json")):
+            with open(ruta, "w") as f:
+                f.write('{"new": 1}')
+            self.assertEqual(v(), v0, ruta)  # the day's plan and other renderers' words are not this template
+        for ruta in (os.path.join(h, "historias.py"), os.path.join(rend, "td.py")):
+            with open(ruta, "a") as f:
+                f.write("# changed\n")
+            self.assertNotEqual(v(), v0, ruta)
+            v0 = v()
+        with open(os.path.join(rend, "historia_punto.py"), "w") as f:  # a name outside its own folders: the whole folders count
+            f.write(f'CONTRATO_1V1 = {{"formato": "historia_punto", "carpetas": [{car}], "plantilla": ["td.py"], '
+                    f'"plantilla_fuera": ["earn/content-production-enterprise/catalogo/estilo.json"]}}\n')
+        self.assertIn("earn/content-production-enterprise/atc/lanzamiento/historias/plan/2026-12-17.json",
+                      [os.path.relpath(x, raiz) for x in R.archivos_plantilla(*dcl(), rend)])
+
+    def test_un_punto_seco_entero(self):
+        rend = renderer_punto(tempfile.mkdtemp(dir=TMP))
+        escribir_plan(rend, {("historia_punto", MANANA): plan_punto(MANANA)})
+        si = si_firmado(rend, formatos=("historia_punto",))
+        a = a_seco(self.d, rend, tempfile.mkdtemp(dir=TMP))
+        e = R.Remitente(a, CFG, si, {}).despertar(MANANA, ultimo=True)[0]
+        self.assertEqual((e["chequeo"], e["decision"]), ("ok", "enviaria"), e.get("razon"))
+        self.assertEqual(e["sale"], ["ig_historia"])
+        self.assertEqual(e["textos"], {"ig_historia": ""})
+        self.assertIn("--sin-video", e["render"]["orden"])
+        self.assertEqual(e["datos"]["hora"], "2026-12-16T13:12:00Z")  # the newest row read: the time of the figures
+        self.assertIn("donde=instagram", e["linea"]["ig_historia"])
+        self.assertIn("slug=ha-20261216-0850-historia-punto-ig-historia", e["linea"]["ig_historia"])
+        e = R.Remitente(a_seco(self.d, rend, tempfile.mkdtemp(dir=TMP)), CFG, SI, {}).despertar(TARDE, ultimo=True)[0]
+        self.assertEqual(e["resultado"], "rechazado")  # no render planned for 16:40: the renderer refuses
+        escribir_plan(rend, {("historia_punto", MANANA): plan_punto(MANANA, tam=(1080, 1350))})
+        e = R.Remitente(a_seco(self.d, rend, tempfile.mkdtemp(dir=TMP)), CFG, si, {}).despertar(MANANA, ultimo=True)[0]
+        self.assertEqual(e["resultado"], "rechazado")  # not a 1080x1920 Story: the platform check refuses it
+        self.assertIn("platform check", e["razon"])
+
+    def test_en_vivo_se_escenifica_como_historia(self):
+        rend = renderer_punto(tempfile.mkdtemp(dir=TMP))
+        escribir_plan(rend, {("historia_punto", MANANA): plan_punto(MANANA)})
+        si = si_firmado(rend, formatos=("historia_punto",))
+        orig = R.COLA, R.COLA_MARCAS, R.LIBRO
+        R.COLA, R.COLA_MARCAS, R.LIBRO = COLA_T, os.path.join(TMP, "marcas-punto"), os.path.join(TMP, "libro-punto.csv")
+        try:
+            a = types.SimpleNamespace(datos=self.d, renderers=rend, salida=tempfile.mkdtemp(dir=TMP), suponer_valvula=None,
+                                      de_verdad=True)
+            e = R.Remitente(a, CFG, si, {"PUBLICAR_DEEDEE": "on"}, ahora=lambda: MANANA.astimezone(UTC)).despertar(MANANA, ultimo=True)[0]
+        finally:
+            R.COLA, R.COLA_MARCAS, R.LIBRO = orig
+        self.assertEqual((e["decision"], e["resultado"]), ("enviar", "enviar"), e.get("razon") or e.get("envios"))
+        (d,) = e["despacho"]
+        self.assertEqual((d["slug"], d["salida"], d["donde"], d["cuando"]),
+                         ("ha-20261216-0850-historia-punto-ig-historia", "ig_historia", "instagram", "2026-12-16T13:52:00Z"))
+        carpeta = os.path.join(COLA_T, d["slug"])
+        p = R.cargar(os.path.join(carpeta, "pieza.json"))
+        self.assertEqual((p["canales"], p["archivo"], p["caption"], p["formato_marca"], p["sintetico"]),
+                         (["historia"], "historia.jpg", "", "historia_punto", True))
+        self.assertTrue(os.path.isfile(os.path.join(carpeta, "historia.jpg")))
+        self.assertFalse(os.path.exists(os.path.join(carpeta, "video.mp4")))
+        est = R.cargar(os.path.join(carpeta, "estado.json"))
+        self.assertEqual(est["aprobacion"], "permanente")
+        cuando = MANANA.astimezone(UTC) + dt.timedelta(minutes=2)
+        orig_a, orig_si = registro.ahora, registro.SI_PERMANENTE  # what publicar.yml checks at its minute
+        registro.ahora, registro.SI_PERMANENTE = (lambda: cuando), si["_ruta"]
+        try:
+            ok, r = registro.verificar(d["slug"], "historia", est["hashes"]["historia"], cuando=cuando)
+            self.assertTrue(ok, r)
+            self.assertTrue(r["cita"].startswith("permanente SY-T:"))
+            self.assertIsNone(publicar.compuerta_real(d["slug"], "historia", COLA_T)[0])
+        finally:
+            registro.ahora, registro.SI_PERMANENTE = orig_a, orig_si
 
 
 if __name__ == "__main__":

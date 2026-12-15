@@ -26,6 +26,13 @@ New York time, which is EST (UTC-5) the whole season, so every slot is a fixed U
 | 19:30 daily to 12 Jan | 00:30 next day | `cierre_1v1` | The close: the day from the record, from the board the tick made after 7 PM | IG Reel, YT Short | `cierre.py` / `cierre_1v1.py` |
 | Sunday 20:00 | Monday 01:00 | `semana_1v1` | The week's scoreboard | IG carousel (6 slides), YT Short | `semana.py` / `semana_1v1.py` |
 | Sunday 20:30 | Monday 01:30 | `boleta` | Pilot's report card: each call closed that week, its odds against what happened, Brier against the base rate | IG carousel, YT Short | `boleta.py` (named in `marcas.json`; skipped until it lands) |
+| 08:50 and 16:40 daily, 16 Dec to 13 Jan | 13:50 and 21:40 | `historia_punto` | The trade checkpoint Story (D-677): both desks' equity, percent since the 7 PM close, season high and fall, the orders filled in the window (from the 7 PM close, then from 08:50) | IG Story (JPEG 1080x1920, no caption) | `historia_punto.py` (n-system, `historias.punto`) |
+
+The two checkpoint Stories are the one exception to "no schedule": `.github/workflows/historias-punto.yml` fires a cron 3
+hours before each slot, waits until 14 minutes before it and dispatches this workflow with the slot (N, 15-dec-2026
+~17:10Z, "Yes, all 5 kinds", standing row SY-4; RULES section 2: the mark sender's cron, only for a format with a
+standing row). Their freshness: each desk's newest equity row at or before the slot is at most `punto_edad_max_min` (90)
+old.
 
 On Tue 15 and Wed 16 the first call and the close go on N's word in his conversation and the 10 AM batch (plan 4.1); the
 sender, once merged, renders and checks them and holds them, since no standing row covers a v2 key yet. Day 30's close
@@ -77,7 +84,10 @@ What a renderer does so the sender can post it. Until a renderer does all of thi
    for example `earn/content-production-enterprise/atc/lanzamiento/arte/semana-1`, `atc/lanzamiento/hacer`,
    `library/videos-2026-12-14`. Only folders under `earn/content-production-enterprise/` or the contest folder, never
    `datos/full` or `cache_sellado`. Optional `"plantilla": [...]`: the template's files, relative to the renderers folder.
-   One file per key. `cierre.py` and `semana.py` hand over to their `_1v1` files, so either may declare.
+   One file per key. `cierre.py` and `semana.py` hand over to their `_1v1` files, so either may declare. Optional
+   `"plantilla_fuera": [...]`: the files (or folders) outside the renderers folder that make the template, n-system
+   relative, each inside one of its `carpetas`; they replace the whole declared folders in the version, so a day's data
+   or another room's work in the same folder never moves it. One entry outside its folders: the whole folders count.
 2. **CLI.** `--datos <contest folder> --ahora <slot, ISO UTC> --salida <folder>`. Exit 3 with a line `REFUSED: <why>` when
    the record cannot carry the piece (the report card: when no call closed that week). Exit 1 on a failed frame check.
 3. **Files** in `--salida`: `<id>.mp4` (9:16), `<id>.png`, `<id>-feed-<k>.png` for a carousel (1080x1350, 2 to 10),
@@ -101,6 +111,7 @@ renderers' rules; it never runs their code) and compares it with what the frame 
 | `cierre_1v1` | `Day`, `<Desk> today` (against the previous close's tick), `<Desk> fall from its season high`, `<Desk> orders sent today`, `Pilot skips today`, `Pilot's calls taken today` / `skipped today`, `Pilot's first call, odds`, `Each book at the start`, `Allocator weight, <Sleeve>`, `The record's fingerprint (sha256, first 12)` | `<desk>/equidad.jsonl`, `<desk>/estado.json` envelope, `<desk>/envios.jsonl`, `piloto/decisiones.jsonl`, `asignador/decisiones.jsonl` (first accepted CIO row) or `cio_estado.json`, `1v1/inicio.json`, the raw journal lines before the close |
 | `semana_1v1` | `Week`, `<Desk> worst fall from its season high`, `<Desk> return per unit of fall` | `1v1/marcador_1v1.json` |
 | `primera_llamada` | `day`, `date`, `call`, `market`, `odds`, `wake`, `wake HH:MMZ`, `sleeve`, `signal price`, `stop`, `stop distance`, `lean`, `size`, `skips used` | `piloto/decisiones.jsonl` (the first agent row of the day), `piloto/nucleo.json` (`episodios`, else `insts` with the same `signal_id`) |
+| `historia_punto` | `<Desk> equity`, `<Desk> since the 7 PM ET close` (or `since the season start`), `<Desk> season high`, `<Desk> fall from its season high`, `<Desk> orders filled in the window` (distinct ordId, ts in (window start, slot]), `<Desk> bought|sold <ASSET>, average fill price` (a fill the files do not give fails), `the time of the row read`, `the window starts` | `<desk>/equidad.jsonl` (the newest row at or before the slot, the row at or before 00:00Z), `<desk>/fills.jsonl` (never `<desk>/seco/`), `1v1/inicio.json` |
 | `boleta` | per row (`fila`): `odds`, `outcome`, `market`, `side`, `day`; then `Brier`, `Brier skill`, `lambda`, `days`, `calls closed`, `hits`, `expected hits` (rows with odds, `stated.p_win`, only), `closed with no odds` (the default's and a plan's rows); the week's rows closed from the later of Day 1's start and the close 7 days back, to the close | `piloto/postmortems.jsonl`; `1v1/marcador_1v1.json` `mesas.piloto.aprendizaje.agentes.pm` |
 
 Required: the close draws Day, both equities, both twin gaps, both percents today, both falls, the lead and the board's
