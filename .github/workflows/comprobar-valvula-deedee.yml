@@ -1,5 +1,6 @@
 # One-off check (main, 15 Dec ~01:25Z): which valve name the repo holds. N set "Dd_publicar"; the line reads PUBLICAR_DEEDEE.
 # Prints only set/unset and the plain values of two repository variables (variables are not secrets). Removed after it ran.
+# Run 2 (main, 15 Dec ~02:00Z): N added PUBLICAR_DEEDEE; confirming it reads on.
 name: comprobar valvula deedee
 on:
   push:
