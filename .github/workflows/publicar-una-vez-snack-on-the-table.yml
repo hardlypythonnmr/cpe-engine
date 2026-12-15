@@ -3,7 +3,7 @@
 name: publicar una vez snack-on-the-table
 on:
   schedule:
-    - cron: "58 18 18 12 *"
+    - cron: "15 19 18 12 *"
 permissions:
   actions: write
   contents: read
@@ -19,7 +19,7 @@ jobs:
         if: steps.hoy.outputs.si == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=snack-on-the-table -f canal=naos -f donde=instagram -f cuando=2026-12-18T18:58:00Z -f modo=publicar -f seco=false
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=snack-on-the-table -f canal=naos -f donde=instagram -f cuando=2026-12-18T19:15:00Z -f modo=publicar -f seco=false
       - name: Disable this one-off workflow
         if: always()
         env:

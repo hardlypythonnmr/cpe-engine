@@ -3,7 +3,7 @@
 name: publicar una vez read-the-recipe-to-the-end
 on:
   schedule:
-    - cron: "5 17 18 12 *"
+    - cron: "15 17 18 12 *"
 permissions:
   actions: write
   contents: read
@@ -19,7 +19,7 @@ jobs:
         if: steps.hoy.outputs.si == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=read-the-recipe-to-the-end -f canal=naos -f donde=instagram -f cuando=2026-12-18T17:05:00Z -f modo=publicar -f seco=false
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=read-the-recipe-to-the-end -f canal=naos -f donde=instagram -f cuando=2026-12-18T17:15:00Z -f modo=publicar -f seco=false
       - name: Disable this one-off workflow
         if: always()
         env:
