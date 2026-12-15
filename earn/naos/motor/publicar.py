@@ -673,6 +673,7 @@ name: publicar una vez {slug}
 on:
   schedule:
     - cron: "{t.minute} {t.hour} {t.day} {t.month} *"
+  workflow_dispatch:  # latido.yml starts it when GitHub's schedule misses (15-dic)
 permissions:
   actions: write
   contents: read

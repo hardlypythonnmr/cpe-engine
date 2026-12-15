@@ -224,7 +224,7 @@ class TestNaos(Linea):
         import yaml
         d = yaml.safe_load(yml)
         self.assertEqual(d[True]["schedule"], [{"cron": "7 21 3 12 *"}])
-        self.assertNotIn("workflow_dispatch", d[True])
+        self.assertIn("workflow_dispatch", d[True])  # 15-dic: latido.yml starts due one-offs (N approved); it never fires before the cron time
         pasos = d["jobs"]["disparar"]["steps"]
         self.assertIn('= "2026-12-03"', pasos[0]["run"])  # the cron repeats every year: the year is guarded
         self.assertIn("gh workflow run publicar.yml", pasos[1]["run"])
