@@ -1,268 +1,111 @@
 {
- "_nota": "The marks of Hallucinated Alpha (channel key deedee), as data for the mark sender (remitente.py). Source: n-system earn/content-production-enterprise/channels/trading-desk/lanzamiento/RONDA-lauren-v1.md section 10.2 (slots), 10.3 (what posts where) and 10.5 (room-made slots), from N's round 21 (11-dec-2026): 'we post every open and every close real market and dayes and everything else we already planned plus the school explaining everything'. Every time is New York (America/New_York). Change a slot or an output here, by PR, on N's word.",
+ "_nota": "The code-made slots of Hallucinated Alpha's Season 1 (channel key deedee), plan v2.1, as data for the sender (remitente.py). Source: n-system earn/content-production-enterprise/atc/lanzamiento/PLAN-temporada-1.md v2 (commit 37db05d3, from N's words of 14-dec-2026 ~21:45Z, 'Update it to v2') and v2.1 (commit 4e914867, his answers of ~22:04Z to ~22:35Z: the report card, 'Its own post'). Every time is New York (America/New_York), which is EST (UTC-5) the whole season, so every slot is a fixed UTC time. No cron runs them: Claude pushes one tick per slot to main under earn/naos/cola/disparos (remitente.py disparos; N, 14-dec-2026 ~22:55Z: the line 'needs to run from claude not from me', then 'Tonight and the season (Recommended)'), and .github/workflows/marcas.yml dispatches the slot's run 12 minutes before it. The 19 market marks, the per-desk calls, the roundup Story and the room slots of 11-dec are gone: room pieces (trailer, cold open, explainer, School, asset, graveyard, longs) go through N's 10 AM batch, never through this sender. Change a slot or an output here, by PR, on N's word.",
+ "version": 2,
  "zona": "America/New_York",
  "canal": "deedee",
  "temporada": {
-  "desde": "2026-12-13",
-  "hasta": "2027-01-12",
-  "cierre_desde": "2026-12-14",
-  "semana_desde": "2026-12-20"
+  "desde": "2026-12-15",
+  "hasta": "2027-01-13",
+  "dia1_utc": "2026-12-15T00:00:00Z",
+  "_nota": "Day 1 runs from Mon 14 Dec 7 PM to Tue 15 Dec 7 PM New York; Day 30 closes Wed 13 Jan 7 PM. The season start the sender uses is 1v1/inicio.json temporada.inicio; dia1_utc is for reading only."
  },
- "marcas": {
-  "manana": {
-   "_dias": "Monday to Friday: the 00:00 to 16:00 marks of each trading day",
-   "00:00": [
-    "true daily open"
-   ],
-   "01:30": [
-    "Tokyo closes",
-    "London true session open"
-   ],
-   "02:00": [
-    "London killzone opens"
-   ],
-   "03:00": [
-    "London opens (LSE)"
-   ],
-   "05:00": [
-    "London killzone closes"
-   ],
-   "07:00": [
-    "New York killzone opens"
-   ],
-   "07:30": [
-    "NY AM true session open"
-   ],
-   "08:30": [
-    "N's first open, the US data"
-   ],
-   "09:30": [
-    "N's NY open, the cash open"
-   ],
-   "10:00": [
-    "New York killzone closes",
-    "London close killzone opens"
-   ],
-   "11:30": [
-    "London closes (LSE)"
-   ],
-   "12:00": [
-    "London close killzone closes",
-    "NY lunch opens"
-   ],
-   "13:00": [
-    "NY lunch closes"
-   ],
-   "13:30": [
-    "NY PM true session open"
-   ],
-   "16:00": [
-    "New York closes"
-   ]
+ "sintetico": true,
+ "_sintetico": "N, 14-dec-2026 ~21:45Z: AI info on for every Season 1 post. Every piece the sender stages carries pieza.json \"sintetico\": true (Meta is_ai_generated, YouTube containsSyntheticMedia).",
+ "slots": [
+  {
+   "hora": "08:30",
+   "formato": "primera_llamada",
+   "dias": "todos",
+   "_nota": "13:30Z. On Tue 15 and Wed 16 the first call goes in N's 10 AM batch (about 10:05), not through this sender; from N's standing yes (SY-3) on, it posts at 8:30. No 11:30 window and no second cron: a later call shows in the close."
   },
-  "tarde": {
-   "_dias": "Sunday to Thursday evenings: they open the next day's Asian session",
-   "19:00": [
-    "Tokyo opens",
-    "the contest day starts (00:00 UTC)"
-   ],
-   "19:30": [
-    "Asia true session open"
-   ],
-   "20:00": [
-    "Asian killzone opens"
-   ],
-   "22:00": [
-    "Asian killzone closes"
-   ]
+  {
+   "hora": "19:30",
+   "formato": "cierre_1v1",
+   "dias": "todos",
+   "hasta": "2027-01-12",
+   "_nota": "00:30Z the next UTC day. Day n's close; 12 Jan is Day 29's. Day 30's close (13 Jan) is the final board, final.py's, not a v2 key yet."
   },
-  "extra": {
-   "_nota": "marks that join a slot on some days only",
-   "martes 00:00": "true weekly open (N, round 21: 'true open is tue 00:00')",
-   "segundo lunes 00:00": "true monthly open"
+  {
+   "hora": "20:00",
+   "formato": "semana_1v1",
+   "dias": "domingo",
+   "desde": "2026-12-20",
+   "_nota": "Monday 01:00Z: 20 Dec, 27 Dec, 3 Jan, 10 Jan. The first one (20 Dec) still needs N's word: he has not seen that template yet."
   },
-  "clave_renderer": {
-   "_nota": "the --marca key of cierre.py for each slot (the board's title); Tuesday 00:00 takes true-weekly-open and the second Monday's 00:00 true-monthly-open",
-   "00:00": "true-daily-open",
-   "01:30": "tokyo-close",
-   "02:00": "london-kz-open",
-   "03:00": "london-open",
-   "05:00": "london-kz-close",
-   "07:00": "ny-kz-open",
-   "07:30": "ny-am-true-open",
-   "08:30": "us-data",
-   "09:30": "ny-open",
-   "10:00": "ny-kz-close",
-   "11:30": "london-close",
-   "12:00": "ny-lunch",
-   "13:00": "ny-lunch-end",
-   "13:30": "ny-pm-true-open",
-   "16:00": "ny-close",
-   "19:00": "tokyo-open",
-   "19:30": "asia-true-open",
-   "20:00": "asia-kz-open",
-   "22:00": "asia-kz-close"
+  {
+   "hora": "20:30",
+   "formato": "boleta",
+   "dias": "domingo",
+   "desde": "2026-12-20",
+   "_nota": "Monday 01:30Z: 20 Dec, 27 Dec, 3 Jan, 10 Jan (plan v2.1). The first one (20 Dec) still needs N's word: he has not seen that template yet."
   }
- },
- "festivos": {
-  "2026-12-24": {
-   "quitar": [
-    "11:30",
-    "16:00",
-    "20:00",
-    "22:00"
-   ],
-   "nota": "LSE closes 07:30 NY (merges into 07:30), NYSE 13:00 (merges into 13:00); that evening only Tokyo's 19:00 open runs",
-   "anadir": {
-    "07:30": "London closes early (LSE half day)",
-    "13:00": "New York closes early (NYSE 13:00)"
-   }
-  },
-  "2026-12-25": {
-   "solo": [
-    "01:30"
-   ],
-   "nota": "London and New York shut; only Tokyo's 01:30 close and the close at 19:30"
-  }
- },
+ ],
  "formatos": {
-  "_nota": "What each format renders with and where it goes. salidas: ig_historia (the 1080x1920 still as a Story), ig_carrusel (the 1080x1350 feed images as one carousel), ig_imagen (the first feed image alone), ig_reel and yt_short (the vertical MP4). origen: codigo (the sender renders it) or sala (a room delivers it).",
-  "tablero": {
-   "nombre": "mark board",
-   "origen": "codigo",
-   "renderer": "cierre.py",
-   "salidas": [
-    "ig_historia",
-    "ig_carrusel"
-   ],
-   "nota": "N, round 24: 'yes join and as carrousels as well'. Add yt_short here if N wants boards as Shorts too (up to 17 more YouTube uploads a weekday)"
-  },
-  "resumen": {
-   "nombre": "overnight roundup (the 08:30 board)",
-   "origen": "codigo",
-   "renderer": "cierre.py",
-   "salidas": [
-    "ig_historia",
-    "ig_carrusel"
-   ],
-   "nota": "no roundup renderer exists: the 08:30 board, with the calls since 22:00 listed in the queue entry"
-  },
-  "cierre": {
-   "nombre": "the close",
-   "origen": "codigo",
-   "renderer": "cierre.py",
+  "primera_llamada": {
+   "nombre": "First call",
    "salidas": [
     "ig_reel",
     "yt_short"
-   ]
+   ],
+   "que": "Pilot's first real call (a decision row tipo 'agent' in piloto/decisiones.jsonl) from 7 PM New York to the slot, with its odds, as logged; or 'no call yet'. 9:16, 15 to 20 s, no voice.",
+   "origen": "codigo"
   },
-  "semana": {
-   "nombre": "weekly scoreboard and gap report",
-   "origen": "codigo",
-   "renderer": "semana.py",
+  "cierre_1v1": {
+   "nombre": "The close",
+   "salidas": [
+    "ig_reel",
+    "yt_short"
+   ],
+   "que": "The day from the record (cierre.py, which hands over to cierre_1v1.py when the contest holds 1v1/marcador_1v1.json): Day n and the board's call per unit of risk, each desk's equity, its percent today, its fall from the season high and its gap to its no-agent twin (G1), the lead in dollars, the day's orders per desk, Pilot's skips and calls. Day 1 adds the reset, Allocator's first weights, Pilot's first call and the record's fingerprint. 9:16, 15 s (Day 1: 32 s).",
+   "origen": "codigo"
+  },
+  "semana_1v1": {
+   "nombre": "Scoreboard",
    "salidas": [
     "ig_carrusel",
     "yt_short"
-   ]
+   ],
+   "que": "The week from the record (semana.py, which hands over to semana_1v1.py): each desk's equity, its season in dollars, its gap to its twin, its worst fall against TRIM, STUN and K.O., its return per unit of fall, the lead and the board's call per unit of risk. Carousel of 6 slides 1080x1350 and a 9:16 of 20 s.",
+   "origen": "codigo"
   },
-  "jugada": {
-   "nombre": "trade call",
+  "boleta": {
+   "nombre": "Pilot's report card",
    "origen": "codigo",
-   "renderer": "jugada.py",
+   "renderer": "boleta.py",
    "salidas": [
-    "ig_historia"
-   ]
-  },
-  "jugada_del_dia": {
-   "nombre": "call of the day",
-   "origen": "codigo",
-   "renderer": "jugada.py",
-   "salidas": [
-    "ig_reel",
+    "ig_carrusel",
     "yt_short"
-   ]
-  },
-  "sala": {
-   "nombre": "room-made piece",
-   "origen": "sala",
-   "renderer": "",
-   "salidas": []
+   ],
+   "sin_renderer": "saltar",
+   "que": "Plan v2.1 4.1: each call that closed that week (day, market, side, the odds Pilot wrote, what happened), then hits against odds and his Brier score against the base rate. Its number check: every odds figure and outcome equals its row in piloto/postmortems.jsonl, every Brier, Brier skill and lambda equals 1v1/marcador_1v1.json (mesas.piloto.aprendizaje.agentes.pm) at the same named time. The renderer exits 3 when no call closed that week. Until boleta.py lands, the sender skips the format (sin_renderer: saltar). Carousel 1080x1350 and a 9:16 of 15 s."
   }
  },
  "reglas": {
-  "jugada_espera_min": 60,
-  "jugada_del_dia_ventana": [
-   "07:00",
-   "10:00"
+  "tarde_max_min": 60,
+  "adelanto_min": 20,
+  "cierre_tope_min": 60,
+  "despertares_piloto_utc": [
+   "00:05",
+   "08:05",
+   "13:05",
+   "14:35",
+   "16:05",
+   "20:35"
   ],
-  "cierre_hora": "19:30",
-  "semana_hora": "domingo 20:00",
-  "resumen_hora": "08:30"
+  "semana_tope_min": 120,
+  "_nota": "tarde_max_min and adelanto_min: the window in which a run finds its slot (remitente.objetivo). cierre_tope_min: a board made more than this after the day's end is not the close's board (the next tick is at :07 of the next hour). semana_tope_min: the same for the Sunday scoreboard and report card, whose runs come 60 and 90 minutes after the close. despertares_piloto_utc: Pilot's event clock (contienda libro_vivo.EVENT_CLOCK), 7:05 PM, 3:05 AM, 8:05 AM, 9:35 AM, 11:05 AM and 3:35 PM New York."
  },
- "sala": [
-  {
-   "fecha": "2026-12-13",
-   "hora": "18:00",
-   "pieza": "Trailer",
-   "salidas": [
-    "yt_16x9",
-    "yt_short",
-    "ig_reel"
-   ]
-  },
-  {
-   "fecha": "2026-12-14",
-   "hora": "09:30",
-   "pieza": "The replay short",
-   "salidas": [
-    "yt_short",
-    "ig_reel"
-   ]
-  },
-  {
-   "fecha": "2026-12-14",
-   "hora": "12:00",
-   "pieza": "Episode 1",
-   "salidas": [
-    "yt_16x9",
-    "ig_reel"
-   ]
-  },
-  {
-   "fecha": "2026-12-14",
-   "hora": "20:00",
-   "pieza": "School S1: What a killzone is",
-   "salidas": [
-    "yt_short",
-    "ig_reel"
-   ]
-  },
-  {
-   "fecha": "2026-12-15",
-   "hora": "00:00",
-   "pieza": "School S2: What a true open is",
-   "salidas": [
-    "yt_short",
-    "ig_reel"
-   ]
-  },
-  {
-   "fecha": "2026-12-15",
-   "hora": "12:00",
-   "pieza": "Team intro: Huddle",
-   "salidas": [
-    "yt_short",
-    "ig_reel"
-   ]
-  },
-  {
-   "fecha": "2026-12-15",
-   "hora": "13:30",
-   "pieza": "Origin: Huddle",
-   "salidas": [
-    "yt_16x9",
-    "ig_reel"
-   ]
-  }
- ]
+ "n_system": {
+  "repo": "hardlypythonnmr/n-system",
+  "ref": "claude/modest-thompson-hos9xv",
+  "carpetas": [
+   "earn/content-production-enterprise/channels/trading-desk/renderers",
+   "earn/content-production-enterprise/rooms/studio/navegador",
+   "earn/trading-desk/regimen5/mesa/contienda/1v1",
+   "earn/trading-desk/regimen5/mesa/contienda/piloto",
+   "earn/trading-desk/regimen5/mesa/contienda/asignador"
+  ],
+  "_nota": "Read only, with the secret N_SYSTEM_LECTURA. A renderer adds the folders it needs with CONTRATO_1V1 'carpetas' (under earn/content-production-enterprise/ or the contest folder; never datos/full or cache_sellado)."
+ },
+ "fuera": "Out of v2.1 and of this sender: the mark boards, the roundup Story, call Stories (plan v2); the trailer, cold open, explainer, School, asset, graveyard and long pieces (N's 10 AM batch); Day 30's final board on 13 Jan (final.py; the calendar puts it under the standing yes v2, but it has no key here yet)."
 }

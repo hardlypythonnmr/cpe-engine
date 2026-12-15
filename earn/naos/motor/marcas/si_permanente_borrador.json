@@ -1,0 +1,55 @@
+{
+ "_nota": "DRAFT. No code reads this file: the sender and the line read only si_permanente.json 'filas', and no row there covers primera_llamada, cierre_1v1, semana_1v1 or boleta, so every v2 piece is held. Source: n-system earn/content-production-enterprise/atc/lanzamiento/PLAN-temporada-1.md v2.1, section 4.3 (commit 4e914867), 'for N to sign once he has seen one real first call and one real close and the v2 sender has merged (Wed 16 Dec evening at the earliest; draft, nothing applied)'. When he signs, this row moves into si_permanente.json 'filas' in a PR he merges, with his literal words (palabras), when he said them (dicho_utc), where they are logged (fuente), desde_utc, and per format the renderer, its template version (remitente.py plantillas) and the sha256 of the instance he approved. A format whose 'version' is null stays held even after he signs (the scoreboard and the report card until he has seen their first instances, Sun 20). The same change adds a bullet in n-system RULES section 2 and a D-row (amends D-301, extends D-674). The workshop never fills palabras or signs a row.",
+ "borradores": [
+  {
+   "id": "SY-3",
+   "tipo": "permanente",
+   "formatos": [
+    "primera_llamada",
+    "cierre_1v1",
+    "semana_1v1",
+    "boleta"
+   ],
+   "que": "Season 1 code-filled posts: Pilot's first call (8:30 AM ET), the close (7:30 PM ET), the Sunday scoreboard (8:00 PM ET) and Pilot's report card (Sunday 8:30 PM ET)",
+   "palabras": null,
+   "dicho_utc": null,
+   "fuente": null,
+   "desde_utc": null,
+   "hasta_utc": "2027-01-15T04:59:00Z",
+   "hasta_ny": "2027-01-14T23:59 America/New_York",
+   "plantillas": {
+    "primera_llamada": {
+     "renderer": null,
+     "version": null,
+     "instancia_sha256": null,
+     "aprobada_utc": null,
+     "checkpoint": null
+    },
+    "cierre_1v1": {
+     "renderer": null,
+     "version": null,
+     "instancia_sha256": null,
+     "aprobada_utc": null,
+     "checkpoint": null
+    },
+    "semana_1v1": {
+     "renderer": null,
+     "version": null,
+     "instancia_sha256": null,
+     "aprobada_utc": null,
+     "checkpoint": null
+    },
+    "boleta": {
+     "renderer": null,
+     "version": null,
+     "instancia_sha256": null,
+     "aprobada_utc": null,
+     "checkpoint": null
+    }
+   },
+   "condicion": "it only fills a template N approved by name after seeing its first instance, and this row names the renderer's version and that instance's file hash; the number check passes in code; the checkpoint passed the template; the demo line and 'Not financial advice. DYOR.' are in the text and in the frame; Instagram's AI info is on (pieza.json sintetico); the valve PUBLICAR_DEEDEE is on. A changed template posts on its own only after N approves one new instance. A piece that fails a check does not post and is never back-filled.",
+   "texto_propuesto": "Standing yes for Hallucinated Alpha's Season 1 code-filled posts, 15 Dec 2026 to 14 Jan 2027: Pilot's first call (8:30 AM ET), the close (7:30 PM ET), the Sunday scoreboard (8:00 PM ET) and Pilot's report card (Sunday 8:30 PM ET). Each posts on its own when all of these hold: it only fills a template N approved by name after seeing its first instance, and the standing row names the renderer's version and that instance's file hash; the number check passes in code, so every figure on the frame and in the text equals the contest's files at a named time; the checkpoint passed the template; the demo line and \"Not financial advice. DYOR.\" are in the text and in the frame; Instagram's AI info is on; the valve `PUBLICAR_DEEDEE` is on. Each post logs its file hash, its check result, the template's version and the standing row, and its gate row is signed \"permanente\", never with N's name. A changed template posts on its own only after N approves one new instance. A piece that fails a check does not post and is never back-filled. Trailer, cold open, explainer, School, asset, graveyard and long pieces keep his word, one batch a day. N withdraws this with a word, and the valve off stops everything at once. (N, 14-dec-2026 ~20:12Z: \"standing yes and one batch for two or three days\"; ~21:00Z: \"yes posts every first real call\"; ~22:04Z, the report card: \"Its own post\"; ~22:06Z, when he signs: \"After one live of each (Recommended)\"; [his words when he signs].)",
+   "retirada": null
+  }
+ ]
+}

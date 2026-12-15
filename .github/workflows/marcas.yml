@@ -1,74 +1,234 @@
-# marcas: Hallucinated Alpha's mark sender (earn/naos/motor/marcas/LEEME.md). N, 11-dec-2026, round 27: "actions and a
-# recurrent session shouyld check all psoting for both naos and dd". This is the Actions side; a recurring session checks it.
-# The cron fires 15 minutes before every :00 and :30. New York is always a whole number of hours from UTC, so the same
-# two UTC minutes land 15 minutes before every New York half hour in winter and in summer; the job works out which mark
-# it is for (remitente.py objetivo), waits until that minute, then runs the sender. GitHub starts scheduled runs late at
-# times: the 15 minutes absorb small delays, a run that reaches its mark late posts at once and logs "LATE", and a mark or
-# a desk round already in the queue is never repeated (the queue on main is the sender's memory; the line's claim tags stop
-# a second post of the same piece). With the valve PUBLICAR_DEEDEE off the job does nothing and logs "valve off".
-# Only code-made formats with a standing row in marcas/si_permanente.json post (RULES section 2, D-674).
-# Security: the mark input reaches the sender through env, checked for format first. The n-system token is read-only and
-# is not kept in the checkout (persist-credentials: false). Secrets are named here and read only in the steps that use them.
+# marcas: Hallucinated Alpha's Season 1 sender, plan v2.1 (earn/naos/motor/marcas/LEEME.md). N, 14-dec-2026 ~21:45Z:
+# "Update it to v2"; ~22:04Z, the report card: "Its own post"; ~22:55Z, the line "needs to run from claude not from me",
+# then "Tonight and the season (Recommended)". No schedule: timed crons ran 26 to 142 minutes late since 8 Dec.
+# Two ways in:
+#   push      a tick file lands on main under earn/naos/cola/disparos/<New York date>/ (Claude pushes it minutes before the
+#             mark; remitente.py disparos and pieza write them). leer checks every tick; disparar waits for its minute and
+#             dispatches the run that posts, then ends as that run ended:
+#               marca  one v2 slot (08:30 first call, 19:30 the close, Sunday 20:00 scoreboard, Sunday 20:30 report card):
+#                      this workflow, with the slot, 12 minutes before it
+#               pieza  one room piece N approved in the 10 AM batch: publicar.yml (N's approval row, the hash, the valve and
+#                      the claim, unchanged), 2 minutes before its time; YouTube as soon as it lands (the upload carries publishAt)
+#   dispatch  a slot (from disparar, or N by hand): the job renders from n-system read only and runs the number check; when
+#             the gate holds (valve on, a standing row of si_permanente.json filas, the template N approved) it stages one
+#             piece per platform, commits them to main, then dispatches publicar.yml for each, one at a time, Instagram
+#             first. Today no row covers a v2 key: every piece is held until N signs SY-3.
+# Every post goes through publicar.yml, which starts at the minute it posts: it reads the valve, N's rows and main then, and
+# checks the approval row, the hash and the claim. publicar.yml has one concurrency group, where a waiting run is replaced
+# by the next: remitente.py despachar dispatches only when the line is free and dispatches again a run replaced before it
+# started, never after its window. A tick outside its window is refused and never back-filled; one per job, with its own
+# concurrency group, so a duplicate waits and finds its slot in the queue (a slot) or its claim taken (a piece). Results:
+# the push's check-runs (disparar <date>-<HHMM>-<name>), the queue entry (linea_resultado) and the line's ledger rows.
+# Security: tick values are checked by remitente.py ticks before any job uses them and reach shell lines only through env.
+# No job here holds a channel key: only publicar.yml does. The n-system token is read-only and is not kept in the
+# checkouts. The renderers run with no credential in their environment.
 name: marcas
-run-name: marcas ${{ inputs.marca || 'next half hour' }}
+run-name: marcas ${{ inputs.marca || 'ticks pushed to main' }}
 
 on:
+  push:
+    branches: [main]
+    paths: ["earn/naos/cola/disparos/**"]
   workflow_dispatch:
     inputs:
       marca:
-        description: "the mark: HH:MM New York today, or an ISO UTC time (2026-12-14T14:30:00Z); empty: the next half hour"
+        description: "the slot: HH:MM New York today, or an ISO UTC time (2026-12-17T13:30:00Z)"
         type: string
         default: ""
 
 permissions:
-  contents: write  # the queue and ledger rows on main, and the line's claim tags
+  contents: read
 
 jobs:
-  marca:
+  leer:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
+    outputs:
+      ticks: ${{ steps.ticks.outputs.ticks }}
+      marcas: ${{ steps.ticks.outputs.marcas }}
     env:
       PUBLICAR_DEEDEE: ${{ vars.PUBLICAR_DEEDEE }}
       MARCA: ${{ inputs.marca }}
-      N_SYSTEM: ${{ github.workspace }}/n-system
       NAOS_SIN_GIT: "1"
       PYTHONUNBUFFERED: "1"
     steps:
-      - name: Valve
+      - name: Valve (a slot's run; a push leaves it to the runs it dispatches, which read it at the minute)
         id: valvula
         run: |
-          if [ "$(printf '%s' "$PUBLICAR_DEEDEE" | tr '[:upper:]' '[:lower:]')" = "on" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "push" ] || [ "$(printf '%s' "$PUBLICAR_DEEDEE" | tr '[:upper:]' '[:lower:]')" = "on" ]; then
             echo "abierta=true" >> "$GITHUB_OUTPUT"
           else
-            echo "valve off: PUBLICAR_DEEDEE is '${PUBLICAR_DEEDEE:-unset}'; nothing runs, nothing is written"
+            echo "valve off: PUBLICAR_DEEDEE is '${PUBLICAR_DEEDEE:-unset}'; the slot does not run, nothing is written" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "abierta=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: The mark input (format only)
-        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+      - name: The slot input (format only)
+        if: ${{ steps.valvula.outputs.abierta == 'true' && github.event_name == 'workflow_dispatch' }}
         run: |
           python3 - <<'PY'
           import os, re, sys
           m = os.environ["MARCA"]
-          ok = re.fullmatch(r"(\d\d:\d\d|\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z)?", m)
+          ok = re.fullmatch(r"\d\d:\d\d|\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z", m)
           sys.exit(0 if ok else "marca is not HH:MM or an ISO UTC time; nothing ran")
           PY
       - uses: actions/checkout@v7
         if: ${{ steps.valvula.outputs.abierta == 'true' }}
         with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          lfs: false
+          sparse-checkout: |
+            earn/naos/motor
+            earn/naos/cola/disparos
+      - name: The ticks of this push, checked (or the dispatched slot)
+        id: ticks
+        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+        run: |
+          lista="$RUNNER_TEMP/ticks.txt"
+          : > "$lista"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            jq -r '[.commits[]? | (.added[]?, .modified[]?)] | unique | .[]
+                   | select(startswith("earn/naos/cola/disparos/") and endswith(".json"))' "$GITHUB_EVENT_PATH" > "$lista"
+            python3 earn/naos/motor/marcas/remitente.py ticks --lista "$lista" | tee -a "$GITHUB_OUTPUT"
+          else
+            python3 earn/naos/motor/marcas/remitente.py ticks --objetivo "$MARCA" | tee -a "$GITHUB_OUTPUT"
+          fi
+      - name: Refused ticks fail this job (the good ones still run)
+        if: ${{ steps.ticks.outputs.malos != '' && steps.ticks.outputs.malos != '0' }}
+        env:
+          MALOS: ${{ steps.ticks.outputs.malos }}
+        run: |
+          echo "::error::$MALOS tick(s) refused: see the step above; nothing is back-filled"
+          exit 1
+
+  disparar:
+    name: disparar ${{ matrix.tick.clave }}
+    needs: leer
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.leer.outputs.ticks != '' && needs.leer.outputs.ticks != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355  # 220 minutes of waiting at most (remitente.ESPERA_MAX_MIN), then the dispatch and its result
+    permissions:
+      actions: write  # dispatch marcas.yml (a slot) or publicar.yml (a piece), and read that run
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        tick: ${{ fromJSON(needs.leer.outputs.ticks) }}
+    concurrency:
+      group: disparar-${{ matrix.tick.clave }}
+      cancel-in-progress: false
+    env:
+      DISPARO: ${{ matrix.tick.disparo_utc }}
+      HASTA: ${{ matrix.tick.hasta_utc }}
+      NAOS_SIN_GIT: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          lfs: false
+          sparse-checkout: earn/naos/motor
+      - name: Wait for its minute, only until its limit
+        run: |
+          ahora=$(date -u +%s); desde=$(date -u -d "$DISPARO" +%s); hasta=$(date -u -d "$HASTA" +%s)
+          if [ "$ahora" -lt "$desde" ]; then echo "waiting $((desde - ahora)) s, until $DISPARO"; sleep $((desde - ahora)); fi
+          if [ "$(date -u +%s)" -ge "$hasta" ]; then
+            echo "::error::too late: its window closed $HASTA; never back-filled" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Dispatch the run that posts and watch it (again if publicar.yml's group replaced it while it waited)
+        env:
+          TICK: ${{ toJSON(matrix.tick) }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 earn/naos/motor/marcas/remitente.py despachar --tick "$TICK" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  marca:
+    name: marca ${{ matrix.tick.clave }}
+    needs: leer
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && needs.leer.outputs.marcas != '' && needs.leer.outputs.marcas != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write  # the staged pieces, the queue and the ledger rows on main
+      actions: write   # dispatch publicar.yml for each staged piece, and read its run
+    strategy:
+      fail-fast: false
+      matrix:
+        tick: ${{ fromJSON(needs.leer.outputs.marcas) }}
+    concurrency:
+      group: marcas-${{ matrix.tick.clave }}
+      cancel-in-progress: false
+    env:
+      PUBLICAR_DEEDEE: ${{ vars.PUBLICAR_DEEDEE }}
+      OBJETIVO: ${{ matrix.tick.marca_utc }}
+      N_SYSTEM: ${{ github.workspace }}/n-system
+      RENDERERS: earn/content-production-enterprise/channels/trading-desk/renderers
+      NAOS_SIN_GIT: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
           ref: main
           fetch-depth: 1
           lfs: false
       - name: The n-system read token
-        if: ${{ steps.valvula.outputs.abierta == 'true' }}
         env:
           LECTURA: ${{ secrets.N_SYSTEM_LECTURA }}
         run: |
           if [ -z "$LECTURA" ]; then
-            echo "::error::The secret N_SYSTEM_LECTURA is missing. The sender cannot read the renderers or marcador.json in hardlypythonnmr/n-system, so nothing was rendered or posted. N makes a fine-grained token (n-system only, Contents: Read-only) and saves it as the cpe-engine Actions secret N_SYSTEM_LECTURA: earn/naos/motor/marcas/LEEME.md, 'The n-system read token'."
+            echo "::error::The secret N_SYSTEM_LECTURA is missing. The sender cannot read the renderers or the 1v1 files in hardlypythonnmr/n-system, so nothing was rendered or posted (earn/naos/motor/marcas/LEEME.md, 'N's steps')."
             exit 1
           fi
-      - name: n-system, read only (renderers, render engine, contest logs)
-        if: ${{ steps.valvula.outputs.abierta == 'true' }}
+      - name: Is the slot still due (the queue on main is the memory)
+        id: plan
+        run: python3 earn/naos/motor/marcas/remitente.py plan --objetivo "$OBJETIVO" | tee -a "$GITHUB_OUTPUT"
+      - name: Wait until 12 minutes before the slot
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: python3 earn/naos/motor/marcas/remitente.py esperar --objetivo "$OBJETIVO" --antes 12
+      - name: Render tools (ffmpeg, Pillow, numpy and scipy for the bed, Chromium through Playwright)
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: |
+          for i in 1 2 3; do
+            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil python3-numpy python3-scipy >/dev/null 2>&1 && break
+            timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
+            sleep $((i * 15))
+          done
+          command -v ffprobe >/dev/null && python3 -c "import PIL, numpy, scipy.signal" || { echo "::error::ffmpeg, Pillow, numpy or scipy (cama.py, the bed) could not be installed; nothing was rendered"; exit 1; }
+          npm install -g --silent playwright >/dev/null
+          playwright install --with-deps chromium >/dev/null
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Git identity
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: |
+          git config --global user.name "cpe-marcas"
+          git config --global user.email "cpe-marcas@users.noreply.github.com"
+      - name: Wait for the slot
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: python3 earn/naos/motor/marcas/remitente.py esperar --objetivo "$OBJETIVO"
+      - name: Main as of the slot (N's rows and the queue; fails closed)
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: |
+          for i in 1 2 3; do git pull -q --ff-only origin main && exit 0; sleep $((i * 10)); done
+          echo "::error::could not read main at the slot; nothing was rendered or posted"
+          exit 1
+      - name: n-system renderers, read only (their 1v1 contract)
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system-contrato
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: earn/content-production-enterprise/channels/trading-desk/renderers
+      - name: The folders the renderers need
+        id: carpetas
+        if: ${{ steps.plan.outputs.hay == 'true' }}
+        run: python3 earn/naos/motor/marcas/remitente.py carpetas --renderers "n-system-contrato/$RENDERERS" | tee -a "$GITHUB_OUTPUT"
+      - name: n-system, read only (try 1)
+        if: ${{ steps.plan.outputs.hay == 'true' }}
         uses: actions/checkout@v7
         with:
           repository: hardlypythonnmr/n-system
@@ -78,76 +238,104 @@ jobs:
           fetch-depth: 1
           lfs: false
           persist-credentials: false
-          sparse-checkout: |
-            earn/content-production-enterprise/channels/trading-desk/renderers
-            earn/content-production-enterprise/rooms/studio/navegador
-            earn/trading-desk/regimen5/mesa/contienda
-      - name: What is due at the mark
-        id: plan
-        if: ${{ steps.valvula.outputs.abierta == 'true' }}
-        run: |
-          python3 earn/naos/motor/marcas/remitente.py plan ${MARCA:+--objetivo "$MARCA"} | tee -a "$GITHUB_OUTPUT"
-      - name: Render tools (ffmpeg, Pillow, Chromium through Playwright)
+          sparse-checkout: ${{ steps.carpetas.outputs.lista }}
+      - name: The sender (try 1)
+        id: r1
         if: ${{ steps.plan.outputs.hay == 'true' }}
-        run: |
-          for i in 1 2 3; do
-            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil >/dev/null 2>&1 && break
-            timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
-            sleep $((i * 15))
-          done
-          command -v ffprobe >/dev/null && python3 -c "import PIL" || { echo "::error::ffmpeg or Pillow could not be installed; nothing was rendered"; exit 1; }
-          npm install -g --silent playwright >/dev/null
-          playwright install --with-deps chromium >/dev/null
-      - name: The channel's Pages repo (Instagram fetches media from it)
-        if: ${{ steps.plan.outputs.hay == 'true' && vars.DD_PAGES_REPO != '' }}
+        env:
+          OBJETIVO: ${{ matrix.tick.marca_utc }}
+          REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
+        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad
+      - name: Wait 5 minutes for the contest's tick
+        if: ${{ steps.r1.outputs.reintentar == 'true' }}
+        run: sleep 300
+      - name: n-system, read only (try 2)
+        if: ${{ steps.r1.outputs.reintentar == 'true' }}
         uses: actions/checkout@v7
         with:
-          repository: ${{ vars.DD_PAGES_REPO }}
-          token: ${{ secrets.DD_PAGINA_TOKEN }}
-          path: sitio
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system
           fetch-depth: 1
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /data/
-            /assets/reels/ha-*
-            /assets/historias/ha-*/
-            /assets/carruseles/ha-*/
-            /assets/imagenes/ha-*/
-      - name: Git identity
-        if: ${{ steps.plan.outputs.hay == 'true' }}
-        run: |
-          git config --global user.name "cpe-marcas"
-          git config --global user.email "cpe-marcas@users.noreply.github.com"
-      - name: The sender (waits for the mark, then renders, checks and posts through the line)
-        id: remitente
-        if: ${{ steps.plan.outputs.hay == 'true' }}
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: ${{ steps.carpetas.outputs.lista }}
+      - name: The sender (try 2)
+        id: r2
+        if: ${{ steps.r1.outputs.reintentar == 'true' }}
         env:
-          OBJETIVO: ${{ steps.plan.outputs.marca }}
-          PUBLICAR_SITIO: sitio
+          OBJETIVO: ${{ matrix.tick.marca_utc }}
           REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
-          DD_INSTAGRAM_TOKEN: ${{ secrets.DD_INSTAGRAM_TOKEN }}
-          DD_PAGINA_TOKEN: ${{ secrets.DD_PAGINA_TOKEN }}
-          DD_OAUTH_CLIENT_ID: ${{ secrets.DD_OAUTH_CLIENT_ID }}
-          DD_OAUTH_CLIENT_SECRET: ${{ secrets.DD_OAUTH_CLIENT_SECRET }}
-          DD_OAUTH_REFRESH_TOKEN: ${{ secrets.DD_OAUTH_REFRESH_TOKEN }}
-          DD_PAGES_REPO: ${{ vars.DD_PAGES_REPO }}
-          DD_PAGES_BASE: ${{ vars.DD_PAGES_BASE }}
-        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --esperar --de-verdad
-      - name: Save to main (the queue, the ledgers, the claims' rows)
-        if: ${{ always() && steps.plan.outputs.hay == 'true' && steps.remitente.outcome != 'skipped' }}
+        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad
+      - name: Wait 7 minutes for the contest's tick
+        if: ${{ steps.r2.outputs.reintentar == 'true' }}
+        run: sleep 420
+      - name: n-system, read only (try 3, the last)
+        if: ${{ steps.r2.outputs.reintentar == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/n-system
+          ref: claude/modest-thompson-hos9xv
+          token: ${{ secrets.N_SYSTEM_LECTURA }}
+          path: n-system
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: ${{ steps.carpetas.outputs.lista }}
+      - name: The sender (try 3, the last)
+        id: r3
+        if: ${{ steps.r2.outputs.reintentar == 'true' }}
+        env:
+          OBJETIVO: ${{ matrix.tick.marca_utc }}
+          REMITENTE_TRABAJO: ${{ runner.temp }}/marcas
+        run: python3 earn/naos/motor/marcas/remitente.py despertar --objetivo "$OBJETIVO" --de-verdad --ultimo
+      - name: Save to main (the staged pieces, the queue, the ledgers; ticks older than 3 days are removed)
+        id: guardar
+        if: ${{ always() && steps.plan.outputs.hay == 'true' && steps.r1.outcome != 'skipped' }}
         env:
           MARCA_NY: ${{ steps.plan.outputs.marca_ny }}
+          PREFIJO: ${{ steps.plan.outputs.prefijo }}
         run: |
-          # one path at a time, never the n-system or Pages checkouts, never media (the queue entry keeps each file's sha256)
-          for f in earn/naos/cola/marcas earn/naos/medicion/publicar.csv earn/naos/motor/instagram/publicados.csv \
-            earn/naos/motor/instagram/errores*.csv earn/naos/motor/instagram/contenedores*.json earn/naos/medicion/cuota-yt-mercury.csv; do
+          # one path at a time, never the n-system checkouts; the pieces this slot staged (cola/aprobar/<prefijo>*) go in
+          # normal git like every piece of the queue (D9), so publicar.yml finds them on main
+          for f in earn/naos/cola/marcas earn/naos/medicion/publicar.csv earn/naos/motor/instagram/publicados.csv; do
             git add -- "$f" 2>/dev/null || true
           done
+          if [[ "$PREFIJO" =~ ^ha-[0-9]{8}-[0-9]{4}-$ ]]; then
+            for d in earn/naos/cola/aprobar/"$PREFIJO"*/; do if [ -d "$d" ]; then git add -- "$d"; fi; done
+          fi
+          limite=$(TZ=America/New_York date -d "-3 days" +%F)
+          for d in earn/naos/cola/disparos/*/; do
+            [ -d "$d" ] || continue
+            n=$(basename "$d")
+            if [[ "$n" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && "$n" < "$limite" ]]; then git rm -r -q -- "$d"; fi
+          done
           git diff --cached --quiet && { echo "nothing to save"; exit 0; }
-          git commit -q -m "marcas: Hallucinated Alpha, mark $MARCA_NY New York"
+          git commit -q -m "marcas: Hallucinated Alpha, slot $MARCA_NY New York"
           for i in 1 2 3 4; do
             git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done
-          echo "::error::could not save to main after 4 tries; the queue entries are in this run's log"
+          echo "::error::could not save to main after 4 tries; nothing was dispatched to the line"
+          exit 1
+      - name: The line, one piece at a time (publicar.yml reads the valve, N's rows and main when it posts)
+        id: linea
+        if: ${{ always() && steps.guardar.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 earn/naos/motor/marcas/remitente.py linea --objetivo "$OBJETIVO" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the line's results to the queue entries
+        if: ${{ always() && (steps.linea.outcome == 'success' || steps.linea.outcome == 'failure') }}
+        env:
+          MARCA_NY: ${{ steps.plan.outputs.marca_ny }}
+        run: |
+          git add -- earn/naos/cola/marcas
+          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+          git commit -q -m "marcas: Hallucinated Alpha, slot $MARCA_NY New York, the line's runs"
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not save the line's results to main after 4 tries; they are in this run's log"
           exit 1
