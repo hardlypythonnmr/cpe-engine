@@ -1,0 +1,20 @@
+{
+ "slug": "sara-hola-soy-sara",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-16T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "2214967486b404be2150ed4e3f41cbd2188cb9dcc3c709f8406de38c32824d95",
+ "hashes": {
+  "carrusel": "7aa6884a79b1d88df38ced134339612d7ef8e6fd8ae04868f0dd335c4dffa5dc"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}
