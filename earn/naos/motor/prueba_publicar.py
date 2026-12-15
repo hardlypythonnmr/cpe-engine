@@ -538,6 +538,15 @@ class TestSara(Linea):
 
     ID = "17840000000000001"
 
+    def setUp(self):
+        super().setUp()
+        self.reg = json.loads(json.dumps(self.reg))
+        self.reg["sara"]["plataformas"]["instagram"]["user_id"] = ""  # the "no id yet" tests run on the registry as it was before N's id went in
+
+    def test_la_cuenta_real_de_sara_esta_en_el_registro(self):
+        ig = publicar.cargar_registro()["sara"]["plataformas"]["instagram"]
+        self.assertEqual((ig["usuario"], ig["user_id"]), ("sarasalazar.69", "17841480818577469"))  # found by comprobar, run 49659204571, 15-dic-2026
+
     def plan(self, entorno=None, **kw):
         kw.setdefault("donde", "instagram")
         return super().plan(entorno=LLAVES_SARA if entorno is None else entorno, **kw)
