@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-clip-s08-t1-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-30T16:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "a3841c783d75d04743adb890b7a120b69f25f9d0fb02e121faa90669f4944bea",
+ "hashes": {
+  "reel": "71848d5d2b14785e4a82337d2422a0b55048091e5801d423725ee9047b43090e"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T17:00:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Approve 19, hold the 2 (Recommended)",
+  "decidido_utc": "2026-12-15T17:00:00Z",
+  "version": 1,
+  "hash_contenido": "a3841c783d75d04743adb890b7a120b69f25f9d0fb02e121faa90669f4944bea",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Approve 19, hold the 2 (Recommended)",
+  "registrado_utc": "2026-12-15T17:07:30Z"
+ }
+}

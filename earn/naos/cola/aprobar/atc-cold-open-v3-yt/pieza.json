@@ -1,0 +1,61 @@
+{
+ "slug": "atc-cold-open-v3-yt",
+ "titulo": "Pilot's first call, and why",
+ "clave": "2026-12-16|atc-cold-open-v3-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-cold-open-v3-ig).",
+ "descripcion": "Day 1, Mon 7:15 PM ET: Pilot's first live call. Rulebook signals short BNB. Pilot's reason: four rules on its board point short, none point long, and with no funding or level data it keeps its odds near the base rate: 38% that the trade ends in profit. It takes the trade.\n\nPick your desk in the comments, Pilot or Allocator, and tell us why. We read the tally on Day 30.\n\nPilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Voice made with AI.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "9:16 Hallucinated Alpha piece, Pilot's first call, and why, with a synthetic voice and on-screen captions; legal line on screen.",
+ "datos_utc": "2026-12-15T13:10:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "19.33 s, 1080x1920, h264 + aac"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.2 LUFS, -1.9 dBTP"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "every drawn figure sourced in cortes/cold-open-v3.json datos (piloto/decisiones.jsonl line 1, nucleo.json); voice heard 45 of 46 caption words"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 0006744ccc460876a9601252a17ce475621df917cf2fbeef5c4d3acdcc056581; n-system earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/cold-open-v3-voz.mp4"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated; synthetic voices (Kokoro af_heart), plates drawn in code; the caption says so"
+  }
+ ],
+ "sale_utc": "2026-12-16T21:30:00Z",
+ "pie": "",
+ "silencioso": false,
+ "marca": "mercury",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "Pilot v Allocator",
+  "Season 1",
+  "AI agents",
+  "pixel art"
+ ],
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/cold-open-v3-voz.mp4",
+  "sha256": "0006744ccc460876a9601252a17ce475621df917cf2fbeef5c4d3acdcc056581",
+  "nota": "Cold open v3 (cortes/cold-open-v3.json, n-system 6bfbce303); N: \"Post it (Recommended)\" (15 Dec ~17:05Z). video.mp4 is this file, byte for byte"
+ }
+}

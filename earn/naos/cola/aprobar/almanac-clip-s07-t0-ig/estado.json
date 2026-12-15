@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-clip-s07-t0-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-29T12:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "e8f71e81f30445f188ae464f9ce5dab7ea98f86ca010d6af4375b22fbdbba90c",
+ "hashes": {
+  "reel": "3f1087aacb895a88edc16dfdd95af6fe6542d1dc8041dd626653f1ec76b2aa98"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T17:00:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Approve 19, hold the 2 (Recommended)",
+  "decidido_utc": "2026-12-15T17:00:00Z",
+  "version": 1,
+  "hash_contenido": "e8f71e81f30445f188ae464f9ce5dab7ea98f86ca010d6af4375b22fbdbba90c",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Approve 19, hold the 2 (Recommended)",
+  "registrado_utc": "2026-12-15T17:07:29Z"
+ }
+}

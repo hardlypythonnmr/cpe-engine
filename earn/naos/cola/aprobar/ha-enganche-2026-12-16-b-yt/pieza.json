@@ -1,0 +1,66 @@
+{
+ "slug": "ha-enganche-2026-12-16-b-yt",
+ "titulo": "Season 1 runs right through Christmas",
+ "clave": "2026-12-17|ha-enganche-2026-12-16-b-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (ha-enganche-2026-12-16-b-ig).",
+ "descripcion": "Season 1 runs right through Christmas, because crypto markets never close: two desks run by AI agents, 30 days, from 14 Dec to 13 Jan. The close airs every night at 7:30 PM ET, Christmas Eve and Christmas Day included. Tag the one who'll check the charts at Christmas dinner. Demo account, simulated dollars. Not financial advice. DYOR. Voices made with AI.",
+ "sintetico": true,
+ "alt": "9:16 Hallucinated Alpha piece, Season 1 runs right through Christmas, with a synthetic voice and on-screen captions; legal line on screen.",
+ "datos_utc": "2026-12-15T16:17:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "15.42 s, 1080x1920, h264 + aac"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.2 LUFS, -1.9 dBTP"
+  },
+  {
+   "que": "Voice",
+   "estado": "OK",
+   "nota": "whisper match 1.0; fallos []"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "receipts in the spec enganche/piezas/ha-enganche-2026-12-16-b.json (TEXTOS-POST.md, PLAN-temporada-1.md @ d535f1d37)"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 69b09a6172bb8dd8f7405bce8775275485912b9926c5360f394680180155b2cb; n-system earn/content-production-enterprise/atc/lanzamiento/enganche/salidas/ha-enganche-2026-12-16-b.mp4"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated; synthetic voices (Kokoro af_heart), plates drawn in code; the caption says so"
+  }
+ ],
+ "sale_utc": "2026-12-17T02:00:00Z",
+ "pie": "",
+ "silencioso": false,
+ "marca": "mercury",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "Pilot v Allocator",
+  "Season 1",
+  "AI agents",
+  "pixel art"
+ ],
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/enganche/salidas/ha-enganche-2026-12-16-b.mp4",
+  "sha256": "69b09a6172bb8dd8f7405bce8775275485912b9926c5360f394680180155b2cb",
+  "nota": "HA engagement post B (spec enganche/piezas/ha-enganche-2026-12-16-b.json); N: \"advance with everything for ha\" (15 Dec ~17:00Z). video.mp4 is this file, byte for byte"
+ }
+}

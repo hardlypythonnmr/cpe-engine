@@ -21,6 +21,16 @@
  "datos_max_h": 12.0,
  "tanda": "relleno-1411",
  "caducado_utc": "2026-11-15T00:55:24Z",
- "aprobado_evento_utc": "2026-11-15T01:02:07Z",
- "issue_n_system": 1286
+ "aprobado_evento_utc": "2026-12-15T17:00:00Z",
+ "issue_n_system": 1286,
+ "aprobacion": "mesa",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post as they are (Recommended)",
+  "decidido_utc": "2026-12-15T17:00:00Z",
+  "version": 2,
+  "hash_contenido": "2519abb1d5344c57d617b0e6c83bd34f25fb1ba85f3222f4df8fe9dec96c690f",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Post as they are (Recommended)",
+  "registrado_utc": "2026-12-15T17:07:39Z"
+ }
 }

@@ -1,0 +1,31 @@
+{
+ "slug": "ha-enganche-2026-12-16-a-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T15:30:00Z",
+ "datos_utc": "2026-12-15T16:17:00Z",
+ "hash_contenido": "f9dfe23fae3e45f1f0652939b94057a8ede31e9629fef46aa134c17c3316071b",
+ "hashes": {
+  "short": "a9b48092b5f33ac58f64071e5fa8c9f99b967263140a6f90cfb979542a4c4757"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T17:00:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "advance with everything for ha",
+  "decidido_utc": "2026-12-15T17:00:00Z",
+  "version": 1,
+  "hash_contenido": "f9dfe23fae3e45f1f0652939b94057a8ede31e9629fef46aa134c17c3316071b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: advance with everything for ha",
+  "registrado_utc": "2026-12-15T17:09:20Z"
+ }
+}

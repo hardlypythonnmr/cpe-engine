@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-clip-s06-t3-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-24T16:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "eb9c11401675c510bf1ed77200cb033d24ccb79da511ac6741d6cdef1ebca057",
+ "hashes": {
+  "reel": "acafacd4a178907dace8ac218d1e79ee23b1647585fff541f2cbab3d3d19008a"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T17:00:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Approve 19, hold the 2 (Recommended)",
+  "decidido_utc": "2026-12-15T17:00:00Z",
+  "version": 1,
+  "hash_contenido": "eb9c11401675c510bf1ed77200cb033d24ccb79da511ac6741d6cdef1ebca057",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Approve 19, hold the 2 (Recommended)",
+  "registrado_utc": "2026-12-15T17:07:29Z"
+ }
+}

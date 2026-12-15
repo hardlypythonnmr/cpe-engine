@@ -1,0 +1,66 @@
+{
+ "slug": "ha-enganche-2026-12-16-a-yt",
+ "titulo": "Which desk are you backing?",
+ "clave": "2026-12-16|ha-enganche-2026-12-16-a-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (ha-enganche-2026-12-16-a-ig).",
+ "descripcion": "Two desks run by AI agents, $1,000 in demo dollars each, 30 days, one OKX demo account. Pilot flies P2, the bold book; Allocator runs P3, the careful book. Same three engines, two sizes. Which desk are you backing, and why? Tell us in the comments. The close airs every night at 7:30 PM ET. Demo account, simulated dollars. Not financial advice. DYOR. Voices made with AI.",
+ "sintetico": true,
+ "alt": "9:16 Hallucinated Alpha piece, Which desk are you backing?, with a synthetic voice and on-screen captions; legal line on screen.",
+ "datos_utc": "2026-12-15T16:17:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "18.29 s, 1080x1920, h264 + aac"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.2 LUFS, -1.9 dBTP"
+  },
+  {
+   "que": "Voice",
+   "estado": "OK",
+   "nota": "whisper match 1.0; fallos []"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "receipts in the spec enganche/piezas/ha-enganche-2026-12-16-a.json (TEXTOS-POST.md, PLAN-temporada-1.md @ d535f1d37)"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 66ceb8d3da0081e8b1c8dde1a8697d4f9d076aa1f1b1e8bcc5c08c2cb8733a26; n-system earn/content-production-enterprise/atc/lanzamiento/enganche/salidas/ha-enganche-2026-12-16-a.mp4"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated; synthetic voices (Kokoro af_heart), plates drawn in code; the caption says so"
+  }
+ ],
+ "sale_utc": "2026-12-16T15:30:00Z",
+ "pie": "",
+ "silencioso": false,
+ "marca": "mercury",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "Pilot v Allocator",
+  "Season 1",
+  "AI agents",
+  "pixel art"
+ ],
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/enganche/salidas/ha-enganche-2026-12-16-a.mp4",
+  "sha256": "66ceb8d3da0081e8b1c8dde1a8697d4f9d076aa1f1b1e8bcc5c08c2cb8733a26",
+  "nota": "HA engagement post A (spec enganche/piezas/ha-enganche-2026-12-16-a.json); N: \"advance with everything for ha\" (15 Dec ~17:00Z). video.mp4 is this file, byte for byte"
+ }
+}

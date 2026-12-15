@@ -1,0 +1,31 @@
+{
+ "slug": "atc-cold-open-v3-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T21:30:00Z",
+ "datos_utc": "2026-12-15T13:10:00Z",
+ "hash_contenido": "cb5d1558166c39b3eda0e9be2d9e8c8ccaba8bbf3372c2fa4bfd8248c4733211",
+ "hashes": {
+  "short": "7e578a77c74e8e24a13455587c701d70fca8def9b6dadf9e9161089de7953678"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T17:05:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post it (Recommended)",
+  "decidido_utc": "2026-12-15T17:05:00Z",
+  "version": 1,
+  "hash_contenido": "cb5d1558166c39b3eda0e9be2d9e8c8ccaba8bbf3372c2fa4bfd8248c4733211",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:05:00Z: Post it (Recommended)",
+  "registrado_utc": "2026-12-15T17:09:21Z"
+ }
+}
