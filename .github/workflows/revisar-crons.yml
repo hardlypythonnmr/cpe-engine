@@ -10,6 +10,9 @@ name: revisar-crons
 on:
   schedule:
     - cron: "12 * * * *"
+  push:  # 15-dic: GitHub's scheduler stopped firing for this repo after 14:26Z; a push to this path runs the same real check
+    branches: [main]
+    paths: [".github/latido/revisar-crons"]
   workflow_dispatch:
     inputs:
       seco:
