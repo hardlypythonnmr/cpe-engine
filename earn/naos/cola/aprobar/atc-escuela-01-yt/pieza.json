@@ -3,7 +3,7 @@
  "titulo": "Per unit of risk: how the score is kept",
  "clave": "2026-12-15|atc-escuela-01-yt",
  "caption": "YouTube only (Short). Instagram goes as its own piece (atc-escuela-01-ig).",
- "descripcion": "Per unit of risk: how the 1v1 is scored. In a simulated backtest, Pilot's bold book, P2, ended with about nine times what Allocator's careful book, P3, did. Most of both books' risk rides on Rulebook, an engine chosen on these same years, so skill is not proven. Pilot's book also swung more than twice as hard. The backtest charges both books a fixed cost every day. Matched to the same swing, with that cost kept at the same rate, it's nearly a tie: $5,826 against $6,109. Scale that cost down with the swing too, and the matched P2 ends at $6,754. How the cost is counted decides who leads. Live, the score counts fees as each desk paid them. It gives one of three calls: too early, too close to call, or a desk ahead. The dollars show beside it. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "Per unit of risk: how the 1v1 is scored. In a simulated backtest, Pilot's bold book, P2, ended with about nine times what Allocator's careful book, P3, did. Most of both books' risk rides on Rulebook, an engine chosen on these same years. Pilot's book also swung more than twice as hard. The backtest charges both books a fixed cost every day. Matched to the same swing, with that cost kept at the same rate, it's nearly a tie: $5,826 against $6,109. Scale that cost down with the swing too, and the matched P2 ends at $6,754. How the cost is counted decides who leads. Live, the score counts fees as each desk paid them. It gives one of three calls: too early, too close to call, or a desk ahead. The dollars show beside it. Demo account, simulated dollars. Not financial advice. DYOR.",
  "sintetico": true,
  "alt": "Pixel art, 9:16, on an arcade handheld: School lesson 1, Per unit of risk. A daily swing line and a dial explain risk as the day-to-day swing, then sealed backtest cards compare the two books, with two synthetic voices.",
  "datos_utc": "2026-12-15T09:14:05Z",
@@ -40,9 +40,14 @@
    "que": "AI label",
    "estado": "OK",
    "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "Copy: 'so skill is not proven' removed on N's word (15 Dec 15:58Z); video unchanged."
   }
  ],
- "sale_utc": "2026-12-15T19:00:00Z",
+ "sale_utc": "2026-12-16T19:00:00Z",
  "pie": "",
  "tags_youtube": [
   "Agentic Trading Competition",

@@ -1,0 +1,36 @@
+# One-off for School 1 v2 on YouTube (N, 15 Dec 2026, in chat: "Fix it and post (Recommended)", then about School 1:
+# "Que entren también (Recommended)"; mesa rows the same). v2 drops "so skill is not proven" from the description; the video is unchanged.
+# The v1 upload was moved to 31 Jan 2027 and stays private.
+# Cron 47 12 16 12 * (UTC), only on 2026-12-16; it waits until 2026-12-16T11:00:00Z, refuses after 2026-12-16T18:40:00Z,
+# dispatches publicar.yml for atc-escuela-01-yt (youtube, cuando 2026-12-16T19:00:00Z) once and disables itself. The line still checks the
+# approval row, the hash and the valve. The main session removes this file after it fired.
+name: publicar una vez atc-escuela-01-yt v2
+on:
+  schedule:
+    - cron: "47 12 16 12 *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Wait for 2026-12-16T11:00:00Z, only until 2026-12-16T18:40:00Z
+        id: hora
+        run: |
+          ahora=$(date -u +%s); desde=$(date -u -d 2026-12-16T11:00:00Z +%s); hasta=$(date -u -d 2026-12-16T18:40:00Z +%s)
+          if [ "$ahora" -lt "$desde" ]; then echo "waiting $((desde - ahora)) s"; sleep $((desde - ahora)); fi
+          ahora=$(date -u +%s)
+          if [ "$ahora" -lt "$hasta" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "too late: $(date -u)"; echo "si=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Dispatch publicar.yml
+        if: steps.hora.outputs.si == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=atc-escuela-01-yt -f canal=deedee -f donde=youtube -f cuando=2026-12-16T19:00:00Z -f modo=publicar -f seco=false
+      - name: Disable this one-off workflow
+        if: steps.hora.outputs.si == 'true' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable publicar-una-vez-atc-escuela-01-yt-v2.yml -R "$GITHUB_REPOSITORY"
