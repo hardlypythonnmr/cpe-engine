@@ -2,7 +2,7 @@
  "slug": "almanac-clip-s04-t1-ig",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2026-12-18T16:30:00Z",
  "datos_utc": "",
  "hash_contenido": "76960ee0b9703da9d3f176fdcc35f69109335913a653f7c34412a47e04d301d8",
@@ -27,5 +27,7 @@
   "hash_contenido": "76960ee0b9703da9d3f176fdcc35f69109335913a653f7c34412a47e04d301d8",
   "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Approve 19, hold the 2 (Recommended)",
   "registrado_utc": "2026-12-15T17:07:28Z"
- }
+ },
+ "retirado_utc": "2026-12-15T22:15:48Z",
+ "retirado_por": "N (D-467): «Re-render to -14, re-approve»"
 }

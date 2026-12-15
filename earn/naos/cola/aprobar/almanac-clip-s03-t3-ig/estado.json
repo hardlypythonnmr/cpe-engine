@@ -2,7 +2,7 @@
  "slug": "almanac-clip-s03-t3-ig",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2026-12-17T16:30:00Z",
  "datos_utc": "",
  "hash_contenido": "fffd51bf14240dc83a3ca7b8c4d8b6609795b900aff84c75586f7026ad88ade4",
@@ -27,5 +27,7 @@
   "hash_contenido": "fffd51bf14240dc83a3ca7b8c4d8b6609795b900aff84c75586f7026ad88ade4",
   "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Approve 19, hold the 2 (Recommended)",
   "registrado_utc": "2026-12-15T17:07:27Z"
- }
+ },
+ "retirado_utc": "2026-12-15T22:15:48Z",
+ "retirado_por": "N (D-467): «Re-render to -14, re-approve»"
 }

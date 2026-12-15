@@ -2,7 +2,7 @@
  "slug": "almanac-clip-s08-t3-ig",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2026-12-31T16:30:00Z",
  "datos_utc": "",
  "hash_contenido": "54254e483f91939cb42bbf829eca7351789b74e26c774ca018047287d79d61cb",
@@ -27,5 +27,7 @@
   "hash_contenido": "54254e483f91939cb42bbf829eca7351789b74e26c774ca018047287d79d61cb",
   "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Approve 19, hold the 2 (Recommended)",
   "registrado_utc": "2026-12-15T17:07:30Z"
- }
+ },
+ "retirado_utc": "2026-12-15T22:15:49Z",
+ "retirado_por": "N (D-467): «Re-render to -14, re-approve»"
 }
