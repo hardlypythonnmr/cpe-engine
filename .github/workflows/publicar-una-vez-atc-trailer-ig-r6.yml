@@ -1,0 +1,35 @@
+# One-off, push-triggered: the Instagram send of atc-trailer-ig (r6), after N unarchived difficultdecisionhq (12:01Z, 15 Dec)
+# and gave a fresh word at 12:02Z ("Post now (Recommended)", v3, same hash_contenido f1a799cd...). r1 to r4 stopped at
+# "host media on Pages" (the repo was archived). It runs when this file lands on main, waits for 12:30Z, refuses after 15:00Z
+# (the approval row ends 15:30Z), dispatches publicar.yml for atc-trailer-ig (instagram, cuando 12:30Z) and disables itself.
+name: publicar una vez atc-trailer-ig r6
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/publicar-una-vez-atc-trailer-ig-r6.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Wait for 2026-12-15T12:30:00Z, only until 2026-12-15T15:00:00Z
+        id: hora
+        run: |
+          ahora=$(date -u +%s); desde=$(date -u -d 2026-12-15T12:30:00Z +%s); hasta=$(date -u -d 2026-12-15T15:00:00Z +%s)
+          if [ "$ahora" -lt "$desde" ]; then echo "waiting $((desde - ahora)) s"; sleep $((desde - ahora)); fi
+          ahora=$(date -u +%s)
+          if [ "$ahora" -lt "$hasta" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "too late: $(date -u)"; echo "si=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Dispatch publicar.yml
+        if: steps.hora.outputs.si == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=atc-trailer-ig -f canal=deedee -f donde=instagram -f cuando=2026-12-15T12:30:00Z -f modo=publicar -f seco=false
+      - name: Disable this one-off workflow
+        if: steps.hora.outputs.si == 'true' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable publicar-una-vez-atc-trailer-ig-r6.yml -R "$GITHUB_REPOSITORY"
