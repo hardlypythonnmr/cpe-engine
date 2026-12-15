@@ -1,0 +1,31 @@
+{
+ "slug": "atc-cold-open-v2-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-17T23:00:00Z",
+ "datos_utc": "2026-12-15T01:01:02Z",
+ "hash_contenido": "3007b7e7ab32f8c369d00ef6f90c458ed30ada88294ad71223edada85d3cdea8",
+ "hashes": {
+  "reel": "580829142182553e8ec0e7570a18730cdd5e1308fb44f17e7a40b5dd6492eaf5"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T17:50:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post v2 too",
+  "decidido_utc": "2026-12-15T17:50:00Z",
+  "version": 1,
+  "hash_contenido": "3007b7e7ab32f8c369d00ef6f90c458ed30ada88294ad71223edada85d3cdea8",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:50:00Z: Post v2 too",
+  "registrado_utc": "2026-12-15T18:06:56Z"
+ }
+}
