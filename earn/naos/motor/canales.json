@@ -1,5 +1,5 @@
 {
- "_nota": "The channel registry of the publishing line (org v3, section 5). One entry per channel. It holds NAMES of secrets and repo variables, never values. publicar.py reads it; ig.py and youtube/ytapi.py take the current handles from here. The engine still calls Dee Dee 'mercury' inside (marca_motor): that is plumbing, it does not show. Change a handle, an id or a secret name here and nowhere else.",
+ "_nota": "The channel registry of the publishing line (org v3, section 5). One entry per channel. It holds NAMES of secrets and repo variables, never values. publicar.py reads it; ig.py and youtube/ytapi.py take the current handles from here. The engine still calls Dee Dee 'mercury' inside (marca_motor): that is plumbing, it does not show. Sara's engine key is 'sara'. Change a handle, an id or a secret name here and nowhere else.",
  "canales": {
   "naos": {
    "nombre": "NAOS",
@@ -84,6 +84,50 @@
      "pagina_variable": "DD_FB_PAGE_ID",
      "secretos": ["DD_INSTAGRAM_TOKEN"],
      "nota": "Off (org v3: Facebook stays off as a platform). The Page works (last post 24-nov 04:53Z); turning it on is one line here, by PR, on N's word."
+    }
+   }
+  },
+  "sara": {
+   "nombre": "Sara Salazar",
+   "objetivo": "A fitness and lifestyle persona (pilates, yoga, clothes) who also points her followers to the ATC contest on @hallucinatedalpha.",
+   "marca_motor": "sara",
+   "valvula": "PUBLICAR_SARA",
+   "ia_por_defecto": true,
+   "ia_obligatoria": true,
+   "ia_nota": "Sara is an AI-generated persona and says so. Every piece must carry pieza.json 'sintetico': true; the line refuses a sara piece with false or no 'sintetico' (publicar.py check 'ia', accion_reel.py datos). With it, Reels, images and carousels go out with Meta's AI label (is_ai_generated). Stories carry no per-post label in the line; the account carries the AI-generated profile label, set by N in the app.",
+   "identidad": "n-system: the Sara Salazar persona brief (N's)",
+   "medir": false,
+   "medir_nota": "Not in the daily read (medir_diario.py) yet: medir.yml holds no SARA_* key and medir.py reads only naos and mercury. Turning it on is a later PR.",
+   "nombre_nota": "The engine key is 'sara' (marca_motor and pieza.json 'marca'), so the engine's own <MARCA>_* names are her registry names: SARA_PAGES_REPO, SARA_PAGES_BASE, SARA_PAGINA_TOKEN, SARA_INSTAGRAM_TOKEN. No alias layer like nombres_dd.py.",
+   "pages": {
+    "repo_variable": "SARA_PAGES_REPO",
+    "base_variable": "SARA_PAGES_BASE",
+    "secreto": "SARA_PAGINA_TOKEN",
+    "nota": "Her own Pages repo. Sara media never goes to the NAOS site nor to Hallucinated Alpha's repo (accion_reel.py guard). Test fixtures use hardlypythonnmr/sara-media."
+   },
+   "plataformas": {
+    "youtube": {
+     "activo": false,
+     "canal_id": "",
+     "handle": "",
+     "canal_motor": "sara",
+     "secretos": [],
+     "nota": "No YouTube channel. Off."
+    },
+    "instagram": {
+     "activo": true,
+     "user_id": "",
+     "usuario": "sarasalazar",
+     "api": "facebook",
+     "secretos": ["SARA_INSTAGRAM_TOKEN"],
+     "nota": "Facebook Login (system user token, like Hallucinated Alpha). The account id is the identity: until N pastes it in user_id (by PR, from `publicar.py --canal sara --modo comprobar`), every write stops. The handle 'sarasalazar' is a placeholder N confirms; a different handle only warns once the id is set."
+    },
+    "facebook": {
+     "activo": false,
+     "pagina_id": "",
+     "pagina_variable": "SARA_FB_PAGE_ID",
+     "secretos": ["SARA_INSTAGRAM_TOKEN"],
+     "nota": "Off. Her Facebook Page (the one her Instagram account is linked to) is read from SARA_FB_PAGE_ID. fb_pagina.py and dd_perfil.py know only the NAOS and Hallucinated Alpha Pages, so the line refuses Facebook for sara even if this is turned on."
     }
    }
   }

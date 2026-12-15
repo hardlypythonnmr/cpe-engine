@@ -43,6 +43,14 @@ class TestOrdenes(unittest.TestCase):
         self.assertEqual([a[3] for _, _, a in ords], ["naos", "naos", "mercury", "mercury"])
         self.assertTrue(all("--seco" in a for _, q, a in medir_diario.ordenes(self.reg, seco=True) if q == "medir"))
 
+    def test_un_canal_con_medir_false_no_entra_en_la_lectura_del_dia(self):
+        """sara is in the registry for the publishing line but not in the daily read yet (medir.yml holds no SARA_* key)."""
+        self.assertIs(self.reg["sara"]["medir"], False)
+        self.assertNotIn("sara", {c for c, _, _ in medir_diario.ordenes(self.reg)})
+        reg = {k: dict(v) for k, v in self.reg.items()}
+        reg["sara"]["medir"] = True
+        self.assertEqual([(c, q) for c, q, _ in medir_diario.ordenes(reg) if c == "sara"], [("sara", "medir"), ("sara", "salud")])
+
     def test_los_ids_salen_de_canales_json(self):
         vistos = []
         self.correr([], lambda argv, e: vistos.append((argv, e)) or (0, "OK: valid token\n"))

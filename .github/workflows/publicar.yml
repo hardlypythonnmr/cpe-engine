@@ -1,7 +1,7 @@
 # publicar: the single publishing line (org v3, section 5). By hand only (workflow_dispatch); no cron, no waits.
-# One Action for both channels: the channel is an input and every account, secret NAME and Pages repo comes from
+# One Action for every channel (naos, deedee, sara): the channel is an input and every account, secret NAME and Pages repo comes from
 # earn/naos/motor/canales.json. The steps live in earn/naos/motor/publicar.py: validate, valve (repo variable
-# PUBLICAR_NAOS or PUBLICAR_DEEDEE = on), N's approval row via mesa, keys, host media on Pages, atomic claim, publish or
+# PUBLICAR_NAOS, PUBLICAR_DEEDEE or PUBLICAR_SARA = on), N's approval row via mesa, keys, host media on Pages, atomic claim, publish or
 # schedule, record. seco (default true) runs every check and prints the commands; nothing is written or posted.
 # Lauren dispatches it on N's word: see PUBLICAR.md at the repo root for every case.
 # Security: third-party text (cita, campo, archivo) never goes inside a shell line or an expression: it travels in env and
@@ -17,9 +17,9 @@ on:
         type: string
         default: ""
       canal:
-        description: "naos or deedee"
+        description: "naos, deedee or sara"
         type: choice
-        options: [naos, deedee]
+        options: [naos, deedee, sara]
         default: naos
       donde:
         description: "youtube, instagram, facebook: one or several, comma separated (empty: the active ones)"
@@ -167,6 +167,15 @@ jobs:
           LINEA_V3: ${{ vars[steps.llaves.outputs.v3] }}
           LINEA_V4_NOMBRE: ${{ steps.llaves.outputs.v4 }}
           LINEA_V4: ${{ vars[steps.llaves.outputs.v4] }}
+          # v5..v8: the other channels' Pages repo and base (variables, not secrets), so a channel's media never lands on another's site
+          LINEA_V5_NOMBRE: ${{ steps.llaves.outputs.v5 }}
+          LINEA_V5: ${{ vars[steps.llaves.outputs.v5] }}
+          LINEA_V6_NOMBRE: ${{ steps.llaves.outputs.v6 }}
+          LINEA_V6: ${{ vars[steps.llaves.outputs.v6] }}
+          LINEA_V7_NOMBRE: ${{ steps.llaves.outputs.v7 }}
+          LINEA_V7: ${{ vars[steps.llaves.outputs.v7] }}
+          LINEA_V8_NOMBRE: ${{ steps.llaves.outputs.v8 }}
+          LINEA_V8: ${{ vars[steps.llaves.outputs.v8] }}
         run: |
           args=(--canal "$CANAL" --modo "$MODO" --cuando "$CUANDO")
           [ -n "$SLUG" ] && args+=(--slug "$SLUG")

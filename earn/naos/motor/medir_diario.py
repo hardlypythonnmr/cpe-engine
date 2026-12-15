@@ -26,6 +26,8 @@ def ordenes(reg, seco=False):
     """(canal, what, argv) for every read of the day. Only medir.py and ig.py salud: both GET only."""
     out = []
     for canal, cfg in reg.items():
+        if cfg.get("medir") is False:  # a channel the daily read does not cover yet (sara: no keys in medir.yml)
+            continue
         m = cfg["marca_motor"]
         out.append((canal, "medir", [PY, os.path.join(AQUI, "medir.py"), "--canal", m] + (["--seco"] if seco else [])))
         if cfg["plataformas"]["instagram"].get("activo"):
