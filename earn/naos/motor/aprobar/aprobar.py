@@ -2610,6 +2610,66 @@ def bajar_shorts_nombrados(slugs, seco=False, cola=None, cuando=None, cliente_de
                                nota=f"N: «{cita}»" if publicos else "")
 
 
+FLUJOS = os.path.normpath(os.path.join(AQUI, "..", "..", "..", ".github", "workflows"))  # publicar-una-vez-*.yml
+
+
+def cron_armado(slug, flujos=None):
+    """Nombre del cron de una vez ya armado para el slug (por el nombre del archivo o por su `slug=<slug>`), o ''."""
+    import glob
+    flujos = flujos or FLUJOS
+    for ruta in sorted(glob.glob(os.path.join(flujos, "publicar-una-vez-*.yml"))):
+        nombre = os.path.basename(ruta)
+        try:
+            texto = open(ruta, encoding="utf-8").read()
+        except OSError:
+            texto = ""
+        if nombre == f"publicar-una-vez-{slug}.yml" or re.search(r"slug=" + re.escape(slug) + r"(?![\w.-])", texto):
+            return nombre
+    return ""
+
+
+def mover_fecha_ig(slug, e, nueva, seco=False, cola=None, cuando=None):
+    """mover-fecha de una pieza solo de Instagram (canales sin short) con aprobación vigente de la mesa: corre la fila reel
+    (sale_utc, vence_utc = sale + GRACIA), estado.json y pieza.json, sin llamar a YouTube, y deja una fila en decisiones-sistema.csv.
+    No toca hash ni la fila de la mesa (la compuerta no mira la hora contra la leyenda). Se niega: reel no vigente, no de la mesa,
+    ya publicado o con hora pasada, o con un cron de una vez ya armado (hay que quitarlo antes)."""
+    a = registro.a_utc(nueva)
+    todas = registro.leer()
+    r = registro.vigente(slug, "reel", todas)
+    if not r or str(r["version"]) != str(e.get("version")):
+        sys.exit(f"{slug}: no hay fila 'reel' vigente en la versión v{e.get('version')}; no se mueve nada")
+    if not registro.es_mesa(r):
+        sys.exit(f"{slug}: la fila reel vigente no es de la mesa (via {r['via']}); mover-fecha solo mueve una pieza de Instagram aprobada por la mesa")
+    if r["publicado_utc"] or (r.get("url_reel") or "").strip():
+        sys.exit(f"{slug}: la fila reel ya está publicada; no se mueve nada")
+    sale = registro.de_utc(r["sale_utc"])
+    if not sale or cuando >= sale:
+        sys.exit(f"{slug}: su sale_utc actual ({r['sale_utc']}) ya pasó; no se mueve nada")
+    arm = cron_armado(slug)
+    if arm:
+        sys.exit(f"{slug}: ya hay un cron de una vez armado ({arm}); quítalo primero (publicar.py --quitar-cron {slug}) y vuelve a mover. No se mueve nada")
+    print(f"{slug}: Instagram solo, sin YouTube. {'movería' if seco else 'movida'} {r['sale_utc']} -> {a}")
+    if seco:
+        return [("", r["sale_utc"], "")]
+    vieja = e.get("sale_utc", "")
+    antes_sale = r["sale_utc"]
+    r["sale_utc"], r["vence_utc"] = a, registro.a_utc(nueva + registro.GRACIA)
+    registro.escribir(todas)
+    e["sale_utc"] = a
+    guardar_estado(e, cola)
+    ruta = os.path.join(dir_pieza(slug, cola), "pieza.json")
+    if os.path.exists(ruta):
+        txt = open(ruta, encoding="utf-8").read()
+        nuevo_txt, n = re.subn(r'("sale_utc"\s*:\s*)"[^"]*"', lambda mo: mo.group(1) + json.dumps(a), txt, count=1)
+        if n:
+            open(ruta, "w", encoding="utf-8").write(nuevo_txt)
+    if os.path.exists(registro.DECISIONES):
+        registro.anotar_decision({"fecha_utc": registro.a_utc(cuando), "fila_gobierno": registro.FILA_MOVER, "autor": "vp", "vence_veto_utc": "", "veto": "",
+                                  "decision": f"{slug} (solo Instagram, via mesa) movida de fecha: {vieja} -> {a}; sin YouTube, misma versión y huella, "
+                                              f"la aprobación de la mesa sigue vigente.", "enlace": ""})
+    return [("", antes_sale, "")]
+
+
 def mover_fecha(slug, a, seco=False, cola=None, cuando=None, cliente_de=None):
     """`mover-fecha <slug> --a <ISO UTC>`: corre a otra fecha el video ya subido y programado en YouTube (privado con publishAt) de una pieza
     (idiomas.mover_fecha, con el cliente de la marca) y, solo si YouTube confirma la fecha nueva, alinea publicados.csv (sale_utc, vence_utc),
@@ -2632,6 +2692,8 @@ def mover_fecha(slug, a, seco=False, cola=None, cuando=None, cliente_de=None):
                 and str(r["version"]) == str(e.get("version"))):
             filas.append(r)
     if not filas:
+        if "short" not in (e.get("canales") or []) and "reel" in (e.get("canales") or []):
+            return mover_fecha_ig(slug, e, nueva, seco, cola, cuando)
         sys.exit(f"{slug}: no hay fila 'short' con url_short y sin publicado_utc en la versión vigente (v{e.get('version')}); no se mueve nada")
     for r in filas:
         sale = registro.de_utc(r["sale_utc"])
