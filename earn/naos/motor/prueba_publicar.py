@@ -536,11 +536,22 @@ class TestSara(Linea):
     repo, and every piece must say "sintetico": true."""
     CANAL = "sara"
 
+    ID = "17840000000000001"
+
     def plan(self, entorno=None, **kw):
         kw.setdefault("donde", "instagram")
         return super().plan(entorno=LLAVES_SARA if entorno is None else entorno, **kw)
 
+    def con_id(self, uid=None):
+        """The registry once N pasted her account id (what comprobar reads back)."""
+        reg = json.loads(json.dumps(self.reg))
+        reg["sara"]["plataformas"]["instagram"]["user_id"] = uid or self.ID
+        return reg
+
     def test_seco_instagram_con_la_cuenta_y_el_sitio_de_sara(self):
+        plan = self.plan()
+        self.assertEqual([f.split(":")[0] for f in plan.fallas], ["cuenta"])  # no id yet: the dry run says the live one would stop
+        self.reg = self.con_id()
         plan = self.plan()
         self.assertEqual(plan.fallas, [])
         datos, pagina, pub = self.argvs(plan)
@@ -550,7 +561,7 @@ class TestSara(Linea):
         self.assertIn("SARA_PAGES_REPO", plan.pasos[1]["que"])
         e = plan.entorno
         self.assertEqual((e["SARA_INSTAGRAM_TOKEN"], e["SARA_PAGES_REPO"]), ("x", "hardlypythonnmr/sara-media"))
-        self.assertNotIn("SARA_INSTAGRAM_USER_ID", e)  # no id in canales.json yet: ig.py stops every write until N pastes it
+        self.assertEqual(e["SARA_INSTAGRAM_USER_ID"], self.ID)
         self.assertNotIn("MERCURY_INSTAGRAM_TOKEN", {k for k in e if k not in LLAVES_SARA})  # no Dee Dee alias for sara
 
     def test_el_id_de_la_cuenta_sale_del_registro_cuando_n_lo_pega(self):
@@ -596,6 +607,50 @@ class TestSara(Linea):
             self.assertFalse(os.path.exists(self.libro))
             self.assertEqual(self.correr(self.plan())[0], 3)  # dry says the live run would stop
 
+    def test_sin_id_de_la_cuenta_ningun_modo_que_escribe_corre_y_comprobar_si(self):
+        for modo, extra in (("publicar", {}), ("programar", {"cuando": registro.a_utc(registro.ahora() + dt.timedelta(hours=3)), "cron": True}),
+                            ("comentario", {})):
+            plan = self.plan(modo=modo, de_verdad=True, **extra)
+            self.assertTrue(any(f.startswith("cuenta: canales.json has no Instagram account id for sara") for f in plan.fallas), modo)
+            ejecutar, reclamar = mock.Mock(), mock.Mock()
+            rc, out = self.correr(plan, ejecutar=ejecutar, reclamar=reclamar)
+            self.assertEqual(rc, 1, modo)
+            ejecutar.assert_not_called()  # no Pages push
+            reclamar.assert_not_called()  # no claim
+            self.assertFalse(os.path.exists(self.libro))
+        rc, out = self.correr(self.plan())
+        self.assertEqual(rc, 3)
+        self.assertIn("  NO  cuenta: canales.json has no Instagram account id for sara", out)
+        plan = self.plan(modo="comprobar", slug="", donde="", entorno={"SARA_INSTAGRAM_TOKEN": "x"}, de_verdad=True)
+        self.assertEqual(plan.fallas, [])  # comprobar is how N reads the id: it never needs it
+        self.assertEqual(self.plan(entorno=dict(LLAVES_SARA, SARA_INSTAGRAM_USER_ID=self.ID)).fallas, [])
+        self.assertEqual(publicar.falla_cuenta(self.reg["deedee"], "deedee", {}), "")
+        self.assertEqual(publicar.falla_cuenta(self.reg["naos"], "naos", {}), "")
+
+    def test_cada_canal_con_su_propia_cuenta(self):
+        self.assertEqual(publicar.falla_ids(self.reg), "")
+        self.assertEqual(publicar.falla_ids(self.con_id()), "")
+        for otro in ("deedee", "naos"):
+            uid = self.reg[otro]["plataformas"]["instagram"]["user_id"]
+            reg = self.con_id(uid)
+            self.assertIn(f"the same Instagram account id {uid}", publicar.falla_ids(reg))
+            for canal in ("sara", otro):  # every channel stops, any mode, comprobar too
+                for modo in ("publicar", "comprobar"):
+                    plan = publicar.planear(args(canal=canal, modo=modo, slug="" if modo == "comprobar" else "cierre", donde="instagram"),
+                                            reg, dict(LLAVES_SARA), cola=self.cola, publicados=self.csv, trabajo=self.trabajo)
+                    self.assertTrue(any(f.startswith("cuentas distintas:") for f in plan.fallas), (otro, canal, modo))
+
+    def test_el_chequeo_ia_vale_tambien_fuera_de_publicar(self):
+        ruta = os.path.join(self.cola, "cierre", "pieza.json")
+        pj = json.load(open(ruta))
+        pj["sintetico"] = False
+        json.dump(pj, open(ruta, "w"))
+        self.reg = self.con_id()
+        t = registro.a_utc(registro.ahora() + dt.timedelta(hours=3))
+        for modo, extra in (("programar", {"cuando": t, "cron": True}), ("comentario", {}), ("retirar", {"cita": "Bájalo"})):
+            plan = self.plan(modo=modo, **extra)
+            self.assertTrue(any(f.startswith("ia: sara is an AI persona") for f in plan.fallas), (modo, plan.fallas))
+
     def test_las_otras_marcas_no_exigen_sintetico(self):
         for canal in ("naos", "deedee"):
             self.assertEqual(publicar.falla_ia(self.reg[canal], canal, {}), "")
@@ -629,6 +684,9 @@ class TestSara(Linea):
 
     def test_desde_la_sesion_va_entera_por_la_action(self):
         plan = publicar.planear(args(canal="sara", donde="instagram"), self.reg, dict(SESION_NAOS, PUBLICAR_SARA="on"), cola=self.cola,
+                                publicados=self.csv, trabajo=self.trabajo, rutear=True)
+        self.assertEqual([f.split(":")[0] for f in plan.fallas], ["cuenta"])  # nothing is dispatched without her id either
+        plan = publicar.planear(args(canal="sara", donde="instagram"), self.con_id(), dict(SESION_NAOS, PUBLICAR_SARA="on"), cola=self.cola,
                                 publicados=self.csv, trabajo=self.trabajo, rutear=True)
         self.assertEqual(plan.fallas, [])
         self.assertEqual(plan.fuera, ["instagram"])
@@ -691,6 +749,51 @@ class TestSitiosAparte(unittest.TestCase):
         self.assertIn("otro canal", str(e.exception.code))
         with self.assertRaises(SystemExit):
             self.sitio("mercury", SARA_PAGES_BASE="https://hardlypythonnmr.github.io/mercury-now")
+
+    def test_dee_dee_pasa_sin_las_variables_de_sara(self):
+        self.assertEqual(self.sitio("mercury", SARA_PAGES_REPO=None, SARA_PAGES_BASE=None)[1],
+                         "https://hardlypythonnmr.github.io/mercury-now/assets/reels")
+
+    def test_sin_registro_legible_las_otras_marcas_se_niegan(self):
+        for malo in (os.path.join(self.tmp.name, "no-existe.json"), "roto"):
+            ruta = malo
+            if malo == "roto":
+                ruta = os.path.join(self.tmp.name, "roto.json")
+                open(ruta, "w").write("{no es json")
+            with mock.patch.object(self.ar, "CANALES", ruta):
+                for marca in ("sara", "mercury"):
+                    with self.assertRaises(SystemExit) as e:
+                        self.sitio(marca)
+                    self.assertIn("registro de canales", str(e.exception.code))
+                    with self.assertRaises(SystemExit):
+                        self.ar.falla_ia({"sintetico": True}, marca)
+                self.assertEqual(self.ar.falla_ia({}, "naos"), "")  # NAOS needs no registry guard: its site is fixed
+                self.assertEqual(self.sitio("naos")[0], "naos")
+
+    def test_la_historia_de_sara_lleva_el_aviso_de_ia_y_la_de_dee_dee_no(self):
+        d = self.tmp.name
+        with mock.patch.object(self.ar, "con_ia", return_value=["--ia"]):
+            for marca, quiere in (("sara", True), ("mercury", False), ("naos", False)):
+                info = {"tipo": "historia", "slug": "h", "marca": marca, "urls": ["https://x.test/h.jpg"], "archivos": ["/t/h.jpg"], "cita": "Sí"}
+                prep, _ = self.ar.ordenes_imagen(info, d)
+                self.assertEqual("--ia" in prep, quiere, marca)
+
+    def test_ig_manda_is_ai_generated_en_el_contenedor_de_la_historia(self):
+        ig = _cargar("ig_historia", os.path.join(AQUI, "instagram", "ig.py"))
+        for extra, quiere in ((["--ia"], "true"), ([], None)):
+            pedidos = []
+            argv = ["ig.py", "preparar-historia", "h", "https://x.test/h.jpg", "--archivo", "/t/h.jpg", *extra]
+            with mock.patch.object(sys, "argv", argv), mock.patch.dict(os.environ, {"SARA_INSTAGRAM_TOKEN": "t-sara", "INSTAGRAM_TOKEN": "t-naos"}), \
+                    mock.patch.object(ig, "marca_de_slug", return_value="sara"), mock.patch.object(ig, "revisar_historia", return_value=[]), \
+                    mock.patch.object(ig.registro, "tipo_historia", return_value="imagen"), \
+                    mock.patch.object(ig.registro, "hash_historia", return_value="h"), \
+                    mock.patch.object(ig, "llamar", side_effect=lambda m, r, p=None: pedidos.append((m, r, p)) or {"id": "C1"}), \
+                    mock.patch.object(ig, "esperar", return_value={"status_code": "FINISHED"}), mock.patch.object(ig, "anotar_contenedor"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                ig.main()
+            (metodo, ruta, params), = pedidos
+            self.assertEqual((metodo, ruta, params["media_type"]), ("POST", "me/media", "STORIES"))
+            self.assertEqual(params.get("is_ai_generated"), quiere)
 
     def test_las_variables_de_los_otros_sitios_llegan_a_la_action(self):
         reg = publicar.cargar_registro()

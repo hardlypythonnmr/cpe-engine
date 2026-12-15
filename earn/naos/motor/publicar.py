@@ -255,6 +255,7 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
         return plan
     cfg = reg[a.canal]
     plan.cfg = cfg
+    plan.chequeo("cuentas distintas", falla_ids(reg))
     if not plan.chequeo("modo", "" if a.modo in MODOS else f"'{a.modo}' is not a mode ({', '.join(MODOS)})"):
         return plan
     donde = lista_donde(a.donde) or [p for p in PLATAFORMAS if cfg["plataformas"][p].get("activo")]
@@ -312,6 +313,8 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
         faltan = faltan_llaves(cfg, [d for d in usables if d not in fuera], a.modo, entorno)
         plan.chequeo("llaves", f"missing in the environment: {', '.join(faltan)}" if faltan else "")
     plan.entorno = entorno_motor(cfg, entorno)
+    if a.modo in CON_FILA and "instagram" in usables:
+        plan.chequeo("cuenta", falla_cuenta(cfg, a.canal, plan.entorno))
 
     # 5 to 7: the steps per platform (here), then the dispatch of the rest (the Action)
     for d in donde:
@@ -333,6 +336,30 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
     if a.modo == "perfil" and "youtube" in donde:
         plan.manual.append(AVATAR_YT)
     return plan
+
+
+def falla_ids(reg):
+    """'' when every channel's Instagram account id in canales.json is its own; else why not. The id is the identity the write
+    gate checks (a different handle only warns), so a pasted id of another channel would post there."""
+    vistos = {}
+    for canal, c in reg.items():
+        uid = str(((c.get("plataformas") or {}).get("instagram") or {}).get("user_id") or "").strip()
+        if uid and uid in vistos:
+            return (f"canales.json gives {canal} and {vistos[uid]} the same Instagram account id {uid}: one channel would post on the "
+                    "other's account. Fix the registry (PR) before anything runs")
+        if uid:
+            vistos[uid] = canal
+    return ""
+
+
+def falla_cuenta(cfg, canal, entorno):
+    """'' when the channel's Instagram account id is known; else why the write stops. Facebook Login has no `me`: without the id
+    ig.py stops, but only after the media went to Pages and the claim was taken. So the line stops first."""
+    ig_ = cfg["plataformas"]["instagram"]
+    if ig_.get("api") != "facebook" or ig_.get("user_id") or (entorno.get(cfg["marca_motor"].upper() + "_INSTAGRAM_USER_ID") or "").strip():
+        return ""
+    return (f"canales.json has no Instagram account id for {canal} (instagram user_id): nothing is hosted, claimed or posted until "
+            f"N pastes it (run modo comprobar to read it)")
 
 
 def falla_ia(cfg, canal, pieza):

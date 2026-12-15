@@ -67,12 +67,20 @@ NOMBRE = {"historia": "Story", "carrusel": "Carousel", "imagen": "Image"}  # par
 CANALES = os.path.join(AQUI, "..", "canales.json")  # el registro de canales: qué otras marcas tienen sitio propio y cuáles exigen IA
 
 
-def registro_canales(ruta=CANALES):
+def registro_canales(ruta=None, marca="naos"):
+    """El registro de canales. Para una marca que no es naos, sin registro legible no hay guardas (sitio aparte, IA): se niega
+    (falla cerrado) en vez de seguir sin ellas."""
     try:
-        with open(ruta, encoding="utf-8") as f:
-            return json.load(f)["canales"]
-    except (OSError, ValueError, KeyError, TypeError):
-        return {}
+        with open(ruta or CANALES, encoding="utf-8") as f:
+            canales = json.load(f)["canales"]
+        if not isinstance(canales, dict) or not canales:
+            raise ValueError("sin canales")
+        return canales
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        if marca == "naos":
+            return {}
+        sys.exit(f"NO SE PUBLICA: la marca {marca} necesita el registro de canales ({ruta or CANALES}) para sus guardas "
+                 f"(sitio aparte, aviso de IA) y no se pudo leer ({type(e).__name__}). No salió nada.")
 
 
 def valores_ajenos(marca, que):
@@ -81,7 +89,7 @@ def valores_ajenos(marca, que):
     un canal nunca cae en el sitio de otro. Sin la variable de otro canal en el entorno no hay con qué comparar."""
     clave = "repo_variable" if que == "REPO" else "base_variable"
     vistos = set()
-    for c in registro_canales().values():
+    for c in registro_canales(marca=marca).values():
         m = c.get("marca_motor") or ""
         if m in ("", "naos", marca):
             continue
@@ -95,7 +103,7 @@ def valores_ajenos(marca, que):
 def falla_ia(pieza, marca):
     """'' si la pieza puede salir en su marca en cuanto al aviso de IA; si no, por qué. Una marca con ia_obligatoria en
     canales.json (sara, una persona de IA) solo publica piezas con "sintetico": true (lo que pone la etiqueta de IA de Meta)."""
-    for c in registro_canales().values():
+    for c in registro_canales(marca=marca).values():
         if c.get("marca_motor") == marca and c.get("ia_obligatoria") and (pieza or {}).get("sintetico") is not True:
             return (f'la marca {marca} es una persona de IA y pieza.json no dice "sintetico": true '
                     f'(dice {json.dumps((pieza or {}).get("sintetico"))}): sin la etiqueta de IA no sale')
@@ -779,11 +787,18 @@ def con_ia(slug, cola=COLA):
     return ["--ia"] if p.get("sintetico") else []
 
 
+def ia_obligatoria(marca):
+    """True si la marca exige el aviso de IA en todo (canales.json ia_obligatoria: sara)."""
+    return marca != "naos" and any(c.get("marca_motor") == marca and c.get("ia_obligatoria")
+                                   for c in registro_canales(marca=marca).values())
+
+
 def ordenes_imagen(info, d, contenedor="<contenedor>"):
     """Las dos órdenes de ig.py (preparar y publicar) de una historia, un carrusel o una imagen, como listas de argumentos."""
     ig = os.path.join(AQUI, "ig.py")
-    if info["tipo"] == "historia":
-        return ([ig, "preparar-historia", info["slug"], info["urls"][0], "--archivo", info["archivos"][0]],
+    if info["tipo"] == "historia":  # el aviso de IA en la historia solo para una marca con ia_obligatoria (sara); sin verificar en vivo
+        ia = con_ia(info["slug"]) if ia_obligatoria(info.get("marca", "naos")) else []
+        return ([ig, "preparar-historia", info["slug"], info["urls"][0], "--archivo", info["archivos"][0], *ia],
                 [ig, "publicar-historia", info["slug"], contenedor, "--ok", info["cita"], "--archivo", info["archivos"][0]])
     cap = os.path.join(d, "caption.txt")
     if info["tipo"] == "imagen":

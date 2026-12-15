@@ -1251,6 +1251,7 @@ def main():
     ph.add_argument("slug")
     ph.add_argument("url")
     ph.add_argument("--archivo", required=True, help="la imagen JPEG o el video local de la historia (su huella queda anotada)")
+    ph.add_argument("--ia", action="store_true", help="aviso de IA de la plataforma (is_ai_generated=true) en la historia; lo pide accion_reel para sara")
     uh = sub.add_parser("publicar-historia")
     uh.add_argument("slug")
     uh.add_argument("contenedor")
@@ -1443,7 +1444,9 @@ def main():
         # Historia: solo media_type + image_url|video_url. Sin caption (no figura para STORIES en IG User Media), sin collaborators
         # (no soportado) ni alt_text (no soportado), y sin user_tags: lo que sale es el archivo y nada más.
         clave = "image_url" if registro.tipo_historia(a.archivo) == "imagen" else "video_url"
-        c = llamar("POST", "me/media", {"media_type": "STORIES", clave: a.url})["id"]
+        # --ia (sara, ia_obligatoria): is_ai_generated también en la historia. Sin verificar en vivo: si Meta lo rechaza, falla el
+        # contenedor y no sale nada.
+        c = llamar("POST", "me/media", {"media_type": "STORIES", clave: a.url, **({"is_ai_generated": "true"} if a.ia else {})})["id"]
         print(f"contenedor {c} (historia) creado para {a.slug}; esperando a Meta...")
         e = esperar(c)
         print(f"{c}: {e.get('status_code')} {e.get('status', '')}")

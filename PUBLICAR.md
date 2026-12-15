@@ -111,7 +111,8 @@ Sara Salazar is an AI-generated persona and says so. The line refuses any sara p
 8. Ask Lauren to run `-f canal=sara -f modo=comprobar -f seco=false`. It prints the token's scopes, its Pages and the id
    of her Instagram account. Confirm her handle (the registry has the placeholder `sarasalazar`). Lauren puts the id in
    `canales.json` (`sara` > `instagram` > `user_id`) and the handle in `usuario`, by PR. Until that id is there, every
-   write stops.
+   write mode stops at the check `cuenta`, before any media is hosted or any claim is taken. `comprobar` works without it.
+   Every channel's account id must be its own: the check `cuentas distintas` stops every run if two channels share one.
 9. Turn on the AI-generated profile label in the Instagram app (Edit profile). See section 5.
 10. Open the valve: repo variable `PUBLICAR_SARA` = `on`. Off or unset stops every write mode.
 
@@ -166,6 +167,7 @@ From a session, the same with flags: `--slug`, `--canal`, `--donde`, `--cuando`,
 What each platform does underneath (library functions the line calls, not copies):
 Each channel's media goes to its own Pages repo only. `accion_reel.py` refuses a Pages repo or base that is NAOS's or another
 channel's (the Action passes the other channels' `*_PAGES_REPO` and `*_PAGES_BASE` in the slots `v5` to `v8` for that check).
+For any channel other than naos it refuses when it cannot read `canales.json`, since the guards live there.
 
 YouTube `youtube/subir.py` (private with `publishAt`), `aprobar.py mover-fecha`, `agente.bajar_shorts` with
 `idiomas.quitar_fecha`, `youtube/canal.py`; Instagram `instagram/accion_reel.py` (`datos`, `pagina`, `publicar`) and
@@ -291,7 +293,7 @@ python3 earn/naos/motor/armar_reels.py --de-verdad --valvula-run <run id> # writ
 | Public or unlisted on YouTube (the line only takes private) | YouTube Studio > Content > Visibility |
 | Open the valve, add or rotate a secret | cpe-engine Settings > Secrets and variables > Actions |
 | Sara's AI-generated profile label | Instagram app > Edit profile > AI-generated profile. Instagram asks this of profiles that feature an AI-generated person (Instagram creators blog, 31-aug-2026). There is no API for it |
-| Sara's Stories: AI disclosure | The line sends Meta's AI label (`is_ai_generated`, from `"sintetico": true`) on Reels, images and carousels only. It sends nothing on Stories, so a Story carries no per-post label from the line; the profile label covers the account. Proposed, not built: write the IPTC field DigitalSourceType `trainedAlgorithmicMedia` into every sara image and video file before it goes to her Pages repo, so the files themselves say they are AI made |
+| Sara's Stories: AI disclosure | The line sends Meta's AI label (`is_ai_generated`, from `"sintetico": true`) on Reels, images and carousels, and for sara also on the Story container. The Story label is not verified live: if Meta rejects it, the container fails and nothing posts. The first sara Story goes as a dry run that N approves before the live one. Stories of naos and deedee still go without it. Proposed, not built: write the IPTC field DigitalSourceType `trainedAlgorithmicMedia` into every sara image and video file before it goes to her Pages repo, so the files themselves say they are AI made |
 | Refresh the NAOS Instagram token (its end is in `instagram/token_estado.json`; the one issued 11-dic ends 2027-02-09) | `python3 earn/naos/motor/instagram/ig.py refrescar`, from a session, with N's go |
 
 ## 6. Known limits today
