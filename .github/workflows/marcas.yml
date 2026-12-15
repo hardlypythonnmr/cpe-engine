@@ -185,15 +185,15 @@ jobs:
       - name: Wait until 12 minutes before the slot
         if: ${{ steps.plan.outputs.hay == 'true' }}
         run: python3 earn/naos/motor/marcas/remitente.py esperar --objetivo "$OBJETIVO" --antes 12
-      - name: Render tools (ffmpeg, Pillow, numpy for the bed, Chromium through Playwright)
+      - name: Render tools (ffmpeg, Pillow, numpy and scipy for the bed, Chromium through Playwright)
         if: ${{ steps.plan.outputs.hay == 'true' }}
         run: |
           for i in 1 2 3; do
-            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil python3-numpy >/dev/null 2>&1 && break
+            timeout 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil python3-numpy python3-scipy >/dev/null 2>&1 && break
             timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
             sleep $((i * 15))
           done
-          command -v ffprobe >/dev/null && python3 -c "import PIL, numpy" || { echo "::error::ffmpeg, Pillow or numpy could not be installed; nothing was rendered"; exit 1; }
+          command -v ffprobe >/dev/null && python3 -c "import PIL, numpy, scipy.signal" || { echo "::error::ffmpeg, Pillow, numpy or scipy (cama.py, the bed) could not be installed; nothing was rendered"; exit 1; }
           npm install -g --silent playwright >/dev/null
           playwright install --with-deps chromium >/dev/null
           echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"

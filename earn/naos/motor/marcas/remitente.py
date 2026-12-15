@@ -97,7 +97,7 @@ UNIDADES_SHORT = 53
 LIMITES = {"meta_24h": 100, "yt_inserts_dia": 100, "yt_unidades_dia": 10_000}
 MARGEN_YT = dt.timedelta(minutes=30)  # a Short's publishAt, after the slot's pieces are staged: the line runs one piece at a
 # time (publicar.yml's concurrency group), Instagram first, and refuses an upload less than 15 minutes ahead (publicar.MARGEN_YT)
-CIFRA = re.compile(r"[−+-]?\$[\d,]+(?:\.\d+)?|[−+-]?\d[\d,]*\.\d+%?|[−+-]?\d+%|\b(?:Day|Week) \d+\b")
+CIFRA = re.compile(r"[−+-]?\$\d(?:[\d,]*\d)?(?:\.\d+)?|[−+-]?\d[\d,]*\.\d+%?|[−+-]?\d+%|\b(?:Day|Week) \d+\b")  # ends on a digit or %
 
 
 def n_system():
@@ -1015,12 +1015,18 @@ def esperado(formato, t, d):
             H.pon(etqs, "n/a" if v is None else formas_num(v, (2, 3)), palabra=v is None, req=etqs[0] == "brier")
         if pm.get("n") is not None:
             H.pon(("brier n", "calls scored"), str(int(pm["n"])))
-        desde = ini + dt.timedelta(days=7 * (w - 1))
-        filas = [x for x in d.get("postmortems") or [] if de_iso(x.get("closed")) and desde <= de_iso(x.get("closed")) < fin]
+        # the week's rows (boleta.py): closed from the later of Day 1's start and the close 7 days back, to the close, so no
+        # close falls between two cards (Day 7's are in the second); a call is a row with odds (stated.p_win), and a row of the
+        # default or of a standing plan has none: counted apart, never in the calls, the hits or the expected hits
+        desde = max(ini, fin - dt.timedelta(days=7))
+        en_semana = [x for x in d.get("postmortems") or [] if de_iso(x.get("closed")) and desde <= de_iso(x.get("closed")) < fin]
+        filas = [x for x in en_semana if (x.get("stated") or {}).get("p_win") is not None]
+        H.pon(("days",), f"{dia_de(desde, ini)[0]} to {n}")
         H.pon(("calls closed",), str(len(filas)))
         H.pon(("hits",), str(sum(1 for x in filas if x.get("y"))))
-        ps = [float((x.get("stated") or {}).get("p_win")) for x in filas if (x.get("stated") or {}).get("p_win") is not None]
+        ps = [float(x["stated"]["p_win"]) for x in filas]
         H.pon(("expected hits", "hits the odds expected"), {f"{sum(ps):.1f}", f"{sum(ps):.2f}"})
+        H.pon(("closed with no odds",), str(len(en_semana) - len(filas)))
         for x in d.get("postmortems") or []:
             p = (x.get("stated") or {}).get("p_win")
             f = {"odds": ({"n/a"} if p is None else {pct_entero(p)}, p is None),
@@ -1191,7 +1197,7 @@ def chequeo(formato, nj, t, d, textos, vivo=False, caps=(), notas=None):
         if not any(all(k in vistos for k in alt) for alt in alts):
             fallas.append(f"{' or '.join(' + '.join(alt) for alt in alts)}: not drawn")
     def llano(x):
-        return _cifra(x).lstrip("+").replace("$", "")
+        return _cifra(x).lstrip("+").replace("$", "").rstrip(",.;:")  # "$3,665," in a sentence is $3,665
 
     fuentes_txt = [v for _, v, _, _ in figs] + sorted(H.todos())
     dib = {llano(v) for v in fuentes_txt} | {llano(x) for v in fuentes_txt for x in CIFRA.findall(_norm(v))}

@@ -168,7 +168,7 @@ EXTRA = {"primera_llamada": ("date", "wake", "sleeve", "signal price", "stop", "
                         "allocator weight, rulebook", "allocator weight, twin engine", "allocator weight, quick",
                         "the record's fingerprint (sha256, first 12)"),
          "semana_1v1": ("pilot return per unit of fall", "allocator return per unit of fall"),
-         "boleta": ("brier skill", "lambda", "calls closed", "hits")}
+         "boleta": ("brier skill", "lambda", "days", "calls closed", "hits", "expected hits", "closed with no odds")}
 
 
 def plan_de(formato, t, datos, **cambios):
@@ -292,6 +292,9 @@ class Franjas(unittest.TestCase):
         self.assertIn("steps.guardar.outcome == 'success'", linea["if"])
         self.assertIn("remitente.py linea --objetivo", linea["run"])
         self.assertIn('earn/naos/cola/aprobar/"$PREFIJO"*/', guardar["run"])
+        herramientas = next(st for st in j["marca"]["steps"] if st.get("name", "").startswith("Render tools"))
+        for x in ("ffmpeg", "python3-pil", "python3-numpy", "python3-scipy", "import PIL, numpy, scipy.signal"):
+            self.assertIn(x, herramientas["run"])  # cama.py, the bed, imports scipy.signal
 
     def test_cada_corrida_encuentra_su_franja(self):
         f = lambda s, hechos=(): R.objetivo(utc(s), CFG, hechos)
@@ -534,6 +537,7 @@ class Chequeo(unittest.TestCase):
         self.assertEqual(E["pilot season in dollars"][0], {"+$12.34"})
         H = R.esperado("boleta", self.T["boleta"], self.D)
         self.assertEqual((H.E["calls closed"][0], H.E["hits"][0]), ({"2"}, {"1"}))
+        self.assertEqual((H.E["days"][0], H.E["closed with no odds"][0]), ({"1 to 6"}, {"0"}))  # Sun 20 Dec: Day 1 to 6
         self.assertIn("0.213", H.E["brier"][0])
         self.assertEqual(H.filas["s-sol"]["odds"][0], {"62%"})
         self.assertIn("miss", H.filas["s-sol"]["outcome"][0])
@@ -590,6 +594,11 @@ class Chequeo(unittest.TestCase):
         self.assertEqual(self.chequeo("cierre_1v1", plan_de("cierre_1v1", t, self.d, texto_post="Day 7 closes tomorrow.")), [])
         f = self.chequeo("cierre_1v1", plan_de("cierre_1v1", t, self.d, captions=[[0, 3, "Pilot −$4.51 behind."]]))
         self.assertTrue(any("caption figure '−$4.51'" in x for x in f), f)
+        # a figure ends on a digit or %: the comma or the period of the sentence is not part of it
+        self.assertEqual(R.CIFRA.findall("Pilot ended at $3,665, up 4.2%, on Day 7; the stop sat at $95,012.50. Then $5."),
+                         ["$3,665", "4.2%", "Day 7", "$95,012.50", "$5"])
+        self.assertEqual(self.chequeo("cierre_1v1", plan_de("cierre_1v1", t, self.d,
+                                                            texto_post="Each book started at $1,000, and Day 7 closes tomorrow.")), [])
 
     def test_falta_una_etiqueta_obligatoria(self):
         t = self.T["cierre_1v1"]
@@ -632,6 +641,42 @@ class Chequeo(unittest.TestCase):
         p = plan_de("boleta", t, self.d)
         p["numeros"] = [dict(x, valor="0.25") if x["que"] == "brier" else x for x in p["numeros"]]
         self.assertTrue(any(x.startswith("brier:") for x in self.chequeo("boleta", p)))
+
+    def mas_filas(self, d, filas):
+        with open(os.path.join(d, "piloto", "postmortems.jsonl"), "a", encoding="utf-8") as f:
+            f.write("".join(json.dumps(x) + "\n" for x in filas))
+
+    def test_la_boleta_cuenta_solo_las_llamadas_con_odds(self):
+        """A row of the default has no odds (stated.p_win null): counted apart, never in the calls, the hits or the expected
+        hits (boleta.py on its week-1 fixture: 5 rows closed, 4 calls drawn)."""
+        self.mas_filas(self.d, [{"signal_id": "s-def", "trade_id": "s-def", "inst": "XRP-USDT-SWAP", "side": "short",
+                                 "opened": "2026-12-18T00:08:00Z", "closed": "2026-12-19T02:00:00Z",
+                                 "stated": {"p_win": None, "by": "default"}, "plan": {"accion": "default"}, "y": True}])
+        D = R.leer_1v1(self.d)
+        E = R.esperado("boleta", self.T["boleta"], D).E
+        self.assertEqual((E["calls closed"][0], E["hits"][0], E["closed with no odds"][0]), ({"2"}, {"1"}, {"1"}))
+        self.assertIn("1.20", E["expected hits"][0])
+        p = plan_de("boleta", self.T["boleta"], self.d)
+        self.assertEqual(self.chequeo("boleta", p, d=D), [])
+        for etq, v in (("calls closed", "3"), ("hits", "2"), ("closed with no odds", "0")):  # the default row counted as a call
+            q = dict(p, numeros=[dict(x, valor=v) if x["que"] == etq else x for x in p["numeros"]])
+            self.assertTrue(any(x.startswith(f"{etq}: frame '{v}'") for x in self.chequeo("boleta", q, d=D)), etq)
+
+    def test_la_boleta_de_la_semana_2_empieza_el_dia_7(self):
+        """A card holds the rows closed from the later of Day 1's start and the close 7 days back: the first card ends at Day
+        6's close (Sun 20 Dec, 7 PM New York), so the second starts at Day 7's, never Day 8's, and no close falls in no week."""
+        d = contienda(tempfile.mkdtemp(dir=TMP), dia=dt.date(2026, 12, 27))
+        self.mas_filas(d, [{"signal_id": "s-d7", "trade_id": "s-d7", "inst": "ETH-USDT-SWAP", "side": "short",
+                            "opened": "2026-12-20T16:08:00Z", "closed": "2026-12-21T10:00:00Z",
+                            "stated": {"p_win": 0.41, "by": "pm", "base_rate": 0.37}, "y": True}])
+        D = R.leer_1v1(d)
+        t = ny("2026-12-27T20:30")
+        E = R.esperado("boleta", t, D).E
+        self.assertEqual((E["week"][0], E["days"][0]), ({"2", "Week 2"}, {"7 to 13"}))
+        self.assertEqual((E["calls closed"][0], E["hits"][0]), ({"2"}, {"2"}))  # s-d7 (closed Day 7) and s-btc (Day 13)
+        self.assertIn("0.99", E["expected hits"][0])
+        p = plan_de("boleta", t, d, texto_post="Week 2: 2 calls closed and 2 won; the odds expected 0.99.")
+        self.assertEqual(R.chequeo("boleta", p, t, D, [("post text (ig_carrusel)", R.texto_para("ig_carrusel", p))]), [])
 
     def test_los_textos_por_plataforma(self):
         nj = {"texto_post": "Day 6. Pilot leads. " + R.COLA_TEXTO}

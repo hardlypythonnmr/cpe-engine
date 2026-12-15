@@ -101,7 +101,7 @@ renderers' rules; it never runs their code) and compares it with what the frame 
 | `cierre_1v1` | `Day`, `<Desk> today` (against the previous close's tick), `<Desk> fall from its season high`, `<Desk> orders sent today`, `Pilot skips today`, `Pilot's calls taken today` / `skipped today`, `Pilot's first call, odds`, `Each book at the start`, `Allocator weight, <Sleeve>`, `The record's fingerprint (sha256, first 12)` | `<desk>/equidad.jsonl`, `<desk>/estado.json` envelope, `<desk>/envios.jsonl`, `piloto/decisiones.jsonl`, `asignador/decisiones.jsonl` (first accepted CIO row) or `cio_estado.json`, `1v1/inicio.json`, the raw journal lines before the close |
 | `semana_1v1` | `Week`, `<Desk> worst fall from its season high`, `<Desk> return per unit of fall` | `1v1/marcador_1v1.json` |
 | `primera_llamada` | `day`, `date`, `call`, `market`, `odds`, `wake`, `wake HH:MMZ`, `sleeve`, `signal price`, `stop`, `stop distance`, `lean`, `size`, `skips used` | `piloto/decisiones.jsonl` (the first agent row of the day), `piloto/nucleo.json` (`episodios`, else `insts` with the same `signal_id`) |
-| `boleta` | per row (`fila`): `odds`, `outcome`, `market`, `side`, `day`; then `Brier`, `Brier skill`, `lambda`, `calls closed`, `hits`, `expected hits` | `piloto/postmortems.jsonl`; `1v1/marcador_1v1.json` `mesas.piloto.aprendizaje.agentes.pm` |
+| `boleta` | per row (`fila`): `odds`, `outcome`, `market`, `side`, `day`; then `Brier`, `Brier skill`, `lambda`, `days`, `calls closed`, `hits`, `expected hits` (rows with odds, `stated.p_win`, only), `closed with no odds` (the default's and a plan's rows); the week's rows closed from the later of Day 1's start and the close 7 days back, to the close | `piloto/postmortems.jsonl`; `1v1/marcador_1v1.json` `mesas.piloto.aprendizaje.agentes.pm` |
 
 Required: the close draws Day, both equities, both twin gaps, both percents today, both falls, the lead and the board's
 call; the scoreboard both equities, both season dollars, both twin gaps, both worst falls and the call; the first call the
@@ -170,8 +170,8 @@ nothing here uses `schedule`. A push to `main` starts a workflow in seconds (22:
   A staged piece whose run failed can go again inside its window with a piece tick (`remitente.py pieza` with its slug and
   time): it is an approved piece on `main`, and the line checks it as any other.
 - **The slot run** (`workflow_dispatch`, from `disparar` or from N by hand): the valve (off: it logs "valve off" and
-  stops); `plan` (is the slot still due: the queue on `main` is the memory); the render tools (ffmpeg, Pillow, numpy for the
-  bed, Chromium through Playwright); `esperar` until the slot; `main` again, so N's rows and the queue are read as of the
+  stops); `plan` (is the slot still due: the queue on `main` is the memory); the render tools (ffmpeg, Pillow, numpy and
+  scipy for the bed, Chromium through Playwright); `esperar` until the slot; `main` again, so N's rows and the queue are read as of the
   slot (it fails closed); the read-only n-system checkouts (`carpetas`, then the folders); `despertar --objetivo <slot>
   --de-verdad`, which stages the pieces that pass. Files not fresh yet: a new checkout 5 minutes later, then 7 more, and
   the last try (`--ultimo`) refuses. The staged pieces, the queue and the ledgers are committed to `main` (tick folders
