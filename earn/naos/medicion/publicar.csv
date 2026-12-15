@@ -1130,3 +1130,11 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-15T17:11:55Z,naos,three-kinds-of-listening,valvula,programar,2026-12-16T02:05:00Z,on,PUBLICAR_NAOS=on read from run 49562090799 (2026-12-15T14:22:55Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49562090799
 2026-12-15T17:11:55Z,naos,three-kinds-of-listening,instagram,programar,2026-12-16T02:05:00Z,ok,
 2026-12-15T17:28:06Z,naos,warm-before-they-arrive,instagram,publicar,now,ok,https://www.instagram.com/reel/Dg-kG1sTZgB/
+2026-12-15T17:56:21Z,deedee,ha-enganche-2026-12-16-a-ig,valvula,publicar,2026-12-16T15:55:00Z,on,PUBLICAR_DEEDEE=on read from run 49595499178 (2026-12-15T16:55:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49595499178
+2026-12-15T17:56:21Z,deedee,ha-enganche-2026-12-16-a-ig,instagram,publicar,2026-12-16T15:55:00Z,despacho-pendiente,"gh refused (exit 1); MCP run_workflow, then --anotar-despacho <run id>"
+2026-12-15T17:56:32Z,deedee,ha-enganche-2026-12-16-a-ig,valvula,programar,2026-12-16T15:55:00Z,on,PUBLICAR_DEEDEE=on read from run 49595499178 (2026-12-15T16:55:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49595499178
+2026-12-15T17:56:32Z,deedee,ha-enganche-2026-12-16-a-ig,instagram,programar,2026-12-16T15:55:00Z,ok,
+2026-12-15T17:56:37Z,deedee,atc-cold-open-v3-ig,valvula,programar,2026-12-16T21:30:00Z,on,PUBLICAR_DEEDEE=on read from run 49595499178 (2026-12-15T16:55:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49595499178
+2026-12-15T17:56:37Z,deedee,atc-cold-open-v3-ig,instagram,programar,2026-12-16T21:30:00Z,ok,
+2026-12-15T17:56:39Z,deedee,ha-enganche-2026-12-16-b-ig,valvula,programar,2026-12-17T02:00:00Z,on,PUBLICAR_DEEDEE=on read from run 49595499178 (2026-12-15T16:55:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49595499178
+2026-12-15T17:56:39Z,deedee,ha-enganche-2026-12-16-b-ig,instagram,programar,2026-12-17T02:00:00Z,ok,
