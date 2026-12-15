@@ -210,6 +210,24 @@ class TestRetirar(BaseRetirar):
         self.assertFalse(self.vale("cierre", "reel")[0])
 
 
+class TestRetirarSinIssue(BaseRetirar):
+    def test_una_pieza_sin_issue_se_retira_sin_comentar_ni_etiquetar(self):
+        """15-dic-2026: `retirar` de piezas hechas con `preparar` (issue None) moría con HTTP 404 al comentar #None, después de escribir todo."""
+        base.pieza_falsa(self.cola, "cierre")
+        e = aprobar.abrir("cierre", self.gh, self.cola)
+        aprobar.registrar(e, ("2026-10-15T14:07:11Z", "comentario", True, "nico"), self.gh, self.cola)
+        e = aprobar.leer_estado("cierre", self.cola)
+        e["issue"] = None
+        aprobar.guardar_estado(e, self.cola)
+        comentarios, etiquetas = len(self.gh.comentarios), set(self.gh.etiquetas)
+        r, salida = self.retirar("cierre")
+        self.assertEqual(r["retiradas"], ["cierre"])
+        self.assertEqual(self.estado("cierre"), "vetada")
+        self.assertEqual((len(self.gh.comentarios), set(self.gh.etiquetas)), (comentarios, etiquetas))
+        self.assertFalse(self.vale("cierre", "reel")[0])
+        self.assertTrue(any(d["decision"].startswith("cierre v") for d in self.decisiones()))
+
+
 class TestRetirarShorts(BaseRetirar):
     """El Short ya subido con fecha: `retirar` da el comando exacto y `--bajar-shorts` lo baja, solo de lo retirado."""
 

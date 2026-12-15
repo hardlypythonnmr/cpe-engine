@@ -2546,14 +2546,16 @@ def retirar(slugs, cita, gh, cola=None, seco=False, decision="D-467", cuando=Non
     for n, es in sorted(por_issue.items(), key=lambda x: str(x[0])):
         nombres = [e["slug"] for e in es]
         bajar = [s for s in nombres if s in con_short]
-        comentar(gh, n, f"Retired at N's word ({decision}): «{cita}». Out: {lista(nombres)}. They will not go out. "
-                        "Nothing else in this issue changes."
-                        + (f" Already scheduled on YouTube, take it down: `{orden_bajar_retirados(bajar, cita, decision)}`" if bajar else "")
-                        + "\n\n<!-- naos:retiro -->")
-        t = leer_tanda(es[0]["tanda"], cola) if es[0].get("tanda") else None
+        con_issue = isinstance(n, int) and n > 0  # una pieza `preparar` (org v3) no tiene issue: no hay a quién comentar (15-dic-2026, 404 con #None)
+        if con_issue:
+            comentar(gh, n, f"Retired at N's word ({decision}): «{cita}». Out: {lista(nombres)}. They will not go out. "
+                            "Nothing else in this issue changes."
+                            + (f" Already scheduled on YouTube, take it down: `{orden_bajar_retirados(bajar, cita, decision)}`" if bajar else "")
+                            + "\n\n<!-- naos:retiro -->")
+        t = leer_tanda(es[0]["tanda"], cola) if es[0].get("tanda") and con_issue else None
         if t:
             cerrar_tanda_si_termino(t, gh, cola)  # solo si ya no queda ninguna viva
-        else:
+        elif con_issue:
             poner_etiqueta(gh, n, "caducado")
     # también los de una corrida anterior que nadie bajó: correrlo otra vez lo recuerda
     pendientes = list(con_short) if seco else []
