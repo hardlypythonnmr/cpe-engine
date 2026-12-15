@@ -2,7 +2,7 @@
  "slug": "atc-trailer-yt",
  "issue": null,
  "version": 2,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-15T02:30:00Z",
  "datos_utc": "2026-12-15T00:24:04Z",
  "hash_contenido": "2a400d3e3eb9c126aac84fa9a713e5ee7f4f65ac09c04f49a9f6b4646ae9a01a",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T01:06:23Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post if checkpoint holds (Recommended)",
+  "decidido_utc": "2026-12-15T01:06:23Z",
+  "version": 2,
+  "hash_contenido": "2a400d3e3eb9c126aac84fa9a713e5ee7f4f65ac09c04f49a9f6b4646ae9a01a",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T01:06:23Z: Post if checkpoint holds (Recommended)",
+  "registrado_utc": "2026-12-15T01:10:03Z"
+ }
 }
