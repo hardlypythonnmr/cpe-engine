@@ -1,0 +1,65 @@
+{
+ "slug": "atc-activo-btc-yt",
+ "titulo": "Bitcoin (BTC)",
+ "clave": "2026-12-15|atc-activo-btc-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-activo-btc-ig).",
+ "descripcion": "Bitcoin (BTC) is digital cash that moves from one person to another, with no bank in between. The books trade it as BTC-USDT-SWAP, a perpetual swap on OKX's demo. As of Tue 15 Dec, 7:12 AM ET, two engines trade it, Rulebook and Twin Engine. Pilot flies P2, the bold book: a short worth 20% of its money. Allocator runs P3, the careful book: a short worth 9.1% of its money. Same direction; Pilot's is 2.2 times bigger. Tomorrow: ether. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Bitcoin (BTC), 30 daily closes from 15 Nov to the 14 Dec close, down 30.0%, then how much of each book's money is short bitcoin as of Tue 15 Dec 7:12 AM ET.",
+ "datos_utc": "2026-12-15T12:12:16Z",
+ "sin_cifras": false,
+ "cifras_fijas": false,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 078bac05c0001dc835adcdb01ab662a1b0011c76416acb29524e407f98cc458d equals the one named; earn/content-production-enterprise/channels/trading-desk/renderers/salidas/activo-btc-2026-12-15.mp4 @ 53557c9de1ad3485acea206fca48c6fbfc380fe1"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "25.2 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 1.0 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.0 LUFS integrated, -2.7 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: follow-up 15 Dec 12:50Z, Bitcoin re-render for 4 PM ET: holds (as of 7:12 AM ET, $45,480, Pilot -20% / $196, Allocator -9.1% / $91, 2.2 times, 30 closes -30.0%)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); no voice, pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-15T21:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/channels/trading-desk/renderers/salidas/activo-btc-2026-12-15.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "53557c9de1ad3485acea206fca48c6fbfc380fe1",
+  "sha256": "078bac05c0001dc835adcdb01ab662a1b0011c76416acb29524e407f98cc458d",
+  "version": "asset piece, Bitcoin, as of Tue 15 Dec 7:12 AM ET (activo.frases.json v3.1)",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

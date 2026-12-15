@@ -1,0 +1,20 @@
+{
+ "slug": "atc-piloto-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-17T17:00:00Z",
+ "datos_utc": "2026-12-15T09:59:51Z",
+ "hash_contenido": "f15197d071bdfe1e73adb16a0d56913198141b982e658eb57f67f79dabec514a",
+ "hashes": {
+  "short": "6dd857696ff4391723e010aaaa644a0cfb33f29eea6c93c07cec40514802df4f"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue"
+}

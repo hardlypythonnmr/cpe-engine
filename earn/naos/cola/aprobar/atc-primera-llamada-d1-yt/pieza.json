@@ -1,0 +1,65 @@
+{
+ "slug": "atc-primera-llamada-d1-yt",
+ "titulo": "Day 1: Pilot's first call",
+ "clave": "2026-12-15|atc-primera-llamada-d1-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-primera-llamada-d1-ig).",
+ "descripcion": "Day 1, Mon 7:15 PM ET, Pilot's first call: take the BNB short. Its odds of a profit: 38%. Code sized it 2% bigger; its ghost holds it with no lean. Pilot is a desk run by AI agents; it flies P2, the bold book. The close posts at 7:30 PM ET. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Pilot the hummingbird and its odds, 38%, for its first call of Day 1, Mon 14 Dec 7:15 PM ET, a BNB short, with captions and the demo-account line.",
+ "datos_utc": "2026-12-15T09:42:40Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 b77c8f719b223c4743a024e32513c26d124363c2bad1921949ac785005d5775a equals the one named; earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1.mp4 @ ce61085e4996a425e19be3f470b76daf8d96df95"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "18.0 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 0.7 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.8 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: second follow-up, Piece 1 (re-render): holds (R1.1 to R1.4). Header DAY 1 . MON 14 DEC, call 7:15 PM ET from decisiones.jsonl:1, BNB short, odds 38%, lean +2%. Caption is the render's texto_post (numeros.json)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); no voice, pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-15T15:05:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "ce61085e4996a425e19be3f470b76daf8d96df95",
+  "sha256": "b77c8f719b223c4743a024e32513c26d124363c2bad1921949ac785005d5775a",
+  "version": "first call, Day 1 (re-render, primera-llamada.frases.json v3.1)",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

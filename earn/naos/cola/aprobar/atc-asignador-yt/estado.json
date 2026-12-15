@@ -1,0 +1,20 @@
+{
+ "slug": "atc-asignador-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-18T17:00:00Z",
+ "datos_utc": "2026-12-15T09:59:51Z",
+ "hash_contenido": "8bc8061957c8a3dad8c046e85c4ab2365f4639ae76f6daf302720165eddc4ae1",
+ "hashes": {
+  "short": "4b5c0a6a97be4e546ab11a28d74e3eb5c118873663e38e1cc04ea09374f17a8e"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue"
+}

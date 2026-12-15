@@ -1,0 +1,70 @@
+{
+ "slug": "atc-cold-open-yt",
+ "titulo": "Day 1: Pilot's first call, not proven",
+ "clave": "2026-12-15|atc-cold-open-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-cold-open-ig).",
+ "descripcion": "Day 1, Mon 7:15 PM ET: Pilot's first live call, typed from its journal. It takes the BNB short and puts the odds of a profit at 38%. Neither book behind the desks passes the skill test in a simulated backtest: not proven. Pick your desk in the comments, Pilot or Allocator. We read the tally on Day 30. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Pilot's first call typed on a slip, take BNB short at odds 0.38, with its own reason in quotes and the stamp Mon 7:15 PM ET, then the not-proven skill test and pick your desk.",
+ "datos_utc": "2026-12-15T01:01:02Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 5018b9814b3d0dcec14e8d773505bb65a4e97302e2b06af9a50ff304670b0f50 equals the one named; earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/cold-open-v1-final-cita-entera.mp4 @ 5c8b3babbdc7565e8f5f4c44ea814d51cd1e0811"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "15.0 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 0.7 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.2 LUFS integrated, -2.1 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: Piece 3, cold open: holds, both cuts (3.1 to 3.12). This is the full-quote cut (3.4, word for word). Caption: cold-open.caption.json take branch with {cuando} filled as Mon 7:15 PM ET (3.9 fill rule)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Platform read",
+   "estado": "Pending",
+   "nota": "3.8: Meta and YouTube engagement-bait read on 'Pick your desk below' and 'Pick your desk in the comments' is due Thu 17, not done"
+  }
+ ],
+ "sale_utc": "2026-12-15T17:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/cold-open-v1-final-cita-entera.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "5c8b3babbdc7565e8f5f4c44ea814d51cd1e0811",
+  "sha256": "5018b9814b3d0dcec14e8d773505bb65a4e97302e2b06af9a50ff304670b0f50",
+  "version": "cold open v1 final, full-quote cut (cita entera)",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

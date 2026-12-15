@@ -1,0 +1,20 @@
+{
+ "slug": "atc-cold-open-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-15T17:00:00Z",
+ "datos_utc": "2026-12-15T01:01:02Z",
+ "hash_contenido": "f527101855769b03642f5ccc40ecde0f5109d018ce2707d2abde8729e73a4bae",
+ "hashes": {
+  "short": "be91f6e554d4e6db2a3bc70dfdcf9a1370144a7721be91af8f9c38103f5ce249"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue"
+}

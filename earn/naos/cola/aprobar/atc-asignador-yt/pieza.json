@@ -1,0 +1,65 @@
+{
+ "slug": "atc-asignador-yt",
+ "titulo": "Allocator: the careful book",
+ "clave": "2026-12-18|atc-asignador-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-asignador-ig).",
+ "descripcion": "Allocator runs P3, the careful book, and steers the mix once a day. In a backtest from January 2023 to July 2026, $1,000 became $6,109; its worst fall was 22%; over the last 12 months to July 2026, $1,000 became $1,285. Simulated, and Rulebook was chosen on these same years. Not proven. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Allocator the pangolin runs P3, the careful book, and steers the mix once a day. Sealed backtest cards show what $1,000 became, then not proven, with two synthetic voices.",
+ "datos_utc": "2026-12-15T09:59:51Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 cd3490695bc2f4f97a9c6e848d34a5762a7f4f5859de150f1f9c2174f728efaa equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-asignador-v3.1.mp4 @ 96b85a3c9b003a21b09beac35f3ed597c28663b0"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "48.767 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.0 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.7 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: third follow-up, Allocator v3.1 (workshop commit 96b85a3c9), audio and joints: holds. Open for whoever listens, not a fact fix: A2, the words 'PM Eastern' at 38.5 to 38.9 s. Caption from TEXTOS-POST.md"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-18T17:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-asignador-v3.1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "96b85a3c9b003a21b09beac35f3ed597c28663b0",
+  "sha256": "cd3490695bc2f4f97a9c6e848d34a5762a7f4f5859de150f1f9c2174f728efaa",
+  "version": "Allocator v3.1",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

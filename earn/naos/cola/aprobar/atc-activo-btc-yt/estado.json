@@ -1,0 +1,20 @@
+{
+ "slug": "atc-activo-btc-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-15T21:00:00Z",
+ "datos_utc": "2026-12-15T12:12:16Z",
+ "hash_contenido": "2115cb725eda659723cd637267fd5ab10be0b2fb005f0c12ced34b6b7aa59c23",
+ "hashes": {
+  "short": "2b58b6065c5616d83ea388da5c9b4d5b14fe56701cce8bef11037612f8f21d97"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

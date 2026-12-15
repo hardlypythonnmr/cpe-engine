@@ -1,0 +1,65 @@
+{
+ "slug": "atc-como-funciona-yt",
+ "titulo": "How two AI desks race for 30 days",
+ "clave": "2026-12-16|atc-como-funciona-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-como-funciona-ig).",
+ "descripcion": "Two desks, each run by AI agents, $1,000 in demo dollars each, one OKX demo account, 30 days. Same three engines, same starting mix; in the backtest, Pilot ran at 2.3 times Allocator's risk. Code sizes every trade. The winner earns more per unit of risk, with the costs it actually paid, and the dollars stay beside the score. The close posts every night at 7:30 PM ET. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: how the Season 1 contest works, Pilot and Allocator, their money and positions in a sealed backtest card, the brake, the ghost and the nightly close, with two synthetic voices.",
+ "datos_utc": "2026-12-15T10:54:26Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 778bfb4021b95fe057b4effba23817c8d5769eed96c8adb697bf493cd53543aa equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-como-funciona-v1.3.mp4 @ 6b66ca65c32764129b09786a8df47228619ac302"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "66.605 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.9 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.7 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-masters-como-funciona-v1.3-escuela-02.md @ a9abaa336ab073a9a0e21fd0d986453cfc7c77c6: section 1, How it works v1.3: holds (A1 to A9; A8 a caption-timing note, not a fact). Caption from TEXTOS-POST.md (fixed 15 Dec). No carousel"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-16T17:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-como-funciona-v1.3.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "6b66ca65c32764129b09786a8df47228619ac302",
+  "sha256": "778bfb4021b95fe057b4effba23817c8d5769eed96c8adb697bf493cd53543aa",
+  "version": "How it works v1.3",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

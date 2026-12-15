@@ -1,0 +1,65 @@
+{
+ "slug": "atc-escuela-01-yt",
+ "titulo": "Per unit of risk: how the score is kept",
+ "clave": "2026-12-15|atc-escuela-01-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-escuela-01-ig).",
+ "descripcion": "Per unit of risk: how the 1v1 is scored. In a simulated backtest, Pilot's bold book, P2, ended with about nine times what Allocator's careful book, P3, did. Most of both books' risk rides on Rulebook, an engine chosen on these same years, so skill is not proven. Pilot's book also swung more than twice as hard. The backtest charges both books a fixed cost every day. Matched to the same swing, with that cost kept at the same rate, it's nearly a tie: $5,826 against $6,109. Scale that cost down with the swing too, and the matched P2 ends at $6,754. How the cost is counted decides who leads. Live, the score counts fees as each desk paid them. It gives one of three calls: too early, too close to call, or a desk ahead. The dollars show beside it. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: School lesson 1, Per unit of risk. A daily swing line and a dial explain risk as the day-to-day swing, then sealed backtest cards compare the two books, with two synthetic voices.",
+ "datos_utc": "2026-12-15T09:14:05Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 8073c30e265c1d799d275fa5c4d8c0dce7a8132e26800f89e4049170b0b99ab4 equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-01-por-unidad-de-riesgo-v1.mp4 @ fb0823c0ff2a99437317fd14bf0f13165143693a"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "74.133 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 3.2 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.5 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: follow-up for the 12:00Z deadline, School 1 v2 and the master: F1 to F17 hold, F18 a record note. Caption is caption_post of cortes/semana-1/escuela-01-por-unidad-de-riesgo.json v2"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-15T19:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-01-por-unidad-de-riesgo-v1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "fb0823c0ff2a99437317fd14bf0f13165143693a",
+  "sha256": "8073c30e265c1d799d275fa5c4d8c0dce7a8132e26800f89e4049170b0b99ab4",
+  "version": "School 1 v1 master, cut list v2",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

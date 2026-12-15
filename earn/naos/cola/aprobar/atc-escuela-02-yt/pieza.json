@@ -1,0 +1,65 @@
+{
+ "slug": "atc-escuela-02-yt",
+ "titulo": "The ghost: the same engines with no agent",
+ "clave": "2026-12-16|atc-escuela-02-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-escuela-02-ig).",
+ "descripcion": "The ghost: how the close tells the agents' work from the market's. Each desk races its own book on paper, with the same engines and the same brake but no agent. To start, Pilot can skip up to three trades a day. It can lean on a trade's size by up to 20%, or pick its exit. Allocator can set each engine within a quarter of normal, once a day. It can cut all risk for up to two event windows a week. The ghost does neither. Desk minus ghost is mostly what the agents add or cost, in dollars, give or take trading costs. So a desk can be up for the month and still trail its ghost. Both started level on Day 1. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: School lesson 2, The ghost. Each desk races a ghost with the same engines and no agent: no skip, no lean. Desk minus ghost is mostly what the agents add or cost.",
+ "datos_utc": "2026-12-15T11:17:58Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 e7229a85afb91449e6737da8b515dfde588aa0735b4a741af245a5981caff0d9 equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-02-el-fantasma-v1.mp4 @ 1dfbb7073f98fcf58483cc6b21a1ab1259fa580e"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "73.615 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 3.2 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.5 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-masters-como-funciona-v1.3-escuela-02.md @ a9abaa336ab073a9a0e21fd0d986453cfc7c77c6: section 2, School 2 'The ghost' master: holds. Caption is caption_post of cortes/semana-1/escuela-02-el-fantasma.json v2"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-16T19:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-02-el-fantasma-v1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "1dfbb7073f98fcf58483cc6b21a1ab1259fa580e",
+  "sha256": "e7229a85afb91449e6737da8b515dfde588aa0735b4a741af245a5981caff0d9",
+  "version": "School 2 v1 master, cut list v2",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}
