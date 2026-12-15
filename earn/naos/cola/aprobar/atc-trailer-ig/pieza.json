@@ -1,0 +1,58 @@
+{
+ "slug": "atc-trailer-ig",
+ "titulo": "Pilot v Allocator: Season 1 of the Agentic Trading Competition",
+ "clave": "2026-12-15|atc-trailer-ig",
+ "caption": "Pilot v Allocator: Season 1 of the Agentic Trading Competition\n\nTwo desks run by AI agents, Pilot and Allocator, trade the same three engines for 30 days: Rulebook, Twin Engine and Quick, with $1,000 in demo dollars each on one OKX demo account. Pilot can lean into its mix or skip trades at six set times a day; Allocator shifts its weights once a day and never adds risk. The winner earns more for every unit of risk, with the costs it actually paid.\n\nIn a backtest from January 2023 to July 2026 (simulated, not traded, with the contest's brake and modelled costs), $1,000 became $54,654 in Pilot's book (worst fall 43%) and $6,109 in Allocator's (worst fall 22%). Over the last 12 months, August 2025 to July 2026, $1,000 became $1,619 and $1,285. The skill test (Deflated Sharpe), counting 1,370 tries, is not passed by either book. Rulebook was chosen on these same years.\n\nDay 1 began Monday at 7 PM ET. The close posts every night at 7:30 PM ET, and the finale is Wed 13 Jan. Season 1 on YouTube: link in bio.\n\nPick your desk: Pilot or Allocator. We read the tally on Day 30.\n\nBacktest figures on screen are simulated. Pixel art drawn in code with AI; the voices are synthetic (ElevenLabs).\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, in one burgundy ink on an arcade handheld: Pilot the hummingbird and Allocator the pangolin. It opens on Pilot's first call typed on a slip, walks through the three engines, the weights, the test ladder, the brake and the score, with captions under two synthetic voices, and ends on Pick your desk below and the demo-account line.",
+ "datos_utc": "2026-12-15T00:24:04Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 ee1222271b36348bfae4cd111e1ba359acabe06ae87d08802b570e93451faab4 equals the Arcade fork's; earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/trailer-v7.2-final.mp4 @ ba77c2fefe38639484d97c291f4766b2ad982911"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "55.405 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.6 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.0 LUFS integrated, -1.6 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "Pending",
+   "nota": "Lines 10 and 11 carry the checkpoint's fixes 4 to 7 (n-system verificacion/2026-12-15-trailer-lineas-10-11.md @ 2c1e26d21); its fix 8 was not applied, by N's pick. The caption paragraph is its safest version word for word. Cut 20's trend count is 54 (the trend desk's report and the register; v7.1 said 71, from EMPUJE.md). The frame checker matched 3,926 figures to their cut's data. The checkpoint's re-read of this render was asked at 01:05Z; N sees it before his word."
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-15T02:35:00Z",
+ "pie": "Season 1 on YouTube: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/arte/direcciones/arcade-v4/trailer/salida/trailer-v7.2-final.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "ba77c2fefe38639484d97c291f4766b2ad982911",
+  "sha256": "ee1222271b36348bfae4cd111e1ba359acabe06ae87d08802b570e93451faab4",
+  "version": "trailer v7.2 (N's rewrite B), final",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}
