@@ -1,11 +1,11 @@
 {
  "slug": "atc-primera-llamada-d1-ig",
- "titulo": "Day 1: Pilot's first call",
- "clave": "2026-12-15|atc-primera-llamada-d1-ig",
- "caption": "Day 1: Pilot's first call\n\nDay 1, Mon 7:15 PM ET, Pilot's first call: take the BNB short. Its odds of a profit: 38%. Code sized it 2% bigger; its ghost holds it with no lean. Pilot is a desk run by AI agents; it flies P2, the bold book. The close posts at 7:30 PM ET.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "titulo": "Pilot's first call on Day 1, voiced",
+ "clave": "2026-12-16|atc-primera-llamada-d1-ig",
+ "caption": "Pilot's first call on Day 1, voiced\n\nDay 1, Mon 7:15 PM ET, Pilot's first call: take the BNB short. Its odds of a profit: 38%. Code sized it 2% bigger; its ghost holds it with no lean. Pilot is a desk run by AI agents; it flies P2, the bold book. Follow for the close every night at 7:30 PM ET.\n\nSeason 1 on YouTube: link in bio.\n\nVoice made with AI. Demo account, simulated dollars. Not financial advice. DYOR.",
  "descripcion": "",
  "sintetico": true,
- "alt": "Pixel art, 9:16, on an arcade handheld: Pilot the hummingbird and its odds, 38%, for its first call of Day 1, Mon 14 Dec 7:15 PM ET, a BNB short, with captions and the demo-account line.",
+ "alt": "Pixel art, 9:16, on an arcade handheld: Pilot the hummingbird and its odds, 38%, for its first call of Day 1, Mon 14 Dec 7:15 PM ET, a BNB short, with a synthetic voice reading the captions and the demo-account line.",
  "datos_utc": "2026-12-15T09:42:40Z",
  "sin_cifras": false,
  "cifras_fijas": true,
@@ -19,40 +19,50 @@
   {
    "que": "Source file",
    "estado": "OK",
-   "nota": "sha256 b77c8f719b223c4743a024e32513c26d124363c2bad1921949ac785005d5775a equals the one named; earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1.mp4 @ ce61085e4996a425e19be3f470b76daf8d96df95"
+   "nota": "sha256 978aff50b591c5caef45496e2d4dcd0559944efa8c682c5b5622724e37a47d93 equals the one named; earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1-voz.mp4 @ c5728774f7e3ec9b58fce1e6f179a51f03b18abb. It is the checked first call (b77c8f71..., the video of the first IG staging of this slug and of atc-primera-llamada-d1-yt) retimed per beat and voiced; portada.jpg is its frame at 12.8 s; same file, byte for byte, as atc-primera-llamada-d1-kokoro-yt/video.mp4"
   },
   {
    "que": "Format",
    "estado": "OK",
-   "nota": "18.0 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 0.7 MB"
+   "nota": "21.667 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 0.9 MB"
   },
   {
    "que": "Loudness",
    "estado": "OK",
-   "nota": "-14.1 LUFS integrated, -1.8 dBFS true peak (ebur128)"
+   "nota": "-14.1 LUFS integrated, -1.8 dBFS true peak (ebur128); voice alone -16.0 LUFS, bed 11 dB under the voice (primera-llamada-dia1-voz.revision.json)"
   },
   {
    "que": "Facts",
    "estado": "OK",
-   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: second follow-up, Piece 1 (re-render): holds (R1.1 to R1.4). Header DAY 1 . MON 14 DEC, call 7:15 PM ET from decisiones.jsonl:1, BNB short, odds 38%, lean +2%. Caption is the render's texto_post (numeros.json)"
+   "nota": "same numbers as the checked first call: checkpoint n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f, Piece 1 (re-render): holds (R1.1 to R1.4). Day 1 Mon 14 Dec, call 7:15 PM ET, BNB short, odds 38%, lean +2%. The voice says the captions: 38 of 38 caption words heard by the transcript, none missing (primera-llamada-dia1-voz.revision.json @ c5728774f)"
   },
   {
    "que": "AI label",
    "estado": "OK",
-   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); no voice, pixel art drawn in code with AI"
+   "nota": "sintetico true: Instagram is_ai_generated (Meta changelog 22-jun-2026, set from sintetico); synthetic voice (Kokoro, af_heart, N 15 Dec: \"i approved these kokor voices for code made posts\"), pixel art drawn in code with AI; the caption ends \"Voice made with AI.\" (N said yes to that line for HA on 15 Dec)"
+  },
+  {
+   "que": "Follower CTA (D-675)",
+   "estado": "OK",
+   "nota": "card follow-next: said and shown at 18.7 s of 21.7 s (86%), \"Follow for tonight's 7:30 close.\" (6 words); written in the caption: \"Follow for the close every night at 7:30 PM ET.\"; cta.py --canal ha passes"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "title is the YT twin's (Pilot's first call on Day 1, voiced); caption is new wording with the title on its first line, \"link in bio\", the follow CTA and the legal line; no em dash; none of the banned wording (not proven, skill test, holdout, held back, out of sample, counts of tries)"
   }
  ],
- "sale_utc": "2026-12-15T15:05:00Z",
+ "sale_utc": "2026-12-16T16:25:00Z",
  "pie": "Season 1 on YouTube: link in bio.",
  "tags_youtube": [],
  "silencioso": false,
  "marca": "mercury",
  "fuente": {
-  "archivo": "earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1.mp4",
+  "archivo": "earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1-voz.mp4",
   "rama": "claude/modest-thompson-hos9xv",
-  "commit": "ce61085e4996a425e19be3f470b76daf8d96df95",
-  "sha256": "b77c8f719b223c4743a024e32513c26d124363c2bad1921949ac785005d5775a",
-  "version": "first call, Day 1 (re-render, primera-llamada.frases.json v3.1)",
+  "commit": "c5728774f7e3ec9b58fce1e6f179a51f03b18abb",
+  "sha256": "978aff50b591c5caef45496e2d4dcd0559944efa8c682c5b5622724e37a47d93",
+  "version": "first call, Day 1, Kokoro voice (af_heart, 1.1x) on the re-render primera-llamada.frases.json v3.1",
   "nota": "video.mp4 is this file, byte for byte"
  }
 }

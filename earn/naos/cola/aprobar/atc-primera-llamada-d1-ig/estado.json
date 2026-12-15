@@ -1,13 +1,13 @@
 {
  "slug": "atc-primera-llamada-d1-ig",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-12-15T15:05:00Z",
+ "sale_utc": "2026-12-16T16:25:00Z",
  "datos_utc": "2026-12-15T09:42:40Z",
- "hash_contenido": "58a205e19b09a26e90b449041ff8d5f9bd83f0531a556ca5e9dcbb4f306d4f73",
+ "hash_contenido": "371791987638d64fbf25654968ff0a02a69de630c9e1d9c4b67c802c0de6767c",
  "hashes": {
-  "reel": "31c4361fcc9305418ec7fc32d74c0455c6bc00081cc87c597364628f64748a79"
+  "reel": "ecc745bb56145de1f2a4ec3e6a63523a4f1e5218323ee889611d62d1b5e90aee"
  },
  "canales": [
   "reel"
@@ -17,15 +17,22 @@
  "sin_cifras": false,
  "datos_max_h": 0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-15T18:10:29Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "58a205e19b09a26e90b449041ff8d5f9bd83f0531a556ca5e9dcbb4f306d4f73",
+  "retirado": false
+ },
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "aprobado_evento_utc": "2026-12-15T16:30:00Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "Post everything. Go ahead. You got my approval.",
-  "decidido_utc": "2026-12-15T12:39:00Z",
-  "version": 1,
-  "hash_contenido": "58a205e19b09a26e90b449041ff8d5f9bd83f0531a556ca5e9dcbb4f306d4f73",
-  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
-  "registrado_utc": "2026-12-15T12:50:47Z"
+  "cita": "i approved these kokor voices for code made posts",
+  "decidido_utc": "2026-12-15T16:30:00Z",
+  "version": 2,
+  "hash_contenido": "371791987638d64fbf25654968ff0a02a69de630c9e1d9c4b67c802c0de6767c",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T16:30:00Z: i approved these kokor voices for code made posts",
+  "registrado_utc": "2026-12-15T18:10:34Z"
  }
 }
