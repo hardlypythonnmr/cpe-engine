@@ -19,6 +19,22 @@
    "_nota": "13:30Z. On Tue 15 and Wed 16 the first call goes in N's 10 AM batch (about 10:05), not through this sender; from N's standing yes (SY-3) on, it posts at 8:30. No 11:30 window and no second cron: a later call shows in the close."
   },
   {
+   "hora": "08:50",
+   "formato": "historia_punto",
+   "dias": "todos",
+   "desde": "2026-12-16",
+   "hasta": "2027-01-13",
+   "_nota": "Hallucinated Alpha's trade checkpoint Story (historias.py punto, D-677). N, 15-dec-2026 ~17:10Z: \"Yes, all 5 kinds\" (standing yes SY-4). 13:50 UTC. Its window: from the 7 PM New York close (00:00Z) to the slot. Dispatched by .github/workflows/historias-punto.yml (a cron 3 h before, then marcas.yml with the slot), the mark sender's one cron, for a format with a standing row (RULES 2)."
+  },
+  {
+   "hora": "16:40",
+   "formato": "historia_punto",
+   "dias": "todos",
+   "desde": "2026-12-16",
+   "hasta": "2027-01-13",
+   "_nota": "Hallucinated Alpha's trade checkpoint Story (historias.py punto, D-677). N, 15-dec-2026 ~17:10Z: \"Yes, all 5 kinds\" (standing yes SY-4). 21:40 UTC. Its window: from the 08:50 checkpoint to the slot. Dispatched by .github/workflows/historias-punto.yml (a cron 3 h before, then marcas.yml with the slot), the mark sender's one cron, for a format with a standing row (RULES 2)."
+  },
+  {
    "hora": "19:30",
    "formato": "cierre_1v1",
    "dias": "todos",
@@ -78,6 +94,16 @@
    ],
    "sin_renderer": "saltar",
    "que": "Plan v2.1 4.1: each call that closed that week (day, market, side, the odds Pilot wrote, what happened), then hits against odds and his Brier score against the base rate. Its number check: every odds figure and outcome equals its row in piloto/postmortems.jsonl, every Brier, Brier skill and lambda equals 1v1/marcador_1v1.json (mesas.piloto.aprendizaje.agentes.pm) at the same named time. The renderer exits 3 when no call closed that week. Until boleta.py lands, the sender skips the format (sin_renderer: saltar). Carousel 1080x1350 and a 9:16 of 15 s."
+  },
+  "historia_punto": {
+   "nombre": "Checkpoint Story",
+   "origen": "codigo",
+   "renderer": "historia_punto.py",
+   "salidas": [
+    "ig_historia"
+   ],
+   "sin_renderer": "saltar",
+   "que": "Both desks at the slot from the committed contest files (historias.punto through renderers/historia_punto.py): each desk's equity, its percent since the 7 PM New York close, its season high and its fall from it, the orders filled in the window and their average fill prices, the time of the row read. One Instagram Story, JPEG 1080x1920, no caption (the API takes none): the demo line and the disclaimer are on the frame. Its number check re-derives every figure from <desk>/equidad.jsonl, <desk>/fills.jsonl and 1v1/inicio.json. Stale over punto_edad_max_min: refused."
   }
  },
  "reglas": {
@@ -93,7 +119,8 @@
    "20:35"
   ],
   "semana_tope_min": 120,
-  "_nota": "tarde_max_min and adelanto_min: the window in which a run finds its slot (remitente.objetivo). cierre_tope_min: a board made more than this after the day's end is not the close's board (the next tick is at :07 of the next hour). semana_tope_min: the same for the Sunday scoreboard and report card, whose runs come 60 and 90 minutes after the close. despertares_piloto_utc: Pilot's event clock (contienda libro_vivo.EVENT_CLOCK), 7:05 PM, 3:05 AM, 8:05 AM, 9:35 AM, 11:05 AM and 3:35 PM New York."
+  "punto_edad_max_min": 90,
+  "_nota": "tarde_max_min and adelanto_min: the window in which a run finds its slot (remitente.objetivo). cierre_tope_min: a board made more than this after the day's end is not the close's board (the next tick is at :07 of the next hour). semana_tope_min: the same for the Sunday scoreboard and report card, whose runs come 60 and 90 minutes after the close. despertares_piloto_utc: Pilot's event clock (contienda libro_vivo.EVENT_CLOCK), 7:05 PM, 3:05 AM, 8:05 AM, 9:35 AM, 11:05 AM and 3:35 PM New York. punto_edad_max_min: a Story checkpoint needs each desk's newest equity row at or before the slot no older than this (historias.punto max_edad_min); the contest commits about :12 each hour."
  },
  "n_system": {
   "repo": "hardlypythonnmr/n-system",

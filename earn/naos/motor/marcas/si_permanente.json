@@ -40,6 +40,21 @@
    "hasta_ny": "2026-12-14T23:59 America/New_York",
    "condicion": "a code-made piece still passes its number check; a room-made piece still goes through the line with its file hash recorded",
    "retirada": null
+  },
+  {
+   "id": "SY-4",
+   "tipo": "permanente",
+   "formatos": ["historia_noticia", "historia_agenda", "historia_termino", "historia_punto"],
+   "que": "Hallucinated Alpha's daily Stories: news, the trade checkpoints (08:50 and 16:40 New York), coming up and the term",
+   "palabras": "Yes, all 5 kinds",
+   "dicho_utc": "2026-12-15T17:10:00Z",
+   "fuente": "n-words 2026-12-15 ~17:10Z (HA Stories)",
+   "contexto": "n-system history/n-words/naos.md, 15-dec-2026: on the five Wed 16 drafts \"Post all 5 (Recommended)\"; on a standing yes after Wed 16 he chose \"Yes, all 5 kinds\" (the option: \"All 5 post daily without asking. Faster, but news and terms are where a wrong fact could slip through.\"); ~17:28Z \"Yes, build and stage (Recommended)\"; ~17:45Z \"Yes, finish it (Recommended)\" for this route. D-677.",
+   "desde_utc": "2026-12-15T17:10:00Z",
+   "hasta_utc": null,
+   "condicion": "made by atc/lanzamiento/historias/historias.py with every check passing (safe zone, contrast, legal lines on the frame, CTA, a receipt per figure); news and term also pass the fact gate (a dated source and a source match per fact, else the Story is dropped); the trade checkpoints also pass the sender's number check (remitente.py esperado, historia_punto)",
+   "plantillas": {"historia_punto": {"renderer": "historia_punto.py", "version": "c24dac63e783"}},
+   "retirada": null
   }
  ],
  "contexto": {

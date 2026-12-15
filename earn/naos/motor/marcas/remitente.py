@@ -23,6 +23,10 @@ atc/lanzamiento/PLAN-temporada-1.md v2.1; marcas.json). Times are New York, whic
   19:30 (00:30Z next day)    cierre_1v1       The close: the day from the record, from the board made after 7 PM
   Sunday 20:00 (Mon 01:00Z)  semana_1v1       The week's scoreboard
   Sunday 20:30 (Mon 01:30Z)  boleta           Pilot's report card (boleta.py; skipped until it lands)
+  08:50 and 16:40 (13:50Z, 21:40Z), Wed 16 Dec to 13 Jan
+                             historia_punto   The trade checkpoint Story (historia_punto.py, historias.punto): one Instagram
+                                              Story, no caption. N, 15-dec-2026 ~17:10Z, "Yes, all 5 kinds" (D-677, SY-4);
+                                              dispatched by .github/workflows/historias-punto.yml
 
 At a slot:
   1. the renderer: the one file in n-system channels/trading-desk/renderers that declares the 1v1 contract for the format,
@@ -443,15 +447,23 @@ def archivos_plantilla(ruta, dcl, renderers, raiz=None):
     """The files that make the template (code, look, words, sound; never data): the renderer and every renderers-folder
     module it imports, the *.json words at the top of the renderers folder, comun/, escenas/, arcade/ and s1/ (the pinned
     look), or the contract's own "plantilla" list (paths relative to the renderers folder), plus every folder it declares
-    outside the contest folder."""
+    outside the contest folder. The contract's "plantilla_fuera" (n-system relative files or folders, each inside one of its
+    own "carpetas") replaces those folders when every entry is valid: a folder that also holds a day's data or another room's
+    work (historias/plan/, arte/semana-1/) would otherwise move the version N approved every day. Any invalid entry: the
+    whole folders count, as before (it fails closed: a changed version is held for N)."""
     raiz = raiz or raiz_de(renderers)
     if dcl.get("plantilla"):
         bases = [ruta] + [os.path.join(renderers, p) for p in dcl["plantilla"] if ".." not in str(p).split("/")]
     else:
         bases = [ruta] + importados(ruta, renderers) + sorted(glob.glob(os.path.join(renderers, "*.json")))
         bases += [os.path.join(renderers, x) for x in ("comun", "escenas", "arcade", "s1")]
-    bases += [os.path.join(raiz, c.strip().strip("/")) for c in dcl.get("carpetas") or []
-              if carpeta_valida(c) and not c.strip().strip("/").startswith(CONTIENDA_REL)]
+    propias = [c.strip().strip("/") for c in dcl.get("carpetas") or []
+               if carpeta_valida(c) and not c.strip().strip("/").startswith(CONTIENDA_REL)]
+    fuera = [str(x).strip().strip("/") for x in dcl.get("plantilla_fuera") or []]
+    if fuera and all(carpeta_valida(x) and any(x == c or x.startswith(c + "/") for c in propias) for x in fuera):
+        bases += [os.path.join(raiz, x) for x in fuera]
+    else:
+        bases += [os.path.join(raiz, c) for c in propias]
     out = []
     for b in bases:
         if os.path.isfile(b):
@@ -558,8 +570,9 @@ def leer_1v1(datos):
     d["decisiones"] = leer_jsonl(seguro(os.path.join(datos, DECISIONES)))
     d["decisiones_asignador"] = leer_jsonl(seguro(os.path.join(datos, "asignador", "decisiones.jsonl")))
     d["postmortems"] = leer_jsonl(seguro(os.path.join(datos, "piloto", "postmortems.jsonl")))
-    d["equidad"], d["envios"], d["crudo"] = {}, {}, {}
+    d["equidad"], d["envios"], d["crudo"], d["fills"] = {}, {}, {}, {}
     for k, _ in MESAS_1V1:
+        d["fills"][k] = leer_jsonl(seguro(os.path.join(datos, k, "fills.jsonl")))  # the Story checkpoint; never <desk>/seco/
         lin = []
         for x in leer_jsonl(seguro(os.path.join(datos, k, "equidad.jsonl"))):
             h = de_iso(x.get("hora")) if x.get("hora") else None
@@ -642,7 +655,32 @@ def frescura(formato, t, d, cfg):
         if w and w[-1] not in hechos:
             return f"stale: Pilot's {w[-1][11:]} wake is not on record yet (piloto/nucleo.json), so 'no call yet' cannot be told", True
         return "", False
+    if formato == "historia_punto":
+        tope = cfg["reglas"].get("punto_edad_max_min", 90)
+        for k, nombre in MESAS_1V1:
+            lin = [h for h, _ in (d.get("equidad") or {}).get(k) or [] if h <= t.astimezone(UTC)]
+            if not lin:
+                return f"stale: {nombre} has no equity row at or before the slot", True
+            edad = (t.astimezone(UTC) - lin[-1]).total_seconds() / 60
+            if edad > tope:
+                return f"stale: {nombre}'s newest equity row ({iso(lin[-1])}) is {edad:.0f} min old at the slot (over {tope})", True
+        return "", False
     return f"unknown format {formato!r}", False
+
+
+def ventana_punto(t, cfg=None):
+    """Where a Story checkpoint's window starts: the previous historia_punto slot of the same New York date, else the 7 PM
+    New York close (00:00Z) before it (historias.plan: desde = prev_punto or cierre_antes)."""
+    cfg = cfg or cargar(MARCAS)
+    t = t.astimezone(NY)
+    antes = [en_ny(t.date(), h) for h, f in slots(t.date(), cfg) if f == "historia_punto" and en_ny(t.date(), h) < t]
+    return max(antes).astimezone(UTC) if antes else fin_del_dia(t)
+
+
+def hora_punto(d, t):
+    """The newest equity row of either desk at or before the slot: the time of the checkpoint's figures."""
+    hs = [h for k, _ in MESAS_1V1 for h, _ in (d.get("equidad") or {}).get(k) or [] if h <= t.astimezone(UTC)]
+    return max(hs) if hs else None
 
 
 # ---------- the strings the frame may draw (own formatters, copied from the renderers' rules: the check never runs their code) ----------
@@ -878,6 +916,7 @@ class Hechos:
 
     def __init__(self):
         self.E, self.R, self.dias, self.semanas, self.filas, self.patrones = {}, [], set(), set(), {}, []
+        self.cerrados = []  # label patterns the files must give: a label that matches one and is not in E fails
 
     def pon(self, etiquetas, valores, palabra=False, req=False):
         etiquetas = (etiquetas,) if isinstance(etiquetas, str) else tuple(etiquetas)
@@ -899,6 +938,68 @@ class Hechos:
         return out
 
 
+def hora12(t):
+    """'8:12 AM' (historias.h12: the New York time, no zone)."""
+    n = t.astimezone(NY)
+    return f"{n.hour % 12 or 12}:{n.minute:02d} {'AM' if n.hour < 12 else 'PM'}"
+
+
+ETQ_FILL = re.compile(r"^(pilot|allocator) (bought|sold) .+, average fill price$")
+
+
+def esperado_punto(t, d, H, ini):
+    """The Story checkpoint's facts (historias.punto, re-derived with the sender's own code): per desk the newest equity row
+    at or before the slot; its percent against the last row at or before the 7 PM New York close (00:00Z) of that row's UTC
+    day, or against its capital when that close is the season start; the season high from the season start and the fall
+    from it; the orders filled with ts in (window start, slot], one per ordId at its volume-weighted price. Then the time of
+    the newest row read and the window start, New York time. A fill price the files do not give fails (ETQ_FILL)."""
+    t = t.astimezone(UTC)
+    desde = ventana_punto(t)
+    a, b = int(desde.timestamp() * 1000), int(t.timestamp() * 1000)
+    inicio = d.get("inicio") or {}
+    ultimo = None
+    H.cerrados.append(ETQ_FILL)
+    for k, nombre in MESAS_1V1:
+        lin = [(h, e) for h, e in (d.get("equidad") or {}).get(k) or [] if h <= t]
+        if not lin:
+            raise ValueError(f"{nombre}: no equity row at or before {iso(t)}")
+        h, eq = lin[-1]
+        ultimo = h if ultimo is None else max(ultimo, h)
+        turno = fin_del_dia(h)
+        base = [e for x, e in lin if x <= turno]
+        if turno <= ini or not base:
+            ref = float(((inicio.get("mesas") or {}).get(k) or {}).get("capital") or inicio.get("capital") or 1000.0)
+            txt = "the season start"
+        else:
+            ref, txt = base[-1], "the 7 PM ET close"
+        pico = max(e for x, e in lin if x >= ini - dt.timedelta(minutes=2))
+        H.pon((f"{nombre} equity",), usd(eq), req=True)
+        H.pon((f"{nombre} since {txt}",), pct_s(100 * (eq / ref - 1)), req=True)
+        H.pon((f"{nombre} season high",), usd(pico))
+        H.pon((f"{nombre} fall from its season high",), pct_s(-100 * (1 - eq / pico)))
+        ordenes = {}
+        for x in (d.get("fills") or {}).get(k) or []:
+            try:
+                ts = int(x.get("ts") or x.get("fillTime") or 0)
+                sz, px = float(x["fillSz"]), float(x["fillPx"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if a < ts <= b and x.get("ordId"):
+                o = ordenes.setdefault(x["ordId"], {"inst": x.get("instId"), "lado": x.get("side"), "sz": 0.0, "px": 0.0})
+                o["sz"] += sz
+                o["px"] += sz * px
+        H.pon((f"{nombre} orders filled in the window",), str(len(ordenes)), req=True)
+        precios = {}
+        for o in ordenes.values():
+            etq = f"{nombre} {'sold' if o['lado'] == 'sell' else 'bought'} {activo(o['inst'])}, average fill price"
+            precios.setdefault(etq, set()).add(precio(o["px"] / o["sz"]))
+        for etq, vals in precios.items():
+            H.pon((etq,), vals)
+    H.pon(("the time of the row read",), hora12(ultimo), req=True)
+    H.pon(("the window starts",), hora12(desde), req=True)
+    return H
+
+
 def clave_etq(s):
     return " ".join(str(s).replace("’", "'").replace("‘", "'").split()).lower()
 
@@ -907,6 +1008,8 @@ def esperado(formato, t, d):
     """The facts of the slot t from the 1v1 files (LEEME.md, "The number check", is this function in words)."""
     H = Hechos()
     ini = inicio_temporada(d)
+    if formato == "historia_punto":
+        return esperado_punto(t, d, H, ini)
     if formato == "primera_llamada":
         n, t0 = dia_de(t, ini)
         H.dias |= {n, n + 1}
@@ -1121,7 +1224,10 @@ def lleva_pie(texto):
 def texto_para(salida, nj, caps=(), titulo=""):
     """The post text of one output: the renderer's text, "Link in bio." on Instagram when it lacks it (ig.py refuses a Reel
     or a carousel without it), then the demo line and the disclaimer. A Reel's text opens with the Short's title when it
-    lacks it (aprobar.fallas_de: a Reel's caption carries the title of its Short)."""
+    lacks it (aprobar.fallas_de: a Reel's caption carries the title of its Short). A Story has no text: the API takes no
+    caption, so its demo line and disclaimer are on the frame (aviso_en_cuadro)."""
+    if salida == "ig_historia":
+        return ""
     base = texto_base(nj, caps)
     partes = [base] if base else []
     if salida == "ig_reel" and titulo and " ".join(titulo.split()).casefold() not in " ".join(base.split()).casefold():
@@ -1178,6 +1284,9 @@ def chequeo(formato, nj, t, d, textos, vivo=False, caps=(), notas=None):
         if k in H.E:
             if not en(v, *H.E[k]):
                 fallas.append(f"{etq}: frame {v!r} vs the 1v1 files {sorted(H.E[k][0])[0]!r}")
+            continue
+        if any(p.match(k) for p in H.cerrados):
+            fallas.append(f"{etq}: the frame draws {v!r} and the 1v1 files hold no such figure for this slot")
             continue
         m = next(((p, t0) for p, t0 in H.patrones if p.match(k)), None)
         if m:
@@ -1249,6 +1358,11 @@ def salidas_de(salidas, carpeta, ident, textos, titulo):
     for s in salidas:
         texto = textos[s]
         f = []
+        if s == "ig_historia":  # one Story image, no caption (aprobar: a Story with a caption is a Fix)
+            jpg = os.path.join(carpeta, ident + ".jpg")
+            out[s] = ({"archivos": [jpg], "fallas": (["a Story carries no text"] if texto else []) + registro.fallas_historia(jpg)}
+                      if os.path.exists(jpg) else {"archivos": [], "fallas": [f"the renderer wrote no Story image ({ident}.jpg)"]})
+            continue
         if s.startswith("ig_"):
             if len(texto) > 2200:
                 f.append(f"caption of {len(texto)} characters (Instagram's cap is 2,200)")
@@ -1359,6 +1473,9 @@ def escenificar(slug, salida, archivos, formato, texto, t, titulo, datos_utc, si
     elif salida == "ig_imagen":
         shutil.copy(archivos[0], os.path.join(d, "imagen.jpg"))
         p.update(canales=["imagen"], archivo="imagen.jpg")
+    elif salida == "ig_historia":  # aprobar: a Story is one file, "historia.jpg", and goes alone, with no caption
+        shutil.copy(archivos[0], os.path.join(d, "historia.jpg"))
+        p.update(canales=["historia"], archivo="historia.jpg", caption="", descripcion="")
     else:
         shutil.copy(archivos[0], os.path.join(d, "video.mp4"))
         p.update(canales=["reel" if salida == "ig_reel" else "short"], video="video.mp4", portada="portada.jpg")
@@ -1596,7 +1713,10 @@ class Remitente:
                 print(f"not fresh yet for {formato} at {t.strftime('%H:%M')} New York: {motivo}; a later checkout tries again")
                 return None
             return self.cerrar(dict(base, decision="no", resultado="rechazado", razon="REFUSED: " + motivo), t, formato)
-        base["datos"]["hora"] = (d.get("marcador") or {}).get("hora") if formato != "primera_llamada" else iso(t)
+        if formato == "historia_punto":  # the time of the figures: the newest equity row read (aprobar checks its age)
+            base["datos"]["hora"] = iso(hora_punto(d, t))
+        else:
+            base["datos"]["hora"] = (d.get("marcador") or {}).get("hora") if formato != "primera_llamada" else iso(t)
         carpeta = os.path.join(self.renders, t.strftime("%Y%m%d-%H%M"), formato)
         video = any(s in ("ig_reel", "yt_short") for s in fcfg["salidas"])
         argv = orden_render(ruta, formato, t, self.a.datos, carpeta, self.cfg, video)
@@ -1610,7 +1730,7 @@ class Remitente:
         caps = captions_de(nj, os.path.join(carpeta, r["id"] + ".srt"))
         titulo = " ".join(str(nj.get("titulo") or f"Hallucinated Alpha · {fcfg['nombre']}").split())[:100]
         textos = {s: texto_para(s, nj, caps, titulo) for s in fcfg["salidas"]}
-        revisar = [(f"post text ({s})", x) for s, x in textos.items()] + [("title", titulo)]
+        revisar = [(f"post text ({s})", x) for s, x in textos.items() if s != "ig_historia"] + [("title", titulo)]  # a Story has no text
         notas = []
         fallas = chequeo(formato, nj, t, d, revisar, vivo=self.a.de_verdad, caps=caps, notas=notas)
         sal = salidas_de(fcfg["salidas"], carpeta, r["id"], textos, titulo)

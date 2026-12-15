@@ -1,0 +1,73 @@
+# historias-punto: the dispatcher of Hallucinated Alpha's two daily trade checkpoint Stories (format historia_punto,
+# earn/naos/motor/marcas/marcas.json), 08:50 and 16:40 New York (13:50Z and 21:40Z: EST all season), Wed 16 Dec 2026 to
+# Wed 13 Jan 2027. N, 15-dec-2026 ~17:10Z: "Yes, all 5 kinds" (D-677, standing row SY-4 of si_permanente.json); ~17:45Z,
+# "Yes, finish it (Recommended)" for this route.
+# It is the mark sender's one cron, for a format with a standing row (n-system RULES.md section 2). Timed crons ran 26 to
+# 142 minutes late since 8 Dec, so each fires 3 hours early, waits until 14 minutes before its slot, then dispatches
+# marcas.yml with the slot. marcas.yml does the rest as for any slot: the valve, the queue (a slot already run is never
+# repeated), the render from n-system read only, the number check, SY-4 and its template version, the staging, then
+# publicar.yml, which reads the valve and N's rows again at its minute. This job renders, stages and posts nothing itself,
+# and holds no secret: only the token's right to start a workflow.
+name: historias punto
+run-name: historias punto ${{ github.event.schedule }}
+
+on:
+  schedule:
+    - cron: "50 10 * * *"
+    - cron: "40 18 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      actions: write  # gh workflow run marcas.yml
+      contents: read
+    concurrency:
+      group: historias-punto-${{ github.event.schedule }}
+      cancel-in-progress: false
+    env:
+      CRON: ${{ github.event.schedule }}
+    steps:
+      - name: The slot, then wait until 14 minutes before it (nothing before Wed 16 or after 13 Jan, nothing late)
+        id: slot
+        run: |
+          case "$CRON" in
+            "50 10 * * *") hhmm=13:50 ;;
+            "40 18 * * *") hhmm=21:40 ;;
+            *) echo "::error::unknown schedule '$CRON'"; exit 1 ;;
+          esac
+          hoy=$(date -u +%F)
+          if [[ "$hoy" < "2026-12-16" || "$hoy" > "2027-01-13" ]]; then
+            echo "outside the checkpoint Stories' dates (2026-12-16 to 2027-01-13): nothing to do" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "si=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          marca="${hoy}T${hhmm}:00Z"
+          t=$(date -u -d "$marca" +%s); ahora=$(date -u +%s)
+          disparo=$((t - 14 * 60)); tope=$((t + 45 * 60))
+          if [ "$ahora" -gt "$tope" ]; then
+            echo "this run woke $(( (ahora - t) / 60 )) min after the slot $marca: too late, never back-filled" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "si=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ $((disparo - ahora)) -gt $((200 * 60)) ]; then
+            echo "the slot $marca is more than 200 min ahead: not this run's slot" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "si=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$ahora" -lt "$disparo" ]; then echo "waiting $((disparo - ahora)) s, until 14 min before $marca"; sleep $((disparo - ahora)); fi
+          echo "marca=$marca" >> "$GITHUB_OUTPUT"
+          echo "si=true" >> "$GITHUB_OUTPUT"
+      - name: Dispatch marcas.yml for the slot
+        if: ${{ steps.slot.outputs.si == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MARCA: ${{ steps.slot.outputs.marca }}
+        run: |
+          for i in 1 2 3; do
+            gh workflow run marcas.yml -R "$GITHUB_REPOSITORY" --ref main -f marca="$MARCA" && { echo "marcas.yml dispatched for $MARCA" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+            sleep $((i * 20))
+          done
+          echo "::error::could not dispatch marcas.yml for $MARCA"
+          exit 1
