@@ -1,0 +1,31 @@
+{
+ "slug": "atc-cinta-v2-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-15T17:00:00Z",
+ "datos_utc": "2026-12-15T13:50:00Z",
+ "hash_contenido": "bc2466ca28234de0237d0297621af32dd0503f891eb14a9f058e739fbdfda77b",
+ "hashes": {
+  "carrusel": "c72d87c354ff55a01f0d9e40270179b3a871036ee9482b03513827f26afb660e"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T13:56:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "love the carrousel, create them like that and post them",
+  "decidido_utc": "2026-12-15T13:56:00Z",
+  "version": 1,
+  "hash_contenido": "bc2466ca28234de0237d0297621af32dd0503f891eb14a9f058e739fbdfda77b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T13:56:00Z: love the carrousel, create them like that and post them",
+  "registrado_utc": "2026-12-15T13:55:49Z"
+ }
+}

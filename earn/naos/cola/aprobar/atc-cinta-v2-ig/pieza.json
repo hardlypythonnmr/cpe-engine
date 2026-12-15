@@ -1,0 +1,57 @@
+{
+ "slug": "atc-cinta-v2-ig",
+ "titulo": "Tale of the tape: same engines, two sizes",
+ "clave": "2026-12-15|atc-cinta-v2-ig",
+ "caption": "Same engines, same mix, two sizes. Pilot is the bold book, Allocator the careful one. In a backtest, simulated, per unit of risk it comes out nearly a tie. The rulebook was chosen on those same years. Pick yours in the comments.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A six-card carousel engraved like a banknote in burgundy ink on ivory: Pilot and Allocator, the two AI desks of the 1v1, as engraved pixel sprites, with their backtest figures set like denominations ($54,654 and $6,109 from $1,000, simulated) and a half-red, half-blue seal on the last card.",
+ "datos_utc": "2026-12-15T13:50:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "seccion": "atc",
+ "sale_utc": "2026-12-15T17:00:00Z",
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "n-system 4e4956ff2: atc/lanzamiento/salidas/atc-cinta-v2-feed-1..6.png, sha256 127f0b8bb0a4b83d, 32193ac9a15157e1, 2849824210442f28, 4f5498d0ad0a568d, e3966e78eb2a8213, 7bd93b0de960e995; JPEG q93 1080x1350 for Meta"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint e43e9c67e, atc/lanzamiento/salidas/atc-cinta-v2.checkpoint.md: HOLDS, every figure against nivel2/arbitro/uno-v-uno/resultados.json; caption checked"
+  },
+  {
+   "que": "Rights",
+   "estado": "OK",
+   "nota": "sprites drawn in code; Cinzel, Old Standard TT, Departure Mono under SIL OFL 1.1 (licencias.md)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, as the season's other pieces: art drawn in code with AI"
+  }
+ ],
+ "marca": "mercury",
+ "pie": "Season 1 on YouTube: link in bio.",
+ "silencioso": false,
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-cinta-v2-feed-1..6.png",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "4e4956ff2",
+  "version": "Tale of the tape v2 (banknote)",
+  "nota": "1.jpg..6.jpg are these PNGs as JPEG q93"
+ }
+}
