@@ -1,13 +1,13 @@
 {
  "slug": "atc-piloto-yt",
  "issue": null,
- "version": 1,
- "estado": "vetada",
+ "version": 2,
+ "estado": "aprobado",
  "sale_utc": "2026-12-17T17:00:00Z",
  "datos_utc": "2026-12-15T09:59:51Z",
- "hash_contenido": "f15197d071bdfe1e73adb16a0d56913198141b982e658eb57f67f79dabec514a",
+ "hash_contenido": "32bf2a6b518718ba5125d5c797f91b04d1eac78a2c0d9c1e7695092d777cb5b1",
  "hashes": {
-  "short": "6dd857696ff4391723e010aaaa644a0cfb33f29eea6c93c07cec40514802df4f"
+  "short": "f1b783caeb67e990ff5c14ed34797caf510c26c9b36314ed541c2ce6516b9ead"
  },
  "canales": [
   "short"
@@ -17,17 +17,23 @@
  "sin_cifras": false,
  "datos_max_h": 0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-15T14:10:33Z",
+  "de_version": 1,
+  "de_estado": "vetada",
+  "de_hash": "f15197d071bdfe1e73adb16a0d56913198141b982e658eb57f67f79dabec514a",
+  "retirado": false,
+  "cita": "Que entren también"
+ },
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "aprobado_evento_utc": "2026-12-15T14:05:00Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "Post everything. Go ahead. You got my approval.",
-  "decidido_utc": "2026-12-15T12:39:00Z",
-  "version": 1,
-  "hash_contenido": "f15197d071bdfe1e73adb16a0d56913198141b982e658eb57f67f79dabec514a",
-  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
-  "registrado_utc": "2026-12-15T12:50:49Z"
- },
- "retirado_utc": "2026-12-15T14:09:42Z",
- "retirado_por": "N (D-467): «Post the new cuts (Recommended)»"
+  "cita": "Post the new cuts (Recommended)",
+  "decidido_utc": "2026-12-15T14:05:00Z",
+  "version": 2,
+  "hash_contenido": "32bf2a6b518718ba5125d5c797f91b04d1eac78a2c0d9c1e7695092d777cb5b1",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T14:05:00Z: Post the new cuts (Recommended)",
+  "registrado_utc": "2026-12-15T14:10:45Z"
+ }
 }

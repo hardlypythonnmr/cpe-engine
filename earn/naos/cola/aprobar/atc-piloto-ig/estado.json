@@ -1,13 +1,13 @@
 {
  "slug": "atc-piloto-ig",
  "issue": null,
- "version": 1,
- "estado": "vetada",
+ "version": 2,
+ "estado": "aprobado",
  "sale_utc": "2026-12-17T17:00:00Z",
  "datos_utc": "2026-12-15T09:59:51Z",
- "hash_contenido": "12540ee4fcf27d0e7bf0a1e7e7fd03af07a07f3dc9a4b0750effef6f578d1668",
+ "hash_contenido": "0ce48a895284e8d2152ede85898e6c2d1ce02c9022f65bceb97a428c0f6a997e",
  "hashes": {
-  "reel": "01223c91552bd352e1a8a1faf877d2ed81b316a7fe5f3fd06277c06402ff483c"
+  "reel": "8affbd9d8db6babd67ca506bc66a828044ba8ccbb6f36df0d662cc63c722c467"
  },
  "canales": [
   "reel"
@@ -17,17 +17,23 @@
  "sin_cifras": false,
  "datos_max_h": 0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-15T14:10:33Z",
+  "de_version": 1,
+  "de_estado": "vetada",
+  "de_hash": "12540ee4fcf27d0e7bf0a1e7e7fd03af07a07f3dc9a4b0750effef6f578d1668",
+  "retirado": false,
+  "cita": "Que entren también"
+ },
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "aprobado_evento_utc": "2026-12-15T14:05:00Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "Post everything. Go ahead. You got my approval.",
-  "decidido_utc": "2026-12-15T12:39:00Z",
-  "version": 1,
-  "hash_contenido": "12540ee4fcf27d0e7bf0a1e7e7fd03af07a07f3dc9a4b0750effef6f578d1668",
-  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
-  "registrado_utc": "2026-12-15T12:50:49Z"
- },
- "retirado_utc": "2026-12-15T14:09:42Z",
- "retirado_por": "N (D-467): «Post the new cuts (Recommended)»"
+  "cita": "Post the new cuts (Recommended)",
+  "decidido_utc": "2026-12-15T14:05:00Z",
+  "version": 2,
+  "hash_contenido": "0ce48a895284e8d2152ede85898e6c2d1ce02c9022f65bceb97a428c0f6a997e",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T14:05:00Z: Post the new cuts (Recommended)",
+  "registrado_utc": "2026-12-15T14:10:45Z"
+ }
 }

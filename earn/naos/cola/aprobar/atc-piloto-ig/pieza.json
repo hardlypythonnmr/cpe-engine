@@ -2,10 +2,10 @@
  "slug": "atc-piloto-ig",
  "titulo": "Pilot: the bold book",
  "clave": "2026-12-17|atc-piloto-ig",
- "caption": "Pilot: the bold book\n\nPilot flies P2, the bold book, and judges every trade with its odds written down first. In a backtest from January 2023 to July 2026, $1,000 became $54,654; its worst fall was 43%; over the last 12 months to July 2026, $1,000 became $1,619. Simulated, and Rulebook was chosen on these same years. Not proven.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "caption": "Pilot: the bold book\n\nPilot flies P2, the bold book, and judges every trade with its odds written down first. In a backtest from January 2023 to July 2026, $1,000 became $54,654; its worst fall was 43%; over the last 12 months to July 2026, $1,000 became $1,619. Simulated, and Rulebook was chosen on these same years.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
  "descripcion": "",
  "sintetico": true,
- "alt": "Pixel art, 9:16, on an arcade handheld: Pilot the hummingbird flies P2, the bold book. Sealed backtest cards show how much it used and what $1,000 became, then not proven, with two synthetic voices.",
+ "alt": "Pixel art, 9:16, on an arcade handheld: Pilot the hummingbird flies P2, the bold book. Sealed backtest cards show how much it used and what $1,000 became, with two synthetic voices.",
  "datos_utc": "2026-12-15T09:59:51Z",
  "sin_cifras": false,
  "cifras_fijas": true,
@@ -19,22 +19,22 @@
   {
    "que": "Source file",
    "estado": "OK",
-   "nota": "sha256 a2fdea417ffa7c777b97038c4bcf846451a9127cc28a30dd12d73ac44ccc33fc equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-piloto-v3.2.mp4 @ 96b85a3c9b003a21b09beac35f3ed597c28663b0"
+   "nota": "sha256 1748a1410b5bc4fff104ede53238efdebfdf1a3ca03473b42df0b42cadd7f379 equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-piloto-v3.4.mp4 @ 8926a4f18dce33d5f703a353b765da84d3af3445"
   },
   {
    "que": "Format",
    "estado": "OK",
-   "nota": "46.406 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 1.9 MB"
+   "nota": "44.067 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 1.8 MB"
   },
   {
    "que": "Loudness",
    "estado": "OK",
-   "nota": "-14.2 LUFS integrated, -1.5 dBFS true peak (ebur128)"
+   "nota": "-14.1 LUFS integrated, -1.1 dBFS true peak (ebur128)"
   },
   {
    "que": "Facts",
    "estado": "OK",
-   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: third follow-up, Pilot v3.2 (workshop commit 96b85a3c9), audio and joints: holds. Open for whoever listens, not a fact fix: a single listen at 9.1 s. Caption from TEXTOS-POST.md"
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f: third follow-up, Pilot v3.2 (workshop commit 96b85a3c9), audio and joints: holds. Open for whoever listens, not a fact fix: a single listen at 9.1 s. Caption from TEXTOS-POST.md. Pilot v3.4: same cut as the checked one minus the closing line \"None of it is proven.\" and its stamp (N, 15 Dec: cut that); every frame before 38.51 s is byte-identical to the checked render (1,156 of 1,156), every backtest figure keeps its BACKTEST, SIMULATED label (frame checker 0 misses), no new claim. Caption drops \"Not proven.\" for the same reason"
   },
   {
    "que": "AI label",
@@ -48,11 +48,11 @@
  "silencioso": false,
  "marca": "mercury",
  "fuente": {
-  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-piloto-v3.2.mp4",
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-piloto-v3.4.mp4",
   "rama": "claude/modest-thompson-hos9xv",
-  "commit": "96b85a3c9b003a21b09beac35f3ed597c28663b0",
-  "sha256": "a2fdea417ffa7c777b97038c4bcf846451a9127cc28a30dd12d73ac44ccc33fc",
-  "version": "Pilot v3.2",
+  "commit": "8926a4f18dce33d5f703a353b765da84d3af3445",
+  "sha256": "1748a1410b5bc4fff104ede53238efdebfdf1a3ca03473b42df0b42cadd7f379",
+  "version": "Pilot v3.4",
   "nota": "video.mp4 is this file, byte for byte"
  }
 }
