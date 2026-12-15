@@ -52,6 +52,15 @@ class Candidatos(Base):
         self.assertEqual([s for s, *_ in fr.candidatos(("naos",), filas, self.cola, self.fb, AHORA, 3)], ["naos-b"])
         self.assertEqual([s for s, *_ in fr.candidatos(("naos",), filas, self.cola, self.fb, AHORA, 3, slug="naos-viejo")], ["naos-viejo"])
 
+    def test_una_pieza_de_sara_nunca_va_a_la_pagina_de_naos_ni_de_dd(self):
+        """15-dic-2026: Sara is not connected to NAOS or Hallucinated Alpha; her Page goes by publicar.py and fb_pagina.py --marca sara."""
+        self.pieza("sara-martes", marca="sara", sintetico=True)
+        self.pieza("sara-dd", marca="sara", sintetico=True, canal="difficult-decision")
+        filas = [fila("sara-martes"), fila("sara-dd")]
+        self.assertEqual(fr.marca_de("sara-martes", {"marca": "sara"}), "sara")
+        self.assertEqual(fr.candidatos(("dd", "naos"), filas, self.cola, self.fb, AHORA, 3), [])
+        self.assertEqual(fr.candidatos(("naos",), filas, self.cola, self.fb, AHORA, 3, slug="sara-martes"), [])
+
 
 class Ronda(Base):
     def test_saltos_no_gastan_el_tope(self):

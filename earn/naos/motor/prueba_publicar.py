@@ -532,8 +532,8 @@ class TestUnaRutaDeeDee(Linea):
 
 
 class TestSara(Linea):
-    """The third channel, Sara Salazar (marca sara): Instagram only, Facebook Login like Dee Dee, her own valve, keys and Pages
-    repo, and every piece must say "sintetico": true."""
+    """The third channel, Sara Salazar (marca sara): Instagram, and her Facebook Page for images and carousels (15-dic-2026),
+    Facebook Login like Dee Dee, her own valve, keys and Pages repo, and every piece must say "sintetico": true."""
     CANAL = "sara"
 
     ID = "17840000000000001"
@@ -665,10 +665,17 @@ class TestSara(Linea):
             self.assertEqual(publicar.falla_ia(self.reg[canal], canal, {}), "")
         self.assertEqual(publicar.falla_ia(self.reg["sara"], "sara", {"sintetico": True}), "")
 
-    def test_youtube_y_facebook_apagados(self):
+    def test_youtube_apagado_y_facebook_encendido_solo_para_imagen_y_carrusel(self):
+        """N 15-dic-2026: 'Turn the engine on for it'. Her Page takes images and carousels; this piece is a Reel."""
         self.assertTrue(any(f.startswith("plataforma activa: youtube is off for sara") for f in self.plan(donde="youtube").fallas))
-        self.assertTrue(any(f.startswith("plataforma activa: facebook is off for sara") for f in self.plan(donde="facebook").fallas))
-        self.assertEqual(self.plan(donde="").donde, ["instagram"])  # empty donde: only her active platform
+        self.assertFalse(any(f.startswith("plataforma activa: facebook") for f in self.plan(donde="facebook").fallas))
+        self.assertIn("facebook: a reel has no Facebook route for sara: fb_pagina.py takes only images and carousels for her Page "
+                      "(no Reels yet)", self.plan(donde="facebook").fallas)
+        plan = self.plan(donde="")  # empty donde: her active platforms, and Facebook drops out for a Reel instead of stopping it
+        self.assertEqual(plan.donde, ["instagram"])
+        self.assertTrue(any(m.startswith("Facebook left out (--donde was empty): a reel") for m in plan.manual), plan.manual)
+        self.reg = self.con_id()
+        self.assertEqual(self.plan(donde="").fallas, [])
 
     def test_comprobar_sin_id_lee_el_token_sus_permisos_y_la_pagina_y_da_el_id(self):
         plan = self.plan(modo="comprobar", slug="", donde="", entorno={})
@@ -681,14 +688,16 @@ class TestSara(Linea):
                                 trabajo=self.trabajo)
         self.assertEqual([x[2:] for x in self.argvs(plan)], [["--marca", "sara", "salud"]])  # with the id: the same check as Dee Dee
         plan = self.plan(modo="comprobar", slug="", donde="facebook", entorno={"SARA_FB_PAGE_ID": "123"})
-        self.assertIn("Page id 123", plan.pasos[0]["que"])
+        self.assertIn("Page id 123", plan.pasos[0]["que"])  # the variable wins, as in fb_pagina.py
+        plan = self.plan(modo="comprobar", slug="", donde="facebook", entorno={})
+        self.assertIn("Page id 1566111673246442; active in canales.json: True", plan.pasos[0]["que"])  # else the registry's id
 
     def test_comprobar_en_vivo_pide_solo_su_token(self):
         plan = self.plan(modo="comprobar", slug="", donde="", entorno={}, de_verdad=True)
         self.assertIn("llaves: missing in the environment: SARA_INSTAGRAM_TOKEN", plan.fallas)
         k = publicar.llaves_para_action(self.reg, "sara", "", "comprobar")
         self.assertEqual([k[f"s{i}"] for i in range(1, 9) if k[f"s{i}"]], ["SARA_INSTAGRAM_TOKEN"])
-        self.assertEqual([k[f"v{i}"] for i in range(1, 9) if k[f"v{i}"]], ["PUBLICAR_SARA"])
+        self.assertEqual([k[f"v{i}"] for i in range(1, 9) if k[f"v{i}"]], ["PUBLICAR_SARA", "SARA_FB_PAGE_ID"])  # her Page is on
         self.assertEqual(k["hospedar"], "false")
 
     def test_desde_la_sesion_va_entera_por_la_action(self):
@@ -895,14 +904,53 @@ class TestFormatos(unittest.TestCase):
         self.pieza("hist", ["historia"])
         plan, _ = self.plan("hist", donde="facebook")
         self.assertTrue(any(f.startswith("facebook: a historia has no Facebook Page route") for f in plan.fallas))
-        self.pieza("s-img", ["imagen"], "sara")  # facebook on in this registry copy: still no route for sara (no Page script)
-        with open(os.path.join(self.cola, "s-img", "pieza.json")) as f:
+
+    def sara(self, slug, canales, sintetico=True):
+        self.pieza(slug, canales, "sara")
+        with open(os.path.join(self.cola, slug, "pieza.json")) as f:
             pj = json.load(f)
-        pj["sintetico"] = True
-        json.dump(pj, open(os.path.join(self.cola, "s-img", "pieza.json"), "w"))
-        plan, _ = self.plan("s-img", canal="sara", donde="facebook")
-        self.assertTrue(any(f.startswith("facebook: fb_pagina.py knows only the NAOS and Hallucinated Alpha Pages") for f in plan.fallas))
+        pj["sintetico"] = sintetico
+        json.dump(pj, open(os.path.join(self.cola, slug, "pieza.json"), "w"))
+
+    def test_facebook_de_sara_imagen_y_carrusel_con_su_marca(self):
+        """N 15-dic-2026: Sara's Page by the line, images and carousels; fb_pagina.py --marca sara (never the dd default)."""
+        for tipo in ("imagen", "carrusel"):
+            self.sara(f"s-{tipo}", [tipo])
+            plan, compuerta = self.plan(f"s-{tipo}", canal="sara", donde="facebook", de_verdad=True)
+            self.assertNotIn("facebook", " ".join(f.split(":")[0] for f in plan.fallas), plan.fallas)
+            self.assertEqual(compuerta.call_args.args[1], tipo)  # N's row of that format
+            fb = plan.pasos[-1]
+            self.assertEqual(fb["argv"][2:], ["publicar", f"s-{tipo}", "--marca", "sara", "--de-verdad"])
+            self.assertEqual(fb["reclamo"], {"slug": f"s-{tipo}-facebook", "version": "2"})
+
+    def test_facebook_de_sara_se_niega_reel_historia_perfil_y_comentario(self):
+        self.sara("s-reel", ["reel"])
+        plan, _ = self.plan("s-reel", canal="sara", donde="facebook")
+        self.assertTrue(any(f.startswith("facebook: a reel has no Facebook route for sara") for f in plan.fallas), plan.fallas)
         self.assertFalse(any("fb_pagina" in " ".join(p["argv"] or []) for p in plan.pasos))
+        self.sara("s-hist", ["historia"])
+        plan, _ = self.plan("s-hist", canal="sara", donde="facebook")
+        self.assertTrue(any(f.startswith("facebook: a historia has no Facebook route for sara") for f in plan.fallas), plan.fallas)
+        plan = publicar.planear(args(canal="sara", modo="perfil", slug="", donde="facebook", campo="fb-foto", opcion="d", cita="Esa"),
+                                self.reg, dict(LLAVES), cola=self.cola, trabajo=self.tmp.name)
+        self.assertTrue(any(f.startswith("facebook perfil: dd_perfil.py edits only the Hallucinated Alpha") for f in plan.fallas))
+        self.sara("s-img", ["imagen"])
+        plan, _ = self.plan("s-img", canal="sara", donde="facebook", modo="comentario")
+        self.assertTrue(any(f.startswith("comentario: the first comment exists for Instagram and YouTube only") for f in plan.fallas))
+
+    def test_facebook_de_sara_sin_sintetico_no_sale(self):
+        self.sara("s-img", ["imagen"], sintetico=False)
+        plan, _ = self.plan("s-img", canal="sara", donde="facebook", de_verdad=True)
+        self.assertTrue(any(f.startswith("ia: sara is an AI persona") for f in plan.fallas), plan.fallas)
+
+    def test_sin_donde_facebook_solo_donde_tiene_ruta(self):
+        self.sara("s-img", ["imagen"])
+        plan, _ = self.plan("s-img", canal="sara", donde="")
+        self.assertEqual(plan.donde, ["instagram", "facebook"])
+        self.sara("s-hist", ["historia"])
+        plan, _ = self.plan("s-hist", canal="sara", donde="")
+        self.assertEqual(plan.donde, ["instagram"])  # her Stories still go out on Instagram
+        self.assertFalse(any(f.startswith("facebook") for f in plan.fallas), plan.fallas)
 
     def test_facebook_apagado_en_el_registro_para(self):
         reg = publicar.cargar_registro()

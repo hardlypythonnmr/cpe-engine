@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""fb_pagina.py: publica en la Página de Facebook de Done Damages (DD) una pieza de DD que ya tiene el 👍 de N y ya salió en
-Instagram (imagen o carrusel), y lee cuánto rindió.
+"""fb_pagina.py: publica en la Página de Facebook de una marca (Done Damages / Hallucinated Alpha por defecto, o Sara Salazar) una
+pieza de esa marca que ya tiene el 👍 de N y ya salió en Instagram (imagen o carrusel), y lee cuánto rindió.
 
-  python3 fb_pagina.py publicar <slug>                 SECO (por defecto): imprime lo que haría, sin llamar a ninguna API
-  python3 fb_pagina.py publicar <slug> --de-verdad     publica en la Página y anota el post en instagram/fb-publicados.csv
-  python3 fb_pagina.py leer <slug> [--de-verdad]       lee del post las métricas que la API deja leer (seco: imprime qué pediría)
+  python3 fb_pagina.py publicar <slug> [--marca dd|sara]               SECO (por defecto): imprime lo que haría, sin llamar a ninguna API
+  python3 fb_pagina.py publicar <slug> [--marca dd|sara] --de-verdad   publica en la Página y anota el post en instagram/fb-publicados.csv
+  python3 fb_pagina.py leer <slug> [--marca dd|sara] [--de-verdad]     lee del post las métricas que la API deja leer (seco: imprime qué pediría)
+  python3 fb_pagina.py etiquetar <slug> --marca sara [--de-verdad]     vuelve a poner la etiqueta de IA a un post ya anotado (si falló al publicar)
+
+Marcas (tabla PAGINAS; el id de la Página de Sara sale de canales.json): dd (sin --marca, lo de siempre), naos (solo Reels, abajo) y
+sara (imagen y carrusel; Reels todavía no). Cada marca con su token, su variable de Página y su regla de slug; una pieza de una marca
+nunca sale en la Página de otra, y la Página de una marca nunca puede ser la de otra (se compara con los ids de las demás).
+Sara es una persona de IA (canales.json ia_obligatoria): su pieza.json debe decir "sintetico": true y, después de publicar, el post
+recibe la etiqueta de IA de Meta con POST /{post_id} is_ai_generated=true (Graph API v27.0, 4-nov-2026: el parámetro existe solo al
+EDITAR un post de Página, no al crearlo; no está probado en vivo todavía).
 
 Por qué imagen y carrusel: la investigación de Opus 9 (empresa/evolucion/2026-11-09-limite/opus/9/paginas/INVESTIGACION.md, Socialinsider 2025)
 midió que en Páginas de 1 a 5 K seguidores un álbum o una imagen rinden mucho más por post que un Reel (85 y 60 vistas contra 10).
@@ -15,7 +23,10 @@ Reels: publicar_reel(slug, marca, url_video, descripcion) (dd | naos; Página po
 Lo que se NIEGA (y no sale nada):
   - la pieza no tiene fila en publicados.csv con aprobado_por (el 👍 de N, no la del VP ni la del agente) y la huella vigente
     (registro.hash_imagen / hash_carrusel de los archivos y el caption de hoy; cruce con estado.json y aprobador.txt),
-  - la pieza no es de DD (pieza.json canal = difficult-decision, o slug dd-*),
+  - la pieza no es de la marca (dd: pieza.json canal = difficult-decision, o slug dd-*, y nunca una pieza "marca": "sara";
+    sara: pieza.json "marca": "sara", slug que no empieza con dd- y nada que delate a Mercury),
+  - sara: pieza.json no dice "sintetico": true; falta el id de su Página (SARA_FB_PAGE_ID o canales.json) o es el de otra Página;
+    SARA_PAGES_BASE falta o apunta al sitio de NAOS o al de otro canal,
   - no es una imagen ni un carrusel (canales = ["imagen"] o ["carrusel"]),
   - ese slug ya está en fb-publicados.csv (nunca dos veces),
   - (solo de verdad) la pieza todavía no salió en Instagram (la fila no trae url_reel) o una imagen no responde por su URL pública.
@@ -27,9 +38,13 @@ Endpoints (Graph API; fuentes en el informe y en los comentarios de cada funció
   leer      GET  /{post_id}/insights?metric=<una>&period=lifetime  (post_media_view, post_total_media_view_unique, post_reactions_by_type_total, post_clicks)
             GET  /{post_id}?fields=reactions.summary(true).limit(0),comments.summary(true).limit(0),shares
 
-Las imágenes van por URL pública: las mismas que Instagram ya usó, <raíz de DD_PAGES_BASE>/assets/imagenes|carruseles/<slug>/<archivo>.
+  etiqueta  POST /{post_id}  is_ai_generated=true  (v27.0; solo sara)
+
+Las imágenes van por URL pública: las mismas que Instagram ya usó, <raíz de DD_PAGES_BASE>/assets/imagenes|carruseles/<slug>/<archivo>
+(sara: <raíz de SARA_PAGES_BASE>/assets/..., su repo de Pages aparte).
 Credenciales (solo del entorno; nunca se imprimen): DD_INSTAGRAM_TOKEN (o MERCURY_INSTAGRAM_TOKEN; el token de Meta del usuario del
 sistema, del que sale el token de la Página, como en dd_perfil.py), DD_PAGES_BASE. Opcional: DD_FB_PAGE_ID (por defecto 1460531677137999).
+Sara: SARA_INSTAGRAM_TOKEN, SARA_PAGES_BASE. Opcional: SARA_FB_PAGE_ID (por defecto el pagina_id de canales.json, 1566111673246442).
 """
 import argparse, csv, datetime as dt, json, os, re, sys, urllib.parse
 
@@ -45,7 +60,24 @@ GRAPH = "https://graph.facebook.com/" + (os.environ.get("DD_FB_GRAPH_VERSION") o
 FB_PUBLICADOS = os.environ.get("DD_FB_PUBLICADOS") or os.path.join(AQUI, "instagram", "fb-publicados.csv")  # DD_FB_PUBLICADOS: solo pruebas
 RUPLOAD = "https://rupload.facebook.com/video-upload/" + (os.environ.get("DD_FB_GRAPH_VERSION") or "v25.0")
 TOPE_API_24H = 30  # Meta: 30 posts por API cada 24 h por Página (guía de Reels)
-MARCAS = ("dd", "naos")
+MARCAS = ("dd", "naos")  # las de los Reels (publicar_reel); imagen y carrusel: MARCAS_POST
+MARCAS_POST = ("dd", "sara")
+VERSION_IA = "v27.0"  # la etiqueta de IA de un post de Página (is_ai_generated) existe desde v27.0, solo al editar
+CANALES = os.path.join(AQUI, "canales.json")
+SITIO_NAOS = "https://hardlypythonnmr.github.io/naos-site"  # si canales.json no se lee: el sitio de NAOS nunca aloja otra marca
+# Una fila por marca: su canal en canales.json, sus tokens (el primero que esté), su variable de Página y su id por defecto
+# (None: el pagina_id de canales.json), los ids que se le conocen (para que ninguna otra marca publique ahí), sus variables de base
+# de Pages y si exige la etiqueta de IA.
+PAGINAS = {
+    "dd": {"nombre": "Done Damages (Hallucinated Alpha)", "canal": "deedee", "tokens": ("DD_INSTAGRAM_TOKEN", "MERCURY_INSTAGRAM_TOKEN"),
+           "variable": "DD_FB_PAGE_ID", "defecto": dp.PAGINA_FB, "conocidas": (dp.PAGINA_FB,),
+           "bases": ("DD_PAGES_BASE", "MERCURY_PAGES_BASE"), "ia": False},
+    "naos": {"nombre": "NAOS", "canal": "naos", "tokens": ("DD_INSTAGRAM_TOKEN", "MERCURY_INSTAGRAM_TOKEN"),
+             "variable": "NAOS_FB_PAGE_ID", "defecto": "", "conocidas": ("1475549812298550",),  # la Página "Naos" (fb_ronda.PAGINA_NAOS)
+             "bases": ("NAOS_PAGES_BASE",), "ia": False},
+    "sara": {"nombre": "Sara Salazar", "canal": "sara", "tokens": ("SARA_INSTAGRAM_TOKEN",),
+             "variable": "SARA_FB_PAGE_ID", "defecto": None, "conocidas": (), "bases": ("SARA_PAGES_BASE",), "ia": True},
+}
 COLUMNAS = ["slug", "post_id", "permalink", "publicado_utc"]
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 CARPETA = {"imagen": "imagenes", "carrusel": "carruseles"}  # assets/<carpeta>/<slug>/ del sitio de DD (lo mismo que sube accion_reel.py)
@@ -87,7 +119,47 @@ def anotar_fb(fila, ruta=None):
 
 # ---------------- la compuerta ----------------
 def es_de_dd(slug, pieza):
+    if registro.marca_de(pieza) in PAGINAS and registro.marca_de(pieza) not in ("dd", "naos"):
+        return False  # una pieza de Sara (pieza.json "marca": "sara") nunca va a la Página de DD, diga lo que diga su canal
     return (pieza or {}).get("canal") == "difficult-decision" or slug.startswith("dd-")
+
+
+def es_de_sara(slug, pieza):
+    """pieza.json "marca": "sara", slug que no es de DD y nada que delate a Mercury (registro.marca_delatada)."""
+    return (registro.marca_de(pieza) == "sara" and not slug.startswith("dd-")
+            and not registro.marca_delatada(pieza, slug, registro.reglas_agente()))
+
+
+def es_de_marca(marca, slug, pieza):
+    return es_de_dd(slug, pieza) if marca == "dd" else es_de_sara(slug, pieza) if marca == "sara" else False
+
+
+def registro_canales(ruta=None):
+    """Los canales de canales.json, o {} si no se lee (entonces la Página de Sara solo sale de SARA_FB_PAGE_ID)."""
+    try:
+        with open(ruta or CANALES, encoding="utf-8") as f:
+            c = json.load(f)["canales"]
+        return c if isinstance(c, dict) else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def _fb_del_registro(marca, canales):
+    return (((canales.get(PAGINAS[marca]["canal"]) or {}).get("plataformas") or {}).get("facebook") or {})
+
+
+def paginas_ajenas(marca, entorno=None, canales=None):
+    """Los ids de las Páginas de las OTRAS marcas: su variable en el entorno, los ids que se les conocen y su pagina_id de canales.json."""
+    e = os.environ if entorno is None else entorno
+    canales = registro_canales() if canales is None else canales
+    ids = set()
+    for otra, cfg in PAGINAS.items():
+        if otra == marca:
+            continue
+        for v in ((e.get(cfg["variable"]) or "").strip(), *cfg["conocidas"], str(_fb_del_registro(otra, canales).get("pagina_id") or "").strip()):
+            if v:
+                ids.add(v)
+    return ids
 
 
 def tipo_de(pieza):
@@ -101,10 +173,12 @@ def texto_facebook(caption):
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lineas)).strip()
 
 
-def preparar(slug, de_verdad=False, cola=None, publicados=None, fb=None, base=None):
+def preparar(slug, de_verdad=False, cola=None, publicados=None, fb=None, base=None, marca="dd"):
     """Valida todo sin red. Devuelve un dict con tipo, archivos, urls, caption, alt y avisos; lanza ErrorFb con la razón si se niega."""
     if not SLUG.match(slug or ""):
         raise ErrorFb(f"slug raro: {slug!r}")
+    if marca not in MARCAS_POST:
+        raise ErrorFb(f"NO SE PUBLICA: la Página de {marca!r} no toma imágenes ni carruseles por aquí ({', '.join(MARCAS_POST)})")
     cola = cola or registro.COLA_APROBAR
     carpeta = os.path.join(cola, slug)
     ruta_pieza = os.path.join(carpeta, "pieza.json")
@@ -112,8 +186,14 @@ def preparar(slug, de_verdad=False, cola=None, publicados=None, fb=None, base=No
         raise ErrorFb(f"NO SE PUBLICA: no existe {ruta_pieza}")
     with open(ruta_pieza, encoding="utf-8") as f:
         pieza = json.load(f)
-    if not es_de_dd(slug, pieza):
+    if marca == "dd" and not es_de_dd(slug, pieza):
         raise ErrorFb(f"NO SE PUBLICA: {slug} no es de Done Damages (canal {pieza.get('canal')!r}); esta Página es solo de DD")
+    if marca != "dd" and not es_de_marca(marca, slug, pieza):
+        raise ErrorFb(f"NO SE PUBLICA: {slug} no es de {PAGINAS[marca]['nombre']} (pieza.json marca {pieza.get('marca')!r}); "
+                      f"esta Página es solo de {PAGINAS[marca]['nombre']}")
+    if PAGINAS[marca]["ia"] and pieza.get("sintetico") is not True:
+        raise ErrorFb(f'NO SE PUBLICA: {PAGINAS[marca]["nombre"]} es una persona de IA y pieza.json de {slug} no dice "sintetico": true '
+                      f'(dice {json.dumps(pieza.get("sintetico"))}): sin la etiqueta de IA no sale')
     tipo = tipo_de(pieza)
     if not tipo:
         raise ErrorFb(f"NO SE PUBLICA: {slug} es {pieza.get('canales')!r}; solo van a la Página las imágenes y los carruseles")
@@ -148,16 +228,19 @@ def preparar(slug, de_verdad=False, cola=None, publicados=None, fb=None, base=No
         if de_verdad:
             raise ErrorFb(f"NO SE PUBLICA: {slug} todavía no salió en Instagram (la fila no trae url_reel); primero Instagram, después la Página")
         avisos.append("aún no salió en Instagram (sin url_reel): de verdad se negaría hasta que salga")
-    raiz = (base if base is not None else dp.env("DD_PAGES_BASE", "MERCURY_PAGES_BASE")).rstrip("/")
-    if raiz:
-        if not raiz.startswith("https://") or "/assets/" not in raiz:
-            raise ErrorFb("NO SE PUBLICA: DD_PAGES_BASE no es una URL https con /assets/")
-        raiz = raiz.split("/assets/")[0]
-    elif de_verdad:
-        raise ErrorFb("NO SE PUBLICA: falta DD_PAGES_BASE (de ahí salen las URL públicas de las imágenes)")
+    if marca == "dd":
+        raiz = (base if base is not None else dp.env("DD_PAGES_BASE", "MERCURY_PAGES_BASE")).rstrip("/")
+        if raiz:
+            if not raiz.startswith("https://") or "/assets/" not in raiz:
+                raise ErrorFb("NO SE PUBLICA: DD_PAGES_BASE no es una URL https con /assets/")
+            raiz = raiz.split("/assets/")[0]
+        elif de_verdad:
+            raise ErrorFb("NO SE PUBLICA: falta DD_PAGES_BASE (de ahí salen las URL públicas de las imágenes)")
+        else:
+            raiz = "<raíz de DD_PAGES_BASE>"
+            avisos.append("DD_PAGES_BASE sin definir: la URL de las imágenes va con marcador")
     else:
-        raiz = "<raíz de DD_PAGES_BASE>"
-        avisos.append("DD_PAGES_BASE sin definir: la URL de las imágenes va con marcador")
+        raiz = raiz_propia(marca, base, de_verdad, avisos)
     urls = [f"{raiz}/assets/{CARPETA[tipo]}/{slug}/{n}" for n in nombres]
     alt = pieza.get("alt") if isinstance(pieza.get("alt"), str) else ""
     texto = texto_facebook(caption)
@@ -167,14 +250,46 @@ def preparar(slug, de_verdad=False, cola=None, publicados=None, fb=None, base=No
             "version": fila["version"], "cita": fila["cita"], "ig": fila["url_reel"], "avisos": avisos}
 
 
+def raiz_propia(marca, base=None, de_verdad=False, avisos=None, entorno=None, canales=None):
+    """La raíz https del sitio de Pages de una marca con sitio aparte (sara: SARA_PAGES_BASE, con o sin /assets/...). Se niega si no es
+    https, si es el sitio de NAOS o si coincide con la base de otro canal (la misma regla que accion_reel.paginas_de en Instagram)."""
+    e = os.environ if entorno is None else entorno
+    var = PAGINAS[marca]["bases"][0]
+    raiz = (base if base is not None else (e.get(var) or "").strip()).rstrip("/")
+    if not raiz:
+        if de_verdad:
+            raise ErrorFb(f"NO SE PUBLICA: falta {var} (de ahí salen las URL públicas de las imágenes)")
+        if avisos is not None:
+            avisos.append(f"{var} sin definir: la URL de las imágenes va con marcador")
+        return f"<raíz de {var}>"
+    raiz = re.sub(r"/assets(/.*)?$", "", raiz).rstrip("/")
+    if not raiz.startswith("https://"):
+        raise ErrorFb(f"NO SE PUBLICA: {var} no es una URL https")
+    canales = registro_canales() if canales is None else canales
+    ajenas = {((canales.get("naos") or {}).get("pages") or {}).get("base") or "", SITIO_NAOS}
+    for otra, cfg in PAGINAS.items():
+        if otra != marca:
+            ajenas |= {(e.get(v) or "").strip() for v in cfg["bases"]}
+    for c in canales.values():
+        if isinstance(c, dict) and c.get("marca_motor") != marca:
+            ajenas.add((e.get((c.get("pages") or {}).get("base_variable") or "") or "").strip())
+    r = raiz.lower()
+    for otra in ajenas - {""}:
+        o = re.sub(r"/assets(/.*)?$", "", otra.rstrip("/")).lower()
+        if o and (r == o or r.startswith(o + "/") or o.startswith(r + "/")):
+            raise ErrorFb(f"NO SE PUBLICA: {var} apunta al sitio de otro canal ({otra}); las imágenes de {PAGINAS[marca]['nombre']} "
+                          "salen solo de su sitio")
+    return raiz
+
+
 # ---------------- transporte ----------------
 class Pagina(dp.Meta):
     """Graph API de la Página de DD. `http` se reemplaza en las pruebas. Hereda de dd_perfil.Meta el token de la Página y la limpieza del token."""
 
-    def _llamar(self, metodo, ruta, params=None, token=None):
+    def _llamar(self, metodo, ruta, params=None, token=None, graph=None):
         params = dict(params or {})
         params["access_token"] = token or self.token
-        url = f"{GRAPH}/{ruta}"
+        url = f"{graph or GRAPH}/{ruta}"
         try:
             if metodo == "GET":
                 return self.http("GET", url + "?" + urllib.parse.urlencode(params), None, {})[1]
@@ -211,6 +326,17 @@ class Pagina(dp.Meta):
         if not r.get("id"):
             raise ErrorFb("Facebook no devolvió el id del post: " + json.dumps(r)[:200])
         return r["id"]
+
+    def etiqueta_ia(self, post_id):
+        """POST /{post_id} is_ai_generated=true en Graph API v27.0. Blog de Meta del 4-nov-2026 ("Introducing Graph API v27 and Marketing
+        API v27", https://developers.facebook.com/blog/post/2026/11/04/introducing-graph-api-v27-and-marketing-api-v27/): "developers can
+        add or remove a post's AI-generated self-disclosure ... while editing an existing Page post"; POST /{post-id} y POST
+        /{page-post-id} "now accept the optional Boolean is_ai_generated parameter". Solo al editar: por eso va después de crear el post.
+        Sin verificar en vivo: la primera corrida real de Sara debe mirar la etiqueta en el post."""
+        r = self._llamar("POST", post_id, {"is_ai_generated": "true"}, token=self.token_pagina(),
+                         graph="https://graph.facebook.com/" + VERSION_IA)
+        if r.get("success") is not True and not r.get("id"):
+            raise ErrorFb("Facebook no confirmó la etiqueta de IA: " + json.dumps(r)[:200])
 
     def permalink(self, post_id):
         """GET /{post_id}?fields=permalink_url (campo documentado en Page Feed: "permalink_url ... The permanent static URL to the post")."""
@@ -288,11 +414,28 @@ def responde(url, http=dp.http_real):
 
 
 # ---------------- acciones ----------------
-def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, publicados=None, fb=None, base=None, salida=print):
-    """Devuelve 0 si salió bien (o si el seco es válido). Lanza ErrorFb si se niega."""
-    pagina = pagina or dp.env("DD_FB_PAGE_ID") or dp.PAGINA_FB
-    d = preparar(slug, de_verdad, cola, publicados, fb, base)
-    salida(("DE VERDAD: " if de_verdad else "EN SECO: ") + f"{slug} ({d['tipo']}, aprobación v{d['version']}) a la Página {pagina}")
+def token_de(marca, entorno=None):
+    e = os.environ if entorno is None else entorno
+    return next((e.get(n, "").strip() for n in PAGINAS[marca]["tokens"] if e.get(n, "").strip()), "")
+
+
+def falta_token(marca):
+    t = PAGINAS[marca]["tokens"]
+    return f"falta {t[0]}" + (f" (o {' o '.join(t[1:])})" if t[1:] else "")
+
+
+def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, publicados=None, fb=None, base=None, salida=print, marca="dd"):
+    """Devuelve 0 si salió bien (o si el seco es válido). Lanza ErrorFb si se niega. marca: dd (por defecto) o sara."""
+    if marca not in MARCAS_POST:
+        raise ErrorFb(f"NO SE PUBLICA: la Página de {marca!r} no toma imágenes ni carruseles por aquí ({', '.join(MARCAS_POST)})")
+    if marca == "dd":
+        pagina = pagina or dp.env("DD_FB_PAGE_ID") or dp.PAGINA_FB  # lo de siempre
+    else:
+        pagina = vigilar_pagina(marca, pagina) if pagina else pagina_de(marca)
+    d = preparar(slug, de_verdad, cola, publicados, fb, base, marca)
+    ia = PAGINAS[marca]["ia"]
+    salida(("DE VERDAD: " if de_verdad else "EN SECO: ") + f"{slug} ({d['tipo']}, aprobación v{d['version']}) a la Página {pagina}"
+           + (f" ({PAGINAS[marca]['nombre']})" if marca != "dd" else ""))
     salida(f"  👍: {d['cita']}")
     salida(f"  Instagram: {d['ig'] or '(todavía no salió)'}")
     if d["tipo"] == "imagen":
@@ -306,13 +449,15 @@ def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, p
     for l in d["caption"].splitlines():
         salida("       | " + l)
     salida(f"  Después: GET /<post_id>?fields=permalink_url y una fila en {os.path.basename(fb or FB_PUBLICADOS)} (slug, post_id, permalink, publicado_utc)")
+    if ia:
+        salida(f"  Etiqueta de IA: POST /<post_id>  is_ai_generated=true  ({VERSION_IA}; Meta solo la deja poner al editar el post)")
     for a in d["avisos"]:
         salida("  aviso: " + a)
     if not de_verdad:
         return 0
-    token = dp.env("DD_INSTAGRAM_TOKEN", "MERCURY_INSTAGRAM_TOKEN")
+    token = token_de(marca)
     if not token:
-        raise ErrorFb("falta DD_INSTAGRAM_TOKEN (o MERCURY_INSTAGRAM_TOKEN)")
+        raise ErrorFb(falta_token(marca))
     for u in d["urls"]:
         if not responde(u, http):
             raise ErrorFb(f"NO SE PUBLICA: la imagen no responde por su URL pública: {u}")
@@ -331,12 +476,45 @@ def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, p
         salida(f"  ERROR salió el post {post_id} ({enlace}) pero no pude anotarlo: {e}. Anotarlo a mano en fb-publicados.csv antes de repetir.")
         return 1
     salida(f"  Publicado: {enlace} (post_id {post_id})")
+    if ia:
+        try:
+            meta.etiqueta_ia(post_id)
+        except ErrorFb as e:
+            salida(f"  ERROR el post {post_id} ({enlace}) salió SIN la etiqueta de IA: {dp.limpiar(str(e), token, meta._pt)}. "
+                   f"Repetir solo la etiqueta: fb_pagina.py etiquetar {slug} --marca {marca} --de-verdad, o ponerla a mano en Meta "
+                   "Business Suite (el post > Editar > AI info).")
+            return 1
+        salida("  Etiqueta de IA: puesta (is_ai_generated=true)")
+    return 0
+
+
+def etiquetar(slug, marca, de_verdad=False, pagina=None, http=dp.http_real, fb=None, salida=print):
+    """Pone la etiqueta de IA a un post ya anotado en el libro (cuando publicar no pudo ponerla). Solo marcas que la exigen."""
+    if marca not in PAGINAS or not PAGINAS[marca]["ia"]:
+        raise ErrorFb(f"la etiqueta de IA por aquí es solo para las marcas que la exigen ({', '.join(m for m in PAGINAS if PAGINAS[m]['ia'])})")
+    if not SLUG.match(slug or ""):
+        raise ErrorFb(f"slug raro: {slug!r}")
+    pagina = vigilar_pagina(marca, pagina) if pagina else pagina_de(marca)
+    fila = next((r for r in leer_fb(fb) if r["slug"] == slug), None)
+    if not fila:
+        raise ErrorFb(f"{slug} no está en fb-publicados.csv: no hay post que etiquetar")
+    if not fila["post_id"].startswith(pagina + "_"):
+        raise ErrorFb(f"el post {fila['post_id']} de {slug} no es de la Página {pagina} de {PAGINAS[marca]['nombre']}")
+    salida(("DE VERDAD: " if de_verdad else "EN SECO: ") + f"etiqueta de IA de {slug}: POST /{fila['post_id']}  is_ai_generated=true ({VERSION_IA})")
+    if not de_verdad:
+        return 0
+    token = token_de(marca)
+    if not token:
+        raise ErrorFb(falta_token(marca))
+    Pagina(token, pagina, http).etiqueta_ia(fila["post_id"])
+    salida("  Etiqueta de IA: puesta (is_ai_generated=true)")
     return 0
 
 
 # ---------------- Reel en una Página (NO enchufado a ningún workflow todavía) ----------------
-def pagina_de(marca, entorno=None):
-    """dd: DD_FB_PAGE_ID o la Página actual de DD. naos: NAOS_FB_PAGE_ID; si falta, se niega (la Página de NAOS la crea N)."""
+def pagina_de(marca, entorno=None, canales=None):
+    """dd: DD_FB_PAGE_ID o la Página actual de DD. naos: NAOS_FB_PAGE_ID; si falta, se niega (la Página de NAOS la crea N).
+    sara: SARA_FB_PAGE_ID o el pagina_id de canales.json; si no hay ninguno, o es el de otra marca, se niega."""
     e = os.environ if entorno is None else entorno
     if marca == "dd":
         return (e.get("DD_FB_PAGE_ID") or "").strip() or dp.PAGINA_FB
@@ -345,7 +523,24 @@ def pagina_de(marca, entorno=None):
         if not v:
             raise ErrorFb("NO SE PUBLICA: falta NAOS_FB_PAGE_ID (la Página de Facebook de NAOS todavía no existe o su id no está en las variables del repo)")
         return v
-    raise ErrorFb(f"marca desconocida: {marca!r} (dd o naos)")
+    if marca == "sara":
+        canales = registro_canales() if canales is None else canales
+        v = (e.get("SARA_FB_PAGE_ID") or "").strip() or str(_fb_del_registro("sara", canales).get("pagina_id") or "").strip()
+        if not v:
+            raise ErrorFb("NO SE PUBLICA: falta el id de la Página de Sara Salazar (SARA_FB_PAGE_ID o canales.json sara facebook pagina_id)")
+        return vigilar_pagina(marca, v, e, canales)
+    raise ErrorFb(f"marca desconocida: {marca!r} (dd, naos o sara)")
+
+
+def vigilar_pagina(marca, pagina, entorno=None, canales=None):
+    """La Página de esta marca, si no es la de otra marca: Sara nunca en la de NAOS ni en la de Hallucinated Alpha."""
+    pagina = str(pagina or "").strip()
+    if not re.fullmatch(r"\d{5,25}", pagina):
+        raise ErrorFb(f"NO SE PUBLICA: {pagina!r} no es un id de Página de Facebook")
+    if pagina in paginas_ajenas(marca, entorno, canales):
+        raise ErrorFb(f"NO SE PUBLICA: la Página {pagina} es la de otra marca, no la de {PAGINAS[marca]['nombre']}; "
+                      "una marca nunca publica en la Página de otra")
+    return pagina
 
 
 def posts_ultimas_24h(fb=None, ahora_utc=None):
@@ -411,11 +606,16 @@ def publicar_reel(slug, marca, url_video, descripcion, de_verdad=False, entorno=
     return 0
 
 
-def leer(slug, de_verdad=False, pagina=None, http=dp.http_real, fb=None, salida=print):
+def leer(slug, de_verdad=False, pagina=None, http=dp.http_real, fb=None, salida=print, marca="dd"):
     """Lee las métricas del post de ese slug. Una métrica que la API no da se dice tal cual; no se inventa."""
     if not SLUG.match(slug or ""):
         raise ErrorFb(f"slug raro: {slug!r}")
-    pagina = pagina or dp.env("DD_FB_PAGE_ID") or dp.PAGINA_FB
+    if marca not in MARCAS_POST:
+        raise ErrorFb(f"marca desconocida: {marca!r} ({', '.join(MARCAS_POST)})")
+    if marca == "dd":
+        pagina = pagina or dp.env("DD_FB_PAGE_ID") or dp.PAGINA_FB  # lo de siempre
+    else:
+        pagina = vigilar_pagina(marca, pagina) if pagina else pagina_de(marca)
     fila = next((r for r in leer_fb(fb) if r["slug"] == slug), None)
     if not fila:
         raise ErrorFb(f"{slug} no está en fb-publicados.csv: no hay post que leer")
@@ -425,9 +625,9 @@ def leer(slug, de_verdad=False, pagina=None, http=dp.http_real, fb=None, salida=
             salida(f"  GET /{fila['post_id']}/insights?metric={m}&period=lifetime")
         salida(f"  GET /{fila['post_id']}?fields=reactions.summary(true).limit(0),comments.summary(true).limit(0),shares")
         return 0
-    token = dp.env("DD_INSTAGRAM_TOKEN", "MERCURY_INSTAGRAM_TOKEN")
+    token = token_de(marca)
     if not token:
-        raise ErrorFb("falta DD_INSTAGRAM_TOKEN (o MERCURY_INSTAGRAM_TOKEN)")
+        raise ErrorFb(falta_token(marca))
     meta = Pagina(token, pagina, http)
     nombres = {"post_media_view": "vistas (post_media_view)", "post_total_media_view_unique": "personas que lo vieron (post_total_media_view_unique)",
                "post_reactions_by_type_total": "reacciones por tipo (post_reactions_by_type_total)", "post_clicks": "clics (post_clicks)"}
@@ -450,9 +650,13 @@ def reponer(origen, fb=None, salida=print):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for nombre in ("publicar", "leer"):
+    for nombre in ("publicar", "leer", "etiquetar"):
         p = sub.add_parser(nombre)
         p.add_argument("slug")
+        if nombre == "etiquetar":
+            p.add_argument("--marca", required=True, choices=tuple(m for m in PAGINAS if PAGINAS[m]["ia"]))
+        else:
+            p.add_argument("--marca", default="dd", choices=MARCAS_POST, help="la Página de la marca (por defecto dd, lo de siempre)")
         g = p.add_mutually_exclusive_group()
         g.add_argument("--seco", action="store_true", help="(por defecto) imprime lo que haría, sin llamar")
         g.add_argument("--de-verdad", action="store_true", help="llama a la API")
@@ -468,7 +672,7 @@ def main(argv=None):
     r = sub.add_parser("reponer")
     r.add_argument("origen")
     a = ap.parse_args(argv)
-    token = dp.env("DD_INSTAGRAM_TOKEN", "MERCURY_INSTAGRAM_TOKEN")
+    token = token_de(a.marca if getattr(a, "marca", None) in PAGINAS else "dd")
     try:
         if a.cmd == "reponer":
             reponer(a.origen)
@@ -476,7 +680,9 @@ def main(argv=None):
         if a.cmd == "reel":
             with open(a.descripcion_archivo, encoding="utf-8") as f:
                 return publicar_reel(a.slug, a.marca, a.video, f.read(), a.de_verdad, estado=a.estado)
-        return (publicar if a.cmd == "publicar" else leer)(a.slug, a.de_verdad)
+        if a.cmd == "etiquetar":
+            return etiquetar(a.slug, a.marca, a.de_verdad)
+        return (publicar if a.cmd == "publicar" else leer)(a.slug, a.de_verdad, marca=a.marca)
     except ErrorFb as e:
         print("ERROR " + dp.limpiar(str(e), token), file=sys.stderr)
         return 2

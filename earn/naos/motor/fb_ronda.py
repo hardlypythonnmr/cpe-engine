@@ -32,7 +32,12 @@ CANALES = ("reel", "imagen", "carrusel")
 
 
 def marca_de(slug, pieza):
-    return "dd" if fp.es_de_dd(slug, pieza) or registro.marca_de(pieza) == "mercury" else "naos"
+    """dd, naos, o la marca propia de la pieza (sara): una pieza de Sara nunca cuenta como de NAOS, así esta ronda no la lleva
+    a la Página de NAOS (su Página va por publicar.py y fb_pagina.py --marca sara)."""
+    m = registro.marca_de(pieza)
+    if m not in ("naos", "mercury"):
+        return m
+    return "dd" if fp.es_de_dd(slug, pieza) or m == "mercury" else "naos"
 
 
 def leer_pieza(cola, slug):
