@@ -1,0 +1,31 @@
+{
+ "slug": "volvelle-t-2027-01-06-b",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-06T22:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "c9d5d3642b4205280fcddb8dfae8244484bf4c4768b2aa4d68b3f616dd313f81",
+ "hashes": {
+  "historia": "8fdd1655362a25322e958f1244f0cf5dbf0dce2d55af812c8ba566ec0d3e5981"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T20:00:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Approve all, schedule",
+  "decidido_utc": "2026-12-15T20:00:00Z",
+  "version": 1,
+  "hash_contenido": "c9d5d3642b4205280fcddb8dfae8244484bf4c4768b2aa4d68b3f616dd313f81",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T20:00:00Z: Approve all, schedule",
+  "registrado_utc": "2026-12-15T20:45:59Z"
+ }
+}

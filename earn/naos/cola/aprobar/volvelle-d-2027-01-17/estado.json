@@ -1,0 +1,33 @@
+{
+ "slug": "volvelle-d-2027-01-17",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-17T11:45:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5b34fcb7dc50d1e5be772c776222e46a3b49ea8619e0c90a8880139fa9dfefb5",
+ "hashes": {
+  "short": "54ddfbaf256cf0ed6c47224c3d8a786259a1fe5f88396c36f48c551804727c6b",
+  "reel": "6d906ea26d2950aa4e3bb0e35976a4a729812f246e032be59a2eec9b19e1bca0"
+ },
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T20:00:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Approve all, schedule",
+  "decidido_utc": "2026-12-15T20:00:00Z",
+  "version": 1,
+  "hash_contenido": "5b34fcb7dc50d1e5be772c776222e46a3b49ea8619e0c90a8880139fa9dfefb5",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T20:00:00Z: Approve all, schedule",
+  "registrado_utc": "2026-12-15T20:47:56Z"
+ }
+}

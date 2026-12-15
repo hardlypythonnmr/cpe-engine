@@ -1,0 +1,33 @@
+{
+ "slug": "volvelle-tc-2027-01-17",
+ "titulo": "Sunday 17 Jan on the dial",
+ "clave": "2027-01-17|volvelle-tc-2027-01-17",
+ "descripcion": "Sunday 17 Jan on the dial. Answer in the Story today.",
+ "sintetico": true,
+ "alt": "",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "volvelle",
+ "revisiones": [
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "naos-verificador rounds 1 to 3 (pitch/semana-1/verificacion-ronda-*.md, hechos.md); 0 facts fell, 13 labels softened"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: drawn in code from stills N approved 3 Dec; ElevenLabs music/voice where present"
+  }
+ ],
+ "sale_utc": "2027-01-17T17:00:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "volvelle": "Tc-2027-01-17",
+ "canales": [
+  "short",
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "caption": "Sunday 17 Jan on the dial. Answer in the Story today.\n\nMore from NAOS: link in bio."
+}

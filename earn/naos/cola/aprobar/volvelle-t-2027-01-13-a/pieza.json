@@ -1,0 +1,31 @@
+{
+ "slug": "volvelle-t-2027-01-13-a",
+ "titulo": "Today on the Dial, 2027-01-13",
+ "clave": "2027-01-13|volvelle-t-2027-01-13-a",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "volvelle",
+ "revisiones": [
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "naos-verificador rounds 1 to 3 (pitch/semana-1/verificacion-ronda-*.md, hechos.md); 0 facts fell, 13 labels softened"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: drawn in code from stills N approved 3 Dec; ElevenLabs music/voice where present"
+  }
+ ],
+ "sale_utc": "2027-01-13T13:30:00Z",
+ "pie": "",
+ "volvelle": "T-2027-01-13-a",
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.jpg",
+ "caption": ""
+}

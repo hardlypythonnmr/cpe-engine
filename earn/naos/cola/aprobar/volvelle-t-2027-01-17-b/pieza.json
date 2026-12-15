@@ -1,0 +1,31 @@
+{
+ "slug": "volvelle-t-2027-01-17-b",
+ "titulo": "Today on the Dial, 2027-01-17: What do you do to slow down a Sunday morning?",
+ "clave": "2027-01-17|volvelle-t-2027-01-17-b",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "seccion": "volvelle",
+ "revisiones": [
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "naos-verificador rounds 1 to 3 (pitch/semana-1/verificacion-ronda-*.md, hechos.md); 0 facts fell, 13 labels softened"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: drawn in code from stills N approved 3 Dec; ElevenLabs music/voice where present"
+  }
+ ],
+ "sale_utc": "2027-01-17T22:30:00Z",
+ "pie": "",
+ "volvelle": "T-2027-01-17-b",
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.jpg",
+ "caption": ""
+}
