@@ -143,6 +143,12 @@ jobs:
         id: linea
         env:
           PUBLICAR_SITIO: sitio
+          # Dee Dee's Reels upload straight to Meta (resumable upload to rupload.facebook.com, documented by Meta for Facebook Login
+          # accounts like Dee Dee's; ig.subida_directa_para, gate C-04 checks the sha256 of the uploaded bytes against N's approval).
+          # N, 15 Dec ~03:10Z: "Fix itttt", after DD_PAGINA_TOKEN could not push to the Pages repo. NAOS stays on Pages ("1" only
+          # applies to Facebook Login accounts), and Dee Dee's Stories, carousels and images still need Pages and that key.
+          # To put Dee Dee's Reels back on Pages, delete this line.
+          NAOS_SUBIDA_DIRECTA: ${{ inputs.canal == 'deedee' && '1' || '' }}
           LINEA_S1_NOMBRE: ${{ steps.llaves.outputs.s1 }}
           LINEA_S1: ${{ secrets[steps.llaves.outputs.s1] }}
           LINEA_S2_NOMBRE: ${{ steps.llaves.outputs.s2 }}
