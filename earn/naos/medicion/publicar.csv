@@ -1144,3 +1144,4 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-15T18:10:04Z,deedee,atc-cold-open-v2-ig,valvula,programar,2026-12-17T23:00:00Z,on,PUBLICAR_DEEDEE=on read from run 49595499178 (2026-12-15T16:55:02Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49595499178
 2026-12-15T18:10:04Z,deedee,atc-cold-open-v2-ig,instagram,programar,2026-12-17T23:00:00Z,ok,
 2026-12-15T18:11:07Z,naos,explore-topo-b-dic,instagram,publicar,2026-12-15T18:05:00Z,ok,https://www.instagram.com/reel/Dg-pAxag83X/
+2026-12-15T18:23:41Z,naos,explore-topo-h,instagram,armar,2026-12-16T18:00:00Z,alarma,no cron within 24 h of N's time: Short not uploaded (no url_short in publicados.csv): the gate refuses the Reel until it is public
