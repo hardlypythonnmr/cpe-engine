@@ -2,7 +2,7 @@
  "slug": "atc-cold-open-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-15T17:00:00Z",
  "datos_utc": "2026-12-15T01:01:02Z",
  "hash_contenido": "17249b60d4e698c5793e6c36552bce5b835c5153da682bb2f116ec9a92d52895",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post everything. Go ahead. You got my approval.",
+  "decidido_utc": "2026-12-15T12:39:00Z",
+  "version": 1,
+  "hash_contenido": "17249b60d4e698c5793e6c36552bce5b835c5153da682bb2f116ec9a92d52895",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
+  "registrado_utc": "2026-12-15T12:50:47Z"
+ }
 }

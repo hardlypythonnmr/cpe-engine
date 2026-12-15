@@ -2,7 +2,7 @@
  "slug": "atc-como-funciona-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-16T17:00:00Z",
  "datos_utc": "2026-12-15T10:54:26Z",
  "hash_contenido": "c625f69a6464e09d3ed26222b6f7edba91ce4fa2b8d6cb2b973ad11c4ec73436",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post everything. Go ahead. You got my approval.",
+  "decidido_utc": "2026-12-15T12:39:00Z",
+  "version": 1,
+  "hash_contenido": "c625f69a6464e09d3ed26222b6f7edba91ce4fa2b8d6cb2b973ad11c4ec73436",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
+  "registrado_utc": "2026-12-15T12:50:48Z"
+ }
 }

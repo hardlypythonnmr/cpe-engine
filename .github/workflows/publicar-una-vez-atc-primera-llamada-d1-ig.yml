@@ -1,0 +1,35 @@
+# One-off for Season 1 (N, 15 Dec 2026 12:39Z, in chat: "Post everything. Go ahead. You got my approval."; mesa rows the same).
+# Push-triggered: it runs when this file lands on main; it waits until 2026-12-15T15:00:00Z, refuses after 2026-12-15T17:35:00Z,
+# dispatches publicar.yml for atc-primera-llamada-d1-ig (instagram, cuando 2026-12-15T15:05:00Z) once and disables itself. The line still checks the
+# approval row, the hash and the valve. The main session removes this file after it fired.
+name: publicar una vez atc-primera-llamada-d1-ig
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/publicar-una-vez-atc-primera-llamada-d1-ig.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - name: Wait for 2026-12-15T15:00:00Z, only until 2026-12-15T17:35:00Z
+        id: hora
+        run: |
+          ahora=$(date -u +%s); desde=$(date -u -d 2026-12-15T15:00:00Z +%s); hasta=$(date -u -d 2026-12-15T17:35:00Z +%s)
+          if [ "$ahora" -lt "$desde" ]; then echo "waiting $((desde - ahora)) s"; sleep $((desde - ahora)); fi
+          ahora=$(date -u +%s)
+          if [ "$ahora" -lt "$hasta" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "too late: $(date -u)"; echo "si=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Dispatch publicar.yml
+        if: steps.hora.outputs.si == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=atc-primera-llamada-d1-ig -f canal=deedee -f donde=instagram -f cuando=2026-12-15T15:05:00Z -f modo=publicar -f seco=false
+      - name: Disable this one-off workflow
+        if: steps.hora.outputs.si == 'true' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable publicar-una-vez-atc-primera-llamada-d1-ig.yml -R "$GITHUB_REPOSITORY"

@@ -2,7 +2,7 @@
  "slug": "atc-escuela-02-yt",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-16T19:00:00Z",
  "datos_utc": "2026-12-15T11:17:58Z",
  "hash_contenido": "0c92d0df4becfb45383a50e091ac8b93a79d73c48040af8d3f64ed0573d3cec1",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post everything. Go ahead. You got my approval.",
+  "decidido_utc": "2026-12-15T12:39:00Z",
+  "version": 1,
+  "hash_contenido": "0c92d0df4becfb45383a50e091ac8b93a79d73c48040af8d3f64ed0573d3cec1",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
+  "registrado_utc": "2026-12-15T12:50:48Z"
+ }
 }

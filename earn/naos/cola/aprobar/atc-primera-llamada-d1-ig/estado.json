@@ -2,7 +2,7 @@
  "slug": "atc-primera-llamada-d1-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-15T15:05:00Z",
  "datos_utc": "2026-12-15T09:42:40Z",
  "hash_contenido": "58a205e19b09a26e90b449041ff8d5f9bd83f0531a556ca5e9dcbb4f306d4f73",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post everything. Go ahead. You got my approval.",
+  "decidido_utc": "2026-12-15T12:39:00Z",
+  "version": 1,
+  "hash_contenido": "58a205e19b09a26e90b449041ff8d5f9bd83f0531a556ca5e9dcbb4f306d4f73",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
+  "registrado_utc": "2026-12-15T12:50:47Z"
+ }
 }

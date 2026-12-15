@@ -2,7 +2,7 @@
  "slug": "atc-asignador-yt",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-18T17:00:00Z",
  "datos_utc": "2026-12-15T09:59:51Z",
  "hash_contenido": "8bc8061957c8a3dad8c046e85c4ab2365f4639ae76f6daf302720165eddc4ae1",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T12:39:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post everything. Go ahead. You got my approval.",
+  "decidido_utc": "2026-12-15T12:39:00Z",
+  "version": 1,
+  "hash_contenido": "8bc8061957c8a3dad8c046e85c4ab2365f4639ae76f6daf302720165eddc4ae1",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
+  "registrado_utc": "2026-12-15T12:50:49Z"
+ }
 }
