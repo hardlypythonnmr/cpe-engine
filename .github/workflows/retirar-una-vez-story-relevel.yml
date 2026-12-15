@@ -1,0 +1,45 @@
+# One-off (15 Dec 2026): retire N's v1 mesa approvals of the 19 almanac story-reels so they can be re-levelled to -14 LUFS and
+# reopened. N, 15 Dec ~22:10Z: "Re-render to -14, re-approve". Nothing posts here; the one-off crons are not touched; disables itself.
+name: retirar una vez story-relevel
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/retirar-una-vez-story-relevel.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: write
+  issues: write
+jobs:
+  retirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Retire the v1 approvals (aprobar.py retirar)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          SLUGS="almanac-clip-s03-t0-ig almanac-clip-s03-t2-ig almanac-clip-s03-t3-ig almanac-clip-s04-t0-ig almanac-clip-s04-t1-ig almanac-clip-s04-t2-ig almanac-clip-s04-t3-ig almanac-clip-s05-t1-ig almanac-clip-s06-t0-ig almanac-clip-s06-t1-ig almanac-clip-s06-t2-ig almanac-clip-s06-t3-ig almanac-clip-s07-t0-ig almanac-clip-s07-t1-ig almanac-clip-s07-t2-ig almanac-clip-s08-t0-ig almanac-clip-s08-t1-ig almanac-clip-s08-t2-ig almanac-clip-s08-t3-ig "
+          python3 earn/naos/motor/aprobar/aprobar.py retirar $SLUGS --cita "Re-render to -14, re-approve" || echo "retirar exit $? (no issue to comment on; checking estado next)"
+          for s in $SLUGS; do
+            python3 -c "import json,sys;d=json.load(open('earn/naos/cola/aprobar/$s/estado.json'));print('$s',d['estado'],d.get('retirado_utc'));sys.exit(0 if d['estado']=='vetada' and d.get('retirado_utc') else 1)"
+          done
+      - name: Save to main
+        run: |
+          git config --global user.name "cpe-publicar"
+          git config --global user.email "cpe-publicar@users.noreply.github.com"
+          git add earn/naos/cola/aprobar/almanac-clip-*/estado.json earn/naos/medicion/decisiones-sistema.csv earn/naos/motor/instagram/publicados.csv
+          git add -u earn/naos/medicion/ || true
+          git status --short | head -30
+          git diff --cached --quiet && { echo "nothing to save"; exit 1; }
+          git commit -q -m "retirar: 19 almanac story-reels v1 mesa approvals (N: Re-render to -14, re-approve)"
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          exit 1
+      - name: Disable this one-off workflow
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable retirar-una-vez-story-relevel.yml -R "$GITHUB_REPOSITORY"
