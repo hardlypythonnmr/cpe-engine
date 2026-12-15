@@ -1,0 +1,31 @@
+{
+ "slug": "atc-primera-llamada-d1-kokoro-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T15:00:00Z",
+ "datos_utc": "2026-12-15T09:42:40Z",
+ "hash_contenido": "7539a8b5b6ca213bc5ce9913b8ff0bb09b3c36ce3d3591d4cc74b8a08eb414fc",
+ "hashes": {
+  "short": "d57d75c86c4faa3178697fdb18fc77c956b6b374829a632d081d3a04f59f01c9"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T16:30:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "just add it dont swap it",
+  "decidido_utc": "2026-12-15T16:30:00Z",
+  "version": 1,
+  "hash_contenido": "7539a8b5b6ca213bc5ce9913b8ff0bb09b3c36ce3d3591d4cc74b8a08eb414fc",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T16:30:00Z: just add it dont swap it",
+  "registrado_utc": "2026-12-15T16:36:30Z"
+ }
+}

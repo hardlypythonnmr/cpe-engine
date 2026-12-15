@@ -1,0 +1,75 @@
+{
+ "slug": "atc-primera-llamada-d1-kokoro-yt",
+ "titulo": "Pilot's first call on Day 1, voiced",
+ "clave": "2026-12-16|atc-primera-llamada-d1-kokoro-yt",
+ "caption": "YouTube only (Short). An added upload of the first call with the Kokoro voice; the earlier upload (atc-primera-llamada-d1-yt) stays as it is (N, 15 Dec 2026: \"just add it dont swap it\").",
+ "descripcion": "Pilot's first call of the season, now voiced. Day 1, Monday 14 Dec, 7:15 PM ET: Rulebook said short BNB, and Pilot took the trade with 38% odds of a profit. Code sized it 2% bigger. Pilot is a desk run by AI agents and flies P2, the bold book. Follow for the close every night at 7:30 PM ET. Demo account, simulated dollars. Not financial advice. DYOR. Voice made with AI.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Pilot the hummingbird and its odds, 38%, for its first call of Day 1, Mon 14 Dec 7:15 PM ET, a BNB short, with a synthetic voice reading the captions and the demo-account line.",
+ "datos_utc": "2026-12-15T09:42:40Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 978aff50b591c5caef45496e2d4dcd0559944efa8c682c5b5622724e37a47d93 equals the one named; earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1-voz.mp4 @ c5728774f7e3ec9b58fce1e6f179a51f03b18abb. It is the checked first call (b77c8f71..., the video of atc-primera-llamada-d1-yt) retimed per beat and voiced; portada.jpg is its frame at 12.8 s"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "21.667 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 0.9 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.8 dBFS true peak (ebur128); voice alone -16.0 LUFS, bed 11 dB under the voice (primera-llamada-dia1-voz.revision.json)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "same numbers as the checked first call: checkpoint n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-lote-10am.md @ 76ba802ad99df82384b174205d7913fb4161040f, Piece 1 (re-render): holds (R1.1 to R1.4). Day 1 Mon 14 Dec, call 7:15 PM ET, BNB short, odds 38%, lean +2%. The voice says the captions: 38 of 38 caption words heard by the transcript, none missing (primera-llamada-dia1-voz.revision.json @ c5728774f)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia; synthetic voice (Kokoro, af_heart, N 15 Dec: \"i approved these kokor voices for code made posts\"), pixel art drawn in code with AI; the description ends \"Voice made with AI.\" (N said yes to that line for HA on 15 Dec)"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "title and description are new wording, marked as the voiced version, not the live piece's text; no em dash; none of the banned wording (not proven, skill test, holdout, held back, out of sample, counts of tries); legal line as on the other HA pieces"
+  },
+  {
+   "que": "Follower CTA (D-675)",
+   "estado": "OK",
+   "nota": "card follow-next: said and shown at 18.7 s of 21.7 s (86%), \"Follow for tonight's 7:30 close.\" (6 words); written in the description: \"Follow for the close every night at 7:30 PM ET.\"; cta.py --canal ha passes"
+  }
+ ],
+ "sale_utc": "2026-12-16T15:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "pixel art",
+  "AI voice"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/channels/trading-desk/renderers/salidas/primera-llamada-dia1-voz.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "c5728774f7e3ec9b58fce1e6f179a51f03b18abb",
+  "sha256": "978aff50b591c5caef45496e2d4dcd0559944efa8c682c5b5622724e37a47d93",
+  "version": "first call, Day 1, Kokoro voice (af_heart, 1.1x) on the re-render primera-llamada.frases.json v3.1",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}
