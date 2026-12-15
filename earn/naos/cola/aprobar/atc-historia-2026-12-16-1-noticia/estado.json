@@ -1,0 +1,31 @@
+{
+ "slug": "atc-historia-2026-12-16-1-noticia",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T12:45:00Z",
+ "datos_utc": "2026-12-15T17:30:04Z",
+ "hash_contenido": "ae6fdab21d9d000e2cef42e10c58bb9276e8d19c69e021d1ec4a2f35b10eb204",
+ "hashes": {
+  "historia": "e8150d90a44a59d788de15eb19461ced68d68985b54ec17616114b86f73a0766"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T17:28:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "N, 15-dec-2026 (n-system history/n-words/naos.md): ~17:10Z on the five Wed 16 Stories \"Post all 5 (Recommended)\" and \"Yes, all 5 kinds\" (D-677); ~17:28Z \"Yes, build and stage (Recommended)\". Story made by historias.py, every check and the fact gate passed; file sha256 d9c721e736fc301e1e8a9f8e637de0f10e7371d45c81cdb393fdc5e46e14c102.",
+  "decidido_utc": "2026-12-15T17:28:00Z",
+  "version": 1,
+  "hash_contenido": "ae6fdab21d9d000e2cef42e10c58bb9276e8d19c69e021d1ec4a2f35b10eb204",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:28:00Z: N, 15-dec-2026 (n-system history/n-words/naos.md): ~17:10Z on the five Wed 16 Stories \"Post all 5 (Recommended)\" and \"Yes, all 5 kinds\" (D-677); ~17:28Z \"Yes, build and stage (Recommended)\". Story made by historias.py, every check and the fact gate passed; file sha256 d9c721e736fc301e1e8a9f8e637de0f10e7371d45c81cdb393fdc5e46e14c102.",
+  "registrado_utc": "2026-12-15T17:31:17Z"
+ }
+}

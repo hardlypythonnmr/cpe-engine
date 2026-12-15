@@ -1,0 +1,50 @@
+{
+ "slug": "atc-historia-2026-12-16-4-termino",
+ "titulo": "Hallucinated Alpha Story: Drawdown",
+ "clave": "2026-12-16|atc-historia-2026-12-16-4-termino",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_termino",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: Drawdown. Drawdown is how far an account has fallen from its highest point. Each desk's brake starts cutting its size at a 12.5% fall from its season high. At 25% down, the desk goes flat.",
+ "datos_utc": "2026-12-15T17:30:30Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-16T18:25:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-16/atc-historia-2026-12-16-4-termino.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-16/atc-historia-2026-12-16-4-termino.mp4 sha256 376946dc996a05c8c301573da4671ddaba8daaa4a2abe53019f5ce90b729de59"
+  },
+  {
+   "que": "Fact gate (D-677)",
+   "estado": "OK",
+   "nota": "every fact matched its dated source at 2026-12-15T17:30:30Z; read by main desk (Claude), 15-dec-2026 at 2026-12-15T17:31:05Z"
+  }
+ ],
+ "numeros": [
+  {
+   "que": "the brake starts",
+   "valor": "12.5%",
+   "fuente": "earn/trading-desk/regimen5/mesa/contienda/envolvente.py:24 @ ab9905625"
+  },
+  {
+   "que": "flat at",
+   "valor": "25%",
+   "fuente": "earn/trading-desk/regimen5/mesa/contienda/envolvente.py:25 @ ab9905625"
+  }
+ ]
+}

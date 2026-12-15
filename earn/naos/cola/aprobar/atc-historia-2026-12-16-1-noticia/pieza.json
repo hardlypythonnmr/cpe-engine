@@ -1,0 +1,60 @@
+{
+ "slug": "atc-historia-2026-12-16-1-noticia",
+ "titulo": "Hallucinated Alpha Story: US retail sales, 8:30 AM ET",
+ "clave": "2026-12-16|atc-historia-2026-12-16-1-noticia",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_noticia",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: US retail sales, 8:30 AM ET. US retail sales land at 8:30 this morning, Eastern. The forecast is 0.0%. Last time it was 0.2%.",
+ "datos_utc": "2026-12-15T17:30:04Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-16T12:45:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-16/atc-historia-2026-12-16-1-noticia.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-16/atc-historia-2026-12-16-1-noticia.mp4 sha256 d9c721e736fc301e1e8a9f8e637de0f10e7371d45c81cdb393fdc5e46e14c102"
+  },
+  {
+   "que": "Fact gate (D-677)",
+   "estado": "OK",
+   "nota": "every fact matched its dated source at 2026-12-15T17:30:04Z; read by main desk (Claude), 15-dec-2026 at 2026-12-15T17:31:05Z"
+  }
+ ],
+ "numeros": [
+  {
+   "que": "Retail Sales m/m forecast",
+   "valor": "0.0%",
+   "fuente": "Forex Factory week feed, https://nfs.faireconomy.media/ff_calendar_thisweek.json, read 2026-12-15T16:48:47Z (earn/content-production-enterprise/atc/lanzamiento/historias/datos/agenda-2026-12-16.json @ cbc2ec399)"
+  },
+  {
+   "que": "Retail Sales m/m previous",
+   "valor": "0.2%",
+   "fuente": "Forex Factory week feed, https://nfs.faireconomy.media/ff_calendar_thisweek.json, read 2026-12-15T16:48:47Z (earn/content-production-enterprise/atc/lanzamiento/historias/datos/agenda-2026-12-16.json @ cbc2ec399)"
+  },
+  {
+   "que": "Retail Sales m/m release time (ET)",
+   "valor": "8:30",
+   "fuente": "Forex Factory week feed, https://nfs.faireconomy.media/ff_calendar_thisweek.json, read 2026-12-15T16:48:47Z (earn/content-production-enterprise/atc/lanzamiento/historias/datos/agenda-2026-12-16.json @ cbc2ec399)"
+  },
+  {
+   "que": "the feed's read date",
+   "valor": "DEC 15",
+   "fuente": "Forex Factory week feed, https://nfs.faireconomy.media/ff_calendar_thisweek.json, read 2026-12-15T16:48:47Z (earn/content-production-enterprise/atc/lanzamiento/historias/datos/agenda-2026-12-16.json @ cbc2ec399)"
+  }
+ ]
+}

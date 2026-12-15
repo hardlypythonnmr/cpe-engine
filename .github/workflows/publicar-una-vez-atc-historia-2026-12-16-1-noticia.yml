@@ -1,0 +1,55 @@
+# One-off for a Hallucinated Alpha Story made by historias.py (n-system atc/lanzamiento/historias), D-677: N, 15-dec-2026
+# ~17:10Z, "Post all 5 (Recommended)" and "Yes, all 5 kinds"; ~17:28Z, "Yes, build and stage (Recommended)". The piece and its
+# gate row are in earn/naos/cola/aprobar/atc-historia-2026-12-16-1-noticia/.
+# Cron 45 9 16 12 * (UTC, 180 min early: crons run 26 to 142 min late). It waits until 2026-12-16T12:43:00Z,
+# then for a free line: no publicar.yml run queued or going and none started in the last 20 minutes (both channels
+# share its one concurrency group). Nothing is dispatched after 2026-12-16T13:45:00Z. publicar.yml still checks the gate row, the hash
+# and the valve. The session that wrote it removes this file after it fired.
+name: publicar una vez atc-historia-2026-12-16-1-noticia
+on:
+  schedule:
+    - cron: "45 9 16 12 *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Wait for 2026-12-16T12:43:00Z and a free line, only until 2026-12-16T13:45:00Z
+        id: hora
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          desde=$(date -u -d 2026-12-16T12:43:00Z +%s); hasta=$(date -u -d 2026-12-16T13:45:00Z +%s)
+          ahora=$(date -u +%s)
+          if [ "$ahora" -lt "$((desde - 21600))" ]; then echo "not today"; echo "si=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$ahora" -lt "$desde" ]; then echo "waiting $((desde - ahora)) s"; sleep $((desde - ahora)); fi
+          si=false
+          while [ "$(date -u +%s)" -lt "$hasta" ]; do
+            ocupadas=$(gh run list -R "$GITHUB_REPOSITORY" --workflow publicar.yml --limit 20 --json status -q '[.[] | select(.status != "completed")] | length' || echo x)
+            ultima=$(gh run list -R "$GITHUB_REPOSITORY" --workflow publicar.yml --limit 1 --json createdAt -q '.[0].createdAt // ""' || echo x)
+            ahora=$(date -u +%s)
+            if [ "$ocupadas" = "0" ] && [ "$ultima" != "x" ]; then
+              hace=$(( ahora - $(date -u -d "${ultima:-1970-01-01T00:00:00Z}" +%s) ))
+              if [ "$hace" -ge 1200 ]; then si=true; break; fi
+              echo "the last publicar.yml run started $hace s ago: waiting"
+            else
+              echo "publicar.yml busy ($ocupadas) or unreadable: waiting"
+            fi
+            sleep 30
+          done
+          if [ "$si" = "false" ]; then echo "no free line before 2026-12-16T13:45:00Z: this Story is dropped"; fi
+          echo "si=$si" >> "$GITHUB_OUTPUT"
+      - name: Dispatch publicar.yml
+        if: steps.hora.outputs.si == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=atc-historia-2026-12-16-1-noticia -f canal=deedee -f donde=instagram -f cuando=2026-12-16T12:45:00Z -f modo=publicar -f seco=false
+      - name: Disable this one-off workflow
+        if: steps.hora.outputs.si == 'true' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable publicar-una-vez-atc-historia-2026-12-16-1-noticia.yml -R "$GITHUB_REPOSITORY"
