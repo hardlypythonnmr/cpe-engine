@@ -2,7 +2,7 @@
  "slug": "atc-escuela-01-yt",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2027-01-31T13:58:00Z",
  "datos_utc": "2026-12-15T09:14:05Z",
  "hash_contenido": "2b48a113d8a09b5265e888934de1fd37aa4d1215e337c280603f3973c531c3b6",
@@ -27,5 +27,7 @@
   "hash_contenido": "2b48a113d8a09b5265e888934de1fd37aa4d1215e337c280603f3973c531c3b6",
   "leyenda": "aprobado por N en la mesa, 2026-12-15T12:39:00Z: Post everything. Go ahead. You got my approval.",
   "registrado_utc": "2026-12-15T12:50:47Z"
- }
+ },
+ "retirado_utc": "2026-12-15T15:58:24Z",
+ "retirado_por": "N (D-467): «Fix it and post (Recommended)»"
 }
