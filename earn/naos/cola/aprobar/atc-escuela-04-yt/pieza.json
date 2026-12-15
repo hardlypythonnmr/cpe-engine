@@ -1,0 +1,65 @@
+{
+ "slug": "atc-escuela-04-yt",
+ "titulo": "The family tree: how HRP splits the money",
+ "clave": "2026-12-18|atc-escuela-04-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-escuela-04-ig).",
+ "descripcion": "The family tree: how HRP splits the money between the three engines of Season 1. Both books hold the same engines: Rulebook, Twin and Quick. Every Monday, hierarchical risk parity sets their weights from the last 365 days of data; this week, August 2025 to July 2026. First it pairs the engines that move most alike: this week Rulebook and Twin share a branch, and Quick sits alone. Then it splits at each fork, giving more to the side that swings less. Rulebook swings less than the others, so this week's HRP weights are Rulebook 81%, Quick 18%, Twin 0.6%, and Rulebook carries 74% of the risk. Both books start from this mix at different sizes. The catch: both books lean on one engine, so a bad stretch for Rulebook reaches both. HRP is Marcos López de Prado's method. Paper: The Journal of Portfolio Management, 2016, papers.ssrn.com/abstract=2708678. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: School lesson 4, The family tree. HRP pairs Rulebook and Twin on one branch, leaves Quick on its own, then splits the money at each fork, so Rulebook carries most of the risk, with two synthetic voices.",
+ "datos_utc": "2026-12-15T14:38:20Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 4c2d92aaeb68f0a91344c25d9126d42f690f538fa6e42fed68ea9fdabca23027 equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-04-hrp-v1.mp4 @ de95e4f3e074867eaac3ed563e875de59ab8f569"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "65.5 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.7 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.5 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-escuelas-05-04-06-checkpoint-independiente.md @ 17208f74761050371cb8e45a61e90b923b6773a0: independent read, second seat from Lauren's table (verificacion/2026-12-15-escuela-04-hrp.md), Piece 2, School 04 'The family tree': HOLDS; its optional wording note is in the caption ('swings less than the others') and the credit gives author, journal, year and link (TEXTOS-POST.md @ 5acb925855cca2f7a8f066dfefedbe021cbf0990). Caption from TEXTOS-POST.md, the same as caption_post of cortes/semana-1/escuela-04-hrp.json v1.1"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-18T19:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-04-hrp-v1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "de95e4f3e074867eaac3ed563e875de59ab8f569",
+  "sha256": "4c2d92aaeb68f0a91344c25d9126d42f690f538fa6e42fed68ea9fdabca23027",
+  "version": "School: HRP (lesson 4) v1 master, cut list v1.1",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

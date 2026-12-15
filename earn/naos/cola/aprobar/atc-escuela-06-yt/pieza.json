@@ -1,0 +1,65 @@
+{
+ "slug": "atc-escuela-06-yt",
+ "titulo": "Saturday's paper: deciding with only the past",
+ "clave": "2026-12-19|atc-escuela-06-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-escuela-06-ig).",
+ "descripcion": "Walk-forward: deciding with only the past. A backtest can quietly use a price it could not have known yet. Walk-forward stops that. Every Monday, code sets each engine's weight from data through the Saturday before. The weights hold all week, then the test steps one week ahead. The risk desk tested the books this way from Jan 2023 to Jul 2026, with 2022 as warm-up only (backtest, simulated). Walk-forward fixes when the weights are decided; Rulebook itself was chosen on these same years. The contest runs on the same rule, live. This week's weights came from 365 days of research data, Aug 2025 to Jul 2026. No day of the season is in that window yet. From Monday 21 Dec the first live days join it. Each Monday after, it takes in the newest days and drops the oldest. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: School lesson 5, Saturday's paper. A Monday meeting with only Saturday's paper: weights set from past data, held all week, then one week ahead, and a sealed backtest card, with two synthetic voices.",
+ "datos_utc": "2026-12-15T15:05:27Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 69c43b6638dea1497f1222fe2c5e6b2a2ce1264514ecac3d7ce9f3cad9ac0bdb equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-06-walk-forward-v1.mp4 @ 25348c52385d2767c5f0fd61c122a15ae83c81b5"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "67.779 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.9 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.6 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-escuelas-05-04-06-checkpoint-independiente.md @ 17208f74761050371cb8e45a61e90b923b6773a0: independent read, second seat from Lauren's table (verificacion/2026-12-15-escuela-06-walk-forward.md), Piece 3, School 06 'Saturday's paper': FIX on the caption only, now in (TEXTOS-POST.md @ 5acb925855cca2f7a8f066dfefedbe021cbf0990): 'Walk-forward fixes when the weights are decided; Rulebook itself was chosen on these same years.' With it the piece holds; nothing on screen or in the voice changes. Caption from TEXTOS-POST.md, the same as caption_post of cortes/semana-1/escuela-06-walk-forward.json v1"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-19T19:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-06-walk-forward-v1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "25348c52385d2767c5f0fd61c122a15ae83c81b5",
+  "sha256": "69c43b6638dea1497f1222fe2c5e6b2a2ce1264514ecac3d7ce9f3cad9ac0bdb",
+  "version": "School: Walk-forward (lesson 5) v1 master, cut list v1",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}

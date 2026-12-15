@@ -1,0 +1,31 @@
+{
+ "slug": "atc-escuela-04-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-18T19:00:00Z",
+ "datos_utc": "2026-12-15T14:38:20Z",
+ "hash_contenido": "fbe6b6d670137f7002235ebd799c5f6f3f0e289810e76a9272ac540ec7284f9a",
+ "hashes": {
+  "reel": "220fe020a5d219e8bf641c1d7521b52ad700aa738a118410d3639053391c80cb"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T15:19:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post all three (Recommended)",
+  "decidido_utc": "2026-12-15T15:19:00Z",
+  "version": 1,
+  "hash_contenido": "fbe6b6d670137f7002235ebd799c5f6f3f0e289810e76a9272ac540ec7284f9a",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T15:19:00Z: Post all three (Recommended)",
+  "registrado_utc": "2026-12-15T15:27:24Z"
+ }
+}

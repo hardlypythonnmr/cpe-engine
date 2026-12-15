@@ -1,0 +1,65 @@
+{
+ "slug": "atc-escuela-05-yt",
+ "titulo": "The volume knob: how each book gets its size",
+ "clave": "2026-12-17|atc-escuela-05-yt",
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-escuela-05-ig).",
+ "descripcion": "The volume knob: how the two books of Season 1 get their size. Pilot flies P2, the bold book; Allocator runs P3, the careful book. Vol targeting, short for volatility targeting, sizes each book to how hard it aims to swing in a year. P2 aims for 80%, P3 for 25%. Every Monday, code measures how hard the books' mix of three engines swung, over the last 365 days of data. Then it scales the mix to each book's target. For the season's first week, on data from Aug 2025 to Jul 2026, the mix measured 4.9% a year at one unit. The careful book turned it up 5.1 times, to 25%. The bold book asked for 16.4 times, and the 10x cap on reserve gross trimmed that to 10.5. So P2 was set to swing about 51% a year, about twice P3. The referee's simulated backtest runs from Jan 2023 to Jul 2026. In it, P2's target asked for more than the cap in every week. A bigger swing cuts both ways. The scoreboard puts each desk on the same swing before comparing them. The first scoreboard is due Sunday at 8 PM ET: does the bold book's extra size pay? They're desks run by AI agents. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: School lesson 3, The volume knob. A knob on each book, turned every Monday to its yearly swing target, 25% for P3 and 80% for P2, hits its stop, the cap, on Pilot's side, with two synthetic voices.",
+ "datos_utc": "2026-12-15T14:11:45Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "short"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 e7984b86039eb4e4ed1304d768b27e79f86dd490ae9ddb0eb694bc925733bb9d equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-05-vol-targeting-v1.mp4 @ 50a3f156ea14a08595bb2419f84f143182f3d9fa"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "67.9 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 3.1 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.6 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "checkpoint, n-system earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-escuelas-05-04-06-checkpoint-independiente.md @ 17208f74761050371cb8e45a61e90b923b6773a0: independent read, second seat from Lauren's table (verificacion/2026-12-15-escuela-05-vol-targeting.md), Piece 1, School 05 'The volume knob': HOLDS. Caption from TEXTOS-POST.md, the same as caption_post of cortes/semana-1/escuela-05-vol-targeting.json v1.1"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  }
+ ],
+ "sale_utc": "2026-12-17T19:00:00Z",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "backtest",
+  "pixel art"
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-05-vol-targeting-v1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "50a3f156ea14a08595bb2419f84f143182f3d9fa",
+  "sha256": "e7984b86039eb4e4ed1304d768b27e79f86dd490ae9ddb0eb694bc925733bb9d",
+  "version": "School: Vol targeting (lesson 3) v1 master, cut list v1.1",
+  "nota": "video.mp4 is this file, byte for byte"
+ }
+}
