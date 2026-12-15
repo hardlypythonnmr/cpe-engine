@@ -22,7 +22,9 @@ one-off file this reads its slug and fire time and decides:
   despachar   none of the above: --de-verdad dispatches publicar.yml (modo publicar, cuando now, seco false), which goes
               through every step again (valve, approval, keys, claim)
 
-Only NAOS Instagram crons are handled (canal naos, donde instagram); any other is reported. Dry never writes, commits,
+Only NAOS Instagram crons are handled (canal naos, donde instagram); any other is reported. It also prints, as ALARMA, every
+alarm armar_reels.py wrote in the last 24 hours (medicion/publicar.csv, modo armar, resultado alarma) whose mesa Reel still
+has no cron and is not out: nothing armed it and no cron of it exists to rescue. Dry never writes, commits,
 pushes or dispatches. --de-verdad first pulls main (the Action reads main), and does not dispatch when it cannot read the
 runs list.
 """
@@ -110,6 +112,13 @@ def decidir(c, filas, ahora, compuerta, reclamo, en_curso, muerto=None):
     if corre is None:
         return "despachar?", f"v{vig['version']}, window to {vig['vence_utc']}; the runs list could not be read, so --de-verdad will not send it"
     return "despachar", f"v{vig['version']}, cron {registro.a_utc(c['hora'])} missed, window to {vig['vence_utc']}{libre}"
+
+
+def lineas_alarma(libro, crons, filas, ahora):
+    """The ALARMA lines for armar_reels' alarms of the last 24 hours still without a cron (armar_reels.alarmas_vivas). Pure."""
+    import armar_reels
+    return [f"  ALARMA           {r['slug']}: no cron, N's time {r.get('cuando') or '?'}; {r.get('detalle') or ''} "
+            f"(armar_reels {r.get('utc')})" for r in armar_reels.alarmas_vivas(libro, crons, filas, ahora)]
 
 
 # ---------- the real world (git, gh) ----------
@@ -273,6 +282,9 @@ def main(argv=None):
             if a.de_verdad and not a.sin_quitar:
                 print("      " + quitar(c["slug"], detalle))
     print("  " + ", ".join(f"{k} {v}" for k, v in sorted(cuenta.items())))
+    import armar_reels
+    alarmas = lineas_alarma(armar_reels.leer_libro(), armar_reels.leer_crons(FLUJOS), filas, ahora)
+    print("\n".join(alarmas) if alarmas else "  no armar_reels alarm in the last 24 h")
     return 0
 
 

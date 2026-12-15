@@ -24,7 +24,8 @@ class TestElegir(unittest.TestCase):
                  fila(name="d", needs_youtube="no", draft_upload_day="", draft_instagram_at="2026-12-08T15:00:00Z"),
                  fila(name="e", needs_youtube="no", draft_upload_day="", draft_instagram_at="2026-12-15T15:00:00Z")]
         self.assertEqual([r["name"] for r in rd.elegir(filas, "2026-12-05")], ["a", "c"])
-        self.assertEqual([r["name"] for r in rd.elegir(filas, "2026-12-14")], [])  # e is on 15-dic: outside the token window
+        # e is on 15-dic: outside a token window that ends that day (the window itself comes from token_estado.json)
+        self.assertEqual([r["name"] for r in rd.elegir(filas, "2026-12-14", ig_hasta="2026-12-15T00:00:00Z")], [])
 
     def test_leer_csv_solo_opcion_all(self):
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="") as f:
@@ -55,7 +56,8 @@ class TestPlataformas(unittest.TestCase):
         self.assertEqual(rd.plataformas(fila())[0], [("x", ["youtube", "instagram"], "2026-12-06T14:00:00Z")])
 
     def test_ig_fuera_de_ventana(self):
-        p, avisos = rd.plataformas(fila(draft_youtube_publish_at="2027-01-01T14:00:00Z", draft_instagram_at="2027-01-01T14:05:00Z"))
+        p, avisos = rd.plataformas(fila(draft_youtube_publish_at="2027-01-01T14:00:00Z", draft_instagram_at="2027-01-01T14:05:00Z"),
+                                   ig_hasta="2026-12-15T00:00:00Z")
         self.assertEqual(p, [("x", ["youtube"], "2027-01-01T14:00:00Z")])
         self.assertIn("token window", avisos[0])
 

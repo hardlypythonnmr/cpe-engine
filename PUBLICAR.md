@@ -221,6 +221,32 @@ succeeded, so its link would be on main; B1, 14-dic-2026) and no live `publicar.
 Once the link is in `publicados.csv` it runs `publicar.py --quitar-cron S`, commits and pushes. Expired ones are reported,
 never dispatched. Dry by default; `--de-verdad` acts. Tests: `prueba_revisar_crons.py`.
 
+### 4d. The daily arming step (N, 15-dec-2026: "Build it, tests first (Recommended)")
+
+Until 10 Dec only `republicar_dia.py` wrote NAOS Reel crons, and it stopped at a hard-coded token date. Nothing else armed
+them, so most mesa Reels of 11-15 Dec had no cron. `earn/naos/motor/armar_reels.py` is run once a day from a session on
+`main` (no schedule; an Action cannot write workflow files):
+
+```
+python3 earn/naos/motor/armar_reels.py                                   # dry: the plan, and publicar.py dry per piece
+python3 earn/naos/motor/armar_reels.py --de-verdad --valvula-run <run id> # writes the crons, commits by pathspec, pushes main
+```
+
+- It arms every NAOS Reel whose approval in force is via mesa, due in the next 48 hours, not out, with no one-off
+  cron yet and with its Short uploaded (or Reel-only). It never arms a reaccion-only piece, a Story, a carousel or
+  another brand.
+- It goes through `publicar.py --modo programar --cuando <T> --cron` only. T is the first 5-minute mark from N's time
+  (plus 5 minutes after the Short) that keeps 30 minutes from every other NAOS Instagram piece (D-513, `separacion_ig.py`),
+  20 minutes from every other `publicar.yml` dispatch of any channel (the cron line, the "Wait for" time of the ATC
+  files and the `cuando` they pass), 11 NAOS Instagram pieces a UTC day at most, 60 minutes before `vence_utc` and
+  before the token's end.
+- The token's end is read from `instagram/token_estado.json` (the token issued last), here and in `republicar_dia.py`.
+  `--ig-hasta` still overrides it there.
+- Alarm: a mesa Reel due within 24 hours that is not out, has no cron and was not armed is printed as `ALARMA`.
+  With `--de-verdad` it is written to `earn/naos/medicion/publicar.csv` (`modo` armar, `resultado` alarma), and
+  `revisar_crons.py` prints it every hour until the Reel has a cron or is out. Exit 2 when there is an alarm.
+- Tests: `prueba_armar_reels.py`.
+
 ## 5. What N does by hand (no API)
 
 | What | Where |
@@ -232,7 +258,7 @@ never dispatched. Dry by default; `--de-verdad` acts. Tests: `prueba_revisar_cro
 | Pin a comment (Instagram or YouTube) | in the app or in Studio; the API only posts the first comment |
 | Public or unlisted on YouTube (the line only takes private) | YouTube Studio > Content > Visibility |
 | Open the valve, add or rotate a secret | cpe-engine Settings > Secrets and variables > Actions |
-| Refresh the NAOS Instagram token (expires 2026-12-15) | `python3 earn/naos/motor/instagram/ig.py refrescar`, from a session, with N's go |
+| Refresh the NAOS Instagram token (its end is in `instagram/token_estado.json`; the one issued 11-dic ends 2027-02-09) | `python3 earn/naos/motor/instagram/ig.py refrescar`, from a session, with N's go |
 
 ## 6. Known limits today
 
