@@ -2,7 +2,7 @@
  "slug": "atc-trailer-ig",
  "issue": null,
  "version": 2,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-15T02:35:00Z",
  "datos_utc": "2026-12-15T00:24:04Z",
  "hash_contenido": "f1a799cd228486e2d563315ce5f2be15623f42e23b50338bc4cece52ca201e06",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T01:06:23Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post if checkpoint holds (Recommended)",
+  "decidido_utc": "2026-12-15T01:06:23Z",
+  "version": 2,
+  "hash_contenido": "f1a799cd228486e2d563315ce5f2be15623f42e23b50338bc4cece52ca201e06",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T01:06:23Z: Post if checkpoint holds (Recommended)",
+  "registrado_utc": "2026-12-15T01:10:12Z"
+ }
 }
