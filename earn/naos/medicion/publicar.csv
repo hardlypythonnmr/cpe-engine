@@ -1225,3 +1225,4 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-15T20:50:18Z,naos,volvelle-t-2027-01-17-a,instagram,programar,now,ok,
 2026-12-15T20:50:20Z,naos,volvelle-t-2027-01-17-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
 2026-12-15T20:50:20Z,naos,volvelle-t-2027-01-17-b,instagram,programar,now,ok,
+2026-12-15T22:07:47Z,sara,,instagram,comprobar,now,fallo,"no account id in canales.json yet: read the token's scopes, its Pages and their linked Instagram account, and the id of @sarasalazar (paste it into canales.json sara instagram user_id, by PR) (exit 1)"
