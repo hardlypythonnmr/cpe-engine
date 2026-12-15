@@ -89,7 +89,7 @@
   },
   "sara": {
    "nombre": "Sara Salazar",
-   "objetivo": "A fitness and lifestyle persona (pilates, yoga, clothes) who also points her followers to the ATC contest on @hallucinatedalpha.",
+   "objetivo": "A fitness and lifestyle persona (pilates, yoga, outfits, nails, jewelry), openly an AI-generated virtual creator. Not connected to NAOS or Hallucinated Alpha (N, 15-dic-2026).",
    "marca_motor": "sara",
    "valvula": "PUBLICAR_SARA",
    "ia_por_defecto": true,
@@ -116,11 +116,11 @@
     },
     "instagram": {
      "activo": true,
-     "user_id": "",
-     "usuario": "sarasalazar",
+     "user_id": "17841480818577469",
+     "usuario": "sarasalazar.69",
      "api": "facebook",
      "secretos": ["SARA_INSTAGRAM_TOKEN"],
-     "nota": "Facebook Login (system user token, like Hallucinated Alpha). The account id is the identity: until N pastes it in user_id (by PR, from `publicar.py --canal sara --modo comprobar`), every write stops. The handle 'sarasalazar' is a placeholder N confirms; a different handle only warns once the id is set."
+     "nota": "Facebook Login (system user token). The account id is the identity: every write stops if it is empty or differs. 15-dic-2026: `publicar.py --canal sara --modo comprobar` (Action run 49659204571) found the Page 'Sara Salazar' (1566111673246442) linked to the Instagram business account 17841480818577469, @sarasalazar.69; N confirmed the handle."
     },
     "facebook": {
      "activo": false,
