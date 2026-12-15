@@ -1,0 +1,28 @@
+# One-off r2 (15 Dec 2026): r1 was refused because modo retirar needs N's literal words (--cita). N's words at 13:20Z are the quote.
+# Takes the scheduled YouTube upload of atc-primera-llamada-d1-yt back to private with no date. Waits until 13:37:00Z, disables itself.
+name: retirar una vez atc-primera-llamada-d1-yt r2
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/retirar-una-vez-atc-primera-llamada-d1-yt-r2.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Wait for 13:37:00Z
+        run: |
+          ahora=$(date -u +%s); desde=$(date -u -d 2026-12-15T13:37:00Z +%s)
+          if [ "$ahora" -lt "$desde" ]; then sleep $((desde - ahora)); fi
+      - name: Dispatch publicar.yml modo retirar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=atc-primera-llamada-d1-yt -f canal=deedee -f donde=youtube -f cuando=now -f modo=retirar -f seco=false -f cita='can we have kokoro voice for the primera llamada and the code posts so they say and the subtitles'
+      - name: Disable this one-off workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable retirar-una-vez-atc-primera-llamada-d1-yt-r2.yml -R "$GITHUB_REPOSITORY"
