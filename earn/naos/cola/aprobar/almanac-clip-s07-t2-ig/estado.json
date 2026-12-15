@@ -1,13 +1,13 @@
 {
  "slug": "almanac-clip-s07-t2-ig",
  "issue": null,
- "version": 1,
- "estado": "vetada",
+ "version": 2,
+ "estado": "aprobado",
  "sale_utc": "2026-12-29T20:30:00Z",
  "datos_utc": "",
- "hash_contenido": "e1e854429a491bd06761384ed72fd11e0260a43aaaf6f6beb45d6662d47256a0",
+ "hash_contenido": "2a5cf0431ca798963be66f4531307de0dacd06c095ba93c6c35f591569e8f0ad",
  "hashes": {
-  "reel": "f89afc914e72b9dd0e824c115c98b96515df769fcc0859cce5b9aa6fdbe632b6"
+  "reel": "a20e19f5a6b30e55f64a97baabae35724c8aea66f7dff0ca88dc1b9fca9f2d53"
  },
  "canales": [
   "reel"
@@ -17,17 +17,23 @@
  "sin_cifras": true,
  "datos_max_h": 12.0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-15T22:20:00Z",
+  "de_version": 1,
+  "de_estado": "vetada",
+  "de_hash": "e1e854429a491bd06761384ed72fd11e0260a43aaaf6f6beb45d6662d47256a0",
+  "retirado": false,
+  "cita": "Que entren también"
+ },
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-15T17:00:00Z",
+ "aprobado_evento_utc": "2026-12-15T22:20:00Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "Approve 19, hold the 2 (Recommended)",
-  "decidido_utc": "2026-12-15T17:00:00Z",
-  "version": 1,
-  "hash_contenido": "e1e854429a491bd06761384ed72fd11e0260a43aaaf6f6beb45d6662d47256a0",
-  "leyenda": "aprobado por N en la mesa, 2026-12-15T17:00:00Z: Approve 19, hold the 2 (Recommended)",
-  "registrado_utc": "2026-12-15T17:07:30Z"
- },
- "retirado_utc": "2026-12-15T22:15:49Z",
- "retirado_por": "N (D-467): «Re-render to -14, re-approve»"
+  "cita": "Que entren también",
+  "decidido_utc": "2026-12-15T22:20:00Z",
+  "version": 2,
+  "hash_contenido": "2a5cf0431ca798963be66f4531307de0dacd06c095ba93c6c35f591569e8f0ad",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T22:20:00Z: Que entren también",
+  "registrado_utc": "2026-12-15T22:20:03Z"
+ }
 }
