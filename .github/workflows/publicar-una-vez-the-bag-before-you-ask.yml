@@ -4,6 +4,7 @@ name: publicar una vez the-bag-before-you-ask
 on:
   schedule:
     - cron: "20 20 15 12 *"
+  workflow_dispatch:  # 15-dic: GitHub schedule stopped; latido.yml dispatches due one-offs (N approved)
 permissions:
   actions: write
   contents: read

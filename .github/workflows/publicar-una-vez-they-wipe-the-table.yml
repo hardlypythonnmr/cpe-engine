@@ -4,6 +4,7 @@ name: publicar una vez they-wipe-the-table
 on:
   schedule:
     - cron: "5 22 19 12 *"
+  workflow_dispatch:  # 15-dic: GitHub schedule stopped; latido.yml dispatches due one-offs (N approved)
 permissions:
   actions: write
   contents: read

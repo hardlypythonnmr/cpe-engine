@@ -39,8 +39,11 @@ class Ventana(unittest.TestCase):
     hora = dt.datetime(2026, 12, 18, 16, 38, tzinfo=UTC)
     hasta = dt.datetime(2026, 12, 18, 19, 30, tzinfo=UTC)
 
-    def test_due_dentro_de_40(self):
-        self.assertTrue(d.veredicto(self.hora, self.hasta, self.now, False)[0])
+    def test_due_tras_la_hora(self):
+        self.assertTrue(d.veredicto(self.hora, self.hasta, self.hora + dt.timedelta(minutes=5), False)[0])
+
+    def test_nunca_antes(self):
+        self.assertFalse(d.veredicto(self.hora, self.hasta, self.now, False)[0])
 
     def test_no_aun(self):
         self.assertFalse(d.veredicto(self.hora, self.hasta, self.now - dt.timedelta(minutes=13), False)[0])
@@ -57,7 +60,7 @@ class Ventana(unittest.TestCase):
 
 
 class Vuelta(unittest.TestCase):
-    now = dt.datetime(2026, 12, 18, 16, 10, tzinfo=UTC)
+    now = dt.datetime(2026, 12, 18, 16, 45, tzinfo=UTC)
 
     def fake(self, n, corridos=(), dispatched=None):
         dispatched = [] if dispatched is None else dispatched

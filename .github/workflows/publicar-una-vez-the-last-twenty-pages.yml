@@ -4,6 +4,7 @@ name: publicar una vez the-last-twenty-pages
 on:
   schedule:
     - cron: "7 14 18 12 *"
+  workflow_dispatch:  # 15-dic: GitHub schedule stopped; latido.yml dispatches due one-offs (N approved)
 permissions:
   actions: write
   contents: read

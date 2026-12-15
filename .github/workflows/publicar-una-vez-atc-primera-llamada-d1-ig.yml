@@ -4,6 +4,7 @@ name: publicar una vez atc-primera-llamada-d1-ig
 on:
   schedule:
     - cron: "25 16 16 12 *"
+  workflow_dispatch:  # 15-dic: GitHub schedule stopped; latido.yml dispatches due one-offs (N approved)
 permissions:
   actions: write
   contents: read

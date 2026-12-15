@@ -4,6 +4,7 @@ name: publicar una vez read-the-recipe-to-the-end
 on:
   schedule:
     - cron: "15 17 18 12 *"
+  workflow_dispatch:  # 15-dic: GitHub schedule stopped; latido.yml dispatches due one-offs (N approved)
 permissions:
   actions: write
   contents: read

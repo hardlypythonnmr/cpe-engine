@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """despachar_una_vez: dispatch the one-off posting workflows whose GitHub cron never fired (the scheduler stopped for this repo
 on 2026-12-15 after 14:26Z). Stdlib only, dry by default; --de-verdad dispatches. A workflow is DUE when its cron time is
-<= now + 40 min and now < hasta (hasta from the file, else cron time + 3 h) and it has no run yet. At most 12 per run.
+<= now (no early start) and now < hasta (hasta from the file, else cron time + 3 h) and it has no run yet. At most 12 per run.
 Dispatching a one-off workflow only starts its own steps (wait, refuse after hasta, dispatch publicar.yml, disable itself);
 publicar.yml keeps its valve, approval, keys and claim."""
 import argparse, datetime as dt, json, os, re, subprocess, sys
 
 UTC = dt.timezone.utc
-VENTANA = dt.timedelta(minutes=40)
+VENTANA = dt.timedelta(0)  # NAOS one-offs have no wait step: never fire before the cron time
 MAX_POR_VUELTA = 12
 PATRON = re.compile(r"\.github/workflows/(publicar|mover)-una-vez-[^/]+\.ya?ml$")
 RE_CRON = re.compile(r'^\s*-?\s*cron:\s*["\']?\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+\*\s*["\']?\s*$', re.M)

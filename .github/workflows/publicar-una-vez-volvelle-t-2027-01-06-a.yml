@@ -4,6 +4,7 @@ name: publicar una vez volvelle-t-2027-01-06-a
 on:
   schedule:
     - cron: "30 13 6 1 *"
+  workflow_dispatch:  # 15-dic: GitHub schedule stopped; latido.yml dispatches due one-offs (N approved)
 permissions:
   actions: write
   contents: read
