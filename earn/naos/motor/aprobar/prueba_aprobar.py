@@ -3777,5 +3777,110 @@ class TestPrepararReabrir(Base):
         self.assertIn("only takes a piece in aprobado", str(cm.exception.code))
 
 
+class TestMoverFechaInstagramSolo(Base):
+    """mover-fecha de una pieza solo de Instagram con aprobación vigente de la mesa: mueve la fila reel, estado.json y pieza.json,
+    sin YouTube, sin tocar la huella ni la fila de la mesa; se niega con un cron armado, hora pasada o ya publicada."""
+    NUEVA = "2026-12-20T14:00:00Z"
+
+    def setUp(self):
+        super().setUp()
+        self.dec = os.path.join(self.tmp.name, "decisiones-sistema.csv")
+        open(self.dec, "w", encoding="utf-8").write(DEC_CAB)
+        self.flujos = os.path.join(self.tmp.name, "workflows")
+        os.makedirs(self.flujos)
+        for obj, nombre, val in ((registro, "DECISIONES", self.dec), (aprobar, "FLUJOS", self.flujos)):
+            p = mock.patch.object(obj, nombre, val)
+            p.start()
+            self.addCleanup(p.stop)
+        d = pieza_falsa(self.cola, sale=registro.a_utc(registro.ahora() + dt.timedelta(days=2)))
+        pj = json.load(open(os.path.join(d, "pieza.json")))
+        pj["canales"] = ["reel"]
+        json.dump(pj, open(os.path.join(d, "pieza.json"), "w"))
+        self.e = aprobar.abrir("cierre", self.gh, self.cola)
+        self.assertEqual(self.e["canales"], ["reel"])
+        decidido = registro.a_utc(registro.ahora() - dt.timedelta(minutes=1))
+        aprobar.aprobar_mesa(slug="cierre", decision="aprobar", hash_contenido=self.e["hash_contenido"], cita="Apruébala",
+                             decidido_utc=decidido, version=1, cola=self.cola)
+        self.dir = os.path.join(self.cola, "cierre")
+
+    def mover(self, a=None, seco=False, cuando=None):
+        return aprobar.mover_fecha("cierre", a or self.NUEVA, seco=seco, cola=self.cola, cuando=cuando,
+                                   cliente_de=lambda canal: self.fail("no debe llamar a YouTube"))
+
+    def niega(self, txt, **kw):
+        antes = [open(r, "rb").read() for r in (self.csv, os.path.join(self.dir, "estado.json"), os.path.join(self.dir, "pieza.json"), self.dec)]
+        with self.assertRaises(SystemExit) as cm:
+            self.mover(**kw)
+        self.assertIn(txt, str(cm.exception.code))
+        despues = [open(r, "rb").read() for r in (self.csv, os.path.join(self.dir, "estado.json"), os.path.join(self.dir, "pieza.json"), self.dec)]
+        self.assertEqual(antes, despues)
+
+    def test_mueve_la_fila_reel_estado_pieza_y_deja_decision(self):
+        antes = registro.leer(self.csv)[0]
+        e0 = aprobar.leer_estado("cierre", self.cola)
+        self.mover()
+        f = registro.leer(self.csv)
+        self.assertEqual(len(f), 1)
+        self.assertEqual((f[0]["sale_utc"], f[0]["vence_utc"]), (self.NUEVA, registro.a_utc(registro.de_utc(self.NUEVA) + registro.GRACIA)))
+        self.assertEqual({k: v for k, v in f[0].items() if k not in ("sale_utc", "vence_utc")},
+                         {k: v for k, v in antes.items() if k not in ("sale_utc", "vence_utc")})  # hash, leyenda y firma intactos
+        e = aprobar.leer_estado("cierre", self.cola)
+        self.assertEqual(e["sale_utc"], self.NUEVA)
+        self.assertEqual({k: v for k, v in e.items() if k != "sale_utc"}, {k: v for k, v in e0.items() if k != "sale_utc"})  # hash_contenido y mesa intactos
+        self.assertEqual(json.load(open(os.path.join(self.dir, "pieza.json")))["sale_utc"], self.NUEVA)
+        d = [x for x in registro.leer_decisiones(self.dec) if x["fila_gobierno"] == registro.FILA_MOVER]
+        self.assertEqual(len(d), 1)
+        self.assertIn("solo Instagram", d[0]["decision"])
+
+    def test_la_compuerta_acepta_la_fila_movida(self):
+        self.mover()
+        p = aprobar.cargar("cierre", self.cola)
+        huella = aprobar.huellas(p, self.cola)["reel"]
+        fila = registro.leer(self.csv)[0]
+        self.assertEqual(registro.cruce_con_estado(fila, registro.leer(self.csv), self.cola), "")
+        self.assertEqual(registro.falla_fila_mesa(fila, aprobar.leer_estado("cierre", self.cola)), "")
+        ok, r = registro.verificar("cierre", "reel", huella, sale_utc=p["sale_utc"], ruta=self.csv,
+                                   cuando=registro.de_utc(self.NUEVA))
+        self.assertTrue(ok, r)
+        ok, r = registro.verificar("cierre", "reel", huella, sale_utc=p["sale_utc"], ruta=self.csv, cuando=registro.ahora())
+        self.assertTrue(ok, r)  # la compuerta no mira la hora contra la fecha vieja; antes_de_la_hora la guarda
+        self.assertIn("todavía no es la hora", registro.antes_de_la_hora(fila))
+
+    def test_seco_no_escribe(self):
+        antes = open(self.csv, "rb").read()
+        self.mover(seco=True)
+        self.assertEqual(open(self.csv, "rb").read(), antes)
+        self.assertEqual([x for x in registro.leer_decisiones(self.dec) if x["fila_gobierno"] == registro.FILA_MOVER], [])
+
+    def test_se_niega_con_el_cron_de_una_vez_armado(self):
+        open(os.path.join(self.flujos, "publicar-una-vez-cierre.yml"), "w").write("name: x\n")
+        self.niega("cron de una vez armado")
+
+    def test_se_niega_con_el_cron_armado_con_otro_nombre(self):
+        open(os.path.join(self.flujos, "publicar-una-vez-otro.yml"), "w").write("run: gh workflow run publicar.yml -f slug=cierre -f canal=naos\n")
+        self.niega("cron de una vez armado")
+
+    def test_otro_slug_en_un_cron_no_lo_arma(self):
+        open(os.path.join(self.flujos, "publicar-una-vez-otro.yml"), "w").write("run: gh workflow run publicar.yml -f slug=cierre-2\n")
+        self.mover()
+        self.assertEqual(registro.leer(self.csv)[0]["sale_utc"], self.NUEVA)
+
+    def test_se_niega_con_la_hora_pasada(self):
+        self.niega("ya pasó", cuando=registro.ahora() + dt.timedelta(days=3))
+
+    def test_se_niega_menos_de_30_min_y_ya_publicada(self):
+        self.niega("menos de 30 min", a=registro.a_utc(registro.ahora() + dt.timedelta(minutes=10)))
+        fs = registro.leer(self.csv)
+        fs[0]["publicado_utc"] = registro.a_utc(registro.ahora())
+        registro.escribir(fs)
+        self.niega("ya está publicada")
+
+    def test_se_niega_una_fila_de_n(self):
+        fs = registro.leer(self.csv)
+        fs[0]["via"] = fs[0]["aprobado_por"] = "n"
+        registro.escribir(fs)
+        self.niega("no es de la mesa")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
