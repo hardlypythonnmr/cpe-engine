@@ -1,0 +1,58 @@
+{
+ "slug": "almanac-clip-s03-t3-ig",
+ "titulo": "Sagittarius, stay still for ten minutes",
+ "clave": "2026-12-17|almanac-clip-s03-t3-ig",
+ "caption": "Sagittarius, stay still for ten minutes\n\nSagittarius, it's your season: you might feel restless. Stay still: spend ten minutes doing nothing in the sun.\n\nOur reading of Western astrology, sun or rising. A clip from this week's NAOS almanac.\n\nSend this to the person you'd do this with.\n\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#sagittarius #astrology #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16 Reel, about 8 s: a clip of the NAOS almanac Short S03-2026-12-11 with its own voice and small white captions: \"Sagittarius, it's your season: you might feel restless. Stay still: spend ten minutes doing nothing in the sun.\". The line \"Our reading of Western astrology · sun or rising\" sits under the captions. Then a short end card: a grey tabby cat with a scar and a rainbow ribbon trailing from her tail sits on a tiled roof at night under the word NAOS and, in yellow, \"Send this to the person you'd do this with.\", said by a voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "11.25 s (8.38 s clip + 2.87 s tail), 1080x1920, 24 fps, H.264 + AAC, -16.1 LUFS, TP -2.0 dBTP"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the Story almanac-story-s03-t3 (historia.mp4, approved as a Story), picture and sound unchanged except the label; plus the tail. Built by n-system rooms/workshop/enganche/cola_reel.py"
+  },
+  {
+   "que": "Label",
+   "estado": "OK",
+   "nota": "\"Our reading of Western astrology · sun or rising\" taken off the top (the Reels header covers it; ffmpeg delogo on its box) and set again at y 1104, under the captions, at 3x of the clip's own pixel letters, inside the safe zone"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "D-675 card send: the NAOS bank stinger naos-send-ritual (Hollie, voiced 15-dec-2026, 0 new credits) said and shown in the tail, written in the caption; cta.py ('cola' format) passes"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the parent Short's check.md; the clip adds no claim; the tail adds only the CTA"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices, Higgsfield stills animated in code, the tail drawn in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-17T16:30:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "fuente": {
+  "historia": "almanac-story-s03-t3",
+  "nota": "Reel version of the Story clip; the Story keeps its own slug and approval"
+ },
+ "espera": "N's yes on the shown batch (his 15-dec words plus the yes); no preparar, no mesa, nothing armed"
+}

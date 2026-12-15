@@ -1,0 +1,63 @@
+{
+ "slug": "almanac-clip-s06-t0-ig",
+ "titulo": "The Cold Moon in Cancer: a time to close things",
+ "clave": "2026-12-24|almanac-clip-s06-t0-ig",
+ "caption": "The Cold Moon in Cancer: a time to close things\n\nOur reading of Western astrology. This Cold Moon is the full moon in Cancer, when people tend to close things.\n\nOur reading of Western astrology, sun or rising. A clip from this week's NAOS almanac.\n\nFollow for next week's almanac.\n\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#coldmoon #fullmoon #cancer #astrology #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16 Reel, about 8 s: a clip of the NAOS almanac Short S06-2026-12-20 with its own voice and small white captions: \"Our reading of Western astrology. This Cold Moon is the full moon in Cancer, when people tend to close things.\". The line \"Our reading of Western astrology · sun or rising\" sits under the captions. Then a short end card: a grey tabby cat with a scar and a rainbow ribbon trailing from her tail sits on a tiled roof at night under the word NAOS and, in yellow, \"Follow for next week's almanac.\", said by a voice.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "10.72 s (8.04 s clip + 2.68 s tail), 1080x1920, 24 fps, H.264 + AAC, -15.7 LUFS, TP -1.3 dBTP"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the Story almanac-story-s06-t0 (historia.mp4, approved as a Story), picture and sound unchanged except the label; plus the tail. Built by n-system rooms/workshop/enganche/cola_reel.py"
+  },
+  {
+   "que": "Label",
+   "estado": "OK",
+   "nota": "\"Our reading of Western astrology · sun or rising\" taken off the top (the Reels header covers it; ffmpeg delogo on its box) and set again at y 1104, under the captions, at 3x of the clip's own pixel letters, inside the safe zone"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "D-675 card follow-next: the NAOS bank stinger naos-follow-almanac (Hollie, voiced 15-dec-2026, 0 new credits) said and shown in the tail, written in the caption; cta.py ('cola' format) passes"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the parent Short's check.md; the clip adds no claim; the tail adds only the CTA"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices, Higgsfield stills animated in code, the tail drawn in code; D-636 label On"
+  },
+  {
+   "que": "Dated wording",
+   "estado": "OK",
+   "nota": "dated: the Cold Moon is the full moon of 24 Dec 01:28Z; on 24 Dec 12:30Z 'this Cold Moon' still holds"
+  }
+ ],
+ "sale_utc": "2026-12-24T12:30:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "tags_youtube": [],
+ "silencioso": false,
+ "fuente": {
+  "historia": "almanac-story-s06-t0",
+  "nota": "Reel version of the Story clip; the Story keeps its own slug and approval"
+ },
+ "espera": "N's yes on the shown batch (his 15-dec words plus the yes); no preparar, no mesa, nothing armed"
+}
