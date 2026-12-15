@@ -1228,3 +1228,5 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-15T22:07:47Z,sara,,instagram,comprobar,now,fallo,"no account id in canales.json yet: read the token's scopes, its Pages and their linked Instagram account, and the id of @sarasalazar (paste it into canales.json sara instagram user_id, by PR) (exit 1)"
 2026-12-15T22:48:12Z,naos,almanac-story-s03-t3,instagram,publicar,now,ok,https://www.instagram.com/stories/naos.v3/4052996531111164854
 2026-12-15T22:50:15Z,naos,the-bag-before-you-ask,instagram,publicar,now,ok,https://www.instagram.com/reel/Dg_I8gszC8C/
+2026-12-15T23:11:15Z,naos,first-five-minutes,valvula,programar,2026-12-15T23:45:00Z,on,PUBLICAR_NAOS=on read from run 49666349542 (2026-12-15T22:44:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49666349542
+2026-12-15T23:11:15Z,naos,first-five-minutes,instagram,programar,2026-12-15T23:45:00Z,ok,
