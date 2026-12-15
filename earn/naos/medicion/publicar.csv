@@ -1149,3 +1149,79 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-15T18:24:00Z,naos,bye-then-walk,instagram,programar,2026-12-16T21:50:00Z,ok,
 2026-12-15T18:23:56Z,naos,explore-topo-h,instagram,armar,2026-12-16T18:00:00Z,alarma,no cron within 24 h of N's time: Short not uploaded (no url_short in publicados.csv): the gate refuses the Reel until it is public
 2026-12-15T18:41:02Z,naos,explore-topo-h,instagram,armar,2026-12-16T18:00:00Z,alarma,no cron within 24 h of N's time: Short not uploaded (no url_short in publicados.csv): the gate refuses the Reel until it is public
+2026-12-15T20:48:40Z,naos,volvelle-t-2026-12-21-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:48:40Z,naos,volvelle-t-2026-12-21-a,instagram,programar,now,ok,
+2026-12-15T20:48:53Z,naos,volvelle-t-2026-12-24-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:48:53Z,naos,volvelle-t-2026-12-24-a,instagram,programar,now,ok,
+2026-12-15T20:48:54Z,naos,volvelle-t-2026-12-25-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:48:54Z,naos,volvelle-t-2026-12-25-a,instagram,programar,now,ok,
+2026-12-15T20:48:56Z,naos,volvelle-t-2026-12-31-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:48:56Z,naos,volvelle-t-2026-12-31-a,instagram,programar,now,ok,
+2026-12-15T20:48:58Z,naos,volvelle-t-2027-01-01-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:48:58Z,naos,volvelle-t-2027-01-01-a,instagram,programar,now,ok,
+2026-12-15T20:49:00Z,naos,volvelle-t-2027-01-01-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:00Z,naos,volvelle-t-2027-01-01-b,instagram,programar,now,ok,
+2026-12-15T20:49:02Z,naos,volvelle-t-2027-01-02-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:02Z,naos,volvelle-t-2027-01-02-a,instagram,programar,now,ok,
+2026-12-15T20:49:03Z,naos,volvelle-t-2027-01-02-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:03Z,naos,volvelle-t-2027-01-02-b,instagram,programar,now,ok,
+2026-12-15T20:49:05Z,naos,volvelle-t-2027-01-03-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:05Z,naos,volvelle-t-2027-01-03-a,instagram,programar,now,ok,
+2026-12-15T20:49:13Z,naos,volvelle-t-2027-01-03-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:13Z,naos,volvelle-t-2027-01-03-b,instagram,programar,now,ok,
+2026-12-15T20:49:15Z,naos,volvelle-t-2027-01-04-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:15Z,naos,volvelle-t-2027-01-04-a,instagram,programar,now,ok,
+2026-12-15T20:49:17Z,naos,volvelle-t-2027-01-04-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:17Z,naos,volvelle-t-2027-01-04-b,instagram,programar,now,ok,
+2026-12-15T20:49:18Z,naos,volvelle-t-2027-01-05-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:18Z,naos,volvelle-t-2027-01-05-a,instagram,programar,now,ok,
+2026-12-15T20:49:20Z,naos,volvelle-t-2027-01-05-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:20Z,naos,volvelle-t-2027-01-05-b,instagram,programar,now,ok,
+2026-12-15T20:49:22Z,naos,volvelle-t-2027-01-06-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:22Z,naos,volvelle-t-2027-01-06-a,instagram,programar,now,ok,
+2026-12-15T20:49:24Z,naos,volvelle-t-2027-01-06-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:24Z,naos,volvelle-t-2027-01-06-b,instagram,programar,now,ok,
+2026-12-15T20:49:26Z,naos,volvelle-t-2027-01-07-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:26Z,naos,volvelle-t-2027-01-07-a,instagram,programar,now,ok,
+2026-12-15T20:49:35Z,naos,volvelle-t-2027-01-07-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:35Z,naos,volvelle-t-2027-01-07-b,instagram,programar,now,ok,
+2026-12-15T20:49:36Z,naos,volvelle-t-2027-01-08-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:36Z,naos,volvelle-t-2027-01-08-a,instagram,programar,now,ok,
+2026-12-15T20:49:38Z,naos,volvelle-t-2027-01-08-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:38Z,naos,volvelle-t-2027-01-08-b,instagram,programar,now,ok,
+2026-12-15T20:49:40Z,naos,volvelle-t-2027-01-09-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:40Z,naos,volvelle-t-2027-01-09-a,instagram,programar,now,ok,
+2026-12-15T20:49:42Z,naos,volvelle-t-2027-01-09-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:42Z,naos,volvelle-t-2027-01-09-b,instagram,programar,now,ok,
+2026-12-15T20:49:43Z,naos,volvelle-t-2027-01-10-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:43Z,naos,volvelle-t-2027-01-10-a,instagram,programar,now,ok,
+2026-12-15T20:49:45Z,naos,volvelle-t-2027-01-10-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:45Z,naos,volvelle-t-2027-01-10-b,instagram,programar,now,ok,
+2026-12-15T20:49:47Z,naos,volvelle-t-2027-01-11-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:47Z,naos,volvelle-t-2027-01-11-a,instagram,programar,now,ok,
+2026-12-15T20:49:55Z,naos,volvelle-t-2027-01-11-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:55Z,naos,volvelle-t-2027-01-11-b,instagram,programar,now,ok,
+2026-12-15T20:49:57Z,naos,volvelle-t-2027-01-12-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:57Z,naos,volvelle-t-2027-01-12-a,instagram,programar,now,ok,
+2026-12-15T20:49:59Z,naos,volvelle-t-2027-01-12-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:49:59Z,naos,volvelle-t-2027-01-12-b,instagram,programar,now,ok,
+2026-12-15T20:50:01Z,naos,volvelle-t-2027-01-13-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:01Z,naos,volvelle-t-2027-01-13-a,instagram,programar,now,ok,
+2026-12-15T20:50:02Z,naos,volvelle-t-2027-01-13-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:02Z,naos,volvelle-t-2027-01-13-b,instagram,programar,now,ok,
+2026-12-15T20:50:04Z,naos,volvelle-t-2027-01-14-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:04Z,naos,volvelle-t-2027-01-14-a,instagram,programar,now,ok,
+2026-12-15T20:50:05Z,naos,volvelle-t-2027-01-14-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:05Z,naos,volvelle-t-2027-01-14-b,instagram,programar,now,ok,
+2026-12-15T20:50:07Z,naos,volvelle-t-2027-01-15-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:07Z,naos,volvelle-t-2027-01-15-a,instagram,programar,now,ok,
+2026-12-15T20:50:13Z,naos,volvelle-t-2027-01-15-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:13Z,naos,volvelle-t-2027-01-15-b,instagram,programar,now,ok,
+2026-12-15T20:50:15Z,naos,volvelle-t-2027-01-16-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:15Z,naos,volvelle-t-2027-01-16-a,instagram,programar,now,ok,
+2026-12-15T20:50:17Z,naos,volvelle-t-2027-01-16-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:17Z,naos,volvelle-t-2027-01-16-b,instagram,programar,now,ok,
+2026-12-15T20:50:18Z,naos,volvelle-t-2027-01-17-a,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:18Z,naos,volvelle-t-2027-01-17-a,instagram,programar,now,ok,
+2026-12-15T20:50:20Z,naos,volvelle-t-2027-01-17-b,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49610713931 (2026-12-15T18:06:19Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49610713931
+2026-12-15T20:50:20Z,naos,volvelle-t-2027-01-17-b,instagram,programar,now,ok,
