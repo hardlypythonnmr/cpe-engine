@@ -1,0 +1,64 @@
+# One-off check (main, 15 Dec ~04:15Z): why the line still can't push the trailer's mp4 to Dee Dee's Pages repo after N swapped
+# DD_PAGINA_TOKEN (run of 04:02Z: "no pude empujar el mp4"). It pushes nothing. It prints only: whether the key is set, its type,
+# HTTP codes, the key's expiry header, and git's own messages with the key masked; never any part of the key.
+# Part A asks GitHub about the key. Part B repeats the line's exact steps (same checkout, add --sparse, commit, pull --rebase)
+# and ends with git push --dry-run, which needs write access and sends nothing. Disables itself.
+name: comprobar pagina deedee
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/comprobar-pagina-deedee.yml"]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: A. The key, as GitHub sees it
+        env:
+          T: ${{ secrets.DD_PAGINA_TOKEN }}
+        run: |
+          set +e
+          if [ -z "$T" ]; then echo "DD_PAGINA_TOKEN: empty or not an Actions secret of this repo"; exit 0; fi
+          case "$T" in github_pat_*) tipo="fine-grained";; ghp_*) tipo="classic";; *) tipo="other";; esac
+          echo "DD_PAGINA_TOKEN: set, type $tipo, length ${#T}"
+          h=$(mktemp)
+          c=$(curl -s -o /dev/null -D "$h" -w "%{http_code}" -H "Authorization: Bearer $T" https://api.github.com/user)
+          echo "GET /user: $c"
+          grep -i -E "^github-authentication-token-expiration|^x-oauth-scopes" "$h" | tr -d '\r'
+          c=$(curl -s -o r.json -w "%{http_code}" -H "Authorization: Bearer $T" https://api.github.com/repos/hardlypythonnmr/difficultdecisionhq)
+          echo "GET repo difficultdecisionhq: $c"
+          jq -c '{private, permissions}' r.json 2>/dev/null
+      - name: B1. The line's checkout of the Pages repo
+        uses: actions/checkout@v7
+        with:
+          repository: hardlypythonnmr/difficultdecisionhq
+          token: ${{ secrets.DD_PAGINA_TOKEN }}
+          path: sitio
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /assets/reels/atc-trailer-ig.mp4
+            /assets/historias/atc-trailer-ig/
+            /assets/carruseles/atc-trailer-ig/
+            /assets/imagenes/atc-trailer-ig/
+      - name: B2. The line's add, commit and pull, then a dry-run push
+        run: |
+          set +e
+          git config --global user.name "cpe-publicar"
+          git config --global user.email "cpe-publicar@users.noreply.github.com"
+          cd sitio
+          mkdir -p assets/reels
+          echo "probe, never pushed" > assets/reels/atc-trailer-ig.mp4
+          git add --sparse -- assets/reels/atc-trailer-ig.mp4; echo "add --sparse: $?"
+          git commit -q -m "probe (never pushed)"; echo "commit: $?"
+          git pull -q --rebase origin main 2>e1; echo "pull --rebase: $?"; head -5 e1
+          git push --dry-run -v origin HEAD:main 2>e2; echo "push --dry-run: $?"; head -8 e2
+      - name: Disable this one-off workflow
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable comprobar-pagina-deedee.yml -R "$GITHUB_REPOSITORY"
