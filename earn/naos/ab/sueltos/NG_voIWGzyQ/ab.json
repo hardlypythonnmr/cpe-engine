@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": null,
+ "videos": [
+  "NG_voIWGzyQ"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:30Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Cold Shower Challenge: Did You Hear What Cella Did?",
+   "sin_miniatura": "video sin carpeta de pieza: la portada aprobada no está en git; la rotación no lo toma"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two Neighbors, One Cold Shower, and Cella's Heated Blanket",
+   "miniatura": "b.jpg",
+   "sha256": "db8814c2d9ac093cf764db92e7a551e182af5a46a7ae3200747741cc2bfe59c7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:NG_voIWGzyQ/oar1.jpg",
+    "sha256_cuadro": "495ceb838b47c67651ac382bd0b9ff1a739b6b640d2dfcaf7754e2713552f5c5",
+    "detalle": 92.44,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would You Survive the Cold Shower Challenge? Cella Tried",
+   "miniatura": "c.jpg",
+   "sha256": "69159d2e8c90524817f63620c5faffd33357f8dba0d3998ad22cb5ee79ffd81b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Could you do it?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Could you do it?"
+    ],
+    "caja": [
+     75,
+     268,
+     918,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:NG_voIWGzyQ/oar3.jpg",
+    "sha256_cuadro": "18ecd8bd0fae8c5b76cdc836e1524b2552c352cf796aa65d611a83da69590606",
+    "detalle": 95.91,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the neighbors and the blanket",
+  "c": "dares the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 22,
+  "a_b": 14,
+  "a_c": 12
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bcbcbf56fcc4d3ef"
+}

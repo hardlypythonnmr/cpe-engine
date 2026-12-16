@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "languages-5min-lapiz-yt",
+ "videos": [
+  "qL6RiCT3wWs"
+ ],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-16T00:21:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How Long Does It Take to Learn a Language? A Polyglot's 8 Steps",
+   "miniatura": "../portada.jpg",
+   "git_oid": "91f0b445c942a32c017f9819a41494d444f85884"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Hundreds of Hours: What Learning a Language Takes, in 8 Steps",
+   "miniatura": "b.jpg",
+   "sha256": "df486a8af7d6ca86ac6eda63705d01fade3dc5f5f3c4a440d3092c8444194254",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:qL6RiCT3wWs/maxres1.jpg",
+    "sha256_cuadro": "cf26e2786818cba938da70d093d4a4f31e9c04396df52ce6da900c2e7b79ae4c",
+    "detalle": 47.72,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How Many Hours Will Your Next Language Take?",
+   "miniatura": "c.jpg",
+   "sha256": "3ddcd5599d57e47ac616e1cdbba12ffa8b4e6d454f0d8ecd2f0c3f5c235bafa6",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "How long for you?",
+   "rotulo_info": {
+    "tam_letra": 75,
+    "lineas": [
+     "How long for you?"
+    ],
+    "caja": [
+     64,
+     526,
+     687,
+     137
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:qL6RiCT3wWs/maxres3.jpg",
+    "sha256_cuadro": "eafada1621bf299ff908eea5328b74fc3eed4beaa52035df6907ecc853fa7679",
+    "detalle": 47.51
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the number of hours leads",
+  "c": "asks the viewer's own question"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 25,
+  "a_c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6f4fba47a95ea2fd"
+}

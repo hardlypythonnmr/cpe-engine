@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "deviance-g7-h",
+ "videos": [
+  "qUuN8vcGLCw"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:31Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Value of a Statistical Life: Why Small Risks Feel Terrifying Now",
+   "miniatura": "../portada.jpg",
+   "git_oid": "e0a014b4aee2fe338383103fd0271c6596a19e2c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Life's Price, Climbing Faster Than GDP: Why We Fear Small Risks",
+   "miniatura": "b.jpg",
+   "sha256": "ed909bcd529b43bec3b80a72a9a06d2ed24f2d88bb7875ecfa4960b06c98057e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:qUuN8vcGLCw/oar3.jpg",
+    "sha256_cuadro": "5447cd3719ddbbaf54a6307bade3fe4d060d707083f346d206c89e32319af9a6",
+    "detalle": 85.67,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Why Do Small Risks Scare You More Than They Used To?",
+   "miniatura": "c.jpg",
+   "sha256": "9c50dc1476c641c917efd33a945f2ac5528e07558c1d104f83de167dec75d8d0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Scared of less?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Scared of less?"
+    ],
+    "caja": [
+     75,
+     268,
+     878,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:qUuN8vcGLCw/oar1.jpg",
+    "sha256_cuadro": "2cd5bace16b3d7d94178329f1d2fce6827903ec1c1ddeab24869aa08262663fd",
+    "detalle": 82.45
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the climbing figure",
+  "c": "the viewer's own fear"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 20,
+  "a_b": 25,
+  "a_c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9a022dd6534684af"
+}

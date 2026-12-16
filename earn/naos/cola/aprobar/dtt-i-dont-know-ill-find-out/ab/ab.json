@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "dtt-i-dont-know-ill-find-out",
+ "videos": [
+  "eTTtFrHOoZE"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I don't know, I'll find out: then come back with it",
+   "miniatura": "../portada.jpg",
+   "git_oid": "7b6ebd3a1bd852581f55649cf746162fc0d0c218"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Cella Doesn't Know if the Room Is Booked, So She Checks",
+   "miniatura": "b.jpg",
+   "sha256": "14b09708df18bf9a453cc47ef7e41e0eaa14c7a476eed04396721de5fc47e4db",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:eTTtFrHOoZE/oar1.jpg",
+    "sha256_cuadro": "97f00616a3c7bcf4212361599a6e723d413cb9034e6268750463ec233b5d708d",
+    "detalle": 80.62,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When You Don't Know, Do You Say So?",
+   "miniatura": "c.jpg",
+   "sha256": "3818a2f859d63dccf58b894b0e8dd3b5b3dcaac744159c0f690b7c6f273c4f9b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Say you don't know",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Say you",
+     "don't know"
+    ],
+    "caja": [
+     75,
+     268,
+     658,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:eTTtFrHOoZE/oar2.jpg",
+    "sha256_cuadro": "e9bcd764be65519b972e52b0f84091968ad9db9b64290830c810acd49385e26a",
+    "detalle": 74.18
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the booked room and the check",
+  "c": "the viewer's own answer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 15,
+  "a_b": 12,
+  "a_c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d76c99eecbb511f0"
+}

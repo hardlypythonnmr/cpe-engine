@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "rituals-velitas-2026-12-07",
+ "videos": [
+  "u91dfqXn2r4"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:16Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Day of the Little Candles, explained: why Colombia lights candles on the night of 7 December",
+   "miniatura": "../portada.jpg",
+   "git_oid": "1cdfc92e43228e4feec5d859bc180380d689aa49"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Candles on Every Windowsill: Colombia's Night of 7 December",
+   "miniatura": "b.jpg",
+   "sha256": "ad843197af9cf4a540d07920e41f19c412f73c8a0f5e2a141a092acb0f245eec",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:u91dfqXn2r4/oar2.jpg",
+    "sha256_cuadro": "2c9f2f25d2c86f370ce063d5c879e4c25bff2dbc8eb5690b49d99eb07bc37715",
+    "detalle": 100.9,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Ever Seen a Whole Country Light Candles at Once?",
+   "miniatura": "c.jpg",
+   "sha256": "372ac6c1908d1e6de8632e25add6ed3db272d9da203594f48c738556d421eb9a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Would you light one?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Would you",
+     "light one?"
+    ],
+    "caja": [
+     75,
+     268,
+     631,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:u91dfqXn2r4/oar1.jpg",
+    "sha256_cuadro": "fb44a2791b1e7fd7aec1b7608e2ce6d9e567459120935229a7c716850627f44a",
+    "detalle": 76.11
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the candles on the sills",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 26,
+  "a_b": 32,
+  "a_c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7862e49009facc04"
+}

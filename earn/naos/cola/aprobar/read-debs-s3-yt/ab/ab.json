@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "slug": "read-debs-s3-yt",
+ "videos": [
+  "xXPY_LiSuu0"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Debs, 1918: \"one man who does absolutely nothing that is useful\"",
+   "miniatura": "../portada.jpg",
+   "git_oid": "80bfb2f4b42888c045a99e7f96fba979a6c58f62"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Eugene Debs, Sentenced to Ten Years, on Who Does the Work",
+   "miniatura": "b.jpg",
+   "sha256": "0664e3e7f29ba00474ee393a97063d8c3d7fea31779761cd31807a1000a5bc49",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:xXPY_LiSuu0/oar3.jpg",
+    "sha256_cuadro": "b6025631f9bb9775cc96fa6f1109b3ce1cd207050ed560c4c85503620888cc73",
+    "detalle": 69.66,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who Does the Useful Work Where You Are? Debs Asked in 1918",
+   "miniatura": "c.jpg",
+   "sha256": "701dd071d799fd04e9be38ff693b23f9080069c49e79bf441c33c3c681f29fb3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Who does the work?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Who does",
+     "the work?"
+    ],
+    "caja": [
+     75,
+     268,
+     606,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:xXPY_LiSuu0/oar2.jpg",
+    "sha256_cuadro": "55f78870d2cb3efb37132109220b131d41561c6d88f4695c986a352e32130187",
+    "detalle": 67.83,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the ten-year sentence",
+  "c": "a question to the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 11,
+  "a_b": 18,
+  "a_c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "27f4c97746843c15"
+}

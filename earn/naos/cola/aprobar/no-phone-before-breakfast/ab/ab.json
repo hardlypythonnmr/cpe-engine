@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "no-phone-before-breakfast",
+ "videos": [
+  "j_t1MC2BUEw"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:35Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "No Phone in the Morning: Cella Lasted Four Minutes",
+   "miniatura": "../portada.jpg",
+   "git_oid": "796c5f339af85b957e886314f57c3ddf7a5cec24"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Four Minutes: Cella's First Phone-Free Morning",
+   "miniatura": "b.jpg",
+   "sha256": "9c7a9a5d10e5fd538bedda31350e66665c538e7ef948d8b679184475f388add7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:j_t1MC2BUEw/oar1.jpg",
+    "sha256_cuadro": "021f391152c61aa2830ebcf5fd58c7861251f82a46d8ff1031438b56bd16c703",
+    "detalle": 61.12,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How Long Could You Go Without Your Phone This Morning?",
+   "miniatura": "c.jpg",
+   "sha256": "334ebb13941efbdb2e28bcfc95a64f22e26177374a76eea54494de265ae56d08",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your phone, face down",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your phone,",
+     "face down"
+    ],
+    "caja": [
+     75,
+     268,
+     700,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:j_t1MC2BUEw/oar3.jpg",
+    "sha256_cuadro": "448b79fccdfae916392a98e7796a7c50b7f157346409f83f1463347ee7a7ef28",
+    "detalle": 59.5
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the four minutes",
+  "c": "the viewer's own morning"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 37,
+  "a_b": 25,
+  "a_c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "02e912b76b36df07"
+}

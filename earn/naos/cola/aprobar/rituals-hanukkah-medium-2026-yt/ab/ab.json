@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "rituals-hanukkah-medium-2026-yt",
+ "videos": [
+  "RPRCZtbH0rY"
+ ],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-16T00:21:34Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Hanukkah, explained: the Maccabees, the oil, Hillel's candles and this year's two Fridays",
+   "miniatura": "../portada.jpg",
+   "git_oid": "81156a08a401e02887ed3c30a35076663685e97e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The Maccabees, the Oil, Hillel's Candles: Hanukkah 2026",
+   "miniatura": "b.jpg",
+   "sha256": "fa8279524614bd710696aa0bc3fba26ebd3abc7f8e709ddc818cf1bf5036a00d",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:RPRCZtbH0rY/maxres2.jpg",
+    "sha256_cuadro": "fca01db808f361e6fecc1fa73fcf8ff425e7346792c7fc34603ebd37640713b2",
+    "detalle": 51.7,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Lighting Candles This Hanukkah? Here's Where It Comes From",
+   "miniatura": "c.jpg",
+   "sha256": "4b8a5bb67f6a5ef17956d732982432ddb1a20610b4b5b6c4ac3d08f65211c473",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Your Hanukkah, explained",
+   "rotulo_info": {
+    "tam_letra": 75,
+    "lineas": [
+     "Your Hanukkah,",
+     "explained"
+    ],
+    "caja": [
+     64,
+     442,
+     605,
+     221
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:RPRCZtbH0rY/maxres3.jpg",
+    "sha256_cuadro": "56c8f89160508e00673057b1278316a94467f93c3f4d20ebee0303a012f4991d",
+    "detalle": 48.52
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the oil and the candles",
+  "c": "the viewer lighting them"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 40,
+  "a_b": 29,
+  "a_c": 35
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3b33473a8246190d"
+}

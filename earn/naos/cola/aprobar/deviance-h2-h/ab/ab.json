@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "deviance-h2-h",
+ "videos": [
+  "yuZHpY6yCwg"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Charging Bull Story: Arturo di Modica's Hand-Built Basement Studio",
+   "miniatura": "../portada.jpg",
+   "git_oid": "81198bc5c934cc2a2b2b044b4ea4ce99330fbcde"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Sculptor Built His Own Basement Studio by Hand, Illegally",
+   "miniatura": "b.jpg",
+   "sha256": "c650491708383c636bb979eb622839c5bf61feee25735faab806405394683b22",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:yuZHpY6yCwg/oar2.jpg",
+    "sha256_cuadro": "41792a8a67d06ca5cb5568f2f6d086b90c3cdb5a1222ca534270ebe4fccf817c",
+    "detalle": 106.56,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would You Dig Your Own Studio Under Manhattan?",
+   "miniatura": "c.jpg",
+   "sha256": "a407db8eebc86256f2f1299ee4db9efff33be8e3114946d868654445f9e4c967",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Would you dig?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Would you dig?"
+    ],
+    "caja": [
+     75,
+     268,
+     878,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:yuZHpY6yCwg/oar1.jpg",
+    "sha256_cuadro": "c7ace8066d4b37891a6ea830197a1708d72507306706686361e5579b7dcafba9",
+    "detalle": 76.28
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the hand-built studio",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 20,
+  "a_c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2f708fc7bab26dee"
+}

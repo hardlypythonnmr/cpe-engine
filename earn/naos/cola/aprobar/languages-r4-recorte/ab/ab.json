@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "languages-r4-recorte",
+ "videos": [
+  "8nTAO6yTrqs"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:43Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How to Learn Languages: Sofia Balderson's 8 Steps in Stickers",
+   "miniatura": "../portada.jpg",
+   "git_oid": "ee9aa4a716e8309ae2257c3cf2cd7b8b1940797f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "8 Steps to a Language in Cut-Paper Stickers on Kraft Paper",
+   "miniatura": "b.jpg",
+   "sha256": "77d28dc65d012ceab9dbad028c0d190275d12077d23292e61b199b49e975f297",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:8nTAO6yTrqs/oar3.jpg",
+    "sha256_cuadro": "8c50ae1601664d995d9a0fea235b655d518b57b8c6cca98b96940d1c3c55360a",
+    "detalle": 113.36,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which of These 8 Steps Are You On?",
+   "miniatura": "c.jpg",
+   "sha256": "5d7fd6b61267182a85e97d69d971ecd4ddf79d32f1cc8685b5671105065d19fa",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Which step are you?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Which step",
+     "are you?"
+    ],
+    "caja": [
+     75,
+     268,
+     672,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:8nTAO6yTrqs/oar2.jpg",
+    "sha256_cuadro": "3f070ea35e4dbc70c6b21fbccc793b128c2382f309150b285d3e7c2b0193c019",
+    "detalle": 110.85
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the stickers and kraft paper",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 23,
+  "a_c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7e5d6d2d882da915"
+}

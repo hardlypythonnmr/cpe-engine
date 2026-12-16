@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "expl-moon-folklore-medium",
+ "videos": [
+  "oPBAEyBRro8"
+ ],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-16T00:21:45Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Moon folklore, explained: how Britain and Ireland lived by the moon's phases",
+   "miniatura": "../portada.jpg",
+   "git_oid": "c1cebc7ab78300c18b1c14fd563e798312c35764"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "New Moon to Full: The Old Moon Beliefs of Britain and Ireland",
+   "miniatura": "b.jpg",
+   "sha256": "5ecab16a4051f2d366dc1bfc8402075bef9449f5070dc79671c4e8034926f4e5",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:oPBAEyBRro8/maxres1.jpg",
+    "sha256_cuadro": "a78b4ec8323fafa68f305ded1f1d1f83bb0ebdc3bb93e955c4282c75a6586490",
+    "detalle": 104.0,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Still Do Anything Because of the Moon?",
+   "miniatura": "c.jpg",
+   "sha256": "c7edc80e323c69705e92cc7c55705b49df3658fbef04356b0a47e541e9d222ba",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Your moon habits",
+   "rotulo_info": {
+    "tam_letra": 75,
+    "lineas": [
+     "Your moon habits"
+    ],
+    "caja": [
+     64,
+     526,
+     664,
+     137
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:oPBAEyBRro8/maxres2.jpg",
+    "sha256_cuadro": "b23f691eee4ab6fd434aabf3d2719b607a251902f7959131e09e20bf963cda7c",
+    "detalle": 88.88
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the phases, one by one",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 32,
+  "a_b": 31,
+  "a_c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "05bdbed7419717c4"
+}

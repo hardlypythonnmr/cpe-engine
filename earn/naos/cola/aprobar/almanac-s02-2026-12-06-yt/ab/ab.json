@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "almanac-s02-2026-12-06-yt",
+ "videos": [
+  "YBC_QLXkNUY"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "This week Saturn and Jupiter swap directions, and Cella is not convinced",
+   "miniatura": "../portada.jpg",
+   "git_oid": "56e3137ffbd75d9935f6a2bbcdea85f5c70e4403"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Saturn Turns Forward Thursday, Jupiter Back Saturday",
+   "miniatura": "b.jpg",
+   "sha256": "3f0adeea984877dc0b05b7c911938e9e19231e72b21ed15c3b8fc52d8f9ba712",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:YBC_QLXkNUY/oar3.jpg",
+    "sha256_cuadro": "6fb06ca44b44424fc6c35f353ab4132f2d7fdf73d38e59a875a4faadf0e1023d",
+    "detalle": 70.74,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Saturn and Jupiter Switch This Week. Will You Notice?",
+   "miniatura": "c.jpg",
+   "sha256": "ec956681d834752ce751dfb6a7eec111743c078bbb4fab331cbedbf758f311a1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Will you notice?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Will you notice?"
+    ],
+    "caja": [
+     75,
+     268,
+     905,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:YBC_QLXkNUY/oar2.jpg",
+    "sha256_cuadro": "ba3d20e6b221cf9f21e1deabaad5b769c676913cb0032a7f512fcf155dc8968f",
+    "detalle": 69.57
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the two planets and the days",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 14,
+  "a_b": 17,
+  "a_c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "242e61cad33d5e46"
+}

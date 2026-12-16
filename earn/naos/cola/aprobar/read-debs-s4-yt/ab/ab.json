@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "read-debs-s4-yt",
+ "videos": [
+  "JRKW4kvCLxA"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:17Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Debs, 1918: \"I could have been in Congress long ago\"",
+   "miniatura": "../portada.jpg",
+   "git_oid": "404f51a4a1675b0420817ada0b48e4c22857d61a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Railroad Shop at 14: Eugene Debs on His Life, to the Court in 1918",
+   "miniatura": "b.jpg",
+   "sha256": "1ab6e1f50a18afc6d86d52539b3b85223d2d0fec223b73f747bb1e759151babf",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:JRKW4kvCLxA/oar2.jpg",
+    "sha256_cuadro": "73f274c2c485843e405e09199d20d1745a3fde130cf6b6def01b83eb96c3885b",
+    "detalle": 36.92,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What Would You Tell a Court About Your Life's Work?",
+   "miniatura": "c.jpg",
+   "sha256": "27918cc0837e0c2d7c7c98a76d3ba4757b8c0139617c9a932462215dbd562048",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your life's work?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your life's work?"
+    ],
+    "caja": [
+     75,
+     268,
+     930,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:JRKW4kvCLxA/oar1.jpg",
+    "sha256_cuadro": "4136f8f5a6d7fdd081b71b9a9f18c8adfe8465cbeab35592d6dcc7ba5fd08c08",
+    "detalle": 35.4
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "age 14 and the railroad shop",
+  "c": "the viewer's own account"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 17,
+  "a_c": 14
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "12336d73797f3cf9"
+}

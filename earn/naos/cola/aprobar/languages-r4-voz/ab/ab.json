@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "languages-r4-voz",
+ "videos": [
+  "kN1U8jQG2EM"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:20Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Learn English From Zero: Sofia Balderson's Story and 8 Steps",
+   "miniatura": "../portada.jpg",
+   "git_oid": "3c5c7f4fb9b9a6167a088486815620bbb6c341c0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "From Almost Zero to Near-Native English: 8 Steps",
+   "miniatura": "b.jpg",
+   "sha256": "e7aac0a79c6d508c099d774adbfda5f1737475794d857aba26cf277f18a20011",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:kN1U8jQG2EM/oar3.jpg",
+    "sha256_cuadro": "f9ebe4e5f77e8a015bfbf827f0312111b4b673f3e1652314953ad59e2c04d636",
+    "detalle": 44.65,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Starting English From Zero? Sofia Balderson Did Too",
+   "miniatura": "c.jpg",
+   "sha256": "e9e59b62c6a432915a145d0a9525fd9b7facd95fbfe099d22bf75c8afa6eabef",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You start at zero",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "You start at zero"
+    ],
+    "caja": [
+     75,
+     268,
+     928,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:kN1U8jQG2EM/oar2.jpg",
+    "sha256_cuadro": "097d9bd40f0d783d09608c7c41336cd556ec6ab5d9f773728b214590fcf35b68",
+    "detalle": 41.02
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "from zero to near-native",
+  "c": "the viewer at zero"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 29,
+  "a_b": 20,
+  "a_c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "03ac0175ebd0d542"
+}

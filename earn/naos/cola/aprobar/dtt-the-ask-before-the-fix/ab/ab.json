@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "dtt-the-ask-before-the-fix",
+ "videos": [
+  "-NV07Bn7nf4"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:34Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Fix or an ear? Ask before you answer",
+   "miniatura": "../portada.jpg",
+   "git_oid": "21c9e514cdd4d4eb318f5717078a46e627827567"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Fix or an Ear: Cella Asks Before She Answers",
+   "miniatura": "b.jpg",
+   "sha256": "a517688d740ae25faa8136be720907506ccf1ba80df1dd37c4e5d54178bca162",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:-NV07Bn7nf4/oar1.jpg",
+    "sha256_cuadro": "a828a736ab9e87906075ac16f29a744e14fa744870648e20bdb465f28cbf1b2c",
+    "detalle": 63.31,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Before You Fix It, Ask Them This",
+   "miniatura": "c.jpg",
+   "sha256": "e9c12cd00630e9474c105306e564f9dda57e28f04f6063b9469d7bd07d9b5a96",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Ask them first",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Ask them first"
+    ],
+    "caja": [
+     75,
+     268,
+     812,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:-NV07Bn7nf4/oar2.jpg",
+    "sha256_cuadro": "2a0735e14af0abf466471cf08bfccb88567ded9f659a3f4169ceb05b32bcca23",
+    "detalle": 57.22
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the two options",
+  "c": "the viewer's next talk"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 13,
+  "a_b": 10,
+  "a_c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "198b2649caac73be"
+}

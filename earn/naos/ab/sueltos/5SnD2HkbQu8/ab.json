@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "om-mani-padme-hum-annoyed-at-you",
+ "videos": [
+  "5SnD2HkbQu8"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:43Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Om Mani Padme Hum for the Person You're Annoyed At (It Might Be You)",
+   "sin_miniatura": "video sin carpeta de pieza: la portada aprobada no está en git; la rotación no lo toma"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Cella Sways With the Bamboo: Om Mani Padme Hum",
+   "miniatura": "b.jpg",
+   "sha256": "b779a5cac92c61eea588c28f13bd16f96c99ee66465ec4c4a148630f74794b2b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:5SnD2HkbQu8/oar2.jpg",
+    "sha256_cuadro": "cf08f76f3a7cffe0f53d2b27ae398cc4745908a578166ed53db5e140a99c642a",
+    "detalle": 104.75,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Annoyed at Someone? Chant This for Them, or for You",
+   "miniatura": "c.jpg",
+   "sha256": "aa8571fd6eab67325d6df431801d85ba53a265487c9165071990aa3bced54f32",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Annoyed at someone?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Annoyed at",
+     "someone?"
+    ],
+    "caja": [
+     75,
+     268,
+     677,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:5SnD2HkbQu8/oar1.jpg",
+    "sha256_cuadro": "947a9652a942de07168476930e62f4bbec0f383fc8cb60732ae58d5c94006ad6",
+    "detalle": 103.67
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the bamboo forest",
+  "c": "the viewer's annoyance"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 21,
+  "a_b": 17,
+  "a_c": 18
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3f2127e2932ff8fd"
+}

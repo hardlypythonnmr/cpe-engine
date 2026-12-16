@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "om-mani-padme-hum-sunday-karma",
+ "videos": [
+  "F_qHGoilV9o"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Om Mani Padme Hum, Ten Rounds, Because Monday Is Coming",
+   "sin_miniatura": "la pieza no tiene portada.jpg en git"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Ten Rounds of Om Mani Padme Hum in Borrowed Robes",
+   "miniatura": "b.jpg",
+   "sha256": "1b685f34e31bbdb7d33eb3a90333e411df591c1779bc00b5200ba8b0135228d7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:F_qHGoilV9o/oar2.jpg",
+    "sha256_cuadro": "9b28760cba550f711e7a9cd26d6565b3886b066d15d4cf36c5ca28bcbf1cec24",
+    "detalle": 97.33,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Monday Coming at You? Ten Rounds First",
+   "miniatura": "c.jpg",
+   "sha256": "63444700b2e28bbcdca6bde123b38eafdf59da05141dd4e6d2d9e329872cb91f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Before your Monday",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Before your",
+     "Monday"
+    ],
+    "caja": [
+     75,
+     268,
+     687,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:F_qHGoilV9o/oar1.jpg",
+    "sha256_cuadro": "44c413a8a41ce5ac9760fdc24825cee9e53d44d67fb758c03ee18804bac23288",
+    "detalle": 95.95
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "ten rounds and the robes",
+  "c": "the viewer's Sunday night"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 10,
+  "a_b": 12,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "30d9a92bce81b53a"
+}

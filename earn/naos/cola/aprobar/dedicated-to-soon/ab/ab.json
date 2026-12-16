@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "dedicated-to-soon",
+ "videos": [
+  "yMCgCvp0Oeg"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:22Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Om Mani Padme Hum, Dedicated to “Soon”",
+   "miniatura": "../portada.jpg",
+   "git_oid": "387422188dc914ac672180930c91cbf8ddbfbb14"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Six Syllables for Every Soon That Has No Date",
+   "miniatura": "b.jpg",
+   "sha256": "a307a60650f2c1c4ab2e3a6f70548919ca91e49301f8355d701868a8a12d8bbd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:yMCgCvp0Oeg/oar3.jpg",
+    "sha256_cuadro": "a4a381c2a3fced6fbd39d6857ac9a69647b520cd99689b4965f6c0d8c87ba142",
+    "detalle": 96.57,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Someone Keeps Telling You Soon? Send Them This",
+   "miniatura": "c.jpg",
+   "sha256": "563b4db613221966e10211e1111541ac7318d8c3a800c67cc2c071e84f208f05",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You know who",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "You know who"
+    ],
+    "caja": [
+     75,
+     268,
+     832,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:yMCgCvp0Oeg/oar1.jpg",
+    "sha256_cuadro": "e87c63a89682e3d8c378be6a379da1b40e9868d1d149620d157d3eac614793eb",
+    "detalle": 93.85
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the six syllables",
+  "c": "the person the viewer has in mind"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 10,
+  "a_b": 10,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "44aceba52a02335c"
+}

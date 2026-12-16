@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "wash-it-now-c",
+ "videos": [
+  "WiYKpWpk1dg"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:44Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Washing it now",
+   "miniatura": "../portada.jpg",
+   "git_oid": "aefb58ab3a80978413f28a9217318f1fb4bb2f17"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Dried-On Food or a Clean Plate in Seconds",
+   "miniatura": "b.jpg",
+   "sha256": "b9e4b6cc8db662160e154eea886caec556dc0b83e4f2a876b08dcd90e06138f8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:WiYKpWpk1dg/oar3.jpg",
+    "sha256_cuadro": "c80f35fee11278818ec6720ce7ee50c23e9f8f938cb9f4df6c5f20d61560c205",
+    "detalle": 64.0,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Got a Plate Waiting in the Sink? Wash It Now",
+   "miniatura": "c.jpg",
+   "sha256": "200a755d792bf8e1b0845bbc645f764750fdc0d03e40e5f6f0b9f93d63113ff4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "That plate, now",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "That plate, now"
+    ],
+    "caja": [
+     75,
+     268,
+     877,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:WiYKpWpk1dg/oar2.jpg",
+    "sha256_cuadro": "00d467af10f4b3f85c281033130d3afccdc2c3a3b554936c4168e5ca2189610c",
+    "detalle": 73.13,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the seconds it takes",
+  "c": "the viewer's sink"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 11,
+  "a_b": 11,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "12e29f4c17cff0fa"
+}

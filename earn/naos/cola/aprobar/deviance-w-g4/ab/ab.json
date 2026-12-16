@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "deviance-w-g4",
+ "videos": [
+  "J6FDTPkFIL4"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:37Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Decline of Deviance, Without Words: The Erased Face",
+   "miniatura": "../portada.jpg",
+   "git_oid": "832ecdf0c19a366d6d2bc65a863f92c67c0e3e59"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Strange Face Erased One Idea at a Time",
+   "miniatura": "b.jpg",
+   "sha256": "e84f328ae155ed0bb4190cd49cc924eac6a90d320fbaf9397533502de053b455",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:J6FDTPkFIL4/oar3.jpg",
+    "sha256_cuadro": "0a2b00c57083cfb917fc2a35dfaf94ec218785cf11a101c9a523db713a40d087",
+    "detalle": 45.89,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which Part of Your Face Would You Erase First?",
+   "miniatura": "c.jpg",
+   "sha256": "d803d4ccb874270a4aefd5e226ce1cfeacb713884aa2692d5af2e26e135497b0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "What would you erase?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "What would",
+     "you erase?"
+    ],
+    "caja": [
+     75,
+     268,
+     706,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:J6FDTPkFIL4/oar2.jpg",
+    "sha256_cuadro": "0b6b5b1485217f5ee07fabde777e47590279e4d19ee8db97b7195c65e346fb51",
+    "detalle": 45.56
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the erasing",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 18,
+  "a_b": 12,
+  "a_c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "14b59f9223b518a6"
+}

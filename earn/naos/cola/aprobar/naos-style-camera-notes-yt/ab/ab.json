@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "naos-style-camera-notes-yt",
+ "videos": [
+  "VJ9-RyuLgKk"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Camera Notes Drawn Into the Scene: One Red Point",
+   "miniatura": "../portada.jpg",
+   "git_oid": "3c068bb2af536898f2ac6c85f7eb0256ac136c11"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Frame Corners and One Red Point Inside the Drawing",
+   "miniatura": "b.jpg",
+   "sha256": "095a3b7a4adc0c781fe3d06c0155f42ac336de0d4162fb91584bd9425b720a3b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:VJ9-RyuLgKk/oar1.jpg",
+    "sha256_cuadro": "adc33f307027c8e28251c9bc0af2760cce69c252156a99ce6f9590483199d9bd",
+    "detalle": 22.25,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can You Find the Red Point as the Scale Changes?",
+   "miniatura": "c.jpg",
+   "sha256": "cb88c227f55e6da77feaa2ab2dac517642e83552c715e8a510a754c925704123",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Find the red point",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Find the red point"
+    ],
+    "caja": [
+     75,
+     268,
+     988,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:VJ9-RyuLgKk/oar3.jpg",
+    "sha256_cuadro": "957e7e290d85a266b4e04fa63acd14969caf7908006eb701cdb085a53a6c1cea",
+    "detalle": 95.46,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the red point and the frame",
+  "c": "dares the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 20,
+  "a_b": 15,
+  "a_c": 15
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "de02b8c940fa27c9"
+}

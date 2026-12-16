@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "om-mani-padme-hum-chant-badly",
+ "videos": [
+  "MbmGMY2foh8"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Om Mani Padme Hum for People Who Can't Meditate: Bad Singers Welcome, Mountains Don't Judge",
+   "sin_miniatura": "video sin carpeta de pieza: la portada aprobada no está en git; la rotación no lo toma"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Cella in a Scarf at the Top of the World, Chanting Badly",
+   "miniatura": "b.jpg",
+   "sha256": "526d44f411d12bba6d38e855e7dc5596dfa35bf6f22451962e9bddc60e8504d4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:MbmGMY2foh8/oar3.jpg",
+    "sha256_cuadro": "a8abb231e241bc6707222c4805024d5a8f71757dfcf6c6ba183caf9903309bc2",
+    "detalle": 102.0,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can't Meditate? Sing Om Mani Padme Hum Badly With Her",
+   "miniatura": "c.jpg",
+   "sha256": "66d4b4a001bd23fc9e3f5d24620479dfef9e3373db4523490b7f1331ece601bd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Sing it badly",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Sing it badly"
+    ],
+    "caja": [
+     75,
+     268,
+     724,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:MbmGMY2foh8/oar2.jpg",
+    "sha256_cuadro": "01ee4850afd4ced7ca8a7733d93233d9885377600471b77cf0ffca6c9beb3d03",
+    "detalle": 102.95,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the scarf and the summit",
+  "c": "the viewer who can't meditate"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 13,
+  "a_b": 13,
+  "a_c": 14
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c8e38a6f0ce84e1d"
+}

@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "dj-p3",
+ "videos": [
+  "w7Ail4kkJs4"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:33Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why Does Everyone Want to Be the DJ? A Topographic Flight",
+   "miniatura": "../portada.jpg",
+   "git_oid": "698657719184566baa804e49574a13a8f92b55b1"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Flight Over the Map of Who Wants to Be the DJ",
+   "miniatura": "b.jpg",
+   "sha256": "5305b08df9b80d5b55cebe3cb568b9fe255bdb3ec7972e76a18f003eb6793f30",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:w7Ail4kkJs4/oar2.jpg",
+    "sha256_cuadro": "50bdf24657b9908ae8244d90dafd5478870448c5874fc9220c0148585eaf3b07",
+    "detalle": 125.1,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Want to Be the DJ? Most People Do",
+   "miniatura": "c.jpg",
+   "sha256": "bb0f1d49a3681561978318bc8642eea6a2ccfcb11da152440e52ff9838342c72",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "DJ, or dancer?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "DJ, or dancer?"
+    ],
+    "caja": [
+     75,
+     268,
+     826,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:w7Ail4kkJs4/oar1.jpg",
+    "sha256_cuadro": "705c1a8c7759843f8cc072c4866db95ca274f58f33137b16e5e7aeb8a89c6cc6",
+    "detalle": 105.84
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the topographic flight",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 28,
+  "a_b": 25,
+  "a_c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5c7300da5b5b5e24"
+}

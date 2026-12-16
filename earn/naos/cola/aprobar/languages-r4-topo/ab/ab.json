@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "languages-r4-topo",
+ "videos": [
+  "LOlgiETRaes"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How to Learn a New Language: Sofia Balderson's 8-Step Route",
+   "miniatura": "../portada.jpg",
+   "git_oid": "38a69d1b351e7af0b423c1830cbfa7f889f45043"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "8 Steps Drawn as a Route Over Contour Lines",
+   "miniatura": "b.jpg",
+   "sha256": "513d353b480e0b89d04e363f9bd58ae5b61157d57756858f2f981cf1d9d90836",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:LOlgiETRaes/oar1.jpg",
+    "sha256_cuadro": "caabdc2f22d2f39aba1c5fe6464fa349153ab7373ba66ada648a760a7c96d461",
+    "detalle": 94.95,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Planning Your Next Language? Here's the Route",
+   "miniatura": "c.jpg",
+   "sha256": "5b4c566f98d768d74c316c2da5c0813b03ce74dbf5fb17e479165f711e5bd773",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your route up",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your route up"
+    ],
+    "caja": [
+     75,
+     268,
+     777,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:LOlgiETRaes/oar2.jpg",
+    "sha256_cuadro": "b30323cdf842e2a8ee67d26ab575e259913aca0b7e8fce14db84bcfe7b412e79",
+    "detalle": 65.42
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the route and the contours",
+  "c": "the viewer's plan"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 29,
+  "a_b": 25,
+  "a_c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "656948e0d016e054"
+}

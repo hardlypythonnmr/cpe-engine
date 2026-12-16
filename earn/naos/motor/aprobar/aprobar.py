@@ -3037,6 +3037,26 @@ def motivo_no_reabrir(slug, e, retirado=False, filas=None, cita=""):
     return ""
 
 
+# N, 15-dec-2026 ~23:45Z: "Everything that posts in YouTube should have like A/B testing with at least 3 different thumbnails
+# and 3 different titles". preparar refuses a YouTube piece without its A/B set (motor/ab/ab.py). None: the rule holds for
+# the real queue only, so the older tests that build pieces in a temporary queue keep running; prueba_ab.py sets it to True.
+EXIGIR_AB = None
+
+
+def exige_ab(cola=None):
+    if EXIGIR_AB is not None:
+        return bool(EXIGIR_AB)
+    return cola is None or os.path.abspath(cola) == os.path.abspath(COLA)
+
+
+def modulo_ab():
+    ruta = os.path.join(RAIZ, "motor", "ab")
+    if ruta not in sys.path:
+        sys.path.insert(0, ruta)
+    import ab  # noqa: E402
+    return ab
+
+
 def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False, cita=""):
     """Writes estado.json in por-aprobar (version, hash_contenido, per-channel hashes) from pieza.json, with no issue and no
     network. Refuses a piece that is approved or going out, or one that still has open Fix revisions. Returns the state.
@@ -3062,6 +3082,13 @@ def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False, cita=""
     fix = [f"{a}: {c}" for a, b, c in revs if b.lower() == "fix"]
     if fix:
         sys.exit(f"NO SE PREPARA {slug}: hay revisiones en Fix:\n  " + "\n  ".join(fix) + "\nNada se escribió.")
+    ab_hash = None
+    if "short" in p["canales"] and exige_ab(cola):
+        ab = modulo_ab()
+        falla = ab.falla_para_preparar(p, dir_pieza(slug, cola))
+        if falla:
+            sys.exit(f"NO SE PREPARA {slug}: {falla}. Nada se escribió.")
+        ab_hash = ab.leer_set(os.path.join(dir_pieza(slug, cola), "ab"))["hash"]
     h = huellas(p, cola)
     if previo and previo.get("estado") == "por-aprobar" and previo.get("hash_contenido") == h["contenido"]:
         print(f"{slug} ya está por-aprobar en v{previo['version']} con esta huella ({h['contenido']}); nada cambió")
@@ -3071,6 +3098,8 @@ def preparar(slug, cola=None, seco=False, reabrir=False, retirado=False, cita=""
          "datos_utc": datos_utc_de(p, cola, h["contenido"]), "hash_contenido": h["contenido"],
          "hashes": {k: v for k, v in h.items() if k != "contenido"}, "canales": p["canales"], "fix": False,
          "aprobador": "N", "sin_cifras": bool(p["sin_cifras"]), "datos_max_h": datos_max_h(p), "preparado": "sin-issue"}
+    if ab_hash:
+        e["ab"] = ab_hash  # the A/B set N sees with the piece (motor/ab); not part of hash_contenido
     if reabrir:
         e["reabierto"] = {"utc": registro.a_utc(registro.ahora()), "de_version": previo["version"], "de_estado": previo["estado"],
                           "de_hash": previo.get("hash_contenido"), "retirado": bool(retirado)}

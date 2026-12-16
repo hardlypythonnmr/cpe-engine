@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "rituals-sabbath-medium-2026-12-11",
+ "videos": [
+  "xzYzJuvKcHw"
+ ],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-16T00:21:37Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Sabbath, explained: why it starts at sundown, the 39 kinds of work, and the night it closes Hanu",
+   "miniatura": "../portada.jpg",
+   "git_oid": "72ad4f6f82dd1cd6893a717e8fe3c212496793ba"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Sundown Friday, 39 Kinds of Work: The Sabbath That Closes Hanukkah",
+   "miniatura": "b.jpg",
+   "sha256": "36476b58e8f1d9bff795ff470e91b1bede09982bc56872d6b3c1e4f01872e51e",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:xzYzJuvKcHw/maxres1.jpg",
+    "sha256_cuadro": "bc0dba227f7b34ac4dd4835d87d8e731bf55a2699332918f5ac83eac0c711d9a",
+    "detalle": 114.23,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Keeping Sabbath This Week? Why It Starts at Sundown",
+   "miniatura": "c.jpg",
+   "sha256": "5c768ea40d448891857d6648a3aab916845f73e86b591f244ab2a9233bec3b84",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Your Friday sundown",
+   "rotulo_info": {
+    "tam_letra": 75,
+    "lineas": [
+     "Your Friday sundown"
+    ],
+    "caja": [
+     64,
+     526,
+     787,
+     137
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:xzYzJuvKcHw/maxres2.jpg",
+    "sha256_cuadro": "b523be958b34919013285ccb380cea68a31b487aba4f45fad7d27da8df69bbb4",
+    "detalle": 90.19
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "sundown and the 39 kinds of work",
+  "c": "the viewer's Friday"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 33,
+  "a_b": 15,
+  "a_c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ad7541571ca389d7"
+}

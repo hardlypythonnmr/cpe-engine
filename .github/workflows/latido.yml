@@ -46,6 +46,9 @@ jobs:
           python3 earn/naos/motor/revisar_crons.py --de-verdad --sin-quitar
       - name: Dispatch the one-off workflows that are due
         run: python3 earn/naos/motor/despachar_una_vez.py --de-verdad
+      - name: Dispatch the daily A/B rotation (ab.yml), once per Pacific day, only for a channel whose plan is active
+        continue-on-error: true
+        run: python3 earn/naos/motor/ab/ab.py latido --de-verdad
       - name: Sleep until the next :07 or :37 UTC
         run: |
           ahora=$(date -u +%s); m=$(( (ahora / 60) % 30 )); falta=$(( ((7 - m + 30) % 30) * 60 - ahora % 60 ))

@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "deviance-h2",
+ "videos": [
+  "DvIzF9Z-HZI"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Charging Bull Story: Arturo di Modica's Hand-Built Basement Studio",
+   "miniatura": "../portada.jpg",
+   "git_oid": "bfe26d06dbeba16806324ab882b16d2030f1d03a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "He Dug His Own Studio Under Manhattan: The Charging Bull Sculptor",
+   "miniatura": "b.jpg",
+   "sha256": "e85b5cd6ccc924ece3865c15c07603b9f6b93f3751219131e15b4770c1ab42e1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:DvIzF9Z-HZI/oar2.jpg",
+    "sha256_cuadro": "96ca2429635aeff6338b5fb2ef0f9f5e0aae347a0770bef40b35849c548eb9f6",
+    "detalle": 92.38,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would You Break the Rules to Build Your Studio?",
+   "miniatura": "c.jpg",
+   "sha256": "7f5b096d4648b9b495c130e9dcc08fecfe48e4c826ffa7d7c250465590c7c71f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Would you dig?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Would you dig?"
+    ],
+    "caja": [
+     75,
+     268,
+     878,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:DvIzF9Z-HZI/oar1.jpg",
+    "sha256_cuadro": "9779a95125650b5ecddc4ae01bcc350a595506acc088d6c2e5a389c211150b32",
+    "detalle": 79.18
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the hand-dug studio",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 31,
+  "a_b": 20,
+  "a_c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c2454e8ac2c831b9"
+}

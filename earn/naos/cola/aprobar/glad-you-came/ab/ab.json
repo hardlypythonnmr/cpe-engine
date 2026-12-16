@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "slug": "glad-you-came",
+ "videos": [
+  "tS8AB2-qrdE"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:30Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Glad you came, to the one running late",
+   "miniatura": "../portada.jpg",
+   "git_oid": "f68c9446c46dcaea630baf1ef340caeba4bd3064"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two Words for the Late Friend: Glad You Came",
+   "miniatura": "b.jpg",
+   "sha256": "e21bd6b87329a6cc14eafbf9d65e5266c5091a9d6a47de3259305fb53d15d413",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:tS8AB2-qrdE/oar1.jpg",
+    "sha256_cuadro": "5bab8e0d1f21ed6321c8eeb3fedcec26bba3f2ee44ff6c2ba1ddc37369f6cfca",
+    "detalle": 71.07,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Someone Says Sorry I'm Late. What Do You Answer?",
+   "miniatura": "c.jpg",
+   "sha256": "1a95e7749f839fa173af4e509b0b2dd39c7e8665c353e1ee21a440bbb90f2598",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "What do you say?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "What do",
+     "you say?"
+    ],
+    "caja": [
+     75,
+     268,
+     545,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:tS8AB2-qrdE/oar2.jpg",
+    "sha256_cuadro": "6340c368e6e26e7874ccaf662178f2df58f63f831d59260cfdb7134932f8f221",
+    "detalle": 72.1,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the two words",
+  "c": "the viewer's own reply"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 12,
+  "a_b": 13,
+  "a_c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0319c52b802828af"
+}

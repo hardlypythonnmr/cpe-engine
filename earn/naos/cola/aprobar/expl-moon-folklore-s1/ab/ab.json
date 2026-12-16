@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "expl-moon-folklore-s1",
+ "videos": [
+  "zOJRD_tymVQ"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Before calendars, the moon was the clock: a month of old moon habits",
+   "miniatura": "../portada.jpg",
+   "git_oid": "f570e2add940c04f09a8146d5cc4e0aaef07b825"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Month of Old Moon Habits, From Before Calendars",
+   "miniatura": "b.jpg",
+   "sha256": "2e0b8acce2de19fe3fef4b99654215dd553bbc09e37a4fc48107a2f4dc962016",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:zOJRD_tymVQ/oar2.jpg",
+    "sha256_cuadro": "6b128c6ceba4bdecffc5ab273a5d6308ced1a0a7a1da1dea97bb335ff7a65e4b",
+    "detalle": 93.9,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Still Do Anything by the Moon?",
+   "miniatura": "c.jpg",
+   "sha256": "5bec8b4e3a7d392fca05379ef8835666eaaf10f7769ccda5d5037868a4168769",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your moon habit",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your moon habit"
+    ],
+    "caja": [
+     75,
+     268,
+     927,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:zOJRD_tymVQ/oar3.jpg",
+    "sha256_cuadro": "e7404ec82a71d5bbda0fc10c0d6ad8368e44e80ac04bfc5c72750dadb9e1b7cb",
+    "detalle": 80.82
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "a month of habits",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 27,
+  "a_b": 27,
+  "a_c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f488a2d6311b1aeb"
+}

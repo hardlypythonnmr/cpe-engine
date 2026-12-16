@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "no-words-paused-until-they-are-back",
+ "videos": [
+  "O5_dsbRTfmI"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Paused until they are back",
+   "miniatura": "../portada.jpg",
+   "git_oid": "60d52a1dcc187b4f3abbdaeb207de59475d7ada5"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Cella Hits Pause When They Leave the Room",
+   "miniatura": "b.jpg",
+   "sha256": "714b69e1a78eb364def65f35d7a855e5b45bd0e554312edecce8d2cc0aff629a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:O5_dsbRTfmI/oar1.jpg",
+    "sha256_cuadro": "241d2126a97567632db0016faaba9205d0a64016b3eba5635a0a4f67441934de",
+    "detalle": 63.78,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Wait for Them Before You Press Play?",
+   "miniatura": "c.jpg",
+   "sha256": "13fffbc03f8c53ecf1c1ff5e37ae50b6c6caf79e5a0fd384ec02a804f0a7d523",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Wait for them",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Wait for them"
+    ],
+    "caja": [
+     75,
+     268,
+     786,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:O5_dsbRTfmI/oar3.jpg",
+    "sha256_cuadro": "5b6c0f40a94755263b4db11d1dbdb5ff598407c2ea2eafd003397bfb18a97586",
+    "detalle": 63.96,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the pause button",
+  "c": "the viewer's own habit"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 16,
+  "a_b": 13,
+  "a_c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "08d264eb2447100c"
+}

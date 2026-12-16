@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "om-mani-padme-hum-16-seconds",
+ "videos": [
+  "DoISAYZMIYo"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Om Mani Padme Hum x5: Cleanse Your Karma (or Just Lower Your Cortisol)",
+   "miniatura": "../portada.jpg",
+   "git_oid": "fa3bac7d0e4481a9649223508f00143ebb301238"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Five Times Through Om Mani Padme Hum, in Sixteen Seconds",
+   "miniatura": "b.jpg",
+   "sha256": "4f5d3c283159a2c6ce8f7196791eeb41fa2456dbc37bd1dfa12f57372a973b41",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:DoISAYZMIYo/oar1.jpg",
+    "sha256_cuadro": "614184c149d4996d4652049089ba19b341d0c508450b307d2614579131a0f908",
+    "detalle": 32.2,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Got Sixteen Seconds? Chant Om Mani Padme Hum Five Times",
+   "miniatura": "c.jpg",
+   "sha256": "2be4854c958a6fd9696c2dfc20bde2ebe08db33b6a373e29d1144c6564dcc451",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your sixteen seconds",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your sixteen",
+     "seconds"
+    ],
+    "caja": [
+     75,
+     268,
+     726,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:DoISAYZMIYo/oar2.jpg",
+    "sha256_cuadro": "aa5de72f3bcb9c9dbc5810735e6d256f9526f2d8428f483bb786f3a1cbcb3f9f",
+    "detalle": 30.88
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "five rounds, sixteen seconds",
+  "c": "the viewer's spare moment"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 12,
+  "a_c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "eb5face6fda2ba76"
+}

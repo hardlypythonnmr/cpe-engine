@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "expl-microseasons-s1",
+ "videos": [
+  "uOLiyoz86Po"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:29Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "What if your year had 72 seasons? Japan's old almanac",
+   "miniatura": "../portada.jpg",
+   "git_oid": "e0f5c297bc0eb20c46444a2819ec61b0af3c67a6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "72 Seasons in One Year: Japan's Old Almanac",
+   "miniatura": "b.jpg",
+   "sha256": "e82e4dc9f117f36146ac3c2b2a44edce0ca866eba259925deceda25a26039de9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:uOLiyoz86Po/oar3.jpg",
+    "sha256_cuadro": "3cf21c401efaf001551d3d53e55ab227b7511370bc6cb9df50e93f3e70cb421f",
+    "detalle": 143.43,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What Would Your Week Look Like in 72 Seasons?",
+   "miniatura": "c.jpg",
+   "sha256": "be67f45b58afbb771e3caedae951eefd58809138cc36b750649cec2ab182418e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your 72 seasons",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your 72 seasons"
+    ],
+    "caja": [
+     75,
+     268,
+     928,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:uOLiyoz86Po/oar2.jpg",
+    "sha256_cuadro": "f55f4cde44c18a3507b71c50429da838eb78ae6a3778ef83e45517572bc42b8a",
+    "detalle": 118.13,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the number 72",
+  "c": "the viewer's own week"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 34,
+  "a_b": 37,
+  "a_c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f73e0eae477875c7"
+}

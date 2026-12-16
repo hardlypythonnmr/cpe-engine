@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "snooze-number-four",
+ "videos": [
+  "PXMUq6SGzyU"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How to Stop Hitting Snooze (Cella, Snooze Number Four)",
+   "miniatura": "../portada.jpg",
+   "git_oid": "67e802381bd389783fe6903d3500bae5fb46a116"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Snooze Number Four, Then One Alarm: Cella Gets Up",
+   "miniatura": "b.jpg",
+   "sha256": "a047c9b83622217cd65899e8ba3a14200a13533dc2daf4f5f64e8277d12aaa82",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:PXMUq6SGzyU/oar3.jpg",
+    "sha256_cuadro": "c6a025487dbdde5a0aad7577364e107034f884bed3fa32f12ddf3aedc97dcafc",
+    "detalle": 83.03,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Hit Snooze Four Times Today? Cella Did Too",
+   "miniatura": "c.jpg",
+   "sha256": "b7b1f1ee516f85abfa1a2e1dbb70a29a0f2156345e409923c6e94a282eb10d99",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your fourth snooze",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your fourth",
+     "snooze"
+    ],
+    "caja": [
+     75,
+     268,
+     669,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:PXMUq6SGzyU/oar2.jpg",
+    "sha256_cuadro": "b256b246bb93fe497132a83d0430d6f445ba4a0b3b4a123283bf5f302cf9833f",
+    "detalle": 46.53
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the count of snoozes",
+  "c": "the viewer's morning"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 35,
+  "a_b": 35,
+  "a_c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3215a951b28e3bfc"
+}

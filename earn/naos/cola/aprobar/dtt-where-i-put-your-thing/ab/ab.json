@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "dtt-where-i-put-your-thing",
+ "videos": [
+  "g3ZEoP5cf3M"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:42Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Moved her book? Say exactly where you put it",
+   "miniatura": "../portada.jpg",
+   "git_oid": "8d86d804be8c5585dba86cde8e488e916aba52ca"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Shelf Two, Left Side: A Note Where the Book Went",
+   "miniatura": "b.jpg",
+   "sha256": "f951ea5689ca315bb2e859da4b26915c1f5b7df1781e69376269bbe35f68033b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:g3ZEoP5cf3M/oar3.jpg",
+    "sha256_cuadro": "122348c202ea173d7c5bee3679d25dd5c0f90d31c14983416e383f361bb29dce",
+    "detalle": 65.14,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Moved Someone's Thing? Tell Them Exactly Where",
+   "miniatura": "c.jpg",
+   "sha256": "88524001cbc4b47b3f2da93471a252c880f3bbe8a2b9f9212104d34725caeb31",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Say where you put it",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Say where",
+     "you put it"
+    ],
+    "caja": [
+     75,
+     268,
+     630,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:g3ZEoP5cf3M/oar1.jpg",
+    "sha256_cuadro": "dd5e4c0a05389b7551266941fb620317071517690ee14308181cd5d299b80c30",
+    "detalle": 60.57
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the note and the shelf",
+  "c": "the viewer's habit"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 14,
+  "a_b": 10,
+  "a_c": 12
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a46ae3da7f816969"
+}

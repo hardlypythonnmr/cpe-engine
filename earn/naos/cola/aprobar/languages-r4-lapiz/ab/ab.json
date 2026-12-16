@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "languages-r4-lapiz",
+ "videos": [
+  "s-763qfslN0"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:22Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Language Learning Steps: Sofia Balderson's 8, Shortcuts Rubbed Out",
+   "miniatura": "../portada.jpg",
+   "git_oid": "643d610d689ea49097827dd16f504b9dceafa65e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "8 Steps in Pencil, Every Shortcut Rubbed Out",
+   "miniatura": "b.jpg",
+   "sha256": "c339ab53df2170e7bf5ccd109c28208bac53e7e4c81ce37a7fdab7546204cf5a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:s-763qfslN0/oar2.jpg",
+    "sha256_cuadro": "77fe03af7be489849ca30315ad450134f720ea10d683d73af1b13b8c46f43043",
+    "detalle": 57.36,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Looking for a Language Shortcut? Here's Where They Went",
+   "miniatura": "c.jpg",
+   "sha256": "bf77dac775b442df82d99f1cb4b682c625a58e4e9a435da21121ea630d1fc559",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your shortcut, erased",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your shortcut,",
+     "erased"
+    ],
+    "caja": [
+     75,
+     268,
+     815,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:s-763qfslN0/oar3.jpg",
+    "sha256_cuadro": "29754e8b70a623d169dcf2c6342c173ae87902ded20506609e898fbc4467c0b3",
+    "detalle": 56.48
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the pencil and the eraser",
+  "c": "the viewer's hope for a shortcut"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 22,
+  "a_b": 15,
+  "a_c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6c0ed847c6bce36c"
+}

@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "deviance-g2",
+ "videos": [
+  "pS7MG4HoW-Y"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:39Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why Is Everyone the Same Now? Adam Mastroianni's 3 Claims",
+   "miniatura": "../portada.jpg",
+   "git_oid": "b316e9b4ed7d682fbba453b933f790a1821ddd63"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Recession of Mischief, an Epidemic of the Mundane: 3 Claims",
+   "miniatura": "b.jpg",
+   "sha256": "055ce25c42b4612083344a14f349ecc7ca65eda1c762175855e32638ba759474",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:pS7MG4HoW-Y/oar2.jpg",
+    "sha256_cuadro": "05dcacd38975a85eda6d039a0442765198c65135187b2e5f6c86b07ac7e7a1be",
+    "detalle": 95.42,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Does Everyone Around You Seem the Same Lately?",
+   "miniatura": "c.jpg",
+   "sha256": "b535563aa53f059140c23014f8080d72e180767c7f39b3afeed9f14225aac997",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "All the same?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "All the same?"
+    ],
+    "caja": [
+     75,
+     268,
+     784,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:pS7MG4HoW-Y/oar3.jpg",
+    "sha256_cuadro": "3159fb2d40c3217c7048c2e5c4646d68a1087e68b4da4471fe735e006941580b",
+    "detalle": 78.6
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the three claims",
+  "c": "the viewer's people"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 39,
+  "a_b": 37,
+  "a_c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c36a07e1c6834a22"
+}

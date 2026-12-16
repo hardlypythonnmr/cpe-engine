@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "escrita_utc": "2026-12-16T01:30:00Z",
+ "fuente": "N, 15-dec-2026 ~23:45Z: \"Everything that posts in YouTube should have like A/B testing with at least 3 different thumbnails and 3 different titles. If not, set it up in everything that's on YouTube for every channel right now.\"",
+ "nota": "Pre-registered before any swap. ab.py refuses to rotate when the plan's regla_hash is not the hash of this file, so the rule cannot change under a running test: a new rule is a new version and a new plan.",
+ "unidad": "one video; arms a (control: the approved title and portada), b (hypothesis concreto), c (hypothesis tu); each arm is a title and a thumbnail together",
+ "hipotesis": {
+  "concreto": "the title leads with the concrete thing the viewer sees (object, number, action) and the thumbnail is the piece's own frame, full bleed, no text: showing the thing beats the designed cover",
+  "tu": "the title names the viewer's own moment (you, or a question) and the thumbnail carries a 2 to 5 word label: direct address with a readable label beats the designed cover"
+ },
+ "metrica": "impressions click-through rate of the arm: sum of clicks over sum of thumbnail impressions on the arm's whole days, clicks = impressions x ctr per video and day, from the YouTube Reporting API report channel_reach_basic_a1 (dimensions date, channel_id, video_id; days are Pacific days)",
+ "guardia_largos": "a long's winner also needs its averageViewDuration (YouTube Analytics, by day) at 0.9 or more of arm a's; else no winner",
+ "periodo_dias_pacifico": 2,
+ "orden_ciclos": [["a", "b", "c"], ["b", "c", "a"], ["c", "a", "b"]],
+ "ciclos_min": 3,
+ "ciclos_max": 6,
+ "impresiones_min_por_brazo": 1000,
+ "alfa": 0.05,
+ "comparaciones": "the arm with the highest pooled CTR against each of the other two: one-sided two-proportion z test, Bonferroni (alpha/2 each)",
+ "ciclos_ganados_min": 2,
+ "decision": "read after the last day of cycle 3; if every arm has the minimum impressions, decide; else read again after each further cycle up to cycle 6. Winner = passes both z tests, wins at least 2 cycles on CTR, and (longs) passes the guard. No winner at cycle 6, or too few impressions: arm a. The video then keeps that arm and leaves the rotation.",
+ "sin_ganador": "arm a stays (as in Test & compare, where an inconclusive test keeps the first option)",
+ "dia_mixto": "a Pacific day counts for an arm only if that arm's title and thumbnail were both live from before 01:00 PT to the end of the day; any other day is left out",
+ "serie": "each hypothesis is also read across videos (b against a, c against a): Cochran-Mantel-Haenszel test stratified by video, two-sided alpha 0.05, every Monday; it informs N and changes no video",
+ "cuota": {"tope_dia_por_canal": 2000, "reserva_para_subidas": 6000, "costo_cambio": 101, "nota": "thumbnails.set 50 + videos.update 50 + 1 read; the rotation runs at the start of the Pacific day, stops at its cap, and never spends when the day would be left with less than the reserve"},
+ "max_videos_a_la_vez": 38,
+ "elegibles": "public, not made for kids, with a valid set and arm a's thumbnail in git, not in a Test & compare of N, ordered by thumbnail impressions of the last 7 read days",
+ "nativo": "if YouTube refuses a change because of Test & compare (videos.update UPDATE_TITLE_NOT_ALLOWED_DURING_TEST_AND_COMPARE, or thumbnails.set 403 for an active A/B experiment), the video leaves the rotation for good and is marked nativo in the tracker",
+ "fuera_de_la_linea": "if the live title is not the one the rotation left, the video is paused and reported; a change made by N is never overwritten"
+}

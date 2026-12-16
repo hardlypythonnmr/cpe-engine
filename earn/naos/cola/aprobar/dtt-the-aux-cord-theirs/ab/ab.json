@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "dtt-the-aux-cord-theirs",
+ "videos": [
+  "upbZdNG8rY4"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Driving? Hand the aux cord to the passenger",
+   "miniatura": "../portada.jpg",
+   "git_oid": "ff9c2e1fbfa5d92ff4216a95bc1fcf0b320bd1d3"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The Aux Cord Goes to the Passenger Seat",
+   "miniatura": "b.jpg",
+   "sha256": "f81960b82140af00d682e7cf79b4f9145a6fbe66d5b0342731ec46bbd265839e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:upbZdNG8rY4/oar1.jpg",
+    "sha256_cuadro": "77cec496e8e14310656948f526dd6f97ef5b3a4a88ea417ae305ba05e800a7f7",
+    "detalle": 76.86,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Driving Tonight? Let Your Passenger Pick the Song",
+   "miniatura": "c.jpg",
+   "sha256": "96c1bb9737f3f30fc3f9ee00c9eeacc7bbef621c829c77cfe6ffff1ef104b961",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your passenger picks",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your passenger",
+     "picks"
+    ],
+    "caja": [
+     75,
+     268,
+     891,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:upbZdNG8rY4/oar3.jpg",
+    "sha256_cuadro": "6adf976319792d18a559fa794dd79b2fc48e4e9561069fa4d87407f03116d693",
+    "detalle": 75.28
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the aux cord changing hands",
+  "c": "the viewer at the wheel"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 14,
+  "a_b": 13,
+  "a_c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "20722fc0ef866cf8"
+}

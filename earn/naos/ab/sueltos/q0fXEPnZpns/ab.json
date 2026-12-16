@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "maha-mantra-fast-third-coffee",
+ "videos": [
+  "q0fXEPnZpns"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:42Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Maha Mantra at Full Speed: Faster Than Your Third Coffee",
+   "sin_miniatura": "video sin carpeta de pieza: la portada aprobada no está en git; la rotación no lo toma"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Hare Krishna at Full Speed in a Temple Courtyard",
+   "miniatura": "b.jpg",
+   "sha256": "e2f74718f7780b36d62d730d97472a822bf7d0f1145b676a879bc03c5744f9f5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:q0fXEPnZpns/oar3.jpg",
+    "sha256_cuadro": "76d5fbd9f42a27218444b985a7f33e05e7e7eb87fd0cba634f262b14a9c479c9",
+    "detalle": 101.66,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Need More Than Coffee? Try the Maha Mantra Fast",
+   "miniatura": "c.jpg",
+   "sha256": "dce571923f4760fa39a3e5bddf980500dbb67a58328c0b9c7d8550232a08a3ba",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Faster than coffee",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Faster",
+     "than coffee"
+    ],
+    "caja": [
+     75,
+     268,
+     674,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:q0fXEPnZpns/oar1.jpg",
+    "sha256_cuadro": "9e9b81f3f7c1d4491d6d15ed5b92472218cdd66d0736ae12fc595b0425cf90ac",
+    "detalle": 100.15
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the courtyard and the bounce",
+  "c": "the viewer's third coffee"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 16,
+  "a_b": 14,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b5fdbda3e22926ff"
+}

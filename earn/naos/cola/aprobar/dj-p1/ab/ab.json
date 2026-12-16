@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "dj-p1",
+ "videos": [
+  "rRzhG-bM8mU"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "\"Everyone Wants to Be a DJ, No One Wants to Dance\"",
+   "miniatura": "../portada.jpg",
+   "git_oid": "7817cea2be6e8a7029f94caac72722b5586e8d2b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Everyone a DJ, Nobody Dancing: Dani Offline's Essay",
+   "miniatura": "b.jpg",
+   "sha256": "61193c7a4700e3e74daff48ab611dc90a0642808d3451b3e6efe0d0ce62a1f65",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:rRzhG-bM8mU/oar1.jpg",
+    "sha256_cuadro": "c0d1045aa7b74f344ea6c904a48accfa43aace2c6dd327ad870c4d03f50520b2",
+    "detalle": 95.54,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Are You the DJ or the One Dancing?",
+   "miniatura": "c.jpg",
+   "sha256": "8fdcb0145946ae359475f0dafe2ce14935ec64ec77894e144a513590c0173e46",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "DJ or dancer?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "DJ or dancer?"
+    ],
+    "caja": [
+     75,
+     268,
+     806,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:rRzhG-bM8mU/oar2.jpg",
+    "sha256_cuadro": "21f7c773bc21be996ea7c6413595c49e8a26b14c901624cc13d62ecf2abe03e7",
+    "detalle": 90.18
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the empty dance floor",
+  "c": "asks the viewer which"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 26,
+  "a_b": 31,
+  "a_c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c0f1a691915b3a61"
+}

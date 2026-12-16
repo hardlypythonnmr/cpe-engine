@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "slug": "door-eight-oh-five",
+ "videos": [
+  "hnHqcKEFANw"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:33Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Say good morning before you open the laptop",
+   "miniatura": "../portada.jpg",
+   "git_oid": "156f9a2bd82f8ad139e04aa05b5b9c239fd98bf8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "8:05, Laptop Shut: Good Morning Comes First",
+   "miniatura": "b.jpg",
+   "sha256": "303e93c9d8a234c93af05b02c90b6ddba91383f928f37b22339199a4b8afde63",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:hnHqcKEFANw/oar2.jpg",
+    "sha256_cuadro": "98d4297fb18287c367f579a7a670cbbbf4ba374eccca9afca612f997f6896c75",
+    "detalle": 64.93,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Say Good Morning Before You Check Your Screen?",
+   "miniatura": "c.jpg",
+   "sha256": "2873829054d77be6338a9136d7172b0bd7c4920753215162e01d53802b08f81d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Before your screen",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Before your",
+     "screen"
+    ],
+    "caja": [
+     75,
+     268,
+     687,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:hnHqcKEFANw/oar1.jpg",
+    "sha256_cuadro": "e215f8c0b73ca66b5edb58a8f78258a810047f55fdf6df51e4e5255f6bc429c3",
+    "detalle": 67.71,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the time and the shut laptop",
+  "c": "the viewer's morning"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 16,
+  "a_b": 16,
+  "a_c": 14
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d2f46b2e285ac0c1"
+}

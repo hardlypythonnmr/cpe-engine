@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "rituals-sabbath-2026-12-11-yt",
+ "videos": [
+  "ZHCAHDbaYPA"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Sabbath begins at sundown tonight, the eighth night of Hanukkah: explained",
+   "miniatura": "../portada.jpg",
+   "git_oid": "988e23c7ce3ce75145aa8e1dadb287dfcfdbf0b9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three Stars on Saturday Night: When This Sabbath Ends",
+   "miniatura": "b.jpg",
+   "sha256": "7ebbfcb36c1f5897411414db388d83e5719725c717d8ee468a9c69c533722a69",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:ZHCAHDbaYPA/oar1.jpg",
+    "sha256_cuadro": "0333cf045d46637bc9c9a00b4483d5e39201530d572a5e01bd15ac2d0e9450ca",
+    "detalle": 69.66,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Keeping Sabbath Tonight? It Falls on Hanukkah's Last Night",
+   "miniatura": "c.jpg",
+   "sha256": "f3ee834938c7818ea08f219bd328c54858faacb2df8a1951156b46d978253af4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your Friday night",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your Friday night"
+    ],
+    "caja": [
+     75,
+     268,
+     957,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:ZHCAHDbaYPA/oar3.jpg",
+    "sha256_cuadro": "9a66ee0c9396b65c0b126afa17ac3cc9fbeae3522469ca99bf669fe90f764e93",
+    "detalle": 50.04
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the three stars that end it",
+  "c": "the viewer's Friday"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 35,
+  "a_b": 18,
+  "a_c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "63d58f6c13fe57c9"
+}

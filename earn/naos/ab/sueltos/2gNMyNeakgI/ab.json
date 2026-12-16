@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "cella-contesta-are-you-ai",
+ "videos": [
+  "2gNMyNeakgI"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:26Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Are you an AI? Cella answers",
+   "sin_miniatura": "video sin carpeta de pieza: la portada aprobada no está en git; la rotación no lo toma"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Cella, an AI Made With Code and Claude, Answers One Question",
+   "miniatura": "b.jpg",
+   "sha256": "e27bbf0b0ca0426e1af4447433ebc5a65c81eabf56fb6ce1f46f6a35abf63ddf",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:2gNMyNeakgI/oar2.jpg",
+    "sha256_cuadro": "36ba51401cffd286d5780300629e881e00e74d3ff3a170550d84bb41fd3a104a",
+    "detalle": 73.04,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "You Asked Whether Cella Is an AI. Here's Her Answer",
+   "miniatura": "c.jpg",
+   "sha256": "01cb36ff6c7a834a8bcef178c831c07711759a54c589a82f1a50590c2ad62a6b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You asked her",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "You asked her"
+    ],
+    "caja": [
+     75,
+     268,
+     807,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:2gNMyNeakgI/oar1.jpg",
+    "sha256_cuadro": "fb68f0edce25298fc90d051a4f03faee38fab518e0a99c4a9a1fe435b2dfa792",
+    "detalle": 64.13,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "what Cella is made of",
+  "c": "the viewer's question"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 26,
+  "a_b": 11,
+  "a_c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ff7f019d5a5b6d18"
+}

@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "naos-style-loop-construction-yt",
+ "videos": [
+  "GZQ4JUWpgqw"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Construction Lines Drawn in 3D: A Nine-Second Loop",
+   "miniatura": "../portada.jpg",
+   "git_oid": "93fe30e33b6acba7d3cba01ab5abc38b515dca05"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Volumes, Axes and Hatching: A Table Built Like a Draughtsman",
+   "miniatura": "b.jpg",
+   "sha256": "b0357c760b53315c964a5870af2d1c548dc496a0aa6dd467a551b9d5cc567a0f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:GZQ4JUWpgqw/oar2.jpg",
+    "sha256_cuadro": "6b829e6f89efbe008363ebc837de976fb1401234ad5890102bc0fcd5cbac7910",
+    "detalle": 13.44,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Ever Wondered How a Draughtsman Builds a Scene?",
+   "miniatura": "c.jpg",
+   "sha256": "d1dde457e8feab6a9e973a83bb8f55838054cb044abec0917d848000259ac4fd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Build it with me",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Build it with me"
+    ],
+    "caja": [
+     75,
+     268,
+     875,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:GZQ4JUWpgqw/oar1.jpg",
+    "sha256_cuadro": "9c53e1448fc980051896c83710d34343104bcf3cb1c55ed4c1938568d002dfd6",
+    "detalle": 4.83
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the construction lines",
+  "c": "the viewer's curiosity"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 18,
+  "a_c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "692479445b07ccd9"
+}

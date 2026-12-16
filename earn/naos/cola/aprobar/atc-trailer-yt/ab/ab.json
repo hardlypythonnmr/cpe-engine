@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "atc-trailer-yt",
+ "videos": [
+  "WL8WJMPSWNk"
+ ],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:45Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Pilot v Allocator: Season 1 of the Agentic Trading Competition",
+   "miniatura": "../portada.jpg",
+   "git_oid": "2b9679beb795eede0f3e14c9225cf993edf75979"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two AI Desks, Three Engines, $1,000 Each: Season 1 Trailer",
+   "miniatura": "b.jpg",
+   "sha256": "420ae5fc93fd03f459b3218be50155141225775c6626e765619c7971de5ee04d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:WL8WJMPSWNk/oar2.jpg",
+    "sha256_cuadro": "13ea94e0932777da339900c8fdc45754183837e9a5949f669e3ba028360bf768",
+    "detalle": 166.36,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which AI Desk Would You Back for 30 Days?",
+   "miniatura": "c.jpg",
+   "sha256": "2f4024814c879bf8c2f5b5cf105bfed1cf494e92bab76038f0f52ba46acf4d31",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Which desk, you?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Which desk, you?"
+    ],
+    "caja": [
+     75,
+     268,
+     992,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:WL8WJMPSWNk/oar3.jpg",
+    "sha256_cuadro": "ce861a96bb50da133dc303a2552f1d6795f45b3085903e11ea86c5a8bbf2d66f",
+    "detalle": 151.84
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the desks, engines and dollars",
+  "c": "asks the viewer to pick"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 10,
+  "a_b": 15,
+  "a_c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1f4c8ca9e695a4e9"
+}

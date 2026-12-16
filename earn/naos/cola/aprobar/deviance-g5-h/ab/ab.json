@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "deviance-g5-h",
+ "videos": [
+  "DzGilwufSEY"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:26Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Moving to a New City Alone? \"Becoming a Stranger Makes You Even Stranger\"",
+   "miniatura": "../portada.jpg",
+   "git_oid": "1cd023c88c1d9f940fcb0745382ac8871157dead"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A New City Full of Strangers: Mastroianni on Getting Stranger",
+   "miniatura": "b.jpg",
+   "sha256": "86601ccf7825bf0466dd8d4fc04bd7cb08762c70c08a0bf578827ee80dcc7e50",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:DzGilwufSEY/oar3.jpg",
+    "sha256_cuadro": "0e57558b5d7b33b05b3db57cdca43e05545a334644eaa7dadfef6ebd6d5d7ce7",
+    "detalle": 82.36,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Moved Somewhere Alone Lately? This Is What It Does to You",
+   "miniatura": "c.jpg",
+   "sha256": "d78314c2b54c7e0bec710665f81ef98223bd2272862ca614370dd37a9b5298b8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You, in a new city",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "You, in a new city"
+    ],
+    "caja": [
+     75,
+     268,
+     968,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:DzGilwufSEY/oar2.jpg",
+    "sha256_cuadro": "cecd9486580afd1f1a1e74b5461abf4202b890599aa1345d25f02a34910a9482",
+    "detalle": 68.3
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the new city",
+  "c": "the viewer who moved"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 28,
+  "a_b": 38,
+  "a_c": 36
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2c9beb6132333a02"
+}

@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "door-one-pebble",
+ "videos": [
+  "vZaMZO-eJ4U"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "One pebble at a time: the water rises",
+   "miniatura": "../portada.jpg",
+   "git_oid": "474b6d50ed2e75dfe65f3e5dfea75de8af8f26ba"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Jar, a Little Water, One Pebble at a Time",
+   "miniatura": "b.jpg",
+   "sha256": "a85f67986ed61b79b942a399b9f0e78ec5baff82bf72d584230bbf45de95680b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:vZaMZO-eJ4U/oar2.jpg",
+    "sha256_cuadro": "eb5033b4229c6706f8434563a2d0a75905c006e6cb8ae21dfdbd03602db52686",
+    "detalle": 57.53,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What's the Next Pebble You Could Drop?",
+   "miniatura": "c.jpg",
+   "sha256": "aa557fa50cba7dee0830d9204a68ddc133cdf776d69d35b05179f17702e653b4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your next pebble",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your next pebble"
+    ],
+    "caja": [
+     75,
+     268,
+     952,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:vZaMZO-eJ4U/oar1.jpg",
+    "sha256_cuadro": "53774c98e9afdc16330661666e4c7a9e4194e270100ab79fd8a4e5c4b3caf858",
+    "detalle": 56.48,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the jar and the pebble",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 27,
+  "a_b": 23,
+  "a_c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "375277a52af0e603"
+}

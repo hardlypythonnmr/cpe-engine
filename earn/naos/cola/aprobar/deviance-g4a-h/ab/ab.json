@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "deviance-g4a-h",
+ "videos": [
+  "enZOP9xe2gw"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:51Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Slow Life History Strategy: How Safe Choices Become Bumpers",
+   "miniatura": "../portada.jpg",
+   "git_oid": "a88cc8a413c5ce6fa09b420ec920530243f74173"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Pilates Instead of Drunk Driving: The Slow Life Strategy",
+   "miniatura": "b.jpg",
+   "sha256": "93abfb2a1b6eecf1921b9313615ee2a989cc10af9ab28e75ba90b54dc00acac8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:enZOP9xe2gw/oar3.jpg",
+    "sha256_cuadro": "1ea36265d0eef99425e4591692369c5ad20f08251b0b28ebc91f92b6c8c12d68",
+    "detalle": 29.94,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Are Your Safe Choices Keeping You in Bumpers?",
+   "miniatura": "c.jpg",
+   "sha256": "744783d40b17e6a5a483df7451a82f260ab48a2d30e8d21ff1bcb762cb8c51b7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Playing it safe?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Playing it safe?"
+    ],
+    "caja": [
+     75,
+     268,
+     869,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:enZOP9xe2gw/oar2.jpg",
+    "sha256_cuadro": "12d3baa9079dee2f40c5ee78628e3057c5f6053e19d9a7e698c052a7732a9eb5",
+    "detalle": 38.84,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "Pilates versus drunk driving",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 33,
+  "a_b": 30,
+  "a_c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ca832389491f3ead"
+}

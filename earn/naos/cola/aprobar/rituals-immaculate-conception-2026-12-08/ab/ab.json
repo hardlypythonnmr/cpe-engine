@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "slug": "rituals-immaculate-conception-2026-12-08",
+ "videos": [
+  "z_SzRB5hD68"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Immaculate Conception, explained: whose conception it is, 1854, and who disagrees",
+   "miniatura": "../portada.jpg",
+   "git_oid": "4c82332e01cfdf252e3252c54431e48b00cb1fe3"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "8 December 1854: Pius IX Defines the Immaculate Conception",
+   "miniatura": "b.jpg",
+   "sha256": "2d8ce7080c67a2cbda4bec0b0d68b1215dc2d274a3d9c03d3d0e1aaf5c8dc66b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:z_SzRB5hD68/oar2.jpg",
+    "sha256_cuadro": "a11fd085d67ce2c5903b38a37f6f7de56320e027ea0d99f45f5efd596391a737",
+    "detalle": 130.19,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Think It's About Jesus? Whose Conception It Really Is",
+   "miniatura": "c.jpg",
+   "sha256": "9c5d3f24d55da2005b87abc1e835cd2500df4c2a4f81dbcc436279eeeef94ac2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Whose conception?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Whose",
+     "conception?"
+    ],
+    "caja": [
+     75,
+     268,
+     733,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:z_SzRB5hD68/oar3.jpg",
+    "sha256_cuadro": "9add88f5a8f9ae84ca190399f3ad0afaecdce168f680e84ed2815adcc6cc71da",
+    "detalle": 117.97,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the date and the pope",
+  "c": "the viewer's likely guess"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 33,
+  "a_b": 36,
+  "a_c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1deacca6be710a7b"
+}

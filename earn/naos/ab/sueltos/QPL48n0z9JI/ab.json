@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "a-coat-on-the-chair",
+ "videos": [
+  "QPL48n0z9JI"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:35Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "A coat on the chair: thanks, one slow in, one step down",
+   "sin_miniatura": "video sin carpeta de pieza: la portada aprobada no está en git; la rotación no lo toma"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Coat Saves a Chair: Thanks, Then One Slow Breath",
+   "miniatura": "b.jpg",
+   "sha256": "0d8eda6faf73313fab5f7d3f9a26926eedeb3c0c96d6de87d9681f5e586413c6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:QPL48n0z9JI/oar2.jpg",
+    "sha256_cuadro": "de58d6d08f2366786922d414ab7006312638686de916df9fd85ba5ea33059859",
+    "detalle": 74.19,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Did Someone Save You a Seat Today?",
+   "miniatura": "c.jpg",
+   "sha256": "47b6c6c970789b5e093503f22ea8acdb6a9ed0799ed6921ce97eda2a5146838b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Someone saved you",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Someone",
+     "saved you"
+    ],
+    "caja": [
+     75,
+     268,
+     609,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:QPL48n0z9JI/oar1.jpg",
+    "sha256_cuadro": "4b8023de9b0cb0dbc63c212397a9cc4a093ebcb2cb1bf23348261dadaefc0580",
+    "detalle": 69.54
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the coat on the chair",
+  "c": "the viewer's moment"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 16,
+  "a_b": 27,
+  "a_c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ad7b9d78a2abc207"
+}

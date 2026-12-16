@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "deviance-h1-h",
+ "videos": [
+  "iPyGL4Ri7Z8"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why Is Every Movie a Sequel Now? Three in Four Hits, Says Mastroianni",
+   "miniatura": "../portada.jpg",
+   "git_oid": "f511615b526484e2330ef037257315e534f0a556"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three in Four Top Movies Are Sequels Now, Up From One in Four",
+   "miniatura": "b.jpg",
+   "sha256": "ebd0ae0be3a1b0ea84ad8a87e93ab4b7899cbb08553c5bdcd7410c2f64c8b570",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:iPyGL4Ri7Z8/oar3.jpg",
+    "sha256_cuadro": "c518d6121f0095c47144464cfe057c9ee9695f17508deae4d7208f186f043340",
+    "detalle": 114.9,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Tired of Sequels? So Is Adam Mastroianni",
+   "miniatura": "c.jpg",
+   "sha256": "c70be1a475412d66649fa9f5f17bec8ff994edff2a9b3903803804e1ab9f3f4b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Tired of sequels?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Tired of sequels?"
+    ],
+    "caja": [
+     75,
+     268,
+     974,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:iPyGL4Ri7Z8/oar2.jpg",
+    "sha256_cuadro": "8caa99c01e0e62395cd7477980f848e5a80e883583c5cfdc226a8b7fad518112",
+    "detalle": 100.01
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the share of sequels",
+  "c": "the viewer's fatigue"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 18,
+  "a_c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "77f0da65e99b19b1"
+}

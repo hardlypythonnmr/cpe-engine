@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "rituals-hanukkah-2026-yt",
+ "videos": [
+  "BGTllO3MbYU"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:17Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Hanukkah begins at sundown Friday: eight nights of light, explained",
+   "miniatura": "../portada.jpg",
+   "git_oid": "0606ceb0209ba2a1b7a0540eb530bb58545505b0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One Light Friday, Eight by Next Saturday: Hanukkah 2026",
+   "miniatura": "b.jpg",
+   "sha256": "7106d18fd3404d4c15acff64e1da0806243b1baaa18b6756979ff3c8a1707b49",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:BGTllO3MbYU/oar3.jpg",
+    "sha256_cuadro": "d6e6034edc5edd263047e3e354f5a80dea3babe0b32ee31a0bd2b70e2daa2a48",
+    "detalle": 58.35,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Lighting Hanukkah Candles This Week? Here's the Order",
+   "miniatura": "c.jpg",
+   "sha256": "5b56d8e12c46ad8fb58bb6f74a56a76a966be0a32b7a027526bc620aa383ab9d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your first light",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your first light"
+    ],
+    "caja": [
+     75,
+     268,
+     810,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:BGTllO3MbYU/oar1.jpg",
+    "sha256_cuadro": "05295a9bf09b319954a3dad6a659c185b1f8b5b627090fc76c537ef0f898e7fb",
+    "detalle": 54.57
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the count of lights and nights",
+  "c": "the viewer lighting candles"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 12,
+  "a_b": 33,
+  "a_c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "08ee21be282a5d6a"
+}

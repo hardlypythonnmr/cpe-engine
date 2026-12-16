@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "slug": "rituals-bodhi-day-2026-12-08",
+ "videos": [
+  "RIS5sD36uow"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:23Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Bodhi Day, explained: the night under the tree, Rohatsu in Japan, and why others mark it in May",
+   "miniatura": "../portada.jpg",
+   "git_oid": "3ce74faf9c094e707f98b2ae92eca220e66c47f0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One Night Under the Bodhi Tree: 8 December, Rohatsu in Japan",
+   "miniatura": "b.jpg",
+   "sha256": "626c2f3af90c8654a8c7d0cfed8ae9792d58c2df9839bb7974a74763a541a582",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:RIS5sD36uow/oar3.jpg",
+    "sha256_cuadro": "c7b7b77f7357cafc9de046c8fffd0c2c08c8c4effc760bf6587c2054f6b7e634",
+    "detalle": 109.01,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Know Why Some Buddhists Mark 8 December?",
+   "miniatura": "c.jpg",
+   "sha256": "371ff7f024dba4443624469126200b9b4cd162f4d68bbc2a2b716debdff0cf90",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Why 8 December?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Why 8",
+     "December?"
+    ],
+    "caja": [
+     75,
+     268,
+     687,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:RIS5sD36uow/oar2.jpg",
+    "sha256_cuadro": "e6d85a7e0262cffc5943033b3810d86cc72fc645eb53816a30f4a73f476cd4cf",
+    "detalle": 114.22,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the tree and the date",
+  "c": "a question to the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 14,
+  "a_b": 13,
+  "a_c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6f8514ff3f8685b7"
+}

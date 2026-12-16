@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "deviance-w-g6",
+ "videos": [
+  "Qx-Gmx0Axks"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:26Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Decline of Deviance, Without Words: The Field",
+   "miniatura": "../portada.jpg",
+   "git_oid": "bcc048bbd94bd7e2f7c7781acaeb51333318b6a1"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Field of Lines Straightens Out the One That Wandered",
+   "miniatura": "b.jpg",
+   "sha256": "616ca7ebecdaad2ad8c5749e7c6f6da7020ac97e4f6b22af8ce2da1f386964df",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:Qx-Gmx0Axks/oar2.jpg",
+    "sha256_cuadro": "33c912f37e08236bf25966395fd6d37be0a9697ccfc9041ebefab9d7a1d78176",
+    "detalle": 119.07,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Are You the Line That Wanders? A Field Without Words",
+   "miniatura": "c.jpg",
+   "sha256": "1f5ed92eb3f00120d99ff9a41c8e699800dc09b55e9eb7e23e0d8ef49f2419a4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Which line are you?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Which line",
+     "are you?"
+    ],
+    "caja": [
+     75,
+     268,
+     627,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:Qx-Gmx0Axks/oar3.jpg",
+    "sha256_cuadro": "ac1ee772f49279c11a0f8d92a429f1567408ba89f60c0a1255f2e11510ef76b0",
+    "detalle": 59.43
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the lines straightening",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 30,
+  "a_b": 36,
+  "a_c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9e072b94397c09dc"
+}

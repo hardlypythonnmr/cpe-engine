@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "almanac-s01-2026-12-04-yt",
+ "videos": [
+  "SlE3p0burMU"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:26Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "No Moon on Monday night, so Colombia lights its own",
+   "miniatura": "../portada.jpg",
+   "git_oid": "4d109b0ca1a950f80d1363f81bd1b6d8c6a79576"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Día de las Velitas: Colombia's Candles on a Moonless Monday",
+   "miniatura": "b.jpg",
+   "sha256": "a0b953cdb6308b8d436cb5f8cdc84245f7e9e746c961abf71c701201c85c769e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:SlE3p0burMU/oar3.jpg",
+    "sha256_cuadro": "600656d7a0b74bc926635533e65f8aa137f3b30667b4b7720572ec1ec74d518b",
+    "detalle": 78.81,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "No Moon Where You Are on Monday? Colombia Has Candles",
+   "miniatura": "c.jpg",
+   "sha256": "7086b8d8b9b08b580cd303ac1d9f60594ec1f183ebf8802205f2aa3cdf63580b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Light your own",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Light your own"
+    ],
+    "caja": [
+     75,
+     268,
+     849,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:SlE3p0burMU/oar1.jpg",
+    "sha256_cuadro": "21955e84647fc4691f8594f46e735b7da1b019a18d6940f8ea12989cc26690b6",
+    "detalle": 82.8,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the candles and the dark Monday",
+  "c": "the viewer's own night sky"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 12,
+  "a_b": 10,
+  "a_c": 16
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "01730eaaeaa5b9fc"
+}

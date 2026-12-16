@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "naos-style-loop-observed-yt",
+ "videos": [
+  "Iz7pYF_ZzmI"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Observed Sketch Loop: Hidden Lines and Cross-Hatching",
+   "miniatura": "../portada.jpg",
+   "git_oid": "583be8f32dd41473aedb294a9fe0c956ff654a20"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three Loose Passes per Line: A Table Drawn From Life",
+   "miniatura": "b.jpg",
+   "sha256": "19f54b624e7b8d86e0d6704d15e56457b0f3236f9576deb651713da006c80967",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:Iz7pYF_ZzmI/oar2.jpg",
+    "sha256_cuadro": "6cf4e4112a67f475c203af411d47ebec80d91968256556d8258d62363baf94ab",
+    "detalle": 13.58,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Sketch? Try Three Searching Passes per Line",
+   "miniatura": "c.jpg",
+   "sha256": "9c71881f8e5ccbfef8180cbce6d57bc579e83d58f937de62a297efac0f901ea3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Try three passes",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Try three passes"
+    ],
+    "caja": [
+     75,
+     268,
+     941,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:Iz7pYF_ZzmI/oar1.jpg",
+    "sha256_cuadro": "e3ce083c92ff838f763ee2419decf8c918cf9dec214f1766cad211cff9c8bdf4",
+    "detalle": 5.28
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "three passes and the hatching",
+  "c": "the viewer who sketches"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 11,
+  "a_c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a5b183770cd14ce8"
+}

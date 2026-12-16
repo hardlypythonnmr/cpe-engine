@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "dtt-the-last-sheet",
+ "videos": [
+  "yhVUxD3ajGc"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:34Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Last sheet? Change the roll",
+   "miniatura": "../portada.jpg",
+   "git_oid": "73c2097d461a3de63a11ed42fe58d2eb1ce4d2eb"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One Sheet Left, a New Roll Goes On",
+   "miniatura": "b.jpg",
+   "sha256": "6b397e3ea4771eef9c8277bf1b593d742a2da4b58026b35442654afe372cf077",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:yhVUxD3ajGc/oar2.jpg",
+    "sha256_cuadro": "2a20d9f17e591ee07d9d63a91235f5699c2e2049751d98014d609e08c35e0218",
+    "detalle": 61.89,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Change the Roll or Leave It for Someone Else?",
+   "miniatura": "c.jpg",
+   "sha256": "7884e08d7cb7597dc06406d56583a53a656413b5751f0fd50cf09d399397e941",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your turn, the roll",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Your turn, the roll"
+    ],
+    "caja": [
+     75,
+     268,
+     962,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:yhVUxD3ajGc/oar3.jpg",
+    "sha256_cuadro": "985181b9c0f98b63c15929826a3903ba67c30165c8d79c5b91484c79b84fa153",
+    "detalle": 64.01,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the last sheet",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 10,
+  "a_b": 12,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d35d3543c6b1f540"
+}

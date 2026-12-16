@@ -1,0 +1,155 @@
+# ab: the A/B line of YouTube titles and thumbnails (earn/naos/motor/ab/LEEME.md). N, 15-dec-2026 ~23:45Z: "Everything that
+# posts in YouTube should have like A/B testing with at least 3 different thumbnails and 3 different titles."
+# Modes: inventario (read only: every video of the channel), rotar (today's swaps of the plan; seco by default), leer (reach
+# report and verdicts), lote (draw the sets of a batch file from the pieces' own videos, then save them to main).
+# Live swaps need all of: seco=false, the plan's "activo": true (a commit after N's word on the plan file), and no stop file
+# (earn/naos/ab/PARAR stops every channel, PARAR-<canal> one). Publicar's valves are never read. latido.yml dispatches rotar once per Pacific day,
+# only for a channel whose plan is active. A push of .github/ab/pedido.json runs the read-only inventory or a lote.
+# Keys: deedee uses DD_OAUTH_*; naos needs GOOGLE_OAUTH_* as repo secrets (not there yet: until N adds them, NAOS runs from
+# a session with `python3 earn/naos/motor/ab/ab.py rotar --canal naos`).
+name: ab
+run-name: ab ${{ inputs.modo || 'pedido' }} ${{ inputs.canal || '' }} ${{ (inputs.seco == false) && ' ' || '(seco)' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "inventario, rotar, leer, lote"
+        type: choice
+        options: [inventario, rotar, leer, lote]
+        default: inventario
+      canal:
+        description: "naos or deedee"
+        type: choice
+        options: [naos, deedee]
+        default: deedee
+      seco:
+        description: "dry: reads and prints, writes nothing to YouTube or the repo"
+        type: boolean
+        default: true
+      lote:
+        description: "lote: repo path of the batch file"
+        type: string
+        default: ""
+      crear_trabajo:
+        description: "leer: create the channel's reach report job if it has none (not public)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [".github/ab/pedido.json"]
+
+permissions:
+  contents: write  # the swap ledger, the quota ledger and the sets on main
+
+concurrency: { group: ab, cancel-in-progress: false }
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          lfs: false
+          sparse-checkout: |
+            .github
+            earn/naos/motor
+            earn/naos/medicion
+            earn/naos/ab
+      - name: What to run (inputs, or the pedido file on a push)
+        id: que
+        env:
+          MODO: ${{ inputs.modo }}
+          CANAL: ${{ inputs.canal }}
+          SECO: ${{ inputs.seco }}
+          LOTE: ${{ inputs.lote }}
+          CREAR: ${{ inputs.crear_trabajo }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, sys
+          e = os.environ
+          if e.get("GITHUB_EVENT_NAME") == "push":
+              p = json.load(open(".github/ab/pedido.json"))
+              modo, canal, seco, lote, crear = p.get("modo", ""), p.get("canal", ""), "true", p.get("lote", ""), "false"
+              if modo not in ("inventario", "lote"):
+                  sys.exit("a push only runs inventario or lote; rotar and leer go by hand (workflow_dispatch)")
+              if modo == "lote":
+                  seco = "false"  # a lote writes sets to the repo only, never to YouTube
+          else:
+              modo, canal, seco, lote, crear = e["MODO"], e["CANAL"], e["SECO"], e.get("LOTE", ""), e.get("CREAR", "false")
+          ok = modo in ("inventario", "rotar", "leer", "lote") and canal in ("naos", "deedee") and seco in ("true", "false") \
+              and re.fullmatch(r"([A-Za-z0-9._/-]{1,200})?", lote or "") and ".." not in (lote or "")
+          if not ok:
+              sys.exit("an input is not in its format; nothing ran")
+          print(f"modo={modo}\ncanal={canal}\nseco={seco}\nlote={lote}\ncrear={crear}")
+          PY
+      - name: Tools (Pillow, Inter, ffmpeg) for lote
+        if: ${{ steps.que.outputs.modo == 'lote' }}
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo apt-get install -y -qq --no-install-recommends fonts-inter ffmpeg >/dev/null 2>&1 && break
+            timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
+            sleep $((i * 20))
+          done
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow
+          test -f /usr/share/fonts/opentype/inter/InterDisplay-Bold.otf
+      - name: Pillow for rotar (reads the images it uploads)
+        if: ${{ steps.que.outputs.modo != 'lote' }}
+        run: python3 -c "import PIL" 2>/dev/null || pip install -q pillow
+      - name: The pieces a lote needs (their folders, from the batch file)
+        if: ${{ steps.que.outputs.modo == 'lote' }}
+        env:
+          LOTE: ${{ steps.que.outputs.lote }}
+        run: |
+          git sparse-checkout add $(python3 -c "
+          import json, os, sys
+          sys.path.insert(0, 'earn/naos/motor/ab'); import ab
+          s = ab.video_a_slug()
+          print(' '.join(sorted({'earn/naos/cola/aprobar/' + s[x['video']] for x in json.load(open(os.environ['LOTE'])) if x['video'] in s})))
+          ")
+      - name: The line
+        env:
+          MODO: ${{ steps.que.outputs.modo }}
+          CANAL: ${{ steps.que.outputs.canal }}
+          SECO: ${{ steps.que.outputs.seco }}
+          LOTE: ${{ steps.que.outputs.lote }}
+          CREAR: ${{ steps.que.outputs.crear }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ steps.que.outputs.canal == 'naos' && secrets.GOOGLE_OAUTH_CLIENT_ID || '' }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ steps.que.outputs.canal == 'naos' && secrets.GOOGLE_OAUTH_CLIENT_SECRET || '' }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ steps.que.outputs.canal == 'naos' && secrets.GOOGLE_OAUTH_REFRESH_TOKEN || '' }}
+          DD_OAUTH_CLIENT_ID: ${{ steps.que.outputs.canal == 'deedee' && secrets.DD_OAUTH_CLIENT_ID || '' }}
+          DD_OAUTH_CLIENT_SECRET: ${{ steps.que.outputs.canal == 'deedee' && secrets.DD_OAUTH_CLIENT_SECRET || '' }}
+          DD_OAUTH_REFRESH_TOKEN: ${{ steps.que.outputs.canal == 'deedee' && secrets.DD_OAUTH_REFRESH_TOKEN || '' }}
+        run: |
+          git config user.name "cpe-ab"; git config user.email "cpe-ab@users.noreply.github.com"
+          cd earn/naos/motor/ab
+          case "$MODO" in
+            inventario) python3 ab.py inventario --canal "$CANAL" --listar ;;
+            rotar) if [ "$SECO" = "true" ]; then python3 ab.py rotar --canal "$CANAL"; else python3 ab.py rotar --canal "$CANAL" --de-verdad; fi ;;
+            leer) args=(--canal "$CANAL"); [ "$SECO" = "false" ] && args+=(--anotar); [ "$CREAR" = "true" ] && args+=(--crear-trabajo)
+                  python3 ab.py leer "${args[@]}" ;;
+            lote) python3 ab.py lote "$GITHUB_WORKSPACE/$LOTE" ;;
+          esac
+      - name: Save to main (ledgers, plan decisions, sets)
+        if: ${{ always() && steps.que.outputs.seco == 'false' && steps.que.outputs.modo != 'inventario' }}
+        run: |
+          for f in earn/naos/medicion/ab-rotacion.csv earn/naos/medicion/cuota-yt.csv earn/naos/medicion/cuota-yt-mercury.csv \
+            earn/naos/ab; do
+            git add -- "$f" 2>/dev/null || true
+          done
+          [ "${{ steps.que.outputs.modo }}" = "lote" ] && git add -- 'earn/naos/cola/aprobar/*/ab' 2>/dev/null
+          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+          git commit -q -m "ab: ${{ steps.que.outputs.modo }} ${{ steps.que.outputs.canal }}"
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not save to main; the result is in this run's log"
+          exit 1

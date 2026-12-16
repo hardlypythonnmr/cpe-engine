@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "naos-style-engraved-light-yt",
+ "videos": [
+  "19yTzL0tm8A"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Engraved Light: Hatching Only Where the Lamp Falls",
+   "miniatura": "../portada.jpg",
+   "git_oid": "d147ae2bdc9e71ae36258114a48fb920d25bd656"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Rings Toward the Lamp, Lines Across Its Pools of Light",
+   "miniatura": "b.jpg",
+   "sha256": "70a6e8d69c4ee3bd07c926eceaa1d5e0712f509611e586800925bf07cfe33bb1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:19yTzL0tm8A/oar3.jpg",
+    "sha256_cuadro": "76df4262f7bd0be0aa80df927682fda795c8860190fc658987971c1a86c41049",
+    "detalle": 96.97,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can You Draw Light Only Where It Falls?",
+   "miniatura": "c.jpg",
+   "sha256": "46a4354fd25515d59b2e6d1a354e24f7f3e2032c729870003fe2f825293688ae",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Only where it falls",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Only where",
+     "it falls"
+    ],
+    "caja": [
+     75,
+     268,
+     674,
+     327
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:19yTzL0tm8A/oar1.jpg",
+    "sha256_cuadro": "4a0dbac60b22e1493c03eddb24adc00d05f272669680b1cc5eca7dfbd849d1b4",
+    "detalle": 13.43
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the rings and pools",
+  "c": "dares the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 17,
+  "a_c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d7160299698e5d83"
+}

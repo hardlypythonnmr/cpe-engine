@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "naos-style-weighted-line-yt",
+ "videos": [
+  "J7RJ69AYeCM"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:29Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "One Continuous Line Animation: Weight Carries the Meaning",
+   "miniatura": "../portada.jpg",
+   "git_oid": "9b427c306295af2364292d0919de31ab303965c0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Hairline Walls, Heavy Chair: One Line That Changes Weight",
+   "miniatura": "b.jpg",
+   "sha256": "b3e8d48ec4e0c5ebef41bb7fc04c816383db15cba53a9042dfb31c62a7921910",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:J7RJ69AYeCM/oar2.jpg",
+    "sha256_cuadro": "65a7e57a05b1b34fef1cd08abc25c19e96c41fa0c577bffc3fb72f08a49bffcb",
+    "detalle": 94.21,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can You Tell a Story With Line Weight Alone?",
+   "miniatura": "c.jpg",
+   "sha256": "d48b8bbf85cbb23e2d072496c5935e74ebe69d50cdcba0fc54b0d217cefb2b54",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Watch the weight",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Watch the weight"
+    ],
+    "caja": [
+     75,
+     268,
+     991,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:J7RJ69AYeCM/oar1.jpg",
+    "sha256_cuadro": "141b837f4bcc415951168c9899c2612e7a5f9f8ca52de03d72e416a4539e0f69",
+    "detalle": 23.75
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the hairline and the heavy chair",
+  "c": "dares the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 18,
+  "a_c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b98ad79af0802bcd"
+}

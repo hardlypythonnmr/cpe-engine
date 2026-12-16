@@ -1,0 +1,6877 @@
+{
+ "canal": "naos",
+ "regla": "01fe881199f3d331",
+ "hecho_utc": "2026-12-16T00:23:45Z",
+ "inicio": "2026-12-16",
+ "activo": false,
+ "nota": "Inactive until N's word on this list. ab.py rotar --de-verdad refuses while activo is false.",
+ "videos": [
+  {
+   "video": "3HEtsIMcjRM",
+   "slug": "languages-5min-topo-yt",
+   "formato": "largo",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/languages-5min-topo-yt/ab",
+   "set_hash": "069350ba3c64ef25",
+   "titulos": {
+    "a": "How to Learn a Language Step by Step: Sofia Balderson's 8-Step Route",
+    "b": "8 Steps, 7 Languages: How Sofia Balderson Learns Each One",
+    "c": "Learning a Language on Your Own? Start With These 8 Steps"
+   },
+   "titulo_a_aprobado": "How to Learn a Language Step by Step: Sofia Balderson's 8-Step Route",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/languages-5min-topo-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/languages-5min-topo-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/languages-5min-topo-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "9008d3edd58827d6d6fea90360a75f85e8938bf25d6084cb3b0b8c0030352ebe",
+    "c": "da0c7be2668717115f183d467373002f66538bb7eca9866c42b4d5e5c1b4e521"
+   },
+   "miniatura_oid": {
+    "a": "c6243b1f89e1b935a9c87c286191fec9330c6d43"
+   },
+   "rotulo_c": "Your 8-step route",
+   "impresiones_dia": 63.0,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "qL6RiCT3wWs",
+   "slug": "languages-5min-lapiz-yt",
+   "formato": "largo",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/languages-5min-lapiz-yt/ab",
+   "set_hash": "6f4fba47a95ea2fd",
+   "titulos": {
+    "a": "How Long Does It Take to Learn a Language? A Polyglot's 8 Steps",
+    "b": "Hundreds of Hours: What Learning a Language Takes, in 8 Steps",
+    "c": "How Many Hours Will Your Next Language Take?"
+   },
+   "titulo_a_aprobado": "How Long Does It Take to Learn a Language? A Polyglot's 8 Steps",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/languages-5min-lapiz-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/languages-5min-lapiz-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/languages-5min-lapiz-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "df486a8af7d6ca86ac6eda63705d01fade3dc5f5f3c4a440d3092c8444194254",
+    "c": "3ddcd5599d57e47ac616e1cdbba12ffa8b4e6d454f0d8ecd2f0c3f5c235bafa6"
+   },
+   "miniatura_oid": {
+    "a": "91f0b445c942a32c017f9819a41494d444f85884"
+   },
+   "rotulo_c": "How long for you?",
+   "impresiones_dia": 28.33,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "CTnOHn9ZtOg",
+   "slug": "almanac-2027-long",
+   "formato": "largo",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/almanac-2027-long/ab",
+   "set_hash": "ba384f71769895cc",
+   "titulos": {
+    "a": "NAOS Almanac 2027: the whole year, week by week",
+    "b": "52 Weeks of 2027: Moons, Eclipses and Holy Days in One Almanac",
+    "c": "Your 2027, Week by Week: Every Moon, Eclipse and Festival"
+   },
+   "titulo_a_aprobado": "NAOS Almanac 2027: the whole year, week by week",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/almanac-2027-long/portada.jpg",
+    "b": "earn/naos/cola/aprobar/almanac-2027-long/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/almanac-2027-long/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "bf8c99e67f01708ff3de271eb18773555cd3d441f8d92a28b6fc5a55b66453ea",
+    "c": "8bdab733591601276ea62f080555354c338c9e02f0d2bc2609b659b81d8a1401"
+   },
+   "miniatura_oid": {
+    "a": "618cf15713689353ad1b83619e36082c8d714a84"
+   },
+   "rotulo_c": "Your year ahead",
+   "impresiones_dia": 24.67,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "RIS5sD36uow",
+   "slug": "rituals-bodhi-day-2026-12-08",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/rituals-bodhi-day-2026-12-08/ab",
+   "set_hash": "6f8514ff3f8685b7",
+   "titulos": {
+    "a": "Bodhi Day, explained: the night under the tree, Rohatsu in Japan, and why others mark it in May",
+    "b": "One Night Under the Bodhi Tree: 8 December, Rohatsu in Japan",
+    "c": "Do You Know Why Some Buddhists Mark 8 December?"
+   },
+   "titulo_a_aprobado": "Bodhi Day, explained: the night under the tree, Rohatsu in Japan, and why others mark it in May",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/rituals-bodhi-day-2026-12-08/portada.jpg",
+    "b": "earn/naos/cola/aprobar/rituals-bodhi-day-2026-12-08/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/rituals-bodhi-day-2026-12-08/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "626c2f3af90c8654a8c7d0cfed8ae9792d58c2df9839bb7974a74763a541a582",
+    "c": "371ff7f024dba4443624469126200b9b4cd162f4d68bbc2a2b716debdff0cf90"
+   },
+   "miniatura_oid": {
+    "a": "3ce74faf9c094e707f98b2ae92eca220e66c47f0"
+   },
+   "rotulo_c": "Why 8 December?",
+   "impresiones_dia": 22.56,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "u91dfqXn2r4",
+   "slug": "rituals-velitas-2026-12-07",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/rituals-velitas-2026-12-07/ab",
+   "set_hash": "7862e49009facc04",
+   "titulos": {
+    "a": "Day of the Little Candles, explained: why Colombia lights candles on the night of 7 December",
+    "b": "Candles on Every Windowsill: Colombia's Night of 7 December",
+    "c": "Ever Seen a Whole Country Light Candles at Once?"
+   },
+   "titulo_a_aprobado": "Day of the Little Candles, explained: why Colombia lights candles on the night of 7 December",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/rituals-velitas-2026-12-07/portada.jpg",
+    "b": "earn/naos/cola/aprobar/rituals-velitas-2026-12-07/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/rituals-velitas-2026-12-07/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "ad843197af9cf4a540d07920e41f19c412f73c8a0f5e2a141a092acb0f245eec",
+    "c": "372ac6c1908d1e6de8632e25add6ed3db272d9da203594f48c738556d421eb9a"
+   },
+   "miniatura_oid": {
+    "a": "1cdfc92e43228e4feec5d859bc180380d689aa49"
+   },
+   "rotulo_c": "Would you light one?",
+   "impresiones_dia": 20.44,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "JRKW4kvCLxA",
+   "slug": "read-debs-s4-yt",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/read-debs-s4-yt/ab",
+   "set_hash": "12336d73797f3cf9",
+   "titulos": {
+    "a": "Debs, 1918: \"I could have been in Congress long ago\"",
+    "b": "Railroad Shop at 14: Eugene Debs on His Life, to the Court in 1918",
+    "c": "What Would You Tell a Court About Your Life's Work?"
+   },
+   "titulo_a_aprobado": "Debs, 1918: \"I could have been in Congress long ago\"",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/read-debs-s4-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/read-debs-s4-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/read-debs-s4-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "1ab6e1f50a18afc6d86d52539b3b85223d2d0fec223b73f747bb1e759151babf",
+    "c": "27918cc0837e0c2d7c7c98a76d3ba4757b8c0139617c9a932462215dbd562048"
+   },
+   "miniatura_oid": {
+    "a": "404f51a4a1675b0420817ada0b48e4c22857d61a"
+   },
+   "rotulo_c": "Your life's work?",
+   "impresiones_dia": 14.44,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "BGTllO3MbYU",
+   "slug": "rituals-hanukkah-2026-yt",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/rituals-hanukkah-2026-yt/ab",
+   "set_hash": "08ee21be282a5d6a",
+   "titulos": {
+    "a": "Hanukkah begins at sundown Friday: eight nights of light, explained",
+    "b": "One Light Friday, Eight by Next Saturday: Hanukkah 2026",
+    "c": "Lighting Hanukkah Candles This Week? Here's the Order"
+   },
+   "titulo_a_aprobado": "Hanukkah begins at sundown Friday: eight nights of light, explained",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/rituals-hanukkah-2026-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/rituals-hanukkah-2026-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/rituals-hanukkah-2026-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "7106d18fd3404d4c15acff64e1da0806243b1baaa18b6756979ff3c8a1707b49",
+    "c": "5b56d8e12c46ad8fb58bb6f74a56a76a966be0a32b7a027526bc620aa383ab9d"
+   },
+   "miniatura_oid": {
+    "a": "0606ceb0209ba2a1b7a0540eb530bb58545505b0"
+   },
+   "rotulo_c": "Your first light",
+   "impresiones_dia": 10.67,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "bIqMiqX8QQs",
+   "slug": "naos-style-loop-oneline-yt",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/naos-style-loop-oneline-yt/ab",
+   "set_hash": "8905ffa348e2569c",
+   "titulos": {
+    "a": "One Line Drawing Animation: A Scene Without Lifting the Pen",
+    "b": "A Table, a Window, a Night: All in One Unbroken Line",
+    "c": "Can You Draw a Whole Room Without Lifting the Pen?"
+   },
+   "titulo_a_aprobado": "One Line Drawing Animation: A Scene Without Lifting the Pen",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/naos-style-loop-oneline-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/naos-style-loop-oneline-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/naos-style-loop-oneline-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "56bd0020b12154df9fa612d3f082c3082fc4480652c6b8c51713e239247f8be0",
+    "c": "be9d4f029906dc975b574202a1ee7dc551b309b27deb72f256a158f02a63c5c8"
+   },
+   "miniatura_oid": {
+    "a": "7f29becd5006e759afcb202d479b92a2493d689b"
+   },
+   "rotulo_c": "Could you do it?",
+   "impresiones_dia": 10.56,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "SlE3p0burMU",
+   "slug": "almanac-s01-2026-12-04-yt",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/almanac-s01-2026-12-04-yt/ab",
+   "set_hash": "01730eaaeaa5b9fc",
+   "titulos": {
+    "a": "No Moon on Monday night, so Colombia lights its own",
+    "b": "Día de las Velitas: Colombia's Candles on a Moonless Monday",
+    "c": "No Moon Where You Are on Monday? Colombia Has Candles"
+   },
+   "titulo_a_aprobado": "No Moon on Monday night, so Colombia lights its own",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/almanac-s01-2026-12-04-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/almanac-s01-2026-12-04-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/almanac-s01-2026-12-04-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "a0b953cdb6308b8d436cb5f8cdc84245f7e9e746c961abf71c701201c85c769e",
+    "c": "7086b8d8b9b08b580cd303ac1d9f60594ec1f183ebf8802205f2aa3cdf63580b"
+   },
+   "miniatura_oid": {
+    "a": "4d109b0ca1a950f80d1363f81bd1b6d8c6a79576"
+   },
+   "rotulo_c": "Light your own",
+   "impresiones_dia": 10.22,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "yuZHpY6yCwg",
+   "slug": "deviance-h2-h",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/deviance-h2-h/ab",
+   "set_hash": "2f708fc7bab26dee",
+   "titulos": {
+    "a": "The Charging Bull Story: Arturo di Modica's Hand-Built Basement Studio",
+    "b": "A Sculptor Built His Own Basement Studio by Hand, Illegally",
+    "c": "Would You Dig Your Own Studio Under Manhattan?"
+   },
+   "titulo_a_aprobado": "The Charging Bull Story: Arturo di Modica's Hand-Built Basement Studio",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-h2-h/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-h2-h/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-h2-h/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "c650491708383c636bb979eb622839c5bf61feee25735faab806405394683b22",
+    "c": "a407db8eebc86256f2f1299ee4db9efff33be8e3114946d868654445f9e4c967"
+   },
+   "miniatura_oid": {
+    "a": "81198bc5c934cc2a2b2b044b4ea4ce99330fbcde"
+   },
+   "rotulo_c": "Would you dig?",
+   "impresiones_dia": 8.0,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "ZHCAHDbaYPA",
+   "slug": "rituals-sabbath-2026-12-11-yt",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/rituals-sabbath-2026-12-11-yt/ab",
+   "set_hash": "63d58f6c13fe57c9",
+   "titulos": {
+    "a": "The Sabbath begins at sundown tonight, the eighth night of Hanukkah: explained",
+    "b": "Three Stars on Saturday Night: When This Sabbath Ends",
+    "c": "Keeping Sabbath Tonight? It Falls on Hanukkah's Last Night"
+   },
+   "titulo_a_aprobado": "The Sabbath begins at sundown tonight, the eighth night of Hanukkah: explained",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/rituals-sabbath-2026-12-11-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/rituals-sabbath-2026-12-11-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/rituals-sabbath-2026-12-11-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "7ebbfcb36c1f5897411414db388d83e5719725c717d8ee468a9c69c533722a69",
+    "c": "f3ee834938c7818ea08f219bd328c54858faacb2df8a1951156b46d978253af4"
+   },
+   "miniatura_oid": {
+    "a": "988e23c7ce3ce75145aa8e1dadb287dfcfdbf0b9"
+   },
+   "rotulo_c": "Your Friday night",
+   "impresiones_dia": 7.78,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "kN1U8jQG2EM",
+   "slug": "languages-r4-voz",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/languages-r4-voz/ab",
+   "set_hash": "03ac0175ebd0d542",
+   "titulos": {
+    "a": "Learn English From Zero: Sofia Balderson's Story and 8 Steps",
+    "b": "From Almost Zero to Near-Native English: 8 Steps",
+    "c": "Starting English From Zero? Sofia Balderson Did Too"
+   },
+   "titulo_a_aprobado": "Learn English From Zero: Sofia Balderson's Story and 8 Steps",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/languages-r4-voz/portada.jpg",
+    "b": "earn/naos/cola/aprobar/languages-r4-voz/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/languages-r4-voz/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "e7aac0a79c6d508c099d774adbfda5f1737475794d857aba26cf277f18a20011",
+    "c": "e9e59b62c6a432915a145d0a9525fd9b7facd95fbfe099d22bf75c8afa6eabef"
+   },
+   "miniatura_oid": {
+    "a": "3c5c7f4fb9b9a6167a088486815620bbb6c341c0"
+   },
+   "rotulo_c": "You start at zero",
+   "impresiones_dia": 7.67,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "xXPY_LiSuu0",
+   "slug": "read-debs-s3-yt",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/read-debs-s3-yt/ab",
+   "set_hash": "27f4c97746843c15",
+   "titulos": {
+    "a": "Debs, 1918: \"one man who does absolutely nothing that is useful\"",
+    "b": "Eugene Debs, Sentenced to Ten Years, on Who Does the Work",
+    "c": "Who Does the Useful Work Where You Are? Debs Asked in 1918"
+   },
+   "titulo_a_aprobado": "Debs, 1918: \"one man who does absolutely nothing that is useful\"",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/read-debs-s3-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/read-debs-s3-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/read-debs-s3-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "0664e3e7f29ba00474ee393a97063d8c3d7fea31779761cd31807a1000a5bc49",
+    "c": "701dd071d799fd04e9be38ff693b23f9080069c49e79bf441c33c3c681f29fb3"
+   },
+   "miniatura_oid": {
+    "a": "80bfb2f4b42888c045a99e7f96fba979a6c58f62"
+   },
+   "rotulo_c": "Who does the work?",
+   "impresiones_dia": 6.89,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "upbZdNG8rY4",
+   "slug": "dtt-the-aux-cord-theirs",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/dtt-the-aux-cord-theirs/ab",
+   "set_hash": "20722fc0ef866cf8",
+   "titulos": {
+    "a": "Driving? Hand the aux cord to the passenger",
+    "b": "The Aux Cord Goes to the Passenger Seat",
+    "c": "Driving Tonight? Let Your Passenger Pick the Song"
+   },
+   "titulo_a_aprobado": "Driving? Hand the aux cord to the passenger",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/dtt-the-aux-cord-theirs/portada.jpg",
+    "b": "earn/naos/cola/aprobar/dtt-the-aux-cord-theirs/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/dtt-the-aux-cord-theirs/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "f81960b82140af00d682e7cf79b4f9145a6fbe66d5b0342731ec46bbd265839e",
+    "c": "96c1bb9737f3f30fc3f9ee00c9eeacc7bbef621c829c77cfe6ffff1ef104b961"
+   },
+   "miniatura_oid": {
+    "a": "ff9c2e1fbfa5d92ff4216a95bc1fcf0b320bd1d3"
+   },
+   "rotulo_c": "Your passenger picks",
+   "impresiones_dia": 6.0,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "Iz7pYF_ZzmI",
+   "slug": "naos-style-loop-observed-yt",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/naos-style-loop-observed-yt/ab",
+   "set_hash": "a5b183770cd14ce8",
+   "titulos": {
+    "a": "Observed Sketch Loop: Hidden Lines and Cross-Hatching",
+    "b": "Three Loose Passes per Line: A Table Drawn From Life",
+    "c": "Do You Sketch? Try Three Searching Passes per Line"
+   },
+   "titulo_a_aprobado": "Observed Sketch Loop: Hidden Lines and Cross-Hatching",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/naos-style-loop-observed-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/naos-style-loop-observed-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/naos-style-loop-observed-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "19f54b624e7b8d86e0d6704d15e56457b0f3236f9576deb651713da006c80967",
+    "c": "9c71881f8e5ccbfef8180cbce6d57bc579e83d58f937de62a297efac0f901ea3"
+   },
+   "miniatura_oid": {
+    "a": "583be8f32dd41473aedb294a9fe0c956ff654a20"
+   },
+   "rotulo_c": "Try three passes",
+   "impresiones_dia": 5.89,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "s-763qfslN0",
+   "slug": "languages-r4-lapiz",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/languages-r4-lapiz/ab",
+   "set_hash": "6c0ed847c6bce36c",
+   "titulos": {
+    "a": "Language Learning Steps: Sofia Balderson's 8, Shortcuts Rubbed Out",
+    "b": "8 Steps in Pencil, Every Shortcut Rubbed Out",
+    "c": "Looking for a Language Shortcut? Here's Where They Went"
+   },
+   "titulo_a_aprobado": "Language Learning Steps: Sofia Balderson's 8, Shortcuts Rubbed Out",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/languages-r4-lapiz/portada.jpg",
+    "b": "earn/naos/cola/aprobar/languages-r4-lapiz/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/languages-r4-lapiz/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "c339ab53df2170e7bf5ccd109c28208bac53e7e4c81ce37a7fdab7546204cf5a",
+    "c": "bf77dac775b442df82d99f1cb4b682c625a58e4e9a435da21121ea630d1fc559"
+   },
+   "miniatura_oid": {
+    "a": "643d610d689ea49097827dd16f504b9dceafa65e"
+   },
+   "rotulo_c": "Your shortcut, erased",
+   "impresiones_dia": 5.78,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "O5_dsbRTfmI",
+   "slug": "no-words-paused-until-they-are-back",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/no-words-paused-until-they-are-back/ab",
+   "set_hash": "08d264eb2447100c",
+   "titulos": {
+    "a": "Paused until they are back",
+    "b": "Cella Hits Pause When They Leave the Room",
+    "c": "Do You Wait for Them Before You Press Play?"
+   },
+   "titulo_a_aprobado": "Paused until they are back",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/no-words-paused-until-they-are-back/portada.jpg",
+    "b": "earn/naos/cola/aprobar/no-words-paused-until-they-are-back/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/no-words-paused-until-they-are-back/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "714b69e1a78eb364def65f35d7a855e5b45bd0e554312edecce8d2cc0aff629a",
+    "c": "13fffbc03f8c53ecf1c1ff5e37ae50b6c6caf79e5a0fd384ec02a804f0a7d523"
+   },
+   "miniatura_oid": {
+    "a": "60d52a1dcc187b4f3abbdaeb207de59475d7ada5"
+   },
+   "rotulo_c": "Wait for them",
+   "impresiones_dia": 5.67,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "yMCgCvp0Oeg",
+   "slug": "dedicated-to-soon",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/dedicated-to-soon/ab",
+   "set_hash": "44aceba52a02335c",
+   "titulos": {
+    "a": "Om Mani Padme Hum, Dedicated to “Soon”",
+    "b": "Six Syllables for Every Soon That Has No Date",
+    "c": "Someone Keeps Telling You Soon? Send Them This"
+   },
+   "titulo_a_aprobado": "Om Mani Padme Hum, Dedicated to “Soon”",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/dedicated-to-soon/portada.jpg",
+    "b": "earn/naos/cola/aprobar/dedicated-to-soon/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/dedicated-to-soon/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "a307a60650f2c1c4ab2e3a6f70548919ca91e49301f8355d701868a8a12d8bbd",
+    "c": "563b4db613221966e10211e1111541ac7318d8c3a800c67cc2c071e84f208f05"
+   },
+   "miniatura_oid": {
+    "a": "387422188dc914ac672180930c91cbf8ddbfbb14"
+   },
+   "rotulo_c": "You know who",
+   "impresiones_dia": 5.56,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "z_SzRB5hD68",
+   "slug": "rituals-immaculate-conception-2026-12-08",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/rituals-immaculate-conception-2026-12-08/ab",
+   "set_hash": "1deacca6be710a7b",
+   "titulos": {
+    "a": "The Immaculate Conception, explained: whose conception it is, 1854, and who disagrees",
+    "b": "8 December 1854: Pius IX Defines the Immaculate Conception",
+    "c": "Think It's About Jesus? Whose Conception It Really Is"
+   },
+   "titulo_a_aprobado": "The Immaculate Conception, explained: whose conception it is, 1854, and who disagrees",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/rituals-immaculate-conception-2026-12-08/portada.jpg",
+    "b": "earn/naos/cola/aprobar/rituals-immaculate-conception-2026-12-08/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/rituals-immaculate-conception-2026-12-08/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "2d8ce7080c67a2cbda4bec0b0d68b1215dc2d274a3d9c03d3d0e1aaf5c8dc66b",
+    "c": "9c5d3f24d55da2005b87abc1e835cd2500df4c2a4f81dbcc436279eeeef94ac2"
+   },
+   "miniatura_oid": {
+    "a": "4c82332e01cfdf252e3252c54431e48b00cb1fe3"
+   },
+   "rotulo_c": "Whose conception?",
+   "impresiones_dia": 5.44,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "uOLiyoz86Po",
+   "slug": "expl-microseasons-s1",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/expl-microseasons-s1/ab",
+   "set_hash": "f73e0eae477875c7",
+   "titulos": {
+    "a": "What if your year had 72 seasons? Japan's old almanac",
+    "b": "72 Seasons in One Year: Japan's Old Almanac",
+    "c": "What Would Your Week Look Like in 72 Seasons?"
+   },
+   "titulo_a_aprobado": "What if your year had 72 seasons? Japan's old almanac",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/expl-microseasons-s1/portada.jpg",
+    "b": "earn/naos/cola/aprobar/expl-microseasons-s1/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/expl-microseasons-s1/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "e82e4dc9f117f36146ac3c2b2a44edce0ca866eba259925deceda25a26039de9",
+    "c": "be67f45b58afbb771e3caedae951eefd58809138cc36b750649cec2ab182418e"
+   },
+   "miniatura_oid": {
+    "a": "e0f5c297bc0eb20c46444a2819ec61b0af3c67a6"
+   },
+   "rotulo_c": "Your 72 seasons",
+   "impresiones_dia": 4.56,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "GZQ4JUWpgqw",
+   "slug": "naos-style-loop-construction-yt",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/naos-style-loop-construction-yt/ab",
+   "set_hash": "692479445b07ccd9",
+   "titulos": {
+    "a": "Construction Lines Drawn in 3D: A Nine-Second Loop",
+    "b": "Volumes, Axes and Hatching: A Table Built Like a Draughtsman",
+    "c": "Ever Wondered How a Draughtsman Builds a Scene?"
+   },
+   "titulo_a_aprobado": "Construction Lines Drawn in 3D: A Nine-Second Loop",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/naos-style-loop-construction-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/naos-style-loop-construction-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/naos-style-loop-construction-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "b0357c760b53315c964a5870af2d1c548dc496a0aa6dd467a551b9d5cc567a0f",
+    "c": "d1dde457e8feab6a9e973a83bb8f55838054cb044abec0917d848000259ac4fd"
+   },
+   "miniatura_oid": {
+    "a": "93fe30e33b6acba7d3cba01ab5abc38b515dca05"
+   },
+   "rotulo_c": "Build it with me",
+   "impresiones_dia": 4.33,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "DoISAYZMIYo",
+   "slug": "om-mani-padme-hum-16-seconds",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/om-mani-padme-hum-16-seconds/ab",
+   "set_hash": "eb5face6fda2ba76",
+   "titulos": {
+    "a": "Om Mani Padme Hum x5: Cleanse Your Karma (or Just Lower Your Cortisol)",
+    "b": "Five Times Through Om Mani Padme Hum, in Sixteen Seconds",
+    "c": "Got Sixteen Seconds? Chant Om Mani Padme Hum Five Times"
+   },
+   "titulo_a_aprobado": "Om Mani Padme Hum x5: Cleanse Your Karma (or Just Lower Your Cortisol)",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/om-mani-padme-hum-16-seconds/portada.jpg",
+    "b": "earn/naos/cola/aprobar/om-mani-padme-hum-16-seconds/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/om-mani-padme-hum-16-seconds/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "4f5d3c283159a2c6ce8f7196791eeb41fa2456dbc37bd1dfa12f57372a973b41",
+    "c": "2be4854c958a6fd9696c2dfc20bde2ebe08db33b6a373e29d1144c6564dcc451"
+   },
+   "miniatura_oid": {
+    "a": "fa3bac7d0e4481a9649223508f00143ebb301238"
+   },
+   "rotulo_c": "Your sixteen seconds",
+   "impresiones_dia": 4.0,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "rRzhG-bM8mU",
+   "slug": "dj-p1",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/dj-p1/ab",
+   "set_hash": "c0f1a691915b3a61",
+   "titulos": {
+    "a": "\"Everyone Wants to Be a DJ, No One Wants to Dance\"",
+    "b": "Everyone a DJ, Nobody Dancing: Dani Offline's Essay",
+    "c": "Are You the DJ or the One Dancing?"
+   },
+   "titulo_a_aprobado": "\"Everyone Wants to Be a DJ, No One Wants to Dance\"",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/dj-p1/portada.jpg",
+    "b": "earn/naos/cola/aprobar/dj-p1/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/dj-p1/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "61193c7a4700e3e74daff48ab611dc90a0642808d3451b3e6efe0d0ce62a1f65",
+    "c": "8fdcb0145946ae359475f0dafe2ce14935ec64ec77894e144a513590c0173e46"
+   },
+   "miniatura_oid": {
+    "a": "7817cea2be6e8a7029f94caac72722b5586e8d2b"
+   },
+   "rotulo_c": "DJ or dancer?",
+   "impresiones_dia": 3.67,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "eTTtFrHOoZE",
+   "slug": "dtt-i-dont-know-ill-find-out",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/dtt-i-dont-know-ill-find-out/ab",
+   "set_hash": "d76c99eecbb511f0",
+   "titulos": {
+    "a": "I don't know, I'll find out: then come back with it",
+    "b": "Cella Doesn't Know if the Room Is Booked, So She Checks",
+    "c": "When You Don't Know, Do You Say So?"
+   },
+   "titulo_a_aprobado": "I don't know, I'll find out: then come back with it",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/dtt-i-dont-know-ill-find-out/portada.jpg",
+    "b": "earn/naos/cola/aprobar/dtt-i-dont-know-ill-find-out/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/dtt-i-dont-know-ill-find-out/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "14b09708df18bf9a453cc47ef7e41e0eaa14c7a476eed04396721de5fc47e4db",
+    "c": "3818a2f859d63dccf58b894b0e8dd3b5b3dcaac744159c0f690b7c6f273c4f9b"
+   },
+   "miniatura_oid": {
+    "a": "7b6ebd3a1bd852581f55649cf746162fc0d0c218"
+   },
+   "rotulo_c": "Say you don't know",
+   "impresiones_dia": 3.56,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "Qx-Gmx0Axks",
+   "slug": "deviance-w-g6",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/deviance-w-g6/ab",
+   "set_hash": "9e072b94397c09dc",
+   "titulos": {
+    "a": "The Decline of Deviance, Without Words: The Field",
+    "b": "A Field of Lines Straightens Out the One That Wandered",
+    "c": "Are You the Line That Wanders? A Field Without Words"
+   },
+   "titulo_a_aprobado": "The Decline of Deviance, Without Words: The Field",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-w-g6/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-w-g6/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-w-g6/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "616ca7ebecdaad2ad8c5749e7c6f6da7020ac97e4f6b22af8ce2da1f386964df",
+    "c": "1f5ed92eb3f00120d99ff9a41c8e699800dc09b55e9eb7e23e0d8ef49f2419a4"
+   },
+   "miniatura_oid": {
+    "a": "bcc048bbd94bd7e2f7c7781acaeb51333318b6a1"
+   },
+   "rotulo_c": "Which line are you?",
+   "impresiones_dia": 3.44,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "DzGilwufSEY",
+   "slug": "deviance-g5-h",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/deviance-g5-h/ab",
+   "set_hash": "2c9beb6132333a02",
+   "titulos": {
+    "a": "Moving to a New City Alone? \"Becoming a Stranger Makes You Even Stranger\"",
+    "b": "A New City Full of Strangers: Mastroianni on Getting Stranger",
+    "c": "Moved Somewhere Alone Lately? This Is What It Does to You"
+   },
+   "titulo_a_aprobado": "Moving to a New City Alone? \"Becoming a Stranger Makes You Even Stranger\"",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-g5-h/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-g5-h/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-g5-h/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "86601ccf7825bf0466dd8d4fc04bd7cb08762c70c08a0bf578827ee80dcc7e50",
+    "c": "d78314c2b54c7e0bec710665f81ef98223bd2272862ca614370dd37a9b5298b8"
+   },
+   "miniatura_oid": {
+    "a": "1cd023c88c1d9f940fcb0745382ac8871157dead"
+   },
+   "rotulo_c": "You, in a new city",
+   "impresiones_dia": 3.33,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "iPyGL4Ri7Z8",
+   "slug": "deviance-h1-h",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/deviance-h1-h/ab",
+   "set_hash": "77f0da65e99b19b1",
+   "titulos": {
+    "a": "Why Is Every Movie a Sequel Now? Three in Four Hits, Says Mastroianni",
+    "b": "Three in Four Top Movies Are Sequels Now, Up From One in Four",
+    "c": "Tired of Sequels? So Is Adam Mastroianni"
+   },
+   "titulo_a_aprobado": "Why Is Every Movie a Sequel Now? Three in Four Hits, Says Mastroianni",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-h1-h/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-h1-h/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-h1-h/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "ebd0ae0be3a1b0ea84ad8a87e93ab4b7899cbb08553c5bdcd7410c2f64c8b570",
+    "c": "c70be1a475412d66649fa9f5f17bec8ff994edff2a9b3903803804e1ab9f3f4b"
+   },
+   "miniatura_oid": {
+    "a": "f511615b526484e2330ef037257315e534f0a556"
+   },
+   "rotulo_c": "Tired of sequels?",
+   "impresiones_dia": 3.0,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "DvIzF9Z-HZI",
+   "slug": "deviance-h2",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/deviance-h2/ab",
+   "set_hash": "c2454e8ac2c831b9",
+   "titulos": {
+    "a": "The Charging Bull Story: Arturo di Modica's Hand-Built Basement Studio",
+    "b": "He Dug His Own Studio Under Manhattan: The Charging Bull Sculptor",
+    "c": "Would You Break the Rules to Build Your Studio?"
+   },
+   "titulo_a_aprobado": "The Charging Bull Story: Arturo di Modica's Hand-Built Basement Studio",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-h2/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-h2/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-h2/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "e85b5cd6ccc924ece3865c15c07603b9f6b93f3751219131e15b4770c1ab42e1",
+    "c": "7f5b096d4648b9b495c130e9dcc08fecfe48e4c826ffa7d7c250465590c7c71f"
+   },
+   "miniatura_oid": {
+    "a": "bfe26d06dbeba16806324ab882b16d2030f1d03a"
+   },
+   "rotulo_c": "Would you dig?",
+   "impresiones_dia": 2.89,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "Qq0slvezFHQ",
+   "slug": "deviance-w-g2",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/deviance-w-g2/ab",
+   "set_hash": "dd449724ffcc1249",
+   "titulos": {
+    "a": "Sixty Strange Faces Become One Face | The Decline of Deviance",
+    "b": "Sixty Faces Merge Into One, Without a Word",
+    "c": "Which of the Sixty Faces Did You Keep?"
+   },
+   "titulo_a_aprobado": "Sixty Strange Faces Become One Face | The Decline of Deviance",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-w-g2/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-w-g2/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-w-g2/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "181289107fc9e138bde077e32ca664d87cd57b8378f0b9275e05f9179e9db3d0",
+    "c": "90d0a4679d8cd2c06f45f81be1a088256af65aae9d4764714c6ee2052a028e66"
+   },
+   "miniatura_oid": {
+    "a": "fe7a94bb52e1291b8485478ff7649d3640342b90"
+   },
+   "rotulo_c": "Which face was yours?",
+   "impresiones_dia": 2.89,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "J7RJ69AYeCM",
+   "slug": "naos-style-weighted-line-yt",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/naos-style-weighted-line-yt/ab",
+   "set_hash": "b98ad79af0802bcd",
+   "titulos": {
+    "a": "One Continuous Line Animation: Weight Carries the Meaning",
+    "b": "Hairline Walls, Heavy Chair: One Line That Changes Weight",
+    "c": "Can You Tell a Story With Line Weight Alone?"
+   },
+   "titulo_a_aprobado": "One Continuous Line Animation: Weight Carries the Meaning",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/naos-style-weighted-line-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/naos-style-weighted-line-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/naos-style-weighted-line-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "b3e8d48ec4e0c5ebef41bb7fc04c816383db15cba53a9042dfb31c62a7921910",
+    "c": "d48b8bbf85cbb23e2d072496c5935e74ebe69d50cdcba0fc54b0d217cefb2b54"
+   },
+   "miniatura_oid": {
+    "a": "9b427c306295af2364292d0919de31ab303965c0"
+   },
+   "rotulo_c": "Watch the weight",
+   "impresiones_dia": 2.78,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "tS8AB2-qrdE",
+   "slug": "glad-you-came",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/glad-you-came/ab",
+   "set_hash": "0319c52b802828af",
+   "titulos": {
+    "a": "Glad you came, to the one running late",
+    "b": "Two Words for the Late Friend: Glad You Came",
+    "c": "Someone Says Sorry I'm Late. What Do You Answer?"
+   },
+   "titulo_a_aprobado": "Glad you came, to the one running late",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/glad-you-came/portada.jpg",
+    "b": "earn/naos/cola/aprobar/glad-you-came/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/glad-you-came/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "e21bd6b87329a6cc14eafbf9d65e5266c5091a9d6a47de3259305fb53d15d413",
+    "c": "1a95e7749f839fa173af4e509b0b2dd39c7e8665c353e1ee21a440bbb90f2598"
+   },
+   "miniatura_oid": {
+    "a": "f68c9446c46dcaea630baf1ef340caeba4bd3064"
+   },
+   "rotulo_c": "What do you say?",
+   "impresiones_dia": 2.78,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "hnHqcKEFANw",
+   "slug": "door-eight-oh-five",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/door-eight-oh-five/ab",
+   "set_hash": "d2f46b2e285ac0c1",
+   "titulos": {
+    "a": "Say good morning before you open the laptop",
+    "b": "8:05, Laptop Shut: Good Morning Comes First",
+    "c": "Do You Say Good Morning Before You Check Your Screen?"
+   },
+   "titulo_a_aprobado": "Say good morning before you open the laptop",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/door-eight-oh-five/portada.jpg",
+    "b": "earn/naos/cola/aprobar/door-eight-oh-five/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/door-eight-oh-five/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "303e93c9d8a234c93af05b02c90b6ddba91383f928f37b22339199a4b8afde63",
+    "c": "2873829054d77be6338a9136d7172b0bd7c4920753215162e01d53802b08f81d"
+   },
+   "miniatura_oid": {
+    "a": "156f9a2bd82f8ad139e04aa05b5b9c239fd98bf8"
+   },
+   "rotulo_c": "Before your screen",
+   "impresiones_dia": 2.67,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "yhVUxD3ajGc",
+   "slug": "dtt-the-last-sheet",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/dtt-the-last-sheet/ab",
+   "set_hash": "d35d3543c6b1f540",
+   "titulos": {
+    "a": "Last sheet? Change the roll",
+    "b": "One Sheet Left, a New Roll Goes On",
+    "c": "Do You Change the Roll or Leave It for Someone Else?"
+   },
+   "titulo_a_aprobado": "Last sheet? Change the roll",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/dtt-the-last-sheet/portada.jpg",
+    "b": "earn/naos/cola/aprobar/dtt-the-last-sheet/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/dtt-the-last-sheet/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "6b397e3ea4771eef9c8277bf1b593d742a2da4b58026b35442654afe372cf077",
+    "c": "7884e08d7cb7597dc06406d56583a53a656413b5751f0fd50cf09d399397e941"
+   },
+   "miniatura_oid": {
+    "a": "73c2097d461a3de63a11ed42fe58d2eb1ce4d2eb"
+   },
+   "rotulo_c": "Your turn, the roll",
+   "impresiones_dia": 2.56,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "1ywWuOF1kR0",
+   "slug": "deviance-g2-h",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/deviance-g2-h/ab",
+   "set_hash": "93581dcdf312a79b",
+   "titulos": {
+    "a": "Why Is Everyone the Same Now? Adam Mastroianni's 3 Claims",
+    "b": "A Recession of Mischief: Mastroianni's 3 Claims About Us",
+    "c": "Do You Feel Like Everyone Is the Same Now?"
+   },
+   "titulo_a_aprobado": "Why Is Everyone the Same Now? Adam Mastroianni's 3 Claims",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-g2-h/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-g2-h/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-g2-h/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "d059753b8efad1eb9cfaeadc1245c7def7c9bb1fee5627c849b81ad47a3d1fd7",
+    "c": "c1bc5505e8a876381a43b3887e01207f7eb0885db13efe9953466e262c83414d"
+   },
+   "miniatura_oid": {
+    "a": "f7c6db766202d92eef012f9d52a747d40baa931c"
+   },
+   "rotulo_c": "Everyone the same?",
+   "impresiones_dia": 2.44,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "qUuN8vcGLCw",
+   "slug": "deviance-g7-h",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/deviance-g7-h/ab",
+   "set_hash": "9a022dd6534684af",
+   "titulos": {
+    "a": "Value of a Statistical Life: Why Small Risks Feel Terrifying Now",
+    "b": "A Life's Price, Climbing Faster Than GDP: Why We Fear Small Risks",
+    "c": "Why Do Small Risks Scare You More Than They Used To?"
+   },
+   "titulo_a_aprobado": "Value of a Statistical Life: Why Small Risks Feel Terrifying Now",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/deviance-g7-h/portada.jpg",
+    "b": "earn/naos/cola/aprobar/deviance-g7-h/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/deviance-g7-h/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "ed909bcd529b43bec3b80a72a9a06d2ed24f2d88bb7875ecfa4960b06c98057e",
+    "c": "9c50dc1476c641c917efd33a945f2ac5528e07558c1d104f83de167dec75d8d0"
+   },
+   "miniatura_oid": {
+    "a": "e0a014b4aee2fe338383103fd0271c6596a19e2c"
+   },
+   "rotulo_c": "Scared of less?",
+   "impresiones_dia": 2.44,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "PXMUq6SGzyU",
+   "slug": "snooze-number-four",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/snooze-number-four/ab",
+   "set_hash": "3215a951b28e3bfc",
+   "titulos": {
+    "a": "How to Stop Hitting Snooze (Cella, Snooze Number Four)",
+    "b": "Snooze Number Four, Then One Alarm: Cella Gets Up",
+    "c": "Hit Snooze Four Times Today? Cella Did Too"
+   },
+   "titulo_a_aprobado": "How to Stop Hitting Snooze (Cella, Snooze Number Four)",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/snooze-number-four/portada.jpg",
+    "b": "earn/naos/cola/aprobar/snooze-number-four/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/snooze-number-four/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "a047c9b83622217cd65899e8ba3a14200a13533dc2daf4f5f64e8277d12aaa82",
+    "c": "b7b1f1ee516f85abfa1a2e1dbb70a29a0f2156345e409923c6e94a282eb10d99"
+   },
+   "miniatura_oid": {
+    "a": "67e802381bd389783fe6903d3500bae5fb46a116"
+   },
+   "rotulo_c": "Your fourth snooze",
+   "impresiones_dia": 2.33,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "YBC_QLXkNUY",
+   "slug": "almanac-s02-2026-12-06-yt",
+   "formato": "short",
+   "inicio": "2026-12-16",
+   "fase": 0,
+   "set": "earn/naos/cola/aprobar/almanac-s02-2026-12-06-yt/ab",
+   "set_hash": "242e61cad33d5e46",
+   "titulos": {
+    "a": "This week Saturn and Jupiter swap directions, and Cella is not convinced",
+    "b": "Saturn Turns Forward Thursday, Jupiter Back Saturday",
+    "c": "Saturn and Jupiter Switch This Week. Will You Notice?"
+   },
+   "titulo_a_aprobado": "This week Saturn and Jupiter swap directions, and Cella is not convinced",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/almanac-s02-2026-12-06-yt/portada.jpg",
+    "b": "earn/naos/cola/aprobar/almanac-s02-2026-12-06-yt/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/almanac-s02-2026-12-06-yt/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "3f0adeea984877dc0b05b7c911938e9e19231e72b21ed15c3b8fc52d8f9ba712",
+    "c": "ec956681d834752ce751dfb6a7eec111743c078bbb4fab331cbedbf758f311a1"
+   },
+   "miniatura_oid": {
+    "a": "56e3137ffbd75d9935f6a2bbcdea85f5c70e4403"
+   },
+   "rotulo_c": "Will you notice?",
+   "impresiones_dia": 2.33,
+   "calendario": [
+    [
+     "2026-12-16",
+     "a"
+    ],
+    [
+     "2026-12-18",
+     "b"
+    ],
+    [
+     "2026-12-20",
+     "c"
+    ],
+    [
+     "2026-12-22",
+     "b"
+    ],
+    [
+     "2026-12-24",
+     "c"
+    ],
+    [
+     "2026-12-26",
+     "a"
+    ],
+    [
+     "2026-12-28",
+     "c"
+    ],
+    [
+     "2026-12-30",
+     "a"
+    ],
+    [
+     "2027-01-01",
+     "b"
+    ],
+    [
+     "2027-01-03",
+     "a"
+    ],
+    [
+     "2027-01-05",
+     "b"
+    ],
+    [
+     "2027-01-07",
+     "c"
+    ],
+    [
+     "2027-01-09",
+     "b"
+    ],
+    [
+     "2027-01-11",
+     "c"
+    ],
+    [
+     "2027-01-13",
+     "a"
+    ],
+    [
+     "2027-01-15",
+     "c"
+    ],
+    [
+     "2027-01-17",
+     "a"
+    ],
+    [
+     "2027-01-19",
+     "b"
+    ],
+    [
+     "2027-01-21",
+     "fin (ganador o a)"
+    ]
+   ]
+  },
+  {
+   "video": "w7Ail4kkJs4",
+   "slug": "dj-p3",
+   "formato": "short",
+   "inicio": "2026-12-17",
+   "fase": 1,
+   "set": "earn/naos/cola/aprobar/dj-p3/ab",
+   "set_hash": "5c7300da5b5b5e24",
+   "titulos": {
+    "a": "Why Does Everyone Want to Be the DJ? A Topographic Flight",
+    "b": "A Flight Over the Map of Who Wants to Be the DJ",
+    "c": "Do You Want to Be the DJ? Most People Do"
+   },
+   "titulo_a_aprobado": "Why Does Everyone Want to Be the DJ? A Topographic Flight",
+   "miniaturas": {
+    "a": "earn/naos/cola/aprobar/dj-p3/portada.jpg",
+    "b": "earn/naos/cola/aprobar/dj-p3/ab/b.jpg",
+    "c": "earn/naos/cola/aprobar/dj-p3/ab/c.jpg"
+   },
+   "miniatura_sha": {
+    "a": null,
+    "b": "5305b08df9b80d5b55cebe3cb568b9fe255bdb3ec7972e76a18f003eb6793f30",
+    "c": "bb0f1d49a3681561978318bc8642eea6a2ccfcb11da152440e52ff9838342c72"
+   },
+   "miniatura_oid": {
+    "a": "698657719184566baa804e49574a13a8f92b55b1"
+   },
+   "rotulo_c": "DJ, or dancer?",
+   "impresiones_dia": 2.22,
+   "calendario": [
+    [
+     "2026-12-17",
+     "a"
+    ],
+    [
+     "2026-12-19",
+     "b"
+    ],
+    [
+     "2026-12-21",
+     "c"
+    ],
+    [
+     "2026-12-23",
+     "b"
+    ],
+    [
+     "2026-12-25",
+     "c"
+    ],
+    [
+     "2026-12-27",
+     "a"
+    ],
+    [
+     "2026-12-29",
+     "c"
+    ],
+    [
+     "2026-12-31",
+     "a"
+    ],
+    [
+     "2027-01-02",
+     "b"
+    ],
+    [
+     "2027-01-04",
+     "a"
+    ],
+    [
+     "2027-01-06",
+     "b"
+    ],
+    [
+     "2027-01-08",
+     "c"
+    ],
+    [
+     "2027-01-10",
+     "b"
+    ],
+    [
+     "2027-01-12",
+     "c"
+    ],
+    [
+     "2027-01-14",
+     "a"
+    ],
+    [
+     "2027-01-16",
+     "c"
+    ],
+    [
+     "2027-01-18",
+     "a"
+    ],
+    [
+     "2027-01-20",
+     "b"
+    ],
+    [
+     "2027-01-22",
+     "fin (ganador o a)"
+    ]
+   ]
+  }
+ ],
+ "fuera": [
+  {
+   "video": "-IMlfgNcZ_8",
+   "slug": "why-the-chat-forgets",
+   "titulo": "Why the chat forgets",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "-ONSRlBkaiY",
+   "slug": "go-to-the-mountains",
+   "titulo": "If someone sent you this, they would go with you",
+   "motivo": "sin set"
+  },
+  {
+   "video": "-SK1BshvLEw",
+   "slug": "lamp-for-the-squint",
+   "titulo": "Cella turns on the lamp",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "-U2Jv-Zf2Rs",
+   "slug": "a-song-they-loved",
+   "titulo": "Their song came on: I stop and let it play",
+   "motivo": "sin set"
+  },
+  {
+   "video": "-V3dZAI9pb8",
+   "slug": "my-jaw-locked",
+   "titulo": "A message comes in: phone down, one slow in, three steps out",
+   "motivo": "sin set"
+  },
+  {
+   "video": "-jNXwSzUwXk",
+   "slug": "tidy-for-guests",
+   "titulo": "Me tidying up before guests arrive",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "-ujJe5HXBRM",
+   "slug": "nobody-saw",
+   "titulo": "I tripped on the stairs",
+   "motivo": "sin set"
+  },
+  {
+   "video": "01ObzYQVepw",
+   "slug": "check-it-off-on-paper-c",
+   "titulo": "Checking it off on paper",
+   "motivo": "sin set"
+  },
+  {
+   "video": "0Fqc6SKue6Y",
+   "slug": "watch-the-seedling-c",
+   "titulo": "Watching the seedling",
+   "motivo": "sin set"
+  },
+  {
+   "video": "0N0YWnSDoXk",
+   "slug": "maha-mantra-16-seconds",
+   "titulo": "Maha Mantra in 16 Seconds: Attract Good Karma (or Just Lower Your Cortisol)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "0TLDWGIxyDQ",
+   "slug": "water-the-droopy-plant",
+   "titulo": "Cella waters a plant that isn't hers",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "0Z5S8EvB8m8",
+   "slug": null,
+   "titulo": "Four calm exercises, one round each",
+   "motivo": "sin set"
+  },
+  {
+   "video": "0ZpAlhpaXHY",
+   "slug": "phone-keys-wallet",
+   "titulo": "Me patting my pockets before I leave",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "0bp1ErbbpW0",
+   "slug": "maha-mantra-seen-since-tuesday",
+   "titulo": "The Maha Mantra for a Message Seen Since Tuesday and Still Unanswered",
+   "motivo": "sin set"
+  },
+  {
+   "video": "10y_029pW3U",
+   "slug": "she-will-not-ask",
+   "titulo": "She has no hands. She will not ask.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "1Aw0kKW317w",
+   "slug": "the-bag-before-you-ask",
+   "titulo": "Taking the bag before they ask",
+   "motivo": "sin set"
+  },
+  {
+   "video": "1lIRP4Zy8Hk",
+   "slug": "brunch-staff-unpaid",
+   "titulo": "Congrats: you're brunch staff",
+   "motivo": "sin set"
+  },
+  {
+   "video": "214LrdI1w-0",
+   "slug": "hour-six-still-you",
+   "titulo": "6 hours into GTA 6 and I'm still me",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "2BPyZb9PYSo",
+   "slug": "dtt-two-people-one-fact",
+   "titulo": "Introducing two people? Give each one a fact",
+   "motivo": "sin set"
+  },
+  {
+   "video": "2HbsysLPbQQ",
+   "slug": "still-full-glass",
+   "titulo": "Me drinking more water starting today",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "2MfdLKPD4E0",
+   "slug": "fortune-after-the-bite",
+   "titulo": "You will know after the second bite",
+   "motivo": "sin set"
+  },
+  {
+   "video": "2MzUUQNpsm0",
+   "slug": null,
+   "titulo": "Find your words: a name, a limit, a sentence (4 steps)",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "2_8_LPe3bx4",
+   "slug": null,
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "2gNMyNeakgI",
+   "slug": "cella-contesta-are-you-ai",
+   "titulo": "Are you an AI? Cella answers",
+   "motivo": "sin la miniatura a en git (no se podría volver a la aprobada)"
+  },
+  {
+   "video": "2iqlZ1VxijY",
+   "slug": "expl-moon-folklore-s4",
+   "titulo": "Never point at the moon: the old rule and the rest of her month",
+   "motivo": "sin set"
+  },
+  {
+   "video": "2qxIYYUBces",
+   "slug": "bed-by-ten",
+   "titulo": "Me going to bed early tonight",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "3BiXnlt9Hlg",
+   "slug": "thankful-for-me",
+   "titulo": "Thanksgiving is Thursday: three things you're thankful for",
+   "motivo": "sin set"
+  },
+  {
+   "video": "3E38mSAoT_I",
+   "slug": "rutina-5am",
+   "titulo": "My 5 a.m. routine: still asleep",
+   "motivo": "sin set"
+  },
+  {
+   "video": "3GktC5jlnnE",
+   "slug": "eau-de-domingo",
+   "titulo": "Eau de domingo",
+   "motivo": "sin set"
+  },
+  {
+   "video": "3IFC07-Rfzs",
+   "slug": "fifty-fifty-snack",
+   "titulo": "Me splitting the snack fifty fifty",
+   "motivo": "sin set"
+  },
+  {
+   "video": "3MT-li4A3yE",
+   "slug": "almanac-s06-2026-12-20-yt",
+   "titulo": "Wednesday's Cold Moon is the closest full moon of 2026",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "3ZPTd0X25xw",
+   "slug": "hold-a-seat",
+   "titulo": "A book on the seat until you arrive",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "3__XyX8Dahs",
+   "slug": "phone-in-another-room",
+   "titulo": "Me putting my phone away to focus",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "3_i_jWgKyrY",
+   "slug": "dj-p2",
+   "titulo": "Pencil Animation: To Us, Parties Are Spiritual Events",
+   "motivo": "sin set"
+  },
+  {
+   "video": "3lDseSdJMH4",
+   "slug": "posture-reset",
+   "titulo": "Me fixing my posture again",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "3q6WL3fdUSI",
+   "slug": "a-book-with-a-star",
+   "titulo": "A book with a star inside",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "3tKWd5q6v-A",
+   "slug": "wanted-the-other-fork",
+   "titulo": "Wanted: whoever has the other fork",
+   "motivo": "sin set"
+  },
+  {
+   "video": "4Mvc6fHEiMY",
+   "slug": "who-gets-the-check",
+   "titulo": "Me and my friend and the check",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "4VfOb9GRmfE",
+   "slug": "wrong-room-rmx-encuadre",
+   "titulo": "Forgot why I came up: stop, say what for, one step down",
+   "motivo": "sin set"
+  },
+  {
+   "video": "4aJ_vW8uFJM",
+   "slug": "thanks-with-a-detail",
+   "titulo": "Me adding one detail to thanks",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "4hBaDkSNiu0",
+   "slug": "dtt-the-end-time-up-front",
+   "titulo": "Say how long you have before you start",
+   "motivo": "sin set"
+  },
+  {
+   "video": "4i0uY6snveQ",
+   "slug": "expl-microseasons-s4",
+   "titulo": "The first frost, light rain, maple leaves: autumn in Japan's old almanac",
+   "motivo": "sin set"
+  },
+  {
+   "video": "4iWwoXCfZeY",
+   "slug": "plans-cancelled",
+   "titulo": "When plans get cancelled (tiny party)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "4uzS5VFiRYM",
+   "slug": "date-on-the-lid",
+   "titulo": "The date on the lid answers it",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "4yf17Fx9HRs",
+   "slug": "drink-too-hot",
+   "titulo": "Me waiting for my drink to cool",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "5KZykAcw74M",
+   "slug": "feet-on-the-floor-house",
+   "titulo": "When my eyes open: feet on the floor, in, a long sigh",
+   "motivo": "sin set"
+  },
+  {
+   "video": "5PieTw55yc0",
+   "slug": "socks-before-the-dial",
+   "titulo": "Socks before the dial",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "5SnD2HkbQu8",
+   "slug": "om-mani-padme-hum-annoyed-at-you",
+   "titulo": "Om Mani Padme Hum for the Person You're Annoyed At (It Might Be You)",
+   "motivo": "sin la miniatura a en git (no se podría volver a la aprobada)"
+  },
+  {
+   "video": "5SsJRBbCiOI",
+   "slug": null,
+   "titulo": "Más de 150 amigos. ¿Cuántos en una crisis?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "5aUlenEX8L0",
+   "slug": "let-the-silence-sit",
+   "titulo": "Me letting the silence sit",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "5ez3uvry6QA",
+   "slug": "five-minutes-away",
+   "titulo": "Me saying I'm five minutes away",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "5ikOe3L5EQw",
+   "slug": "moved-over-at-the-stove",
+   "titulo": "Cooking alone, then you walked in. I moved over.",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "5r9PTIsr7XU",
+   "slug": "mirror-last-look",
+   "titulo": "Me taking one last look in the mirror",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "5vXmISUXCVc",
+   "slug": "walk-at-their-pace-c",
+   "titulo": "Walking at their pace",
+   "motivo": "sin set"
+  },
+  {
+   "video": "61afcKOpwlQ",
+   "slug": "deviance-g7",
+   "titulo": "Value of a Statistical Life: Why Small Risks Feel Terrifying Now",
+   "motivo": "sin set"
+  },
+  {
+   "video": "6_gng1dprE4",
+   "slug": "check-it-off-on-paper-l",
+   "titulo": "Checking it off on paper",
+   "motivo": "sin set"
+  },
+  {
+   "video": "6ioYSjbGntY",
+   "slug": "cella-contesta-one-chair",
+   "titulo": "Why only one chair? Cella answers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "71qcooQTHUc",
+   "slug": "lamp-for-the-squint",
+   "titulo": "Cella turns on the lamp",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "7877Pt39QfM",
+   "slug": "hold-the-first-bite",
+   "titulo": "One breath before the first bite",
+   "motivo": "sin set"
+  },
+  {
+   "video": "7JgAgmwX_UE",
+   "slug": "om-mani-padme-hum-stop-replaying-today",
+   "titulo": "Om Mani Padme Hum at Night: Stop Replaying Today (or Maybe Just Breathe Slower)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "7Md1H-TKrnY",
+   "slug": "joke-explained",
+   "titulo": "Me explaining my own joke",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "7_8HYdlqEZs",
+   "slug": "fill-in-todays-dot",
+   "titulo": "Coloring in today's dot",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "7b45pAtbgBI",
+   "slug": "warm-up-forever",
+   "titulo": "Me warming up before my run",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "7eE8QakgOcg",
+   "slug": "almanac-s08-2026-12-27-yt",
+   "titulo": "Venus before dawn and the first meteors of 2027, with Cella's alarm",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "7lDZ1-Zsh8s",
+   "slug": "read-debs-s1-yt",
+   "titulo": "Debs, 1918: \"While there is a soul in prison, I am not free\"",
+   "motivo": "sin set"
+  },
+  {
+   "video": "7yTYEM8e738",
+   "slug": "breaking-cella",
+   "titulo": "Breaking: local Cella says 'I'm fine' for the ninth time",
+   "motivo": "sin set"
+  },
+  {
+   "video": "83aBLB2vpHI",
+   "slug": "rehearsed-comeback-3am",
+   "titulo": "Me at 3 a.m. winning an argument from 2019",
+   "motivo": "sin set"
+  },
+  {
+   "video": "8AnwdSsW0Tg",
+   "slug": "faces-first",
+   "titulo": "Eating together: when the plate lands, faces first",
+   "motivo": "sin set"
+  },
+  {
+   "video": "8RHURpMG_64",
+   "slug": "loading-after-the-dlc",
+   "titulo": "Loading... after the GTA 6 DLC",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "8XecTynxCLw",
+   "slug": "maha-mantra-in-the-airport-line",
+   "titulo": "The Maha Mantra in the Airport Line, Where Nobody Is Moving",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "8hgXu13ajZ8",
+   "slug": "let-them-finish",
+   "titulo": "Cella lets them finish",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "8w9ZS7SgzxI",
+   "slug": "crown-we-should-hang-out-receipt",
+   "titulo": "We should hang out, itemized",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "91Iy5D6Id8I",
+   "slug": "one-more-kilo",
+   "titulo": "Progressive Overload: Same Weight Every Week? One More Kilo",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "937FYJPhNBo",
+   "slug": "maha-mantra-kirtan-karma-brunch",
+   "titulo": "Maha Mantra Kirtan Before Brunch: Tell Your Karma I Said Hi",
+   "motivo": "sin set"
+  },
+  {
+   "video": "9HKtIi4GqvE",
+   "slug": "say-it-out-loud-before-pie",
+   "titulo": "Before dessert, say one thank-you out loud",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "9Q6VUtk7XjA",
+   "slug": "see-the-moon-v3",
+   "titulo": "If you're seeing this, go see the moon together",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "9y3bMN6F1aw",
+   "slug": "the-pot-boiled-over",
+   "titulo": "If the pot boils over: heat down, in, deeper, one long out",
+   "motivo": "sin set"
+  },
+  {
+   "video": "A-kFeY_mTmk",
+   "slug": "walk-no-podcast",
+   "titulo": "Go for a walk without a podcast",
+   "motivo": "sin set"
+  },
+  {
+   "video": "A38YetyUlBA",
+   "slug": "knowing-every-word",
+   "titulo": "Me knowing every word of the song",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "ABZJpx3UDAk",
+   "slug": "primero-comer-con-alguien",
+   "titulo": "Primero, comer con alguien",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ACTUOHUMC80",
+   "slug": "no-hands-things-come-to-me-yt",
+   "titulo": "One is for you.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "AWymUtBYp5c",
+   "slug": "languages-r4-cella",
+   "titulo": "How Many Hours to Learn a Language? Sofia Balderson Says Hundreds",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Ab4qF5uP-T4",
+   "slug": "bad-hider",
+   "titulo": "Hiding badly (hide and seek with a friend)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "AccIZMP32-A",
+   "slug": "party-reason-none",
+   "titulo": "Party. Reason: none.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "AqYKfzDCOAo",
+   "slug": "wrong-room",
+   "titulo": "Forgot why I came up: stop, say what for, one step down",
+   "motivo": "sin set"
+  },
+  {
+   "video": "AuAa-SekrDw",
+   "slug": "deviance-g1",
+   "titulo": "Why the Risks Our Grandparents Took Feel Unthinkable Now",
+   "motivo": "sin set"
+  },
+  {
+   "video": "AuYDLgrmuew",
+   "slug": "humbled-and-thrilled",
+   "titulo": "Nobody is 'humbled and thrilled' by a Tuesday",
+   "motivo": "sin set"
+  },
+  {
+   "video": "BAi-GpnQtWA",
+   "slug": "tutorial-calling-mom-back",
+   "titulo": "Tutorial: calling your mom back (GTA 6 edition)",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "BLj9zbHhcEI",
+   "slug": "dj-p5",
+   "titulo": "Topographic Map Animation: When the Music Keeps Time",
+   "motivo": "sin set"
+  },
+  {
+   "video": "BMnP47msTjk",
+   "slug": "and-then-what",
+   "titulo": "Me asking and then what",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "BaERQbO-ecw",
+   "slug": "crown-we-should-hang-out-receipt",
+   "titulo": "We should hang out, itemized",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "Bbm0WZAkhFg",
+   "slug": "one-more-photo",
+   "titulo": "Me taking just one more photo",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "BfKVCNZsnQg",
+   "slug": "this-is-naos-now",
+   "titulo": "How to use NAOS. Any door, any day.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "BgP4sES6RE8",
+   "slug": "the-doors-open",
+   "titulo": "Ride the metro together",
+   "motivo": "sin set"
+  },
+  {
+   "video": "BlLHM2F0o1g",
+   "slug": "plan-vs-reality",
+   "titulo": "Saturday plan vs. Saturday",
+   "motivo": "sin set"
+  },
+  {
+   "video": "BlmxklS5a9o",
+   "slug": "like-a-peasant-wise",
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Bq--74i8HNA",
+   "slug": "the-book-in-the-middle",
+   "titulo": "The book in the middle",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "BuHvwyfF5Dg",
+   "slug": "almanac-s07-2026-12-25-yt",
+   "titulo": "108 bells, soba and a first shrine visit: Japan turns the year",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "BwvMaOXGfTI",
+   "slug": "door-the-box-with-a-label",
+   "titulo": "Label the box before you shelve it for next year",
+   "motivo": "sin set"
+  },
+  {
+   "video": "C6gi6fG8T6s",
+   "slug": "wave-back-wrong",
+   "titulo": "Me waving back at someone who wasn't waving at me",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "C87-XajKCFI",
+   "slug": "book-the-slot",
+   "titulo": "Eight-thirty, booked",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "C92wzina-7s",
+   "slug": "naos-style-amy-cold-open-yt",
+   "titulo": "Step One Is You: An Essay Drawn on Air",
+   "motivo": "sin set"
+  },
+  {
+   "video": "CBUmbiWHG14",
+   "slug": "recalculating",
+   "titulo": "Me knowing exactly where I'm going",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "CN5bCNbXRjA",
+   "slug": "maha-mantra-before-monday-inbox",
+   "titulo": "The Maha Mantra Before Your Monday Inbox: Two Rounds, Then Open the Tab",
+   "motivo": "sin set"
+  },
+  {
+   "video": "CVmCZA_Cl_A",
+   "slug": null,
+   "titulo": "The Tenth One: the one who counts, and the witness",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Ckec562d5WY",
+   "slug": "no-words-half-the-bags",
+   "titulo": "Two heavy bags, and someone meets her halfway",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "CknW0MOMJlw",
+   "slug": "spot-the-difference",
+   "titulo": "Something changes every loop. Spot it.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "D1aTTkwifQM",
+   "slug": "om-mani-padme-hum-flowers-wave",
+   "titulo": "Om Mani Padme Hum, Chanted Like You Mean It: Compassion for Free (Brain Scan Not Included)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "DBR5RYzWkaU",
+   "slug": "expl-moon-folklore-long",
+   "titulo": "Moon folklore of Britain and Ireland: the whole month, phase by phase (full telling)",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "DFFKf3ZRAdo",
+   "slug": null,
+   "titulo": "Más de 150 amigos y cuatro sillas: ¿a quién llamarías a las 3?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Dy_B_7g-JjI",
+   "slug": "world-2027-01-kolkata-yt",
+   "titulo": "50th International Kolkata Book Fair, Kolkata: 22 January to 3 February 2027",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "ETSa_tCGQmg",
+   "slug": null,
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "EUSnaWuJeM0",
+   "slug": "cella-s1e01-six-am",
+   "titulo": "Day one, 6:00 a.m.",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "EckgGxNMvoM",
+   "slug": "leftover-claim",
+   "titulo": "Claiming the leftovers, no sorry",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "EoxyKOR5VBw",
+   "slug": "save-for-later",
+   "titulo": "Me saving articles to read later",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "EqtW4SmBvr8",
+   "slug": "three-stars-one-email-yt",
+   "titulo": "3 wanted stars for avoiding one email · GTA 6 but it's my Tuesday",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "ErR308K1Yhs",
+   "slug": "nodding-along",
+   "titulo": "Me nodding like I'm listening",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "F-w0ThQyUsQ",
+   "slug": "explore-topo-h-dic",
+   "titulo": "Gas Giant Planet Animation: Weather Set by an Orchestra",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "F55GZlA5GBc",
+   "slug": "no-worries-many-worries",
+   "titulo": "Me typing 'no worries!' with many worries",
+   "motivo": "sin set"
+  },
+  {
+   "video": "FCBe1NdBSx8",
+   "slug": "cella-contesta-all-day",
+   "titulo": "What do you do all day? Cella answers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "FDPB0Y56AHc",
+   "slug": "name-the-file",
+   "titulo": "A file name that says what it is",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "FUV-rpOzcSs",
+   "slug": "yawn-group-project",
+   "titulo": "Yawns are a group project",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "FWTYUyyb2ps",
+   "slug": "how-many-times",
+   "titulo": "How many times today?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "F_qHGoilV9o",
+   "slug": "om-mani-padme-hum-sunday-karma",
+   "titulo": "Om Mani Padme Hum, Ten Rounds, Because Monday Is Coming",
+   "motivo": "sin la miniatura a en git (no se podría volver a la aprobada)"
+  },
+  {
+   "video": "Fip7ZQgiR18",
+   "slug": "just-milk",
+   "titulo": "Me going out for just milk",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "Fr2swfosOn8",
+   "slug": "hoy-no-se-ve-la-luna",
+   "titulo": "The moon isn't out tonight. It's still there.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "FwUcprPBRkg",
+   "slug": "bed-by-ten",
+   "titulo": "Me going to bed early tonight",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "G4zgVIJ2-JA",
+   "slug": "half-moon-honest",
+   "titulo": "The moon went from nothing to half in eight days",
+   "motivo": "sin set"
+  },
+  {
+   "video": "GAEvjAE1Opw",
+   "slug": "save-for-later",
+   "titulo": "Me saving articles to read later",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "G_LWdOl2-as",
+   "slug": "read-debs-full-yt",
+   "titulo": "Eugene V. Debs to the court, 1918: \"while there is a soul in prison, I am not free\" (full reading)",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "Geq6FOXT9jU",
+   "slug": "let-her-do-the-lid",
+   "titulo": "Letting her do it",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "GeuTvIdP4Iw",
+   "slug": "compliment-ping-pong",
+   "titulo": "Me and a compliment I can't take",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "GfRDJOBTKsE",
+   "slug": "i-know-me",
+   "titulo": "I know me",
+   "motivo": "sin set"
+  },
+  {
+   "video": "GiNUK9NCSeo",
+   "slug": "hare-krishna-monday-mountain-kirtan",
+   "titulo": "Hare Krishna for Monday Dread: a Karma Reset Nobody Asked For (Your Cortisol Might Have)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "GmgFfTDWHLk",
+   "slug": "apology-in-five-words",
+   "titulo": "The three-paragraph apology",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "GoHF8_Rtl0Y",
+   "slug": "expl-microseasons-s2",
+   "titulo": "Rotting grass turns into fireflies: a five-day season in old Japan",
+   "motivo": "sin set"
+  },
+  {
+   "video": "GuoN6o8XEy0",
+   "slug": "why-did-i-come-here",
+   "titulo": "Me walking into the kitchen and forgetting why",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "GzMILExbbUM",
+   "slug": "stop-the-beep",
+   "titulo": "Me beating the timer before it beeps",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "H31VszO8-nQ",
+   "slug": "for-whoever-still-picks-up",
+   "titulo": "For whoever still picks up",
+   "motivo": "sin set"
+  },
+  {
+   "video": "H8sGaV-3av8",
+   "slug": "the-thermos-you-forgot",
+   "titulo": "The thing you forgot",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "HBZy4xtb8DU",
+   "slug": "at-2-47-am",
+   "titulo": "Me at 2:47",
+   "motivo": "sin set"
+  },
+  {
+   "video": "HRwr1w8K4YI",
+   "slug": "the-other-plate",
+   "titulo": "If someone sent you this, you get the other plate",
+   "motivo": "sin set"
+  },
+  {
+   "video": "HU3S9BbfWR8",
+   "slug": "oven-on-first",
+   "titulo": "Oven on before the onions",
+   "motivo": "sin set"
+  },
+  {
+   "video": "HVkTaSHAnDE",
+   "slug": "a-page-while-it-boils",
+   "titulo": "A page while the pot boils",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "HZVgM-p2Sxg",
+   "slug": "it-can-wait-two-breaths",
+   "titulo": "It can wait two breaths",
+   "motivo": "sin set"
+  },
+  {
+   "video": "HeDn9RK28iQ",
+   "slug": "not-labeling-it",
+   "titulo": "'We're not labeling it' means you're a hobby",
+   "motivo": "sin set"
+  },
+  {
+   "video": "HwM7LmarYI8",
+   "slug": "bye-bye-bye",
+   "titulo": "Me and my friend ending the call",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "IGS1HM7zBBE",
+   "slug": null,
+   "titulo": "a still face can hide a busy body",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ISrn-b76B-k",
+   "slug": "i-dont-wait-for-the-gym",
+   "titulo": "Movement snacks: I don't wait for the gym",
+   "motivo": "sin set"
+  },
+  {
+   "video": "IT7Hk8Q-uM0",
+   "slug": "the-office-knew-first",
+   "titulo": "Me finding out last when the whole office already knew",
+   "motivo": "sin set"
+  },
+  {
+   "video": "IePeFuB3ITc",
+   "slug": "agenda-first",
+   "titulo": "Three lines, and the hour has a shape",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "JBwLG13YrQg",
+   "slug": "nobody-saw-h1",
+   "titulo": "For whoever tripped today",
+   "motivo": "sin set"
+  },
+  {
+   "video": "JLNCnNyCV0M",
+   "slug": "ask-for-the-way",
+   "titulo": "Not asking for directions",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "JPjOnbrqmEU",
+   "slug": "maha-mantra-before-the-family-chat",
+   "titulo": "The Maha Mantra Before the Family Group Chat Starts Planning Thursday",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "K7uPlvGE0N0",
+   "slug": null,
+   "titulo": "Chips fell, a ship sank: what moved markets | NAOS Tape 15 Oct",
+   "motivo": "sin set"
+  },
+  {
+   "video": "KJ2JHhBVUz4",
+   "slug": "bump-hello",
+   "titulo": "For whoever you have a hello with",
+   "motivo": "sin set"
+  },
+  {
+   "video": "KK1zj7HTo0Y",
+   "slug": "weather-small-talk",
+   "titulo": "Me making small talk about the weather",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "KQAZm28KsMs",
+   "slug": "explore-topo-b-dic",
+   "titulo": "Audio Reactive Landscape: Industrial Techno as Terrain",
+   "motivo": "sin set"
+  },
+  {
+   "video": "KSBRLLJ7UrA",
+   "slug": "warm-the-mug-first",
+   "titulo": "Warming the mug first",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "L3N0HrUe97Q",
+   "slug": "no-words-the-note-in-the-middle",
+   "titulo": "The hard one goes in the middle of the list",
+   "motivo": "sin set"
+  },
+  {
+   "video": "LRVvTqC6a_Y",
+   "slug": "one-more-kilo",
+   "titulo": "Progressive Overload: Same Weight Every Week? One More Kilo",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "LeYbVTR5Yls",
+   "slug": null,
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "LebiRAjLp_c",
+   "slug": "choose-a-seat",
+   "titulo": "Me choosing a seat in an empty room",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "M1CnBid7MdQ",
+   "slug": "sparkler-at-the-window",
+   "titulo": "Two Cellas watch the fireworks (Bonfire Night)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "MCTaqMmyh88",
+   "slug": "the-umbrella-waits",
+   "titulo": "If someone lends me an umbrella: I pass it on, in and out",
+   "motivo": "sin set"
+  },
+  {
+   "video": "MG0vwKMU8r0",
+   "slug": "starting-at-the-next-hour",
+   "titulo": "Me starting at 10:00",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "MGP32Do-Wcs",
+   "slug": "find-the-moment",
+   "titulo": "Movement snacks: find the moment",
+   "motivo": "sin set"
+  },
+  {
+   "video": "MN5wsPwUVyc",
+   "slug": "npc-on-the-corner-since-2013-yt",
+   "titulo": "The NPC who's been waiting for GTA 6 since 2013",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "MUpJkGma6I8",
+   "slug": "who-gets-the-check",
+   "titulo": "Me and my friend and the check",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "MZvuDhOmXG4",
+   "slug": "did-you-hear-cold-shower",
+   "titulo": "Cold Shower Challenge: Did You Hear What Cella Did?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "MbmGMY2foh8",
+   "slug": "om-mani-padme-hum-chant-badly",
+   "titulo": "Om Mani Padme Hum for People Who Can't Meditate: Bad Singers Welcome, Mountains Don't Judge",
+   "motivo": "sin la miniatura a en git (no se podría volver a la aprobada)"
+  },
+  {
+   "video": "N2L_pW4ULds",
+   "slug": "loy-krathong-for-two",
+   "titulo": "Floating a krathong for the full moon",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "N2hVqlNJxDo",
+   "slug": "the-usual",
+   "titulo": "Me reading the menu to order the usual",
+   "motivo": "sin set"
+  },
+  {
+   "video": "NG_voIWGzyQ",
+   "slug": null,
+   "titulo": "Cold Shower Challenge: Did You Hear What Cella Did?",
+   "motivo": "sin la miniatura a en git (no se podría volver a la aprobada)"
+  },
+  {
+   "video": "NbKud85r1bk",
+   "slug": "look-up-tonight",
+   "titulo": "Look up tonight. Bring someone.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "NpixU_vUGvQ",
+   "slug": "my-shoulders-rose",
+   "titulo": "A message comes in, my shoulders rise: phone down, one slow in, three steps out",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Ns2YDnkpjsU",
+   "slug": "walk-them-to-the-door-l",
+   "titulo": "Walking them to the door",
+   "motivo": "sin set"
+  },
+  {
+   "video": "NwzFQ92g2t0",
+   "slug": "look-where-you-look",
+   "titulo": "You were looking out the window. I looked too.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "O3A1fCfapp0",
+   "slug": "read-the-recipe-to-the-end",
+   "titulo": "The recipe, step one",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "O9EPyRh8qQY",
+   "slug": "you-too-to-the-waiter",
+   "titulo": "Me telling the waiter you too",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "OJbnOaJoPno",
+   "slug": "until-the-door-closes",
+   "titulo": "Cella stays until the door closes",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "OpVIap8QhWU",
+   "slug": "plant-person",
+   "titulo": "I'm a plant person (the plants disagree)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Opp_BTPjoow",
+   "slug": "first-five-minutes",
+   "titulo": "The first five minutes",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Owj6s9IbZwo",
+   "slug": "not-today-cloud",
+   "titulo": "If someone lends me an umbrella, I pass it on",
+   "motivo": "sin set"
+  },
+  {
+   "video": "PF5TfPYISZQ",
+   "slug": "in-the-way-of-the-door",
+   "titulo": "The envelope on the floor by the door",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "PJFUY82uLCA",
+   "slug": "no-hands-we-bump-rmx-orden",
+   "titulo": "No hands. We bump.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "PKr95Efkg8o",
+   "slug": "world-2027-01-paris-yt",
+   "titulo": "Haute Couture spring-summer 2027, Paris: 25 to 28 January 2027",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "PjMdRoZ4-EY",
+   "slug": "one-chip",
+   "titulo": "Me having just one",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "PkZvY58KX94",
+   "slug": null,
+   "titulo": "You are the tenth. Or are you?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Q2tbSiZXirk",
+   "slug": "a-lamp-left-on",
+   "titulo": "If a name comes to mind, I leave a lamp on",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Q7K_zk_j5GA",
+   "slug": "packing-light",
+   "titulo": "Me packing light for the trip",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "Q84VBoQFE4Y",
+   "slug": "bagging-area",
+   "titulo": "Me at self-checkout feeling like a pro",
+   "motivo": "sin set"
+  },
+  {
+   "video": "QPL48n0z9JI",
+   "slug": "a-coat-on-the-chair",
+   "titulo": "A coat on the chair: thanks, one slow in, one step down",
+   "motivo": "sin la miniatura a en git (no se podría volver a la aprobada)"
+  },
+  {
+   "video": "QZRs7C1-Dp4",
+   "slug": "first-eat-with-someone",
+   "titulo": "First eat with someone",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Q_ZMrPfVQJM",
+   "slug": "waited-up",
+   "titulo": "For whoever waited up",
+   "motivo": "sin set"
+  },
+  {
+   "video": "QpHCFeFlrTg",
+   "slug": "pto-guy-booked-2024-yt",
+   "titulo": "GTA 6 gamer archetypes 01: the guy who booked PTO in 2024",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "QsPPP5PvUsg",
+   "slug": "room-for-you",
+   "titulo": "For whoever is cold at the window",
+   "motivo": "sin set"
+  },
+  {
+   "video": "R4Nl9YfC51A",
+   "slug": null,
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "R7werL_Qf7k",
+   "slug": "expl-microseasons-s5",
+   "titulo": "From 12 December, bears shut themselves in their dens: Japan's 72 microseasons",
+   "motivo": "sin set"
+  },
+  {
+   "video": "RC5fZz9_hGc",
+   "slug": "say-it-out-loud-before-pie",
+   "titulo": "Before dessert, say one thank-you out loud",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "RK6qPa7PchM",
+   "slug": "el-que-toca",
+   "titulo": "Knock knock. If someone sent you this, they're the one knocking",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ROAo2KNFgho",
+   "slug": "my-mind-gets-a-vote-later",
+   "titulo": "My mind gets a vote later",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ROG74UEkHdc",
+   "slug": "read-the-steps-first",
+   "titulo": "Me reading the steps first",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "RPms7nz_i0I",
+   "slug": "cella-s1e03-takeout",
+   "titulo": "I planned 7 flawless dinners",
+   "motivo": "sin set"
+  },
+  {
+   "video": "RS-tkt5RzoY",
+   "slug": "read-debs-x1-yt",
+   "titulo": "Eugene V. Debs to the court, 1918: \"I can see the dawn of the better day\"",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "RX2hO-N-7e4",
+   "slug": "starting-at-the-next-hour",
+   "titulo": "Me starting at 10:00",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "S2cJEDLB0zo",
+   "slug": "warm-up-forever",
+   "titulo": "Me warming up before my run",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "SI8gnCGhavQ",
+   "slug": "up-when-your-eyes-open",
+   "titulo": "Up when your eyes open",
+   "motivo": "sin set"
+  },
+  {
+   "video": "SKfZ6DJYzNM",
+   "slug": "nobody-saw-h3",
+   "titulo": "I tripped on the stairs",
+   "motivo": "sin set"
+  },
+  {
+   "video": "SNQ8xclPhpE",
+   "slug": "catch-up-soon-liar",
+   "titulo": "'Let's catch up soon' is not a plan",
+   "motivo": "sin set"
+  },
+  {
+   "video": "SPuXCSbs1ms",
+   "slug": "leonids-free-show",
+   "titulo": "The Leonids are still falling",
+   "motivo": "sin set"
+  },
+  {
+   "video": "SZCrsgMXlhA",
+   "slug": "a-place-set",
+   "titulo": "A place set for someone you miss (Dia de Muertos)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "SkrZQnhoicM",
+   "slug": "how-did-the-talk-go",
+   "titulo": "How did the talk go?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "SmstROXCETw",
+   "slug": "nobody-saw-h2",
+   "titulo": "I pushed the pull door",
+   "motivo": "sin set"
+  },
+  {
+   "video": "T3fwDIq2jb0",
+   "slug": "lost-my-own-point",
+   "titulo": "Me losing the point of my own story",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "TGPUPPIwKP8",
+   "slug": "your-emergency-is-a-meme",
+   "titulo": "Your emergency is a group chat about a meme",
+   "motivo": "sin set"
+  },
+  {
+   "video": "TMFgu2iAK7c",
+   "slug": "tidy-for-guests",
+   "titulo": "Me tidying up before guests arrive",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "TSnv67QAFuU",
+   "slug": "eyes-elsewhere",
+   "titulo": "2 of us, 1 phone",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Tc4mEDPX84w",
+   "slug": "list-instead",
+   "titulo": "Me writing the list instead of doing it",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "U5XE-ypmfE4",
+   "slug": "talking-over",
+   "titulo": "Me and my friend starting to talk at the same time",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "UNI94Ztj9b4",
+   "slug": "door-what-changed-while-i-was-out",
+   "titulo": "Back after two weeks? Ask one thing: what changed",
+   "motivo": "sin set"
+  },
+  {
+   "video": "UO6E6_emQBs",
+   "slug": "introducing-the-chair",
+   "titulo": "Tired of eating standing up? Introducing: the chair",
+   "motivo": "sin set"
+  },
+  {
+   "video": "UQ4QnNvAitg",
+   "slug": "blanket-for-the-napper",
+   "titulo": "The blanket for the napper",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "UXdKRswiPU4",
+   "slug": "no-hands-we-bump-rmx-texto",
+   "titulo": "No hands. We bump.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "UaA6sRYiUw0",
+   "slug": null,
+   "titulo": "Training Twice a Day? Session 2, On My Way",
+   "motivo": "sin set"
+  },
+  {
+   "video": "UfD6dA0FOnY",
+   "slug": "deviance-g12",
+   "titulo": "Weirdness Is a Choice | The Decline of Deviance",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "UpwiJ78b2Is",
+   "slug": "see-the-moon-v3",
+   "titulo": "If you're seeing this, go see the moon together",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "UzTKuG0FN4o",
+   "slug": "almanac-s04-2026-12-13-yt",
+   "titulo": "Nine nights to Christmas Eve: Colombia's Novena starts Wednesday",
+   "motivo": "sin set"
+  },
+  {
+   "video": "V8A5-NLc3PI",
+   "slug": "no-words-the-first-line-is-theirs",
+   "titulo": "Jan 1: the first name on the calendar is a friend's",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "VaFQ3Sut8hM",
+   "slug": "just-one-episode",
+   "titulo": "Me watching just one episode",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "W-xlZJK4QtA",
+   "slug": "glow-then-back-to-them",
+   "titulo": "The screen glows, and her eyes go back to them",
+   "motivo": "sin set"
+  },
+  {
+   "video": "WC5UDs7A25I",
+   "slug": "needs-salt",
+   "titulo": "Me tasting the soup for the fourth time",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "WD6FZbv1ZNo",
+   "slug": "annual-review-cella",
+   "titulo": "Annual review: Cella",
+   "motivo": "sin set"
+  },
+  {
+   "video": "WN-Q3PNBybw",
+   "slug": "full-tomorrow-look-up-once",
+   "titulo": "Full tomorrow: look up once",
+   "motivo": "sin set"
+  },
+  {
+   "video": "WQlqX8UpyJU",
+   "slug": "deviance-g4a",
+   "titulo": "Slow Life History Strategy: How Safe Choices Become Bumpers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "WTiP4nQaHHw",
+   "slug": "look-up-tonight",
+   "titulo": "Look up tonight. Bring someone.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "WYI9d1cI4vs",
+   "slug": "a-small-light",
+   "titulo": "A small light for Diwali",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Wh0agsdMkRg",
+   "slug": "i-opened-the-fridge",
+   "titulo": "I forgot why I opened the fridge: stop, say what for",
+   "motivo": "sin set"
+  },
+  {
+   "video": "X7CmUc2ui-E",
+   "slug": "locked-it-twice",
+   "titulo": "Me checking the door again",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "XDPMW_9zTTs",
+   "slug": "a-cup-left-warm",
+   "titulo": "They left something warm (World Kindness Day)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "XDWJ6YFYUEU",
+   "slug": "last-night-before-after",
+   "titulo": "The last night before I start my life after GTA 6",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "Xexn5LCMY7k",
+   "slug": "list-instead",
+   "titulo": "Me writing the list instead of doing it",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "XimXRr2vpLA",
+   "slug": "one-chip",
+   "titulo": "Me having just one",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "XolPnjL1Ybw",
+   "slug": "explore-topo-a-dic",
+   "titulo": "Topographic Map Animation: A Fall to the Horizon",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "Xt-tO29PFfs",
+   "slug": "for-whoever-answers-with-a-tight-jaw",
+   "titulo": "Physiological sigh for whoever answers with a tight jaw",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Y3zLypMddBo",
+   "slug": "8-new-year-promises-ranked-by-cella-which-ones-last",
+   "titulo": "8 New Year Promises Ranked by Cella: Which Ones Last",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "Y9HSqmdWNRw",
+   "slug": "hoy-no-se-ve-la-luna-ig",
+   "titulo": "The moon isn't out tonight. Look anyway.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Yb3zH9J4NNo",
+   "slug": "dtt-the-three-line-handoff",
+   "titulo": "Handing off a task? Leave three lines",
+   "motivo": "sin set"
+  },
+  {
+   "video": "YdS_hutT9YU",
+   "slug": "lore-guy-reads-your-k-yt",
+   "titulo": "GTA 6 gamer archetypes 03: the lore guy reads your \"k.\"",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "YeXicE1_5to",
+   "slug": "on-my-way-live",
+   "titulo": "LIVE: Cella texts 'on my way' from breakfast",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Ygn_uabK95g",
+   "slug": "they-saved-you-a-seat",
+   "titulo": "[v1 reemplazada, no publicar] They think your vote was insane. They saved you a seat anyway",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "Yk8Z2yDldVk",
+   "slug": "cella-contesta-do-you-eat",
+   "titulo": "Do you eat? Cella answers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "YmPq-beYZcA",
+   "slug": "two-columns",
+   "titulo": "Two columns for every real decision",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "Yt6F0cmo9rE",
+   "slug": "walk-them-to-the-door-c",
+   "titulo": "Walking them to the door",
+   "motivo": "sin set"
+  },
+  {
+   "video": "YxDg7aSkgB8",
+   "slug": "the-extra-hour",
+   "titulo": "You got an extra hour (daylight saving ends)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Z24Dijozmos",
+   "slug": "dtt-the-squeak",
+   "titulo": "The squeak you walk past: three drops of oil",
+   "motivo": "sin set"
+  },
+  {
+   "video": "Z6GgKDa2w_Y",
+   "slug": "quiet-as-a-mouse",
+   "titulo": "Me sneaking to the kitchen without a sound",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "ZW0B4yII09k",
+   "slug": "fill-the-pitcher",
+   "titulo": "The empty pitcher goes to the tap first",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "ZbL8RWtOIkI",
+   "slug": "no-words-no-moon-light-on",
+   "titulo": "No moon tonight: Cella leaves the porch light on",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "Zh0Bnqutyro",
+   "slug": "where-to-eat",
+   "titulo": "Me and my friend picking where to eat",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "Zky4kvu3QoA",
+   "slug": "watch-the-seedling-l",
+   "titulo": "Watching the seedling",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ZsGu4K6msAE",
+   "slug": "two-hours-on-eyebrows-yt",
+   "titulo": "2 hours in the character creator, 0 on my boundaries · GTA 6",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "ZtWi3pXuH0c",
+   "slug": "same-line-again",
+   "titulo": "Me reading the same line for the fifth time",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "_NaH3VM-tuQ",
+   "slug": "give-thanks",
+   "titulo": "Who taught you to give thanks?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "__gfl1hWoGc",
+   "slug": "expl-microseasons-s3",
+   "titulo": "From 26 March, the cherry trees bloom: Japan's 72 microseasons",
+   "motivo": "sin set"
+  },
+  {
+   "video": "a251BN9oC28",
+   "slug": "she-checked-nothing-came",
+   "titulo": "2:47 AM. She checked. Nothing came.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "a37ss3H8LxY",
+   "slug": "water-the-droopy-plant",
+   "titulo": "Cella waters a plant that isn't hers",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "a3Kfy9Y_4S4",
+   "slug": "hold-the-door",
+   "titulo": "Hold the door, she's almost there",
+   "motivo": "sin set"
+  },
+  {
+   "video": "a9akWXYvy1M",
+   "slug": null,
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "aHwF4Atv2sY",
+   "slug": "no-hands-we-bump-rmx-color",
+   "titulo": "No hands. We bump.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "a_78O-FnsHo",
+   "slug": "one-taco-two-cellas",
+   "titulo": "For whoever you'd split tacos with",
+   "motivo": "sin set"
+  },
+  {
+   "video": "aaooE1F-0bo",
+   "slug": "wrong-room-rmx-estilo",
+   "titulo": "Forgot why I came up: stop, say what for, one step down",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "ac5PvwKcJm0",
+   "slug": "cella-s1e01-the-list-is-ready",
+   "titulo": "Tomorrow, 5K, new scarf",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "azlxrQda-ZY",
+   "slug": "world-2027-01-yt",
+   "titulo": "January 2027's big fairs: CES, Grüne Woche, Kolkata Book Fair, Paris Couture",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "b5dM2oRVm38",
+   "slug": "one-hundred-percent-its-out",
+   "titulo": "GTA 6 is out. My life finished loading.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "b99ODR7ezfc",
+   "slug": "explore-topo-g-dic",
+   "titulo": "Paper Cut Animation: A Mountain Built on a Schranz Kick",
+   "motivo": "sin set"
+  },
+  {
+   "video": "bE8Rt_XgUx8",
+   "slug": "cella-contesta-who-lives-here",
+   "titulo": "Who else lives here? Cella answers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "bGApuyiMtAk",
+   "slug": "almanac-s03-2026-12-11-yt",
+   "titulo": "The Geminids are at their best Sunday night into Monday, and Cella loses count",
+   "motivo": "sin set"
+  },
+  {
+   "video": "bPm7qkTcuqc",
+   "slug": "expl-moon-folklore-s2",
+   "titulo": "Why people turned their coins at the new moon",
+   "motivo": "sin set"
+  },
+  {
+   "video": "bWM1-BkRsFo",
+   "slug": "lost-my-own-point",
+   "titulo": "Me losing the point of my own story",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "bX7XgULOHC0",
+   "slug": "like-a-peasant-text",
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "behN9i7VtsY",
+   "slug": "desk-first-work-later",
+   "titulo": "Me clearing my desk to start working",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "cKTHGfkUcoc",
+   "slug": "call-no-notice",
+   "titulo": "Call someone you love, no text first",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ceHgfcqKvHc",
+   "slug": "you-too-to-the-waiter",
+   "titulo": "Me telling the waiter you too",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "cgna-0d0f5M",
+   "slug": "common-factor-me",
+   "titulo": "Ranked my exes. Common factor: me",
+   "motivo": "sin set"
+  },
+  {
+   "video": "crwVpIZp1sc",
+   "slug": "cella-contesta-emojis",
+   "titulo": "Do emojis count as talking? Cella answers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "d3IVF6mnoEk",
+   "slug": "expl-moon-folklore-s3",
+   "titulo": "The bacon test: old farm moon lore from Britain and Ireland",
+   "motivo": "sin set"
+  },
+  {
+   "video": "dJe4vlzqvrY",
+   "slug": "om-mani-padme-hum-flowers-wave",
+   "titulo": "Om Mani Padme Hum, Chanted Like You Mean It: Compassion for Free (Brain Scan Not Included)",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "deFPayWflKo",
+   "slug": "phone-keys-wallet",
+   "titulo": "Me patting my pockets before I leave",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "dgYqCL1ZFJo",
+   "slug": "partner-doesnt-get-it-yt",
+   "titulo": "GTA 6 gamer archetypes 02: the partner who \"doesn't get it\"",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "dyYp97gfORM",
+   "slug": "last-bite",
+   "titulo": "Saving the last bite for you",
+   "motivo": "sin set"
+  },
+  {
+   "video": "e9DFLJWa8CM",
+   "slug": "cella-needs-1000",
+   "titulo": "19 YouTube subscribers. Cella wants 1,000 views by Wednesday",
+   "motivo": "sin set"
+  },
+  {
+   "video": "enRLlFIluQY",
+   "slug": "not-avoidant-hard-to-reach-moving",
+   "titulo": "Not avoidant. Just very, very hard to reach.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "esxGMCvhdHM",
+   "slug": "low-battery",
+   "titulo": "Me ignoring the low battery warning",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "f6J4xKlYCR4",
+   "slug": "so-busy-huh",
+   "titulo": "'So busy,' huh? From bed. Again",
+   "motivo": "sin set"
+  },
+  {
+   "video": "fDd42ty_iO8",
+   "slug": "five-minutes-on-the-couch-control",
+   "titulo": "Me: just 5 more minutes on the couch",
+   "motivo": "sin set"
+  },
+  {
+   "video": "fXAGSpUHSpY",
+   "slug": "bye-bye-bye",
+   "titulo": "Me and my friend ending the call",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "fY_M17jdfZU",
+   "slug": "session-2-omw",
+   "titulo": "Training Twice a Day? Session 2, On My Way",
+   "motivo": "sin set"
+  },
+  {
+   "video": "fm9aKgRVGGo",
+   "slug": "one-taco-two-cellas-v2",
+   "titulo": "For whoever gets the other half this Thursday",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "fnQuex5YJ9Y",
+   "slug": "let-the-soup-simmer",
+   "titulo": "Letting the soup simmer",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "fsNdhGa70wc",
+   "slug": "dedicated-to-the-11-minute-voice-note",
+   "titulo": "The Maha Mantra, Dedicated to the 11-Minute Voice Note",
+   "motivo": "sin set"
+  },
+  {
+   "video": "fw7F4cG6PTI",
+   "slug": "three-checks-at-the-door",
+   "titulo": "Keys, lunch, phone. Three ticks at the door",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "fzMwtrmN1xE",
+   "slug": "who-is-telling-you-this",
+   "titulo": "Who is telling you this?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "g5drg0SdE1I",
+   "slug": "straighten-the-chairs",
+   "titulo": "Cella straightens the chairs",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "g6qUq-2bDH0",
+   "slug": "rituals-guadalupe-2026-12-12",
+   "titulo": "Our Lady of Guadalupe, explained: Tepeyac, the roses in December, and the debate over the account",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ga7FXCeWpHA",
+   "slug": "just-checking-the-time",
+   "titulo": "Me opening my phone to check the time",
+   "motivo": "sin set"
+  },
+  {
+   "video": "glegwrbiZvk",
+   "slug": "boundaries-and-a-hey",
+   "titulo": "Me: I have boundaries",
+   "motivo": "sin set"
+  },
+  {
+   "video": "gqY_pv6FrDQ",
+   "slug": null,
+   "titulo": "Training Twice a Day? Session 2, On My Way",
+   "motivo": "sin set"
+  },
+  {
+   "video": "grX1n7ezrkQ",
+   "slug": "expl-microseasons-long",
+   "titulo": "All 72 microseasons of Japan, with their 2027 dates: the whole year in five-day seasons",
+   "motivo": "sin set"
+  },
+  {
+   "video": "gx8WmHiuNBo",
+   "slug": "the-last-twenty-pages",
+   "titulo": "Me finishing the last twenty pages",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "hGPCIUfBKSA",
+   "slug": null,
+   "titulo": "Training Twice a Day? Session 2, On My Way",
+   "motivo": "sin set"
+  },
+  {
+   "video": "hJuAb3TIpiA",
+   "slug": "one-taco-two-cellas-v2",
+   "titulo": "For whoever gets the other half this Thursday",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "hjz1EJpCVtA",
+   "slug": "in-case-of-a-heavy-day",
+   "titulo": "In case of a heavy day",
+   "motivo": "sin set"
+  },
+  {
+   "video": "iAv6dQrorIg",
+   "slug": "weather-small-talk",
+   "titulo": "Me making small talk about the weather",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "iN2BmOq2Xbs",
+   "slug": "square-the-pile",
+   "titulo": "One tap each and it's a stack",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "iX39rpxD75w",
+   "slug": "cella-contesta-small-thing",
+   "titulo": "Does one small thing count? Cella answers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "igoAcMaUinQ",
+   "slug": "stop-the-beep",
+   "titulo": "Me beating the timer before it beeps",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "imWpr3CIs3E",
+   "slug": "main-character-stairs",
+   "titulo": "Me entering a room that wasn't waiting for me",
+   "motivo": "sin set"
+  },
+  {
+   "video": "in9HWluv3Q4",
+   "slug": "no-hands-we-bump",
+   "titulo": "No hands. We bump.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "iqn_PrYZrGk",
+   "slug": "why-did-i-come-here",
+   "titulo": "Me walking into the kitchen and forgetting why",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "iv5VGzWS0jk",
+   "slug": "drink-too-hot",
+   "titulo": "Me waiting for my drink to cool",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "j-F64AY73gk",
+   "slug": "door-trash-night-take-one",
+   "titulo": "One bag by the door: who says it first?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "j4PNdOptkwA",
+   "slug": "deviance-h1",
+   "titulo": "Why Is Every Movie a Sequel Now? Three in Four Hits, Says Mastroianni",
+   "motivo": "sin set"
+  },
+  {
+   "video": "jAWtqUVDYLY",
+   "slug": "say-it-another-way",
+   "titulo": "Me explaining it a second time",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "jBlSdAOz5Ek",
+   "slug": "top-shelf-for-her",
+   "titulo": "The top shelf",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "jHOcbRufdWw",
+   "slug": "ten-minute-nap",
+   "titulo": "Me taking a ten minute nap",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "jYIOVl06ojs",
+   "slug": "deep-breath-then-answer",
+   "titulo": "Me taking a breath before I answer the call",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "jdNQd0inIn8",
+   "slug": "read-debs-s5-yt",
+   "titulo": "Debs, 1918: \"I ask no mercy and I plead for no immunity\"",
+   "motivo": "sin set"
+  },
+  {
+   "video": "jvXjEeR42BQ",
+   "slug": "lunch-in-the-bag",
+   "titulo": "Lunch in the bag before the coat",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "jyZEf3alDmw",
+   "slug": "one-more-photo",
+   "titulo": "Me taking just one more photo",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "k6is0Hje3Pc",
+   "slug": "one-floor-elevator",
+   "titulo": "Taking the Stairs vs the Elevator. For One Floor?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "kJ2DWrTtz3w",
+   "slug": "out-of-bed-any-percent-yt",
+   "titulo": "Getting out of bed any% speedrun (before GTA 6)",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "kN_rcNxeHuY",
+   "slug": "om-mani-padme-hum-stop-replaying-today",
+   "titulo": "Om Mani Padme Hum at Night: Stop Replaying Today (or Maybe Just Breathe Slower)",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "kNkPvMmrUk0",
+   "slug": "two-in-one-out",
+   "titulo": "Two in, one out",
+   "motivo": "sin set"
+  },
+  {
+   "video": "kPESjhSvzxc",
+   "slug": "pretending-not-to-see",
+   "titulo": "Me pretending I didn't see someone I know",
+   "motivo": "sin set"
+  },
+  {
+   "video": "kjfbaqIR_qY",
+   "slug": "needs-salt",
+   "titulo": "Me tasting the soup for the fourth time",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "klBvjWjiPBc",
+   "slug": "world-2027-01-ces-yt",
+   "titulo": "CES, Las Vegas: 6 to 9 January 2027",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "koQWW867syA",
+   "slug": "nodding-along",
+   "titulo": "Me nodding like I'm listening",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "kyixIhfkaBU",
+   "slug": "before-6-am-by-cella-control",
+   "titulo": "Before 6 AM, by Cella",
+   "motivo": "sin set"
+  },
+  {
+   "video": "lJ3bXCfD6uI",
+   "slug": "read-cordoba-full-yt",
+   "titulo": "Manifiesto Liminar, Córdoba 1918: \"La juventud ya no pide. Exige\" (lectura completa)",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "lTxvZKKNqXA",
+   "slug": "a-mug-for-you",
+   "titulo": "For whoever needs a mug of their own at your place",
+   "motivo": "sin set"
+  },
+  {
+   "video": "lx62rFWYR8c",
+   "slug": "call-dont-type",
+   "titulo": "Call, don't type",
+   "motivo": "sin set"
+  },
+  {
+   "video": "lzjnwFQsgx8",
+   "slug": "the-dumb-question",
+   "titulo": "Me asking the dumb question",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "mJf9itw7W-8",
+   "slug": "the-empty-cella",
+   "titulo": "The empty cella",
+   "motivo": "sin set"
+  },
+  {
+   "video": "mRfprP-ux5o",
+   "slug": "the-first-bite-wed",
+   "titulo": "Hold the first bite",
+   "motivo": "sin set"
+  },
+  {
+   "video": "mfAzLTQzONM",
+   "slug": "storm-out-charger",
+   "titulo": "Storming out (forgot my phone)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "n1UscELZ3vU",
+   "slug": "you-were-right",
+   "titulo": "Me saying you were right",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "n7nf1x-rgwQ",
+   "slug": "before-you-open-the-door",
+   "titulo": "Physiological sigh before you open the door",
+   "motivo": "sin set"
+  },
+  {
+   "video": "nCI87JSjSPw",
+   "slug": "crown-hold-the-door",
+   "titulo": "Hold the door or let it close?",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "nF4DF7SzK1o",
+   "slug": "snack-on-the-table",
+   "titulo": "Me setting out a snack for the table",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "nHVLwq5UmR4",
+   "slug": "unpack-today",
+   "titulo": "Unpacking the bag today, not next week",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "nd1uux16YsI",
+   "slug": "stopped-when-you-walked-in",
+   "titulo": "Very busy. Then you walked in.",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "njzwwtTr7wU",
+   "slug": null,
+   "titulo": "Cold Shower Challenge: Did You Hear What Cella Did?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "nv-vxT_XzCM",
+   "slug": "stopped-when-you-walked-in",
+   "titulo": "Very busy. Then you walked in.",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "oKmPqQK2rCw",
+   "slug": "still-full-glass",
+   "titulo": "Me drinking more water starting today",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "oWSrHo5ZgxY",
+   "slug": "same-line-again",
+   "titulo": "Me reading the same line for the fifth time",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "oX2qIV5gKbQ",
+   "slug": "deviance-g1-h",
+   "titulo": "Why the Risks Our Grandparents Took Feel Unthinkable Now",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ocSFQa5eiBg",
+   "slug": "hold-a-seat",
+   "titulo": "A book on the seat until you arrive",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "ojEUNeJDHhY",
+   "slug": "almanac-s05-2026-12-18-yt",
+   "titulo": "Monday's solstice: the longest night up north, and Cella wants one too",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "p3Vq-GQcvXA",
+   "slug": "maha-mantra-in-the-airport-line",
+   "titulo": "The Maha Mantra in the Airport Line, Where Nobody Is Moving",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "p4DZAJdfPTc",
+   "slug": "deep-breath-then-answer",
+   "titulo": "Me taking a breath before I answer the call",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "p5EpkCHqHyo",
+   "slug": "let-them-finish",
+   "titulo": "Cella lets them finish",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "p88C2bPq_1w",
+   "slug": "ten-minute-nap",
+   "titulo": "Me taking a ten minute nap",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "pI-K8UI5EK8",
+   "slug": "low-battery",
+   "titulo": "Me ignoring the low battery warning",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "pIKRu4l9S-s",
+   "slug": "note-by-hand",
+   "titulo": "Me writing the thank-you by hand",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "pgroXPD98zY",
+   "slug": "mirror-last-look",
+   "titulo": "Me taking one last look in the mirror",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "phYMwcElqCg",
+   "slug": "maha-mantra-no-plans-all-plans",
+   "titulo": "The Maha Mantra for a Saturday With No Plans and Every Plan",
+   "motivo": "sin set"
+  },
+  {
+   "video": "pta5ZzTISE0",
+   "slug": "warm-before-they-arrive",
+   "titulo": "Warm before they arrive",
+   "motivo": "sin set"
+  },
+  {
+   "video": "pvb5J5J-DEk",
+   "slug": "moon-smile",
+   "titulo": "Look at the moon tonight. It is smiling.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "py392j6BfUA",
+   "slug": "tip-of-my-tongue",
+   "titulo": "The word was right here",
+   "motivo": "sin set"
+  },
+  {
+   "video": "q0fXEPnZpns",
+   "slug": "maha-mantra-fast-third-coffee",
+   "titulo": "The Maha Mantra at Full Speed: Faster Than Your Third Coffee",
+   "motivo": "sin la miniatura a en git (no se podría volver a la aprobada)"
+  },
+  {
+   "video": "qBXrgFSB3FE",
+   "slug": "naos-style-the-gap-yt",
+   "titulo": "The Gap: A Word Made of What the Scribble Leaves",
+   "motivo": "sin set"
+  },
+  {
+   "video": "qPqF7ngAd18",
+   "slug": "cella-contesta-nobody-answers",
+   "titulo": "What do you do when nobody answers? Cella answers",
+   "motivo": "sin set"
+  },
+  {
+   "video": "qZk9nH-VvcE",
+   "slug": "wobbly-chair-year",
+   "titulo": "The wobbly chair",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "qeZBj7b3lpU",
+   "slug": null,
+   "titulo": "30 Moon Affirmations for Women | I Am Powerful, I Am at Peace | Repeat After Us",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "qkinT44Jq5c",
+   "slug": "like-a-peasant",
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "rEqLLyQecMw",
+   "slug": "look-up-once",
+   "titulo": "Lower your phone. Look up once.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "rcHsOHlM3oo",
+   "slug": "the-pie-has-a-seat",
+   "titulo": "Saving a seat for the pie",
+   "motivo": "sin set"
+  },
+  {
+   "video": "sGgYMF2C-GM",
+   "slug": "before-6-am-by-cella",
+   "titulo": "Productivity, by Cella",
+   "motivo": "sin set"
+  },
+  {
+   "video": "sUq3ZIwSrFo",
+   "slug": "crown-hold-the-door",
+   "titulo": "Hold the door or let it close?",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "s_7K_0YiBw0",
+   "slug": "the-room-made-ready",
+   "titulo": "The room made ready",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "s_JgZoSC-ys",
+   "slug": "dtt-good-luck-for-monday",
+   "titulo": "Sunday night: one line for the person with a big Monday",
+   "motivo": "sin set"
+  },
+  {
+   "video": "sa1AELumPfI",
+   "slug": "end-of-the-feed-yt",
+   "titulo": "End of the feed. Nothing else tonight. Rest.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "soTJhKDPtcI",
+   "slug": "that-part-was-yours",
+   "titulo": "Handing the great idea back to its owner",
+   "motivo": "sin set"
+  },
+  {
+   "video": "srM1lDIEdYU",
+   "slug": "seven-things-you-let-slide-because-this-week-does-not-count",
+   "titulo": "Seven Things You Let Slide Because This Week Does Not Count",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "syLY9IcED6c",
+   "slug": "see-the-moon",
+   "titulo": "If this appears on your feed, go see the moon with someone you love",
+   "motivo": "sin set"
+  },
+  {
+   "video": "t3GUoUOspwU",
+   "slug": "guessing-your-name",
+   "titulo": "Guessing your name for a year",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "t5EmG0nIfBs",
+   "slug": "the-menu-study",
+   "titulo": "Here we observe Cella",
+   "motivo": "sin set"
+  },
+  {
+   "video": "tCEZcS9OG8M",
+   "slug": "promo-lanzamiento",
+   "titulo": "Closer to yourself. This is NAOS",
+   "motivo": "sin set"
+  },
+  {
+   "video": "tIc_6nGwgHg",
+   "slug": "fridge-again",
+   "titulo": "Me opening the fridge again like it restocked",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "tUSUwbjysro",
+   "slug": "wrong-room-rmx-color",
+   "titulo": "Forgot why I came up: stop, say what for, one step down",
+   "motivo": "sin set"
+  },
+  {
+   "video": "tWCgAkkN66w",
+   "slug": "half-tonight",
+   "titulo": "Half, tonight · Media luna, esta noche",
+   "motivo": "sin set"
+  },
+  {
+   "video": "tY2dgYFcaao",
+   "slug": "knock-knock-candy",
+   "titulo": "Two ghosts trick or treat (cute Halloween)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "tavfchW_qQk",
+   "slug": "full-tomorrow",
+   "titulo": "The moon is full tomorrow. It has never once been late.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "tdJg3k-BRpM",
+   "slug": "youre-gonna-be-called",
+   "titulo": "You're gonna be called, unexpectedly",
+   "motivo": "sin set"
+  },
+  {
+   "video": "ts65UTe2uug",
+   "slug": "straighten-the-chairs",
+   "titulo": "Cella straightens the chairs",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "u213YHTB30I",
+   "slug": "maha-mantra-instead-of-doomscrolling",
+   "titulo": "Sing the Maha Mantra Instead of Doomscrolling: Karma Points (or, Maybe, a Slower Breath)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "u9VNumnSbww",
+   "slug": "tea-needs-three-minutes",
+   "titulo": "The tea gets three minutes",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "uBZIZ9MJZ2s",
+   "slug": "five-minutes-on-the-couch",
+   "titulo": "Me: just 5 more minutes on the couch",
+   "motivo": "sin set"
+  },
+  {
+   "video": "uCGvQgJ6B7Q",
+   "slug": "no-words-the-spare-key",
+   "titulo": "A spare key on the hook, with a friend's initial",
+   "motivo": "sin set"
+  },
+  {
+   "video": "uDogDRHpe3g",
+   "slug": "pre-order-your-life-editions",
+   "titulo": "Pre-order your life: choose your edition (GTA 6 week)",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "uESEM_r9SC4",
+   "slug": "dj-p4",
+   "titulo": "One Week to Dance More, Phone in Your Pocket",
+   "motivo": "sin set"
+  },
+  {
+   "video": "uGpLmi47asw",
+   "slug": "read-debs-s2-yt",
+   "titulo": "Debs, 1918: \"the midnight is passing, and joy cometh with the morning\"",
+   "motivo": "sin set"
+  },
+  {
+   "video": "uUOyJBBH5lk",
+   "slug": "got-it-reply",
+   "titulo": "Two words on the thread: got it",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "us4fq3IN84g",
+   "slug": "read-cordoba-x1-yt",
+   "titulo": "Manifiesto Liminar, Córdoba 1918: \"La juventud ya no pide. Exige\" (extracto)",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "utza5rY3jBw",
+   "slug": "two-doors-vote",
+   "titulo": "Pick a door: A or B? Cella won’t peek",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "vE5T0ROI-nA",
+   "slug": "where-to-eat",
+   "titulo": "Me and my friend picking where to eat",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "vJ1ZnjDmp5A",
+   "slug": "packing-light",
+   "titulo": "Me packing light for the trip",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "vWnYtiedt3I",
+   "slug": "name-on-the-tip",
+   "titulo": "Me trying to remember a name",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "vheX3CW4XGc",
+   "slug": "compliment-ping-pong",
+   "titulo": "Me and a compliment I can't take",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "voWO8RAD4FM",
+   "slug": "planner-in-november",
+   "titulo": "Bought a planner. It's November.",
+   "motivo": "sin set"
+  },
+  {
+   "video": "vurikBIkKZ8",
+   "slug": "walk-at-their-pace-l",
+   "titulo": "Walking at their pace",
+   "motivo": "sin set"
+  },
+  {
+   "video": "vxPuRxHVeO0",
+   "slug": "nobody-picks-up",
+   "titulo": "If nobody picks up: a short hello, then out, in, out slower",
+   "motivo": "sin set"
+  },
+  {
+   "video": "w-_E7fwaHI0",
+   "slug": "joke-explained",
+   "titulo": "Me explaining my own joke",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "w9TcVNk7CGI",
+   "slug": "nature-doc-friend",
+   "titulo": "Here we see the friend in her natural habitat",
+   "motivo": "sin set"
+  },
+  {
+   "video": "wGFQ2v4NVJo",
+   "slug": "two-doors-vote",
+   "titulo": "Pick a door: A or B? Cella won’t peek",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "wSnbJnHzMWo",
+   "slug": "my-life-still-loading-yt",
+   "titulo": "My life is still loading (since 2013) · waiting for GTA 6",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "wlqxVCMnpAI",
+   "slug": "yawn-group-project",
+   "titulo": "Yawns are a group project",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "wo9005pbqLM",
+   "slug": "deviance-g5",
+   "titulo": "Moving to a New City Alone? \"Becoming a Stranger Makes You Even Stranger\"",
+   "motivo": "sin set"
+  },
+  {
+   "video": "x1GUMF6_STA",
+   "slug": "expl-moon-folklore-s5",
+   "titulo": "No mushrooms for sale: a Kent shop, 1927, and the moon",
+   "motivo": "sin set"
+  },
+  {
+   "video": "x2c7P1suDwo",
+   "slug": "knowing-every-word",
+   "titulo": "Me knowing every word of the song",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "x2zu4bETHcA",
+   "slug": null,
+   "titulo": "Cold Shower Challenge: Did You Hear What Cella Did?",
+   "motivo": "sin set"
+  },
+  {
+   "video": "xCn_g_2UIRQ",
+   "slug": "world-2027-01-berlin-yt",
+   "titulo": "Grüne Woche, Berlin: 15 to 24 January 2027",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "xLoTZeoFTvw",
+   "slug": "wave-back-wrong",
+   "titulo": "Me waving back at someone who wasn't waving at me",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "xPD0qfzOONQ",
+   "slug": "explore-topo-d-dic",
+   "titulo": "Sand Dunes That Move at the Speed of a Dembow Beat",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "xTnyihJVEQ0",
+   "slug": "the-table-fills-up",
+   "titulo": "Thanksgiving: the table fills up (cute short)",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "xmECzXXCUF4",
+   "slug": "they-saved-you-a-seat",
+   "titulo": "They think your vote was insane. They saved you a seat anyway",
+   "motivo": "sin set"
+  },
+  {
+   "video": "xtYFWk1jVyA",
+   "slug": "star-on-the-door",
+   "titulo": "A star on the door",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "yH7ZMM5x7_w",
+   "slug": "try-it-on",
+   "titulo": "Going shopping together",
+   "motivo": "sin set"
+  },
+  {
+   "video": "yPBBCJLSFMY",
+   "slug": "name-on-the-tip",
+   "titulo": "Me trying to remember a name",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "yPrIj7fSmG4",
+   "slug": "the-heavier-bag",
+   "titulo": "Me taking the heavier bag",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "yQ-Ge67gpC0",
+   "slug": "take-your-time-keys",
+   "titulo": "Waiting while they find the keys",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "yaKqTnspcUA",
+   "slug": "manifesting-or-avoiding",
+   "titulo": "You're not manifesting, you're avoiding",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "ylLiJ4JEpKM",
+   "slug": "explore-topo-f-dic",
+   "titulo": "Twelve Materials in One Contour, Cut to 90s Jungle",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "ys1jdScWhTY",
+   "slug": "meeting-ends-early",
+   "titulo": "The meeting ends at forty minutes",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "z4I_D_ZSsds",
+   "slug": null,
+   "titulo": "Skipping the Gym? Like a Peasant. (Funny Gym Motivation)",
+   "motivo": "sin set"
+  },
+  {
+   "video": "z9kQEAr3eTQ",
+   "slug": "read-and-later",
+   "titulo": "I'll reply later",
+   "motivo": "sin set"
+  },
+  {
+   "video": "zDfLCc7w4-A",
+   "slug": "quick-check-47",
+   "titulo": "That 'quick check' of the app was 47 minutes",
+   "motivo": "private: no está a la vista"
+  },
+  {
+   "video": "zFdmqr6bVpQ",
+   "slug": "explore-topo-e-dic",
+   "titulo": "Infinite Zoom Into a Contour Map, Timed to Gongs",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "z_JO_wOJrx4",
+   "slug": "match-your-pace",
+   "titulo": "Walking ahead, then slowing down to match you",
+   "motivo": "sin set"
+  },
+  {
+   "video": "zfqs0b0zCho",
+   "slug": "no-rush-on-the-container",
+   "titulo": "No rush on the container",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "zhxYVesXzxo",
+   "slug": "first-line-out",
+   "titulo": "Me deleting my first sentence",
+   "motivo": "programado: entra cuando sea público"
+  },
+  {
+   "video": "RPRCZtbH0rY",
+   "slug": "rituals-hanukkah-medium-2026-yt",
+   "titulo": "Hanukkah, explained: the Maccabees, the oil, Hillel's candles and this year's two Fridays",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "-NV07Bn7nf4",
+   "slug": "dtt-the-ask-before-the-fix",
+   "titulo": "Fix or an ear? Ask before you answer",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "VJ9-RyuLgKk",
+   "slug": "naos-style-camera-notes-yt",
+   "titulo": "Camera Notes Drawn Into the Scene: One Red Point",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "j_t1MC2BUEw",
+   "slug": "no-phone-before-breakfast",
+   "titulo": "No Phone in the Morning: Cella Lasted Four Minutes",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "1CjWMY_UgAc",
+   "slug": "wash-it-now-l",
+   "titulo": "Washing it now",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "xzYzJuvKcHw",
+   "slug": "rituals-sabbath-medium-2026-12-11",
+   "titulo": "The Sabbath, explained: why it starts at sundown, the 39 kinds of work, and the night it closes Hanu",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "J6FDTPkFIL4",
+   "slug": "deviance-w-g4",
+   "titulo": "The Decline of Deviance, Without Words: The Erased Face",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "WiYKpWpk1dg",
+   "slug": "wash-it-now-c",
+   "titulo": "Washing it now",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "pS7MG4HoW-Y",
+   "slug": "deviance-g2",
+   "titulo": "Why Is Everyone the Same Now? Adam Mastroianni's 3 Claims",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "vZaMZO-eJ4U",
+   "slug": "door-one-pebble",
+   "titulo": "One pebble at a time: the water rises",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "zOJRD_tymVQ",
+   "slug": "expl-moon-folklore-s1",
+   "titulo": "Before calendars, the moon was the clock: a month of old moon habits",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "19yTzL0tm8A",
+   "slug": "naos-style-engraved-light-yt",
+   "titulo": "Engraved Light: Hatching Only Where the Lamp Falls",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "LOlgiETRaes",
+   "slug": "languages-r4-topo",
+   "titulo": "How to Learn a New Language: Sofia Balderson's 8-Step Route",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "g3ZEoP5cf3M",
+   "slug": "dtt-where-i-put-your-thing",
+   "titulo": "Moved her book? Say exactly where you put it",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "8nTAO6yTrqs",
+   "slug": "languages-r4-recorte",
+   "titulo": "How to Learn Languages: Sofia Balderson's 8 Steps in Stickers",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "enZOP9xe2gw",
+   "slug": "deviance-g4a-h",
+   "titulo": "Slow Life History Strategy: How Safe Choices Become Bumpers",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "zhXXUYQCTKw",
+   "slug": "expl-microseasons-medium",
+   "titulo": "Japan's 72 microseasons, explained: a year in five-day seasons",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  },
+  {
+   "video": "oPBAEyBRro8",
+   "slug": "expl-moon-folklore-medium",
+   "titulo": "Moon folklore, explained: how Britain and Ireland lived by the moon's phases",
+   "motivo": "fuera del cupo (38 a la vez por la cuota); entra cuando se libere uno"
+  }
+ ],
+ "hash": "9631dda4e1b4c844"
+}

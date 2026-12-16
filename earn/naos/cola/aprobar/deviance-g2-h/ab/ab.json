@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "deviance-g2-h",
+ "videos": [
+  "1ywWuOF1kR0"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:31Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why Is Everyone the Same Now? Adam Mastroianni's 3 Claims",
+   "miniatura": "../portada.jpg",
+   "git_oid": "f7c6db766202d92eef012f9d52a747d40baa931c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Recession of Mischief: Mastroianni's 3 Claims About Us",
+   "miniatura": "b.jpg",
+   "sha256": "d059753b8efad1eb9cfaeadc1245c7def7c9bb1fee5627c849b81ad47a3d1fd7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:1ywWuOF1kR0/oar2.jpg",
+    "sha256_cuadro": "c7171ac762c611ffaafcc7c680e8cf4944841c57630dc033eca16a6285ee7d06",
+    "detalle": 114.39,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do You Feel Like Everyone Is the Same Now?",
+   "miniatura": "c.jpg",
+   "sha256": "c1bc5505e8a876381a43b3887e01207f7eb0885db13efe9953466e262c83414d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Everyone the same?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Everyone",
+     "the same?"
+    ],
+    "caja": [
+     75,
+     268,
+     626,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:1ywWuOF1kR0/oar3.jpg",
+    "sha256_cuadro": "3e6362779f0aeb25b48ab7ac6b5a9d24d0a21e7ed4bac94eca86600024ac57eb",
+    "detalle": 106.71
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the three claims",
+  "c": "the viewer's feeling"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 20,
+  "a_b": 20,
+  "a_c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "93581dcdf312a79b"
+}

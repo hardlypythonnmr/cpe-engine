@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "wash-it-now-l",
+ "videos": [
+  "1CjWMY_UgAc"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:22:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Washing it now",
+   "miniatura": "../portada.jpg",
+   "git_oid": "21d58efa0ef0bc33b13d3a35046f0e42dbd55e01"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One Plate, Washed in Seconds Before Food Dries On",
+   "miniatura": "b.jpg",
+   "sha256": "d28a4048fd52ac79c8c31bebd5a117b34677eef55e325d2f825fc3824bfa9b52",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:1CjWMY_UgAc/oar3.jpg",
+    "sha256_cuadro": "c0602a0eba80144f25a4903af75ab8c16fd1a0f9efcb277b53d8e219d0ae73de",
+    "detalle": 64.04,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Leaving One Plate for Later? Wash It Now",
+   "miniatura": "c.jpg",
+   "sha256": "9a6a3612b4848de4fb69a2ba2c180f0f3a5ea6ba1e64e16e6f2aa38ba8827448",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Wash yours now",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Wash yours now"
+    ],
+    "caja": [
+     75,
+     268,
+     934,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:1CjWMY_UgAc/oar1.jpg",
+    "sha256_cuadro": "343c904c78b3fef38cce04500d7f05319f0edf038fbe09dc143a5b9e58b4c66e",
+    "detalle": 74.6,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the plate and the seconds",
+  "c": "the viewer's sink"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 15,
+  "a_b": 11,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9473895527ea2d27"
+}

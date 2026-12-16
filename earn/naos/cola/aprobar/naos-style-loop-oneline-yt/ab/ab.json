@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "naos-style-loop-oneline-yt",
+ "videos": [
+  "bIqMiqX8QQs"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:18Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "One Line Drawing Animation: A Scene Without Lifting the Pen",
+   "miniatura": "../portada.jpg",
+   "git_oid": "7f29becd5006e759afcb202d479b92a2493d689b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A Table, a Window, a Night: All in One Unbroken Line",
+   "miniatura": "b.jpg",
+   "sha256": "56bd0020b12154df9fa612d3f082c3082fc4480652c6b8c51713e239247f8be0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:bIqMiqX8QQs/oar2.jpg",
+    "sha256_cuadro": "44f9f45a00714c14fdf50666bf6b73b5bb832c3656a5336d01c4bd26c14bcdae",
+    "detalle": 11.48,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can You Draw a Whole Room Without Lifting the Pen?",
+   "miniatura": "c.jpg",
+   "sha256": "be9d4f029906dc975b574202a1ee7dc551b309b27deb72f256a158f02a63c5c8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Could you do it?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Could you do it?"
+    ],
+    "caja": [
+     75,
+     268,
+     918,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:bIqMiqX8QQs/oar1.jpg",
+    "sha256_cuadro": "7933025c2f157882ceac82365dd9626c62ca6204479c86eacffcbd3ea286d8f7",
+    "detalle": 4.36
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the objects in the one line",
+  "c": "dares the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 11,
+  "a_c": 14
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8905ffa348e2569c"
+}

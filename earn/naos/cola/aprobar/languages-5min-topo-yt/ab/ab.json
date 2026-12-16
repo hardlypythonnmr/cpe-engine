@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "slug": "languages-5min-topo-yt",
+ "videos": [
+  "3HEtsIMcjRM"
+ ],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-16T00:21:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How to Learn a Language Step by Step: Sofia Balderson's 8-Step Route",
+   "miniatura": "../portada.jpg",
+   "git_oid": "c6243b1f89e1b935a9c87c286191fec9330c6d43"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "8 Steps, 7 Languages: How Sofia Balderson Learns Each One",
+   "miniatura": "b.jpg",
+   "sha256": "9008d3edd58827d6d6fea90360a75f85e8938bf25d6084cb3b0b8c0030352ebe",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:3HEtsIMcjRM/maxres2.jpg",
+    "sha256_cuadro": "1c4597622fa30fbce0f9c41c8246c2c95e0605ff3d332313680fb362fe6c6826",
+    "detalle": 124.71,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Learning a Language on Your Own? Start With These 8 Steps",
+   "miniatura": "c.jpg",
+   "sha256": "da0c7be2668717115f183d467373002f66538bb7eca9866c42b4d5e5c1b4e521",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Your 8-step route",
+   "rotulo_info": {
+    "tam_letra": 75,
+    "lineas": [
+     "Your 8-step route"
+    ],
+    "caja": [
+     64,
+     526,
+     669,
+     137
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:3HEtsIMcjRM/maxres1.jpg",
+    "sha256_cuadro": "a56288aedcef67de7d8dcab849373bef2d0deeaaf66129bd09c9f0123323931a",
+    "detalle": 72.8
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the two numbers lead: 8 steps, 7 languages",
+  "c": "speaks to someone learning alone"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 26,
+  "a_b": 29,
+  "a_c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "069350ba3c64ef25"
+}

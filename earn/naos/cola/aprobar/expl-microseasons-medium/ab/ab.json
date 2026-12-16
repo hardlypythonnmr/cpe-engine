@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "expl-microseasons-medium",
+ "videos": [
+  "zhXXUYQCTKw"
+ ],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-16T00:21:44Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Japan's 72 microseasons, explained: a year in five-day seasons",
+   "miniatura": "../portada.jpg",
+   "git_oid": "639f2344aaa61f41bd7a21a78c0c053b260cd747"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "72 Five-Day Seasons: Japan's Year, Retold From Its Old Almanac",
+   "miniatura": "b.jpg",
+   "sha256": "6bc24a939c2ce7433986745c1e4591d55bb353e8e0ca75a953207d3c87904ba1",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:zhXXUYQCTKw/maxres3.jpg",
+    "sha256_cuadro": "1567a62ce75e7b9c718fe06e93ad7da9e8894789d582f1c567a1ef44df29319a",
+    "detalle": 157.91,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What Season Are You In? Japan Has 72 of Them",
+   "miniatura": "c.jpg",
+   "sha256": "9d03507e8c398239ea62ed2712eabb5a8ec1c6acb26c678d46439835afbd50d8",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Which season are you?",
+   "rotulo_info": {
+    "tam_letra": 75,
+    "lineas": [
+     "Which season",
+     "are you?"
+    ],
+    "caja": [
+     64,
+     442,
+     550,
+     221
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "youtube:zhXXUYQCTKw/maxres2.jpg",
+    "sha256_cuadro": "a071414b1b92cc993f9576a55589c8b8bdfa31a140bdcbef1d8d89264a341f69",
+    "detalle": 155.19
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the 72 five-day seasons",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 13,
+  "a_b": 13,
+  "a_c": 12
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6f85fca1ee3e455e"
+}

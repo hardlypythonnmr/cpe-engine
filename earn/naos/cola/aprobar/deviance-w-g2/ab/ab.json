@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "slug": "deviance-w-g2",
+ "videos": [
+  "Qq0slvezFHQ"
+ ],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:21:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Sixty Strange Faces Become One Face | The Decline of Deviance",
+   "miniatura": "../portada.jpg",
+   "git_oid": "fe7a94bb52e1291b8485478ff7649d3640342b90"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Sixty Faces Merge Into One, Without a Word",
+   "miniatura": "b.jpg",
+   "sha256": "181289107fc9e138bde077e32ca664d87cd57b8378f0b9275e05f9179e9db3d0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "youtube:Qq0slvezFHQ/oar3.jpg",
+    "sha256_cuadro": "884dc90ad241ba63d6fd34830b864ee6c1e3d8fc704a410a8a2a9495d97e1185",
+    "detalle": 137.41,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which of the Sixty Faces Did You Keep?",
+   "miniatura": "c.jpg",
+   "sha256": "90d0a4679d8cd2c06f45f81be1a088256af65aae9d4764714c6ee2052a028e66",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Which face was yours?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Which face",
+     "was yours?"
+    ],
+    "caja": [
+     75,
+     268,
+     675,
+     327
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "youtube:Qq0slvezFHQ/oar2.jpg",
+    "sha256_cuadro": "30c17ddc444ba11541b2eb3de472cea6e5cfe965ede4c4a6db5e009fc35ce14e",
+    "detalle": 126.77
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "the sixty faces",
+  "c": "asks the viewer"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 24,
+  "a_b": 22,
+  "a_c": 12
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dd449724ffcc1249"
+}
