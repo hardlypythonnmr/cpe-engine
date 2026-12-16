@@ -398,14 +398,19 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         last = msgs[0]
         de = last.get("from") or {}
         tl, texto = ts(last.get("created_time")), (last.get("message") or "").strip()
+        motivos = res.setdefault("motivos", {})
+        om = lambda k: motivos.__setitem__(k, motivos.get(k, 0) + 1)  # noqa: E731  (reason codes only, never message text)
         if suya(last) or not texto or tl is None or not de.get("id") or de.get("id") in propios:
             res["omitidos"] += 1
+            om("ultimo_suyo" if suya(last) or de.get("id") in propios else "sin_texto")
             continue
         if ahora - tl < MIN_EDAD_DM or ahora - tl > VENTANA_DM:
             res["omitidos"] += 1
+            om("muy_reciente" if ahora - tl < MIN_EDAD_DM else "fuera_24h")
             continue
         if any(suya(m) and (ts(m.get("created_time")) or tl) >= ahora - VENTANA_DM for m in msgs):   # she or N is already in the thread
             res["omitidos"] += 1
+            om("ella_ya_en_hilo_24h")
             continue
         cat, segura = R.classify_conf(texto)
         if cat == "escalate":
@@ -414,6 +419,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             continue
         if cat == "skip":
             res["omitidos"] += 1
+            om("categoria_skip")
             continue
         if not segura:
             res["dudosos"] += 1
@@ -489,6 +495,8 @@ def resumen_dm(res, titulo="mensajes directos", con_texto=True):
     n = len(res["para_responder"])
     l = [f"responder-sara · {titulo} · modo {res['modo']} · {res['conversaciones']} conversaciones leídas",
          f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    if res.get("motivos"):
+        l.append("  omitidos por: " + ", ".join(f"{k} {v}" for k, v in sorted(res["motivos"].items())))
     if res.get("sin_tiempo"):
         l.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     fotos = [x for x in res["para_responder"] if x.get("imagen")]
