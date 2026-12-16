@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b16-s3056-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-19T19:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5e77ee795172881cc84046812e542a241aba1a466986520441a0614d38c83234",
+ "hashes": {
+  "historia": "1882a087fdedc105aff0ff236b3b0a97f35478712904ba38357759a614aa79cb"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "5e77ee795172881cc84046812e542a241aba1a466986520441a0614d38c83234",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T09:57:38Z"
+ }
+}
