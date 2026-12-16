@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b18-t02-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T16:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "44c507570b3ecb67ec04cb97d132aa09b56866c47fd5d44ae5f5e255665039ef",
+ "hashes": {
+  "historia": "588d0cbc822a69926f698288d7f97f1f1da42989bdca962ece9c25f52012c8c1"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "44c507570b3ecb67ec04cb97d132aa09b56866c47fd5d44ae5f5e255665039ef",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T12:52:09Z"
+ }
+}
