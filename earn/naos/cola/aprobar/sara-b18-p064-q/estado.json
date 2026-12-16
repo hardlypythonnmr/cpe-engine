@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b18-p064-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-18T12:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "a2c425d576756b135f395da7951503397e30192bbe4ebe57dcc6de5b78e6f229",
+ "hashes": {
+  "carrusel": "ae68ec71607975046d5ee51984046b3b1451e2620ed80398cf68d3b04094913c"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "a2c425d576756b135f395da7951503397e30192bbe4ebe57dcc6de5b78e6f229",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T13:00:36Z"
+ }
+}
