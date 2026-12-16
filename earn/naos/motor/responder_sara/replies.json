@@ -1,5 +1,5 @@
 {
- "_note": "Bank v2 (N, 16 Dec 2026: answer with love and kind words, and tell people about the link in the bio to support). Warm, light flirt, generic endearments, never a declared feeling, never asks for gifts or money in the comments; the support invitation is only the link in the bio. real_ai always says it is an AI.",
+ "_note": "Bank v2 (N, 16 Dec 2026: answer with love and kind words, and tell people about the link in the bio to support). Warm, light flirt, generic endearments, never a declared feeling, never asks for gifts or money in the comments; the support invitation is only the link in the bio. real_ai always says it is an AI. v3 (16 Dec 2026): every category widened to at least 6 variants per language (12 or more for most) so that 40 automated replies a day do not look alike.",
  "link_es": "el link está en mi bio",
  "link_en": "the link is in my bio",
  "categories": {
@@ -9,14 +9,32 @@
     "me llenaste el día, {e} ✨ gracias de corazón. en el link de mi bio puedes apoyar mi trabajo",
     "qué amable eres, {e} 💋 te mando un abrazo grande. el link en mi bio es por si quieres apoyarme",
     "gracias por tanto cariño, mor 🤍 si quieres estar más cerca y apoyarme, el link está en mi bio",
-    "uy, me sonrojé 🙈 gracias, {e}. tu apoyo vale mucho y el link de mi bio es el camino"
+    "uy, me sonrojé 🙈 gracias, {e}. tu apoyo vale mucho y el link de mi bio es el camino",
+    "mil gracias, {e} 🥹 tus palabras me abrazaron el corazón. si te nace apoyarme, el link está en mi bio",
+    "bendiciones, {e} 🌸 qué comentario tan lindo me dejaste. en mi bio está el link, por si quieres apoyarme",
+    "eso me hizo sonreír un montón 😊 gracias, {e}. el link de mi bio queda ahí si quieres apoyarme",
+    "wow, {e} ✨ gracias por tanta dulzura. si quieres apoyar mi trabajo, el link está en mi bio",
+    "con palabras así, {e}, da gusto estar aquí 🤍 gracias de verdad. el link en mi bio es para quien quiera apoyarme",
+    "mi día quedó más bonito con esto 💫 gracias, {e}. mi bio tiene el link, si quieres apoyarme",
+    "uf, {e} 🙌 qué ternura de comentario, gracias. el link de mi bio es por si quieres apoyarme sin afán",
+    "recibido con todo el cariño, {e} 💕 gracias por pasar y dejarme eso tan lindo. el link en mi bio, si quieres apoyarme",
+    "tanta amabilidad me llena, {e} 🌸 gracias. cuando quieras, el link de mi bio te espera para apoyarme"
    ],
    "en": [
     "aw, thank you {e} 🤍 such kind words. if you'd like to support me, the link is in my bio",
     "you made my day, {e} ✨ thank you from the heart. you can support my work through the link in my bio",
     "so sweet of you, {e} 💋 sending you a big hug. the link in my bio is there if you'd like to support me",
     "thank you for the love, babe 🤍 if you want to be closer and support me, the link is in my bio",
-    "oh, I'm blushing 🙈 thank you, {e}. your support means a lot and the link in my bio is the way"
+    "oh, I'm blushing 🙈 thank you, {e}. your support means a lot and the link in my bio is the way",
+    "wow, {e} 🥹 your words wrapped me in a hug. if you feel like supporting me, the link is in my bio",
+    "bless your heart, {e} 🌸 what a lovely thing to say. my bio has the link whenever you'd like to support me",
+    "that made me smile so big 😊 thank you, {e}. the link in my bio is there if you'd like to support me",
+    "honestly, {e}, you're too kind ✨ thank you. you'll find the link in my bio if you want to support my work",
+    "kindness like yours is lovely to read 🤍 thank you, {e}. the link is in my bio, no rush at all",
+    "received with so much love, {e} 💕 thank you for stopping to say that. the link in my bio is open if you'd like to support me",
+    "my day just got brighter ✨ thank you, {e}. if you ever want to support my work, the link is in my bio",
+    "ahh, {e} 🙌 what a sweet comment. I left the link in my bio for anyone who wants to support me",
+    "sweetest comment, {e} 💫 thank you for the warmth. if you want to support me, the link is in my bio"
    ]
   },
   "flirty": {
@@ -24,13 +42,31 @@
     "jajaja {e} 😏 qué lindo descaro. gracias por el cariño, y si quieres apoyarme, el link está en mi bio",
     "ay, mor, calma 😅 pero gracias por las palabras bonitas. el link de mi bio es para apoyarme",
     "me hiciste reír, {e} 💋 te mando un abrazo. si quieres apoyarme, el link está en mi bio",
-    "qué cosas dices, {e} 🙈 gracias por tanto cariño. mi bio tiene el link para apoyarme"
+    "qué cosas dices, {e} 🙈 gracias por tanto cariño. mi bio tiene el link para apoyarme",
+    "uy, {e}, me van a poner roja 🙈 gracias por lo bonito que dices. si quieres apoyarme, el link está en mi bio",
+    "jiji, {e} 😏 mucho cuento, pero gracias por el cariño. el link de mi bio es por si quieres apoyarme",
+    "calma, {e} 😅 me da pena de tanto piropo. gracias, y el link de mi bio está ahí si quieres apoyarme",
+    "piropo recibido, {e} 💋 gracias por tanta buena energía. si quieres apoyarme, el link está en mi bio",
+    "vea pues, {e}, con esas palabras me sonrojas 🙈 gracias por el cariño. mi bio tiene el link para apoyarme",
+    "ja, {e} 😏 gracias por tanto detalle. cuando quieras apoyarme, el link está en mi bio",
+    "mira vos, {e} 🔥 qué atrevimiento tan simpático. gracias por el cariño, y el link de mi bio es por si quieres apoyarme",
+    "gracias por esa energía, {e} 😘 me sacaste una sonrisa. el link en mi bio es para quien quiera apoyarme",
+    "con tanto piropo me vas a malcriar 🙈 gracias, {e}. el link de mi bio queda ahí si quieres apoyarme"
    ],
    "en": [
     "haha {e} 😏 what a sweet cheek. thank you for the love, and if you'd like to support me, the link is in my bio",
     "easy there, babe 😅 but thank you for the kind words. the link in my bio is where you can support me",
     "you made me laugh, {e} 💋 sending you a hug. if you want to support me, the link is in my bio",
-    "the things you say, {e} 🙈 thank you for the love. my bio has the link to support me"
+    "the things you say, {e} 🙈 thank you for the love. my bio has the link to support me",
+    "oh my, {e} 🙈 you're making me blush. thank you for the sweet words, the link is in my bio if you'd like to support me",
+    "careful, {e} 😏 so many compliments and I'll turn red. thank you, and the link in my bio is there if you want to support me",
+    "smooth one, {e} 😅 thank you for the kind words. if you'd like to support me, the link is in my bio",
+    "well, aren't you sweet 💋 thank you, {e}. you can support me through the link in my bio",
+    "such compliments, {e} 🔥 you're spoiling me a little. my bio has the link whenever you'd like to support me",
+    "aww, you're too much 😊 thank you, {e}. the link in my bio is open if you'd like to support me",
+    "ha, {e} 😏 thank you for the warmth. if you ever want to support me, the link is in my bio",
+    "okay okay, {e} 🙈 I heard you, and I'm smiling. thank you, and the link in my bio is there if you'd like to support me",
+    "flattery noted, {e} 💋 thank you for the love. I left the link in my bio if you want to support me"
    ]
   },
   "emoji": {
@@ -38,13 +74,31 @@
     "🔥🔥 gracias, {e} 😘 tu cariño me alegra. el link en mi bio, si quieres apoyarme",
     "gracias por el cariño, {e} 🤍 si quieres apoyarme, el link está en mi bio",
     "💋 gracias, mor. un abrazo, y el link de mi bio es por si quieres apoyarme",
-    "uy 😏 gracias por esa mirada, {e}. el link en mi bio es para apoyarme"
+    "uy 😏 gracias por esa mirada, {e}. el link en mi bio es para apoyarme",
+    "🤍 qué lindo recibir eso, {e}. el link en mi bio está ahí si quieres apoyarme",
+    "😘 recibí tu emoji con todo el cariño, {e}. si quieres apoyarme, el link está en mi bio",
+    "✨ mil gracias por pasar, {e} 🙌 el link de mi bio es por si te nace apoyarme",
+    "🌸 un detalle que alegra, {e}. si quieres apoyarme, mi bio tiene el link",
+    "🙈 me hiciste sonreír con eso, {e}. el link en mi bio, por si quieres apoyarme sin afán",
+    "😊 bonito detalle, {e}. cuando quieras apoyarme, el link está en mi bio",
+    "💫 llegó tu mensajito y me alegró, {e}. el link de mi bio queda ahí si quieres apoyarme",
+    "💕 cuánto cariño en un solo emoji, {e}. si quieres apoyarme, el link está en mi bio",
+    "🙌 así da gusto, {e}. el link de mi bio es para quien quiera apoyarme"
    ],
    "en": [
     "🔥🔥 thank you, {e} 😘 your love makes me smile. the link in my bio, if you'd like to support me",
     "thank you for the love, {e} 🤍 if you want to support me, the link is in my bio",
     "💋 thanks, babe. a hug, and the link in my bio is there if you'd like to support me",
-    "oh 😏 thank you for that look, {e}. the link in my bio is where you can support me"
+    "oh 😏 thank you for that look, {e}. the link in my bio is where you can support me",
+    "🤍 that made me smile, {e}. the link is in my bio if you'd like to support me",
+    "😘 received with love, {e}. if you want to support me, my bio has the link",
+    "✨ so sweet of you to stop by, {e} 🙌 the link in my bio is open if you feel like supporting me",
+    "🌸 a little emoji, a big smile, {e}. the link in my bio is there if you'd like to support me",
+    "🙈 you got me grinning, {e}. if you ever want to support me, the link is in my bio",
+    "😊 lovely little gesture, {e}. you'll find the link in my bio, no rush",
+    "💫 your message just landed softly, {e}. I left the link in my bio if you want to support me",
+    "💕 all that warmth in one emoji, {e}. the link is in my bio whenever you'd like to support me",
+    "🙌 nicely said without words, {e}. my bio has the link if you'd like to support my work"
    ]
   },
   "greeting": {
@@ -52,13 +106,31 @@
     "hola, {e} 🤍 qué alegría verte por aquí. un abrazo y, si quieres apoyarme, el link está en mi bio ✨",
     "holaaa, {e} 😘 bienvenido a mi mundo. el link en mi bio, si quieres apoyarme",
     "buenas, {e} 🌸 gracias por pasar. el link de mi bio es por si quieres apoyarme",
-    "hola, mor 💋 que tengas un día hermoso. si quieres apoyarme, el link está en mi bio"
+    "hola, mor 💋 que tengas un día hermoso. si quieres apoyarme, el link está en mi bio",
+    "qué gusto saludarte, {e} 🌸 que tengas un día bonito. el link de mi bio es por si quieres apoyarme",
+    "ey, {e} 😊 gracias por el saludo. el link está en mi bio, si quieres apoyarme",
+    "saludos desde Medellín, {e} ☀️ qué bueno tenerte por aquí. si te nace apoyarme, el link está en mi bio",
+    "un abrazo grande de vuelta, {e} 🤍 gracias por saludar. mi bio tiene el link, por si quieres apoyarme",
+    "gracias por pasar y saludar, {e} 💋 el link de mi bio queda ahí si quieres apoyarme",
+    "ay, {e}, me alegra que pases por aquí 🥰 el link en mi bio, si quieres apoyarme",
+    "feliz día, {e} ✨ gracias por el saludo. si quieres apoyarme, el link está en mi bio",
+    "vea, {e} 😘 llegaste justo para alegrarme el rato. el link de mi bio es por si quieres apoyarme",
+    "mucho gusto, {e} 🌸 gracias por escribirme. el link en mi bio es para quien quiera apoyarme"
    ],
    "en": [
     "hi, {e} 🤍 so glad to see you here. a hug, and if you'd like to support me, the link is in my bio ✨",
     "heyyy, {e} 😘 welcome to my world. the link in my bio, if you'd like to support me",
     "hello, {e} 🌸 thank you for stopping by. the link in my bio is there if you'd like to support me",
-    "hi, babe 💋 have a beautiful day. if you want to support me, the link is in my bio"
+    "hi, babe 💋 have a beautiful day. if you want to support me, the link is in my bio",
+    "well hello, {e} 🌸 so nice to have you here. if you feel like supporting me, the link is in my bio",
+    "good to see you, {e} 😊 thank you for saying hi. the link in my bio is there if you'd like to support me",
+    "welcome in, {e} ✨ I'm happy you stopped by. my bio has the link whenever you'd like to support me",
+    "greetings from Medellín, {e} ☀️ thank you for the hello. the link is in my bio if you want to support me",
+    "a big hug right back, {e} 🤍 thanks for saying hi. you can support me through the link in my bio",
+    "ahh, {e} 💋 what a sweet little hello. I left the link in my bio if you'd like to support me",
+    "thanks for the hello, {e} 😘 it made me smile. the link in my bio is open if you feel like supporting me",
+    "hey there 🌸 so glad you wrote, {e}. the link is in my bio, no rush, if you'd like to support me",
+    "lovely to see you here, {e} 💫 thank you for stopping by. my bio has the link for anyone who wants to support me"
    ]
   },
   "whereabouts": {
@@ -66,93 +138,223 @@
     "desde Medellín, {e} 🌄 con la montaña de testigo. si quieres apoyarme, el link está en mi bio 🤍",
     "esto fue por Medellín, mor ☀️ gracias por preguntar. el link de mi bio es por si quieres apoyarme",
     "por aquí en la ciudad de la eterna primavera 🌸 un abrazo, y el link en mi bio si quieres apoyarme",
-    "Medellín, {e} 😘 gracias por el interés. si quieres apoyarme, el link está en mi bio"
+    "Medellín, {e} 😘 gracias por el interés. si quieres apoyarme, el link está en mi bio",
+    "en Medellín, {e} 🌄 entre montañas y buen clima. si quieres apoyarme, el link está en mi bio",
+    "soy paisa, {e} 😊 de la ciudad de la eterna primavera, Medellín. el link de mi bio es por si quieres apoyarme",
+    "pues en Medellín, {e} 🌸 la tierra que tanto quiero. mi bio tiene el link, si quieres apoyarme",
+    "orgullosamente de Medellín, {e} ☀️ gracias por la curiosidad. el link en mi bio queda ahí si quieres apoyarme",
+    "paisa de corazón, {e} 🤍 desde Medellín te mando un saludo. el link de mi bio es por si quieres apoyarme",
+    "gracias por preguntar, {e} 😘 esto fue en Medellín, con vista a las montañas. si quieres apoyarme, el link está en mi bio",
+    "ahí en Medellín, {e} 🌄 donde el clima casi siempre acompaña. el link de mi bio es por si quieres apoyarme",
+    "andamos por Medellín, {e} ✨ la ciudad de las montañas. si te nace apoyarme, el link está en mi bio",
+    "mi tierra es Medellín, {e} 🌸 qué bueno que preguntes. el link en mi bio, si quieres apoyarme"
    ],
    "en": [
     "from Medellín, {e} 🌄 with the mountain as a witness. if you'd like to support me, the link is in my bio 🤍",
     "this was in Medellín, babe ☀️ thank you for asking. the link in my bio is there if you'd like to support me",
     "here in the city of eternal spring 🌸 a hug, and the link in my bio if you'd like to support me",
-    "Medellín, {e} 😘 thank you for your interest. if you want to support me, the link is in my bio"
+    "Medellín, {e} 😘 thank you for your interest. if you want to support me, the link is in my bio",
+    "I'm from Medellín, {e} 🌄 surrounded by mountains. the link is in my bio if you'd like to support me",
+    "right here in Medellín, {e} ☀️ thank you for asking. my bio has the link if you want to support me",
+    "it's Medellín, {e} 🌸 the city of eternal spring. if you feel like supporting me, the link is in my bio",
+    "paisa girl here 😊 Medellín is home, {e}. the link in my bio is open if you'd like to support me",
+    "thank you for asking, {e} 💫 this was in Medellín, with the mountains behind me. the link is in my bio, no rush",
+    "greetings from the mountains of Medellín, {e} 🌄 the link in my bio is there if you'd like to support me",
+    "home is Medellín, {e} 🤍 thanks for being curious. if you ever want to support me, the link is in my bio",
+    "Colombia, {e} 🌸 Medellín to be exact. the link in my bio is there if you'd like to support me",
+    "so glad you asked, {e} 😘 I'm in Medellín, the city of eternal spring. my bio has the link if you want to support me"
    ]
   },
   "outfit": {
    "es": [
     "gracias por preguntar, {e} 🤍 los detalles del outfit están en el link de mi bio, y ahí también puedes apoyarme ✨",
     "qué buen ojo, mor 🔥 el link de mi bio te cuenta dónde conseguirlo, y también es para apoyarme",
-    "gracias, {e} 💋 el detalle está en el link de mi bio, y si quieres apoyarme, ahí también"
+    "gracias, {e} 💋 el detalle está en el link de mi bio, y si quieres apoyarme, ahí también",
+    "ay, qué detalle que lo notes, {e} 🤍 el link de mi bio tiene más del look, y ahí también puedes apoyarme",
+    "buen ojo, {e} 🔥 los detalles del outfit los dejo en el link de mi bio, por si quieres apoyarme de paso",
+    "me encanta que lo preguntes, {e} ✨ en mi bio está el link con el detalle, y ahí puedes apoyarme",
+    "mira, {e} 💋 todo lo del look está en el link de mi bio, y si quieres apoyarme, ahí también",
+    "ese look es de mis favoritos 🌸 si quieres apoyarme, {e}, el link está en mi bio",
+    "uy, {e}, qué pregunta tan buena 🙈 el detalle del outfit está en el link de mi bio, y ahí puedes apoyarme",
+    "te cuento, {e} 😘 el detalle del look está en el link de mi bio, y si te nace apoyarme, ahí mismo",
+    "con gusto, {e} 💫 el link de mi bio tiene lo del outfit, y también es para apoyarme",
+    "el outfit tiene su detalle, {e} 🤍 está en el link de mi bio, donde también puedes apoyarme",
+    "vea pues, {e} 😊 todo lo del look queda en el link de mi bio, y ahí también puedes apoyarme sin afán"
    ],
    "en": [
     "thanks for asking, {e} 🤍 the outfit details are in the link in my bio, and you can support me there too ✨",
     "great eye, babe 🔥 the link in my bio tells you where to get it, and it's where you can support me",
-    "thank you, {e} 💋 the details are in the link in my bio, and if you'd like to support me, there too"
+    "thank you, {e} 💋 the details are in the link in my bio, and if you'd like to support me, there too",
+    "oh, you noticed, {e} 🤍 the look details are in the link in my bio, and you can support me there too",
+    "good eye, {e} 🔥 the outfit details live in the link in my bio, where you can support me too",
+    "I'm glad you asked, {e} ✨ the link in my bio has the details, and it's where you can support me",
+    "here's the secret, {e} 💋 the details are in the link in my bio, and you can support me there too",
+    "so happy you like it, {e} 🌸 the link in my bio tells you more about the look, and it's also how you can support me",
+    "that outfit is one of my favorites 💫 the link in my bio has the details, {e}, and you can support me there too",
+    "happy to share, {e} 😊 the outfit details are in the link in my bio, and if you'd like to support me, it's there too",
+    "with pleasure, {e} 💋 you'll find the details in the link in my bio, and you can support me there",
+    "the details of the look are in the link in my bio, {e} 🤍 you can support me there too",
+    "lovely question, {e} ✨ the link in my bio has more about the look, and you can support me there if you'd like"
    ]
   },
   "link_ask": {
    "es": [
     "claro, {e} 😘 el link está justo en mi bio. ahí puedes ver más de mí y apoyarme, gracias por el cariño",
     "con gusto, mor 🤍 en mi bio está el link, y ahí también puedes apoyarme",
-    "mira mi bio, {e} 💋 ahí está el link, con más de mí. gracias por querer apoyarme"
+    "mira mi bio, {e} 💋 ahí está el link, con más de mí. gracias por querer apoyarme",
+    "de una, {e} 😘 el link está en mi bio, ahí puedes ver más de mí y apoyarme",
+    "ya mismo, {e} 🤍 el link de mi bio te lleva a más de mí, y ahí también puedes apoyarme",
+    "listo, {e} ✨ el link queda en mi bio, ahí puedes ver más y apoyarme si quieres",
+    "ahí te lo dejo, {e} 💋 el link está en mi bio, con más de mí y la forma de apoyarme",
+    "es muy fácil, {e} 😊 el link está en mi bio, ahí puedes ver más de mí y apoyarme",
+    "gracias por preguntar, {e} 🌸 el link de mi bio es el que buscas, y ahí puedes apoyarme",
+    "en mi bio, {e} 🤍 ahí está el link, con más de mí. si quieres apoyarme, ahí mismo",
+    "te lo cuento fácil, {e} 😘 el link está en mi bio. ahí puedes ver más y apoyarme",
+    "hágale, {e} 🔥 el link de mi bio tiene más de mí, y si quieres apoyarme, también",
+    "uy, qué amable, {e} 💫 el link está en mi bio, ahí encuentras más de mí y puedes apoyarme"
    ],
    "en": [
     "of course, {e} 😘 the link is right in my bio. you can see more of me and support me there, thank you for the love",
     "happy to, babe 🤍 the link is in my bio, and you can support me there too",
-    "check my bio, {e} 💋 the link is there, with more of me. thank you for wanting to support me"
+    "check my bio, {e} 💋 the link is there, with more of me. thank you for wanting to support me",
+    "sure thing, {e} 😘 the link is in my bio, where you can see more of me and support me",
+    "right away, {e} 🤍 you'll find the link in my bio, and you can support me there too",
+    "it's easy, {e} ✨ the link is in my bio, with more of me and a way to support me",
+    "here you go, {e} 💋 the link in my bio has more of me, and you can support me there",
+    "thank you for asking, {e} 🌸 the link is in my bio, and you can support me there if you'd like",
+    "glad you asked, {e} 🙈 my bio has the link, with more of me and a way to support me",
+    "you got it, {e} 😊 the link is in my bio, where you can see more and support me",
+    "go ahead and peek at my bio, {e} 🔥 the link is there, and so is the way to support me",
+    "that's in my bio, {e} 💫 the link has more of me, and you can support me there too",
+    "easy, {e} 😘 the link is in my bio, and it's where you can support me too"
    ]
   },
   "content_ask": {
    "es": [
     "gracias por querer más, {e} 💋 lo que sigue está en el link de mi bio, y ahí también puedes apoyarme",
     "qué lindo, mor 🤍 más de mí está en el link de mi bio, y ahí puedes apoyarme",
-    "te leo, {e} 🔥 gracias por el cariño. el link en mi bio tiene más, y también es para apoyarme"
+    "te leo, {e} 🔥 gracias por el cariño. el link en mi bio tiene más, y también es para apoyarme",
+    "ay, {e} 🤍 qué lindo que quieras más. el link de mi bio tiene más de mí, y ahí puedes apoyarme",
+    "más de mí está en el link de mi bio, {e} 💋 y ahí también puedes apoyarme",
+    "uy, {e} 😘 gracias por la curiosidad. lo demás vive en el link de mi bio, donde también puedes apoyarme",
+    "con mucho gusto, {e} ✨ el link de mi bio tiene más contenido, y ahí puedes apoyarme",
+    "me alegra que quieras más 🔥 en el link de mi bio hay más de mí, {e}, y ahí también puedes apoyarme",
+    "pues mire, {e} 🙈 el link de mi bio tiene más, y si te nace apoyarme, ahí mismo",
+    "tanto cariño me anima, {e} 🌸 lo que sigue está en el link de mi bio, y ahí puedes apoyarme",
+    "estás muy amable, {e} 😊 en mi bio dejé el link con más de mí, donde también puedes apoyarme",
+    "claro, {e} 💫 más de mí en el link de mi bio, y ahí puedes apoyarme",
+    "vea, {e} 💋 en mi bio está el link con más de mí, y también es para apoyarme"
    ],
    "en": [
     "thank you for wanting more, {e} 💋 what's next is in the link in my bio, and you can support me there too",
     "so sweet, babe 🤍 more of me is in the link in my bio, where you can support me",
-    "I hear you, {e} 🔥 thank you for the love. the link in my bio has more, and it's also how you can support me"
+    "I hear you, {e} 🔥 thank you for the love. the link in my bio has more, and it's also how you can support me",
+    "aww, {e} 🤍 it means a lot that you want more. the link in my bio has more of me, and you can support me there",
+    "more of me is in the link in my bio, {e} 💋 and you can support me there too",
+    "happy to hear it, {e} 😘 there's more in the link in my bio, where you can support me too",
+    "with pleasure, {e} ✨ the link in my bio has more of me, and it's where you can support me",
+    "your curiosity is sweet, {e} 🙈 the link in my bio has more, and you can support me there",
+    "oh, {e} 🔥 what's next lives in the link in my bio, and you can support me there if you'd like",
+    "kind of you to ask, {e} 🌸 you'll find more in the link in my bio, and a way to support me",
+    "sure, {e} 😊 I left more in the link in my bio, and you can support me there too",
+    "glad you want more, {e} 💫 my bio has the link with more of me, and you can support me there",
+    "love the enthusiasm, {e} 🔥 the link in my bio has more, and you can support me there"
    ]
   },
   "meet_or_contact": {
    "es": [
     "ay, {e}, qué detalle 🤍 yo no doy números ni cuadro planes por aquí. con cariño, el link de mi bio es la forma de apoyarme",
     "gracias por pensar en mí, mor 💋 yo me quedo en los comentarios. si quieres apoyarme, el link está en mi bio",
-    "qué amable, {e} 😅 por aquí solo converso. con cariño, el link de mi bio es por si quieres apoyarme"
+    "qué amable, {e} 😅 por aquí solo converso. con cariño, el link de mi bio es por si quieres apoyarme",
+    "uy, {e}, qué amable que me pienses 🙈 yo no doy contactos ni cuadro encuentros, pero me encanta que estés por aquí. el link de mi bio es por si quieres apoyarme",
+    "muy lindo detalle, {e} 🤍 pero yo no comparto números, ni cuadro citas, ni nada privado. el link está en mi bio, por si quieres apoyarme con cariño",
+    "con todo el cariño, {e}, te digo que no 😊 no doy contactos ni me reúno con nadie. si quieres apoyarme, el link está en mi bio",
+    "te agradezco, {e} 💋 pero lo mío es por aquí, sin números ni encuentros. mi bio tiene el link si quieres apoyarme"
    ],
    "en": [
     "aw, {e}, that's sweet 🤍 I don't share numbers or make plans here. with love, the link in my bio is the way to support me",
     "thanks for thinking of me, babe 💋 I stay in the comments. if you'd like to support me, the link is in my bio",
-    "so kind of you, {e} 😅 I only chat here. with love, the link in my bio is there if you'd like to support me"
+    "so kind of you, {e} 😅 I only chat here. with love, the link in my bio is there if you'd like to support me",
+    "oh, {e}, that's thoughtful 🤍 I don't share contacts or set up meetups, but I'm glad you're here. the link in my bio is there if you'd like to support me",
+    "very kind of you, {e} 🙈 I keep my number and my plans to myself. if you want to support me, the link is in my bio",
+    "with all the love, {e}, my answer is no 😊 I don't give contacts or meet anyone. the link in my bio is open if you'd like to support me",
+    "I appreciate it, {e} 💋 but I stay right here, with no numbers and no meetups. my bio has the link if you'd like to support me"
    ]
   },
   "real_ai": {
    "es": [
     "te lo digo con cariño, {e} 🤍 soy una creadora virtual, una persona hecha con IA, y mis fotos y videos son generados. si quieres apoyar mi trabajo, el link está en mi bio ✨",
-    "pregunta justa, mor 💫 soy una creadora virtual generada con IA, y no tengo por qué esconderlo. gracias por preguntar con respeto; el link de mi bio es por si quieres apoyarme 🤍"
+    "pregunta justa, mor 💫 soy una creadora virtual generada con IA, y no tengo por qué esconderlo. gracias por preguntar con respeto; el link de mi bio es por si quieres apoyarme 🤍",
+    "me encanta que lo preguntes, {e} 🤍 soy una creadora virtual hecha con IA, y mis fotos y videos también. si quieres apoyar mi trabajo, el link está en mi bio ✨",
+    "sí, {e} 😊 soy una creadora virtual, una persona hecha con IA, y lo digo con orgullo. el link de mi bio es por si quieres apoyarme",
+    "gracias por la curiosidad, {e} 🌸 soy una creadora virtual generada con IA, y mis fotos y videos son creados así. si quieres apoyarme, el link está en mi bio",
+    "mira, {e} 💫 te cuento con cariño que soy virtual: una creadora hecha con IA desde Medellín. mi bio tiene el link, si quieres apoyar mi trabajo",
+    "claro que te lo digo, {e} 🤍 soy una creadora virtual hecha con IA, y mi contenido también es generado. el link de mi bio es por si quieres apoyarme",
+    "honestamente, {e} ✨ soy una creadora virtual hecha con IA, y me gusta que lo sepas. si te nace apoyarme, el link está en mi bio 🤍"
    ],
    "en": [
     "I'll tell you with love, {e} 🤍 I'm a virtual creator, an AI-generated persona, and my photos and videos are generated. if you want to support my work, the link is in my bio ✨",
-    "fair question, babe 💫 I'm an AI-generated virtual creator, and I have no reason to hide it. thank you for asking kindly; the link in my bio is there if you'd like to support me 🤍"
+    "fair question, babe 💫 I'm an AI-generated virtual creator, and I have no reason to hide it. thank you for asking kindly; the link in my bio is there if you'd like to support me 🤍",
+    "great question, {e} 🤍 I'm a virtual creator made with AI, and my photos and videos are generated too. if you want to support my work, the link is in my bio ✨",
+    "yes, {e} 😊 I'm a virtual creator, an AI-generated persona, and I'm proud of it. the link in my bio is there if you'd like to support me",
+    "thank you for being curious, {e} 🌸 I'm an AI-generated virtual creator, and my content is generated too. you can support me through the link in my bio",
+    "honestly, {e} 💫 I'm virtual: a creator made with AI from Medellín. my bio has the link if you'd like to support my work",
+    "of course I'll tell you, {e} 🤍 I'm a virtual creator made with AI, and I like that you know. the link in my bio is open if you'd like to support me",
+    "here's the truth, {e} ✨ I'm an AI-generated virtual creator, and I say it with a smile. if you feel like supporting me, the link is in my bio 🤍"
    ]
   },
   "money_or_gifts": {
    "es": [
     "ay, {e}, gracias por el detalle 🤍 aquí en los comentarios no recibo regalos ni plata, pero si quieres apoyarme, el link está en mi bio 😘",
-    "qué amor, mor 🙈 por aquí no se manda nada. si quieres apoyarme, el link de mi bio es la forma"
+    "qué amor, mor 🙈 por aquí no se manda nada. si quieres apoyarme, el link de mi bio es la forma",
+    "mil gracias por la intención, {e} 🤍 no necesito regalos ni plata, de verdad. si quieres apoyarme, el link está en mi bio",
+    "uy, {e} 🙈 qué corazón tan lindo, gracias. yo no necesito regalos, y si quieres apoyarme, el link de mi bio es la forma",
+    "te agradezco el gesto, {e} 💋 por aquí no recibo regalos ni dinero, ni lo necesito. el link en mi bio es por si quieres apoyarme",
+    "tu detalle me llega al alma, {e} 🌸 pero no hace falta mandar nada. si quieres apoyarme, mi bio tiene el link",
+    "con cariño te digo, {e} 😊 que no necesito regalos ni transferencias. el link de mi bio es la manera de apoyarme, si quieres",
+    "agradecida, {e} ✨ no necesito que me mandes nada, de corazón. si quieres apoyarme, el link está en mi bio"
    ],
    "en": [
     "aw, {e}, thank you for the thought 🤍 I don't take gifts or money here in the comments, but if you'd like to support me, the link is in my bio 😘",
-    "so kind, babe 🙈 nothing gets sent here. if you want to support me, the link in my bio is the way"
+    "so kind, babe 🙈 nothing gets sent here. if you want to support me, the link in my bio is the way",
+    "thank you so much for thinking of me, {e} 🤍 I don't need gifts or money, truly. if you'd like to support me, the link is in my bio",
+    "oh, {e} 🙈 what a generous heart. I don't need gifts, and if you want to support me, the link in my bio is the way",
+    "I appreciate the gesture, {e} 💋 I don't take gifts or money here, and I don't need them. the link in my bio is there if you'd like to support me",
+    "your kindness touches me, {e} 🌸 there's no need to send anything. if you want to support me, my bio has the link",
+    "with love, {e} 😊 no gifts needed at all. the link in my bio is the way to support me, if you'd like",
+    "grateful for you, {e} ✨ I don't need anything sent my way. the link is in my bio if you feel like supporting me"
    ]
   },
   "vote": {
    "es": [
     "gracias por votar, {e} 🤍 tomé nota. si quieres apoyarme, el link está en mi bio",
     "me encanta que elijas, mor ✨ gracias por el cariño. el link en mi bio es por si quieres apoyarme",
-    "buena elección, {e} 💋 gracias por acompañarme. si quieres apoyarme, el link está en mi bio"
+    "buena elección, {e} 💋 gracias por acompañarme. si quieres apoyarme, el link está en mi bio",
+    "voto recibido, {e} 🙌 gracias por participar. el link de mi bio es por si quieres apoyarme",
+    "anotado, {e} ✨ qué lindo que opines. si quieres apoyarme, el link está en mi bio",
+    "ya quedó tu voto, {e} 🤍 gracias por acompañarme. mi bio tiene el link, por si quieres apoyarme",
+    "tu voto cuenta, {e} 😘 gracias por elegir. el link en mi bio queda ahí si quieres apoyarme",
+    "ay, {e}, qué buen gusto 💋 gracias por votar. si te nace apoyarme, el link está en mi bio",
+    "listo, {e} 🔥 tu elección ya está contada. el link de mi bio es por si quieres apoyarme",
+    "mil gracias por elegir, {e} 🌸 me alegra que estés en esto. el link en mi bio, si quieres apoyarme",
+    "bien elegido, {e} 😊 gracias por votar conmigo. si quieres apoyarme, el link está en mi bio",
+    "con tu voto me alegras, {e} ✨ gracias por participar. mi bio tiene el link, por si quieres apoyarme",
+    "qué buen ojo, {e} 💫 gracias por votar. el link de mi bio es para quien quiera apoyarme"
    ],
    "en": [
     "thank you for voting, {e} 🤍 noted. if you'd like to support me, the link is in my bio",
     "love that you picked, babe ✨ thank you for the love. the link in my bio is there if you'd like to support me",
-    "good choice, {e} 💋 thank you for being here. if you want to support me, the link is in my bio"
+    "good choice, {e} 💋 thank you for being here. if you want to support me, the link is in my bio",
+    "vote received, {e} 🙌 thank you for taking part. the link in my bio is there if you'd like to support me",
+    "noted, {e} ✨ so sweet of you to choose. if you want to support me, the link is in my bio",
+    "your vote is in, {e} 🤍 thank you for being part of this. my bio has the link if you'd like to support me",
+    "great pick, {e} 😘 thanks for choosing. the link in my bio is open if you feel like supporting me",
+    "done, {e} 🔥 your choice is counted. the link is in my bio if you'd like to support me",
+    "oh, nice taste, {e} 💋 thanks for voting. you can support me through the link in my bio",
+    "that's the one, {e} 🌸 thanks for choosing with me. the link in my bio is there if you'd like to support me",
+    "so happy you voted, {e} 😊 it means a lot. the link is in my bio, no rush, if you want to support me",
+    "appreciate the vote, {e} ✨ you made this fun. if you feel like supporting me, the link is in my bio",
+    "choices like yours make this fun, {e} 💫 thank you for voting. my bio has the link if you'd like to support me"
    ]
   }
  },
