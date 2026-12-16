@@ -1,0 +1,32 @@
+{
+ "slug": "atc-cierre-dia1-yt-r2",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T01:40:00Z",
+ "datos_utc": "2026-12-16T00:20:00Z",
+ "hash_contenido": "efce20d03312e1ae81085bc4385738597f070d9a5746ca227d3b6d5608c46a29",
+ "hashes": {
+  "short": "4dfca7b286c186a608876a0059faebdc9c793aa2c4ea9eb9f2f99ca1941ae76e"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "ab": "2de10d2ad2f33e66",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T01:03:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Move it to 01:40Z (Recommended)",
+  "decidido_utc": "2026-12-16T01:03:00Z",
+  "version": 1,
+  "hash_contenido": "efce20d03312e1ae81085bc4385738597f070d9a5746ca227d3b6d5608c46a29",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T01:03:00Z: Move it to 01:40Z (Recommended)",
+  "registrado_utc": "2026-12-16T01:06:46Z"
+ }
+}

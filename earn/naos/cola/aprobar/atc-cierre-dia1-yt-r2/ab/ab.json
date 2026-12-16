@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "atc-cierre-dia1-yt-r2",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T00:37:00Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Day 1, read from the record.",
+   "miniatura": "../portada.jpg",
+   "sha256": "5b9695de1202751f9822ac5da33b0ac141b36377dbf705ffe438e7abea78183a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Pilot led Day 1 by $1.73",
+   "miniatura": "b.jpg",
+   "sha256": "ac62737141d077f06a0dd1a9745bea3ae825992bffab0fa0f27f42ff44af38d9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@9.97s",
+    "sha256_cuadro": "1394b3c477fc93a6fe8edb311efb64471bcb0edf60f4e2898aa629050f3d99bd",
+    "detalle": 171.62,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Day 1 close: too early to call",
+   "miniatura": "c.jpg",
+   "sha256": "3ba4f46a433b01e7e5c2f6a4c4d7006fe712f9a855b7c3fe19243031a85793cc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "DAY 1: +$1.73",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "DAY 1: +$1.73"
+    ],
+    "caja": [
+     75,
+     268,
+     767,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@30.43s",
+    "sha256_cuadro": "e4cbc3d7fa3b7f3f9ac959e0917b8da04b3beb04453c8c900c769713e88b88a1",
+    "detalle": 165.25,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 10,
+  "a_b": 11,
+  "a_c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2de10d2ad2f33e66"
+}
