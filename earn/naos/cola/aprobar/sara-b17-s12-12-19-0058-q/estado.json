@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b17-s12-12-19-0058-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T00:45:00Z",
+ "datos_utc": "",
+ "hash_contenido": "12bdde4592d26cc2589fd29cef73a64ea99e0d000f614eb0105b91841b64a225",
+ "hashes": {
+  "historia": "7b544b07a54c0f3e7bf5873e8df7b16813677359214efe73559f6b5e927cf82f"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "12bdde4592d26cc2589fd29cef73a64ea99e0d000f614eb0105b91841b64a225",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T10:43:06Z"
+ }
+}
