@@ -1,0 +1,46 @@
+{
+ "slug": "almanac-story-s07-full",
+ "titulo": "Almanac Story S07: the complete Short (108 bells, soba and a first shrine visit: Japan turns the year)",
+ "clave": "2026-12-28|almanac-story-s07-full",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits on a rooftop over a city at night with fireworks, under 28 TO 31 DEC, for the last days of the year. A castle on a sea cliff carries the label Our reading of Western astrology, sun or rising; terraced gardens read EARTH SIGNS FAVOURED; a cut-away house shows CAPRICORN HOUSE 1, YOU, HOW YOU START; a sill with a key, a geranium and an open garden door reads ONE WORD FOR THE MONTH. The rooftop closes it with NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "55.62 s, 1080x1920, 24 fps, H.264 + AAC; Instagram Story video 3 to 60 s, 9:16; the complete Short, not a slice (N, 16 Dec: \"stories should be the compelte videos when they are videos on all accounts\")"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the whole of shorts/S07-2026-12-25/S07-2026-12-25-v4.mp4 (as in the approved Reel almanac-s07-2026-12-25-ig), picture stream copied bit for bit, audio fades 0.15 s in and out; no new voice or picture; replaces the four 7 to 10 s slices almanac-story-s07-t0, almanac-story-s07-t1, almanac-story-s07-t2"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S07-2026-12-25); the Story adds no claim. Sources and credits are in the approved Reel's caption; a Story carries no caption through the API"
+  }
+ ],
+ "sale_utc": "2026-12-28T13:20:00Z",
+ "pie": "",
+ "archivo": "historia.mp4",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S07-2026-12-25/S07-2026-12-25-v4.mp4",
+  "reemplaza": [
+   "almanac-story-s07-t0",
+   "almanac-story-s07-t1",
+   "almanac-story-s07-t2"
+  ],
+  "nota": "whole Short as one Story; the old slice stories stay armed until N swaps"
+ },
+ "espera": "N's yes; not armed, no cron"
+}

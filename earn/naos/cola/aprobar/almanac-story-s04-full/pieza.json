@@ -1,0 +1,46 @@
+{
+ "slug": "almanac-story-s04-full",
+ "titulo": "Almanac Story S04: the complete Short (Nine nights to Christmas Eve: Colombia's Novena starts Wednesday)",
+ "clave": "2026-12-17|almanac-story-s04-full",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat on a windowsill at dusk beside a table with nine lights; the caption says Colombia starts the Novena de Aguinaldos on Wednesday. A framed card shows a campfire under a galaxy with Our reading of Western astrology. Then a cut-away house, room by room: TAURUS HOUSE 8, SHARING, LETTING GO, and a box of things with SHOEBOX TEST; GEMINI HOUSE 7, ONE TO ONE, and a tea table with a rotary phone and letters under ONE BIRTHDAY; CANCER HOUSE 6, DAILY ROUTINES, and a map with a magnifying glass under WATCH AND LEARN. Back at the window, NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "57.88 s, 1080x1920, 24 fps, H.264 + AAC; Instagram Story video 3 to 60 s, 9:16; the complete Short, not a slice (N, 16 Dec: \"stories should be the compelte videos when they are videos on all accounts\")"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the whole of shorts/S04-2026-12-13/S04-2026-12-13-v4.mp4 (as in the approved Reel almanac-s04-2026-12-13-ig), picture stream copied bit for bit, audio fades 0.15 s in and out; no new voice or picture; replaces the four 7 to 10 s slices almanac-story-s04-t1, almanac-story-s04-t2, almanac-story-s04-t3"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S04-2026-12-13); the Story adds no claim. Sources and credits are in the approved Reel's caption; a Story carries no caption through the API"
+  }
+ ],
+ "sale_utc": "2026-12-17T13:20:00Z",
+ "pie": "",
+ "archivo": "historia.mp4",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S04-2026-12-13/S04-2026-12-13-v4.mp4",
+  "reemplaza": [
+   "almanac-story-s04-t1",
+   "almanac-story-s04-t2",
+   "almanac-story-s04-t3"
+  ],
+  "nota": "whole Short as one Story; the old slice stories stay armed until N swaps"
+ },
+ "espera": "N's yes; not armed, no cron"
+}

@@ -1,0 +1,47 @@
+{
+ "slug": "almanac-story-s06-full",
+ "titulo": "Almanac Story S06: the complete Short (Wednesday's Cold Moon is the closest full moon of 2026)",
+ "clave": "2026-12-22|almanac-story-s06-full",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat on a rooftop chimney under a huge full moon reaches for it and meows. A framed card shows a moonlit shell house by the sea with Our reading of Western astrology. Then a cut-away house, room by room: LEO HOUSE 12, REST, TIME ALONE, and boots and a pack by the door under KIND NO; VIRGO HOUSE 11, FRIENDS AND GROUPS, and a lamp with paper and ink under GOODBYE NOTE; LIBRA HOUSE 10, THE WORK PEOPLE SEE, and an easel by a window under SHOW IT. Back on the roof, NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "55.83 s, 1080x1920, 24 fps, H.264 + AAC; Instagram Story video 3 to 60 s, 9:16; the complete Short, not a slice (N, 16 Dec: \"stories should be the compelte videos when they are videos on all accounts\")"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the whole of shorts/S06-2026-12-20/S06-2026-12-20-v4.mp4 (as in the approved Reel almanac-s06-2026-12-20-ig), picture stream copied bit for bit, audio fades 0.15 s in and out; no new voice or picture; replaces the four 7 to 10 s slices almanac-story-s06-t1, almanac-story-s06-t2, almanac-story-s06-t0, almanac-story-s06-t3"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S06-2026-12-20); the Story adds no claim. Sources and credits are in the approved Reel's caption; a Story carries no caption through the API"
+  }
+ ],
+ "sale_utc": "2026-12-22T13:20:00Z",
+ "pie": "",
+ "archivo": "historia.mp4",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S06-2026-12-20/S06-2026-12-20-v4.mp4",
+  "reemplaza": [
+   "almanac-story-s06-t1",
+   "almanac-story-s06-t2",
+   "almanac-story-s06-t0",
+   "almanac-story-s06-t3"
+  ],
+  "nota": "whole Short as one Story; the old slice stories stay armed until N swaps"
+ },
+ "espera": "N's yes; not armed, no cron"
+}

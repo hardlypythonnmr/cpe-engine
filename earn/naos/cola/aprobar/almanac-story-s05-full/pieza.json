@@ -1,0 +1,45 @@
+{
+ "slug": "almanac-story-s05-full",
+ "titulo": "Almanac Story S05: the complete Short (Monday's solstice: the longest night up north, and Cella wants one too)",
+ "clave": "2026-12-21|almanac-story-s05-full",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16. A grey tabby cat sits in a stone circle at sunset as the December solstice is named. A snowy mountain stair above the sea carries the label Our reading of Western astrology, sun or rising. Back in the stone circle it is the longest night in the north. A waterfall under a rainbow reads WATER SIGNS FAVOURED; a cut-away house shows CANCER HOUSE 1, YOU, HOW YOU START; an easel by a window reads YOUR PAGE. The stone circle closes it with NAOS Almanac. Small white captions on black follow the voices.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "57.71 s, 1080x1920, 24 fps, H.264 + AAC; Instagram Story video 3 to 60 s, 9:16; the complete Short, not a slice (N, 16 Dec: \"stories should be the compelte videos when they are videos on all accounts\")"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the whole of shorts/S05-2026-12-18/S05-2026-12-18-v4.mp4 (as in the approved Reel almanac-s05-2026-12-18-ig), picture stream copied bit for bit, audio fades 0.15 s in and out; no new voice or picture; replaces the four 7 to 10 s slices almanac-story-s05-t0, almanac-story-s05-t1"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the Short's own check.md (S05-2026-12-18); the Story adds no claim. Sources and credits are in the approved Reel's caption; a Story carries no caption through the API"
+  }
+ ],
+ "sale_utc": "2026-12-21T13:20:00Z",
+ "pie": "",
+ "archivo": "historia.mp4",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/shorts/S05-2026-12-18/S05-2026-12-18-v4.mp4",
+  "reemplaza": [
+   "almanac-story-s05-t0",
+   "almanac-story-s05-t1"
+  ],
+  "nota": "whole Short as one Story; the old slice stories stay armed until N swaps"
+ },
+ "espera": "N's yes; not armed, no cron"
+}
