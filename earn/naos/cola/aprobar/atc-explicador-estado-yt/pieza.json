@@ -1,0 +1,69 @@
+{
+ "slug": "atc-explicador-estado-yt",
+ "titulo": "The record we froze before the first bell",
+ "clave": "2026-12-16|atc-explicador-estado-yt",
+ "descripcion": "Before the first bell, we froze the record. Season 1 runs 30 days, and Day 1 began Monday night, Dec 14, at 7 PM ET. At 7:07, two desks started flat at $1,000 each. Four warm-up desks ran four days first and retired at the reset, all four within half a percent of $1,000, while Bitcoin fell about 4% over the same days. In a backtest, simulated, the bold book turned $1,000 into $54,654 and the careful book into $6,109 (Jan 2023 to Jul 2026). Rulebook, the engine under both, was chosen on those same years. Code wrote the record from our own files, before the season began. Save this and come back on Day 30 to see where it ends up. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Voice made with AI. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: the record frozen before Season 1, the 7:07 PM ET reset with two desks flat at $1,000, four warm-up desks retired, and the backtest's simulated figures, with a synthetic voice and captions.",
+ "datos_utc": "2026-12-16T00:00:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 9681d1587a41c1c6cc1920394a50588b86a8d6acff68c416c713a4e7a2b1a5f3 equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-explicador-estado-v2.mp4 @ 4fec0e2aea (n-system, branch claude/modest-thompson-hos9xv)"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "49.7 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.0 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.0 LUFS integrated, -1.6 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "atc-explicador-estado-v2.revision.json fallos [] ; 1869 figures checked, 0 outside the data, 0 clashes, legal line 0 faults, backtest wording 0 faults; checkpoint verdict earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-nuevos-guiones-veredicto.md (its wording changes are in this render's words)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voice (ElevenLabs), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "caption written from the render's own words (atc-explicador-estado-v2.srt); ends with the demo-account line; no banned words"
+  }
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-explicador-estado-v2.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "4fec0e2aeaee20bdbfe32fadd5d677d72a85344b",
+  "sha256": "9681d1587a41c1c6cc1920394a50588b86a8d6acff68c416c713a4e7a2b1a5f3",
+  "version": "explicador-estado v2 master",
+  "nota": "video.mp4 is this file, byte for byte"
+ },
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-explicador-estado-ig).",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Pilot v Allocator",
+  "Season 1",
+  "quant",
+  "pixel art"
+ ],
+ "canales": [
+  "short"
+ ],
+ "sale_utc": "2026-12-23T17:15:00Z"
+}

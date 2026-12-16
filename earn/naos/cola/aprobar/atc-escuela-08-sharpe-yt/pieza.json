@@ -1,0 +1,69 @@
+{
+ "slug": "atc-escuela-08-sharpe-yt",
+ "titulo": "The Sharpe ratio, plainly",
+ "clave": "2026-12-16|atc-escuela-08-sharpe-yt",
+ "descripcion": "Picture two traders who made the same money in a year. One climbed in a steady line, the other lurched up and down. The Sharpe ratio turns the ride into one number: the average gain divided by how much the gains swing around, usually per year with cash's return taken out. A steady climb gives a big number, a lurching climb a small one. Its blind spot: it treats a jump up like a jump down, and it says nothing about the worst single day. On this show the scoreboard matches each desk's swing before it compares them, and this season also has a brake in code, watching the falls. Use Sharpe to compare rides, then ask what the worst day looked like. Send this to the friend who trusts every backtest. Source: William F. Sharpe, \"The Sharpe Ratio\", The Journal of Portfolio Management, Fall 1994, https://web.stanford.edu/~wfsharpe/art/sr/sr.htm. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Voice made with AI. Demo account, simulated dollars. Not financial advice. DYOR.",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: two traders with the same profit and different rides, the Sharpe ratio as average gain over its swing, its blind spots and the season's brake, with synthetic voices and captions.",
+ "datos_utc": "2026-12-16T00:00:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 e7ac4f9082e75ca552c0ef914274a3fed479e053d11cb4284f1701e9ea5f931d equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-08-sharpe-v2.mp4 @ 4fec0e2aea (n-system, branch claude/modest-thompson-hos9xv)"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "64.6 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.7 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.0 LUFS integrated, -1.7 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "atc-escuela-08-sharpe-v2.revision.json fallos [] ; 1938 figures checked, 0 outside the data, 0 clashes, legal line 0 faults, backtest wording 0 faults; checkpoint verdict earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-nuevos-guiones-veredicto.md (its wording changes are in this render's words)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "caption written from the render's own words (atc-escuela-08-sharpe-v2.srt); ends with the demo-account line; no banned words"
+  }
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-08-sharpe-v2.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "4fec0e2aeaee20bdbfe32fadd5d677d72a85344b",
+  "sha256": "e7ac4f9082e75ca552c0ef914274a3fed479e053d11cb4284f1701e9ea5f931d",
+  "version": "escuela-08-sharpe v2 master",
+  "nota": "video.mp4 is this file, byte for byte"
+ },
+ "caption": "YouTube only (Short). Instagram goes as its own piece (atc-escuela-08-sharpe-ig).",
+ "pie": "",
+ "tags_youtube": [
+  "Agentic Trading Competition",
+  "Season 1",
+  "quant",
+  "Sharpe ratio",
+  "pixel art"
+ ],
+ "canales": [
+  "short"
+ ],
+ "sale_utc": "2026-12-22T18:35:00Z"
+}

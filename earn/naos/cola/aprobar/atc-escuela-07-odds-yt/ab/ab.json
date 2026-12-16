@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "atc-escuela-07-odds-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T15:29:35Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Odds: what Pilot writes down before every trade",
+   "miniatura": "../portada.jpg",
+   "sha256": "26aa697ed5b6b951ce8f5a90f0e551273466a99f11d0bc94af48ef5642f4488e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Pilot wrote 39% on a Bitcoin short",
+   "miniatura": "b.jpg",
+   "sha256": "e96fc10a72318b02e978cfdb5cd83debe3b0b0eeb5fdb4140c39fe4145cb1cfe",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@38.40s",
+    "sha256_cuadro": "a5d46522925ace1b24614747bb412294a40bc0785c56a13a9bbbe32d35846255",
+    "detalle": 158.88,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you read 39% as low?",
+   "miniatura": "c.jpg",
+   "sha256": "0dc246dd25b4d77648b3ff82b7b55c61146aa35261faa3de1bf4f21730f91a22",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Is 39% low?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Is 39% low?"
+    ],
+    "caja": [
+     75,
+     268,
+     711,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@28.67s",
+    "sha256_cuadro": "0d5acf51a780b600ce2fbb7ac61b9105caec46302b15710fac6c22deda1c3b62",
+    "detalle": 158.26,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 15,
+  "a_b": 17,
+  "a_c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a7fd21db657c93d7"
+}

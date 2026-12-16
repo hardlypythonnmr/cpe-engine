@@ -1,0 +1,20 @@
+{
+ "slug": "atc-explicador-estado-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-23T17:15:00Z",
+ "datos_utc": "2026-12-16T00:00:00Z",
+ "hash_contenido": "33d7b002939b8fa97371022c8495b117aa054d06caab56ad249d5164d98059dd",
+ "hashes": {
+  "reel": "33d8cc3d13c65d6991938ea7b679a1f5dc7f1ec0b031914311988de4fe60bc75"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue"
+}

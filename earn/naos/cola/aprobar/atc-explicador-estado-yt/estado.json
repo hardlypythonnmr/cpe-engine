@@ -1,0 +1,21 @@
+{
+ "slug": "atc-explicador-estado-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-23T17:15:00Z",
+ "datos_utc": "2026-12-16T00:00:00Z",
+ "hash_contenido": "4be0368cb733486f5576c7f01bcb410a86cc09840b894c174858ea7971e7da2b",
+ "hashes": {
+  "short": "b62de85824019c0c8b8f37e2ef4975861f2b5482f917c1e18392672f4e8eea9b"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "ab": "d29c437037e8178e"
+}

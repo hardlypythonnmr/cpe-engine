@@ -1,0 +1,63 @@
+{
+ "slug": "atc-escuela-07-odds-ig",
+ "titulo": "Odds: what Pilot writes down before every trade",
+ "clave": "2026-12-16|atc-escuela-07-odds-ig",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Pilot's odds written before a trade, 39% on a Bitcoin short against a 37% base rate, how code leans the size on them and how a Brier score keeps them honest, with synthetic voices and captions.",
+ "datos_utc": "2026-12-16T00:00:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 75d3f1935f46427ccf2d7432632a17ca362679ccfa4f42a89733f4b7a90dcd60 equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-07-odds-v2.mp4 @ 4fec0e2aea (n-system, branch claude/modest-thompson-hos9xv)"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "76.8 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 3.3 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.6 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "atc-escuela-07-odds-v2.revision.json fallos [] ; 3098 figures checked, 0 outside the data, 0 clashes, legal line 0 faults, backtest wording 0 faults; checkpoint verdict earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-nuevos-guiones-veredicto.md (its wording changes are in this render's words)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voices (ElevenLabs), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "caption written from the render's own words (atc-escuela-07-odds-v2.srt); ends with the demo-account line; no banned words"
+  }
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-escuela-07-odds-v2.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "4fec0e2aeaee20bdbfe32fadd5d677d72a85344b",
+  "sha256": "75d3f1935f46427ccf2d7432632a17ca362679ccfa4f42a89733f4b7a90dcd60",
+  "version": "escuela-07-odds v2 master",
+  "nota": "video.mp4 is this file, byte for byte"
+ },
+ "caption": "Odds: what Pilot writes down before every trade\n\nBefore every trade, Pilot writes down one number: its odds that the trade wins. On the season's first night, for a Bitcoin short, it wrote 39%, a little above the 37% base rate code starts every trade from. Odds under half can still pay. Code leans the trade's size on the number, up to 20% either way, and only as far as Pilot's record backs it. The odds are scored with Brier, the gap between odds and outcome, squared and averaged, against a lazy forecaster who writes the base rate every time. Follow for Pilot's first report card, tonight at 8:30 PM ET. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Voice made with AI.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "pie": "Season 1 on YouTube: link in bio.",
+ "tags_youtube": [],
+ "canales": [
+  "reel"
+ ],
+ "sale_utc": "2026-12-20T19:40:00Z"
+}

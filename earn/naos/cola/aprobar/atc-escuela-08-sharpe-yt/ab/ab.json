@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "atc-escuela-08-sharpe-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T15:29:44Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Sharpe ratio, plainly",
+   "miniatura": "../portada.jpg",
+   "sha256": "ebcd98e06ff2a04e45277f6c5695a71e3aee393d6b2b7afa6f080bde4827277a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two traders, same profit, different ride",
+   "miniatura": "b.jpg",
+   "sha256": "a30da614f629af9b273dd224a463ea2950aa3daee9e615ce447545b78e8dc47d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@32.30s",
+    "sha256_cuadro": "57ee83ededf198ba388abb2d2247b1713d8f5d75a8a770a2d71a4bd6c9fdd412",
+    "detalle": 166.67,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you trust a backtest's Sharpe ratio?",
+   "miniatura": "c.jpg",
+   "sha256": "e8e738eaeeee477d9c64dff1d476c5ed165149b0302639e59d7fc04cb36c0813",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Trust Sharpe?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Trust Sharpe?"
+    ],
+    "caja": [
+     75,
+     268,
+     816,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@56.85s",
+    "sha256_cuadro": "ffbd49e1d3afb61fbcdf4878fbe41b48ba5c70a97ea5429a3c8a3e0231205547",
+    "detalle": 155.41,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 18,
+  "a_c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dab265a8c356bfaf"
+}

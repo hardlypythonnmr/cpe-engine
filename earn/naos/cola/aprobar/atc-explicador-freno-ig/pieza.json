@@ -1,0 +1,63 @@
+{
+ "slug": "atc-explicador-freno-ig",
+ "titulo": "The brake: how code shrinks a falling desk",
+ "clave": "2026-12-16|atc-explicador-freno-ig",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: the season's brake in three levels, TRIM at 12.5% down, STUN at 25% and K.O. at 35%, with the backtest's 43 thirty-day seasons for the bold and careful books, a synthetic voice and captions.",
+ "datos_utc": "2026-12-16T00:00:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 5fd8e310b5d5488c4ee3edae02b8b8a12eea2c3375d21e9ea45e21d30e540a77 equals the one named; earn/content-production-enterprise/atc/lanzamiento/salidas/atc-explicador-freno-v1.mp4 @ 4fec0e2aea (n-system, branch claude/modest-thompson-hos9xv)"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "54.4 s, 1080x1920, 30/1 fps, h264 + aac 48000 Hz, 2.3 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.6 dBFS true peak (ebur128)"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "atc-explicador-freno-v1.revision.json fallos [] ; 1026 figures checked, 0 outside the data, 0 clashes, legal line 0 faults, backtest wording 0 faults; checkpoint verdict earn/content-production-enterprise/atc/lanzamiento/verificacion/2026-12-15-nuevos-guiones-veredicto.md (its wording changes are in this render's words)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voice (ElevenLabs), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "caption written from the render's own words (atc-explicador-freno-v1.srt); ends with the demo-account line; no banned words"
+  }
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/atc/lanzamiento/salidas/atc-explicador-freno-v1.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "commit": "4fec0e2aeaee20bdbfe32fadd5d677d72a85344b",
+  "sha256": "5fd8e310b5d5488c4ee3edae02b8b8a12eea2c3375d21e9ea45e21d30e540a77",
+  "version": "explicador-freno v1 master",
+  "nota": "video.mp4 is this file, byte for byte"
+ },
+ "caption": "The brake: how code shrinks a falling desk\n\nBoth desks carry a brake, written in code, and no agent can touch it. It measures every fall from the season's high. TRIM: down 12.5%, code starts shrinking every new trade, and at about 19% down it trades at half size. STUN: down 25%, new trades shrink to nothing and the desk can only close; climb back and the size returns by itself. K.O.: down 35%, the desk is flattened and finishes the season on paper. In the backtest, over 43 thirty-day seasons, the bold book got trimmed in 14, was never stunned and never knocked out; the careful book never got trimmed. Simulated, with costs. Live, a gap can still jump a level overnight. Save this for the first night a desk gets trimmed. The close airs every night at 7:30 PM ET. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Voice made with AI.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "pie": "Season 1 on YouTube: link in bio.",
+ "tags_youtube": [],
+ "canales": [
+  "reel"
+ ],
+ "sale_utc": "2026-12-21T17:50:00Z"
+}

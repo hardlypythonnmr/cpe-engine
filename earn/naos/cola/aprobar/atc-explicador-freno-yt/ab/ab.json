@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "atc-explicador-freno-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-16T15:29:55Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The brake: how code shrinks a falling desk",
+   "miniatura": "../portada.jpg",
+   "sha256": "28925e4f62f4ad3c871afc23e24afa1164fdd95ee667e095cc3b234c689effe3"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three levels of brake: trim, stun, knockout",
+   "miniatura": "b.jpg",
+   "sha256": "60954c4c6572921a44d39589d5be8d788bbcb20521c435aa7286ad060421c0b1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@40.96s",
+    "sha256_cuadro": "9cae7d7e4b276178f89c966f861ec1af05b528ab3262a910833a2facb5fac5bc",
+    "detalle": 178.1,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When a desk is down 25%, what should code do?",
+   "miniatura": "c.jpg",
+   "sha256": "4f4c9fadcf4ed7eda236dd0074c0224e7d1fb2df0ad269a3646ae6d3c222e0f8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Down 25%?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "Down 25%?"
+    ],
+    "caja": [
+     75,
+     268,
+     712,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@13.41s",
+    "sha256_cuadro": "2436a1216ca4fc714ab69bf456464234570c3ab638c1dd8134f32ab817c039e8",
+    "detalle": 155.92,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 12,
+  "a_b": 21,
+  "a_c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "04bc30fb979bba89"
+}
