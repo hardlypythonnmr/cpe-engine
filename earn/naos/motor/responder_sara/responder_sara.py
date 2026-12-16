@@ -50,6 +50,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import responder as R  # noqa: E402  (the bank and the sorting rules)
 import imagenes as IMG  # noqa: E402  (the photo bank for DMs)
+import close_friends as CF  # noqa: E402  (the Close Friends list for N)
 
 MODO_ARCHIVO = os.path.join(AQUI, "modo.txt")
 MODOS = ("apagado", "simulacro", "enviar")
@@ -359,21 +360,62 @@ def diagnostico_messenger(api):
     return "diagnóstico Messenger: " + "; ".join(partes)
 
 
+def _lineas_re(cat):
+    """Regexes of every bank line of a category (the endearment {e} is any short text), to recognise Sara's own earlier message in a thread."""
+    return [(lang, re.compile("^" + re.escape(ln).replace(re.escape("{e}"), ".{1,20}") + "$"))
+            for lang, lns in R.BANK["categories"][cat].items() for ln in lns]
+
+
+LINEAS_PRIVADO, LINEAS_ACK = _lineas_re("privado"), _lineas_re("privado_ok")
+
+
+def _idioma_linea(texto, lineas):
+    """The language of a bank line from `lineas` that equals `texto`, or None."""
+    t = (texto or "").strip()
+    for lang, rx in lineas:
+        if rx.match(t):
+            return lang
+    return None
+
+
+def con_imagen(m):
+    """True when a conversation message carries an image attachment. Instagram's conversation read returns attachments(id, mime_type, name,
+    image_data, file_url) only when the `attachments` field is asked for (CAMPOS_MENSAJE); story shares and posts have no image mime type."""
+    for a in ((m.get("attachments") or {}).get("data") or []):
+        if a.get("image_data") or str(a.get("mime_type", "")).lower().startswith("image/"):
+            return True
+    return False
+
+
+CAMPOS_MENSAJE = "id,message,from,created_time,attachments"
+
+
+def _iso_t(d):
+    return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, modo_img="apagado", banco=None, plataforma="instagram",
-             ya_dia=0, ya_ronda=0, hasta=None, reloj=time.monotonic):
+             ya_dia=0, ya_ronda=0, hasta=None, reloj=time.monotonic, lista=None):
     """Direct messages through the Page: plataforma "instagram" (her Instagram DMs, instagram_manage_messages) or "messenger" (her Facebook Page's
     Messenger, pages_messaging). One automated answer per conversation per 24 h, only when the person wrote last, 5 minutes to 24 h ago, with
     text; the same bank and sorting as the comments. Never prints what people wrote.
     modo_img (imagenes.py): after a kind text, one photo from banco_imagenes.json, at most one per conversation per 24 h, IMG.MAX_DIA a day.
-    ya_dia / ya_ronda: photos already counted by an earlier round of this run (Instagram), so both platforms share one daily and one per-run cap."""
+    ya_dia / ya_ronda: photos already counted by an earlier round of this run (Instagram), so both platforms share one daily and one per-run cap.
+    lista (close_friends.Lista): the Close Friends list, Instagram only. A DM asking to get in (privado) gets the bio-link reply, and an image sent
+    afterwards by that person gets one short acknowledgement and is listed; both skip the "she already wrote in the last 24 h" rule (the screenshot
+    arrives right after her reply) but keep the 24 h Meta window and MIN_EDAD_DM. Written to the list only in modo enviar."""
     rnd = rnd or random.Random()
+    cf = plataforma == "instagram"
+    if cf and lista is None:
+        lista = CF.Lista()
     if modo != "enviar" and modo_img == "enviar":
         modo_img = "simulacro"   # no photo goes out when the text does not
     res = {"modo": modo, "plataforma": plataforma, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
-           "errores": [], "fatal": False, "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0, "sin_tiempo": 0}
+           "errores": [], "fatal": False, "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0, "sin_tiempo": 0,
+           "privado": 0, "capturas": 0}
     try:
         convs = api.pg_get(f"{api.page_id}/conversations", {"platform": plataforma, "limit": "30",
-                           "fields": "id,updated_time,messages.limit(6){id,message,from,created_time}"}).get("data", [])
+                           "fields": "id,updated_time,messages.limit(6){" + CAMPOS_MENSAJE + "}"}).get("data", [])
     except Exception as e:  # noqa: BLE001  (the round skips cleanly; the error class goes to the summary)
         clase = getattr(e, "clase", type(e).__name__)
         res["errores"].append(f"leer conversaciones: {clase}")
@@ -404,6 +446,51 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         tl, texto = ts(last.get("created_time")), (last.get("message") or "").strip()
         motivos = res.setdefault("motivos", {})
         om = lambda k: motivos.__setitem__(k, motivos.get(k, 0) + 1)  # noqa: E731  (reason codes only, never message text)
+        extra = None
+        if cf and not suya(last) and de.get("id") and de["id"] not in propios and tl is not None:
+            uid, user = de["id"], de.get("username", "")
+            mias = [m for m in msgs if suya(m)]
+            vio_privado = lista.pidio(uid) or any(_idioma_linea(m.get("message"), LINEAS_PRIVADO) for m in mias)
+            ya_ack = any(_idioma_linea(m.get("message"), LINEAS_ACK) for m in mias)
+            suyo_t = max([ts(m.get("created_time")) or minimo for m in mias], default=minimo)
+            pidio_t = [ts(m.get("created_time")) for m in msgs if not suya(m) and (m.get("message") or "").strip()
+                       and R.classify_conf(m["message"], dm=True)[0] == "privado" and ts(m.get("created_time"))]
+            capturas = [ts(m.get("created_time")) for m in msgs if not suya(m) and con_imagen(m) and (ts(m.get("created_time")) or minimo) > suyo_t]
+            if capturas and (vio_privado or pidio_t):   # a person who asked (or got her privado reply) sends an image: the screenshot
+                if lista.con_captura(uid) or ya_ack:
+                    res["omitidos"] += 1
+                    om("captura_repetida")
+                    continue
+                if ahora - tl < MIN_EDAD_DM:
+                    res["omitidos"] += 1
+                    om("muy_reciente")
+                    continue
+                primero = min(pidio_t) if pidio_t else min(ts(m.get("created_time")) for m in msgs if not suya(m) and ts(m.get("created_time")))
+                cf_ev = {"uid": uid, "user": user, "captura": min(capturas), "pidio": primero}
+                if ahora - tl > VENTANA_DM:   # outside Meta's window nothing can be sent, but the screenshot still counts for N's list
+                    res["omitidos"] += 1
+                    om("fuera_24h")
+                    if modo == "enviar":
+                        lista.anotar_captura(uid, user, cf_ev["captura"], cf_ev["pidio"])
+                    continue
+                idioma = (_idioma_linea(next((m.get("message") for m in mias if _idioma_linea(m.get("message"), LINEAS_PRIVADO)), ""), LINEAS_PRIVADO)
+                          or (R.lang_privado(next((m["message"] for m in msgs if not suya(m) and (m.get("message") or "").strip()), "")) if pidio_t else "es"))
+                cand.append((tl, c["id"], uid, "privado_ok", idioma, cf_ev))
+                continue
+            ya_dije = any(_idioma_linea(m.get("message"), LINEAS_PRIVADO) for m in mias)
+            if texto and R.classify_conf(texto, dm=True)[0] == "privado" and not ya_dije:
+                if ahora - tl < MIN_EDAD_DM or ahora - tl > VENTANA_DM:
+                    res["omitidos"] += 1
+                    om("muy_reciente" if ahora - tl < MIN_EDAD_DM else "fuera_24h")
+                    if ahora - tl > VENTANA_DM and modo == "enviar":   # too late to answer, still one who reached out
+                        lista.anotar_pedido(uid, user, tl)
+                    continue
+                cand.append((tl, c["id"], uid, "privado", R.lang_privado(texto), {"uid": uid, "user": user, "pidio": tl}))   # skips the 24 h rule below
+                continue
+            if texto and R.classify_conf(texto, dm=True)[0] == "privado":   # asks again: she already told them, once
+                res["omitidos"] += 1
+                om("privado_ya_respondido")
+                continue
         if suya(last) or not texto or tl is None or not de.get("id") or de.get("id") in propios:
             res["omitidos"] += 1
             om("ultimo_suyo" if suya(last) or de.get("id") in propios else "sin_texto")
@@ -416,7 +503,11 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             res["omitidos"] += 1
             om("ella_ya_en_hilo_24h")
             continue
-        cat, segura = R.classify_conf(texto)
+        cat, segura = R.classify_conf(texto, dm=cf)
+        if cat == "privado":   # only reached when the thread is not eligible above (kept out of the generic path)
+            res["omitidos"] += 1
+            om("privado_ya_respondido")
+            continue
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": "a Facebook Messenger conversation" if plataforma == "messenger" else "an Instagram direct message",
                                    "categoria": "sensitive"})
@@ -428,16 +519,19 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         if not segura:
             res["dudosos"] += 1
             continue  # DMs: unsure messages stay unanswered (TODOS is for comments)
-        cand.append((tl, c["id"], de["id"], cat, R.lang_of(texto)))
+        cand.append((tl, c["id"], de["id"], cat, R.lang_of(texto), None))
     cand.sort(key=lambda x: x[0])
-    for tl, cid, uid, cat, lang in cand:
+    for tl, cid, uid, cat, lang, cf_ev in cand:
         if len(res["para_responder"]) >= MAX_DM_RONDA:
             break
         texto = para_dm(R.pick(cat, lang, seed="dm" + cid))
         if not control(texto, cat):
             res["omitidos"] += 1
             continue
-        res["para_responder"].append({"id": cid, "uid": uid, "categoria": cat, "idioma": lang, "respuesta": texto})
+        x = {"id": cid, "uid": uid, "categoria": cat, "idioma": lang, "respuesta": texto}
+        if cf_ev:
+            x["cf"] = cf_ev
+        res["para_responder"].append(x)
     if modo_img != "apagado":
         banco = IMG.cargar() if banco is None else banco
         cupo = max(0, min(IMG.MAX_RONDA - ya_ronda, IMG.MAX_DIA - res["conversaciones_suyas_24h"] - ya_dia))
@@ -455,16 +549,26 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
                 continue
             x["respuesta"], x["imagen"] = texto, {"id": foto["id"], "url": foto["url"]}
             con_foto.add(x["id"])
+    if cf:
+        res["lista"] = lista.cuentas()
     if modo != "enviar":
         return res
     for i, x in enumerate(res["para_responder"]):
         if sin_tiempo(hasta, reloj, IMG.PAUSA_FOTO[1] if x.get("imagen") else 0):
             res["sin_tiempo"] = len(res["para_responder"]) - i
             break
+        if x.get("cf"):   # the list first: it is N's record, whether or not the reply goes through
+            ev = x["cf"]
+            if x["categoria"] == "privado":
+                lista.anotar_pedido(ev["uid"], ev["user"], ev["pidio"])
+            else:
+                lista.anotar_captura(ev["uid"], ev["user"], ev["captura"], ev["pidio"])
         try:
             api.pg_post(f"{api.page_id}/messages", {"recipient": json.dumps({"id": x["uid"]}), "messaging_type": "RESPONSE",
                                                     "message": json.dumps({"text": x["respuesta"]})})
             res["enviados"] += 1
+            if x.get("cf"):
+                res["privado" if x["categoria"] == "privado" else "capturas"] += 1
         except Exception as e:  # noqa: BLE001
             clase = getattr(e, "clase", type(e).__name__)
             res["errores"].append(f"mensaje {x['id']}: {clase}")
@@ -473,6 +577,8 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
                 res["fatal"] = True
                 break
             continue   # no text, no photo
+        if cf:
+            res["lista"], res["errores_lista"] = lista.cuentas(), list(getattr(lista, "errores", []))
         if x.get("imagen") and modo_img == "enviar" and x["uid"] not in propios and IMG.url_ok(x["imagen"]["url"]):
             dormir(rnd.uniform(*IMG.PAUSA_FOTO))
             try:
@@ -503,6 +609,11 @@ def resumen_dm(res, titulo="mensajes directos", con_texto=True):
         l.append("  omitidos por: " + ", ".join(f"{k} {v}" for k, v in sorted(res["motivos"].items())))
     if res.get("sin_tiempo"):
         l.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
+    if res.get("lista"):
+        l.append(f"  Close Friends: pidieron {res['lista']['pidieron']}, capturas {res['lista']['capturas']}, cupos {res['lista']['cupos']}; "
+                 f"respuestas privado {res.get('privado', 0)}, acuses {res.get('capturas', 0)}")
+        for e in res.get("errores_lista", []):
+            l.append(f"  x lista: {e}")
     fotos = [x for x in res["para_responder"] if x.get("imagen")]
     if res.get("modo_imagen", "apagado") != "apagado":
         l.append(f"  fotos · modo {res['modo_imagen']} · con foto ahora: {len(fotos)}, enviadas: {res.get('imagenes_enviadas', 0)}, "
@@ -865,7 +976,10 @@ def main():
     if modo_dm != "apagado":
         try:
             modo_img = efectivo(IMG.leer_modo(), valvula)
-            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo, modo_img=modo_img, hasta=hasta)
+            lista = CF.desde_entorno(escribir=a.issue and modo_dm == "enviar") if a.issue else None   # the GitHub issue list needs --issue, like the escalations
+            if lista is not None and not lista.ok:
+                print(f"Close Friends: la lista no se pudo leer ({'; '.join(lista.errores)}): no se escribe en esta corrida")
+            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo, modo_img=modo_img, hasta=hasta, lista=lista)
             mostrar(resumen_dm(rd))
             if a.issue and modo_dm == "enviar":
                 abrir_issue(rd["escalar"])

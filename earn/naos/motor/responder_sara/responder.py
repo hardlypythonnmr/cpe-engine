@@ -29,6 +29,22 @@ def lang_of(text):
     return "en" if en > es else "es"
 
 
+# Close Friends (N, 16 Dec 2026): "dm me private who wants in". Only in a private message (classify_conf(..., dm=True)): the reply tells the person
+# to send a screenshot "right here", which makes no sense under a public comment, so comments are sorted exactly as before.
+PRIVADO = r"\bprivad[oa]s?\b|\bprivate\b|close\s*friends?|mejores\s+amig[oa]s|quiero\s+entrar|(i\s+)?want\s+(in\b|to\s+(get\s+in|join))|let\s+me\s+in\b"
+PRIVADO_EN = r"\b(private|close\s*friends?|want\s+in|want\s+to\s+(get\s+in|join)|let\s+me\s+in)\b"
+PRIVADO_ES = r"privad|mejores|quiero|entrar|amig"
+
+
+def lang_privado(text):
+    """lang_of knows too few English words for 'close friends' or 'private'; a clear English ask without Spanish cues is English."""
+    lang = lang_of(text)
+    low = text.lower()
+    if lang == "es" and re.search(PRIVADO_EN, low) and not re.search(PRIVADO_ES, low):
+        return "en"
+    return lang
+
+
 RULES = [   # first match wins; order matters (the sensitive buckets come first)
     ("real_ai", r"(eres|sos|es)\s+(real|una\s+ia|ia\b|ai\b|bot|robot|de\s+verdad)|are\s+you\s+(real|ai|a\s+bot|a\s+robot|human)|\b(fake|ai\s+generated|hecha\s+con\s+ia|inteligencia\s+artificial)\b"),
     ("money_or_gifts", r"te\s+(envío|envio|mando|regalo|pago)|send\s+you\s+(money|a\s+gift)|cashapp|paypal|nequi|bancolombia|onlyfans\s+gratis|regalo|gift|money|plata|dinero|\$\s?\d+"),
@@ -45,19 +61,23 @@ RULES = [   # first match wins; order matters (the sensitive buckets come first)
 EMOJI_ONLY = re.compile(r"^[\s\W_]*(?:[\U0001F300-\U0001FAFF☀-➿❤️❤🔥😍😘🥵💋👏🙌🤩💯✨]+[\s\W_]*)+$")
 
 
-def classify_conf(text):
-    """(category, sure). sure is False only for the fallback at the end: no rule matched, so the live runner leaves that comment alone."""
+def classify_conf(text, dm=False):
+    """(category, sure). sure is False only for the fallback at the end: no rule matched, so the live runner leaves that comment alone.
+    dm=True adds the privado category (Close Friends ask), which wins over the skip word 'dm me' ("dm me private")."""
     t = text.strip()
     low = t.lower()
     for kw in BANK["escalate"]["keywords"]:
         if kw in low:
             return "escalate", True
+    privado = dm and re.search(PRIVADO, low) and not re.search(r"https?://|www\.", low)
     for kw in BANK["skip"]["keywords"]:
-        if kw in low:
+        if kw in low and not (privado and kw == "dm me"):
             return "skip", True
     if EMOJI_ONLY.match(t) and not re.search(r"[A-Za-zÁÉÍÓÚáéíóúñ]", t):
         return "emoji", True
     for cat, rx in RULES:
+        if cat == "meet_or_contact" and privado:
+            return "privado", True
         if re.search(rx, low):
             # the explicit asks for nudes or packs are not flirty banter: the money and contact buckets and the sexual ones go to the safe deflection
             if cat == "flirty" and re.search(r"desnuda|naked|nudes?|pack\b|qu[eé]\s+(culo|tetas)", low):

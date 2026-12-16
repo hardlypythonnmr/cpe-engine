@@ -696,6 +696,46 @@ def like_tests():
     return ok
 
 
+def cfconv(cid, uid, msgs):
+    """msgs: (quien, texto, minutos, imagen) newest first; quien "el" or "ella"."""
+    ms = []
+    for i, (q, txt, mins, img) in enumerate(msgs):
+        de = {"id": uid, "username": "u" + uid} if q == "el" else {"id": YO_ID, "username": YO}
+        m = {"id": "m%d%s" % (i, cid), "message": txt, "from": de, "created_time": t(mins)}
+        if img:
+            m["attachments"] = {"data": [{"id": "a" + cid, "mime_type": "image/jpeg"}]}
+        ms.append(m)
+    return {"id": cid, "messages": {"data": ms}}
+
+
+def cf_tests():
+    """Close Friends (N, 16 Dec 2026): 'private' DM -> bio-link reply; screenshot -> ack and the list for N; no duplicates; strangers' images ignored."""
+    ok = True
+    lista = S.CF.Lista()
+    api = FalsoDM([cfconv("c1", "11", [("el", "quiero entrar a tu privado", 30, False)])])
+    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
+    ok &= prueba("CF: a 'privado' ask gets the bio-link reply", len(api.enviados) == 1 and "bio" in api.enviados[0][1] and lista.pidio("11"))
+    privado_txt = api.enviados[0][1] if api.enviados else "link en mi bio"
+    api = FalsoDM([cfconv("c1", "11", [("el", "", 10, True), ("ella", privado_txt, 25, False), ("el", "quiero entrar a tu privado", 30, False)])])
+    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
+    ok &= prueba("CF: the screenshot after her reply gets one ack and lands on the list", len(api.enviados) == 1 and lista.con_captura("11"))
+    api = FalsoDM([cfconv("c1", "11", [("el", "", 8, True), ("ella", "anotado", 9, False), ("el", "", 10, True),
+                                       ("ella", privado_txt, 25, False), ("el", "quiero entrar a tu privado", 30, False)])])
+    antes = lista.cuentas()
+    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
+    ok &= prueba("CF: a second screenshot is not listed twice", lista.cuentas() == antes and lista.cuentas()["capturas"] == 1)
+    api = FalsoDM([cfconv("c2", "22", [("el", "", 30, True)])])
+    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
+    ok &= prueba("CF: a stranger's image with no 'privado' ask is not listed", not lista.pidio("22"))
+    ok &= prueba("CF: 'privado' is a DM-only category; the comment classifier is unchanged",
+                 S.R.classify_conf("quiero entrar a tu privado", dm=True)[0] == "privado" and S.R.classify_conf("quiero entrar a tu privado")[0] != "privado")
+    l2 = S.CF.Lista()
+    api = FalsoDM([cfconv("c3", "33", [("el", "privado porfa", 30, False)])])
+    S.ronda_dm(api, "simulacro", AHORA, YO_ID, YO, dormir=lambda s: None, lista=l2)
+    ok &= prueba("CF: simulacro sends nothing and lists nobody", not api.enviados and not l2.pidio("33"))
+    return ok
+
+
 LEGADO = dict(TODOS=False, MAX_EDAD=dt.timedelta(hours=72), DIAS_POSTS=14, MAX_RONDA=8, MAX_DIA=40, MAX_FB_RONDA=8, MAX_FB_DIA=40)
 NUEVO = {k: getattr(S, k) for k in LEGADO}
 
@@ -810,6 +850,8 @@ def main():
     ok &= like_tests()
     # 15. every comment and the backlog (current limits)
     ok &= todos_tests()
+    # 16. Close Friends DM flow
+    ok &= cf_tests()
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")
     return 0 if ok else 1
 
