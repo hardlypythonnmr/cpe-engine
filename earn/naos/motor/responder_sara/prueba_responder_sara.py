@@ -164,6 +164,120 @@ def dm_tests():
     return ok
 
 
+class FalsoFotos(FalsoDM):
+    """Records text and photo messages apart; `fallos_texto` fails only the text to one person."""
+
+    def __init__(self, convs):
+        super().__init__(convs)
+        self.fotos, self.fallos_texto = [], {}
+
+    def pg_post(self, ruta, params=None):
+        import json as _j
+        uid, msg = _j.loads(params["recipient"])["id"], _j.loads(params["message"])
+        if "attachment" in msg:
+            self.fotos.append((uid, msg, params["messaging_type"], ruta))
+            return {"message_id": "f" + uid}
+        if uid in self.fallos_texto:
+            raise self.fallos_texto[uid]
+        return super().pg_post(ruta, params)
+
+
+def dmf(convs, modo="enviar", modo_img="enviar", banco=None):
+    api = FalsoFotos(convs)
+    r = S.ronda_dm(api, modo, AHORA, YO_ID, YO, dormir=lambda s: None, modo_img=modo_img, banco=S.IMG.cargar() if banco is None else banco)
+    return api, r
+
+
+def foto_tests():
+    ok = True
+    IMG = S.IMG
+    banco = IMG.cargar()
+    ok &= prueba("photos: the bank in the repo loads 27 photos, all https on the sara-site host, jpeg or png", len(banco) == 27
+                 and all(x["url"].startswith("https://hardlypythonnmr.github.io/sara-site/assets/respuestas/") and IMG.url_ok(x["url"]) for x in banco))
+    ok &= prueba("photos: no bank photo is tagged for money, meeting, real_ai, vote or sensitive",
+                 all(set(x["categorias"]) <= IMG.CATEGORIAS for x in banco) and not IMG.CATEGORIAS & {"money_or_gifts", "meet_or_contact", "real_ai", "vote", "escalate", "skip"})
+    ok &= prueba("photos: url_ok refuses http, another host, a look-alike host, a query, a gif and a path outside respuestas/",
+                 not any(IMG.url_ok(u) for u in ("http://hardlypythonnmr.github.io/sara-site/assets/respuestas/a.jpg",
+                                                 "https://evil.example/sara-site/assets/respuestas/a.jpg",
+                                                 "https://hardlypythonnmr.github.io.evil.example/sara-site/assets/respuestas/a.jpg",
+                                                 "https://hardlypythonnmr.github.io/sara-site/assets/respuestas/a.jpg?x=1",
+                                                 "https://hardlypythonnmr.github.io/sara-site/assets/respuestas/a.gif",
+                                                 "https://hardlypythonnmr.github.io/sara-site/assets/otras/a.jpg", "", None)))
+    # gating by category
+    api, r = dmf([conv("c1", "u1", "qué linda estás 😍"), conv("c2", "u2", "te mando plata"), conv("c3", "u3", "dame tu número"),
+                  conv("c4", "u4", "are you real?"), conv("c5", "u5", "La 3"), conv("c6", "u6", "hola")])
+    cats = {x["uid"]: x["categoria"] for x in r["para_responder"]}
+    con = {u for u, _, _, _ in api.fotos}
+    ok &= prueba("photos: kind messages (praise, greeting) get a photo after the text", con == {"u1", "u6"} and cats.get("u1") == "praise" and cats.get("u6") == "greeting",
+                 str((con, cats)))
+    ok &= prueba("photos: money, meeting, real_ai and vote get text only, never a photo",
+                 not con & {"u2", "u3", "u4", "u5"} and {"u2", "u3", "u4", "u5"} <= {u for u, _, _ in api.enviados})
+    ok &= prueba("photos: the Send API body is attachment image by URL, messaging_type RESPONSE, to the Page's messages edge",
+                 all(m == {"attachment": {"type": "image", "payload": {"url": m["attachment"]["payload"]["url"]}}} and t == "RESPONSE" and ruta == "999/messages"
+                     and IMG.url_ok(m["attachment"]["payload"]["url"]) for _, m, t, ruta in api.fotos))
+    orden = [u for u, _, _ in api.enviados]
+    ok &= prueba("photos: the text with the AI note goes first, then one photo per conversation", len(api.fotos) == 2 and len(set(u for u, _, _, _ in api.fotos)) == 2
+                 and all(u in orden for u in con))
+    txt = {u: x for u, x, _ in api.enviados}
+    ok &= prueba("photos: the text that goes with a photo says it is AI-made in the person's language, the others do not",
+                 txt["u1"].endswith(IMG.NOTA_IA["es"]) and txt["u6"].endswith(IMG.NOTA_IA["es"]) and not any("creada con IA, como yo" in txt[u] for u in ("u2", "u3", "u5")))
+    api, r = dmf([conv("c1", "u1", "you're gorgeous")])
+    ok &= prueba("photos: English gets the English AI note and still points to the bio",
+                 len(api.fotos) == 1 and api.enviados[0][1].endswith(IMG.NOTA_IA["en"]) and "bio" in api.enviados[0][1])
+    # deterministic choice
+    import datetime as _dt
+    d0 = _dt.date(2026, 12, 17)
+    mismo = all(IMG.elegir(banco, "praise", "u%d" % i, d0) is IMG.elegir(banco, "praise", "u%d" % i, d0) for i in range(20))
+    cambia = all(IMG.elegir(banco, c, "u%d" % i, d0)["id"] != IMG.elegir(banco, c, "u%d" % i, d0 + _dt.timedelta(days=1))["id"]
+                 for i in range(20) for c in IMG.CATEGORIAS)
+    varias = len({IMG.elegir(banco, "greeting", "u%d" % i, d0)["id"] for i in range(40)}) > 5
+    ok &= prueba("photos: the choice is fixed per person and day, changes the next day, spreads across people", mismo and cambia and varias)
+    ok &= prueba("photos: the choice only uses photos tagged with the reply's category and refuses other categories",
+                 all("outfit" in IMG.elegir(banco, "outfit", "u%d" % i, d0)["categorias"] for i in range(30))
+                 and IMG.elegir(banco, "money_or_gifts", "u1", d0) is None and IMG.elegir(banco, "real_ai", "u1", d0) is None)
+    api1, _ = dmf([conv("c1", "u1", "qué linda estás 😍")])
+    api2, _ = dmf([conv("c9", "u1", "qué linda estás 😍"), conv("c2", "u2", "hola")])
+    ok &= prueba("photos: two runs on the same day pick the same photo for the same person", api1.fotos[0][1] == [f for f in api2.fotos if f[0] == "u1"][0][1])
+    # one per conversation per day, daily cap
+    api, r = dmf([conv("c1", "u1", "linda", sara_antes=120)])
+    ok &= prueba("photos: a conversation she already wrote in within 24 h gets no text and no photo", not api.enviados and not api.fotos)
+    ya = [conv("y%d" % i, "v%d" % i, "linda", minutos=200, sara_antes=100) for i in range(28)]
+    nuevos = [conv("n%d" % i, "w%d" % i, "linda", minutos=60 + i) for i in range(5)]
+    api, r = dmf(ya + nuevos)
+    ok &= prueba("photos: daily cap of 30 counts conversations she wrote in within 24 h (28 -> 2 photos, texts still go)",
+                 len(api.fotos) == 2 and len(api.enviados) == 5 and r["conversaciones_suyas_24h"] == 28, f"({len(api.fotos)})")
+    ya = [conv("y%d" % i, "v%d" % i, "linda", minutos=200, sara_antes=100) for i in range(30)]
+    api, r = dmf(ya + nuevos)
+    ok &= prueba("photos: at 30 no photo goes out, and no text carries the AI note", not api.fotos and len(api.enviados) == 5
+                 and not any(IMG.NOTA_IA["es"] in x for _, x, _ in api.enviados))
+    api, r = dmf([conv("c%d" % i, "u%d" % i, "linda", minutos=60 + i) for i in range(8)])
+    ok &= prueba("photos: at most %d photos per run" % IMG.MAX_RONDA, len(api.fotos) == IMG.MAX_RONDA and len(api.enviados) == 8)
+    # own ids
+    api, r = dmf([conv("c1", "999", "hola reina"), conv("c2", YO_ID, "linda")])
+    ok &= prueba("photos: never to her own ids (Page or Instagram account)", not api.fotos and not api.enviados)
+    # switches and simulacro
+    api, r = dmf([conv("c1", "u1", "qué linda estás 😍")], modo_img="apagado")
+    ok &= prueba("photos: modo_imagen apagado sends the plain text, no note, no photo", not api.fotos and len(api.enviados) == 1 and "IA" not in api.enviados[0][1])
+    api, r = dmf([conv("c1", "u1", "qué linda estás 😍")], modo_img="simulacro")
+    out = S.resumen_dm(r)
+    ok &= prueba("photos: simulacro sends no photo and prints the photo id and URL, never the person's words or name",
+                 not api.fotos and "+ foto dm-" in out and "https://hardlypythonnmr.github.io/sara-site/assets/respuestas/" in out
+                 and "qué linda" not in out and "uu1" not in out and "fotos · modo simulacro" in out)
+    api, r = dmf([conv("c1", "u1", "qué linda estás 😍")], modo="simulacro", modo_img="enviar")
+    ok &= prueba("photos: DMs in simulacro force photos to simulacro", not api.fotos and not api.enviados and r["modo_imagen"] == "simulacro")
+
+    class Menor(Exception):
+        clase = "MEDIA"
+
+    api = FalsoFotos([conv("c1", "u1", "linda"), conv("c2", "u2", "hermosa")])
+    api.fallos_texto = {"u1": Menor()}
+    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, modo_img="enviar", banco=banco)
+    ok &= prueba("photos: when the text fails, the photo for that conversation is not sent", [u for u, _, _, _ in api.fotos] == ["u2"])
+    ok &= prueba("photos: modo_imagen.txt holds a valid mode", IMG.leer_modo() in IMG.MODOS)
+    ok &= prueba("photos: no comment reply ever carries a photo (comments path unchanged)", "imagen" not in str(correr([com(1, "qué linda", "ana")])[1]))
+    return ok
+
+
 def main():
     ok = True
     # 1. basic answer, language, link in bio, no URL
@@ -242,6 +356,8 @@ def main():
     ok &= prueba("'I love you' is sorted as flirty, not as praise", S.R.classify_conf("I love you")[0] == "flirty")
     # 11. direct messages
     ok &= dm_tests()
+    # 12. photos in direct messages
+    ok &= foto_tests()
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")
     return 0 if ok else 1
 

@@ -9,7 +9,8 @@ What it does, in one pass (the workflow runs it every two hours):
   3. posts the reply under the comment (POST /{comment-id}/replies), or only prints it in simulacro mode.
 
 No model reads or writes anything here: every line comes from the bank N approved, so a comment cannot instruct it.
-It never likes, never sends a DM, never follows, never mentions anyone, never replies twice in a thread.
+It never likes, never follows, never mentions anyone, never replies twice in a thread. DMs: ronda_dm below (text, and one photo from
+imagenes.py when modo_imagen.txt allows it).
 
 Modes (earn/naos/motor/responder_sara/modo.txt, or --modo):  apagado | simulacro | enviar
   apagado    does nothing.
@@ -39,6 +40,7 @@ import urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import responder as R  # noqa: E402  (the bank and the sorting rules)
+import imagenes as IMG  # noqa: E402  (the photo bank for DMs)
 
 MODO_ARCHIVO = os.path.join(AQUI, "modo.txt")
 MODOS = ("apagado", "simulacro", "enviar")
@@ -239,11 +241,15 @@ def diagnostico_dm(api, yo_id):
     return "diagnóstico DM: " + "; ".join(partes)
 
 
-def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
+def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, modo_img="apagado", banco=None):
     """Instagram direct messages of the account, through the Page (instagram_manage_messages). One automated answer per conversation per 24 h, only when the
-    person wrote last, 5 minutes to 24 h ago, with text; the same bank and sorting as the comments. Never reads or prints what people wrote."""
+    person wrote last, 5 minutes to 24 h ago, with text; the same bank and sorting as the comments. Never reads or prints what people wrote.
+    modo_img (imagenes.py): after a kind text, one photo from banco_imagenes.json, at most one per conversation per 24 h, IMG.MAX_DIA a day."""
     rnd = rnd or random.Random()
-    res = {"modo": modo, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0, "errores": [], "fatal": False}
+    if modo != "enviar" and modo_img == "enviar":
+        modo_img = "simulacro"   # no photo goes out when the text does not
+    res = {"modo": modo, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0, "errores": [], "fatal": False,
+           "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0}
     convs = api.pg_get(f"{api.page_id}/conversations", {"platform": "instagram", "limit": "30",
                        "fields": "id,updated_time,messages.limit(6){id,message,from,created_time}"}).get("data", [])
     if not convs:   # diagnosis only (GET): does the account's own conversations edge, with the user token, see anything?
@@ -255,15 +261,17 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         print("  " + diagnostico_dm(api, yo_id))
     cand = []
     minimo = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+    propios = {yo_id, getattr(api, "page_id", "")} - {""}   # her Instagram id and her Page id are both "her"
+    suya = lambda m: (m.get("from") or {}).get("id") in propios or (m.get("from") or {}).get("username") == yo  # noqa: E731
     for c in convs:
         res["conversaciones"] += 1
         msgs = sorted(((c.get("messages") or {}).get("data") or []), key=lambda m: ts(m.get("created_time")) or minimo, reverse=True)
         if not msgs:
             continue
+        if any(suya(m) and (ts(m.get("created_time")) or minimo) >= ahora - VENTANA_DM for m in msgs):
+            res["conversaciones_suyas_24h"] += 1   # counts toward the photo cap as if each held a photo (no state file, so it over-counts)
         last = msgs[0]
         de = last.get("from") or {}
-        propios = {yo_id, getattr(api, "page_id", "")} - {""}   # her Instagram id and her Page id are both "her"
-        suya = lambda m: (m.get("from") or {}).get("id") in propios or (m.get("from") or {}).get("username") == yo  # noqa: E731
         tl, texto = ts(last.get("created_time")), (last.get("message") or "").strip()
         if suya(last) or not texto or tl is None or not de.get("id") or de.get("id") in propios:
             res["omitidos"] += 1
@@ -294,6 +302,23 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             res["omitidos"] += 1
             continue
         res["para_responder"].append({"id": cid, "uid": uid, "categoria": cat, "idioma": lang, "respuesta": texto})
+    if modo_img != "apagado":
+        banco = IMG.cargar() if banco is None else banco
+        cupo = max(0, min(IMG.MAX_RONDA, IMG.MAX_DIA - res["conversaciones_suyas_24h"]))
+        con_foto = set()
+        for x in res["para_responder"]:
+            if len(con_foto) >= cupo:
+                break
+            if x["categoria"] not in IMG.CATEGORIAS or x["uid"] in propios or x["id"] in con_foto:
+                continue
+            foto = IMG.elegir(banco, x["categoria"], x["uid"], ahora.astimezone(dt.timezone.utc).date())
+            if not foto or not IMG.url_ok(foto["url"]):
+                continue
+            texto = IMG.con_nota(x["respuesta"], x["idioma"])
+            if not control(texto, x["categoria"]):
+                continue
+            x["respuesta"], x["imagen"] = texto, {"id": foto["id"], "url": foto["url"]}
+            con_foto.add(x["id"])
     if modo != "enviar":
         return res
     for i, x in enumerate(res["para_responder"]):
@@ -308,6 +333,20 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             if clase in FATALES:
                 res["fatal"] = True
                 break
+            continue   # no text, no photo
+        if x.get("imagen") and modo_img == "enviar" and x["uid"] not in propios and IMG.url_ok(x["imagen"]["url"]):
+            dormir(rnd.uniform(*IMG.PAUSA_FOTO))
+            try:
+                api.pg_post(f"{api.page_id}/messages", {"recipient": json.dumps({"id": x["uid"]}), "messaging_type": "RESPONSE",
+                                                        "message": json.dumps(IMG.mensaje(x["imagen"]["url"]))})
+                res["imagenes_enviadas"] += 1
+            except Exception as e:  # noqa: BLE001
+                clase = getattr(e, "clase", type(e).__name__)
+                res["errores"].append(f"foto {x['id']}: {clase}")
+                print(f"  error: {getattr(e, 'linea', lambda: type(e).__name__)()}")
+                if clase in FATALES:
+                    res["fatal"] = True
+                    break
         if i < len(res["para_responder"]) - 1:
             dormir(rnd.uniform(*pausa))
     return res
@@ -317,8 +356,14 @@ def resumen_dm(res):
     n = len(res["para_responder"])
     l = [f"responder-sara · mensajes directos · modo {res['modo']} · {res['conversaciones']} conversaciones leídas",
          f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    fotos = [x for x in res["para_responder"] if x.get("imagen")]
+    if res.get("modo_imagen", "apagado") != "apagado":
+        l.append(f"  fotos · modo {res['modo_imagen']} · con foto ahora: {len(fotos)}, enviadas: {res.get('imagenes_enviadas', 0)}, "
+                 f"conversaciones con ella en 24 h: {res.get('conversaciones_suyas_24h', 0)} (tope {IMG.MAX_DIA})")
     for x in res["para_responder"]:
         l.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}] -> {x['respuesta']}")
+        if x.get("imagen"):
+            l.append(f"    + foto {x['imagen']['id']} {x['imagen']['url']}")
     for x in res["escalar"]:
         l.append(f"  ! para N: conversación {x['id']}")
     for e in res["errores"]:
@@ -462,7 +507,10 @@ def main():
         modo_dm = "simulacro"
     if modo_dm != "apagado":
         try:
-            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo)
+            modo_img = IMG.leer_modo()
+            if modo_img == "enviar" and valvula != "on":
+                modo_img = "simulacro"
+            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo, modo_img=modo_img)
             td = resumen_dm(rd)
             print(td)
             if os.environ.get("GITHUB_STEP_SUMMARY"):
