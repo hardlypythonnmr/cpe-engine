@@ -18,7 +18,7 @@ Modes (earn/naos/motor/responder_sara/modo.txt, or --modo):  apagado | simulacro
   simulacro  reads for real, prints what it would answer, posts nothing.
   enviar     posts. It falls back to simulacro if the repo variable PUBLICAR_SARA (N's valve for Sara) is not "on".
 
-Limits (code, not prompt): only top-level comments written 10 minutes to 72 hours ago on posts from the last 14 days; nothing under a
+Limits (code, not prompt): only top-level comments written 10 minutes to 60 days ago on posts from the last 90 days; nothing under a
 thread she already answered; one reply per person per 24 h; at most 8 per run and 40 per 24 h (counted from her own replies on Instagram,
 so no state file is needed); 20 to 60 seconds between replies. Sensitive comments (money, minors, threats, legal) are never answered:
 they come back as permalinks (no text) in the run summary and in one GitHub issue for N. Spam, links, insults, negativity and anything the
@@ -54,10 +54,13 @@ import imagenes as IMG  # noqa: E402  (the photo bank for DMs)
 MODO_ARCHIVO = os.path.join(AQUI, "modo.txt")
 MODOS = ("apagado", "simulacro", "enviar")
 MIN_EDAD = dt.timedelta(minutes=10)
-MAX_EDAD = dt.timedelta(hours=72)
-DIAS_POSTS = 14
-MAX_RONDA = 8
-MAX_DIA = 40
+# N, 16 Dec 2026: "answering comments flirty and playful ... to every comment we get and ... replies to previous comments":
+# the backlog (60 days, posts from the last 90) and the comments the rules cannot place get a reply too; one per person per run.
+MAX_EDAD = dt.timedelta(days=60)
+DIAS_POSTS = 90
+MAX_RONDA = 10
+MAX_DIA = 100
+TODOS = True  # unsure comments get the fallback category (praise or greeting) instead of being left alone
 PAUSA = (20, 60)
 # Meta error classes that mean "stop the whole run and tell N" (ig.py ErrorMeta.clase)
 FATALES = {"PERMISO", "TOKEN", "INVALIDADO", "VENCIDO", "LIMITE", "APP_QUITADA", "CHECKPOINT"}
@@ -221,12 +224,13 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
             continue
         if not segura:
             res["dudosos"] += 1
-            res.setdefault("dudosos_txt", []).append({"id": c["id"], "texto": re.sub(r"\s+", " ", re.sub(r"[<>`]", "", texto))[:140]})
-            continue
+            if not TODOS:
+                res.setdefault("dudosos_txt", []).append({"id": c["id"], "texto": re.sub(r"\s+", " ", re.sub(r"[<>`]", "", texto))[:140]})
+                continue
         candidatos.append((tc, m, c, cat, user, R.lang_of(texto)))
     candidatos.sort(key=lambda x: x[0])
     cupo = max(0, min(MAX_RONDA, MAX_DIA - hechos24))
-    vistos = set(usuarios24)
+    vistos = set() if TODOS else set(usuarios24)
     for tc, m, c, cat, user, lang in candidatos:
         if len(res["para_responder"]) >= cupo:
             break
@@ -423,7 +427,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             continue
         if not segura:
             res["dudosos"] += 1
-            continue
+            continue  # DMs: unsure messages stay unanswered (TODOS is for comments)
         cand.append((tl, c["id"], de["id"], cat, R.lang_of(texto)))
     cand.sort(key=lambda x: x[0])
     for tl, cid, uid, cat, lang in cand:
@@ -515,8 +519,8 @@ def resumen_dm(res, titulo="mensajes directos", con_texto=True):
 
 
 MODO_FB_ARCHIVO = os.path.join(AQUI, "modo_fb.txt")
-MAX_FB_RONDA = 8    # Facebook comment replies per run (own counter, apart from Instagram's)
-MAX_FB_DIA = 40     # Facebook comment replies in 24 h, counted from the Page's own replies under the comments it reads
+MAX_FB_RONDA = 10   # Facebook comment replies per run (own counter, apart from Instagram's)
+MAX_FB_DIA = 100    # Facebook comment replies in 24 h, counted from the Page's own replies under the comments it reads
 POSTS_FB = "30"
 # One read: her Page's own posts with their top-level comments and, under each, who replied (ids and times, no reply text).
 # Meta (Page Feed reference): user information comes back only with a Page access token, so this goes through pg_get.
@@ -600,11 +604,12 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
             continue
         if not segura:
             res["dudosos"] += 1
-            continue
+            if not TODOS:
+                continue
         cand.append((tc, c["id"], de, cat, R.lang_of(texto)))
     cand.sort(key=lambda x: x[0])
     cupo = max(0, min(MAX_FB_RONDA, MAX_FB_DIA - hechos24))
-    vistos = set(usuarios24)
+    vistos = set() if TODOS else set(usuarios24)
     for tc, cid, de, cat, lang in cand:
         if len(res["para_responder"]) >= cupo:
             break

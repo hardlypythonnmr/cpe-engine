@@ -696,7 +696,35 @@ def like_tests():
     return ok
 
 
+LEGADO = dict(TODOS=False, MAX_EDAD=dt.timedelta(hours=72), DIAS_POSTS=14, MAX_RONDA=8, MAX_DIA=40, MAX_FB_RONDA=8, MAX_FB_DIA=40)
+NUEVO = {k: getattr(S, k) for k in LEGADO}
+
+
+def todos_tests():
+    """N, 16 Dec 2026: every comment, the backlog too (S.TODOS and the wider limits)."""
+    for k, v in NUEVO.items():
+        setattr(S, k, v)
+    ok = True
+    api, r = correr([com(1, "linda", "a", minutos=10 * 1440), com(2, "@juli mira esto", "b"), com(3, "por qué subes esto?", "c"),
+                     com(4, "linda", "d", minutos=61 * 1440)], posts=[post(dias=30)])
+    enviados = sorted(c for c, _ in api.enviados)
+    ok &= prueba("every comment: a 10-day-old comment on a 30-day-old post is answered", "1" in enviados)
+    ok &= prueba("every comment: the ones the rules cannot place get the fallback reply", "2" in enviados and "3" in enviados and r["dudosos"] == 2)
+    ok &= prueba("every comment: older than 60 days is left alone", "4" not in enviados)
+    api, r = correr([com(1, "linda", "ana"), com(2, "hermosa", "ana"), com(3, "linda", "zoe"), com(10, "x", "zoe", respuestas=[(YO, 120)])])
+    enviados = sorted(c for c, _ in api.enviados)
+    ok &= prueba("every comment: one per person per run, and a second comment from someone answered today still gets one",
+                 ("1" in enviados) != ("2" in enviados) and "3" in enviados)
+    api, r = correr([com(1, "tengo 15 años", "k"), com(2, "follow me https://bit.ly/x", "s"), com(3, "this is cringe", "h")])
+    ok &= prueba("every comment: minors, spam and negativity are still never answered", not api.enviados)
+    api, r = correr([com(i, "linda", "u%d" % i) for i in range(30)])
+    ok &= prueba("every comment: at most 10 per run", len(api.enviados) == S.MAX_RONDA == 10)
+    return ok
+
+
 def main():
+    for k, v in LEGADO.items():  # the suite below pins the earlier limits; todos_tests checks the current ones
+        setattr(S, k, v)
     ok = True
     # 1. basic answer, language, link in bio, no URL
     api, r = correr([com(1, "qué linda estás 😍", "ana"), com(2, "you're gorgeous", "bob")])
@@ -780,6 +808,8 @@ def main():
     ok &= fb_tests()
     # 14. likes on the comments it answers
     ok &= like_tests()
+    # 15. every comment and the backlog (current limits)
+    ok &= todos_tests()
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")
     return 0 if ok else 1
 
