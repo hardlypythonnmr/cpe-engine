@@ -1,0 +1,31 @@
+{
+ "slug": "sara-reel-conf2-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T23:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "231ae3517491339e56c5ffb61437ff1c6c5905b6db5172a67c9255248339051e",
+ "hashes": {
+  "reel": "b616a7eeec2e93a8fa0d4be8e1dd0d849dc03d3c9471abb333f02ea49cddbe4a"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "231ae3517491339e56c5ffb61437ff1c6c5905b6db5172a67c9255248339051e",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:57:54Z"
+ }
+}
