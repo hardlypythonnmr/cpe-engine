@@ -205,6 +205,10 @@ def main():
     ok &= prueba("no line in the bank asks for money, data or a meeting, or declares feelings",
                  not [1 for langs in S.R.BANK["categories"].values() for ls in langs.values() for ln in ls
                       if S.re.search(r"te amo|i love you|te quiero|i miss you|te extra|send me|mándame|dame tu|pay me|págame|nos vemos|let's meet", ln.lower())])
+    # 10b. votes for a picture and kind exclamations are answered, "I love you" is not treated as praise
+    api, r = correr([com(1, "La 3", "a"), com(2, "Siiiiii plantitas! Amo! 😍😍😍", "b"), com(3, "number 2", "c")])
+    ok &= prueba("a vote ('La 3') and a kind exclamation ('Amo!') get a warm reply", len(api.enviados) == 3 and r["dudosos"] == 0)
+    ok &= prueba("'I love you' is sorted as flirty, not as praise", S.R.classify_conf("I love you")[0] == "flirty")
     # 11. direct messages
     ok &= dm_tests()
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")

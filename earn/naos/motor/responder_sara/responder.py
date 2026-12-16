@@ -37,9 +37,10 @@ RULES = [   # first match wins; order matters (the sensitive buckets come first)
     ("outfit", r"d[oó]nde\s+(compraste|lo\s+compraste|consigo|la\s+compraste|venden)|qu[eé]\s+(marca|talla)|where\s+(did\s+you\s+get|can\s+i\s+buy)|what\s+(brand|size)|outfit|ropa|vestido|dress|shorts?"),
     ("whereabouts", r"d[oó]nde\s+(est[aá]s|es\s+esto|fue|vives|eres)|de\s+d[oó]nde\s+eres|where\s+(is\s+this|are\s+you|do\s+you\s+live|are\s+you\s+from)|\bubicaci[oó]n\b|location"),
     ("content_ask", r"\b(m[aá]s|more|otra|another)\b.*\b(fotos|videos|pics|photos|reels|stories|historias)\b|\b(fotos|videos|pics|photos)\b.*\b(m[aá]s|more)\b|sube\s+m[aá]s|post\s+more"),
+    ("vote", r"^\s*(la|el|foto|pic|photo|number|n[uú]mero|#)?\s*[1-4]\s*[!.😍🔥🤍❤️💋]*\s*$"),
     ("greeting", r"^\s*(hola+|hello+|hi+|hey+|buenas|buenos\s+d[ií]as|buenas\s+(noches|tardes)|saludos|que\s+tal|qu[eé]\s+tal)[\s!.,😊🤍❤️💋🔥]*$"),
-    ("flirty", r"te\s+(amo|quiero|deseo|comer[ií]a|haría)|c[aá]sate|marry|hot|sexy|caliente|rica|buena\s+estás|mamacita|mamita|diosa|goddess|nena|baby|beautiful\s+body|cuerpazo|qu[eé]\s+(culo|tetas)|desnuda|naked|nudes?|pack\b"),
-    ("praise", r"hermos[ao]|linda|bonita|preciosa|divina|guapa|bella|beautiful|gorgeous|stunning|amazing|pretty|cute|wow|incre[ií]ble|perfect[ao]?|hermoso|qu[eé]\s+(belleza|mujer)|queen|reina"),
+    ("flirty", r"i\s+love\s+you|te\s+(amo|quiero|deseo|comer[ií]a|haría)|c[aá]sate|marry|hot|sexy|caliente|rica|buena\s+estás|mamacita|mamita|diosa|goddess|nena|baby|beautiful\s+body|cuerpazo|qu[eé]\s+(culo|tetas)|desnuda|naked|nudes?|pack\b"),
+    ("praise", r"\bamo\b|me\s+encanta|encantad[ao]|fascina|genial|espectacular|increíble|buen[ií]sim[ao]|\blove\s+(it|this|that|her|your)\b|so\s+(cute|pretty|nice)|hermos[ao]|linda|bonita|preciosa|divina|guapa|bella|beautiful|gorgeous|stunning|amazing|pretty|cute|wow|incre[ií]ble|perfect[ao]?|hermoso|qu[eé]\s+(belleza|mujer)|queen|reina"),
 ]
 EMOJI_ONLY = re.compile(r"^[\s\W_]*(?:[\U0001F300-\U0001FAFF☀-➿❤️❤🔥😍😘🥵💋👏🙌🤩💯✨]+[\s\W_]*)+$")
 
