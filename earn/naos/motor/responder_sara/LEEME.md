@@ -6,8 +6,8 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
 | `responder.py`, `replies.json` | the sorting rules and the bank of lines (Spanish and English, flirty, generic endearments, all pointing to the link in the bio). Copies: the source is n-system `earn/sara/responder/`; change it there, then copy |
-| `modo.txt` | `apagado`, `simulacro` or `enviar` (the one switch; the Action also takes a `modo` input) |
-| `prueba_responder_sara.py` | 22 checks with a simulated Instagram: `python3 prueba_responder_sara.py` |
+| `modo.txt`, `modo_dm.txt` | `apagado`, `simulacro` or `enviar`: one switch for comments, one for direct messages (the Action also takes a `modo` input for comments) |
+| `prueba_responder_sara.py` | 31 checks with a simulated Instagram: `python3 prueba_responder_sara.py` |
 | `.github/workflows/responder-sara.yml` | runs it every two hours (07:23 to 23:23 Medellin) and by hand |
 
 ## What it will and will not do
@@ -17,7 +17,8 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 - Never romantic, never declares feelings, never asks for money, gifts, numbers or meetings. Money, gifts, numbers and meeting asks get a polite no and the link in the bio.
 - Money, minors, threats, legal and extortion words are never answered: they go to N as permalinks in one GitHub issue (no third-party text), label `sara-responder`.
 - Limits in code: only top-level comments 10 minutes to 72 hours old, on posts from the last 14 days; nothing under a thread she already answered; one reply per person per 24 h; at most 8 per run and 40 per 24 h (counted from her own replies on Instagram, so there is no state file); 20 to 60 seconds between replies.
-- No likes (the Instagram API has no like endpoint), no DMs (they need `instagram_manage_messages`, and each needs a person), no follows, no mentions.
+- No likes (the Instagram API has no like endpoint), no follows, no mentions.
+- Direct messages (N, 16 Dec 2026: "answer comments and messages"): the token has `instagram_manage_messages`, so the same runner also answers DMs through the Page (`GET /{page}/conversations?platform=instagram`, `POST /{page}/messages`, `messaging_type RESPONSE`). Own switch: `modo_dm.txt` (`apagado` | `simulacro` | `enviar`; `enviar` also needs `PUBLICAR_SARA` = on). Only when the person wrote last, 5 minutes to 24 hours ago (Meta's reply window), with text; one automated answer per conversation per 24 hours and none if she or N already wrote in the thread; same bank and sorting (in a DM "the comments" becomes "here"); money, minors, threats and legal words go to N as one issue (conversation ids only). It never prints what people wrote. Needs "Allow access to messages" on in the Instagram app (Settings, Messages and story replies, Message controls, Connected tools).
 
 ## Switches
 

@@ -33,6 +33,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -173,6 +174,111 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
     return res
 
 
+MODO_DM_ARCHIVO = os.path.join(AQUI, "modo_dm.txt")
+VENTANA_DM = dt.timedelta(hours=24)   # Meta only lets a page answer within 24 h of the person's last message
+MIN_EDAD_DM = dt.timedelta(minutes=5)
+MAX_DM_RONDA = 8
+
+
+def leer_modo_dm(arg=None):
+    modo = (arg or "").strip().lower()
+    if not modo:
+        try:
+            modo = open(MODO_DM_ARCHIVO, encoding="utf-8").read().strip().lower()
+        except OSError:
+            modo = "apagado"
+    if modo not in MODOS:
+        sys.exit(f"modo_dm '{modo}' no vale: {', '.join(MODOS)}. No salió nada.")
+    return modo
+
+
+def para_dm(texto):
+    """The bank was written for comments: in a private message 'the comments' becomes 'here'."""
+    for a, b in (("aquí en los comentarios", "por aquí"), ("yo me quedo en los comentarios", "yo me quedo por aquí"), ("en los comentarios", "por aquí"),
+                 ("here in the comments", "here"), ("I stay in the comments", "I stay here"), ("in the comments", "here")):
+        texto = texto.replace(a, b)
+    return texto
+
+
+def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
+    """Instagram direct messages of the account, through the Page (instagram_manage_messages). One automated answer per conversation per 24 h, only when the
+    person wrote last, 5 minutes to 24 h ago, with text; the same bank and sorting as the comments. Never reads or prints what people wrote."""
+    rnd = rnd or random.Random()
+    res = {"modo": modo, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0, "errores": [], "fatal": False}
+    convs = api.pg_get(f"{api.page_id}/conversations", {"platform": "instagram", "limit": "30",
+                       "fields": "id,updated_time,messages.limit(6){id,message,from,created_time}"}).get("data", [])
+    cand = []
+    minimo = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+    for c in convs:
+        res["conversaciones"] += 1
+        msgs = sorted(((c.get("messages") or {}).get("data") or []), key=lambda m: ts(m.get("created_time")) or minimo, reverse=True)
+        if not msgs:
+            continue
+        last = msgs[0]
+        de = last.get("from") or {}
+        suya = lambda m: (m.get("from") or {}).get("id") == yo_id or (m.get("from") or {}).get("username") == yo  # noqa: E731
+        tl, texto = ts(last.get("created_time")), (last.get("message") or "").strip()
+        if suya(last) or not texto or tl is None or not de.get("id"):
+            res["omitidos"] += 1
+            continue
+        if ahora - tl < MIN_EDAD_DM or ahora - tl > VENTANA_DM:
+            res["omitidos"] += 1
+            continue
+        if any(suya(m) and (ts(m.get("created_time")) or tl) >= ahora - VENTANA_DM for m in msgs):   # she or N is already in the thread
+            res["omitidos"] += 1
+            continue
+        cat, segura = R.classify_conf(texto)
+        if cat == "escalate":
+            res["escalar"].append({"id": c["id"], "post": "an Instagram direct message", "categoria": "sensitive"})
+            continue
+        if cat == "skip":
+            res["omitidos"] += 1
+            continue
+        if not segura:
+            res["dudosos"] += 1
+            continue
+        cand.append((tl, c["id"], de["id"], cat, R.lang_of(texto)))
+    cand.sort(key=lambda x: x[0])
+    for tl, cid, uid, cat, lang in cand:
+        if len(res["para_responder"]) >= MAX_DM_RONDA:
+            break
+        texto = para_dm(R.pick(cat, lang, seed="dm" + cid))
+        if not control(texto, cat):
+            res["omitidos"] += 1
+            continue
+        res["para_responder"].append({"id": cid, "uid": uid, "categoria": cat, "idioma": lang, "respuesta": texto})
+    if modo != "enviar":
+        return res
+    for i, x in enumerate(res["para_responder"]):
+        try:
+            api.pg_post(f"{api.page_id}/messages", {"recipient": json.dumps({"id": x["uid"]}), "messaging_type": "RESPONSE",
+                                                    "message": json.dumps({"text": x["respuesta"]})})
+            res["enviados"] += 1
+        except Exception as e:  # noqa: BLE001
+            clase = getattr(e, "clase", type(e).__name__)
+            res["errores"].append(f"mensaje {x['id']}: {clase}")
+            print(f"  error: {getattr(e, 'linea', lambda: type(e).__name__)()}")
+            if clase in FATALES:
+                res["fatal"] = True
+                break
+        if i < len(res["para_responder"]) - 1:
+            dormir(rnd.uniform(*pausa))
+    return res
+
+
+def resumen_dm(res):
+    n = len(res["para_responder"])
+    l = [f"responder-sara · mensajes directos · modo {res['modo']} · {res['conversaciones']} conversaciones leídas",
+         f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    for x in res["para_responder"]:
+        l.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}] -> {x['respuesta']}")
+    for x in res["escalar"]:
+        l.append(f"  ! para N: conversación {x['id']}")
+    for e in res["errores"]:
+        l.append(f"  x {e}")
+    return "\n".join(l)
+
+
 class ApiIG:
     """Sara's account through ig.py (the engine's one Instagram module): marca sara, Facebook Login, the id check before any write."""
 
@@ -183,6 +289,11 @@ class ApiIG:
             c = json.load(open(os.path.join(AQUI, "..", "canales.json"), encoding="utf-8"))["canales"]["sara"]["plataformas"]["instagram"]
             if c.get("user_id"):
                 os.environ.setdefault("SARA_INSTAGRAM_USER_ID", c["user_id"])
+        except (OSError, ValueError, KeyError):
+            pass
+        self.page_id, self._ptok = os.environ.get("SARA_FB_PAGE_ID", "").strip(), ""
+        try:
+            self.page_id = self.page_id or json.load(open(os.path.join(AQUI, "..", "canales.json"), encoding="utf-8"))["canales"]["sara"]["plataformas"]["facebook"]["pagina_id"]
         except (OSError, ValueError, KeyError):
             pass
         ig.usar_marca("sara")
@@ -196,6 +307,32 @@ class ApiIG:
 
     def post(self, ruta, params=None):
         return self.ig.llamar_crudo("POST", ruta, params)
+
+    def _page_token(self):
+        if not self._ptok:
+            if not self.page_id:
+                sys.exit("falta el ID de la Página de Sara (canales.json o SARA_FB_PAGE_ID). No salió nada.")
+            self._ptok = (self.ig.llamar_crudo("GET", self.page_id, {"fields": "access_token"}, crudo=True) or {}).get("access_token", "")
+            if not self._ptok:
+                sys.exit("el token no da acceso a la Página de Sara (sin token de Página no hay mensajes). No salió nada.")
+        return self._ptok
+
+    def _pg(self, metodo, ruta, params):
+        tok = self._page_token()
+        datos = urllib.parse.urlencode({**(params or {}), "access_token": tok}).encode()
+        req = (urllib.request.Request(f"{self.ig.API_FB}/{ruta}?{datos.decode()}") if metodo == "GET"
+               else urllib.request.Request(f"{self.ig.API_FB}/{ruta}", data=datos, method="POST"))
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            raise self.ig.error_de_http(e.code, e.read().decode(errors="replace"), tok) from None
+
+    def pg_get(self, ruta, params=None):
+        return self._pg("GET", ruta, params)
+
+    def pg_post(self, ruta, params=None):
+        return self._pg("POST", ruta, params)
 
 
 def resumen(res):
@@ -267,6 +404,23 @@ def main():
             f.write("```\n" + texto + "\n```\n")
     if a.issue and modo == "enviar":
         abrir_issue(res["escalar"])
+    modo_dm = leer_modo_dm()
+    if modo_dm == "enviar" and valvula != "on":
+        modo_dm = "simulacro"
+    if modo_dm != "apagado":
+        try:
+            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo)
+            td = resumen_dm(rd)
+            print(td)
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                    f.write("```\n" + td + "\n```\n")
+            if a.issue and modo_dm == "enviar":
+                abrir_issue(rd["escalar"])
+        except SystemExit as e:
+            print(f"mensajes directos: no corrieron ({e})")
+        except Exception as e:  # noqa: BLE001  (a DM problem must not turn the comment run red)
+            print(f"mensajes directos: error {getattr(e, 'clase', type(e).__name__)}: {getattr(e, 'linea', lambda: str(type(e).__name__))()}")
     return 1 if res["fatal"] else 0
 
 

@@ -64,6 +64,73 @@ def prueba(nombre, cond, extra=""):
     return cond
 
 
+YO_ID = "1784"
+
+
+class FalsoDM:
+    page_id = "999"
+
+    def __init__(self, convs):
+        self.convs, self.enviados, self.fallos = convs, [], {}
+
+    def pg_get(self, ruta, params=None):
+        return {"data": self.convs}
+
+    def pg_post(self, ruta, params=None):
+        import json as _j
+        uid = _j.loads(params["recipient"])["id"]
+        if uid in self.fallos:
+            raise self.fallos[uid]
+        self.enviados.append((uid, _j.loads(params["message"])["text"], params["messaging_type"]))
+        return {"message_id": "m" + uid}
+
+
+def conv(cid, uid, texto, minutos=60, sara_antes=None):
+    ms = [{"id": "m1" + cid, "message": texto, "from": {"id": uid, "username": "u" + uid}, "created_time": t(minutos)}]
+    if sara_antes is not None:
+        ms.append({"id": "m0" + cid, "message": "hola", "from": {"id": YO_ID, "username": YO}, "created_time": t(sara_antes)})
+    return {"id": cid, "messages": {"data": ms}}
+
+
+def dm(convs, modo="enviar", **kw):
+    api = FalsoDM(convs)
+    for k, v in kw.items():
+        setattr(api, k, v)
+    return api, S.ronda_dm(api, modo, AHORA, YO_ID, YO, dormir=lambda s: None)
+
+
+def dm_tests():
+    ok = True
+    api, r = dm([conv("c1", "u1", "qué linda estás 😍"), conv("c2", "u2", "you're gorgeous")])
+    ok &= prueba("DM: answers a kind message in each language, as RESPONSE", len(api.enviados) == 2 and all(m == "RESPONSE" for _, _, m in api.enviados))
+    ok &= prueba("DM: every reply points to the bio, no link or mention", all("bio" in x and "http" not in x and "@" not in x for _, x, _ in api.enviados))
+    api, r = dm([conv("c1", "u1", "hola reina")], modo="simulacro")
+    ok &= prueba("DM: simulacro sends nothing but plans it", not api.enviados and len(r["para_responder"]) == 1)
+    api, r = dm([conv("c1", "u1", "hola", minutos=2), conv("c2", "u2", "hola", minutos=25 * 60), conv("c3", "u3", "linda", sara_antes=30),
+                 {"id": "c4", "messages": {"data": [{"id": "x", "message": "gracias", "from": {"id": YO_ID, "username": YO}, "created_time": t(60)}]}},
+                 conv("c5", "u5", "")])
+    ok &= prueba("DM: skips too new, outside the 24 h window, threads she already joined, her own last message and empty text", not api.enviados)
+    api, r = dm([conv("c1", "u1", "tengo 15 años"), conv("c2", "u2", "dame tu número"), conv("c3", "u3", "follow me https://bit.ly/x"), conv("c4", "u4", "por qué subes esto?")])
+    ok &= prueba("DM: a minor goes to N with no reply, spam and unsure are left alone, a number request gets the polite no",
+                 [x["id"] for x in r["escalar"]] == ["c1"] and [u for u, _, _ in api.enviados] == ["u2"] and r["dudosos"] == 1)
+    ok &= prueba("DM: 'the comments' becomes 'here' in private", all("comentarios" not in x and "in the comments" not in x for _, x, _ in api.enviados))
+    api, r = dm([conv("c1", "u1", "are you real?")])
+    ok &= prueba("DM: 'are you real' gets the AI truth", len(api.enviados) == 1 and ("AI" in api.enviados[0][1] or "IA" in api.enviados[0][1]))
+    api, r = dm([conv("c%d" % i, "u%d" % i, "linda", minutos=60 + i) for i in range(20)])
+    ok &= prueba("DM: at most 8 per run", len(api.enviados) == S.MAX_DM_RONDA)
+
+    class Fatal(Exception):
+        clase = "PERMISO"
+
+        def linea(self):
+            return "Meta error: permission"
+
+    api, r = dm([conv("c1", "u1", "linda"), conv("c2", "u2", "hermosa")], fallos={"u1": Fatal()})
+    ok &= prueba("DM: a permission error stops the run and is reported", r["fatal"] and not api.enviados)
+    ok &= prueba("DM: para_dm swaps comment wording", S.para_dm("aquí en los comentarios no recibo regalos") == "por aquí no recibo regalos")
+    return ok
+
+
 def main():
     ok = True
     # 1. basic answer, language, link in bio, no URL
@@ -136,6 +203,8 @@ def main():
     ok &= prueba("no line in the bank asks for money, data or a meeting, or declares feelings",
                  not [1 for langs in S.R.BANK["categories"].values() for ls in langs.values() for ln in ls
                       if S.re.search(r"te amo|i love you|te quiero|i miss you|te extra|send me|mándame|dame tu|pay me|págame|nos vemos|let's meet", ln.lower())])
+    # 11. direct messages
+    ok &= dm_tests()
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")
     return 0 if ok else 1
 
