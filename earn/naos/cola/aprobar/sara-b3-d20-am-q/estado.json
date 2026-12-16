@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b3-d20-am-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "7810a82d8a2e9005844b07b5ba295726bdd8a1558fed34397c40f6fdbcf2787d",
+ "hashes": {
+  "carrusel": "4469e4608f29578921f0fab40f4f799afa0f79d066785ffd2d03ec39f09f7f86"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "7810a82d8a2e9005844b07b5ba295726bdd8a1558fed34397c40f6fdbcf2787d",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:54:24Z"
+ }
+}
