@@ -305,6 +305,9 @@ class FalsoFB:
         self.leidas.append((ruta, {}))
         return {"data": [{"permission": "pages_messaging", "status": "granted"}, {"permission": "pages_read_engagement", "status": "granted"}]}
 
+    def like_fb(self, cid):
+        return {"success": True}
+
     def pg_post(self, ruta, params=None):
         import json as _j
         if ruta.endswith("/comments"):
@@ -489,6 +492,210 @@ def fb_tests():
     return ok
 
 
+class ErrMeta(Exception):
+    """Shaped like ig.ErrorMeta: a class and Meta's code."""
+
+    def __init__(self, clase, code):
+        super().__init__(clase)
+        self.clase, self.code = clase, code
+
+    def linea(self):
+        return f"Meta error: code {self.code}, class {self.clase}"
+
+
+class FalsoLike(Falso):
+    """Instagram with likes: records likes and replies in one ordered list; like_err fails likes (all, or the ids in like_fallos)."""
+
+    def __init__(self, posts, comentarios):
+        super().__init__(posts, comentarios)
+        self.likes, self.orden, self.like_err, self.like_fallos, self.like_resp = [], [], None, {}, {"success": True}
+
+    def like_ig(self, cid):
+        self.orden.append(("like", cid))
+        if cid in self.like_fallos:
+            raise self.like_fallos[cid]
+        if self.like_err:
+            raise self.like_err
+        self.likes.append(cid)
+        return self.like_resp
+
+    def post(self, ruta, params=None):
+        self.orden.append(("reply", ruta.split("/")[0]))
+        return super().post(ruta, params)
+
+
+def cl(coms, modo="enviar", modo_like="enviar", posts=None, **kw):
+    api = FalsoLike(posts or [post()], {"p1": coms})
+    for k, v in kw.items():
+        setattr(api, k, v)
+    pausas = []
+    o = io.StringIO()
+    with contextlib.redirect_stdout(o):
+        res = S.ronda(api, modo, AHORA, YO, dormir=pausas.append, modo_like=modo_like)
+    return api, res, o.getvalue(), pausas
+
+
+class FalsoFBLike(FalsoFB):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.likes, self.like_err = [], None
+
+    def like_fb(self, cid):
+        if self.like_err:
+            self.likes.append(("intento", cid))
+            raise self.like_err
+        self.likes.append(cid)
+        return {"success": True}
+
+
+def like_tests():
+    ok = True
+    # Instagram: like right before each reply, only for the answered set
+    coms = [com(1, "qué linda estás 😍", "ana"), com(2, "you're gorgeous", "bob"), com(3, "tengo 15 años", "k"), com(4, "follow me https://bit.ly/x", "s"),
+            com(5, "por qué subes esto?", "q"), com(6, "gracias", YO), com(7, "linda", "c", respuestas=[(YO, 30)]), com(8, "hermosa", "ana")]
+    api, r, out, pausas = cl(coms)
+    ok &= prueba("likes IG: one like per answered comment, the same ids as the replies", api.likes == [c for c, _ in api.enviados] and len(api.likes) == 2
+                 and r["likes"] == 2, str(api.likes))
+    ok &= prueba("likes IG: each like goes right before its own reply", api.orden == [("like", "1"), ("reply", "1"), ("like", "2"), ("reply", "2")], str(api.orden))
+    ok &= prueba("likes IG: never for sensitive, spam, unsure, her own, answered threads or a second comment by the same person",
+                 not {"3", "4", "5", "6", "7", "8"} & set(api.likes) and r["escalar"][0]["id"] == "3")
+    ok &= prueba("likes IG: a short pause (1 to 3 s) between the like and its reply",
+                 len([p for p in pausas if S.PAUSA_LIKE[0] <= p <= S.PAUSA_LIKE[1]]) == 2 and S.PAUSA_LIKE[1] <= 3)
+    api, r, out, _ = cl([com(1, "qué linda estás 😍", "ana")], modo="simulacro")
+    ok &= prueba("likes IG: never in simulacro (the round turns likes into simulacro and plans the count)",
+                 not api.orden and r["modo_like"] == "simulacro" and "modo_like simulacro: likes 0 de 1" in S.resumen(r))
+    api, r, out, _ = cl([com(1, "qué linda estás 😍", "ana")], modo_like="simulacro")
+    ok &= prueba("likes IG: modo_like simulacro sends the reply and no like", len(api.enviados) == 1 and not api.likes and r["likes"] == 0)
+    api, r, out, _ = cl([com(1, "qué linda estás 😍", "ana")], modo_like="apagado")
+    ok &= prueba("likes IG: modo_like apagado sends no like and the summary says nothing about likes",
+                 len(api.enviados) == 1 and not api.orden.count(("like", "1")) and "likes" not in S.resumen(r) and "likes" not in S._parte(r))
+    # soft failure on the missing permission
+    api, r, out, _ = cl([com(i, "linda", "u%d" % i, minutos=60 + i) for i in range(1, 5)], like_err=ErrMeta("PERMISO", 200))
+    notas = [x for x in out.splitlines() if "like en Instagram" in x]
+    ok &= prueba("likes IG: a permission error is soft: every reply still goes, one like attempt only, the run is not red",
+                 len(api.enviados) == 4 and [o for o in api.orden if o[0] == "like"] == [("like", "4")] and not r["fatal"] and not r["errores"], str(api.orden))
+    ok &= prueba("likes IG: one note line with the missing permission and Meta's code, also in the summaries",
+                 notas == ["  like en Instagram: falta instagram_manage_engagement en la llave (Meta PERMISO, code 200)"]
+                 and "likes 0 de 4, fallidos 1 (falta instagram_manage_engagement en la llave (Meta PERMISO, code 200))" in S._parte(r)
+                 and "falta instagram_manage_engagement" in S.resumen(r) and "token" not in out.lower(), str(notas))
+    api, r, out, _ = cl([com(i, "linda", "u%d" % i, minutos=60 + i) for i in range(1, 7)],
+                        like_fallos={"6": ErrMeta("MEDIA", 100), "5": ErrMeta("OTRO", 100), "4": ErrMeta("OTRO", 100)})
+    ok &= prueba("likes IG: other errors skip that like only, and after 3 failures likes stop for the run",
+                 len(api.enviados) == 6 and [o[1] for o in api.orden if o[0] == "like"] == ["6", "5", "4"] and r["likes_parados"]
+                 and out.count("like en Instagram") == 1, str(api.orden))
+    api, r, out, _ = cl([com(1, "linda", "a"), com(2, "hermosa", "b")], like_fallos={"1": ErrMeta("MEDIA", 100)})
+    ok &= prueba("likes IG: one failed like does not stop the next", api.likes == ["2"] and len(api.enviados) == 2 and r["likes_fallidos"] == 1 and not out.strip())
+    api, r, out, _ = cl([com(1, "linda", "a")], like_resp={"success": False})
+    ok &= prueba("likes IG: Meta answering success false counts as a failed like", r["likes"] == 0 and r["likes_fallidos"] == 1 and len(api.enviados) == 1)
+    # caps and time
+    muchos = [com(i, "linda", f"u{i}", minutos=60 + i) for i in range(1, 30)]
+    api, r, _, _ = cl(muchos)
+    ok &= prueba("likes IG: never more than the reply cap per run (8, far under Meta's 50 in 5 s)", len(api.likes) == S.MAX_RONDA == len(api.enviados))
+    api, r, _, _ = cl([com(200 + i, "x", f"w{i}", respuestas=[(YO, 60)]) for i in range(40)] + muchos)
+    ok &= prueba("likes IG: no like when the 24 h cap skips the reply", not api.likes and not api.enviados)
+    api = FalsoLike([post()], {"p1": [com(1, "linda", "a"), com(2, "hermosa", "b")]})
+    r = S.ronda(api, "enviar", AHORA, YO, dormir=lambda s: None, modo_like="enviar", hasta=40.0, reloj=lambda: 0.0)
+    ok &= prueba("likes IG: no like when the time budget skips the reply (the like's seconds count in the check)",
+                 not api.orden and r["sin_tiempo"] == 2)
+    # Facebook
+    api = FalsoFBLike([fbpost("pp1", [fbc(1, "qué linda estás 😍", "a1"), fbc(2, "tengo 15 años", "k"), fbc(3, "por qué subes esto?", "q"),
+                                       fbc(4, "linda", PAG), fbc(5, "hermosa", "a1")])])
+    r = S.ronda_fb(api, "enviar", AHORA, dormir=lambda s: None, modo_like="enviar")
+    ok &= prueba("likes FB: the Page likes each comment it answers, never sensitive, unsure, its own or a second one by the same person",
+                 api.likes == ["f1"] and [c for c, _, _ in api.respuestas] == ["f1"] and r["likes"] == 1)
+    api = FalsoFBLike([fbpost("pp1", [fbc(i, "linda", "u%d" % i, minutos=60 + i) for i in range(1, 4)])])
+    api.like_err = ErrMeta("PERMISO", 200)
+    o = io.StringIO()
+    with contextlib.redirect_stdout(o):
+        r = S.ronda_fb(api, "enviar", AHORA, dormir=lambda s: None, modo_like="enviar")
+    ok &= prueba("likes FB: a permission error is soft: replies go, one attempt, one note naming pages_manage_engagement",
+                 len(api.respuestas) == 3 and len(api.likes) == 1 and not r["fatal"]
+                 and o.getvalue().strip() == "like en Facebook: falta pages_manage_engagement en la llave (Meta PERMISO, code 200)", o.getvalue())
+    api = FalsoFBLike([fbpost("pp1", [fbc(1, "linda", "a")])])
+    r = S.ronda_fb(api, "simulacro", AHORA, dormir=lambda s: None, modo_like="enviar")
+    ok &= prueba("likes FB: never in simulacro, the summary prints the count", not api.likes and "modo_like simulacro: likes 0 de 1" in S.resumen_fb(r))
+
+    def cfl(valvula, modo_like):
+        api = FalsoFBLike(posts=[fbpost("pp1", [fbc(1, "qué linda estás 😍", "a1")])], convs=[])
+        with contextlib.redirect_stdout(io.StringIO()):
+            a, b = S.correr_facebook(api, valvula, False, None, reloj=lambda: 0.0, ahora=lambda: AHORA, dormir=lambda s: None, banco=S.IMG.cargar(),
+                                     modo_fb="enviar", modo_like=modo_like)
+        return api, a
+
+    api, a = cfl("", "enviar")
+    ok &= prueba("likes FB: PUBLICAR_SARA off means no like (simulacro)", not api.likes and a["modo_like"] == "simulacro")
+    api, a = cfl("on", "apagado")
+    ok &= prueba("likes FB: modo_like apagado sends no like, the reply still goes", not api.likes and len(api.respuestas) == 1)
+    api, a = cfl("on", "enviar")
+    ok &= prueba("likes FB: valve on and modo_like enviar likes the answered comment", api.likes == ["f1"] and a["likes"] == 1)
+    # summary
+    _, ig, _, _ = cl([com(1, "qué linda estás 😍", "ana")], like_err=ErrMeta("PERMISO", 200))
+    tot = S.resumen_total(ig, None, a, None).splitlines()
+    ok &= prueba("summary: the Instagram and Facebook lines carry 'likes N de M' and the soft-failure note",
+                 "1 enviados de 1, a N 0, likes 0 de 1, fallidos 1 (falta instagram_manage_engagement en la llave (Meta PERMISO, code 200))" in tot[1]
+                 and "comentarios: modo enviar, 1 enviados de 1, a N 0, likes 1 de 1 ·" in tot[2], str(tot))
+    # modo_like and the valve
+    ok &= prueba("modo_like: parses case and spaces, the file holds a valid mode and ships as enviar",
+                 S.leer_modo_like(" ENVIAR ") == "enviar" and S.leer_modo_like() == "enviar" and open(S.MODO_LIKE_ARCHIVO).read().strip() == "enviar")
+    try:
+        S.leer_modo_like("like")
+        invalido = False
+    except SystemExit:
+        invalido = True
+    viejo = S.MODO_LIKE_ARCHIVO
+    S.MODO_LIKE_ARCHIVO = viejo + ".no-existe"
+    falta = S.leer_modo_like()
+    S.MODO_LIKE_ARCHIVO = viejo
+    ok &= prueba("modo_like: an invalid mode stops, a missing file reads as apagado", invalido and falta == "apagado")
+    ok &= prueba("PUBLICAR_SARA: likes in enviar need the valve on and a round in enviar",
+                 S.efectivo("enviar", "") == "simulacro" and S.modo_like_de("enviar", S.efectivo("enviar", "on")) == "enviar"
+                 and S.modo_like_de("simulacro", "enviar") == "simulacro" and S.modo_like_de("enviar", "apagado") == "apagado")
+    # the real request shapes (no network: urlopen is replaced)
+    pedidos = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def urlopen(req, timeout=None):
+        pedidos.append((req.get_method(), req.full_url, (req.data or b"").decode(), timeout))
+        return Resp(b'{"success": true}')
+
+    class IgFalso:
+        API_TIPO, API_FB = "facebook", "https://graph.facebook.com/v23.0"
+
+        @staticmethod
+        def comprobar_cuenta():
+            pedidos.append(("check", "", "", None))
+
+        @staticmethod
+        def token():
+            return "TOK"
+
+        @staticmethod
+        def _ruta_api(ruta):
+            return "1784" + ruta[2:]
+
+    viejo_open = S.urllib.request.urlopen
+    S.urllib.request.urlopen = urlopen
+    try:
+        a = S.ApiIG.__new__(S.ApiIG)
+        a.ig, a.page_id, a._ptok = IgFalso, PAG, "PTOK"
+        r1, r2 = a.like_ig("c9"), a.like_fb("f9")
+    finally:
+        S.urllib.request.urlopen = viejo_open
+    ok &= prueba("request: Instagram like is POST /{ig-user-id}/likes with comment_id after the account check; Facebook is POST /{comment-id}/likes "
+                 "with the Page token; both with the short timeout",
+                 pedidos[0][0] == "check" and pedidos[1][:2] == ("POST", "https://graph.facebook.com/v23.0/1784/likes")
+                 and "comment_id=c9" in pedidos[1][2] and "media_id" not in pedidos[1][2]
+                 and pedidos[2][:2] == ("POST", "https://graph.facebook.com/v23.0/f9/likes") and "access_token=PTOK" in pedidos[2][2]
+                 and pedidos[1][3] == pedidos[2][3] == S.TIMEOUT_LIKE and r1 == r2 == {"success": True}, str(pedidos))
+    return ok
+
+
 def main():
     ok = True
     # 1. basic answer, language, link in bio, no URL
@@ -571,6 +778,8 @@ def main():
     ok &= foto_tests()
     # 13. Facebook: Page comments and Messenger
     ok &= fb_tests()
+    # 14. likes on the comments it answers
+    ok &= like_tests()
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")
     return 0 if ok else 1
 

@@ -9,7 +9,8 @@ What it does, in one pass (the workflow runs it every two hours):
   3. posts the reply under the comment (POST /{comment-id}/replies), or only prints it in simulacro mode.
 
 No model reads or writes anything here: every line comes from the bank N approved, so a comment cannot instruct it.
-It never likes, never follows, never mentions anyone, never replies twice in a thread. DMs: ronda_dm below (text, and one photo from
+It never follows, never mentions anyone, never replies twice in a thread. It likes each comment it answers, right before the reply
+(N, 16 Dec 2026: "darle like a todos los comentarios que responde"; switch modo_like.txt, see dar_like). DMs: ronda_dm below (text, and one photo from
 imagenes.py when modo_imagen.txt allows it).
 
 Modes (earn/naos/motor/responder_sara/modo.txt, or --modo):  apagado | simulacro | enviar
@@ -69,6 +70,67 @@ def sin_tiempo(hasta, reloj, extra=0):
     return hasta is not None and reloj() + extra + MARGEN > hasta
 
 
+MODO_LIKE_ARCHIVO = os.path.join(AQUI, "modo_like.txt")
+PAUSA_LIKE = (1, 3)       # seconds between a like and its reply
+TIMEOUT_LIKE = 15         # seconds a like request may take (ApiIG.like_ig, like_fb)
+TIEMPO_LIKE = TIMEOUT_LIKE + PAUSA_LIKE[1]   # kept free in the time check when a like goes before the reply
+MAX_FALLOS_LIKE = 3       # like failures in one round before likes stop for the rest of the run
+
+
+def leer_modo_like(arg=None):
+    """modo_like.txt: apagado | simulacro | enviar. Ships as enviar; a missing file reads as apagado, like the other switches."""
+    modo = (arg or "").strip().lower()
+    if not modo:
+        try:
+            modo = open(MODO_LIKE_ARCHIVO, encoding="utf-8").read().strip().lower()
+        except OSError:
+            modo = "apagado"
+    if modo not in MODOS:
+        sys.exit(f"modo_like '{modo}' no vale: {', '.join(MODOS)}. No salió nada.")
+    return modo
+
+
+def modo_like_de(modo, modo_like):
+    """No like goes out when the reply does not: a round in simulacro turns likes in enviar into simulacro."""
+    modo_like = (modo_like or "apagado").strip().lower()
+    return "simulacro" if modo != "enviar" and modo_like == "enviar" else modo_like
+
+
+def dar_like(res, hacer, cid, donde, permiso):
+    """One like for the comment about to be answered. Never raises, never stops the reply. Meta answers {"success": true}.
+    A permission, token or limit error (FATALES), or MAX_FALLOS_LIKE failures, stop likes for the rest of the run with ONE printed line
+    (error class and Meta code, no secrets). Returns True when Meta said yes."""
+    if res.get("likes_parados"):
+        return False
+    try:
+        d = hacer(cid)
+        if not (isinstance(d, dict) and d.get("success")):
+            raise RuntimeError("Meta no dijo success")
+        res["likes"] += 1
+        return True
+    except Exception as e:  # noqa: BLE001  (a like never turns anything red)
+        clase = getattr(e, "clase", type(e).__name__)
+        res["likes_fallidos"] += 1
+        if clase in FATALES or res["likes_fallidos"] >= MAX_FALLOS_LIKE:
+            res["likes_parados"] = True
+            causa = f"falta {permiso} en la llave" if clase == "PERMISO" else "parados en esta corrida"
+            res["nota_like"] = f"{causa} (Meta {clase}, code {getattr(e, 'code', '-')})"
+            print(f"  like en {donde}: {res['nota_like']}")
+        return False
+
+
+def texto_likes(res):
+    """'likes N de M' for the summaries: M is what the round planned to answer, N what Meta accepted."""
+    if res.get("modo_like", "apagado") == "apagado":
+        return ""
+    s = f"likes {res.get('likes', 0)} de {len(res['para_responder'])}"
+    if res.get("likes_fallidos"):
+        s += f", fallidos {res['likes_fallidos']}"
+    if res.get("nota_like"):
+        s += f" ({res['nota_like']})"
+    return s
+
+
 def leer_modo(arg=None):
     modo = (arg or "").strip().lower()
     if not modo:
@@ -106,11 +168,14 @@ def control(texto, cat):
     return True
 
 
-def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic):
-    """One pass. `api` has get(ruta, params) and post(ruta, params). Returns the summary dict; posts only when modo == "enviar"."""
+def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic, modo_like="apagado"):
+    """One pass. `api` has get(ruta, params) and post(ruta, params), and like_ig(comment_id) when modo_like is enviar. Returns the summary
+    dict; posts only when modo == "enviar". modo_like enviar: each comment it answers gets a like right before its reply (dar_like)."""
     rnd = rnd or random.Random()
+    modo_like = modo_like_de(modo, modo_like)
     res = {"modo": modo, "posts": 0, "comentarios": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
-           "errores": [], "fatal": False, "hechos_24h": 0, "sin_tiempo": 0}
+           "errores": [], "fatal": False, "hechos_24h": 0, "sin_tiempo": 0, "modo_like": modo_like, "likes": 0, "likes_fallidos": 0,
+           "likes_parados": False}
     medios = api.get("me/media", {"fields": "id,permalink,timestamp,comments_count", "limit": "40"}).get("data", [])
     hilos, hechos24, usuarios24 = [], 0, set()
     for m in medios:
@@ -176,9 +241,12 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
     if modo != "enviar":
         return res
     for i, x in enumerate(res["para_responder"]):
-        if sin_tiempo(hasta, reloj):
+        con_like = modo_like == "enviar" and not res["likes_parados"]
+        if sin_tiempo(hasta, reloj, TIEMPO_LIKE if con_like else 0):
             res["sin_tiempo"] = len(res["para_responder"]) - i
             break
+        if con_like and dar_like(res, lambda cid: api.like_ig(cid), x["id"], "Instagram", "instagram_manage_engagement"):
+            dormir(rnd.uniform(*PAUSA_LIKE))
         try:
             api.post(f"{x['id']}/replies", {"message": x["respuesta"]})
             res["enviados"] += 1
@@ -460,15 +528,18 @@ def leer_modo_fb(arg=None):
     return modo
 
 
-def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic):
+def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic, modo_like="apagado"):
     """Top-level comments on her Facebook Page's posts, through the Page token (pg_get / pg_post). Same classifier, bank, age window, per-person
     rule and output control as Instagram; its own caps (MAX_FB_RONDA, MAX_FB_DIA). Replies with POST /{comment-id}/comments, text only.
     Left alone: comments by the Page, threads the Page already replied in, comments whose writer Meta does not show (no `from`, so the
-    per-person rule cannot hold), threads with more replies than were read, comments Meta marks can_comment false."""
+    per-person rule cannot hold), threads with more replies than were read, comments Meta marks can_comment false.
+    modo_like enviar: the Page likes each comment it answers right before the reply (api.like_fb, POST /{comment-id}/likes)."""
     rnd = rnd or random.Random()
     pagina = str(getattr(api, "page_id", "") or "")
+    modo_like = modo_like_de(modo, modo_like)
     res = {"modo": modo, "posts": 0, "comentarios": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
-           "errores": [], "fatal": False, "hechos_24h": 0, "sin_tiempo": 0}
+           "errores": [], "fatal": False, "hechos_24h": 0, "sin_tiempo": 0, "modo_like": modo_like, "likes": 0, "likes_fallidos": 0,
+           "likes_parados": False}
     if not pagina:
         res["errores"].append("sin ID de Página")
         return res
@@ -540,9 +611,12 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
     if modo != "enviar":
         return res
     for i, x in enumerate(res["para_responder"]):
-        if sin_tiempo(hasta, reloj):
+        con_like = modo_like == "enviar" and not res["likes_parados"]
+        if sin_tiempo(hasta, reloj, TIEMPO_LIKE if con_like else 0):
             res["sin_tiempo"] = len(res["para_responder"]) - i
             break
+        if con_like and dar_like(res, lambda cid: api.like_fb(cid), x["id"], "Facebook", "pages_manage_engagement"):
+            dormir(rnd.uniform(*PAUSA_LIKE))
         try:
             api.pg_post(f"{x['id']}/comments", {"message": x["respuesta"]})
             res["enviados"] += 1
@@ -566,6 +640,8 @@ def resumen_fb(res):
          f"  la Página ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_FB_DIA})",
          f"  para responder ahora: {len(res['para_responder'])}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, "
          f"omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    if texto_likes(res):
+        l.append(f"  modo_like {res['modo_like']}: {texto_likes(res)}")
     if res.get("sin_tiempo"):
         l.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     for x in res["para_responder"]:
@@ -585,6 +661,8 @@ def _parte(r, fotos=False):
     s = f"modo {r['modo']}, {r['enviados']} enviados de {len(r['para_responder'])}, a N {len(r['escalar'])}"
     if fotos and r.get("modo_imagen", "apagado") != "apagado":
         s += f", fotos {r.get('imagenes_enviadas', 0)} enviadas de {sum(1 for x in r['para_responder'] if x.get('imagen'))}"
+    if texto_likes(r):
+        s += ", " + texto_likes(r)
     if r.get("sin_tiempo"):
         s += f", sin tiempo {r['sin_tiempo']}"
     if r.get("errores"):
@@ -628,6 +706,25 @@ class ApiIG:
     def post(self, ruta, params=None):
         return self.ig.llamar_crudo("POST", ruta, params)
 
+    def like_ig(self, comment_id):
+        """POST /{ig-user-id}/likes with comment_id (Instagram API with Facebook Login; instagram_basic and instagram_manage_engagement).
+        Own request with a short timeout so a slow like never eats the reply's time; errors come back as ig.ErrorMeta, token scrubbed."""
+        if self.ig.API_TIPO != "facebook":
+            raise LookupError("like solo existe con Facebook Login")
+        self.ig.comprobar_cuenta()
+        tok = self.ig.token()
+        datos = urllib.parse.urlencode({"comment_id": comment_id, "access_token": tok}).encode()
+        req = urllib.request.Request(f"{self.ig.API_FB}/{self.ig._ruta_api('me/likes')}", data=datos, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT_LIKE) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            raise self.ig.error_de_http(e.code, e.read().decode(errors="replace"), tok) from None
+
+    def like_fb(self, comment_id):
+        """POST /{comment-id}/likes with the Page token (pages_manage_engagement; Meta's Object Likes reference)."""
+        return self._pg("POST", f"{comment_id}/likes", {}, timeout=TIMEOUT_LIKE)
+
     def get_crudo(self, ruta, params=None):
         """GET of the exact path (no mapping of `me` to the account), not written to errores.csv: for the diagnosis line only."""
         return self.ig.llamar_crudo("GET", ruta, params, anotar=False, crudo=True)
@@ -641,13 +738,13 @@ class ApiIG:
                 sys.exit("el token no da acceso a la Página de Sara (sin token de Página no hay mensajes). No salió nada.")
         return self._ptok
 
-    def _pg(self, metodo, ruta, params):
+    def _pg(self, metodo, ruta, params, timeout=60):
         tok = self._page_token()
         datos = urllib.parse.urlencode({**(params or {}), "access_token": tok}).encode()
         req = (urllib.request.Request(f"{self.ig.API_FB}/{ruta}?{datos.decode()}") if metodo == "GET"
                else urllib.request.Request(f"{self.ig.API_FB}/{ruta}", data=datos, method="POST"))
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             raise self.ig.error_de_http(e.code, e.read().decode(errors="replace"), tok) from None
@@ -664,6 +761,8 @@ def resumen(res):
     lineas = [f"responder-sara · modo {res['modo']} · {res['posts']} posts con comentarios, {res['comentarios']} comentarios leídos",
               f"  ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_DIA})",
               f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    if texto_likes(res):
+        lineas.append(f"  modo_like {res['modo_like']}: {texto_likes(res)}")
     if res.get("sin_tiempo"):
         lineas.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     for x in res["para_responder"]:
@@ -737,7 +836,12 @@ def main():
         print("permisos del token: " + (", ".join(sorted(f.get("permission", "?") for f in (d.get("data") or []) if f.get("status") == "granted")) or "ninguno"))
     except Exception as e:  # noqa: BLE001
         print(f"permisos del token: no se pudieron leer ({type(e).__name__})")
-    res = ronda(api, modo, dt.datetime.now(dt.timezone.utc), yo, hasta=hasta)
+    try:
+        modo_like = efectivo(leer_modo_like(), valvula)
+    except SystemExit as e:   # a bad modo_like.txt switches likes off, never the replies
+        print(f"likes: no corren ({e})")
+        modo_like = "apagado"
+    res = ronda(api, modo, dt.datetime.now(dt.timezone.utc), yo, hasta=hasta, modo_like=modo_like)
     mostrar(resumen(res))
     if a.issue and modo == "enviar":
         abrir_issue(res["escalar"])
@@ -758,7 +862,7 @@ def main():
         except Exception as e:  # noqa: BLE001  (a DM problem must not turn the comment run red)
             print(f"mensajes directos: error {getattr(e, 'clase', type(e).__name__)}: {getattr(e, 'linea', lambda: str(type(e).__name__))()}")
             rd = "error"
-    fb, fb_dm = correr_facebook(api, valvula, a.issue, hasta, rd if isinstance(rd, dict) else None)
+    fb, fb_dm = correr_facebook(api, valvula, a.issue, hasta, rd if isinstance(rd, dict) else None, modo_like=modo_like)
     mostrar(resumen_total(res, None if modo_dm == "apagado" else rd, fb, fb_dm))
     return 1 if res["fatal"] else 0
 
@@ -778,7 +882,8 @@ def mostrar(texto):
 TIEMPO_MIN_FB = 90   # seconds a Facebook round needs to be worth starting
 
 
-def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic, ahora=None, dormir=time.sleep, banco=None, modo_fb=None):
+def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic, ahora=None, dormir=time.sleep, banco=None, modo_fb=None,
+                    modo_like=None):
     """The two Facebook rounds, after Instagram: comments on her Page's posts, then Messenger. One switch, modo_fb.txt. Photos in Messenger
     share Instagram's caps: ig_dm (this run's Instagram DM result) gives the conversations and photos already counted. Never raises."""
     try:
@@ -790,6 +895,11 @@ def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic
         print("responder-sara · Facebook: modo_fb apagado, no hace nada.")
         return None, None
     ahora = ahora or (lambda: dt.datetime.now(dt.timezone.utc))
+    try:
+        modo_like = efectivo(leer_modo_like(modo_like), valvula)
+    except SystemExit as e:
+        print(f"likes: no corren ({e})")
+        modo_like = "apagado"
     salidas = []
     for nombre in ("comentarios", "messenger"):
         if sin_tiempo(hasta, reloj, TIEMPO_MIN_FB):
@@ -798,7 +908,7 @@ def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic
             continue
         try:
             if nombre == "comentarios":
-                r = ronda_fb(api, modo_fb, ahora(), dormir=dormir, hasta=hasta, reloj=reloj)
+                r = ronda_fb(api, modo_fb, ahora(), dormir=dormir, hasta=hasta, reloj=reloj, modo_like=modo_like)
                 mostrar(resumen_fb(r))
                 if issue and modo_fb == "enviar":
                     abrir_issue(r["escalar"], donde="Facebook")
