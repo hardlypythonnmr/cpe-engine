@@ -219,11 +219,11 @@ def foto_tests():
     ok &= prueba("photos: the text with the AI note goes first, then one photo per conversation", len(api.fotos) == 2 and len(set(u for u, _, _, _ in api.fotos)) == 2
                  and all(u in orden for u in con))
     txt = {u: x for u, x, _ in api.enviados}
-    ok &= prueba("photos: the text that goes with a photo says it is AI-made in the person's language, the others do not",
-                 txt["u1"].endswith(IMG.NOTA_IA["es"]) and txt["u6"].endswith(IMG.NOTA_IA["es"]) and not any("creada con IA, como yo" in txt[u] for u in ("u2", "u3", "u5")))
+    ok &= prueba("photos: no DM text carries the AI note (N, 16 Dec)",
+                 not any("creada con IA, como yo" in txt[u] or "AI-made" in txt[u] for u in ("u1", "u2", "u3", "u5", "u6")))
     api, r = dmf([conv("c1", "u1", "you're gorgeous")])
-    ok &= prueba("photos: English gets the English AI note and still points to the bio",
-                 len(api.fotos) == 1 and api.enviados[0][1].endswith(IMG.NOTA_IA["en"]) and "bio" in api.enviados[0][1])
+    ok &= prueba("photos: English text has no AI note and still points to the bio",
+                 len(api.fotos) == 1 and "AI-made" not in api.enviados[0][1] and "bio" in api.enviados[0][1])
     # deterministic choice
     import datetime as _dt
     d0 = _dt.date(2026, 12, 17)
@@ -419,7 +419,7 @@ def fb_tests():
                  sorted(u for u, _, _, _ in api.textos) == ["p1", "p2"] and all(m == "RESPONSE" and ruta == PAG + "/messages" for _, _, m, ruta in api.textos))
     txt = {u: x for u, x, _, _ in api.textos}
     ok &= prueba("Messenger: a kind message gets the AI-note text then one photo, money gets text only",
-                 [u for u, _, _, _ in api.fotos] == ["p1"] and txt["p1"].endswith(IMG.NOTA_IA["es"]) and IMG.NOTA_IA["es"] not in txt["p2"]
+                 [u for u, _, _, _ in api.fotos] == ["p1"] and IMG.NOTA_IA["es"] not in txt["p1"] and IMG.NOTA_IA["es"] not in txt["p2"]
                  and api.fotos[0][1] == IMG.mensaje(api.fotos[0][1]["attachment"]["payload"]["url"]) and api.fotos[0][3] == PAG + "/messages")
     api, r = ms([mconv("c1", "p1", "tengo 15 años")])
     ok &= prueba("Messenger: a minor goes to N as a conversation id, no reply", not api.textos and r["escalar"][0]["id"] == "c1" and "Messenger" in r["escalar"][0]["post"])

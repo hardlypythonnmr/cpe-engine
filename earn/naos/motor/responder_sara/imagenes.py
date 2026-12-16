@@ -80,7 +80,8 @@ def elegir(banco, categoria, persona_id, fecha):
 
 
 def con_nota(texto, idioma):
-    return f"{texto} {NOTA_IA.get(idioma, NOTA_IA['es'])}"
+    # N, 16 Dec: no AI note in DMs; the profile, bio and post labels already say it
+    return texto
 
 
 def mensaje(url):
