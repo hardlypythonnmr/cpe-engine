@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b18-s329-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-18T16:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "660ddd0221f308fbd579e82d9e2493a51295188e7d399dfead4809b62a02b3e6",
+ "hashes": {
+  "historia": "ec144780bb6e76c3175ed728a1d775d46011858d1838cb707dfa0f7a19c9869d"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "660ddd0221f308fbd579e82d9e2493a51295188e7d399dfead4809b62a02b3e6",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T13:00:23Z"
+ }
+}
