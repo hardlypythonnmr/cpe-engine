@@ -2,7 +2,7 @@
  "slug": "atc-cierre-dia1-yt",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2026-12-16T00:55:00Z",
  "datos_utc": "2026-12-16T00:20:00Z",
  "hash_contenido": "efce20d03312e1ae81085bc4385738597f070d9a5746ca227d3b6d5608c46a29",
@@ -28,5 +28,7 @@
   "hash_contenido": "efce20d03312e1ae81085bc4385738597f070d9a5746ca227d3b6d5608c46a29",
   "leyenda": "aprobado por N en la mesa, 2026-12-16T00:20:00Z: Post if checks pass",
   "registrado_utc": "2026-12-16T00:38:07Z"
- }
+ },
+ "retirado_utc": "2026-12-16T01:05:21Z",
+ "retirado_por": "N (D-467): «Move it to 01:40Z (Recommended)»"
 }
