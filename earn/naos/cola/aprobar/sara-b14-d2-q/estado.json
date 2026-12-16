@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b14-d2-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-18T03:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5a67305be5e6f9c441625637579a46c3b75ffa969089cb1cf34de22005902ece",
+ "hashes": {
+  "historia": "2e195a982551693fb16bb4779ce152a960f1a78e20b8acd26e2adad1f81f2136"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "5a67305be5e6f9c441625637579a46c3b75ffa969089cb1cf34de22005902ece",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T02:44:14Z"
+ }
+}
