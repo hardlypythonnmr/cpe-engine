@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b16-s3031-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T19:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5721623a13eb771cd234572eac490fc33e6bde31229e156e432845369cd5aba0",
+ "hashes": {
+  "historia": "60da41f10736a9bb74aba741929073b9efc345fb2a163801c709f3bc0fae4a04"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "5721623a13eb771cd234572eac490fc33e6bde31229e156e432845369cd5aba0",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:55:50Z"
+ }
+}
