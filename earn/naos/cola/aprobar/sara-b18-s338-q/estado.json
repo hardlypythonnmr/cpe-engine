@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b18-s338-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T13:50:00Z",
+ "datos_utc": "",
+ "hash_contenido": "9e027e089a48b3499a377aae639646298e3fa530d8cbb89e47f8c93a939535a8",
+ "hashes": {
+  "historia": "35a39ccfc91659edd0a2dc88b19495e8918cf147b9ca8813a8fb628ba2f41d7c"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "9e027e089a48b3499a377aae639646298e3fa530d8cbb89e47f8c93a939535a8",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:56:46Z"
+ }
+}
