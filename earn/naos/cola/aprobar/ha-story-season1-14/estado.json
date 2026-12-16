@@ -2,7 +2,7 @@
  "slug": "ha-story-season1-14",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-21T20:00:00Z",
  "datos_utc": "2026-12-15T09:59:51Z",
  "hash_contenido": "4a4b8b48cd70aa862932bb595700ea7da1a269ebe7c0da3f39e14dc185f3de9e",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T12:40:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "It has to have 4 or 5 stories per day. It needs to create them from what we have created or create them from simple things, images, scratches.",
+  "decidido_utc": "2026-12-16T12:40:00Z",
+  "version": 1,
+  "hash_contenido": "4a4b8b48cd70aa862932bb595700ea7da1a269ebe7c0da3f39e14dc185f3de9e",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T12:40:00Z: It has to have 4 or 5 stories per day. It needs to create them from what we have created or create them from simple things, images, scratches.",
+  "registrado_utc": "2026-12-16T12:46:28Z"
+ }
 }
