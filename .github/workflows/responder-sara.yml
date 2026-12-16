@@ -7,12 +7,12 @@
 # repo variable PUBLICAR_SARA = on (N's valve for Sara); without it the run is a simulacro.
 # Brake: set modo.txt to apagado (or turn PUBLICAR_SARA off). Sensitive comments (money, minors, threats) are never answered: one issue
 # with permalinks, no text, goes to N. A Meta permission or token error turns the run red, so GitHub tells N.
-# Minutes: ~1 per run, 9 runs a day (~270 a month). By hand: Actions > responder-sara > Run workflow.
+# Minutes: ~1 per run, 18 runs a day (~540 a month). By hand: Actions > responder-sara > Run workflow.
 name: responder-sara
 
 on:
   schedule:
-    - cron: "23 12,14,16,18,20,22,0,2,4 * * *"   # every two hours from 07:23 to 23:23 Medellin, off the hour
+    - cron: "23 12-23,0-5 * * *"   # every hour from 07:23 to 00:23 Medellin, off the hour (N, 16 Dec: it should always be checking)
   workflow_dispatch:
     inputs:
       modo:
