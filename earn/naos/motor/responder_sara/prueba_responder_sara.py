@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Tests for responder_sara.py with a simulated Instagram (no network, no credentials): python3 prueba_responder_sara.py"""
+import contextlib
 import datetime as dt
+import io
 import os
 import sys
 
@@ -130,6 +132,35 @@ def dm_tests():
     api, r = dm([conv("c1", "u1", "linda"), conv("c2", "u2", "hermosa")], fallos={"u1": Fatal()})
     ok &= prueba("DM: a permission error stops the run and is reported", r["fatal"] and not api.enviados)
     ok &= prueba("DM: para_dm swaps comment wording", S.para_dm("aquí en los comentarios no recibo regalos") == "por aquí no recibo regalos")
+
+    class DiagDM(FalsoDM):
+        def __init__(self):
+            super().__init__([])
+            self.leidas = []
+
+        def get_crudo(self, ruta, params=None):
+            self.leidas.append(("GET", ruta))
+            if ruta == "me/permissions":
+                return {"data": [{"permission": "instagram_basic", "status": "granted"}, {"permission": "pages_messaging", "status": "declined"}]}
+            return {"id": YO_ID, "username": "persona_secreta"}
+
+        def get(self, ruta, params=None):
+            return {"data": []}
+
+        def pg_get(self, ruta, params=None):
+            self.leidas.append(("GET", ruta))
+            return {"instagram_business_account": {"id": YO_ID}} if ruta == self.page_id else {"data": []}
+
+    api = DiagDM()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None)
+    linea = [l for l in out.getvalue().splitlines() if "diagnóstico DM:" in l]
+    ok &= prueba("DM: 0 conversations prints one GET-only line with permission names, the missing DM ones and the Page link, no names",
+                 len(linea) == 1 and "id coincide: sí" in linea[0] and "permisos: instagram_basic;" in linea[0]
+                 and "instagram_manage_messages" in linea[0].split("faltan para DMs:")[1] and "pages_messaging" in linea[0].split("faltan")[1]
+                 and "Página enlazada a la cuenta: sí" in linea[0] and "persona_secreta" not in out.getvalue()
+                 and not api.enviados and {m for m, _ in api.leidas} == {"GET"}, linea[:1])
     return ok
 
 

@@ -201,6 +201,44 @@ def para_dm(texto):
     return texto
 
 
+PERMISOS_DM = ("instagram_basic", "instagram_manage_messages", "pages_manage_metadata", "pages_messaging", "pages_read_engagement",
+               "pages_show_list")  # what Meta's Messenger API for Instagram asks of a Page token to read and answer DMs
+
+
+def diagnostico_dm(api, yo_id):
+    """One line, GET only, when the DM edges see 0 conversations: does her Instagram account answer (GET /{ig-user-id}?fields=id,username:
+    the id matches yes/no, never the username), which permission NAMES the token has and which DM ones are missing (GET /me/permissions),
+    and whether her Page is linked to that account (GET /{page-id}?fields=instagram_business_account). Never a token, a message or a
+    person's name; an error says only its class."""
+    clase = lambda e: getattr(e, "clase", type(e).__name__)  # noqa: E731
+    leer = getattr(api, "get_crudo", None)
+    partes = []
+    try:
+        if not leer:
+            raise LookupError("sin lectura")
+        d = leer(str(yo_id), {"fields": "id,username"}) or {}
+        partes.append(f"cuenta IG responde, id coincide: {'sí' if str(d.get('id')) == str(yo_id) else 'no'}, username: "
+                      f"{'sí' if d.get('username') else 'no'}")
+    except Exception as e:  # noqa: BLE001
+        partes.append(f"cuenta IG: error {clase(e)}")
+    try:
+        if not leer:
+            raise LookupError("sin lectura")
+        d = leer("me/permissions", {}) or {}
+        dados = sorted({str(f.get("permission", "?")) for f in (d.get("data") or []) if f.get("status") == "granted"})
+        faltan = [x for x in PERMISOS_DM if x not in dados]
+        partes.append(f"permisos: {', '.join(dados) or 'ninguno'}; faltan para DMs: {', '.join(faltan) or 'ninguno'}")
+    except Exception as e:  # noqa: BLE001
+        partes.append(f"permisos: error {clase(e)}")
+    try:
+        d = api.pg_get(str(api.page_id), {"fields": "instagram_business_account"}) or {}
+        enlazada = str((d.get("instagram_business_account") or {}).get("id") or "")
+        partes.append("Página enlazada a la cuenta: " + ("sí" if enlazada == str(yo_id) else "a otra cuenta" if enlazada else "no"))
+    except Exception as e:  # noqa: BLE001
+        partes.append(f"Página: error {clase(e)}")
+    return "diagnóstico DM: " + "; ".join(partes)
+
+
 def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
     """Instagram direct messages of the account, through the Page (instagram_manage_messages). One automated answer per conversation per 24 h, only when the
     person wrote last, 5 minutes to 24 h ago, with text; the same bank and sorting as the comments. Never reads or prints what people wrote."""
@@ -214,6 +252,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             print(f"  diagnóstico: por la Página 0 conversaciones; por la cuenta {len(alt)}")
         except Exception as e:  # noqa: BLE001
             print(f"  diagnóstico: por la Página 0 conversaciones; por la cuenta error {getattr(e, 'clase', type(e).__name__)}: {getattr(e, 'linea', lambda: '')()}")
+        print("  " + diagnostico_dm(api, yo_id))
     cand = []
     minimo = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
     for c in convs:
@@ -315,6 +354,10 @@ class ApiIG:
 
     def post(self, ruta, params=None):
         return self.ig.llamar_crudo("POST", ruta, params)
+
+    def get_crudo(self, ruta, params=None):
+        """GET of the exact path (no mapping of `me` to the account), not written to errores.csv: for the diagnosis line only."""
+        return self.ig.llamar_crudo("GET", ruta, params, anotar=False, crudo=True)
 
     def _page_token(self):
         if not self._ptok:

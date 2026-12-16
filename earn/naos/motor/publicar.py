@@ -23,8 +23,9 @@ Steps, in a straight line, for every mode:
   6. claim      the atomic tag reel-claim/<slug>-v<N> (Instagram) or reel-claim/<slug>-<platform>-v<N>, so nothing posts twice
   7. publish    YouTube: subir.py, private with publishAt = the time N approved (YouTube makes it public at that time).
                 Instagram: accion_reel.py datos, pagina, publicar (Reel, image, carousel or story, from pieza.json), no waits.
-                Facebook: fb_pagina.py (image or carousel after Instagram, or a Reel; Sara: image or carousel only, with the
-                AI label set on the post after it is created). With --donde empty, Facebook is left out where it has no route
+                Facebook: fb_pagina.py (image or carousel after Instagram, or a Reel; Sara: image, carousel or Reel, with the
+                AI label: set on an image or carousel post after it is created, sent in FINISH for a Reel). With --donde
+                empty, Facebook is left out where it has no route
   8. record     publicados.csv (written by the platform scripts) and one row per platform in medicion/publicar.csv
 
 Modes:
@@ -106,7 +107,7 @@ MANUAL = {
 AVATAR_YT = "The YouTube profile photo (avatar) has no API: N changes it in YouTube Studio > Customization > Branding."
 FB_MARCA = {"naos": "naos", "mercury": "dd", "sara": "sara"}  # marca_motor -> the Page fb_pagina.py posts to
 FB_TIPOS = {"naos": ("imagen", "carrusel", "reel"), "mercury": ("imagen", "carrusel", "reel"),
-            "sara": ("imagen", "carrusel")}  # what each Page takes from the line (Sara: no Reels yet, N 15-dic-2026)
+            "sara": ("imagen", "carrusel", "reel")}  # what each Page takes from the line (Sara: images and carousels 15-dic-2026, Reels 16-dic-2026)
 
 
 # ---------- the registry ----------
@@ -286,7 +287,7 @@ def planear(a, reg, entorno, cola=COLA, publicados=None, ahora=None, compuerta=c
                      f"{a.slug} belongs to {marca} in the engine, not to {a.canal} ({cfg['marca_motor']})")
         plan.chequeo("ia", falla_ia(cfg, a.canal, pieza))
     plan.pieza = pieza
-    if not lista_donde(a.donde) and "facebook" in donde:  # Facebook by default only where it has a route (Sara: images, carousels)
+    if not lista_donde(a.donde) and "facebook" in donde:  # Facebook by default only where it has a route (Sara: images, carousels, Reels)
         razon = falla_ruta_fb(cfg, a.canal, a.modo, pieza)
         if razon:
             donde = [d for d in donde if d != "facebook"]
@@ -480,20 +481,27 @@ def pasos_publicar(plan, d, ahora):
                       argv=[PY, fb, "publicar", a.slug] + marca + (["--de-verdad"] if a.de_verdad else ["--seco"]),
                       reclamo={"slug": f"{a.slug}-facebook", "version": (r or {}).get("version", "?")})
         elif tipo == "reel":
-            base = cfg["pages"].get("base") or (plan.entorno.get("MERCURY_PAGES_BASE") or "").replace("/assets/reels", "")
+            m = cfg["marca_motor"]
+            extra = []
+            if m == "sara":  # her own Pages site (SARA_PAGES_BASE); the mp4 of the queue goes along in case Pages archived it
+                var = cfg["pages"]["base_variable"]
+                base = re.sub(r"/assets(/.*)?$", "", (plan.entorno.get(var) or "").strip().rstrip("/")) or f"https://<{var}>"
+                extra = ["--archivo", os.path.join(plan_cola(plan), a.slug, (plan.pieza or {}).get("video") or "video.mp4")]
+            else:
+                base = cfg["pages"].get("base") or (plan.entorno.get("MERCURY_PAGES_BASE") or "").replace("/assets/reels", "")
             caption = os.path.join(plan.trabajo, "fb-caption.txt")
             with open(caption, "w", encoding="utf-8") as f:
                 f.write(((plan.pieza or {}).get("caption") or "").strip() + "\n")
-            plan.paso("facebook", "post the Reel to the Page (fb_pagina reel)",
-                      argv=[PY, fb, "reel", a.slug, "--marca", "naos" if cfg["marca_motor"] == "naos" else "dd",
-                            "--video", f"{base.rstrip('/')}/assets/reels/{a.slug}.mp4", "--descripcion-archivo", caption]
+            plan.paso("facebook", "post the Reel to the Page (fb_pagina reel)" + (", AI label in FINISH" if cfg.get("ia_obligatoria") else ""),
+                      argv=[PY, fb, "reel", a.slug, "--marca", FB_MARCA[m],
+                            "--video", f"{base.rstrip('/')}/assets/reels/{a.slug}.mp4", "--descripcion-archivo", caption] + extra
                       + (["--de-verdad"] if a.de_verdad else ["--seco"]),
                       reclamo={"slug": f"{a.slug}-facebook", "version": (r or {}).get("version", "?")})
 
 
 def falla_ruta_fb(cfg, canal, modo, pieza):
-    """'' when the line has a Facebook route for this channel, mode and piece; else why not. Sara's Page (15-dic-2026) takes
-    images and carousels only: no Reels, no profile edits, no first comments there yet."""
+    """'' when the line has a Facebook route for this channel, mode and piece; else why not. Sara's Page takes images and
+    carousels (15-dic-2026) and Reels (16-dic-2026); no stories, no profile edits, no first comments there yet."""
     m = cfg["marca_motor"]
     if m not in FB_MARCA:
         return f"fb_pagina.py has no Page for {canal}"
@@ -501,8 +509,7 @@ def falla_ruta_fb(cfg, canal, modo, pieza):
         tipo = tipo_ig(pieza)
         if tipo not in FB_TIPOS[m]:
             if m == "sara":
-                return (f"a {tipo} has no Facebook route for {canal}: fb_pagina.py takes only images and carousels for her Page "
-                        "(no Reels yet)")
+                return (f"a {tipo} has no Facebook route for {canal}: fb_pagina.py takes images, carousels and Reels for her Page")
             return f"a {tipo} has no Facebook Page route (fb_pagina.py takes images, carousels and Reels)"
     elif modo == "programar":
         return "the line does not schedule Facebook posts: fire modo publicar at the time, like Instagram"

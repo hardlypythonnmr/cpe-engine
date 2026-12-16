@@ -665,17 +665,50 @@ class TestSara(Linea):
             self.assertEqual(publicar.falla_ia(self.reg[canal], canal, {}), "")
         self.assertEqual(publicar.falla_ia(self.reg["sara"], "sara", {"sintetico": True}), "")
 
-    def test_youtube_apagado_y_facebook_encendido_solo_para_imagen_y_carrusel(self):
-        """N 15-dic-2026: 'Turn the engine on for it'. Her Page takes images and carousels; this piece is a Reel."""
+    def test_youtube_apagado_y_facebook_encendido_para_imagen_carrusel_y_reel(self):
+        """N 15-dic-2026: 'Turn the engine on for it'. Her Page takes images, carousels and (16-dic-2026) Reels; this piece is a Reel."""
         self.assertTrue(any(f.startswith("plataforma activa: youtube is off for sara") for f in self.plan(donde="youtube").fallas))
         self.assertFalse(any(f.startswith("plataforma activa: facebook") for f in self.plan(donde="facebook").fallas))
-        self.assertIn("facebook: a reel has no Facebook route for sara: fb_pagina.py takes only images and carousels for her Page "
-                      "(no Reels yet)", self.plan(donde="facebook").fallas)
-        plan = self.plan(donde="")  # empty donde: her active platforms, and Facebook drops out for a Reel instead of stopping it
-        self.assertEqual(plan.donde, ["instagram"])
-        self.assertTrue(any(m.startswith("Facebook left out (--donde was empty): a reel") for m in plan.manual), plan.manual)
+        self.assertFalse(any(f.startswith("facebook:") for f in self.plan(donde="facebook").fallas))
+        plan = self.plan(donde="")  # empty donde: her active platforms; a Reel now goes to her Page too, after Instagram
+        self.assertEqual(plan.donde, ["instagram", "facebook"])
+        self.assertEqual(plan.manual, [])
         self.reg = self.con_id()
         self.assertEqual(self.plan(donde="").fallas, [])
+        ig, fb = [p["plataforma"] for p in plan.pasos if p["argv"]][-2:]
+        self.assertEqual((ig, fb), ("instagram", "facebook"))  # Facebook after Instagram, in the same run, before Pages archives the mp4
+
+    def test_reel_a_su_pagina_con_su_marca_su_sitio_y_el_archivo_local(self):
+        self.reg = self.con_id()
+        plan = self.plan(donde="facebook", de_verdad=True)
+        self.assertEqual(plan.fallas, [])
+        fb = plan.pasos[-1]
+        a = fb["argv"]
+        self.assertEqual(a[2:6], ["reel", "cierre", "--marca", "sara"])
+        self.assertEqual(a[a.index("--video") + 1], "https://hardlypythonnmr.github.io/sara-media/assets/reels/cierre.mp4")
+        self.assertEqual(a[a.index("--archivo") + 1], os.path.join(self.cola, "cierre", "video.mp4"))
+        self.assertNotIn("naos-site", " ".join(a))
+        self.assertIn("--de-verdad", a)
+        self.assertIn("AI label in FINISH", fb["que"])
+        self.assertEqual(fb["reclamo"]["slug"], "cierre-facebook")  # the same claim tag the catch-up checks: never twice
+        k = publicar.llaves_para_action(self.reg, "sara", "facebook", "publicar")
+        self.assertEqual([k[f"v{i}"] for i in range(1, 5) if k[f"v{i}"]], ["PUBLICAR_SARA", "SARA_PAGES_REPO", "SARA_PAGES_BASE", "SARA_FB_PAGE_ID"])
+        self.assertEqual([k[f"s{i}"] for i in range(1, 9) if k[f"s{i}"]], ["SARA_INSTAGRAM_TOKEN", "SARA_PAGINA_TOKEN"])
+        self.assertEqual(k["hospedar"], "true")  # the LFS media step brings the mp4 the fallback uploads
+
+    def test_reel_a_su_pagina_sin_sintetico_no_sale(self):
+        self.reg = self.con_id()
+        ruta = os.path.join(self.cola, "cierre", "pieza.json")
+        pj = json.load(open(ruta))
+        pj["sintetico"] = False
+        json.dump(pj, open(ruta, "w"))
+        plan = self.plan(donde="facebook", de_verdad=True)
+        self.assertTrue(any(f.startswith("ia: sara is an AI persona") for f in plan.fallas), plan.fallas)
+        ejecutar, reclamar = mock.Mock(), mock.Mock()
+        rc, out = self.correr(plan, ejecutar=ejecutar, reclamar=reclamar)
+        self.assertEqual(rc, 1)
+        ejecutar.assert_not_called()
+        reclamar.assert_not_called()
 
     def test_comprobar_sin_id_lee_el_token_sus_permisos_y_la_pagina_y_da_el_id(self):
         plan = self.plan(modo="comprobar", slug="", donde="", entorno={})
@@ -923,11 +956,13 @@ class TestFormatos(unittest.TestCase):
             self.assertEqual(fb["argv"][2:], ["publicar", f"s-{tipo}", "--marca", "sara", "--de-verdad"])
             self.assertEqual(fb["reclamo"], {"slug": f"s-{tipo}-facebook", "version": "2"})
 
-    def test_facebook_de_sara_se_niega_reel_historia_perfil_y_comentario(self):
-        self.sara("s-reel", ["reel"])
-        plan, _ = self.plan("s-reel", canal="sara", donde="facebook")
-        self.assertTrue(any(f.startswith("facebook: a reel has no Facebook route for sara") for f in plan.fallas), plan.fallas)
-        self.assertFalse(any("fb_pagina" in " ".join(p["argv"] or []) for p in plan.pasos))
+    def test_facebook_de_sara_reel_si_y_se_niega_historia_perfil_y_comentario(self):
+        self.sara("sara-reel", ["reel"])
+        plan, _ = self.plan("sara-reel", canal="sara", donde="facebook")
+        self.assertFalse(any(f.startswith("facebook:") for f in plan.fallas), plan.fallas)
+        fb = plan.pasos[-1]["argv"]
+        self.assertEqual(fb[2:6], ["reel", "sara-reel", "--marca", "sara"])
+        self.assertIn("--seco", fb)
         self.sara("s-hist", ["historia"])
         plan, _ = self.plan("s-hist", canal="sara", donde="facebook")
         self.assertTrue(any(f.startswith("facebook: a historia has no Facebook route for sara") for f in plan.fallas), plan.fallas)

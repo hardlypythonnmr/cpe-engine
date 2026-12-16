@@ -8,7 +8,7 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 | `responder.py`, `replies.json` | the sorting rules and the bank of lines (Spanish and English, flirty, generic endearments, all pointing to the link in the bio). Copies: the source is n-system `earn/sara/responder/`; change it there, then copy |
 | `modo.txt`, `modo_dm.txt` | `apagado`, `simulacro` or `enviar`: one switch for comments, one for direct messages (the Action also takes a `modo` input for comments) |
 | `prueba_responder_sara.py` | 31 checks with a simulated Instagram: `python3 prueba_responder_sara.py` |
-| `.github/workflows/responder-sara.yml` | runs it every two hours (07:23 to 23:23 Medellin) and by hand |
+| `.github/workflows/responder-sara.yml` | runs it every hour, all day (:23), and by hand |
 
 ## What it will and will not do
 
