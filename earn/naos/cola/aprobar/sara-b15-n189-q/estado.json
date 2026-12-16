@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b15-n189-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T14:45:00Z",
+ "datos_utc": "",
+ "hash_contenido": "86353dae3422202051bb326779cca5b47b1abf068ae4861c8c750c7644c05545",
+ "hashes": {
+  "historia": "23f4c06d9714d8b7d022f9c2d6b27f19f3fc5bafb49fb39d438d202a5e432f75"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "86353dae3422202051bb326779cca5b47b1abf068ae4861c8c750c7644c05545",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:55:31Z"
+ }
+}
