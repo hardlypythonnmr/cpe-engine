@@ -1,0 +1,42 @@
+{
+ "slug": "under-one-moon-ig",
+ "titulo": "I am powerful. I am at peace. Moon affirmations for women",
+ "clave": "2026-12-15|under-one-moon-ig",
+ "alt": "A brass dial marked with thirty nights around a pixel-art moon at first quarter on navy lacquer; a brass plate below reads: I am powerful.",
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "58.97 s, 1080x1920 h264 + aac, 6,485,723 B; cut from the long's own sound, eight lines and the send CTA"
+  },
+  {
+   "que": "Loudness and speech",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.61 dBTP; Whisper (faster-whisper small.en) hears 32 of 32 first passes and the CTA word for word (verificar-final.json in n-system)"
+  },
+  {
+   "que": "Picture",
+   "estado": "OK",
+   "nota": "frame checker with --bucle clean; no flashes (a slow moon, no strobing)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "no sources quoted; the 30 lines are ours; moon phases per night follow the lunation (30 nights); no health, sleep or frequency promise (investigacion.md section 4)"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; music, sound and art made in code (RULES 5; D-636 label On)"
+  }
+ ],
+ "sale_utc": "2026-12-16T00:40:00Z",
+ "caption": "I am powerful. I am at peace. Moon affirmations for women, said by a chorus of women, one line for each night of the moon. Say each one back in the quiet after it.\n\nSend this to someone who needs these words tonight.\n\nVoices made with AI (ElevenLabs). Music, sound and art made in code with AI.\n\nMore from NAOS: link in bio.\n\n#affirmations #iamaffirmations #moonaffirmations",
+ "sintetico": true,
+ "datos_utc": "",
+ "sin_cifras": true,
+ "silencioso": false,
+ "seccion": "self-knowledge"
+}
