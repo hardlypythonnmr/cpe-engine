@@ -1,0 +1,20 @@
+{
+ "slug": "almanac-jan27-full-p05",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-26T16:08:00Z",
+ "datos_utc": "",
+ "hash_contenido": "dc1fd302cba87ae31d2b82971cd82ef7ae7be89d42f7620de559aa5abb138e29",
+ "hashes": {
+  "historia": "9ce23acecdbb1081f5f93434444be87377db536fad74a6add0ab7273a9ca4344"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

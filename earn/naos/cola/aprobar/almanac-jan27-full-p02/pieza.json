@@ -1,0 +1,50 @@
+{
+ "slug": "almanac-jan27-full-p02",
+ "titulo": "Almanac January 2027 astrology layer, the complete film, part 2 of 6: our reading of Western astrology",
+ "clave": "2026-12-26|almanac-jan27-full-p02",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, part 2 of 6 of the NAOS almanac's January 2027 astrology layer (16:9 film letterboxed over a blurred copy of its own frame), Cella the grey tabby with small white captions; this part opens on \"It's read as a beginning,\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "video": "historia.mp4",
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Duration",
+   "estado": "OK",
+   "nota": "50.80 s (film seconds 45.779 to 96.575 of 310.677), 1080x1920, 24 fps, H.264 + AAC; Instagram Story video 3 to 60 s, 9:16; part 2 of 6, back to back, cuts at silences (silencedetect -35 dB, 0.3 s, cut at the middle of the silence); the complete film, not slices (N, 16 Dec: \"stories should be the compelte videos when they are videos on all accounts\")"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the whole of signs/detail/P27-M01-layer.v4-rooms.mp4 (sha256 1c3645b46f69fd22379788393c1f659bbf83d7278f599fbc62dbcd3efdf120c8), 16:9 at 1080 wide over a blurred, darkened copy of the same frame (same look as shorts/clips-10s/cut_clips.py), picture at y 560 to 1168 so the top 250 px carry no text, audio fades 0.15 s in and out; no new voice or picture, no headline band; replaces the 56 ten-second slices almanac-jan27-NN-*-story (they stay untouched until N swaps)"
+  },
+  {
+   "que": "Credits and facts",
+   "estado": "OK",
+   "nota": "the January layer's own checks (signs/detail, P27-M01 v4, long/parts/P27-M01.checks.md); the Story adds no claim"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: ElevenLabs voices; Higgsfield stills animated in code; D-636 label On"
+  }
+ ],
+ "sale_utc": "2026-12-26T16:02:00Z",
+ "pie": "",
+ "archivo": "historia.mp4",
+ "fuente": {
+  "archivo": "content-production-enterprise/channels/naos/pieces/almanac-2027/signs/detail/P27-M01-layer.v4-rooms.mp4",
+  "sha256_fuente": "1c3645b46f69fd22379788393c1f659bbf83d7278f599fbc62dbcd3efdf120c8",
+  "t0": 45.779,
+  "t1": 96.575,
+  "parte": 2,
+  "de": 6
+ },
+ "espera": "N's yes; film never approved as a whole (only 'Stories y Shorts' of 10-dic for the slices); not armed, no cron"
+}
