@@ -106,6 +106,8 @@ def dm_tests():
     ok &= prueba("DM: every reply points to the bio, no link or mention", all("bio" in x and "http" not in x and "@" not in x for _, x, _ in api.enviados))
     api, r = dm([conv("c1", "u1", "hola reina")], modo="simulacro")
     ok &= prueba("DM: simulacro sends nothing but plans it", not api.enviados and len(r["para_responder"]) == 1)
+    api, r = dm([conv("c1", "999", "hola reina"), conv("c2", YO_ID, "hola reina")])
+    ok &= prueba("DM: never answers a message that comes from her own ids (Page or Instagram account)", not api.enviados)
     api, r = dm([conv("c1", "u1", "hola", minutos=2), conv("c2", "u2", "hola", minutos=25 * 60), conv("c3", "u3", "linda", sara_antes=30),
                  {"id": "c4", "messages": {"data": [{"id": "x", "message": "gracias", "from": {"id": YO_ID, "username": YO}, "created_time": t(60)}]}},
                  conv("c5", "u5", "")])

@@ -216,9 +216,10 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             continue
         last = msgs[0]
         de = last.get("from") or {}
-        suya = lambda m: (m.get("from") or {}).get("id") == yo_id or (m.get("from") or {}).get("username") == yo  # noqa: E731
+        propios = {yo_id, getattr(api, "page_id", "")} - {""}   # her Instagram id and her Page id are both "her"
+        suya = lambda m: (m.get("from") or {}).get("id") in propios or (m.get("from") or {}).get("username") == yo  # noqa: E731
         tl, texto = ts(last.get("created_time")), (last.get("message") or "").strip()
-        if suya(last) or not texto or tl is None or not de.get("id"):
+        if suya(last) or not texto or tl is None or not de.get("id") or de.get("id") in propios:
             res["omitidos"] += 1
             continue
         if ahora - tl < MIN_EDAD_DM or ahora - tl > VENTANA_DM:
