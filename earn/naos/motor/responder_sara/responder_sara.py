@@ -651,7 +651,7 @@ def resumen_fb(res):
     """Ids and counts only: never a person's name or what they wrote."""
     l = [f"responder-sara · Facebook comentarios · modo {res['modo']} · {res['posts']} posts con comentarios, {res['comentarios']} comentarios leídos",
          f"  la Página ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_FB_DIA})",
-         f"  para responder ahora: {len(res['para_responder'])}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, "
+         f"  para responder ahora: {len(res['para_responder'])}, enviados: {res['enviados']}, dudosos (con respuesta comodín si TODOS): {res['dudosos']}, "
          f"omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
     if texto_likes(res):
         l.append(f"  modo_like {res['modo_like']}: {texto_likes(res)}")
@@ -773,7 +773,7 @@ def resumen(res):
     n = len(res["para_responder"])
     lineas = [f"responder-sara · modo {res['modo']} · {res['posts']} posts con comentarios, {res['comentarios']} comentarios leídos",
               f"  ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_DIA})",
-              f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+              f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (con respuesta comodín si TODOS): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
     if texto_likes(res):
         lineas.append(f"  modo_like {res['modo_like']}: {texto_likes(res)}")
     if res.get("sin_tiempo"):
