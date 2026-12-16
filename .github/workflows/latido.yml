@@ -49,6 +49,9 @@ jobs:
       - name: Dispatch the daily A/B rotation (ab.yml), once per Pacific day, only for a channel whose plan is active
         continue-on-error: true
         run: python3 earn/naos/motor/ab/ab.py latido --de-verdad
+      - name: Dispatch Sara's responder every beat (its own cron stopped firing with the scheduler)
+        continue-on-error: true
+        run: gh workflow run responder-sara.yml --ref main -R "$GITHUB_REPOSITORY"
       - name: Sleep until the next :07 or :37 UTC
         run: |
           ahora=$(date -u +%s); m=$(( (ahora / 60) % 30 )); falta=$(( ((7 - m + 30) % 30) * 60 - ahora % 60 ))
