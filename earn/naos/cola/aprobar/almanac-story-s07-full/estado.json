@@ -2,7 +2,7 @@
  "slug": "almanac-story-s07-full",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-28T13:20:00Z",
  "datos_utc": "",
  "hash_contenido": "efb122ebf625ecb0f3a833e10120a368a22c20d055a2d03a8cb8fbf04567ef14",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T16:05:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "stories should be the compelte videos when they are videos on all accounts",
+  "decidido_utc": "2026-12-16T16:05:00Z",
+  "version": 1,
+  "hash_contenido": "efb122ebf625ecb0f3a833e10120a368a22c20d055a2d03a8cb8fbf04567ef14",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T16:05:00Z: stories should be the compelte videos when they are videos on all accounts",
+  "registrado_utc": "2026-12-16T16:02:33Z"
+ }
 }
