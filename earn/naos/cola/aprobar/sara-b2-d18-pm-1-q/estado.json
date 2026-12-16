@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b2-d18-pm-1-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-19T00:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "67b9c09d05c83b1fb561c0817b7093f4627fe2015b783362922acbfbfb432722",
+ "hashes": {
+  "imagen": "f53059ef28150e26df16641fb67f3963bee096957ef30508d40eb6ca707f0a74"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "67b9c09d05c83b1fb561c0817b7093f4627fe2015b783362922acbfbfb432722",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T02:02:52Z"
+ }
+}
