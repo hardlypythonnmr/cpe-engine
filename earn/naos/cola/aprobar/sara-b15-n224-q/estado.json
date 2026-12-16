@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b15-n224-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-22T14:45:00Z",
+ "datos_utc": "",
+ "hash_contenido": "d33283eb975461f480c597d15be13aeca806157fb9c381124f84a9dad64182ad",
+ "hashes": {
+  "historia": "7233682c839a93b22dfebed9c816d6628b1ea007fc3bae5bee16365624c27b12"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "d33283eb975461f480c597d15be13aeca806157fb9c381124f84a9dad64182ad",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:55:37Z"
+ }
+}
