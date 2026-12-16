@@ -1,0 +1,44 @@
+# One-off (16 Dec 2026): retire the 00:55Z mesa approval of atc-cierre-dia1-yt (YouTube needs 15 min ahead) so it can be
+# approved again for 01:40Z. N, 16 Dec: "Move it to 01:40Z (Recommended)". Nothing posts here; disables itself.
+name: retirar mesa una vez atc-cierre-dia1-yt
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/retirar-mesa-una-vez-atc-cierre-dia1-yt.yml"]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: write
+  issues: write
+jobs:
+  retirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Retire the v1 approvals (aprobar.py retirar)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 earn/naos/motor/aprobar/aprobar.py retirar atc-cierre-dia1-yt --cita "Move it to 01:40Z (Recommended)" || echo "retirar exit $? (issue comments have no issue; checking estado next)"
+          for s in atc-cierre-dia1-yt; do
+            python3 -c "import json,sys;d=json.load(open('earn/naos/cola/aprobar/$s/estado.json'));print('$s',d['estado'],d.get('retirado_utc'));sys.exit(0 if d['estado']=='vetada' and d.get('retirado_utc') else 1)"
+          done
+      - name: Save to main
+        run: |
+          git config --global user.name "cpe-publicar"
+          git config --global user.email "cpe-publicar@users.noreply.github.com"
+          git add earn/naos/cola/aprobar/atc-cierre-dia1-yt/estado.json earn/naos/medicion/decisiones-sistema.csv
+          git add -u earn/naos/medicion/ || true
+          git status --short | head -20
+          git diff --cached --quiet && { echo "nothing to save"; exit 1; }
+          git commit -q -m "retirar: Day 1 close Short v1 (N: Move it to 01:40Z)"
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          exit 1
+      - name: Disable this one-off workflow
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable retirar-mesa-una-vez-atc-cierre-dia1-yt.yml -R "$GITHUB_REPOSITORY"
