@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b14-f3-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-18T23:45:00Z",
+ "datos_utc": "",
+ "hash_contenido": "e6e674ea37798a7d950b752f0fd956e78ec33b64b29e63ba782d8e5362bb8907",
+ "hashes": {
+  "historia": "403c71cd0c1dcb4e6d1c3c74698432e501365067176d8dfe58dfc40db4acac13"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "e6e674ea37798a7d950b752f0fd956e78ec33b64b29e63ba782d8e5362bb8907",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T02:44:17Z"
+ }
+}
