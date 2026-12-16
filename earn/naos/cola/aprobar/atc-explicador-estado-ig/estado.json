@@ -2,7 +2,7 @@
  "slug": "atc-explicador-estado-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-23T17:15:00Z",
  "datos_utc": "2026-12-16T00:00:00Z",
  "hash_contenido": "33d7b002939b8fa97371022c8495b117aa054d06caab56ad249d5164d98059dd",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T15:35:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "yes approved",
+  "decidido_utc": "2026-12-16T15:35:00Z",
+  "version": 1,
+  "hash_contenido": "33d7b002939b8fa97371022c8495b117aa054d06caab56ad249d5164d98059dd",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T15:35:00Z: yes approved",
+  "registrado_utc": "2026-12-16T15:32:39Z"
+ }
 }

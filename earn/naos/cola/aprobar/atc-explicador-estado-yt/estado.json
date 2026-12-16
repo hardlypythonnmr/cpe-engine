@@ -2,7 +2,7 @@
  "slug": "atc-explicador-estado-yt",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-23T17:15:00Z",
  "datos_utc": "2026-12-16T00:00:00Z",
  "hash_contenido": "4be0368cb733486f5576c7f01bcb410a86cc09840b894c174858ea7971e7da2b",
@@ -17,5 +17,16 @@
  "sin_cifras": false,
  "datos_max_h": 0,
  "preparado": "sin-issue",
- "ab": "d29c437037e8178e"
+ "ab": "d29c437037e8178e",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T15:35:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "yes approved",
+  "decidido_utc": "2026-12-16T15:35:00Z",
+  "version": 1,
+  "hash_contenido": "4be0368cb733486f5576c7f01bcb410a86cc09840b894c174858ea7971e7da2b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T15:35:00Z: yes approved",
+  "registrado_utc": "2026-12-16T15:32:37Z"
+ }
 }

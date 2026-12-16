@@ -2,7 +2,7 @@
  "slug": "atc-explicador-freno-yt",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-21T17:50:00Z",
  "datos_utc": "2026-12-16T00:00:00Z",
  "hash_contenido": "8cbbac298ffa3e2371bcf1113f7216b3b5e294d7d13f6a0fbb85ab7cbdd13765",
@@ -17,5 +17,16 @@
  "sin_cifras": false,
  "datos_max_h": 0,
  "preparado": "sin-issue",
- "ab": "04bc30fb979bba89"
+ "ab": "04bc30fb979bba89",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T15:35:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "yes approved",
+  "decidido_utc": "2026-12-16T15:35:00Z",
+  "version": 1,
+  "hash_contenido": "8cbbac298ffa3e2371bcf1113f7216b3b5e294d7d13f6a0fbb85ab7cbdd13765",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T15:35:00Z: yes approved",
+  "registrado_utc": "2026-12-16T15:32:28Z"
+ }
 }

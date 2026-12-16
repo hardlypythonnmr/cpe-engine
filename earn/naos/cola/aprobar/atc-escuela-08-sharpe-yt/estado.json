@@ -2,7 +2,7 @@
  "slug": "atc-escuela-08-sharpe-yt",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-22T18:35:00Z",
  "datos_utc": "2026-12-16T00:00:00Z",
  "hash_contenido": "43ce158743f2f2e890ebe38c1c2685f237e69590c1e7a067c961fb46f9193752",
@@ -17,5 +17,16 @@
  "sin_cifras": false,
  "datos_max_h": 0,
  "preparado": "sin-issue",
- "ab": "dab265a8c356bfaf"
+ "ab": "dab265a8c356bfaf",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T15:35:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "yes approved",
+  "decidido_utc": "2026-12-16T15:35:00Z",
+  "version": 1,
+  "hash_contenido": "43ce158743f2f2e890ebe38c1c2685f237e69590c1e7a067c961fb46f9193752",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T15:35:00Z: yes approved",
+  "registrado_utc": "2026-12-16T15:32:32Z"
+ }
 }

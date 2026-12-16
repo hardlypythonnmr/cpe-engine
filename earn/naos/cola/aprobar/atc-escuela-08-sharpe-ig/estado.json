@@ -2,7 +2,7 @@
  "slug": "atc-escuela-08-sharpe-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-22T18:35:00Z",
  "datos_utc": "2026-12-16T00:00:00Z",
  "hash_contenido": "344fab3505f49a566f38077a2558d822ef63a709f882bef3de83741755c56f41",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T15:35:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "yes approved",
+  "decidido_utc": "2026-12-16T15:35:00Z",
+  "version": 1,
+  "hash_contenido": "344fab3505f49a566f38077a2558d822ef63a709f882bef3de83741755c56f41",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T15:35:00Z: yes approved",
+  "registrado_utc": "2026-12-16T15:32:35Z"
+ }
 }

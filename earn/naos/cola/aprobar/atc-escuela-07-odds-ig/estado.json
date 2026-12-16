@@ -2,7 +2,7 @@
  "slug": "atc-escuela-07-odds-ig",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-20T19:40:00Z",
  "datos_utc": "2026-12-16T00:00:00Z",
  "hash_contenido": "0b7d786c3254cb012614b658bbda997b6cbc868fe424bc3d38abdcf852940023",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": false,
  "datos_max_h": 0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T15:35:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "i sign off and approve eevrything tilll monday",
+  "decidido_utc": "2026-12-16T15:35:00Z",
+  "version": 1,
+  "hash_contenido": "0b7d786c3254cb012614b658bbda997b6cbc868fe424bc3d38abdcf852940023",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T15:35:00Z: i sign off and approve eevrything tilll monday",
+  "registrado_utc": "2026-12-16T15:32:26Z"
+ }
 }
