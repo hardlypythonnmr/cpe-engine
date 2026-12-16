@@ -1238,3 +1238,4 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-15T23:47:01Z,naos,under-one-moon-ig,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 49673161100 (2026-12-15T23:22:57Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/49673161100
 2026-12-15T23:47:01Z,naos,under-one-moon-ig,instagram,programar,now,ok,
 2026-12-16T00:11:09Z,naos,first-five-minutes,instagram,publicar,2026-12-15T23:45:00Z,ok,https://www.instagram.com/reel/Dg_SNdHCHrk/
+2026-12-16T00:24:13Z,naos,phone-down-first-them,instagram,publicar,now,fallo,publish the reel (ig.py through accion_reel publicar) (exit 1)
