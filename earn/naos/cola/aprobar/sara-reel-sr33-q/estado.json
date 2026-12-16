@@ -1,0 +1,31 @@
+{
+ "slug": "sara-reel-sr33-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T22:15:00Z",
+ "datos_utc": "",
+ "hash_contenido": "8c564c5ae46471d62e92de84987043afd5a05a36f4c7c71aa235273fd2f0f29b",
+ "hashes": {
+  "reel": "017314f6f4195a6338904d68e6acaa7ff7feb3f625ab277df0b10a1b836d9879"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "8c564c5ae46471d62e92de84987043afd5a05a36f4c7c71aa235273fd2f0f29b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:58:13Z"
+ }
+}
