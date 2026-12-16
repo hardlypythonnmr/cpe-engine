@@ -1,0 +1,20 @@
+{
+ "slug": "ha-story-daily-close-1",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-16T23:00:00Z",
+ "datos_utc": "2026-12-16T00:20:00Z",
+ "hash_contenido": "581a86cfa58f9fb4037ba398ecf5a90495afb295ad5ac1e716ded76ddd3d6b3d",
+ "hashes": {
+  "historia": "9fd4fe13f1b98474f618bb9e1d7db345276a8c0aa99d7db00476373ecd068728"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue"
+}

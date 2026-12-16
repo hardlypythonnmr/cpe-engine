@@ -1,0 +1,54 @@
+{
+ "slug": "ha-story-season1-10",
+ "titulo": "Hallucinated Alpha Story: Allocator: once a day",
+ "clave": "2026-12-20|ha-story-season1-10",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "origen": "ha-story run, 16-dec-2026, N: \"go for the stories start with them and create highlights\"",
+ "highlight": "Season 1",
+ "alt": "Allocator: its agent wakes once a day, at 7:20 PM Eastern. It moves risk or cuts it, never adds any.",
+ "datos_utc": "2026-12-15T09:59:51Z",
+ "sin_cifras": false,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-20T20:00:00Z",
+ "revisiones": [
+  {
+   "que": "Story file",
+   "estado": "OK",
+   "nota": "fallas_historia (mirror of registro.py): none; historia.mp4"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer \"Demo account, simulated dollars. Not financial advice. DYOR.\" on every frame (frame scan, 1 per second for video; revisar_cuadro for code frames); safe zone, contrast, 44 px type"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "no \"AI trading\", \"trading bot\", \"real money\", \"skill test\", \"not proven\", \"holdout\"; no counts of tries; no link or sticker"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "posted Reel atc-asignador-ig (Allocator, v3.3, approved), cut"
+  },
+  {
+   "que": "Voice",
+   "estado": "OK",
+   "nota": "the show's own voice from the approved piece; frame carries \"VOICE MADE WITH AI\" (HA Stories format, FORMATO.md)"
+  }
+ ],
+ "cifras_fijas": true,
+ "numeros": [
+  {
+   "que": "Allocator wake time (ET)",
+   "valor": "7:20",
+   "fuente": "posted Reel atc-asignador-ig (Allocator, v3.3, approved), cut"
+  }
+ ]
+}

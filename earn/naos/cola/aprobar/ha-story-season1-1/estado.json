@@ -1,0 +1,20 @@
+{
+ "slug": "ha-story-season1-1",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-17T01:00:00Z",
+ "datos_utc": "2026-12-15T00:24:04Z",
+ "hash_contenido": "de3291e14f55f6db7262ee917a637c05bfa82140efd085f1f40ffacea02453d0",
+ "hashes": {
+  "historia": "3f1761046c78afac09157b405aeb37116539fa498a663fd214f24524c74f4a1f"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue"
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "ha-story-school-6",
+ "titulo": "Hallucinated Alpha Story: Quote card: the reshuffle",
+ "clave": "2026-12-21|ha-story-school-6",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "origen": "ha-story run, 16-dec-2026, N: \"go for the stories start with them and create highlights\"",
+ "highlight": "School",
+ "alt": "Quote card: Only a gap that survives the reshuffle names a desk.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.jpg",
+ "seccion": "atc",
+ "sale_utc": "2026-12-21T22:30:00Z",
+ "revisiones": [
+  {
+   "que": "Story file",
+   "estado": "OK",
+   "nota": "fallas_historia (mirror of registro.py): none; historia.jpg"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer \"Demo account, simulated dollars. Not financial advice. DYOR.\" on every frame (frame scan, 1 per second for video; revisar_cuadro for code frames); safe zone, contrast, 44 px type"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "no \"AI trading\", \"trading bot\", \"real money\", \"skill test\", \"not proven\", \"holdout\"; no counts of tries; no link or sticker"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "made in code (cpe n-system historias.py look: Cuadro, Cinzel, Departure Mono, Arcade A), no AI generation"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "slug": "ha-story-school-2",
+ "titulo": "Hallucinated Alpha Story: School: why the score matches the swing first",
+ "clave": "2026-12-18|ha-story-school-2",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "origen": "ha-story run, 16-dec-2026, N: \"go for the stories start with them and create highlights\"",
+ "highlight": "School",
+ "alt": "School lesson 1: sound engineers match the volume before they judge. The score does the same.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-18T01:00:00Z",
+ "revisiones": [
+  {
+   "que": "Story file",
+   "estado": "OK",
+   "nota": "fallas_historia (mirror of registro.py): none; historia.mp4"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer \"Demo account, simulated dollars. Not financial advice. DYOR.\" on every frame (frame scan, 1 per second for video; revisar_cuadro for code frames); safe zone, contrast, 44 px type"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "no \"AI trading\", \"trading bot\", \"real money\", \"skill test\", \"not proven\", \"holdout\"; no counts of tries; no link or sticker"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "posted Reel atc-escuela-01-ig (School, lesson 1, approved), cut"
+  },
+  {
+   "que": "Voice",
+   "estado": "OK",
+   "nota": "the show's own voice from the approved piece; frame carries \"VOICE MADE WITH AI\" (HA Stories format, FORMATO.md)"
+  }
+ ]
+}

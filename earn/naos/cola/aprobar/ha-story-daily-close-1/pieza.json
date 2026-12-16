@@ -1,0 +1,74 @@
+{
+ "slug": "ha-story-daily-close-1",
+ "titulo": "Hallucinated Alpha Story: Day 1 close: Pilot 1,003.16, Allocator 1,001.43",
+ "clave": "2026-12-16|ha-story-daily-close-1",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "origen": "ha-story run, 16-dec-2026, N: \"go for the stories start with them and create highlights\"",
+ "highlight": "Daily close",
+ "alt": "Day 1 close from the record: Pilot $1,003.16, Allocator $1,001.43. Pilot led by $1.73.",
+ "datos_utc": "2026-12-16T00:20:00Z",
+ "sin_cifras": false,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-16T23:00:00Z",
+ "revisiones": [
+  {
+   "que": "Story file",
+   "estado": "OK",
+   "nota": "fallas_historia (mirror of registro.py): none; historia.mp4"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer \"Demo account, simulated dollars. Not financial advice. DYOR.\" on every frame (frame scan, 1 per second for video; revisar_cuadro for code frames); safe zone, contrast, 44 px type"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "no \"AI trading\", \"trading bot\", \"real money\", \"skill test\", \"not proven\", \"holdout\"; no counts of tries; no link or sticker"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut"
+  },
+  {
+   "que": "Voice",
+   "estado": "OK",
+   "nota": "the show's own voice from the approved piece; frame carries \"VOICE MADE WITH AI\" (HA Stories format, FORMATO.md)"
+  }
+ ],
+ "cifras_fijas": true,
+ "numeros": [
+  {
+   "que": "Pilot orders sent, Day 1",
+   "valor": "6",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  },
+  {
+   "que": "Allocator orders sent, Day 1",
+   "valor": "6",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  },
+  {
+   "que": "Pilot balance at the Day 1 close",
+   "valor": "$1,003.16",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  },
+  {
+   "que": "Allocator balance at the Day 1 close",
+   "valor": "$1,001.43",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  },
+  {
+   "que": "Pilot lead at the close",
+   "valor": "$1.73",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  }
+ ]
+}

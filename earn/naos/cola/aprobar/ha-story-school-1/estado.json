@@ -1,0 +1,20 @@
+{
+ "slug": "ha-story-school-1",
+ "issue": null,
+ "version": 1,
+ "estado": "por-aprobar",
+ "sale_utc": "2026-12-18T00:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "f855ecdeb4620edbb9d2e74e2499a084a2409aaa87caf5e123b2b98b50ae6da3",
+ "hashes": {
+  "historia": "046bed2bb7c6988d462b45bb1f5c33cb15d13822fa12020ec3bdadc6fc151ecd"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue"
+}

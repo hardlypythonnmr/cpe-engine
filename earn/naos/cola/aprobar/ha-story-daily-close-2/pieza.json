@@ -1,0 +1,64 @@
+{
+ "slug": "ha-story-daily-close-2",
+ "titulo": "Hallucinated Alpha Story: Day 1: too early to call",
+ "clave": "2026-12-17|ha-story-daily-close-2",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "origen": "ha-story run, 16-dec-2026, N: \"go for the stories start with them and create highlights\"",
+ "highlight": "Daily close",
+ "alt": "Day 1: each desk against its no-agent ghost, and the score says too early, it needs 48 hours.",
+ "datos_utc": "2026-12-16T00:20:00Z",
+ "sin_cifras": false,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-17T00:00:00Z",
+ "revisiones": [
+  {
+   "que": "Story file",
+   "estado": "OK",
+   "nota": "fallas_historia (mirror of registro.py): none; historia.mp4"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer \"Demo account, simulated dollars. Not financial advice. DYOR.\" on every frame (frame scan, 1 per second for video; revisar_cuadro for code frames); safe zone, contrast, 44 px type"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "no \"AI trading\", \"trading bot\", \"real money\", \"skill test\", \"not proven\", \"holdout\"; no counts of tries; no link or sticker"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut"
+  },
+  {
+   "que": "Voice",
+   "estado": "OK",
+   "nota": "the show's own voice from the approved piece; frame carries \"VOICE MADE WITH AI\" (HA Stories format, FORMATO.md)"
+  }
+ ],
+ "cifras_fijas": true,
+ "numeros": [
+  {
+   "que": "Pilot vs its twin, Day 1",
+   "valor": "-$0.74",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  },
+  {
+   "que": "Allocator vs its twin, Day 1",
+   "valor": "-$0.31",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  },
+  {
+   "que": "Hours of data the score needs",
+   "valor": "48",
+   "fuente": "posted Reel atc-cierre-dia1-ig (Day 1 close, approved), cut; Day 1 record as of 7:20 PM ET, 15 Dec"
+  }
+ ]
+}

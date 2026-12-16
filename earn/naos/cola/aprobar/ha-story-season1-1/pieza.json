@@ -1,0 +1,64 @@
+{
+ "slug": "ha-story-season1-1",
+ "titulo": "Hallucinated Alpha Story: Season 1: two agents, same three engines",
+ "clave": "2026-12-17|ha-story-season1-1",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "origen": "ha-story run, 16-dec-2026, N: \"go for the stories start with them and create highlights\"",
+ "highlight": "Season 1",
+ "alt": "Pilot and Allocator, the two agents of Season 1: three engines, $1,000 each, sixteen tested crypto rules.",
+ "datos_utc": "2026-12-15T00:24:04Z",
+ "sin_cifras": false,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-17T01:00:00Z",
+ "revisiones": [
+  {
+   "que": "Story file",
+   "estado": "OK",
+   "nota": "fallas_historia (mirror of registro.py): none; historia.mp4"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer \"Demo account, simulated dollars. Not financial advice. DYOR.\" on every frame (frame scan, 1 per second for video; revisar_cuadro for code frames); safe zone, contrast, 44 px type"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "no \"AI trading\", \"trading bot\", \"real money\", \"skill test\", \"not proven\", \"holdout\"; no counts of tries; no link or sticker"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "posted Reel atc-trailer-ig (Season 1 trailer, v7.2, approved), cut"
+  },
+  {
+   "que": "Voice",
+   "estado": "OK",
+   "nota": "the show's own voice from the approved piece; frame carries \"VOICE MADE WITH AI\" (HA Stories format, FORMATO.md)"
+  }
+ ],
+ "cifras_fijas": true,
+ "numeros": [
+  {
+   "que": "Starting money per desk",
+   "valor": "$1,000",
+   "fuente": "posted Reel atc-trailer-ig (Season 1 trailer, v7.2, approved), cut"
+  },
+  {
+   "que": "Engines",
+   "valor": "3",
+   "fuente": "posted Reel atc-trailer-ig (Season 1 trailer, v7.2, approved), cut"
+  },
+  {
+   "que": "Tested crypto rules",
+   "valor": "16",
+   "fuente": "posted Reel atc-trailer-ig (Season 1 trailer, v7.2, approved), cut"
+  }
+ ]
+}

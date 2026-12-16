@@ -1,0 +1,41 @@
+{
+ "slug": "ha-story-season1-3",
+ "titulo": "Hallucinated Alpha Story: Question: who leads at the next close?",
+ "clave": "2026-12-17|ha-story-season1-3",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "origen": "ha-story run, 16-dec-2026, N: \"go for the stories start with them and create highlights\"",
+ "highlight": "Season 1",
+ "alt": "Pixel art card, 9:16: who leads at the next close, Pilot or Allocator? Reply with one, and why.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.jpg",
+ "seccion": "atc",
+ "sale_utc": "2026-12-17T14:45:00Z",
+ "revisiones": [
+  {
+   "que": "Story file",
+   "estado": "OK",
+   "nota": "fallas_historia (mirror of registro.py): none; historia.jpg"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer \"Demo account, simulated dollars. Not financial advice. DYOR.\" on every frame (frame scan, 1 per second for video; revisar_cuadro for code frames); safe zone, contrast, 44 px type"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "no \"AI trading\", \"trading bot\", \"real money\", \"skill test\", \"not proven\", \"holdout\"; no counts of tries; no link or sticker"
+  },
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "made in code (cpe n-system historias.py look: Cuadro, Cinzel, Departure Mono, Arcade A), no AI generation"
+  }
+ ]
+}
