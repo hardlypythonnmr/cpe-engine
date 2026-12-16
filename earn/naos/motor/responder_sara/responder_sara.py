@@ -254,6 +254,11 @@ def main():
     yo = api.get("me", {"fields": "id,username"}).get("username", "")
     if not yo:
         sys.exit("no pude saber el usuario de la cuenta. No salió nada.")
+    try:   # names only, never the token: tells N what the token may do (comments now, messages later)
+        d = api.ig.llamar_crudo("GET", "me/permissions", crudo=True)
+        print("permisos del token: " + (", ".join(sorted(f.get("permission", "?") for f in (d.get("data") or []) if f.get("status") == "granted")) or "ninguno"))
+    except Exception as e:  # noqa: BLE001
+        print(f"permisos del token: no se pudieron leer ({type(e).__name__})")
     res = ronda(api, modo, dt.datetime.now(dt.timezone.utc), yo)
     texto = resumen(res)
     print(texto)
