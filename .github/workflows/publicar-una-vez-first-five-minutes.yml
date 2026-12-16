@@ -15,7 +15,7 @@ jobs:
       - name: Only in 2026
         id: hoy
         run: |
-          if [ "$(date -u +%Y-%m-%d)" = "2026-12-15" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "si=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$(date -u +%Y-%m-%d)" = "2026-12-15" ] || [ "$(date -u +%Y-%m-%d)" = "2026-12-16" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "si=false" >> "$GITHUB_OUTPUT"; fi
       - name: Dispatch publicar.yml
         if: steps.hoy.outputs.si == 'true'
         env:
