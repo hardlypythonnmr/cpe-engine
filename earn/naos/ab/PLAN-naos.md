@@ -1,6 +1,6 @@
-# A/B rotation plan, naos (inactive until N's word)
+# A/B rotation plan, naos (ACTIVE: N, 16-dic-2026, answering "Turn it on?": "Turn it on (Recommended)". latido.yml dispatches ab.yml rotar once per Pacific day (00:00 to 01:59 PT); first swaps 2026-12-18 at about 00:07 PT (08:07 UTC). Stop: create earn/naos/ab/PARAR, or set activo false.)
 
-Rule `earn/naos/motor/ab/regla.json` v1 (hash 01fe881199f3d331), plan hash 9631dda4e1b4c844, made 2026-12-16T00:23:45Z.
+Rule `earn/naos/motor/ab/regla.json` v1 (hash 01fe881199f3d331), plan hash 9631dda4e1b4c844, made 2026-12-16T00:39:22Z.
 Start 2026-12-16 (Pacific day). Every 2 Pacific days the arm changes in the order abc, bca, cab, at most 6 cycles (36 days); half the videos start one day later so swaps split across days. Swaps run at about 00:07 PT (08:07 UTC).
 Videos in rotation: 38. Left out: 460 (reasons below). Quota: at most 2000 units a Pacific day for this channel, 101 per swap.
 
@@ -425,7 +425,7 @@ Thumbnails of each video: `a`, `b`, `c` in the set folder (column set of the JSO
 | qBXrgFSB3FE | naos-style-the-gap-yt | sin set |
 | qPqF7ngAd18 | cella-contesta-nobody-answers | sin set |
 | qZk9nH-VvcE | wobbly-chair-year | programado: entra cuando sea público |
-| qeZBj7b3lpU | - | private: no está a la vista |
+| qeZBj7b3lpU | under-one-moon-yt | private: no está a la vista |
 | qkinT44Jq5c | like-a-peasant | sin set |
 | rEqLLyQecMw | look-up-once | sin set |
 | rcHsOHlM3oo | the-pie-has-a-seat | sin set |

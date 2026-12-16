@@ -798,7 +798,7 @@ def calendario(e, rg):
 
 
 def plan_md(p, rg):
-    L = [f"# A/B rotation plan, {p['canal']} (inactive until N's word)", "",
+    L = [f"# A/B rotation plan, {p['canal']} ({'ACTIVE: ' + p.get('nota', '') if p.get('activo') else 'inactive until N' + chr(39) + 's word'})", "",
          f"Rule `earn/naos/motor/ab/regla.json` v{rg['version']} (hash {p['regla']}), plan hash {p['hash']}, made {p['hecho_utc']}.",
          f"Start {p['inicio']} (Pacific day). Every 2 Pacific days the arm changes in the order abc, bca, cab, at most 6 cycles "
          "(36 days); half the videos start one day later so swaps split across days. Swaps run at about 00:07 PT (08:07 UTC).",

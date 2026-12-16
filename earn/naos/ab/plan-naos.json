@@ -1,10 +1,10 @@
 {
  "canal": "naos",
  "regla": "01fe881199f3d331",
- "hecho_utc": "2026-12-16T00:23:45Z",
+ "hecho_utc": "2026-12-16T00:39:22Z",
  "inicio": "2026-12-16",
- "activo": false,
- "nota": "Inactive until N's word on this list. ab.py rotar --de-verdad refuses while activo is false.",
+ "activo": true,
+ "nota": "N, 16-dic-2026, answering \"Turn it on?\": \"Turn it on (Recommended)\". latido.yml dispatches ab.yml rotar once per Pacific day (00:00 to 01:59 PT); first swaps 2026-12-18 at about 00:07 PT (08:07 UTC). Stop: create earn/naos/ab/PARAR, or set activo false.",
  "videos": [
   {
    "video": "3HEtsIMcjRM",
@@ -6358,7 +6358,7 @@
   },
   {
    "video": "qeZBj7b3lpU",
-   "slug": null,
+   "slug": "under-one-moon-yt",
    "titulo": "30 Moon Affirmations for Women | I Am Powerful, I Am at Peace | Repeat After Us",
    "motivo": "private: no está a la vista"
   },
