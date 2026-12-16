@@ -8,7 +8,7 @@ pieza de esa marca que ya tiene el 👍 de N y ya salió en Instagram (imagen o 
   python3 fb_pagina.py etiquetar <slug> --marca sara [--de-verdad]     vuelve a poner la etiqueta de IA a un post ya anotado (si falló al publicar)
 
 Marcas (tabla PAGINAS; el id de la Página de Sara sale de canales.json): dd (sin --marca, lo de siempre), naos (solo Reels, abajo) y
-sara (imagen y carrusel; Reels todavía no). Cada marca con su token, su variable de Página y su regla de slug; una pieza de una marca
+sara (imagen, carrusel y Reel, 16-dic-2026). Cada marca con su token, su variable de Página y su regla de slug; una pieza de una marca
 nunca sale en la Página de otra, y la Página de una marca nunca puede ser la de otra (se compara con los ids de las demás).
 Sara es una persona de IA (canales.json ia_obligatoria): su pieza.json debe decir "sintetico": true y, después de publicar, el post
 recibe la etiqueta de IA de Meta con POST /{post_id} is_ai_generated=true (Graph API v27.0, 4-nov-2026: el parámetro existe solo al
@@ -17,8 +17,10 @@ EDITAR un post de Página, no al crearlo; no está probado en vivo todavía).
 Por qué imagen y carrusel: la investigación de Opus 9 (empresa/evolucion/2026-11-09-limite/opus/9/paginas/INVESTIGACION.md, Socialinsider 2025)
 midió que en Páginas de 1 a 5 K seguidores un álbum o una imagen rinden mucho más por post que un Reel (85 y 60 vistas contra 10).
 
-Reels: publicar_reel(slug, marca, url_video, descripcion) (dd | naos; Página por marca; tope 30 por API cada 24 h). Todavía no lo llama ningún workflow
-(parche listo en empresa/evolucion/2026-11-13-paralelo/evolucion/facebook.md, "Camino A, listo en seco").
+Reels: publicar_reel(slug, marca, url_video, descripcion) (dd | naos | sara; Página por marca; tope 30 por API cada 24 h). Lo llama
+publicar.py (paso facebook, `fb_pagina.py reel`). sara: slug sara-*, pieza.json "sintetico": true, primero Instagram (url_reel), y la
+etiqueta de IA va en FINISH (is_ai_generated=true, guía de Reels de Meta); el mp4 va por su URL de Pages o, si Pages ya lo archivó,
+como archivo local (--archivo). Escrito según la documentación; la primera corrida real de un Reel de Sara es la prueba en vivo.
 
 Lo que se NIEGA (y no sale nada):
   - la pieza no tiene fila en publicados.csv con aprobado_por (el 👍 de N, no la del VP ni la del agente) y la huella vigente
@@ -60,7 +62,7 @@ GRAPH = "https://graph.facebook.com/" + (os.environ.get("DD_FB_GRAPH_VERSION") o
 FB_PUBLICADOS = os.environ.get("DD_FB_PUBLICADOS") or os.path.join(AQUI, "instagram", "fb-publicados.csv")  # DD_FB_PUBLICADOS: solo pruebas
 RUPLOAD = "https://rupload.facebook.com/video-upload/" + (os.environ.get("DD_FB_GRAPH_VERSION") or "v25.0")
 TOPE_API_24H = 30  # Meta: 30 posts por API cada 24 h por Página (guía de Reels)
-MARCAS = ("dd", "naos")  # las de los Reels (publicar_reel); imagen y carrusel: MARCAS_POST
+MARCAS = ("dd", "naos", "sara")  # las de los Reels (publicar_reel); imagen y carrusel: MARCAS_POST
 MARCAS_POST = ("dd", "sara")
 VERSION_IA = "v27.0"  # la etiqueta de IA de un post de Página (is_ai_generated) existe desde v27.0, solo al editar
 CANALES = os.path.join(AQUI, "canales.json")
@@ -395,11 +397,31 @@ class Pagina(dp.Meta):
         if r.get("success") is not True:
             raise ErrorFb("Facebook no confirmó la subida del Reel: " + json.dumps(r)[:200])
 
-    def reel_terminar(self, video_id, descripcion, estado="PUBLISHED"):
-        """Fase 3: POST /{page}/video_reels upload_phase=FINISH, video_id, video_state (DRAFT|SCHEDULED|PUBLISHED), description."""
-        r = self._llamar("POST", f"{self.pagina}/video_reels",
-                         {"upload_phase": "FINISH", "video_id": video_id, "video_state": estado, "description": descripcion},
-                         token=self.token_pagina())
+    def reel_subir_archivo(self, upload_url, ruta):
+        """Fase 2 con un archivo local (la guía, "Upload a local file"): POST al upload_url con Authorization: OAuth <token de Página>,
+        offset: 0, file_size: <bytes> y el mp4 como cuerpo binario. Para cuando el mp4 ya no está servido en Pages (accion_reel.py
+        archivar lo saca del sitio después de Instagram). Responde {success: true}."""
+        with open(ruta, "rb") as f:
+            datos = f.read()
+        tp = self.token_pagina()
+        try:
+            r = self.http("POST", upload_url, datos, {"Authorization": "OAuth " + tp, "offset": "0", "file_size": str(len(datos)),
+                                                      "Content-Type": "application/octet-stream"})[1]
+        except ErrorFb as e:
+            raise ErrorFb(dp.limpiar(str(e), self.token, self._pt)) from None
+        if r.get("success") is not True:
+            raise ErrorFb("Facebook no confirmó la subida del Reel: " + json.dumps(r)[:200])
+
+    def reel_terminar(self, video_id, descripcion, estado="PUBLISHED", ia=False):
+        """Fase 3: POST /{page}/video_reels upload_phase=FINISH, video_id, video_state (DRAFT|SCHEDULED|PUBLISHED), description.
+        ia: is_ai_generated=true en esta misma llamada (la guía de Reels, tabla de publicación: "is_ai_generated ... Set to true to
+        disclose that the reel was created or edited using AI. Defaults to false."), en VERSION_IA. Si Meta rechaza el parámetro,
+        el Reel no se publica (no sale nunca sin la etiqueta)."""
+        p = {"upload_phase": "FINISH", "video_id": video_id, "video_state": estado, "description": descripcion}
+        if ia:
+            p["is_ai_generated"] = "true"
+        r = self._llamar("POST", f"{self.pagina}/video_reels", p, token=self.token_pagina(),
+                         graph=("https://graph.facebook.com/" + VERSION_IA) if ia else None)
         if r.get("success") is not True:
             raise ErrorFb("Facebook no confirmó el final del Reel: " + json.dumps(r)[:200])
         return r.get("post_id") or video_id
@@ -557,20 +579,65 @@ def posts_ultimas_24h(fb=None, ahora_utc=None):
     return n
 
 
+def es_puntero(ruta):
+    try:
+        return registro.es_puntero_lfs(ruta)
+    except OSError:
+        return True
+
+
+def compuerta_reel_ia(slug, marca, de_verdad, cola=None, publicados=None, avisos=None):
+    """Una marca que exige la etiqueta de IA (sara): pieza.json de esa marca con "sintetico": true, y (de verdad) el Reel ya salió en
+    Instagram (fila reel vigente con url_reel en publicados.csv): primero Instagram, después la Página, como las imágenes."""
+    cola = cola or registro.COLA_APROBAR
+    ruta = os.path.join(cola, slug, "pieza.json")
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            pieza = json.load(f)
+    except (OSError, ValueError):
+        raise ErrorFb(f"NO SE PUBLICA: no se lee {ruta}") from None
+    if not es_de_marca(marca, slug, pieza):
+        raise ErrorFb(f"NO SE PUBLICA: {slug} no es de {PAGINAS[marca]['nombre']} (pieza.json marca {pieza.get('marca')!r})")
+    if pieza.get("sintetico") is not True:
+        raise ErrorFb(f'NO SE PUBLICA: {PAGINAS[marca]["nombre"]} es una persona de IA y pieza.json de {slug} no dice "sintetico": true '
+                      f'(dice {json.dumps(pieza.get("sintetico"))}): sin la etiqueta de IA no sale')
+    fila = registro.vigente(slug, "reel", registro.leer(publicados))
+    if not (fila and fila.get("url_reel")):
+        if de_verdad:
+            raise ErrorFb(f"NO SE PUBLICA: {slug} todavía no salió en Instagram (la fila reel no trae url_reel); primero Instagram, "
+                          "después la Página")
+        if avisos is not None:
+            avisos.append("aún no salió en Instagram (sin url_reel): de verdad se negaría hasta que salga")
+    return pieza
+
+
 def publicar_reel(slug, marca, url_video, descripcion, de_verdad=False, entorno=None, http=dp.http_real, fb=None, estado="PUBLISHED",
-                  ahora_utc=None, salida=print):
-    """Publica un Reel (mp4 ya público por https) en la Página de la marca. SECO por defecto: no toca la red ni pide token.
-    Se niega: marca desconocida; falta el id de la Página (naos); slug de DD en la de NAOS; url no https; slug ya en el libro;
-    descripción vacía; tope de 30 posts por API en 24 h; (de verdad) sin token o el mp4 no responde por su URL."""
+                  ahora_utc=None, salida=print, archivo=None, cola=None, publicados=None):
+    """Publica un Reel en la Página de la marca. SECO por defecto: no toca la red ni pide token.
+    El mp4 va por su URL https pública (file_url); si esa URL ya no responde (Pages lo archivó después de Instagram) y hay
+    `archivo` (el mp4 de la cola), se sube el archivo local (offset/file_size). sara: el Reel lleva is_ai_generated=true en FINISH.
+    Se niega: marca desconocida; falta el id de la Página (naos); slug de DD en la de NAOS o en la de Sara; slug de Sara que no
+    empieza con sara-; pieza de Sara sin "sintetico": true o (de verdad) sin Instagram todavía; url no https o en el sitio de otra
+    marca; slug ya en el libro; descripción vacía; tope de 30 posts por API en 24 h; (de verdad) sin token o sin video que subir.
+    Devuelve 0, o 1 si el Reel salió y se anotó pero la etiqueta de IA no se pudo confirmar (la corrida queda roja)."""
     if not SLUG.match(slug or ""):
         raise ErrorFb(f"slug raro: {slug!r}")
+    if marca not in MARCAS:
+        raise ErrorFb(f"NO SE PUBLICA: la Página de {marca!r} no toma Reels por aquí ({', '.join(MARCAS)})")
     pagina = pagina_de(marca, entorno)
-    if marca == "naos" and slug.startswith("dd-"):
-        raise ErrorFb(f"NO SE PUBLICA: {slug} es de DD y no sale en la Página de NAOS")
+    if marca in ("naos", "sara") and slug.startswith("dd-"):
+        raise ErrorFb(f"NO SE PUBLICA: {slug} es de DD y no sale en la Página de {PAGINAS[marca]['nombre']}")
     if marca == "dd" and not slug.startswith("dd-"):
         raise ErrorFb(f"NO SE PUBLICA: {slug} no es de DD y no sale en la Página de DD")
+    if marca == "sara" and not slug.startswith("sara-"):
+        raise ErrorFb(f"NO SE PUBLICA: {slug} no empieza con sara-; la Página de Sara Salazar toma solo sus Reels")
     if not (url_video or "").startswith("https://"):
         raise ErrorFb("NO SE PUBLICA: la URL del video no es https")
+    ia = PAGINAS[marca]["ia"]
+    avisos = []
+    if ia:
+        compuerta_reel_ia(slug, marca, de_verdad, cola, publicados, avisos)
+        raiz_propia(marca, base=url_video, de_verdad=de_verdad, entorno=entorno)  # el mp4 sale solo de su sitio
     if any(r["slug"] == slug for r in leer_fb(fb)):
         raise ErrorFb(f"NO SE PUBLICA: {slug} ya está en fb-publicados.csv; no se publica dos veces")
     texto = texto_facebook(descripcion)
@@ -581,21 +648,34 @@ def publicar_reel(slug, marca, url_video, descripcion, de_verdad=False, entorno=
         raise ErrorFb(f"NO SE PUBLICA: tope de {TOPE_API_24H} posts por API cada 24 h alcanzado ({n} en el libro)")
     salida(("DE VERDAD: " if de_verdad else "EN SECO: ") + f"Reel {slug} ({marca}) a la Página {pagina}; {n}/{TOPE_API_24H} posts en 24 h")
     salida(f"  1. POST /{pagina}/video_reels  upload_phase=START")
-    salida(f"  2. POST <upload_url de rupload.facebook.com>  Authorization: OAuth <token de Página>  file_url={url_video}")
-    salida(f"  3. POST /{pagina}/video_reels  upload_phase=FINISH  video_id=<id>  video_state={estado}  description ({len(texto)} caracteres)")
+    salida(f"  2. POST <upload_url de rupload.facebook.com>  Authorization: OAuth <token de Página>  file_url={url_video}"
+           + (f"  (si esa URL ya no responde: el archivo local {os.path.basename(archivo)} con offset=0 y file_size)" if archivo else ""))
+    salida(f"  3. POST /{pagina}/video_reels  upload_phase=FINISH  video_id=<id>  video_state={estado}  description ({len(texto)} caracteres)"
+           + (f"  is_ai_generated=true ({VERSION_IA})" if ia else ""))
     salida(f"  Después: GET /<post_id>?fields=permalink_url y una fila en {os.path.basename(fb or FB_PUBLICADOS)}")
+    if ia:
+        salida(f"  Etiqueta de IA: va en FINISH (guía de Reels); si FINISH devuelve un post_id, además POST /<post_id> is_ai_generated=true")
+    for a in avisos:
+        salida("  aviso: " + a)
     if not de_verdad:
         return 0
-    e = os.environ if entorno is None else entorno
-    token = (e.get("DD_INSTAGRAM_TOKEN") or e.get("MERCURY_INSTAGRAM_TOKEN") or "").strip()
+    token = token_de(marca, entorno)
     if not token:
-        raise ErrorFb("falta DD_INSTAGRAM_TOKEN (o MERCURY_INSTAGRAM_TOKEN)")
+        raise ErrorFb(falta_token(marca))
+    local = None
     if not responde(url_video, http):
-        raise ErrorFb(f"NO SE PUBLICA: el video no responde por su URL pública: {url_video}")
+        if archivo and os.path.isfile(archivo) and not es_puntero(archivo):
+            local = archivo
+            salida(f"  aviso: {url_video} no responde (Pages lo archivó después de Instagram): sube el archivo local")
+        else:
+            raise ErrorFb(f"NO SE PUBLICA: el video no responde por su URL pública ({url_video}) y no hay archivo local entero que subir")
     meta = Pagina(token, pagina, http)
     video_id, upload_url = meta.reel_iniciar()
-    meta.reel_subir(upload_url, url_video)
-    post_id = meta.reel_terminar(video_id, texto, estado)
+    if local:
+        meta.reel_subir_archivo(upload_url, local)
+    else:
+        meta.reel_subir(upload_url, url_video)
+    post_id = meta.reel_terminar(video_id, texto, estado, ia=ia)
     enlace = meta.permalink(post_id)
     try:
         anotar_fb({"slug": slug, "post_id": post_id, "permalink": enlace, "publicado_utc": ahora()}, fb)
@@ -603,6 +683,19 @@ def publicar_reel(slug, marca, url_video, descripcion, de_verdad=False, entorno=
         salida(f"  ERROR salió el Reel {post_id} ({enlace}) pero no pude anotarlo: {ex}. Anotarlo a mano en fb-publicados.csv antes de repetir.")
         return 1
     salida(f"  Publicado: {enlace} (post_id {post_id})")
+    if ia:
+        salida("  Etiqueta de IA: enviada en FINISH (is_ai_generated=true)")
+        if post_id != video_id:  # FINISH dio el id del post de Página: se confirma con la edición documentada (v27.0)
+            try:
+                meta.etiqueta_ia(post_id)
+                salida("  Etiqueta de IA: confirmada en el post (POST /<post_id> is_ai_generated=true)")
+            except ErrorFb as ex:
+                salida(f"  ERROR ETIQUETA-IA el Reel {post_id} ({enlace}) salió y está anotado, pero Meta no confirmó la etiqueta de IA "
+                       f"al editar el post: {dp.limpiar(str(ex), token, meta._pt)}. Mirar el Reel en Meta Business Suite (Editar > AI info) "
+                       "y ponerla a mano si falta.")
+                return 1
+        else:
+            salida("  aviso: FINISH no devolvió post_id (la guía solo promete success): la etiqueta no se puede releer; mirar el Reel")
     return 0
 
 
@@ -660,10 +753,11 @@ def main(argv=None):
         g = p.add_mutually_exclusive_group()
         g.add_argument("--seco", action="store_true", help="(por defecto) imprime lo que haría, sin llamar")
         g.add_argument("--de-verdad", action="store_true", help="llama a la API")
-    rl = sub.add_parser("reel", help="Reel en la Página de la marca (seco por defecto; no lo llama ningún workflow todavía)")
+    rl = sub.add_parser("reel", help="Reel en la Página de la marca (seco por defecto; lo llama publicar.py, paso facebook)")
     rl.add_argument("slug")
     rl.add_argument("--marca", required=True, choices=MARCAS)
     rl.add_argument("--video", required=True, help="URL https pública del mp4")
+    rl.add_argument("--archivo", help="el mp4 de la cola: se sube si la URL ya no responde (Pages lo archivó)")
     rl.add_argument("--descripcion-archivo", required=True, help="archivo con el caption (el texto de terceros no pasa por el shell)")
     rl.add_argument("--estado", default="PUBLISHED", choices=("DRAFT", "PUBLISHED"))
     g = rl.add_mutually_exclusive_group()
@@ -679,7 +773,7 @@ def main(argv=None):
             return 0
         if a.cmd == "reel":
             with open(a.descripcion_archivo, encoding="utf-8") as f:
-                return publicar_reel(a.slug, a.marca, a.video, f.read(), a.de_verdad, estado=a.estado)
+                return publicar_reel(a.slug, a.marca, a.video, f.read(), a.de_verdad, estado=a.estado, archivo=a.archivo)
         if a.cmd == "etiquetar":
             return etiquetar(a.slug, a.marca, a.de_verdad)
         return (publicar if a.cmd == "publicar" else leer)(a.slug, a.de_verdad, marca=a.marca)

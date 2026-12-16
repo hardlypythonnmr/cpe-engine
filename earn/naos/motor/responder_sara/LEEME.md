@@ -6,9 +6,10 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
 | `responder.py`, `replies.json` | the sorting rules and the bank of lines (Spanish and English, flirty, generic endearments, all pointing to the link in the bio). Copies: the source is n-system `earn/sara/responder/`; change it there, then copy |
-| `modo.txt`, `modo_dm.txt` | `apagado`, `simulacro` or `enviar`: one switch for comments, one for direct messages (the Action also takes a `modo` input for comments) |
-| `prueba_responder_sara.py` | 31 checks with a simulated Instagram: `python3 prueba_responder_sara.py` |
-| `.github/workflows/responder-sara.yml` | runs it every two hours (07:23 to 23:23 Medellin) and by hand |
+| `modo.txt`, `modo_dm.txt`, `modo_imagen.txt` | `apagado`, `simulacro` or `enviar`: one switch for comments, one for direct messages, one for photos in direct messages (the Action also takes a `modo` input for comments) |
+| `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
+| `prueba_responder_sara.py` | 58 checks with a simulated Instagram: `python3 prueba_responder_sara.py` |
+| `.github/workflows/responder-sara.yml` | runs it every hour, all day (:23), and by hand |
 
 ## What it will and will not do
 
@@ -20,11 +21,26 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 - No likes (the Instagram API has no like endpoint), no follows, no mentions.
 - Direct messages (N, 16 Dec 2026: "answer comments and messages"): the token has `instagram_manage_messages`, so the same runner also answers DMs through the Page (`GET /{page}/conversations?platform=instagram`, `POST /{page}/messages`, `messaging_type RESPONSE`). Own switch: `modo_dm.txt` (`apagado` | `simulacro` | `enviar`; `enviar` also needs `PUBLICAR_SARA` = on). Only when the person wrote last, 5 minutes to 24 hours ago (Meta's reply window), with text; one automated answer per conversation per 24 hours and none if she or N already wrote in the thread; same bank and sorting (in a DM "the comments" becomes "here"); money, minors, threats and legal words go to N as one issue (conversation ids only). It never prints what people wrote. Needs "Allow access to messages" on in the Instagram app (Settings, Messages and story replies, Message controls, Connected tools).
 
+## Photos in direct messages
+
+N, 16 Dec 2026: "Sara should be posting as well as answering messages even answering messages with images we have created and passed this or are properly cut".
+
+- After the kind text to a DM whose category is praise, flirty, greeting, emoji, link_ask, outfit, whereabouts or content_ask, she sends one photo from `banco_imagenes.json` (`POST /{page}/messages`, `recipient {id}`, `message {"attachment": {"type": "image", "payload": {"url": ...}}}`, `messaging_type RESPONSE`). Never for money_or_gifts, meet_or_contact, real_ai, vote, unsure or sensitive messages.
+- Which photo: among the photos tagged with the reply's category, a hash of the person's id plus the UTC day number. The same person sees the same photo all day and another one the next day; no model chooses.
+- Honest: a photo in a DM carries no platform AI label, so the text that goes with it ends with "(la foto es creada con IA, como yo 🤍)" or "(the photo is AI-made, just like me 🤍)" in the person's language. "Are you real" still gets the AI truth, and never a photo.
+- Limits: one photo per conversation per 24 h (it rides on the one automated answer, which never goes to a thread she wrote in within 24 h); at most 4 a run (the workflow has 15 minutes for comments and DMs together); at most 30 in 24 h, counted with no state file as the conversations she wrote in during the last 24 h among the 30 most recent (it over-counts text-only answers and N's own, and would under-count if more than 30 conversations moved in a day); 3 to 8 seconds between a text and its photo, 20 to 60 seconds between conversations. If the text fails, the photo is not sent. Never to her own ids. Only https URLs on the sara-site host under `assets/respuestas/`, jpeg or png.
+- Not in public comments: the comment reply endpoint (`POST /{comment-id}/replies`) takes a `message` text only, so a comment reply cannot carry an image through the API.
+- Private replies to comments (a DM to the commenter, `recipient {comment_id}`): left out. Meta's page for Instagram private replies documents text only (`message {"text": ...}`), one message per comment, within 7 days; it says nothing about images, so a photo there would be a guess.
+- Switch: `modo_imagen.txt` = `enviar` (default) | `simulacro` | `apagado`. `enviar` also needs `PUBLICAR_SARA` = on and `modo_dm.txt` = `enviar`; otherwise photos run as simulacro, which prints the conversation id, the photo id and its URL (never a name or what the person wrote) and sends nothing.
+- To stop the photos: set `modo_imagen.txt` to `apagado`. The texts keep going, without the AI photo note.
+
+Documented by Meta, not yet tested live (the DM edge returns 0 conversations today, a Meta-side setting): the attachment body above, jpeg or png up to 8 MB (the 27 photos are 195 to 412 KB, measured 16 Dec 2026), `messaging_type RESPONSE` for a message sent inside the 24 h window. Meta's pages do not say in so many words that a second message (the photo) in the same window is allowed; they say a response is any message sent in the window and recommend "a few separate messages instead of one long one". The first live run will show it; a refusal lands as an error line and the text has already gone. Sources: developers.facebook.com/docs/messenger-platform/instagram/features/send-message, /send-messages, /policy/policy-overview, /instagram/features/private-replies (read 16 Dec 2026).
+
 ## Switches
 
 - `modo.txt` = `enviar` and the repo variable `PUBLICAR_SARA` = `on`: posts. If the variable is not `on`, the run falls back to `simulacro`.
 - `modo.txt` = `simulacro`: reads for real and prints what it would answer, posts nothing.
-- `modo.txt` = `apagado`: does nothing. That is the brake.
+- `modo.txt` = `apagado`: does nothing. That is the brake. Each of `modo_dm.txt` and `modo_imagen.txt` brakes its own part the same way.
 - A Meta permission, token or limit error turns the run red.
 
 ## What the token needs

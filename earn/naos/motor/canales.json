@@ -127,7 +127,7 @@
      "pagina_id": "1566111673246442",
      "pagina_variable": "SARA_FB_PAGE_ID",
      "secretos": ["SARA_INSTAGRAM_TOKEN"],
-     "nota": "On (N, 15-dec-2026: 'Turn the engine on for it'). Her Page 'Sara Salazar' (1566111673246442), linked to her Instagram account 17841480818577469; SARA_FB_PAGE_ID overrides this id and is optional. fb_pagina.py --marca sara posts images and carousels only, after Instagram, with the system user token SARA_INSTAGRAM_TOKEN (pages_manage_posts, comprobar run 49659204571), and then sets Meta's AI label on the post (is_ai_generated, Graph v27.0, edit only). Reels, profile edits and first comments on her Page: the line refuses them. Her files never go to the NAOS or Hallucinated Alpha sites or Pages (fb_pagina.py vigilar_pagina and raiz_propia)."
+     "nota": "On (N, 15-dec-2026: 'Turn the engine on for it'). Her Page 'Sara Salazar' (1566111673246442), linked to her Instagram account 17841480818577469; SARA_FB_PAGE_ID overrides this id and is optional. fb_pagina.py --marca sara posts images, carousels and (16-dec-2026) Reels, after Instagram, with the system user token SARA_INSTAGRAM_TOKEN (pages_manage_posts, comprobar run 49659204571), and sets Meta's AI label (is_ai_generated: on an image or carousel post by editing it, Graph v27.0; on a Reel in FINISH). Profile edits and first comments on her Page: the line refuses them. Her files never go to the NAOS or Hallucinated Alpha sites or Pages (fb_pagina.py vigilar_pagina and raiz_propia)."
     }
    }
   }
