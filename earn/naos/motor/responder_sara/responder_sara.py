@@ -23,6 +23,14 @@ so no state file is needed); 20 to 60 seconds between replies. Sensitive comment
 they come back as permalinks (no text) in the run summary and in one GitHub issue for N. Spam, links, insults, negativity and anything the
 rules cannot place with confidence are left alone.
 
+Facebook (N, 16 Dec 2026: "Haz el resto para dejar todo esto listo y armado con respuestas a comentarios y mensajes"): after the
+Instagram rounds, ronda_fb answers top-level comments on her Page's posts (POST /{comment-id}/comments, text only) and ronda_dm with
+plataforma="messenger" answers Messenger conversations of the Page (same rules and photo hook as Instagram DMs). Switch: modo_fb.txt.
+Both Facebook rounds read and write with the Page token, print ids and counts only, and never turn the run red.
+
+Time: every send loop stops before the run's budget (SARA_PRESUPUESTO_MIN, default 12 minutes from the start) so the workflow's
+timeout is never hit in the middle of a reply; what was left is counted as "sin tiempo" and waits for the next run.
+
   python3 responder_sara.py [--modo apagado|simulacro|enviar] [--issue]
 """
 import argparse
@@ -53,6 +61,12 @@ PAUSA = (20, 60)
 # Meta error classes that mean "stop the whole run and tell N" (ig.py ErrorMeta.clase)
 FATALES = {"PERMISO", "TOKEN", "INVALIDADO", "VENCIDO", "LIMITE", "APP_QUITADA", "CHECKPOINT"}
 ETIQUETA_ISSUE = "sara-responder"
+MARGEN = 30   # seconds a send needs, kept free before the budget ends
+
+
+def sin_tiempo(hasta, reloj, extra=0):
+    """True when starting one more send (plus `extra` seconds of pause) would cross the run's budget. hasta=None means no budget."""
+    return hasta is not None and reloj() + extra + MARGEN > hasta
 
 
 def leer_modo(arg=None):
@@ -92,11 +106,11 @@ def control(texto, cat):
     return True
 
 
-def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
+def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic):
     """One pass. `api` has get(ruta, params) and post(ruta, params). Returns the summary dict; posts only when modo == "enviar"."""
     rnd = rnd or random.Random()
     res = {"modo": modo, "posts": 0, "comentarios": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
-           "errores": [], "fatal": False, "hechos_24h": 0}
+           "errores": [], "fatal": False, "hechos_24h": 0, "sin_tiempo": 0}
     medios = api.get("me/media", {"fields": "id,permalink,timestamp,comments_count", "limit": "40"}).get("data", [])
     hilos, hechos24, usuarios24 = [], 0, set()
     for m in medios:
@@ -162,6 +176,9 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
     if modo != "enviar":
         return res
     for i, x in enumerate(res["para_responder"]):
+        if sin_tiempo(hasta, reloj):
+            res["sin_tiempo"] = len(res["para_responder"]) - i
+            break
         try:
             api.post(f"{x['id']}/replies", {"message": x["respuesta"]})
             res["enviados"] += 1
@@ -173,6 +190,9 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
                 res["fatal"] = True
                 break
         if i < len(res["para_responder"]) - 1:
+            if sin_tiempo(hasta, reloj, pausa[1]):
+                res["sin_tiempo"] = len(res["para_responder"]) - i - 1
+                break
             dormir(rnd.uniform(*pausa))
     return res
 
@@ -241,18 +261,55 @@ def diagnostico_dm(api, yo_id):
     return "diagnóstico DM: " + "; ".join(partes)
 
 
-def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, modo_img="apagado", banco=None):
-    """Instagram direct messages of the account, through the Page (instagram_manage_messages). One automated answer per conversation per 24 h, only when the
-    person wrote last, 5 minutes to 24 h ago, with text; the same bank and sorting as the comments. Never reads or prints what people wrote.
-    modo_img (imagenes.py): after a kind text, one photo from banco_imagenes.json, at most one per conversation per 24 h, IMG.MAX_DIA a day."""
+PERMISOS_MESSENGER = ("pages_manage_metadata", "pages_messaging", "pages_read_engagement")   # Meta's /{page}/conversations page, Messenger
+
+
+def diagnostico_messenger(api):
+    """One line, GET only, when Messenger shows 0 conversations: does the Page answer with the Page token (id matches yes/no), which
+    permission NAMES the token has and which Messenger ones are missing. Never a token, a message or a person's name."""
+    clase = lambda e: getattr(e, "clase", type(e).__name__)  # noqa: E731
+    partes = []
+    try:
+        d = api.pg_get(str(api.page_id), {"fields": "id"}) or {}
+        partes.append(f"Página responde, id coincide: {'sí' if str(d.get('id')) == str(api.page_id) else 'no'}")
+    except Exception as e:  # noqa: BLE001
+        partes.append(f"Página: error {clase(e)}")
+    try:
+        leer = getattr(api, "get_crudo", None)
+        if not leer:
+            raise LookupError("sin lectura")
+        d = leer("me/permissions", {}) or {}
+        dados = sorted({str(f.get("permission", "?")) for f in (d.get("data") or []) if f.get("status") == "granted"})
+        faltan = [x for x in PERMISOS_MESSENGER if x not in dados]
+        partes.append(f"permisos: {', '.join(dados) or 'ninguno'}; faltan para Messenger: {', '.join(faltan) or 'ninguno'}")
+    except Exception as e:  # noqa: BLE001
+        partes.append(f"permisos: error {clase(e)}")
+    return "diagnóstico Messenger: " + "; ".join(partes)
+
+
+def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, modo_img="apagado", banco=None, plataforma="instagram",
+             ya_dia=0, ya_ronda=0, hasta=None, reloj=time.monotonic):
+    """Direct messages through the Page: plataforma "instagram" (her Instagram DMs, instagram_manage_messages) or "messenger" (her Facebook Page's
+    Messenger, pages_messaging). One automated answer per conversation per 24 h, only when the person wrote last, 5 minutes to 24 h ago, with
+    text; the same bank and sorting as the comments. Never prints what people wrote.
+    modo_img (imagenes.py): after a kind text, one photo from banco_imagenes.json, at most one per conversation per 24 h, IMG.MAX_DIA a day.
+    ya_dia / ya_ronda: photos already counted by an earlier round of this run (Instagram), so both platforms share one daily and one per-run cap."""
     rnd = rnd or random.Random()
     if modo != "enviar" and modo_img == "enviar":
         modo_img = "simulacro"   # no photo goes out when the text does not
-    res = {"modo": modo, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0, "errores": [], "fatal": False,
-           "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0}
-    convs = api.pg_get(f"{api.page_id}/conversations", {"platform": "instagram", "limit": "30",
-                       "fields": "id,updated_time,messages.limit(6){id,message,from,created_time}"}).get("data", [])
-    if not convs:   # diagnosis only (GET): does the account's own conversations edge, with the user token, see anything?
+    res = {"modo": modo, "plataforma": plataforma, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
+           "errores": [], "fatal": False, "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0, "sin_tiempo": 0}
+    try:
+        convs = api.pg_get(f"{api.page_id}/conversations", {"platform": plataforma, "limit": "30",
+                           "fields": "id,updated_time,messages.limit(6){id,message,from,created_time}"}).get("data", [])
+    except Exception as e:  # noqa: BLE001  (the round skips cleanly; the error class goes to the summary)
+        clase = getattr(e, "clase", type(e).__name__)
+        res["errores"].append(f"leer conversaciones: {clase}")
+        res["fatal"] = clase in FATALES
+        return res
+    if not convs and plataforma == "messenger":
+        print("  " + diagnostico_messenger(api))
+    elif not convs:   # diagnosis only (GET): does the account's own conversations edge, with the user token, see anything?
         try:
             alt = api.get("me/conversations", {"platform": "instagram", "limit": "5", "fields": "id,updated_time"}).get("data", [])
             print(f"  diagnóstico: por la Página 0 conversaciones; por la cuenta {len(alt)}")
@@ -262,7 +319,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     cand = []
     minimo = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
     propios = {yo_id, getattr(api, "page_id", "")} - {""}   # her Instagram id and her Page id are both "her"
-    suya = lambda m: (m.get("from") or {}).get("id") in propios or (m.get("from") or {}).get("username") == yo  # noqa: E731
+    suya = lambda m: (m.get("from") or {}).get("id") in propios or (bool(yo) and (m.get("from") or {}).get("username") == yo)  # noqa: E731
     for c in convs:
         res["conversaciones"] += 1
         msgs = sorted(((c.get("messages") or {}).get("data") or []), key=lambda m: ts(m.get("created_time")) or minimo, reverse=True)
@@ -284,7 +341,8 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             continue
         cat, segura = R.classify_conf(texto)
         if cat == "escalate":
-            res["escalar"].append({"id": c["id"], "post": "an Instagram direct message", "categoria": "sensitive"})
+            res["escalar"].append({"id": c["id"], "post": "a Facebook Messenger conversation" if plataforma == "messenger" else "an Instagram direct message",
+                                   "categoria": "sensitive"})
             continue
         if cat == "skip":
             res["omitidos"] += 1
@@ -304,7 +362,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         res["para_responder"].append({"id": cid, "uid": uid, "categoria": cat, "idioma": lang, "respuesta": texto})
     if modo_img != "apagado":
         banco = IMG.cargar() if banco is None else banco
-        cupo = max(0, min(IMG.MAX_RONDA, IMG.MAX_DIA - res["conversaciones_suyas_24h"]))
+        cupo = max(0, min(IMG.MAX_RONDA - ya_ronda, IMG.MAX_DIA - res["conversaciones_suyas_24h"] - ya_dia))
         con_foto = set()
         for x in res["para_responder"]:
             if len(con_foto) >= cupo:
@@ -322,6 +380,9 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     if modo != "enviar":
         return res
     for i, x in enumerate(res["para_responder"]):
+        if sin_tiempo(hasta, reloj, IMG.PAUSA_FOTO[1] if x.get("imagen") else 0):
+            res["sin_tiempo"] = len(res["para_responder"]) - i
+            break
         try:
             api.pg_post(f"{api.page_id}/messages", {"recipient": json.dumps({"id": x["uid"]}), "messaging_type": "RESPONSE",
                                                     "message": json.dumps({"text": x["respuesta"]})})
@@ -348,20 +409,26 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
                     res["fatal"] = True
                     break
         if i < len(res["para_responder"]) - 1:
+            if sin_tiempo(hasta, reloj, pausa[1]):
+                res["sin_tiempo"] = len(res["para_responder"]) - i - 1
+                break
             dormir(rnd.uniform(*pausa))
     return res
 
 
-def resumen_dm(res):
+def resumen_dm(res, titulo="mensajes directos", con_texto=True):
+    """con_texto=False (Messenger) prints ids, language and category only, never the planned line."""
     n = len(res["para_responder"])
-    l = [f"responder-sara · mensajes directos · modo {res['modo']} · {res['conversaciones']} conversaciones leídas",
+    l = [f"responder-sara · {titulo} · modo {res['modo']} · {res['conversaciones']} conversaciones leídas",
          f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    if res.get("sin_tiempo"):
+        l.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     fotos = [x for x in res["para_responder"] if x.get("imagen")]
     if res.get("modo_imagen", "apagado") != "apagado":
         l.append(f"  fotos · modo {res['modo_imagen']} · con foto ahora: {len(fotos)}, enviadas: {res.get('imagenes_enviadas', 0)}, "
                  f"conversaciones con ella en 24 h: {res.get('conversaciones_suyas_24h', 0)} (tope {IMG.MAX_DIA})")
     for x in res["para_responder"]:
-        l.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}] -> {x['respuesta']}")
+        l.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}]" + (f" -> {x['respuesta']}" if con_texto else ""))
         if x.get("imagen"):
             l.append(f"    + foto {x['imagen']['id']} {x['imagen']['url']}")
     for x in res["escalar"]:
@@ -369,6 +436,167 @@ def resumen_dm(res):
     for e in res["errores"]:
         l.append(f"  x {e}")
     return "\n".join(l)
+
+
+MODO_FB_ARCHIVO = os.path.join(AQUI, "modo_fb.txt")
+MAX_FB_RONDA = 8    # Facebook comment replies per run (own counter, apart from Instagram's)
+MAX_FB_DIA = 40     # Facebook comment replies in 24 h, counted from the Page's own replies under the comments it reads
+POSTS_FB = "30"
+# One read: her Page's own posts with their top-level comments and, under each, who replied (ids and times, no reply text).
+# Meta (Page Feed reference): user information comes back only with a Page access token, so this goes through pg_get.
+CAMPOS_FB = ("id,created_time,permalink_url,comments.filter(toplevel).limit(50){id,message,created_time,from,can_comment,comment_count,"
+             "comments.limit(25){id,from,created_time}}")
+
+
+def leer_modo_fb(arg=None):
+    modo = (arg or "").strip().lower()
+    if not modo:
+        try:
+            modo = open(MODO_FB_ARCHIVO, encoding="utf-8").read().strip().lower()
+        except OSError:
+            modo = "apagado"
+    if modo not in MODOS:
+        sys.exit(f"modo_fb '{modo}' no vale: {', '.join(MODOS)}. No salió nada.")
+    return modo
+
+
+def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic):
+    """Top-level comments on her Facebook Page's posts, through the Page token (pg_get / pg_post). Same classifier, bank, age window, per-person
+    rule and output control as Instagram; its own caps (MAX_FB_RONDA, MAX_FB_DIA). Replies with POST /{comment-id}/comments, text only.
+    Left alone: comments by the Page, threads the Page already replied in, comments whose writer Meta does not show (no `from`, so the
+    per-person rule cannot hold), threads with more replies than were read, comments Meta marks can_comment false."""
+    rnd = rnd or random.Random()
+    pagina = str(getattr(api, "page_id", "") or "")
+    res = {"modo": modo, "posts": 0, "comentarios": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
+           "errores": [], "fatal": False, "hechos_24h": 0, "sin_tiempo": 0}
+    if not pagina:
+        res["errores"].append("sin ID de Página")
+        return res
+    try:
+        posts = api.pg_get(f"{pagina}/posts", {"fields": CAMPOS_FB, "limit": POSTS_FB}).get("data", []) or []
+    except Exception as e:  # noqa: BLE001  (the round skips cleanly)
+        clase = getattr(e, "clase", type(e).__name__)
+        res["errores"].append(f"leer posts de la Página: {clase}")
+        res["fatal"] = clase in FATALES
+        return res
+    propios = {pagina}
+    hilos, hechos24, usuarios24 = [], 0, set()
+    for p in posts:
+        t = ts(p.get("created_time"))
+        cs = (p.get("comments") or {}).get("data") or []
+        if not cs or (t and ahora - t > dt.timedelta(days=DIAS_POSTS)):
+            continue
+        res["posts"] += 1
+        for c in cs:
+            res["comentarios"] += 1
+            de = str((c.get("from") or {}).get("id") or "")
+            respuestas = (c.get("comments") or {}).get("data") or []
+            propia = False
+            for r in respuestas:
+                if str((r.get("from") or {}).get("id") or "") in propios:
+                    propia = True
+                    tr = ts(r.get("created_time"))
+                    if tr and ahora - tr <= dt.timedelta(hours=24):
+                        hechos24 += 1
+                        if de:
+                            usuarios24.add(de)
+            incompleto = int(c.get("comment_count") or 0) > len(respuestas)
+            hilos.append((p, c, de, propia or incompleto))
+    res["hechos_24h"] = hechos24
+    cand = []
+    for p, c, de, cerrado in hilos:
+        tc, texto = ts(c.get("created_time")), (c.get("message") or "").strip()
+        if cerrado or not de or de in propios or not texto or tc is None or c.get("can_comment") is False:
+            res["omitidos"] += 1
+            continue
+        if ahora - tc < MIN_EDAD or ahora - tc > MAX_EDAD:
+            res["omitidos"] += 1
+            continue
+        cat, segura = R.classify_conf(texto)
+        if cat == "escalate":
+            res["escalar"].append({"id": c["id"], "post": p.get("permalink_url", ""), "categoria": "sensitive"})
+            continue
+        if cat == "skip":
+            res["omitidos"] += 1
+            continue
+        if not segura:
+            res["dudosos"] += 1
+            continue
+        cand.append((tc, c["id"], de, cat, R.lang_of(texto)))
+    cand.sort(key=lambda x: x[0])
+    cupo = max(0, min(MAX_FB_RONDA, MAX_FB_DIA - hechos24))
+    vistos = set(usuarios24)
+    for tc, cid, de, cat, lang in cand:
+        if len(res["para_responder"]) >= cupo:
+            break
+        if de in vistos:
+            continue
+        texto = R.pick(cat, lang, seed="fb" + cid)
+        if not control(texto, cat):
+            res["omitidos"] += 1
+            continue
+        vistos.add(de)
+        res["para_responder"].append({"id": cid, "categoria": cat, "idioma": lang, "respuesta": texto})
+    if modo != "enviar":
+        return res
+    for i, x in enumerate(res["para_responder"]):
+        if sin_tiempo(hasta, reloj):
+            res["sin_tiempo"] = len(res["para_responder"]) - i
+            break
+        try:
+            api.pg_post(f"{x['id']}/comments", {"message": x["respuesta"]})
+            res["enviados"] += 1
+        except Exception as e:  # noqa: BLE001
+            clase = getattr(e, "clase", type(e).__name__)
+            res["errores"].append(f"responder {x['id']}: {clase}")
+            if clase in FATALES:
+                res["fatal"] = True
+                break
+        if i < len(res["para_responder"]) - 1:
+            if sin_tiempo(hasta, reloj, pausa[1]):
+                res["sin_tiempo"] = len(res["para_responder"]) - i - 1
+                break
+            dormir(rnd.uniform(*pausa))
+    return res
+
+
+def resumen_fb(res):
+    """Ids and counts only: never a person's name or what they wrote."""
+    l = [f"responder-sara · Facebook comentarios · modo {res['modo']} · {res['posts']} posts con comentarios, {res['comentarios']} comentarios leídos",
+         f"  la Página ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_FB_DIA})",
+         f"  para responder ahora: {len(res['para_responder'])}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, "
+         f"omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    if res.get("sin_tiempo"):
+        l.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
+    for x in res["para_responder"]:
+        l.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}]")
+    for x in res["escalar"]:
+        l.append(f"  ! para N: comentario {x['id']} en {x['post'] or 'un post de la Página'}")
+    for e in res["errores"]:
+        l.append(f"  x {e}")
+    return "\n".join(l)
+
+
+def _parte(r, fotos=False):
+    if r is None:
+        return "apagado"
+    if isinstance(r, str):
+        return r
+    s = f"modo {r['modo']}, {r['enviados']} enviados de {len(r['para_responder'])}, a N {len(r['escalar'])}"
+    if fotos and r.get("modo_imagen", "apagado") != "apagado":
+        s += f", fotos {r.get('imagenes_enviadas', 0)} enviadas de {sum(1 for x in r['para_responder'] if x.get('imagen'))}"
+    if r.get("sin_tiempo"):
+        s += f", sin tiempo {r['sin_tiempo']}"
+    if r.get("errores"):
+        s += f", errores {len(r['errores'])}"
+    return s
+
+
+def resumen_total(ig, ig_dm, fb, fb_dm):
+    """The last lines of a run: Instagram and Facebook apart. Each argument is a round's result, None (switched off) or a short reason."""
+    return "\n".join(["responder-sara · resumen de la corrida",
+                      f"  Instagram · comentarios: {_parte(ig)} · mensajes: {_parte(ig_dm, True)}",
+                      f"  Facebook · comentarios: {_parte(fb)} · Messenger: {_parte(fb_dm, True)}"])
 
 
 class ApiIG:
@@ -436,6 +664,8 @@ def resumen(res):
     lineas = [f"responder-sara · modo {res['modo']} · {res['posts']} posts con comentarios, {res['comentarios']} comentarios leídos",
               f"  ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_DIA})",
               f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+    if res.get("sin_tiempo"):
+        lineas.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     for x in res["para_responder"]:
         lineas.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}] -> {x['respuesta']}")
     for x in res.get("dudosos_txt", []):
@@ -447,7 +677,7 @@ def resumen(res):
     return "\n".join(lineas)
 
 
-def abrir_issue(escalar):
+def abrir_issue(escalar, donde="Instagram"):
     """One GitHub issue for N with permalinks only (no third-party text). Best effort: never fails the run."""
     tok, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
     if not tok or not repo or not escalar:
@@ -465,11 +695,23 @@ def abrir_issue(escalar):
         nuevos = [x for x in escalar if f"sara-esc:{x['id']}" not in ya]
         if not nuevos:
             return
-        cuerpo = ("Sara did not answer these comments on purpose (money, minors, threats, legal or similar). Read them on Instagram and answer yourself, or leave them.\n\n"
-                  + "\n".join(f"- comment {x['id']} on {x['post'] or 'a post'}  <!-- sara-esc:{x['id']} -->" for x in nuevos))
-        pedir("POST", "issues", {"title": f"Sara: {len(nuevos)} comment(s) for N", "body": cuerpo, "labels": [ETIQUETA_ISSUE]})
+        cuerpo = (f"Sara did not answer these on purpose (money, minors, threats, legal or similar). Read them on {donde} and answer yourself, or leave them.\n\n"
+                  + "\n".join(f"- {x['id']} on {x['post'] or 'a post'}  <!-- sara-esc:{x['id']} -->" for x in nuevos))
+        pedir("POST", "issues", {"title": f"Sara: {len(nuevos)} item(s) on {donde} for N", "body": cuerpo, "labels": [ETIQUETA_ISSUE]})
     except Exception as e:  # noqa: BLE001
         print(f"AVISO: no pude abrir el issue ({type(e).__name__})", file=sys.stderr)
+
+
+PRESUPUESTO_MIN = 12   # the workflow allows 15 minutes; checkout and setup take about one
+
+
+def presupuesto_min():
+    """Minutes this run may spend, from SARA_PRESUPUESTO_MIN (1 to 120) or PRESUPUESTO_MIN."""
+    try:
+        v = float(os.environ.get("SARA_PRESUPUESTO_MIN", "") or PRESUPUESTO_MIN)
+    except ValueError:
+        v = PRESUPUESTO_MIN
+    return min(max(v, 1), 120)
 
 
 def main():
@@ -477,6 +719,7 @@ def main():
     ap.add_argument("--modo", default="")
     ap.add_argument("--issue", action="store_true", help="open one GitHub issue with permalinks of what goes to N")
     a = ap.parse_args()
+    hasta = time.monotonic() + 60 * presupuesto_min()
     modo = leer_modo(a.modo)
     if modo == "apagado":
         print("responder-sara: modo apagado, no hace nada.")
@@ -494,35 +737,89 @@ def main():
         print("permisos del token: " + (", ".join(sorted(f.get("permission", "?") for f in (d.get("data") or []) if f.get("status") == "granted")) or "ninguno"))
     except Exception as e:  # noqa: BLE001
         print(f"permisos del token: no se pudieron leer ({type(e).__name__})")
-    res = ronda(api, modo, dt.datetime.now(dt.timezone.utc), yo)
-    texto = resumen(res)
-    print(texto)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write("```\n" + texto + "\n```\n")
+    res = ronda(api, modo, dt.datetime.now(dt.timezone.utc), yo, hasta=hasta)
+    mostrar(resumen(res))
     if a.issue and modo == "enviar":
         abrir_issue(res["escalar"])
+    rd = None
     modo_dm = leer_modo_dm()
     if modo_dm == "enviar" and valvula != "on":
         modo_dm = "simulacro"
     if modo_dm != "apagado":
         try:
-            modo_img = IMG.leer_modo()
-            if modo_img == "enviar" and valvula != "on":
-                modo_img = "simulacro"
-            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo, modo_img=modo_img)
-            td = resumen_dm(rd)
-            print(td)
-            if os.environ.get("GITHUB_STEP_SUMMARY"):
-                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-                    f.write("```\n" + td + "\n```\n")
+            modo_img = efectivo(IMG.leer_modo(), valvula)
+            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo, modo_img=modo_img, hasta=hasta)
+            mostrar(resumen_dm(rd))
             if a.issue and modo_dm == "enviar":
                 abrir_issue(rd["escalar"])
         except SystemExit as e:
             print(f"mensajes directos: no corrieron ({e})")
+            rd = "no corrió"
         except Exception as e:  # noqa: BLE001  (a DM problem must not turn the comment run red)
             print(f"mensajes directos: error {getattr(e, 'clase', type(e).__name__)}: {getattr(e, 'linea', lambda: str(type(e).__name__))()}")
+            rd = "error"
+    fb, fb_dm = correr_facebook(api, valvula, a.issue, hasta, rd if isinstance(rd, dict) else None)
+    mostrar(resumen_total(res, None if modo_dm == "apagado" else rd, fb, fb_dm))
     return 1 if res["fatal"] else 0
+
+
+def efectivo(modo, valvula):
+    """enviar needs PUBLICAR_SARA = on (VALVULA); without it the round is a simulacro."""
+    return "simulacro" if modo == "enviar" and (valvula or "").strip().lower() != "on" else modo
+
+
+def mostrar(texto):
+    print(texto)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write("```\n" + texto + "\n```\n")
+
+
+TIEMPO_MIN_FB = 90   # seconds a Facebook round needs to be worth starting
+
+
+def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic, ahora=None, dormir=time.sleep, banco=None, modo_fb=None):
+    """The two Facebook rounds, after Instagram: comments on her Page's posts, then Messenger. One switch, modo_fb.txt. Photos in Messenger
+    share Instagram's caps: ig_dm (this run's Instagram DM result) gives the conversations and photos already counted. Never raises."""
+    try:
+        modo_fb = efectivo(leer_modo_fb(modo_fb), valvula)
+    except SystemExit as e:
+        print(f"Facebook: no corrió ({e})")
+        return "no corrió", "no corrió"
+    if modo_fb == "apagado":
+        print("responder-sara · Facebook: modo_fb apagado, no hace nada.")
+        return None, None
+    ahora = ahora or (lambda: dt.datetime.now(dt.timezone.utc))
+    salidas = []
+    for nombre in ("comentarios", "messenger"):
+        if sin_tiempo(hasta, reloj, TIEMPO_MIN_FB):
+            print(f"responder-sara · Facebook {nombre}: sin tiempo en esta corrida, queda para la próxima.")
+            salidas.append("sin tiempo")
+            continue
+        try:
+            if nombre == "comentarios":
+                r = ronda_fb(api, modo_fb, ahora(), dormir=dormir, hasta=hasta, reloj=reloj)
+                mostrar(resumen_fb(r))
+                if issue and modo_fb == "enviar":
+                    abrir_issue(r["escalar"], donde="Facebook")
+            else:
+                ya_dia = ya_ronda = 0
+                if ig_dm:
+                    ya_ronda = ig_dm.get("imagenes_enviadas", 0) if ig_dm.get("modo") == "enviar" else sum(1 for x in ig_dm["para_responder"] if x.get("imagen"))
+                    ya_dia = ig_dm.get("conversaciones_suyas_24h", 0) + ya_ronda
+                r = ronda_dm(api, modo_fb, ahora(), str(api.page_id), "", dormir=dormir, modo_img=efectivo(IMG.leer_modo(), valvula), banco=banco,
+                             plataforma="messenger", ya_dia=ya_dia, ya_ronda=ya_ronda, hasta=hasta, reloj=reloj)
+                mostrar(resumen_dm(r, titulo="Facebook Messenger", con_texto=False))
+                if issue and modo_fb == "enviar":
+                    abrir_issue(r["escalar"], donde="Facebook Messenger")
+            salidas.append(r)
+        except SystemExit as e:
+            print(f"Facebook {nombre}: no corrió ({e})")
+            salidas.append("no corrió")
+        except Exception as e:  # noqa: BLE001  (a Facebook problem must not turn the Instagram run red)
+            print(f"Facebook {nombre}: error {getattr(e, 'clase', type(e).__name__)}")
+            salidas.append("error")
+    return salidas[0], salidas[1]
 
 
 if __name__ == "__main__":

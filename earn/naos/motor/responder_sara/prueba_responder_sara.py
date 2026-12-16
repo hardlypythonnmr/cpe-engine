@@ -278,6 +278,217 @@ def foto_tests():
     return ok
 
 
+PAG = "999"
+
+
+class FalsoFB:
+    """Her Facebook Page through the Page token: posts with nested comments, Messenger conversations, comment replies and Send API."""
+    page_id = PAG
+
+    def __init__(self, posts=(), convs=(), err_leer=None, fallos=None):
+        self.posts, self.convs, self.err_leer, self.fallos = list(posts), list(convs), err_leer, fallos or {}
+        self.respuestas, self.textos, self.fotos, self.leidas = [], [], [], []
+
+    def pg_get(self, ruta, params=None):
+        self.leidas.append((ruta, dict(params or {})))
+        if ruta == PAG:
+            return {"id": PAG}
+        if self.err_leer:
+            raise self.err_leer
+        if ruta == PAG + "/posts":
+            return {"data": self.posts}
+        if ruta == PAG + "/conversations":
+            return {"data": self.convs}
+        return {"data": []}
+
+    def get_crudo(self, ruta, params=None):
+        self.leidas.append((ruta, {}))
+        return {"data": [{"permission": "pages_messaging", "status": "granted"}, {"permission": "pages_read_engagement", "status": "granted"}]}
+
+    def pg_post(self, ruta, params=None):
+        import json as _j
+        if ruta.endswith("/comments"):
+            cid = ruta.split("/")[0]
+            if cid in self.fallos:
+                raise self.fallos[cid]
+            self.respuestas.append((cid, params["message"], sorted(params)))
+            return {"id": "r" + cid}
+        uid, msg = _j.loads(params["recipient"])["id"], _j.loads(params["message"])
+        if "attachment" in msg:
+            self.fotos.append((uid, msg, params["messaging_type"], ruta))
+        else:
+            self.textos.append((uid, msg["text"], params["messaging_type"], ruta))
+        return {"message_id": "m" + uid}
+
+
+def fbc(i, texto, uid, minutos=60, respuestas=(), count=None, can=None):
+    c = {"id": "f%s" % i, "message": texto, "from": {"id": uid, "name": "Nombre%s" % uid}, "created_time": t(minutos),
+         "comments": {"data": [{"id": "fr%s%d" % (i, k), "from": {"id": u}, "created_time": t(m)} for k, (u, m) in enumerate(respuestas)]}}
+    c["comment_count"] = len(respuestas) if count is None else count
+    if uid is None:
+        del c["from"]
+    if can is not None:
+        c["can_comment"] = can
+    return c
+
+
+def fbpost(pid, coms, dias=1):
+    return {"id": pid, "created_time": t(dias * 1440), "permalink_url": "https://www.facebook.com/" + pid, "comments": {"data": coms}}
+
+
+def fb(coms, modo="enviar", posts=None, **kw):
+    api = FalsoFB(posts or [fbpost("pp1", coms)], **kw)
+    return api, S.ronda_fb(api, modo, AHORA, dormir=lambda s: None)
+
+
+def mconv(cid, uid, texto, minutos=60, sara_antes=None):
+    ms = [{"id": "m1" + cid, "message": texto, "from": {"id": uid, "name": "Nombre" + uid}, "created_time": t(minutos)}]
+    if sara_antes is not None:
+        ms.append({"id": "m0" + cid, "message": "hola", "from": {"id": PAG, "name": "Sara Salazar"}, "created_time": t(sara_antes)})
+    return {"id": cid, "messages": {"data": ms}}
+
+
+def ms(convs, modo="enviar", modo_img="enviar", **kw):
+    api = FalsoFB(convs=convs)
+    r = S.ronda_dm(api, modo, AHORA, PAG, "", dormir=lambda s: None, modo_img=modo_img, banco=S.IMG.cargar(), plataforma="messenger", **kw)
+    return api, r
+
+
+def fb_tests():
+    ok = True
+    IMG = S.IMG
+    # comments: gating, language, endpoint
+    api, r = fb([fbc(1, "qué linda estás 😍", "a1"), fbc(2, "you're gorgeous", "a2")])
+    ok &= prueba("FB comments: answers kind comments in each language with POST /{comment-id}/comments, message only",
+                 [c for c, _, _ in api.respuestas] == ["f1", "f2"] and all(p == ["message"] for _, _, p in api.respuestas)
+                 and r["enviados"] == 2 and "mi bio" in api.respuestas[0][1] and "mi bio" not in api.respuestas[1][1])
+    ok &= prueba("FB comments: every reply points to the bio, no link, mention or photo", all("bio" in m and "http" not in m and "@" not in m for _, m, _ in api.respuestas))
+    leido = [p for ruta, p in api.leidas if ruta == PAG + "/posts"]
+    ok &= prueba("FB comments: one read of the Page's own posts with top-level comments, through the Page token",
+                 len(leido) == 1 and "comments.filter(toplevel)" in leido[0]["fields"] and "from" in leido[0]["fields"])
+    api, r = fb([fbc(1, "linda", PAG), fbc(2, "linda", "b2", respuestas=[(PAG, 30)]), fbc(3, "linda", "b3", minutos=3),
+                 fbc(4, "linda", "b4", minutos=73 * 60), fbc(5, "linda", "b5"), fbc(6, "linda", None), fbc(7, "linda", "b7", count=3),
+                 fbc(8, "linda", "b8", can=False), fbc(9, "", "b9")])
+    ok &= prueba("FB comments: skips the Page's own, already answered, <10 min, >72 h, no writer shown, unread replies, can_comment false, empty",
+                 [c for c, _, _ in api.respuestas] == ["f5"] and r["omitidos"] == 8, str([c for c, _, _ in api.respuestas]))
+    api, r = fb([fbc(1, "linda", "ana"), fbc(2, "hermosa", "ana"), fbc(3, "bella", "zoe"), fbc(4, "x", "zoe", minutos=300, respuestas=[(PAG, 120)])])
+    ok &= prueba("FB comments: one reply per person per run and none to someone the Page answered within 24 h", [c for c, _, _ in api.respuestas] == ["f1"])
+    api, r = fb([fbc(1, "linda", "ana", minutos=200), fbc(2, "x", "ana", minutos=3000, respuestas=[(PAG, 25 * 60)])])
+    ok &= prueba("FB comments: a Page reply older than 24 h does not block the person", [c for c, _, _ in api.respuestas] == ["f1"])
+    # caps
+    muchos = [fbc(i, "linda", "u%d" % i, minutos=60 + i) for i in range(1, 30)]
+    api, r = fb(muchos)
+    ok &= prueba("FB comments: at most 8 per run", len(api.respuestas) == S.MAX_FB_RONDA == 8)
+    ya = [fbc(100 + i, "x", "v%d" % i, minutos=300, respuestas=[(PAG, 60)]) for i in range(35)]
+    api, r = fb(ya + muchos)
+    ok &= prueba("FB comments: the 24 h cap counts the Page's own replies (35 done -> 5 left)", len(api.respuestas) == 5 and r["hechos_24h"] == 35)
+    api, r = fb([fbc(200 + i, "x", "w%d" % i, minutos=300, respuestas=[(PAG, 60)]) for i in range(40)] + muchos)
+    ok &= prueba("FB comments: at 40 in 24 h she stops", not api.respuestas and S.MAX_FB_DIA == 40)
+    # sensitive, spam, unsure
+    api, r = fb([fbc(1, "tengo 15 años", "k"), fbc(2, "follow me https://bit.ly/x", "s"), fbc(3, "por qué subes esto?", "q"), fbc(4, "dame tu número", "n")])
+    ok &= prueba("FB comments: a minor goes to N with ids only (comment id and post link, no text, no name), spam and unsure are left alone",
+                 r["escalar"] == [{"id": "f1", "post": "https://www.facebook.com/pp1", "categoria": "sensitive"}]
+                 and [c for c, _, _ in api.respuestas] == ["f4"] and r["dudosos"] == 1 and "dudosos_txt" not in r)
+    api, r = fb([], posts=[fbpost("old", [fbc(1, "linda", "a")], dias=20)])
+    ok &= prueba("FB comments: posts older than 14 days are not answered", not api.respuestas and r["posts"] == 0)
+
+    class Fatal(Exception):
+        clase = "PERMISO"
+
+    api, r = fb([fbc(1, "linda", "a")], err_leer=Fatal())
+    ok &= prueba("FB comments: a Meta error on the read skips the round cleanly with the error class", not api.respuestas and r["errores"] == ["leer posts de la Página: PERMISO"])
+    api, r = fb([], posts=[{"id": "x"}])
+    ok &= prueba("FB comments: an empty list skips cleanly", not api.respuestas and not r["errores"] and r["comentarios"] == 0)
+    api, r = fb([fbc(1, "linda", "a"), fbc(2, "hermosa", "b")], fallos={"f1": Fatal()})
+    ok &= prueba("FB comments: a permission error on a reply stops the round", r["fatal"] and not api.respuestas)
+    # simulacro
+    api, r = fb([fbc(1, "qué linda estás 😍", "ana"), fbc(2, "tengo 15 años", "k")], modo="simulacro")
+    out = S.resumen_fb(r)
+    ok &= prueba("FB comments: simulacro sends nothing and prints counts and ids only, never a name or what people wrote",
+                 not api.respuestas and len(r["para_responder"]) == 1 and "f1 [es/praise]" in out and "! para N: comentario f2" in out
+                 and "Nombre" not in out and "linda" not in out and "15 años" not in out and r["para_responder"][0]["respuesta"] not in out)
+    # Messenger
+    api, r = ms([mconv("c1", "p1", "qué linda estás 😍"), mconv("c2", "p2", "te mando plata"), mconv("c3", "p3", "you're gorgeous", sara_antes=30),
+                 mconv("c4", "p4", "linda", minutos=25 * 60), mconv("c5", PAG, "hola reina"), mconv("c6", "p6", "linda", minutos=2)])
+    lect = [p for ruta, p in api.leidas if ruta == PAG + "/conversations"]
+    ok &= prueba("Messenger: reads the Page's conversations with platform messenger", len(lect) == 1 and lect[0]["platform"] == "messenger")
+    ok &= prueba("Messenger: answers within the 24 h window as RESPONSE to the Page's messages edge; skips threads she joined, too old, too new, her own id",
+                 sorted(u for u, _, _, _ in api.textos) == ["p1", "p2"] and all(m == "RESPONSE" and ruta == PAG + "/messages" for _, _, m, ruta in api.textos))
+    txt = {u: x for u, x, _, _ in api.textos}
+    ok &= prueba("Messenger: a kind message gets the AI-note text then one photo, money gets text only",
+                 [u for u, _, _, _ in api.fotos] == ["p1"] and txt["p1"].endswith(IMG.NOTA_IA["es"]) and IMG.NOTA_IA["es"] not in txt["p2"]
+                 and api.fotos[0][1] == IMG.mensaje(api.fotos[0][1]["attachment"]["payload"]["url"]) and api.fotos[0][3] == PAG + "/messages")
+    api, r = ms([mconv("c1", "p1", "tengo 15 años")])
+    ok &= prueba("Messenger: a minor goes to N as a conversation id, no reply", not api.textos and r["escalar"][0]["id"] == "c1" and "Messenger" in r["escalar"][0]["post"])
+    api, r = ms([mconv("c%d" % i, "p%d" % i, "linda", minutos=60 + i) for i in range(4)], ya_dia=29)
+    ok &= prueba("Messenger: photos share Instagram's daily cap (29 counted before -> 1 photo)", len(api.fotos) == 1 and len(api.textos) == 4)
+    api, r = ms([mconv("c%d" % i, "p%d" % i, "linda", minutos=60 + i) for i in range(4)], ya_ronda=IMG.MAX_RONDA)
+    ok &= prueba("Messenger: photos share Instagram's per-run cap (4 used -> none)", not api.fotos and len(api.textos) == 4)
+    api, r = ms([mconv("c1", "p1", "qué linda estás 😍")], modo="simulacro")
+    out = S.resumen_dm(r, titulo="Facebook Messenger", con_texto=False)
+    ok &= prueba("Messenger: simulacro sends nothing and prints ids, the photo id and counts, never a name or what people wrote",
+                 not api.textos and not api.fotos and "c1 [es/praise]" in out and "+ foto " in out and "Nombre" not in out and "linda" not in out
+                 and "bio" not in out)
+    api = FalsoFB(convs=[])
+    o = io.StringIO()
+    with contextlib.redirect_stdout(o):
+        S.ronda_dm(api, "enviar", AHORA, PAG, "", dormir=lambda s: None, plataforma="messenger")
+    lin = [x for x in o.getvalue().splitlines() if "diagnóstico Messenger:" in x]
+    ok &= prueba("Messenger: 0 conversations prints one GET-only line with the Page check and the missing permission names",
+                 len(lin) == 1 and "id coincide: sí" in lin[0] and "faltan para Messenger: pages_manage_metadata" in lin[0] and not api.textos, lin[:1])
+    api = FalsoFB(err_leer=Fatal())
+    r = S.ronda_dm(api, "enviar", AHORA, PAG, "", dormir=lambda s: None, plataforma="messenger")
+    ok &= prueba("Messenger: a Meta error on the read skips the round cleanly", not api.textos and r["errores"] == ["leer conversaciones: PERMISO"])
+    # modo_fb and PUBLICAR_SARA
+    ok &= prueba("modo_fb: parses case and spaces, the file holds a valid mode and ships as enviar",
+                 S.leer_modo_fb(" ENVIAR ") == "enviar" and S.leer_modo_fb() == "enviar" and open(S.MODO_FB_ARCHIVO).read().strip() == "enviar")
+    try:
+        S.leer_modo_fb("publicar")
+        invalido = False
+    except SystemExit:
+        invalido = True
+    ok &= prueba("modo_fb: an invalid mode stops with nothing sent", invalido)
+    ok &= prueba("PUBLICAR_SARA: enviar needs the valve on, anything else runs as simulacro",
+                 S.efectivo("enviar", "on") == "enviar" and S.efectivo("enviar", "") == "simulacro" and S.efectivo("enviar", "off") == "simulacro"
+                 and S.efectivo("simulacro", "on") == "simulacro" and S.efectivo("apagado", "on") == "apagado")
+    posts = [fbpost("pp1", [fbc(1, "qué linda estás 😍", "a1")])]
+    convs = [mconv("c1", "p1", "hola")]
+
+    def cf(valvula, modo_fb, ig_dm=None, reloj=lambda: 0.0, hasta=None):
+        api = FalsoFB(posts=posts, convs=convs)
+        o = io.StringIO()
+        with contextlib.redirect_stdout(o):
+            res = S.correr_facebook(api, valvula, False, hasta, ig_dm, reloj=reloj, ahora=lambda: AHORA, dormir=lambda s: None, banco=IMG.cargar(), modo_fb=modo_fb)
+        return api, res, o.getvalue()
+
+    api, (a, b), out = cf("", "enviar")
+    ok &= prueba("Facebook rounds: enviar with the valve off runs both as simulacro, nothing sent",
+                 a["modo"] == "simulacro" and b["modo"] == "simulacro" and not api.respuestas and not api.textos and not api.fotos)
+    api, (a, b), out = cf("on", "enviar")
+    ok &= prueba("Facebook rounds: enviar with the valve on answers the comment and the Messenger message, with a photo",
+                 len(api.respuestas) == 1 and len(api.textos) == 1 and len(api.fotos) == 1 and "Nombre" not in out and "linda" not in out)
+    api, (a, b), out = cf("on", "apagado")
+    ok &= prueba("Facebook rounds: modo_fb apagado reads nothing and sends nothing", (a, b) == (None, None) and not api.leidas)
+    api, (a, b), out = cf("on", "enviar", ig_dm={"modo": "enviar", "imagenes_enviadas": IMG.MAX_RONDA, "conversaciones_suyas_24h": 3, "para_responder": []})
+    ok &= prueba("Facebook rounds: Instagram's photos of this run count against Messenger's", len(api.textos) == 1 and not api.fotos)
+    api, (a, b), out = cf("on", "enviar", reloj=lambda: 1000.0, hasta=1050.0)
+    ok &= prueba("Facebook rounds: with too little time left both skip without reading", (a, b) == ("sin tiempo", "sin tiempo") and not api.leidas)
+    api = FalsoFB(posts=[fbpost("pp1", [fbc(i, "linda", "u%d" % i, minutos=60 + i) for i in range(4)])])
+    reloj = iter([0.0] + [500.0] * 10)   # first send at 0 s, then 500 s: a 60 s pause plus 30 s would cross 550
+    r = S.ronda_fb(api, "enviar", AHORA, dormir=lambda s: None, hasta=550.0, reloj=lambda: next(reloj))
+    ok &= prueba("FB comments: the send loop stops before the run's budget and counts what is left", len(api.respuestas) == 1 and r["sin_tiempo"] == 3,
+                 str((len(api.respuestas), r["sin_tiempo"])))
+    # summary
+    _, ig = correr([com(1, "qué linda estás 😍", "ana")])
+    _, (fa, fm), _ = cf("on", "enviar")
+    tot = S.resumen_total(ig, None, fa, fm).splitlines()
+    ok &= prueba("summary: one line for Instagram and one for Facebook, each with its comments and messages",
+                 len(tot) == 3 and tot[1].startswith("  Instagram · comentarios: modo enviar, 1 enviados de 1") and "mensajes: apagado" in tot[1]
+                 and tot[2].startswith("  Facebook · comentarios: modo enviar, 1 enviados de 1") and "Messenger: modo enviar, 1 enviados de 1" in tot[2]
+                 and "fotos 1 enviadas de 1" in tot[2], str(tot))
+    return ok
+
+
 def main():
     ok = True
     # 1. basic answer, language, link in bio, no URL
@@ -358,6 +569,8 @@ def main():
     ok &= dm_tests()
     # 12. photos in direct messages
     ok &= foto_tests()
+    # 13. Facebook: Page comments and Messenger
+    ok &= fb_tests()
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")
     return 0 if ok else 1
 

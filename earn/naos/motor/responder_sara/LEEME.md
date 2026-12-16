@@ -6,9 +6,9 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
 | `responder.py`, `replies.json` | the sorting rules and the bank of lines (Spanish and English, flirty, generic endearments, all pointing to the link in the bio). Copies: the source is n-system `earn/sara/responder/`; change it there, then copy |
-| `modo.txt`, `modo_dm.txt`, `modo_imagen.txt` | `apagado`, `simulacro` or `enviar`: one switch for comments, one for direct messages, one for photos in direct messages (the Action also takes a `modo` input for comments) |
+| `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments) |
 | `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
-| `prueba_responder_sara.py` | 58 checks with a simulated Instagram: `python3 prueba_responder_sara.py` |
+| `prueba_responder_sara.py` | 92 checks with a simulated Instagram and Facebook Page (58 Instagram, 34 Facebook): `python3 prueba_responder_sara.py` |
 | `.github/workflows/responder-sara.yml` | runs it every hour, all day (:23), and by hand |
 
 ## What it will and will not do
@@ -36,12 +36,30 @@ N, 16 Dec 2026: "Sara should be posting as well as answering messages even answe
 
 Documented by Meta, not yet tested live (the DM edge returns 0 conversations today, a Meta-side setting): the attachment body above, jpeg or png up to 8 MB (the 27 photos are 195 to 412 KB, measured 16 Dec 2026), `messaging_type RESPONSE` for a message sent inside the 24 h window. Meta's pages do not say in so many words that a second message (the photo) in the same window is allowed; they say a response is any message sent in the window and recommend "a few separate messages instead of one long one". The first live run will show it; a refusal lands as an error line and the text has already gone. Sources: developers.facebook.com/docs/messenger-platform/instagram/features/send-message, /send-messages, /policy/policy-overview, /instagram/features/private-replies (read 16 Dec 2026).
 
+## Facebook: comments on her Page and Messenger
+
+N, 16 Dec 2026: "Haz el resto para dejar todo esto listo y armado con respuestas a comentarios y mensajes". Sara posts a lot on her Facebook Page (Sara Salazar, 1566111673246442; `SARA_FB_PAGE_ID` overrides `canales.json`), so after the Instagram rounds the same run answers there too. Both rounds use the Page token derived from `SARA_INSTAGRAM_TOKEN` (`_page_token`), the same classifier, bank and output control.
+
+- Comments (`ronda_fb`): one read, `GET /{page}/posts` (30 most recent, the Page's own posts) with `comments.filter(toplevel).limit(50){id,message,created_time,from,can_comment,comment_count,comments.limit(25){id,from,created_time}}`. Reply: `POST /{comment-id}/comments` with `message` only (text; a public comment reply carries no photo). Left alone: comments by the Page, threads the Page already replied in, comments with no `from` (Meta shows the writer only to a Page token; without it the per-person rule cannot hold), threads with more replies than were read, `can_comment` false, comments younger than 10 minutes or older than 72 hours, posts older than 14 days. One reply per person per 24 h (by the person's id). Own caps, apart from Instagram's: at most 8 a run and 40 in 24 h, counted from the Page's own replies under the comments it reads (no state file). 20 to 60 s between replies. Sensitive goes to N in one issue (comment id and the post link, no text, no name); unsure, spam and negativity are left alone.
+- Messenger (`ronda_dm` with `plataforma="messenger"`): `GET /{page}/conversations?platform=messenger`, the same rules as Instagram DMs (the person wrote last, 5 minutes to 24 hours ago, with text; one automated answer per conversation per 24 h and none if the Page already wrote in the thread within 24 h; never to the Page's own id), reply `POST /{page}/messages`, `messaging_type RESPONSE`. The same one-photo hook (`imagenes.py`: category gating, the person's id plus the UTC day, the AI note "(la foto es creada con IA, como yo 🤍)" or its English twin). When Messenger shows 0 conversations, one GET-only line says whether the Page answers and which permission names are missing (`pages_manage_metadata`, `pages_messaging`, `pages_read_engagement`).
+- Photo caps are shared with Instagram: 30 photos in 24 h and 4 a run across both platforms. Messenger counts what Instagram's DM round already counted in this run (its conversations with her in 24 h plus its photos now), then its own.
+- Output: ids, language, category and counts only. The Facebook summaries never print a person's name, what they wrote or the planned line.
+- Errors: a Meta error on a read skips that round cleanly with the error class in the summary; a Facebook problem never turns the run red (the Instagram comment round still does).
+- Switch: `modo_fb.txt` = `enviar` (default) | `simulacro` | `apagado`, for both rounds. `enviar` also needs `PUBLICAR_SARA` = on, otherwise both run as `simulacro`. Photos in Messenger also follow `modo_imagen.txt`. `modo.txt` = `apagado` still stops the whole run, Facebook included.
+- To stop Facebook only: set `modo_fb.txt` to `apagado`.
+
+Documented by Meta, not yet tested live: the Page Feed reference (`pages_read_engagement`, `pages_read_user_content`; user info only with a Page token; up to 100 posts a request), the comments reference (reply as the Page with `pages_manage_engagement`; `filter=toplevel`; `can_comment`), the conversations reference for Messenger (it lists `pages_manage_metadata`, `pages_read_engagement` and `pages_messaging`; the token's granted list as told on 16 Dec 2026 does not name `pages_manage_metadata`, so the first run may show 0 conversations and the diagnosis line will say it), and the Send API (`POST /{page}/messages`, `RESPONSE` inside the 24 h window, image attachment by URL). Sources: developers.facebook.com/docs/graph-api/reference/page/feed, /object/comments, /page/conversations, /messenger-platform/send-messages (read 16 Dec 2026).
+
+## Time
+
+Every send loop stops before the run's budget, 12 minutes from the start by default (`SARA_PRESUPUESTO_MIN`, 1 to 120, overrides it), so the workflow's 15-minute timeout never cuts a reply in half. A Facebook round that would start with less than 90 seconds left is skipped. What was left shows as "sin tiempo" and waits for the next run (they run hourly). The rounds go in this order: Instagram comments, Instagram DMs, Facebook comments, Messenger. The run ends with one summary: one line for Instagram, one for Facebook.
+
 ## Switches
 
 - `modo.txt` = `enviar` and the repo variable `PUBLICAR_SARA` = `on`: posts. If the variable is not `on`, the run falls back to `simulacro`.
 - `modo.txt` = `simulacro`: reads for real and prints what it would answer, posts nothing.
-- `modo.txt` = `apagado`: does nothing. That is the brake. Each of `modo_dm.txt` and `modo_imagen.txt` brakes its own part the same way.
-- A Meta permission, token or limit error turns the run red.
+- `modo.txt` = `apagado`: does nothing, on Instagram or Facebook. That is the brake. Each of `modo_dm.txt`, `modo_imagen.txt` and `modo_fb.txt` brakes its own part the same way.
+- A Meta permission, token or limit error in the Instagram comment round turns the run red.
 
 ## What the token needs
 
