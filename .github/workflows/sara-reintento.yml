@@ -1,0 +1,31 @@
+# Safety net for Sara's one-offs (16-dic-2026). publicar.yml keeps one running and ONE pending run (concurrency group `publicar`, shared with NAOS and Dee Dee).
+# When three dispatches land in the same latido beat, the older pending run is cancelled and its one-off has already disabled itself: the piece never posts.
+# This job runs 15 minutes after each beat, finds Sara pieces that are 20+ minutes late with no 'publicar ok' row and whose last run was CANCELLED, and
+# dispatches publicar.yml for them again (one every 70 s, at most 4). A piece whose last run failed is never retried here. The claim tag in publicar.py still
+# refuses a piece that already went out. Valve: only while PUBLICAR_SARA is on.
+name: sara reintento
+on:
+  schedule:
+    - cron: "22,52 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: sara-reintento
+  cancel-in-progress: false
+jobs:
+  reintentar:
+    if: vars.PUBLICAR_SARA == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            earn/naos/motor
+            earn/naos/medicion
+      - name: Retry cancelled Sara pieces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 earn/naos/motor/sara_reintento.py --repo "$GITHUB_REPOSITORY" --apply
