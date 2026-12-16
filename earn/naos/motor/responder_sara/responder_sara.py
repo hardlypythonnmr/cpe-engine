@@ -207,6 +207,12 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     res = {"modo": modo, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0, "errores": [], "fatal": False}
     convs = api.pg_get(f"{api.page_id}/conversations", {"platform": "instagram", "limit": "30",
                        "fields": "id,updated_time,messages.limit(6){id,message,from,created_time}"}).get("data", [])
+    if not convs:   # diagnosis only (GET): does the account's own conversations edge, with the user token, see anything?
+        try:
+            alt = api.get("me/conversations", {"platform": "instagram", "limit": "5", "fields": "id,updated_time"}).get("data", [])
+            print(f"  diagnóstico: por la Página 0 conversaciones; por la cuenta {len(alt)}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  diagnóstico: por la Página 0 conversaciones; por la cuenta error {getattr(e, 'clase', type(e).__name__)}: {getattr(e, 'linea', lambda: '')()}")
     cand = []
     minimo = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
     for c in convs:
