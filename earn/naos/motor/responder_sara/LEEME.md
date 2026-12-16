@@ -6,9 +6,9 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
 | `responder.py`, `replies.json` | the sorting rules and the bank of lines (Spanish and English, flirty, generic endearments, all pointing to the link in the bio). Copies: the source is n-system `earn/sara/responder/`; change it there, then copy |
-| `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments) |
+| `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt`, `modo_like.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments), one for the likes on the comments she answers (Instagram and Facebook) |
 | `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
-| `prueba_responder_sara.py` | 92 checks with a simulated Instagram and Facebook Page (58 Instagram, 34 Facebook): `python3 prueba_responder_sara.py` |
+| `prueba_responder_sara.py` | 118 checks with a simulated Instagram and Facebook Page (58 Instagram, 34 Facebook, 26 likes): `python3 prueba_responder_sara.py` |
 | `.github/workflows/responder-sara.yml` | runs it every hour, all day (:23), and by hand |
 
 ## What it will and will not do
@@ -18,7 +18,7 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 - Never romantic, never declares feelings, never asks for money, gifts, numbers or meetings. Money, gifts, numbers and meeting asks get a polite no and the link in the bio.
 - Money, minors, threats, legal and extortion words are never answered: they go to N as permalinks in one GitHub issue (no third-party text), label `sara-responder`.
 - Limits in code: only top-level comments 10 minutes to 72 hours old, on posts from the last 14 days; nothing under a thread she already answered; one reply per person per 24 h; at most 8 per run and 40 per 24 h (counted from her own replies on Instagram, so there is no state file); 20 to 60 seconds between replies.
-- No likes (the Instagram API has no like endpoint), no follows, no mentions.
+- She likes every comment she answers, right before the reply (see Likes below). No follows, no mentions.
 - Direct messages (N, 16 Dec 2026: "answer comments and messages"): the token has `instagram_manage_messages`, so the same runner also answers DMs through the Page (`GET /{page}/conversations?platform=instagram`, `POST /{page}/messages`, `messaging_type RESPONSE`). Own switch: `modo_dm.txt` (`apagado` | `simulacro` | `enviar`; `enviar` also needs `PUBLICAR_SARA` = on). Only when the person wrote last, 5 minutes to 24 hours ago (Meta's reply window), with text; one automated answer per conversation per 24 hours and none if she or N already wrote in the thread; same bank and sorting (in a DM "the comments" becomes "here"); money, minors, threats and legal words go to N as one issue (conversation ids only). It never prints what people wrote. Needs "Allow access to messages" on in the Instagram app (Settings, Messages and story replies, Message controls, Connected tools).
 
 ## Photos in direct messages
@@ -49,6 +49,21 @@ N, 16 Dec 2026: "Haz el resto para dejar todo esto listo y armado con respuestas
 - To stop Facebook only: set `modo_fb.txt` to `apagado`.
 
 Documented by Meta, not yet tested live: the Page Feed reference (`pages_read_engagement`, `pages_read_user_content`; user info only with a Page token; up to 100 posts a request), the comments reference (reply as the Page with `pages_manage_engagement`; `filter=toplevel`; `can_comment`), the conversations reference for Messenger (it lists `pages_manage_metadata`, `pages_read_engagement` and `pages_messaging`; the token's granted list as told on 16 Dec 2026 does not name `pages_manage_metadata`, so the first run may show 0 conversations and the diagnosis line will say it), and the Send API (`POST /{page}/messages`, `RESPONSE` inside the 24 h window, image attachment by URL). Sources: developers.facebook.com/docs/graph-api/reference/page/feed, /object/comments, /page/conversations, /messenger-platform/send-messages (read 16 Dec 2026).
+
+## Likes
+
+N, 16 Dec 2026: "darle like a todos los comentarios que responde".
+
+- What: in `enviar`, each comment the round answers gets a like right before its reply, then a 1 to 3 second pause, then the reply. The set is exactly the replies: classified with confidence, in the age window, one per person, within the caps and the time budget. Sensitive, unsure, spam and skipped comments get no like, because they get no reply. A comment the caps or the time budget leave out gets no like either.
+- Instagram: `POST /{ig-user-id}/likes` with `comment_id` (Instagram API with Facebook Login, `ApiIG.like_ig`). Meta asks for `instagram_basic` and `instagram_manage_engagement`; it answers `{"success": true}`; liking something already liked has no effect; content of private accounts cannot be liked; more than 50 requests in 5 seconds locks the account for an hour. At most 8 likes a run (the reply cap), each followed by 1 to 3 s and then the reply, and 20 to 60 s between replies, so that limit cannot be reached.
+- Facebook: `POST /{comment-id}/likes` with the Page token (`ApiIG.like_fb`). Meta's Object Likes reference lists Comment among the objects, asks for a Page token of someone with the CREATE_CONTENT task and `pages_manage_engagement` (the token has it), and answers `{"success": true}`. At most 8 a run.
+- Soft failure: a like never stops, delays or turns red the reply or the run. A permission, token or limit error, or 3 failed likes in a round, stop likes for the rest of that round and print ONE line, for example `like en Instagram: falta instagram_manage_engagement en la llave (Meta PERMISO, code 200)` (error class and Meta code, never a secret). Any other failed like is skipped and the reply goes out. Each request waits at most 15 seconds.
+- The missing permission: the system-user token's permission list, as the run prints it on 16 Dec 2026, does not include `instagram_manage_engagement`. Until N adds it to the token, every run will show that one line for Instagram, and the replies keep going. Facebook likes should work with the current token.
+- Summary: the Instagram comments line and the Facebook comments line gain `likes N de M` (M is what the round planned to answer, N what Meta accepted), `fallidos` when some failed, and the note in brackets. Each round's own summary prints `modo_like <modo>: likes N de M`.
+- Switch: `modo_like.txt` = `enviar` (as shipped) | `simulacro` | `apagado`, for Instagram and Facebook together; a missing file reads as `apagado`. `enviar` also needs `PUBLICAR_SARA` = on and the comment round itself in `enviar`; otherwise likes run as `simulacro`, which prints counts only and sends nothing.
+- To stop the likes: set `modo_like.txt` to `apagado`. The replies keep going.
+
+Documented by Meta, not yet tested live: both like endpoints above, their responses and error codes. Sources: developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/user-likes and developers.facebook.com/docs/graph-api/reference/object/likes (read 16 Dec 2026).
 
 ## Time
 
