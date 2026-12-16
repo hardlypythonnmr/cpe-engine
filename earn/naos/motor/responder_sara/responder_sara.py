@@ -140,6 +140,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None):
             continue
         if not segura:
             res["dudosos"] += 1
+            res.setdefault("dudosos_txt", []).append({"id": c["id"], "texto": re.sub(r"\s+", " ", re.sub(r"[<>`]", "", texto))[:140]})
             continue
         candidatos.append((tc, m, c, cat, user, R.lang_of(texto)))
     candidatos.sort(key=lambda x: x[0])
@@ -349,6 +350,8 @@ def resumen(res):
               f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
     for x in res["para_responder"]:
         lineas.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}] -> {x['respuesta']}")
+    for x in res.get("dudosos_txt", []):
+        lineas.append(f"  ? sin tocar (no está claro qué responder): {x['id']}: {x['texto']}")
     for x in res["escalar"]:
         lineas.append(f"  ! para N: comentario {x['id']} en {x['post']}")
     for e in res["errores"]:
