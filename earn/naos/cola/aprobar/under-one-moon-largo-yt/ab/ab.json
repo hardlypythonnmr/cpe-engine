@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "under-one-moon-largo-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-16T12:16:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "1 Hour of Moon Affirmations for Women | I Am Powerful, I Am at Peace | Repeat After Me",
+   "miniatura": "../portada.jpg",
+   "sha256": "59aecbd9ccc5c06f4762eab28fb409c716b0e0299edd6ec3f9c6b675b87836d8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "210 I Am Affirmations for Women Under the Moon | 1 Hour, Calm Female Voice, Repeat After Me",
+   "miniatura": "b.jpg",
+   "sha256": "7e6ca7dc9399eb4619c5afe7e055728be43466327b47c52038925bac0ea79493",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "master.mp4@1344.00s",
+    "sha256_cuadro": "805e58335fd9b45b0bd26b1655aa41a580dc8cd8928746399a8ceaf61db131b1",
+    "detalle": 81.27,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Moon Affirmations for Women Before Bed | 1 Hour of I Am Affirmations",
+   "miniatura": "c.jpg",
+   "sha256": "557643dc3a214e3a017c5f3f43d70beeb6a9a2d8f8ace45233ef0125e85dd2c3",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "I am at peace",
+   "rotulo_info": {
+    "tam_letra": 75,
+    "lineas": [
+     "I am at peace"
+    ],
+    "caja": [
+     64,
+     526,
+     519,
+     137
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "master.mp4@888.00s",
+    "sha256_cuadro": "b45f7b4646c553229300178d4871ae946b914a5d64706db6b205a179f9e977ca",
+    "detalle": 71.53,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "count + voice: names the 210 lines and the calm female voice people search for",
+  "c": "night use without a sleep promise"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 12,
+  "a_b": 11,
+  "a_c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5b7a5094eafba519"
+}
