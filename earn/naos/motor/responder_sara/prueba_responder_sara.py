@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Tests for responder_sara.py with a simulated Instagram (no network, no credentials): python3 prueba_responder_sara.py"""
+import datetime as dt
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import responder_sara as S  # noqa: E402
+
+AHORA = dt.datetime(2026, 12, 17, 12, 0, tzinfo=dt.timezone.utc)
+YO = "sarasalazar.69"
+
+
+def t(minutos):
+    return (AHORA - dt.timedelta(minutes=minutos)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+
+
+class Falso:
+    def __init__(self, posts, comentarios):
+        self.posts, self.comentarios, self.enviados, self.fallos = posts, comentarios, [], {}
+
+    def get(self, ruta, params=None):
+        if ruta == "me/media":
+            return {"data": self.posts}
+        pid = ruta.split("/")[0]
+        return {"data": self.comentarios.get(pid, [])}
+
+    def post(self, ruta, params=None):
+        cid = ruta.split("/")[0]
+        if cid in self.fallos:
+            raise self.fallos[cid]
+        self.enviados.append((cid, params["message"]))
+        return {"id": "r" + cid}
+
+
+class ErrFatal(Exception):
+    clase = "PERMISO"
+
+    def linea(self):
+        return "Meta error: permission"
+
+
+def com(i, texto, user, minutos=60, respuestas=()):
+    c = {"id": str(i), "text": texto, "username": user, "timestamp": t(minutos)}
+    if respuestas:
+        c["replies"] = {"data": [{"id": "x" + str(i), "text": "ok", "username": u, "timestamp": t(m)} for u, m in respuestas]}
+    return c
+
+
+def post(pid="p1", n=5, dias=1):
+    return {"id": pid, "permalink": f"https://www.instagram.com/p/{pid}/", "timestamp": t(dias * 1440), "comments_count": n}
+
+
+def correr(coms, modo="enviar", posts=None, **kw):
+    api = Falso(posts or [post()], {"p1": coms})
+    for k, v in kw.items():
+        setattr(api, k, v)
+    res = S.ronda(api, modo, AHORA, YO, dormir=lambda s: None)
+    return api, res
+
+
+def prueba(nombre, cond, extra=""):
+    print(("ok   " if cond else "FALLA"), nombre, extra)
+    return cond
+
+
+def main():
+    ok = True
+    # 1. basic answer, language, link in bio, no URL
+    api, r = correr([com(1, "qué linda estás 😍", "ana"), com(2, "you're gorgeous", "bob")])
+    ok &= prueba("answers a compliment in each language", len(api.enviados) == 2 and r["enviados"] == 2)
+    es = [m for c, m in api.enviados if c == "1"][0]
+    en = [m for c, m in api.enviados if c == "2"][0]
+    ok &= prueba("Spanish reply for Spanish, English for English", ("link de mi bio" in es or "link en mi bio" in es or "mi bio" in es) and "bio" in en and "mi bio" not in en)
+    ok &= prueba("every reply points to the bio and carries no URL or mention", all("bio" in m and "http" not in m and "@" not in m for _, m in api.enviados))
+    # 2. simulacro posts nothing
+    api, r = correr([com(1, "hola reina", "ana")], modo="simulacro")
+    ok &= prueba("simulacro posts nothing but plans the reply", not api.enviados and len(r["para_responder"]) == 1)
+    # 3. her own comments, answered threads, too new, too old
+    api, r = correr([com(1, "gracias", YO), com(2, "linda", "a", respuestas=[(YO, 30)]), com(3, "linda", "b", minutos=3),
+                     com(4, "linda", "c", minutos=73 * 60), com(5, "linda", "d")])
+    ok &= prueba("skips her own, answered, too new (<10 min) and too old (>72 h)", [c for c, _ in api.enviados] == ["5"])
+    # 4. one reply per person per run and per 24 h
+    api, r = correr([com(1, "linda", "ana"), com(2, "hermosa", "ana"), com(3, "linda", "luis", respuestas=[]),
+                     com(4, "hermosa", "zoe"), com(10, "x", "zoe", respuestas=[(YO, 120)])])
+    users = {c: u for c, u in [("1", "ana"), ("2", "ana"), ("4", "zoe")]}
+    enviados = [c for c, _ in api.enviados]
+    ok &= prueba("one reply per person per run", sorted(enviados).count("1") + sorted(enviados).count("2") == 1)
+    ok &= prueba("nobody she already answered in the last 24 h gets a second one", "4" not in enviados)
+    # 5. sensitive goes to N, spam and negativity are left alone, unsure is left alone
+    api, r = correr([com(1, "tengo 15 años", "k"), com(2, "follow me https://bit.ly/x", "s"), com(3, "this is cringe", "h"),
+                     com(4, "@juli mira esto", "m"), com(5, "por qué subes esto?", "q"), com(6, "dame tu número", "n")])
+    enviados = [c for c, _ in api.enviados]
+    ok &= prueba("minor goes to N with no reply and no text", [x["id"] for x in r["escalar"]] == ["1"] and "1" not in enviados and "text" not in r["escalar"][0])
+    ok &= prueba("spam and negativity get nothing", "2" not in enviados and "3" not in enviados)
+    ok &= prueba("tags and open questions the rules cannot place are left alone", "4" not in enviados and "5" not in enviados and r["dudosos"] == 2)
+    ok &= prueba("a request for her number gets the polite no", enviados == ["6"])
+    # 6. truth about being AI
+    api, r = correr([com(1, "are you real?", "q"), com(2, "eres una IA?", "w")])
+    ok &= prueba("'are you real / eres IA' always gets the truth", len(api.enviados) == 2 and all(("AI" in m or "IA" in m) for _, m in api.enviados))
+    # 7. caps
+    muchos = [com(i, "linda", f"u{i}", minutos=60 + i) for i in range(1, 30)]
+    api, r = correr(muchos)
+    ok &= prueba("at most 8 per run", len(api.enviados) == S.MAX_RONDA)
+    ya = [com(100 + i, "x", f"v{i}", respuestas=[(YO, 60)]) for i in range(35)]
+    api, r = correr(ya + muchos)
+    ok &= prueba("24 h cap counts her own replies on Instagram (35 done -> 5 left)", len(api.enviados) == 5, f"({len(api.enviados)})")
+    ya40 = [com(200 + i, "x", f"w{i}", respuestas=[(YO, 60)]) for i in range(40)]
+    api, r = correr(ya40 + muchos)
+    ok &= prueba("at 40 in 24 h she stops", not api.enviados)
+    # 8. posts: old posts and posts without comments are not read
+    api = Falso([post("old", dias=20), post("p1", n=0)], {"old": [com(1, "linda", "a")], "p1": [com(2, "linda", "b")]})
+    r = S.ronda(api, "enviar", AHORA, YO, dormir=lambda s: None)
+    ok &= prueba("posts older than 14 days or with no comments are not read", not api.enviados and r["posts"] == 0)
+    # 9. a fatal Meta error stops the run; a minor one does not
+    api, r = correr([com(1, "linda", "a"), com(2, "hermosa", "b"), com(3, "bella", "c")], fallos={"1": ErrFatal()})
+    ok &= prueba("a permission error stops the run and is reported", r["fatal"] and not api.enviados)
+
+    class Menor(Exception):
+        clase = "MEDIA"
+
+    api, r = correr([com(1, "linda", "a"), com(2, "hermosa", "b")], fallos={"1": Menor()})
+    ok &= prueba("a minor error on one comment does not stop the others", not r["fatal"] and [c for c, _ in api.enviados] == ["2"])
+    # 10. the output control and the bank
+    ok &= prueba("control rejects links, mentions, no-bio lines and a real_ai line that does not say AI",
+                 not S.control("mira https://x.com mi bio", "praise") and not S.control("hola @ana, mi bio", "praise")
+                 and not S.control("gracias", "praise") and not S.control("soy yo, el link en mi bio", "real_ai") and S.control("soy una IA, link en mi bio", "real_ai"))
+    bad = []
+    for cat, langs in S.R.BANK["categories"].items():
+        for lang, lines in langs.items():
+            for ln in lines:
+                x = ln.replace("{e}", "papi")
+                if not S.control(x, cat):
+                    bad.append((cat, lang, ln))
+    ok &= prueba("every line of the bank passes the output control", not bad, str(bad[:2]))
+    ok &= prueba("no line in the bank asks for money, data or a meeting, or declares feelings",
+                 not [1 for langs in S.R.BANK["categories"].values() for ls in langs.values() for ln in ls
+                      if S.re.search(r"te amo|i love you|te quiero|i miss you|te extra|send me|mándame|dame tu|pay me|págame|nos vemos|let's meet", ln.lower())])
+    print("\nTODO BIEN" if ok else "\nHAY FALLAS")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

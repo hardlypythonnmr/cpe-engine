@@ -1,0 +1,52 @@
+# responder-sara: Sara Salazar answers the comments on her own posts (N, 16-dic-2026: "have her start answering ... now",
+# "do whatever you have to so she answers"). Code and rules: earn/naos/motor/responder_sara/ (LEEME.md).
+# No model is involved: every reply is a line from the bank N approved (replies.json), flirty, in the commenter's language, pointing to the
+# link in the bio; "are you real / AI" always gets the truth. It reads her posts' comments and POSTs /{comment-id}/replies, nothing else:
+# no likes (the API has none), no DMs, no follows, no mentions.
+# Mode: earn/naos/motor/responder_sara/modo.txt (apagado | simulacro | enviar), or the `modo` input by hand. In enviar it also needs the
+# repo variable PUBLICAR_SARA = on (N's valve for Sara); without it the run is a simulacro.
+# Brake: set modo.txt to apagado (or turn PUBLICAR_SARA off). Sensitive comments (money, minors, threats) are never answered: one issue
+# with permalinks, no text, goes to N. A Meta permission or token error turns the run red, so GitHub tells N.
+# Minutes: ~1 per run, 9 runs a day (~270 a month). By hand: Actions > responder-sara > Run workflow.
+name: responder-sara
+
+on:
+  schedule:
+    - cron: "23 12,14,16,18,20,22,0,2,4 * * *"   # every two hours from 07:23 to 23:23 Medellin, off the hour
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "apagado | simulacro | enviar (empty = what modo.txt says)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  issues: write   # only to open the one issue with permalinks of what goes to N
+
+concurrency: { group: responder-sara, cancel-in-progress: false }
+
+jobs:
+  responder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /earn/naos/motor/
+      - name: Answer the comments
+        env:
+          SARA_INSTAGRAM_TOKEN: ${{ secrets.SARA_INSTAGRAM_TOKEN }}
+          VALVULA: ${{ vars.PUBLICAR_SARA }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MODO: ${{ inputs.modo }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          args=(--issue)
+          [ -n "$MODO" ] && args+=(--modo "$MODO")
+          python3 earn/naos/motor/responder_sara/responder_sara.py "${args[@]}"
