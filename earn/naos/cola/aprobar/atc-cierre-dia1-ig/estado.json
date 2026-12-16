@@ -1,0 +1,31 @@
+{
+ "slug": "atc-cierre-dia1-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T01:15:00Z",
+ "datos_utc": "2026-12-16T00:20:00Z",
+ "hash_contenido": "5d94f3d53b7af1abf99647bcb2ccfe0567f36931ef08c8c84bdff3d9fd37c180",
+ "hashes": {
+  "reel": "2610add4c76374add8f6de607bef6374a919f43d7dbaa636f998d299e81e307e"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T00:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post if checks pass",
+  "decidido_utc": "2026-12-16T00:20:00Z",
+  "version": 1,
+  "hash_contenido": "5d94f3d53b7af1abf99647bcb2ccfe0567f36931ef08c8c84bdff3d9fd37c180",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T00:20:00Z: Post if checks pass",
+  "registrado_utc": "2026-12-16T00:38:07Z"
+ }
+}

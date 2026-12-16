@@ -1,0 +1,62 @@
+{
+ "slug": "atc-cierre-dia1-ig",
+ "titulo": "Day 1, read from the record.",
+ "clave": "2026-12-16|atc-cierre-dia1-ig",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Hallucinated Alpha's Day 1 close, Pilot's and Allocator's books from $1,000 with Pilot ahead by $1.73, the board's call too early, with a synthetic voice and captions.",
+ "datos_utc": "2026-12-16T00:20:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 e03ec8cf2f71bb5e0713687602fb8704ac67fba180656b73571affc7c8756805 equals the one named; earn/content-production-enterprise/channels/trading-desk/renderers/salidas/cierre-1v1-dia1-voz.mp4 (n-system, branch claude/modest-thompson-hos9xv, rendered 16 Dec 00:33Z)"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "40.4 s, 1080x1920, 30/1 fps, h264 + aac, 1.8 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.1 LUFS integrated, -1.9 dBTP true peak"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "revision.json fallas [] ; 6257 figures checked against cierre-1v1-dia1.datos.json, 0 outside the data, 0 clashes, legal line 0 faults; Whisper heard 66 of 66 caption words, none missed"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voice (ElevenLabs), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "caption is the [post] text of the render (texto_post, cierre-1v1-dia1.numeros.json); ends with the demo-account line"
+  }
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/channels/trading-desk/renderers/salidas/cierre-1v1-dia1-voz.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "sha256": "e03ec8cf2f71bb5e0713687602fb8704ac67fba180656b73571affc7c8756805",
+  "version": "Day 1 close, voz (render 16 Dec 00:33Z)",
+  "nota": "video.mp4 is this file, byte for byte"
+ },
+ "caption": "Day 1, read from the record.\n\nDay 1, from the record: both books reset to $1,000 at 7:11 PM ET. Pilot's first call: take BNB, at 38% odds. At the close, Pilot led by $1.73. Orders today: Pilot 6, Allocator 6; Pilot skipped 0. Per unit of risk it is too early to call: the score needs 48 hours of both desks. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Follow along: Day 2 closes tomorrow. Voice made with AI.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "pie": "Season 1 on YouTube: link in bio.",
+ "tags_youtube": [],
+ "canales": [
+  "reel"
+ ],
+ "sale_utc": "2026-12-16T01:15:00Z"
+}
