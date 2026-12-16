@@ -1,0 +1,31 @@
+{
+ "slug": "explore-topo-h-reel",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-16T18:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "282246aed0e671da8badcfeed1e2bed4dc845880d9867a569877d0bd5c9b5f2e",
+ "hashes": {
+  "reel": "946aae14ed582e1abfa78d20321003a1f7f3f76a171ea523a7abc948bb7348fd"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T12:15:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post as Reel-only (Recommended)",
+  "decidido_utc": "2026-12-16T12:15:00Z",
+  "version": 1,
+  "hash_contenido": "282246aed0e671da8badcfeed1e2bed4dc845880d9867a569877d0bd5c9b5f2e",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T12:15:00Z: Post as Reel-only (Recommended)",
+  "registrado_utc": "2026-12-16T12:19:52Z"
+ }
+}
