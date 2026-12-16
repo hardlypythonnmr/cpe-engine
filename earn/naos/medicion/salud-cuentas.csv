@@ -29,3 +29,5 @@ utc,canal,plataforma,resultado,detalle
 2026-12-13T07:44:34Z,deedee,instagram,FAIL,"FAIL: the token is for @hallucinatedalpha (17841441415985060), not @artdirection_dd."
 2026-12-14T08:17:17Z,naos,instagram,OK,"OK: valid token, @naos.v3 (MEDIA_CREATOR), quota 4/50 in 24 h, expires 2027-02-09 (57 days, from token_estado.json)."
 2026-12-15T14:26:21Z,naos,instagram,OK,"OK: valid token, @naos.v3 (MEDIA_CREATOR), quota 5/50 in 24 h, expires 2027-02-09 (55 days, from token_estado.json)."
+2026-12-16T08:49:47Z,naos,instagram,OK,"OK: valid token, @naos.v3 (MEDIA_CREATOR), quota 9/50 in 24 h, expires 2027-02-09 (55 days, from token_estado.json)."
+2026-12-16T08:49:47Z,deedee,instagram,OK,"OK: valid token, @hallucinatedalpha (business), quota 4/100 in 24 h, system user token (Facebook Login): it does not expire."
