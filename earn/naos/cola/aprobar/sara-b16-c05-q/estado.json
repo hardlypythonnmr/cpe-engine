@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b16-c05-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-21T20:15:00Z",
+ "datos_utc": "",
+ "hash_contenido": "cb14972f643785a4dc753e2f96bf5dce450471ce26aba2c4577cf6c20f7a175b",
+ "hashes": {
+  "carrusel": "af3e8b47853be28d88100d5d3a93cb489fc5b59c68a87772352ba381a9a5db01"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "cb14972f643785a4dc753e2f96bf5dce450471ce26aba2c4577cf6c20f7a175b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-16T18:55:44Z"
+ }
+}
