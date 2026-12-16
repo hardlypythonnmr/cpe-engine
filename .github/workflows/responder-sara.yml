@@ -1,13 +1,14 @@
 # responder-sara: Sara Salazar answers the comments on her own posts (N, 16-dic-2026: "have her start answering ... now",
 # "do whatever you have to so she answers"). Code and rules: earn/naos/motor/responder_sara/ (LEEME.md).
 # No model is involved: every reply is a line from the bank N approved (replies.json), flirty, in the commenter's language, pointing to the
-# link in the bio; "are you real / AI" always gets the truth. It reads her posts' comments and POSTs /{comment-id}/replies, nothing else:
-# no likes (the API has none), no DMs, no follows, no mentions.
-# Mode: earn/naos/motor/responder_sara/modo.txt (apagado | simulacro | enviar), or the `modo` input by hand. In enviar it also needs the
+# link in the bio; "are you real / AI" always gets the truth. It answers her Instagram comments (POST /{comment-id}/replies) and her
+# direct messages (a kind text and one AI-labelled photo from the approved bank), and, once the Facebook rounds are merged, the comments
+# and Messenger messages on her Facebook Page. No likes, no follows, no mentions.
+# Mode: earn/naos/motor/responder_sara/modo.txt, modo_dm.txt, modo_imagen.txt (and modo_fb.txt) (apagado | simulacro | enviar), or the `modo` input by hand. In enviar it also needs the
 # repo variable PUBLICAR_SARA = on (N's valve for Sara); without it the run is a simulacro.
 # Brake: set modo.txt to apagado (or turn PUBLICAR_SARA off). Sensitive comments (money, minors, threats) are never answered: one issue
 # with permalinks, no text, goes to N. A Meta permission or token error turns the run red, so GitHub tells N.
-# Minutes: ~1 per run, 24 runs a day (~720 a month). By hand: Actions > responder-sara > Run workflow.
+# Minutes: 1 to 12 per run (replies wait 20 to 60 s between each), 24 runs a day. By hand: Actions > responder-sara > Run workflow.
 name: responder-sara
 
 on:
@@ -29,7 +30,7 @@ concurrency: { group: responder-sara, cancel-in-progress: false }
 jobs:
   responder:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
