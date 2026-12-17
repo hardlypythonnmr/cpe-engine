@@ -1,0 +1,31 @@
+{
+ "slug": "atc-cierre-dia2-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-17T01:35:00Z",
+ "datos_utc": "2026-12-17T00:16:31Z",
+ "hash_contenido": "6f3c56c28170a6e35e97aba625029c0043c60c2f25eaaa2abb69df484ef47a2c",
+ "hashes": {
+  "reel": "583412816ba9a76d66baf7f5a9c09a0f69652526c32bf7c6f6bd6be14dcc105f"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-17T00:37:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "i sign off and approve eevrything tilll monday",
+  "decidido_utc": "2026-12-17T00:37:00Z",
+  "version": 1,
+  "hash_contenido": "6f3c56c28170a6e35e97aba625029c0043c60c2f25eaaa2abb69df484ef47a2c",
+  "leyenda": "aprobado por N en la mesa, 2026-12-17T00:37:00Z: i sign off and approve eevrything tilll monday",
+  "registrado_utc": "2026-12-17T00:37:28Z"
+ }
+}

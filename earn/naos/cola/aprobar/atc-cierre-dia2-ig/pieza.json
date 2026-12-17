@@ -1,0 +1,62 @@
+{
+ "slug": "atc-cierre-dia2-ig",
+ "titulo": "Day 2, read from the record.",
+ "clave": "2026-12-17|atc-cierre-dia2-ig",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16, on an arcade handheld: Hallucinated Alpha's Day 2 close, Allocator ahead by $3.30, Pilot ahead matched for risk, orders Pilot 6 and Allocator 7, with a synthetic voice and captions.",
+ "datos_utc": "2026-12-17T00:16:31Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "seccion": "atc",
+ "revisiones": [
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "sha256 92c2dee1e571efd5ea4d655f9e8c68904fbb02c4bf25cb5aa6f07977370351c0 equals the one named; earn/content-production-enterprise/channels/trading-desk/renderers/salidas/cierre-1v1-dia2-voz.mp4 (n-system, branch claude/modest-thompson-hos9xv, rendered 17 Dec 00:31Z)"
+  },
+  {
+   "que": "Format",
+   "estado": "OK",
+   "nota": "19.8 s, 1080x1920, 30/1 fps, h264 + aac, 0.9 MB"
+  },
+  {
+   "que": "Loudness",
+   "estado": "OK",
+   "nota": "-14.2 LUFS integrated, -1.7 dBTP true peak"
+  },
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "revision.json fallas [] ; 2070 figures checked against cierre-1v1-dia2.datos.json, 0 outside the data, 0 clashes, legal line 0 faults; Whisper heard 32 of 32 caption words, none missed"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: YouTube containsSyntheticMedia, Instagram is_ai_generated (Meta changelog 22-jun-2026); synthetic voice (Kokoro), pixel art drawn in code with AI"
+  },
+  {
+   "que": "Copy",
+   "estado": "OK",
+   "nota": "caption is the [post] text of the render (texto_post, cierre-1v1-dia2.numeros.json); ends with the demo-account line"
+  }
+ ],
+ "silencioso": false,
+ "marca": "mercury",
+ "fuente": {
+  "archivo": "earn/content-production-enterprise/channels/trading-desk/renderers/salidas/cierre-1v1-dia2-voz.mp4",
+  "rama": "claude/modest-thompson-hos9xv",
+  "sha256": "92c2dee1e571efd5ea4d655f9e8c68904fbb02c4bf25cb5aa6f07977370351c0",
+  "version": "Day 2 close, voz (render 17 Dec 00:31Z)",
+  "nota": "video.mp4 is this file, byte for byte"
+ },
+ "caption": "Day 2, read from the record.\n\nDay 2, from the record: Allocator leads by $3.30. Six wakes: 1 taken, 1 skipped. Orders: Pilot 6, Allocator 7. Matched for risk, Pilot is ahead. Pilot flies P2, the bold book; Allocator runs P3, the careful book. They're desks run by AI agents. Follow along: Day 3 closes tomorrow. Voice made with AI.\n\nSeason 1 on YouTube: link in bio.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "pie": "Season 1 on YouTube: link in bio.",
+ "tags_youtube": [],
+ "canales": [
+  "reel"
+ ],
+ "sale_utc": "2026-12-17T01:35:00Z"
+}
