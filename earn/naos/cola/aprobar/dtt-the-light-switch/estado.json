@@ -1,9 +1,9 @@
 {
  "slug": "dtt-the-light-switch",
- "issue": 98,
- "version": 1,
- "estado": "vetada",
- "sale_utc": "2027-01-07T15:15:00Z",
+ "issue": null,
+ "version": 2,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-20T15:00:00Z",
  "datos_utc": "",
  "hash_contenido": "e4214fa0680df3aaca1202392646176d6cf86edff581eca29d8fdf47b358cdf7",
  "hashes": {
@@ -12,14 +12,28 @@
  "canales": [
   "reel"
  ],
- "comentario_vista_previa_id": 6886622807,
  "fix": false,
- "aprobador": "hardlypythonnmr",
+ "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "tanda": "enea-0107",
- "aprobado_evento_utc": "2026-11-15T11:55:29Z",
- "issue_n_system": 1408,
- "retirado_utc": "2026-12-15T19:15:11Z",
- "retirado_por": "N (D-467): «Pull, redraw best»"
+ "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-17T16:08:53Z",
+  "de_version": 1,
+  "de_estado": "vetada",
+  "de_hash": "e4214fa0680df3aaca1202392646176d6cf86edff581eca29d8fdf47b358cdf7",
+  "retirado": false,
+  "cita": "N, 4-dic-2026 13:05Z, decisions page, veto: \"Que entren también\""
+ },
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-04T13:05:56Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\" · N, 4-dic-2026 13:05Z, decisions page, veto: \"Que entren también\"",
+  "decidido_utc": "2026-12-04T13:05:56Z",
+  "version": 2,
+  "hash_contenido": "e4214fa0680df3aaca1202392646176d6cf86edff581eca29d8fdf47b358cdf7",
+  "leyenda": "aprobado por N en la mesa, 2026-12-04T13:05:56Z: If they can be rescheduled, reprogrammed, uploaded to YouTube and published, I think that will be fine, because if this is an experiment and that's one part of the experiment, I think we should go all fucking in with all fucking everything. And I think we need to repost and replan, like everything that we have archived, built, and ready to schedule, let's schedule it. · N, 4-dic-2026, chat, repub: \"So decision number 1, yes, go all of it. Perfect. ... Everything that's built. Don't build anything new, okay?\" · N, 4-dic-2026, chat: \"Dale\" · N, 4-dic-2026 13:05Z, decisions page, veto: \"Que entren también\"",
+  "registrado_utc": "2026-12-17T16:08:54Z"
+ }
 }
