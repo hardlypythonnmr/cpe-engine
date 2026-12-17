@@ -114,6 +114,17 @@ jobs:
             timeout 150 sudo apt-get update -qq >/dev/null 2>&1 || true
             sleep $((i * 20))
           done
+          # fallback when the apt mirror is down (16-dic 23Z: every video run stopped here): a static build from GitHub releases
+          for i in 1 2; do
+            if timeout 180 curl -fsSL -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+              && mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 \
+              && sudo install -m 755 /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/ \
+              && ffprobe -version >/dev/null; then
+              echo "::warning::apt could not install ffmpeg; using the static build"
+              exit 0
+            fi
+            sleep 15
+          done
           if ls "earn/naos/cola/aprobar/${SLUG}"/*.mp4 >/dev/null 2>&1; then
             # stop before the line takes the reel-claim tag, so a later run can retry (10-dic: dj-p2 and no-words-the-spare-key burned their claims)
             echo "::error::ffmpeg could not be installed and the piece has video; stopping before the claim so a later run can retry"
