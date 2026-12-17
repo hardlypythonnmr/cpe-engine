@@ -169,3 +169,7 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-17T15:14:41Z,sara,sara-b15-n215-q,instagram,publicar,2026-12-17T14:45:00Z,ok,https://www.instagram.com/stories/sarasalazar.69/4054217777886915940
 2026-12-17T15:43:06Z,naos,a-book-with-a-star,instagram,publicar,2026-12-17T15:35:00Z,ok,https://www.instagram.com/reel/DhDhp2CBQjs/
 2026-12-17T15:47:01Z,sara,sara-b18-s321-q,instagram,publicar,2026-12-17T15:20:00Z,ok,https://www.instagram.com/stories/sarasalazar.69/4054234055729203475
+2026-12-17T16:04:50Z,naos,almanac-clip-s03-t3-ig,instagram,armar,2026-12-17T16:30:00Z,alarma,no cron within 24 h of N's time: no time 30 min from other NAOS Instagram pieces and 20 min from other dispatches before 2026-12-17T18:30:00Z
+2026-12-17T16:04:50Z,naos,three-kinds-of-sorry,instagram,armar,2026-12-18T00:30:00Z,alarma,no cron within 24 h of N's time: no time 30 min from other NAOS Instagram pieces and 20 min from other dispatches before 2026-12-18T02:30:00Z
+2026-12-17T16:04:50Z,naos,almanac-clip-s04-t0-ig,instagram,armar,2026-12-18T12:30:00Z,alarma,no cron within 24 h of N's time: no time 30 min from other NAOS Instagram pieces and 20 min from other dispatches before 2026-12-18T14:30:00Z
+2026-12-17T16:04:50Z,naos,three-kinds-of-asking-for-help,instagram,armar,2026-12-18T01:15:00Z,alarma,"no cron within 24 h of N's time: NO  valvula: the repo variable PUBLICAR_NAOS is 'unset', not 'on'"
