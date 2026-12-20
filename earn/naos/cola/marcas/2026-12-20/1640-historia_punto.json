@@ -1,0 +1,18 @@
+{
+ "marca_ny": "2026-12-20 16:40",
+ "marca_utc": "2026-12-20T21:40:00Z",
+ "formato": "historia_punto",
+ "nombre": "Checkpoint Story",
+ "datos": {
+  "carpeta": "/home/runner/work/cpe-engine/cpe-engine/n-system/earn/trading-desk/regimen5/mesa/contienda"
+ },
+ "sintetico": true,
+ "plantilla": {
+  "renderer": "historia_punto.py",
+  "version": "c24dac63e783"
+ },
+ "decision": "no",
+ "resultado": "rechazado",
+ "razon": "REFUSED: stale: Pilot's newest equity row (2026-12-18T00:16:49Z) is 4163 min old at the slot (over 90)",
+ "tarde_min": 29.8
+}
