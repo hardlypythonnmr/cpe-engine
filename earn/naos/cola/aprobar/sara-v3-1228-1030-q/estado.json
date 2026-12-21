@@ -1,0 +1,31 @@
+{
+ "slug": "sara-v3-1228-1030-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-28T15:30:00Z",
+ "datos_utc": "",
+ "hash_contenido": "c0d465aaaf3340233f8f8af6f754444144231782644abf78af2c89d8bb500776",
+ "hashes": {
+  "historia": "ab2a4f68829c051c26cd3bf8f3bf81dbd2515ff91b3beee2ddab9305a16f9767"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "c0d465aaaf3340233f8f8af6f754444144231782644abf78af2c89d8bb500776",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T23:26:43Z"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "sara-reel-sr72-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-28T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "70c5e2d12527fd1bf48b71f83a10701fd15ebcc10beef93438a23a0c70056e4b",
+ "hashes": {
+  "reel": "e316e507c73be7eeca55f2a139f6cab6ab956e7280f673a2ff5a65275a22dd9d"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "70c5e2d12527fd1bf48b71f83a10701fd15ebcc10beef93438a23a0c70056e4b",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T23:26:56Z"
+ }
+}
