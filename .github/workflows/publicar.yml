@@ -58,9 +58,12 @@ on:
 permissions:
   contents: write  # the claim tag and the ledger rows on main
 
+# One run at a time, the rest wait their turn in order. Without `queue: max` GitHub keeps only ONE pending run and cancels it
+# when another arrives: three one-offs in the same latido beat lost the middle piece (its one-off had already disabled itself).
 concurrency:
   group: publicar
   cancel-in-progress: false
+  queue: max
 
 jobs:
   linea:

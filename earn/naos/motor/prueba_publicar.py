@@ -1276,6 +1276,11 @@ class TestAction(unittest.TestCase):
             self.assertEqual(linea[f"LINEA_V{i}"], "${{ vars[steps.llaves.outputs.v%d] }}" % i)
 
 
+    def test_los_despachos_hacen_cola_y_ninguno_se_cancela(self):
+        """21-dic: with one pending slot, three one-offs in one latido beat cancelled the middle publicar run and its piece never
+        posted. One run at a time still; `queue: max` keeps the others waiting (GitHub, 7-may-2026, up to 100)."""
+        self.assertEqual(self.wf["concurrency"], {"group": "publicar", "cancel-in-progress": False, "queue": "max"})
+
     def test_guardar_en_main_lleva_contenedores_y_no_se_atasca_con_otro_archivo_sin_preparar(self):
         """Primera corrida en vivo (G4a): ig.py dejó contenedores.json sin preparar y 'git pull --rebase' se negó cuatro veces.
         Corre el paso real en un clon de verdad: sale a main con contenedores.json, y un archivo suelto no lo frena."""
