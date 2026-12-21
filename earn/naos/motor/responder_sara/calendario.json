@@ -49,7 +49,7 @@
   "nueva_york": {"es": "en Nueva York", "en": "in New York", "ar": "في نيويورك", "he": "בניו יורק", "ru": "в Нью-Йорке", "ja": "ニューヨークにいる", "sitios": ["nueva_york"]}
  },
  "hilos": [
-  {"id": "libreta", "desde": "2026-12-23T07:30", "hasta": "2027-01-01T00:10",
+  {"id": "libreta", "desde": "2026-12-22T12:15", "hasta": "2027-01-01T00:10",
    "pregunta": "\\b(12|doce|twelve) (cosas|things)\\b|libreta( roja)?\\b|red notebook|your notebook|bucket list",
    "es": [
     "voy tachando de a una 📒 ¿vos cuál harías antes de la medianoche del 31? la historia sigue en mis historias y el link en mi bio",
@@ -66,12 +66,12 @@
    "es": [
     "ni yo sé todavía 🤐 abuela dijo que antes del 31 no. ¿vos qué creés que hay? en mi bio está mi rincón",
     "la caja sigue cerrada y yo sufriendo 😩 apostá: ¿cartas, plata vieja o un chisme familiar? mi bio queda ahí",
-    "cerradita todavía 🤐 me muero de curiosidad. quedate pa' cuando se abra, y mientras, mi bio"
+    "cerradita todavía 🤐 no aguanto la curiosidad. quedate pa' cuando se abra, y mientras, mi bio"
    ],
    "en": [
     "not even I know yet 🤐 grandma says not before the 31st. what's your guess? my corner is in my bio",
     "still shut and I'm suffering 😩 place your bet: letters, old coins or family gossip? my bio is right there",
-    "still locked 🤐 the curiosity is killing me. stick around for when it opens, and meanwhile, my bio"
+    "still locked 🤐 I can't take the curiosity. stick around for when it opens, and meanwhile, my bio"
    ]},
   {"id": "caja_abierta", "desde": "2027-01-01T00:10", "hasta": "2027-02-01T00:00",
    "pregunta": "\\bcaja\\b|\\bthe box\\b|what'?s in (that|the) box|that box",
@@ -103,7 +103,7 @@
     "found it! it was in the sugar bowl 😂 next to a tiny little key. my bio has the rest",
     "in the sugar bowl, can you believe it 🙈 with a tiny key for company. my bio is right there"
    ]},
-  {"id": "quien_es_l", "desde": "2027-01-01T13:00", "hasta": "2027-02-01T00:00",
+  {"id": "quien_es_l", "desde": "2026-12-30T12:00", "hasta": "2027-02-01T00:00",
    "pregunta": "qui[eé]n (es|era) (la )?l\\b|who (is|was) l\\b",
    "es": [
     "esa L me tiene sin dormir 👀 si descubro algo, sale primero en historias. mi bio queda ahí",
