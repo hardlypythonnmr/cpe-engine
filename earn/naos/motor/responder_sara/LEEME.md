@@ -5,18 +5,27 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 | file | what it is |
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
-| `responder.py`, `replies.json` | the sorting rules and the bank of lines (Spanish and English, flirty, generic endearments, all pointing to the link in the bio). Copies: the source is n-system `earn/sara/responder/`; change it there, then copy |
+| `responder.py`, `replies.json`, `calendario.json` | the sorting rules, the bank of lines (see Voice below) and where she is by date. Copies: the source is n-system `earn/sara/responder/`; change it there, then copy all three |
 | `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt`, `modo_like.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments), one for the likes on the comments she answers (Instagram and Facebook) |
 | `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
-| `prueba_responder_sara.py` | 118 checks with a simulated Instagram and Facebook Page (58 Instagram, 34 Facebook, 26 likes): `python3 prueba_responder_sara.py` |
+| `prueba_responder_sara.py` | 167 checks with a simulated Instagram and Facebook Page: `python3 prueba_responder_sara.py` |
 | `.github/workflows/responder-sara.yml` | runs it every hour, all day (:23), and by hand |
+
+## Voice, sorting and story (N, 21 Dec 2026)
+
+- Lines: paisa Spanish (voseo) and English for every category; Arabic, Hebrew, Russian and Japanese only for greeting, praise, real_ai, whereabouts and ask_needs, and only for short messages with no negation. Anything else in those, and any other script, gets no reply. None of the four was checked by a native speaker.
+- Categories: praise, flirty, emoji, greeting, how_are_you, morning, night, wish, good_day, bad_day, miss_you, whereabouts, origin, plans, ask_needs, compute, outfit, link_ask, content_ask, christmas, new_year, vote, money_or_gifts, meet_or_contact, boundary (explicit asks), real_ai, the story threads, privado (DM only) and open (no rule placed it: a neutral question back).
+- Her link: every line names the bio except bad_day, boundary and open (`sin_bio`); the output control enforces both directions.
+- `calendario.json`: `tramos` fill `{donde}` and `{plan}` by Medellín time, from the content plan of 23 Dec to July. `hilos` answer story questions (red notebook, box, ring, L) only inside their window. If the plan is not armed as written, edit or delete them. Stories in Arabic, Hebrew, Russian and Japanese are not answered.
+- Photos: a photo tagged with a place (`sitio` in `banco_imagenes.json`) only goes out while the calendar says she is there.
+- Questions back invite answers. This runner answers a comment thread once and a DM conversation once in 24 h, so N reads the follow-ups.
 
 ## What it will and will not do
 
-- No model reads or writes anything: every reply is a bank line, so a comment cannot instruct her. Spam, links, insults, negativity and anything the rules cannot place with confidence are left alone.
+- No model reads or writes anything: every reply is a bank line, so a comment cannot instruct her. Spam, links, insults and negativity are left alone. A Latin-script message no rule can place gets an `open` line (TODOS on) or is left alone (TODOS off).
 - Honest by construction: "are you real / AI / bot / fake" gets the AI-generated virtual creator line, always (the output control rejects a `real_ai` line that does not say AI).
 - Never romantic, never declares feelings, never asks for money, gifts, numbers or meetings. Money, gifts, numbers and meeting asks get a polite no and the link in the bio.
-- Money, minors, threats, legal and extortion words are never answered: they go to N as permalinks in one GitHub issue (no third-party text), label `sara-responder`.
+- Minors, crisis and self-harm, loneliness, grief and serious illness, threats, legal and extortion words are never answered: they go to N as permalinks in one GitHub issue (no third-party text), label `sara-responder`.
 - Limits in code: only top-level comments 10 minutes to 72 hours old, on posts from the last 14 days; nothing under a thread she already answered; one reply per person per 24 h; at most 8 per run and 40 per 24 h (counted from her own replies on Instagram, so there is no state file); 20 to 60 seconds between replies.
 - She likes every comment she answers, right before the reply (see Likes below). No follows, no mentions.
 - Direct messages (N, 16 Dec 2026: "answer comments and messages"): the token has `instagram_manage_messages`, so the same runner also answers DMs through the Page (`GET /{page}/conversations?platform=instagram`, `POST /{page}/messages`, `messaging_type RESPONSE`). Own switch: `modo_dm.txt` (`apagado` | `simulacro` | `enviar`; `enviar` also needs `PUBLICAR_SARA` = on). Only when the person wrote last, 5 minutes to 24 hours ago (Meta's reply window), with text; one automated answer per conversation per 24 hours and none if she or N already wrote in the thread; same bank and sorting (in a DM "the comments" becomes "here"); money, minors, threats and legal words go to N as one issue (conversation ids only). It never prints what people wrote. Needs "Allow access to messages" on in the Instagram app (Settings, Messages and story replies, Message controls, Connected tools).
@@ -25,7 +34,7 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 
 N, 16 Dec 2026: "Sara should be posting as well as answering messages even answering messages with images we have created and passed this or are properly cut".
 
-- After the kind text to a DM whose category is praise, flirty, greeting, emoji, link_ask, outfit, whereabouts or content_ask, she sends one photo from `banco_imagenes.json` (`POST /{page}/messages`, `recipient {id}`, `message {"attachment": {"type": "image", "payload": {"url": ...}}}`, `messaging_type RESPONSE`). Never for money_or_gifts, meet_or_contact, real_ai, vote, unsure or sensitive messages.
+- After the kind text to a DM whose category is praise, flirty, greeting, emoji, link_ask, outfit, whereabouts or content_ask (how_are_you, morning and night use the greeting photos; origin and plans the whereabouts ones), she sends one photo from `banco_imagenes.json` (`POST /{page}/messages`, `recipient {id}`, `message {"attachment": {"type": "image", "payload": {"url": ...}}}`, `messaging_type RESPONSE`). Never for money_or_gifts, meet_or_contact, real_ai, vote, unsure or sensitive messages.
 - Which photo: among the photos tagged with the reply's category, a hash of the person's id plus the UTC day number. The same person sees the same photo all day and another one the next day; no model chooses.
 - Honest: since 16 Dec (N: the profile already says it) a photo in a DM gets no added AI note. "Are you real" still gets the AI truth, and never a photo.
 - Limits: one photo per conversation per 24 h (it rides on the one automated answer, which never goes to a thread she wrote in within 24 h); at most 4 a run (the workflow has 15 minutes for comments and DMs together); at most 30 in 24 h, counted with no state file as the conversations she wrote in during the last 24 h among the 30 most recent (it over-counts text-only answers and N's own, and would under-count if more than 30 conversations moved in a day); 3 to 8 seconds between a text and its photo, 20 to 60 seconds between conversations. If the text fails, the photo is not sent. Never to her own ids. Only https URLs on the sara-site host under `assets/respuestas/`, jpeg or png.
@@ -82,7 +91,7 @@ Every send loop stops before the run's budget, 12 minutes from the start by defa
 
 ## Changing what she says
 
-Edit `replies.json` in n-system `earn/sara/responder/`, run `python3 responder.py --selftest` there, copy `replies.json` and `responder.py` here, run `prueba_responder_sara.py` (it checks that every line points to the bio, carries no link or mention, and declares no feelings).
+Edit `replies.json` or `calendario.json` in n-system `earn/sara/responder/`, run `python3 responder.py --selftest` there, copy `replies.json`, `calendario.json` and `responder.py` here, run `prueba_responder_sara.py` (it checks the bio rule, no link or mention, no asks, no guilt or urgency, no declared feelings, voseo, and the story dates).
 
 ## Public repository (21 Dec 2026)
 Nothing here names a person: the Close Friends list and the notes for N carry a keyed code (`close_friends.codigo`, key `SARA_LISTA_SAL` or the Instagram token), times and post links. No username, Instagram id or message text. N finds a person in Sara's inbox by the screenshot time.

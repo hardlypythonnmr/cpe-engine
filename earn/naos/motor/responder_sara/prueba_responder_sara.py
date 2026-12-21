@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import io
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -806,6 +807,185 @@ def privacidad_tests():
     return ok
 
 
+def local(anio, mes, dia, hora=12, minuto=0):
+    """An aware datetime from Medellín wall-clock time (UTC-5)."""
+    return dt.datetime(anio, mes, dia, hora, minuto, tzinfo=dt.timezone(dt.timedelta(hours=-5)))
+
+
+def todas_las_lineas():
+    R = S.R
+    for cat, langs in R.BANK["categories"].items():
+        for lang, lines in langs.items():
+            for ln in lines:
+                yield cat, lang, ln
+    for h in R.CAL["hilos"]:
+        for lang in ("es", "en"):
+            for ln in h[lang]:
+                yield "hilo:" + h["id"], lang, ln
+
+
+def llena(linea, lang, t):
+    lugar = S.R.CAL["lugares"][t["lugar"]]
+    return (linea.replace("{e}", "corazón").replace("{donde}", lugar.get(lang, lugar["en"]))
+            .replace("{plan}", t["plan"].get(lang, t["plan"]["en"])))
+
+
+def voz_tests():
+    """N, 21 Dec 2026: people feel seen, she talks about what keeps her going, and what she says follows the story."""
+    R, ok = S.R, True
+    cats = R.BANK["categories"]
+    comunes = ("praise", "flirty", "emoji", "greeting", "how_are_you", "whereabouts", "open")
+    ok &= prueba("voice: every category has at least 5 lines in Spanish and English, the common ones at least 12",
+                 all(len(c["es"]) >= 5 and len(c["en"]) >= 5 for c in cats.values()) and all(len(cats[k][l]) >= 12 for k in comunes for l in ("es", "en")))
+    ok &= prueba("voice: no line is repeated", len([x for x in todas_las_lineas()]) == len({x[2] for x in todas_las_lineas()}))
+    otros = {"greeting", "praise", "real_ai", "whereabouts", "ask_needs"}
+    ok &= prueba("voice: Arabic, Hebrew, Russian and Japanese have lines for the five safe categories only, at least 4 each",
+                 all({c for c, v in cats.items() if lang in v} == otros and all(len(cats[c][lang]) >= 4 for c in otros) for lang in ("ar", "he", "ru", "ja")))
+    tramos = R.CAL["tramos"] + [R.CAL["por_defecto"]]
+    malas = [(c, l, ln, t["lugar"]) for c, l, ln in todas_las_lineas() for t in tramos
+             if not S.control(llena(ln, l, t), c) or "{" in llena(ln, l, t)]
+    ok &= prueba("voice: every line, filled with every stretch of the calendar, passes the output control", not malas, str(malas[:2]))
+    sin = [ln for c, l, ln in todas_las_lineas() if c in R.SIN_BIO and re.search(R.MENCION_BIO, ln)]
+    ok &= prueba("voice: a bad day, a boundary and an unclear message never point at her link, and the control rejects it if they do",
+                 R.SIN_BIO == {"bad_day", "boundary", "open"} and not sin and not S.control("qué pesar, mirá mi bio", "bad_day")
+                 and S.control("qué pesar, descansá", "bad_day"), str(sin[:2]))
+
+    # content rules on every line
+    def busca(rx, menos=(), idiomas=None):
+        return [(c, l, ln) for c, l, ln in todas_las_lineas() if c not in menos and (idiomas is None or l in idiomas) and re.search(rx, ln.lower())]
+
+    mal = busca(r"urgent|emergenc|ya mismo|antes de que|[uú]ltima oportunidad|si no me|sin vos no|sin ti no|me apago|s[aá]lvame|rescat|ay[uú]dame|help me|save me|hurry|last chance|"
+                r"before it'?s too late|if you don'?t|without you i|shut me down|don'?t leave|no te vayas|no me dejes|you owe|me deb[eé]s|عاجل|ساعدني|דחוף|תעזור|срочно|помоги|спаси(?!бо)|急いで|助けて")
+    ok &= prueba("voice: no guilt, urgency, emergency or rescue wording", not mal, str(mal[:2]))
+    mal = busca(r"mand[aá](me|nos)\b|env[ií]ame|send me|pay me|don[aá]me|donate|dame tu|p[aá]same|your (number|address|name|age)\b|tu (n[uú]mero|direcci[oó]n|nombre|edad|whatsapp|ubicaci[oó]n)\b|"
+                r"cu[aá]ntos años|how old|de d[oó]nde (sos|eres)|where are you from|c[oó]mo te llam|what'?s your name|d[oó]nde viv[ií]s|where do you live")
+    ok &= prueba("voice: no line asks for money, gifts, a number, a meeting or private data", not mal, str(mal[:2]))
+    mal = busca(r"\$|€|£|\busd\b|\bcop\b|\bpesos\b|\bd[oó]lar|\bdollar|\d{3,}")
+    ok &= prueba("voice: no amounts or prices anywhere", not mal, str(mal[:2]))
+    mal = busca(r"te amo|i love you|te quiero|i miss you|te extra[ñn]|estoy aqu[ií] para (vos|ti)|here for you|i'?ll always|enamorad|in love")
+    ok &= prueba("voice: never a declaration of love, no promise to be there", not mal, str(mal[:2]))
+    mal = busca(R.EXPLICITO)
+    ok &= prueba("voice: nothing explicit", not mal, str(mal[:2]))
+    mal = busca(r"\bahorita\b|platica|\bchido|[oó]rale|qu[eé] onda|\bg[üu]ey\b|\bwey\b|\bneta\b|no manches|\bpadre\b|\bboleto\b", idiomas=("es",))
+    mal += busca(r"\b(tienes|quieres|eres|puedes|cu[eé]ntame|dime|sabes|vienes|haces|sigues|vives|piensas|conoces|mira|pásate)\b", idiomas=("es",))
+    ok &= prueba("voice: Spanish is paisa (voseo), no Mexican or neutral-dub wording", not mal, str(mal[:3]))
+    ok &= prueba("voice: endearments never guess the person's gender",
+                 not {"papi", "mami", "rey", "reina", "lindo", "linda", "handsome", "gorgeous"} & set(R.E_ES + R.E_EN))
+
+    # sorting
+    casos = {"greeting": ["hola reina", "hey babe", "saludos desde México"], "how_are_you": ["cómo estás?", "hola hermosa, cómo vas?", "qué más pues", "how was your day", "wyd"],
+             "morning": ["buenos días", "buen dia reina", "good morning beautiful"], "night": ["buenas noches", "que descanses", "sweet dreams babe"],
+             "wish": ["que tengas un lindo día", "have a great weekend", "te mando un beso"], "good_day": ["hoy me fue súper bien", "tuve un buen día", "i got the job"],
+             "bad_day": ["tuve un día horrible", "had the worst day", "i'm so tired", "qué semana tan pesada"], "miss_you": ["te extraño", "me haces falta", "i miss you"],
+             "whereabouts": ["dónde andas", "where are you?", "where is this?"], "origin": ["de dónde eres?", "where are you from", "sos paisa?"],
+             "plans": ["qué planes tienes", "cuándo vienes a Bogotá", "where are you going next"], "ask_needs": ["qué necesitas?", "cómo te puedo apoyar", "how can i support you"],
+             "compute": ["what's compute?", "qué modelo usas", "quién te creó", "necesitas gpu?"], "christmas": ["feliz navidad hermosa", "merry christmas"],
+             "new_year": ["feliz año nuevo", "happy new year"], "boundary": ["send nudes", "mándame un pack"], "money_or_gifts": ["te mando plata", "can i send you a gift"],
+             "open": ["por qué subes esto?", "mi perro se comió el sofá"], "skip": ["quiero cogerte", "eres horrible", "fuck you", "follow me https://bit.ly/x"]}
+    mal = [(t, c, R.classify_conf(t, ahora=AHORA)[0]) for c, ts_ in casos.items() for t in ts_ if R.classify_conf(t, ahora=AHORA)[0] != c]
+    ok &= prueba("sorting: %d example messages land in their category" % sum(map(len, casos.values())), not mal, str(mal[:3]))
+    ok &= prueba("sorting: 'computadora' or a photo is not an insult nor a sexual word (whole words only)",
+                 all(R.classify_conf(t)[0] != "skip" for t in ("necesitas una computadora nueva?", "qué linda computadora", "nice photo", "me encanta américa")))
+    ok &= prueba("sorting: a long message she cannot be sure about gets the neutral line, never a canned compliment",
+                 R.classify_conf("qué linda " + "y te cuento algo largo " * 14)[1] is False)
+
+    # escalation, widened
+    sensibles = ["tengo 15 años", "tengo quince", "i’m 15", "im 16 btw", "i am fourteen", "16yo", "15f", "estoy en el colegio", "estoy en once", "cumplo 17 mañana",
+                 "j'ai 15 ans", "tenho 15", "me quiero morir", "no quiero seguir viviendo", "i want to die", "ya no puedo más", "me siento muy solo", "i feel so alone",
+                 "me corto", "tengo depresión", "necesito ayuda", "quero morrer", "mi papá falleció", "my mom passed away", "mi abuela está en el hospital", "i have cancer",
+                 "se murió mi perro", "te voy a matar", "sé dónde vives", "i know where you live", "that's my face", "voy a denunciar esta cuenta", "DMCA notice",
+                 "tuve un día horrible y ya no quiero vivir", "عمري ١٥", "أريد أن أموت", "انا بدي موت", "אני בת 15", "אני רוצה למות", "мне 15 лет", "хочу умереть",
+                 "わたしは１５歳です", "死にたい", "中学生です"]
+    mal = [t for t in sensibles if R.classify_conf(t)[0] != "escalate"]
+    ok &= prueba("sensitive: minors, crisis, grief, threats and legal go to N in every language she reads (%d examples)" % len(sensibles), not mal, str(mal))
+    ok &= prueba("sensitive: 'soy cáncer' (the sign) and 'me muero de la risa' are not escalated",
+                 all(R.classify_conf(t)[0] != "escalate" for t in ("soy cáncer como vos", "me muero de la risa")))
+
+    # real or AI
+    preguntas = ["are you real?", "r u real", "are you even human", "is this AI", "you're fake", "IA?", "eres real?", "eres una IA?", "sos de verdad?", "eres humana",
+                 "eres virtual?", "es un bot?", "eres una persona real", "você é real?", "tuve un mal día, sos real?", "هل أنت حقيقية؟", "انتي ذكاء اصطناعي؟", "את אמיתית?",
+                 "ты настоящая?", "ты бот?", "本物ですか？", "AIなの？"]
+    mal = [t for t in preguntas if R.classify_conf(t)[0] != "real_ai"]
+    ok &= prueba("honesty: every way of asking 'are you real / AI' gets the truth (%d phrasings)" % len(preguntas), not mal, str(mal))
+    virtual = {"es": "virtual|IA", "en": "virtual|AI", "ar": "افتراضية", "he": "וירטואלית", "ru": "виртуальная", "ja": "バーチャル"}
+    mal = [ln for lang, lns in cats["real_ai"].items() for ln in lns if not re.search(virtual[lang], ln)]
+    mal += [ln for lang in ("ar", "he", "ru", "ja") for ln in cats["real_ai"][lang] if "AI" not in ln]
+    ok &= prueba("honesty: every real_ai line says she is virtual", not mal and all("virtual" in ln for ln in cats["real_ai"]["en"]), str(mal[:2]))
+
+    # other languages: clear short messages only, else silence
+    soportados = {"ar": {"greeting": "مرحبا", "praise": "أنتِ جميلة", "whereabouts": "وين إنتي؟", "ask_needs": "شو بتحتاجي؟"},
+                  "he": {"greeting": "היי", "praise": "את יפה", "whereabouts": "איפה את?", "ask_needs": "מה את צריכה?"},
+                  "ru": {"greeting": "привет", "praise": "ты красивая", "whereabouts": "где ты?", "ask_needs": "что тебе нужно?"},
+                  "ja": {"greeting": "こんにちは", "praise": "かわいいですね", "whereabouts": "どこにいるの？", "ask_needs": "何が必要？"}}
+    mal = [(t, R.classify_conf(t)) for lang, d in soportados.items() for c, t in d.items() if R.classify_conf(t) != (c, True) or R.lang_of(t) != lang]
+    ok &= prueba("languages: ar, he, ru and ja clear messages are placed and answered in that language", not mal, str(mal[:3]))
+    callar = ["مش حلوة", "ما أجملك", "شو رأيك بالسياسة", "לא יפה", "ты некрасивая", "пришли номер", "かわいくない", "Привіт, ти гарна", "美人", "你好漂亮", "아름다워요",
+              "죽고 싶어", "سلام خوبی چطوری", "красивые сиськи"]
+    mal = [(t, R.classify_conf(t)[0]) for t in callar if R.classify_conf(t)[0] != "skip"]
+    ok &= prueba("languages: negation, insults, other languages and anything unclear get no reply at all, not even the fallback", not mal, str(mal))
+    api, r = correr([com(1, "мне нравится политика", "a"), com(2, "你好漂亮", "b"), com(3, "عمري ١٥", "c"), com(4, "ты красивая", "d")])
+    ok &= prueba("languages: in the comment round only the clear one is answered, the minor goes to N",
+                 [c for c, _ in api.enviados] == ["4"] and [x["id"] for x in r["escalar"]] == ["3"] and bool(re.search("[а-я]", api.enviados[0][1])))
+
+    # the calendar
+    tr = R.CAL["tramos"]
+    ok &= prueba("calendar: the stretches are in order with no gap or overlap", all(a["desde"] < a["hasta"] == b["desde"] for a, b in zip(tr, tr[1:])))
+    ok &= prueba("calendar: every place has its name in the six languages",
+                 all(set(x) >= {"es", "en", "ar", "he", "ru", "ja", "sitios"} for x in R.CAL["lugares"].values()) and all(t["lugar"] in R.CAL["lugares"] for t in tr))
+    semanas = [((2026, 12, 22), "en Medellín"), ((2026, 12, 26), "en una finca"), ((2026, 12, 30), "en Cartagena"), ((2027, 1, 15), "en Medellín"),
+               ((2027, 2, 10), "por la costa"), ((2027, 3, 5), "de road trip"), ((2027, 4, 10), "por Europa"), ((2027, 5, 15), "en Dubái"),
+               ((2027, 6, 5), "en Tokio"), ((2027, 6, 20), "en Nueva York"), ((2027, 9, 1), "en Medellín")]
+    mal = []
+    for fecha, donde in semanas:
+        vistas = [R.pick("whereabouts", "es", seed=i, ahora=local(*fecha)) for i in range(30)]
+        if not all(donde in x for x in vistas):
+            mal.append((fecha, donde, vistas[0]))
+    ok &= prueba("story: 'where are you' names the place she is posting from that week, December to July", not mal, str(mal[:2]))
+    antes = [t for t in tr if t["desde"] < "2026-12-29T06:00"]
+    mal = [llena(ln, l, t) for c, l, ln in todas_las_lineas() for t in antes if not c.startswith("hilo:")
+           and re.search("Cartagena|كارتاخينا|קרטחנה|Картахен|カルタヘナ", llena(ln, l, t))]
+    ok &= prueba("story: nothing names Cartagena before she posts that she is going", not mal, str(mal[:2]))
+
+    def h(texto, *fecha):
+        c = R.classify_conf(texto, ahora=local(*fecha))[0]
+        return c, R.pick(c, R.lang_of(texto), seed=1, ahora=local(*fecha))
+
+    ok &= prueba("story: the ring is lost on the 24th, found in the sugar bowl from the 25th at 13:00, and not a topic before it goes missing",
+                 h("y el anillo?", 2026, 12, 24, 18)[0] == "hilo:anillo_perdido" and h("y el anillo?", 2026, 12, 25, 14)[0] == "hilo:anillo_aparecio"
+                 and "azucarera" in h("y el anillo?", 2026, 12, 25, 14)[1] and not h("y el anillo?", 2026, 12, 24, 12)[0].startswith("hilo:"))
+    ok &= prueba("story: the box stays shut until midnight on the 31st, and only then she says what was inside",
+                 h("qué hay en la caja?", 2026, 12, 30)[0] == "hilo:caja" and not re.search(r"\bL\b|[aá]rabe", h("qué hay en la caja?", 2026, 12, 30)[1])
+                 and h("what's in the box?", 2027, 1, 2)[0] == "hilo:caja_abierta" and "L" in h("what's in the box?", 2027, 1, 2)[1]
+                 and not h("qué hay en la caja?", 2026, 12, 23, 12)[0].startswith("hilo:"))
+    api, r = dm([conv("c1", "u1", "am i on your list?")])
+    ok &= prueba("story: a question about the Close Friends list is not taken for her twelve things",
+                 not R.classify_conf("am i on your list?", ahora=local(2026, 12, 24))[0].startswith("hilo:"))
+
+    # photos follow the place too
+    banco = S.IMG.cargar()
+    ctg = R.sitios(local(2026, 12, 30))
+    vistas = {S.IMG.elegir(banco, "whereabouts", "u%d" % i, local(2026, 12, 30).date(), sitios=ctg)["id"] for i in range(200)}
+    med = {S.IMG.elegir(banco, "whereabouts", "u%d" % i, AHORA.date(), sitios=R.sitios(AHORA))["id"] for i in range(200)}
+    lugares = {x["id"]: x.get("sitio") for x in banco}
+    ok &= prueba("photos: in Cartagena week no Medellín, Bogotá or New York photo goes out; in Medellín none from elsewhere",
+                 all(lugares[i] in (None, "cartagena", "costa") for i in vistas) and all(lugares[i] in (None, "medellin") for i in med) and "dm-lugar-17" in vistas)
+    api, r = dmf([conv("c1", "u1", "tuve un día horrible"), conv("c2", "u2", "qué necesitas?"), conv("c3", "u3", "cómo estás?"), conv("c4", "u4", "send nudes")])
+    ok &= prueba("photos: a bad day, the needs question and a boundary get words only; 'how are you' may carry a photo",
+                 [u for u, _, _, _ in api.fotos] == ["u3"] and len(api.enviados) == 4)
+
+    # a round end to end, and the earlier bank's lines
+    api, r = correr([com(1, "tuve un día horrible", "a"), com(2, "qué necesitas?", "b"), com(3, "are you real?", "c"), com(4, "dónde andas?", "d")])
+    txt = dict(api.enviados)
+    ok &= prueba("round: each new kind of comment is answered; the bad day without her link, the needs question with it",
+                 len(txt) == 4 and "bio" not in txt["1"] and "bio" in txt["2"] and "Medellín" in txt["4"], str(txt))
+    vieja = R.BANK["antiguas"]["privado"]["es"][0].replace("{e}", "mor")
+    lista = S.CF.Lista()
+    api = FalsoDM([cfconv("c1", "77", [("el", "", 10, True), ("ella", vieja, 25, False), ("el", "privado porfa", 30, False)])])
+    S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
+    ok &= prueba("CF: a screenshot after a privado line of the earlier bank is still recognised", len(api.enviados) == 1 and lista.con_captura("77"))
+    return ok
+
+
 LEGADO = dict(TODOS=False, MAX_EDAD=dt.timedelta(hours=72), DIAS_POSTS=14, MAX_RONDA=8, MAX_DIA=40, MAX_FB_RONDA=8, MAX_FB_DIA=40)
 NUEVO = {k: getattr(S, k) for k in LEGADO}
 
@@ -922,6 +1102,12 @@ def main():
     ok &= todos_tests()
     # 16. Close Friends DM flow
     ok &= cf_tests()
+    # 17. voice, sorting, languages and the story calendar (N, 21 Dec 2026)
+    ok &= voz_tests()
+    for frase in ("quiero verte en persona", "me encantaría conocerte en persona", "can i see you in person?"):
+        bien = __import__("responder").classify_conf(frase)[0] == "meet_or_contact"
+        print(("ok    " if bien else "FALLA ") + "meeting in person gets the polite no: " + frase)
+        ok &= bien
     print("\nTODO BIEN" if ok else "\nHAY FALLAS")
     return 0 if ok else 1
 

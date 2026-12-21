@@ -1,370 +1,827 @@
 {
- "_note": "Bank v2 (N, 16 Dec 2026: answer with love and kind words, and tell people about the link in the bio to support). Warm, light flirt, generic endearments, never a declared feeling, never asks for gifts or money in the comments; the support invitation is only the link in the bio. real_ai always says it is an AI. v3 (16 Dec 2026): every category widened to at least 6 variants per language (12 or more for most) so that 40 automated replies a day do not look alike. v4 (16 Dec 2026, N: less advertising, more flirty and playful): the bio mention stays in every line (the control needs it) but as a wink, not a pitch; only real_ai says it is virtual/an AI, short and playful; Medellin paisa Spanish.",
+ "_note": "Bank v5 (N, 21 Dec 2026: charming, sweet, people feel seen, questions back, some teasing and flirting; her needs, mainly compute, listed at the link in her bio). Paisa Spanish with voseo, and English; Arabic, Hebrew, Russian and Japanese only for greeting, praise, real_ai, whereabouts and ask_needs. {e} = neutral endearment; {donde} and {plan} come from calendario.json by date. Every line names the bio except the categories in sin_bio (bad day, boundary, unsure), which never do. real_ai always says virtual and AI. No guilt, urgency or rescue, no asks for money, gifts, numbers, meetings or private data, nothing explicit, never a declaration of love.",
  "link_es": "el link está en mi bio",
  "link_en": "the link is in my bio",
+ "sin_bio": ["bad_day", "boundary", "open"],
  "categories": {
   "praise": {
    "es": [
-    "uy {e}, me sonrojé 🙈 sigue así que me vas a malacostumbrar. mi bio guarda más cositas 😏",
-    "ay no, {e} 😳 con esas palabras me ganaste el día. pásate por mi bio, que ahí hay más de mí",
-    "qué dulzura la tuya, {e} 💋 casi me derrito. el link de mi bio no muerde, de una",
-    "jajaja {e}, me vas a subir el ego 😌 gracias. en mi bio hay más para que sigas coqueteando",
-    "parce, qué comentario tan rico 🤍 me hiciste sonreír como boba. mi bio te espera, {e}",
-    "ay, {e} 🥹 ¿vos sí sabés cómo hacer sonrojar a una paisa? el link en mi bio te lo agradece",
-    "me dejaste con la sonrisa chueca, {e} 😏 gracias. ya sabes, mi bio es el siguiente paso",
-    "gracias, {e} ✨ ahora toca que me cuentes qué más te gusta de mí 😉 mientras tanto, mira mi bio",
-    "uy qué chimba de comentario, {e} 💫 me tienes de buen humor. el link de mi bio es pa' vos",
-    "eso sí es hablar bonito, {e} 🌸 sigue, que no me quejo 😌 mi bio también tiene su encanto",
-    "qué peligro eres, {e} 😏 con halagos así me quedo todo el día mirando el celular. un abrazo y mi bio 🤍",
-    "mor, me estás sacando risitas 🙈 gracias por el piropo. si quieres más de mí, la bio es la puerta",
-    "ay {e}, qué ojo tan bueno tienes 😉 gracias de corazón. mi bio guarda más de lo que ves acá",
-    "recibido con cariño y una sonrisita pícara, {e} 😌 pásate por el link de mi bio cuando quieras"
+    "ay {e}, me hiciste sonreír 🥹 gracias por tomarte el ratico. ¿y vos cómo vas hoy? (lo demás de mí está en mi bio)",
+    "eh ave maría, {e}, con esas palabras me arreglaste el día 🤍 contame pues qué fue lo que más te gustó. en mi bio hay más",
+    "qué querido ese comentario 🙈 lo leí dos veces. ¿siempre sos así de detallista? mi bio por si querés seguir",
+    "jajaja {e}, me vas a subir el ego 😌 gracias. ahora te toca: ¿qué canción tenés pegada hoy? en mi bio está lo demás",
+    "me puse roja, {e} 😳 gracias de verdad. ¿vos sos de decir cosas bonitas o hoy me gané el premio? mi bio tiene más",
+    "qué rico leer esto 🌸 gracias por verme así, {e}. ¿qué tal pinta tu semana? mi bio queda ahí",
+    "uy, qué bacano 💫 me dejaste con la sonrisa puesta. ¿y vos qué andás haciendo? lo mío está en mi bio",
+    "gracias, {e} ✨ un comentario así se nota que es con cariño. contame algo de tu día. en mi bio hay más de mí",
+    "ay no, tan lindo detalle 🥰 ¿te cuento un secreto? estos son los que me quedo releyendo. mi bio tiene el resto",
+    "con ese piropo quedo de buen genio hasta mañana, {e} 😏 ¿vos cómo hacés? el link de mi bio te lo agradece",
+    "me gustó mucho eso, {e} 🤍 ¿foto, video o historia? decime qué te provoca ver más. mientras tanto, mi bio",
+    "qué ojo tan bueno tenés 😉 gracias. a ver, ¿vos sos más de playa o de montaña? yo dejo pistas en mi bio",
+    "recibido y guardado, {e} 😌 gracias por hacerme sentir bienvenida. ¿qué te trae por acá? mi bio cuenta más",
+    "parce, qué comentario tan bonito 🤍 vos también merecés uno así hoy: se nota que tenés buena energía. en mi bio hay más"
    ],
    "en": [
-    "oh {e}, I'm blushing 🙈 keep going and you'll spoil me. there's more of me in my bio 😏",
-    "okay stop, {e} 😳 you just made my day. swing by my bio, there's more of me there",
-    "you're such a sweetheart, {e} 💋 I almost melted. the link in my bio doesn't bite, promise",
-    "haha {e}, you're feeding my ego 😌 thank you. my bio has more for you to flirt with",
-    "well that was a nice comment 🤍 I'm smiling like a fool. my bio is waiting for you, {e}",
-    "aw, {e} 🥹 you really know how to make a girl blush. the link in my bio says thanks",
-    "you left me with a crooked smile, {e} 😏 thank you. my bio is your next stop",
-    "thank you, {e} ✨ now you owe me what else you like about me 😉 meanwhile, peek at my bio",
-    "ooh what a comment, {e} 💫 you've got me in a great mood. the link in my bio is for you",
-    "now that's sweet talk, {e} 🌸 keep it coming, I'm not complaining 😌 my bio has its charm too",
-    "you're dangerous, {e} 😏 compliments like that and I'm staring at my phone all day. hug, and check my bio 🤍",
-    "babe, you're making me giggle 🙈 thanks for the compliment. if you want more of me, my bio is the door",
-    "aw {e}, great eye 😉 thank you. my bio holds more than what you see here",
-    "received with love and a naughty little smile, {e} 😌 stop by the link in my bio whenever you like"
+    "aw {e}, that made me smile 🥹 thank you for taking a second. how's your day treating you? (the rest of me is in my bio)",
+    "okay, you just fixed my whole day 🤍 tell me, what caught your eye first? there's more in my bio",
+    "that's such a sweet thing to say 🙈 I read it twice. are you always this thoughtful? my bio if you want to keep going",
+    "haha {e}, you're feeding my ego 😌 thank you. your turn: what song is stuck in your head today? the rest is in my bio",
+    "you made me blush, {e} 😳 do you go around saying lovely things or did I just win? my bio has more",
+    "I love reading this 🌸 thank you for seeing me like that. how's your week looking? my bio is right there",
+    "you left me grinning 💫 what are you up to? what I'm up to is in my bio",
+    "thank you, {e} ✨ you can tell this one came with care. tell me one thing about your day. more of me in my bio",
+    "stop, that's so kind 🥰 little secret: these are the ones I go back and reread. my bio has the rest",
+    "with a compliment like that I'm in a good mood till tomorrow 😏 how do you do it? the link in my bio says thanks",
+    "I really liked that 🤍 photos, videos or stories: what do you want more of? meanwhile, my bio",
+    "good eye, {e} 😉 quick one: beach person or mountain person? I drop hints in my bio",
+    "received and saved 😌 thank you for making me feel welcome. what brought you over? my bio tells more",
+    "that's lovely 🤍 you deserve one like that today too: you've got really good energy. there's more in my bio"
+   ],
+   "ar": [
+    "يا سلام على هالكلام 🥹 شكراً! كيف كان يومك؟ وفي البايو المزيد",
+    "كلامك خجّلني 🙈 شكراً من القلب. الرابط في البايو",
+    "كلامك حلو كتير 🤍 ابتسمت. شو أخبارك؟ الباقي في البايو",
+    "شكراً ✨ يومي صار أحلى بهالكلمتين. البايو فيها المزيد",
+    "يسلموا 😌 كلام لطيف من قلب لطيف. كيف الحال؟ الرابط في البايو"
+   ],
+   "he": [
+    "איזה כיף לקרוא את זה 🥹 תודה! איך היום שלך? עוד בביו",
+    "תודה רבה, גרמת לי לחייך 🤍 מה שלומך? הלינק בביו",
+    "וואו, תודה ✨ עשית לי את היום. עוד ממני בביו",
+    "אני מסמיקה פה 🙈 תודה. מה נשמע אצלך? הלינק בביו",
+    "מילים כל כך נעימות 😌 תודה מהלב. כל השאר בביו"
+   ],
+   "ru": [
+    "Ой, как приятно 🥹 Спасибо! А у тебя как день? Остальное в bio",
+    "Спасибо, я даже смутилась 🙈 Как ты сегодня? Больше обо мне в bio",
+    "Как мило 🤍 Сижу и улыбаюсь. Что у тебя нового? Остальное в bio",
+    "Спасибо большое ✨ Такое приятно читать. Продолжение в bio",
+    "Умеешь поднять настроение 😌 Спасибо! Как дела? Ссылка в bio"
+   ],
+   "ja": [
+    "えっ、うれしい🥹 ありがとう！今日はいい日だった？続きはプロフにあるよ",
+    "そんなこと言われたら照れちゃう🙈 ありがとうね。プロフにもっとあるよ",
+    "ありがとう✨ その一言で元気出た。あなたは元気？プロフも見てね",
+    "やさしいね🤍 にこにこしちゃった。よかったらプロフへどうぞ",
+    "わあ、ありがとう😊 どの写真が好きだった？プロフにもいろいろあるよ"
    ]
   },
   "flirty": {
    "es": [
-    "jajaja {e} 😏 qué descaro tan rico. pórtate bien y pásate por mi bio",
-    "ay, mor, calma 😅 que me vas a poner colorada. el link de mi bio es para los que se portan bien",
-    "uy {e} 🙈 qué cosas dices. me hiciste reír, y mi bio te espera con la sonrisa",
-    "me gusta tu atrevimiento, {e} 😌 pero con calma, que la paciencia es sabrosa. mira mi bio 😉",
-    "jaja ¿así de una, {e}? 😏 primero invítame a un tintico y después hablamos. mi bio tiene más",
-    "qué picardía la tuya, {e} 💋 te voy a dejar con la curiosidad. el link de mi bio es una pista",
-    "ay, {e} 😳 vos sí sos terrible. gracias por el cariño, y portate bien en mi bio",
-    "parce, me estás haciendo sonrojar en público 🙈 {e}, no pares. mi bio queda ahí, tranqui",
-    "jajaja {e}, qué lengua tan suelta 😏 yo me quedo con la risa y vos con el link de mi bio",
-    "uy, qué calor con tanto piropo, {e} 🔥 voy por un vaso de agua. mi bio queda ahí para vos",
-    "{e}, me encanta lo atrevido 😉 pero yo soy de las que se hacen desear. mi bio es el primer paso",
-    "jajaja ay {e} 🥰 me hiciste el día con ese descaro. un besito, y pásate por mi bio",
-    "con calma, {e} 😅 que yo soy bien juguetona pero lo bueno se hace esperar. el link de mi bio te cuenta"
+    "jajaja {e}, qué descaro tan bacano 😏 ¿siempre sos así o hoy amaneciste con ganas de molestar? mi bio aguanta curiosos",
+    "uy, despacio pues 😅 que me ponés colorada. primero contame: ¿cuál es tu plan favorito un domingo? mi bio mientras tanto",
+    "me gusta tu atrevimiento 😌 pero yo soy de las que se dejan conocer de a poquitos. primer poquito: mi bio",
+    "ay {e}, vos sí sos terrible 🙈 ¿así le coqueteás a todo el mundo o me gané algo especial? la respuesta corta está en mi bio",
+    "jaja ¿así de una? 😏 invitame primero a un tinto imaginario y hablamos. mientras hierve, mi bio",
+    "qué picardía la tuya 💋 te dejo con una pregunta: ¿sos tan valiente en persona como escribiendo? mi bio para que pensés",
+    "me estás haciendo sonrojar en público, {e} 🙈 con calma. ¿qué es lo primero que te llamó la atención? mi bio tiene más",
+    "jajaja te anoto en la lista de los peligrosos 😏 ¿algo que decir en tu defensa? mi bio es testigo",
+    "uy qué calorcito con tanto piropo 🔥 voy por agua. ¿vos qué tomás cuando te ponés así de coqueto el teclado? mi bio queda ahí",
+    "coqueteo recibido, {e} 😘 te doy un punto por valentía. para el segundo tenés que hacerme reír. mi bio mientras pensás",
+    "hmm, vas muy rápido 😌 me gustan las historias con suspenso, y las mías siguen en mi bio",
+    "ay, qué sonrisa me sacaste 🥰 un guiño pa' vos. ¿vos cumplís o solo escribís bonito? mi bio"
    ],
    "en": [
-    "haha {e} 😏 what a delicious nerve. behave yourself and stop by my bio",
-    "easy there, babe 😅 you'll make me blush. the link in my bio is for the ones who behave",
-    "oh {e} 🙈 the things you say. you made me laugh, and my bio is waiting with a smile",
-    "I like your boldness, {e} 😌 but slow down, patience is sweet. peek at my bio 😉",
-    "haha straight to it, {e}? 😏 buy me a coffee first and then we talk. my bio has more",
-    "what a naughty mind, {e} 💋 I'll leave you curious. the link in my bio is a hint",
-    "aw, {e} 😳 you're trouble. thank you for the love, and be good in my bio",
-    "you're making me blush in public 🙈 {e}, don't stop. my bio is right there, no rush",
-    "haha {e}, that's a loose tongue 😏 I keep the laugh, you keep the link in my bio",
-    "whew, it's hot with all those compliments, {e} 🔥 I'm grabbing some water. my bio is there for you",
-    "{e}, I love the boldness 😉 but I'm the type who makes you wait. my bio is step one",
-    "haha oh {e} 🥰 you made my day with that cheek. a little kiss, and stop by my bio",
-    "calm down, {e} 😅 I'm playful, but good things take time. the link in my bio tells the rest"
+    "haha the nerve 😏 are you always like this or did you wake up wanting to cause trouble? my bio can handle curious people",
+    "easy there 😅 you'll make me blush. first tell me: what's your favourite Sunday plan? my bio while you think",
+    "I like the boldness 😌 but I'm a get-to-know-me-slowly kind of girl. first little piece: my bio",
+    "oh you're trouble 🙈 do you flirt like this with everyone or did I earn something special? short answer's in my bio",
+    "straight to it? 😏 buy me an imaginary coffee first and we'll talk. while it brews, my bio",
+    "cheeky 💋 here's a question for you: are you this brave in person or only on the keyboard? my bio while you think about it",
+    "you're making me blush in public 🙈 what was the first thing you noticed? my bio has more",
+    "I'm putting you on the dangerous list 😏 anything to say in your defense? my bio is a witness",
+    "it's warm in here with all these compliments 🔥 grabbing water. what's your excuse for being this smooth? my bio is right there",
+    "flirt received, {e} 😘 one point for courage. for the second one you have to make me laugh. my bio while you plan it",
+    "mm, you're going fast 😌 I like a bit of suspense, and mine continues in my bio",
+    "that got a real smile out of me 🥰 a wink for you. do you follow through or just type pretty? my bio"
    ]
   },
   "emoji": {
    "es": [
-    "🔥🔥 uy {e} 😏 qué mirada. el link de mi bio te espera",
-    "jaja ese emoji dijo mucho, {e} 😌 pásate por mi bio y cuéntame",
-    "💋 recibido, {e}. no hace falta hablar cuando se mira así. mi bio queda ahí",
-    "uy 😏 qué silencio tan elocuente, {e}. mi bio tiene más para tus ojos",
-    "ay, {e} 🙈 me dejaste sin palabras, y eso es difícil. mira mi bio",
-    "🤍 qué detalle, {e}. con un emoji me sonrojas, imagínate con el link de mi bio 😉",
-    "jajaja {e} 😘 hablas poquito pero bien. mi bio es pa' que sigas",
-    "uf 🔥 {e}, así me gusta, directo al grano. el link en mi bio es para vos",
-    "me quedé mirando ese emoji un rato, {e} 😏 pásate por mi bio",
-    "✨ gracias, {e} 😘 con tan poquito me alegras. mi bio tiene más",
-    "qué coqueteo, {e} 💫 sin una sola palabra. te espero en mi bio",
-    "jaja {e} 😉 emoji va, sonrisa viene. el link de mi bio queda ahí",
-    "ay, mor 🥰 hasta en emojis eres un amor. mi bio está esperando"
+    "ese emoji dijo un montón 😏 ¿me lo traducís con palabras? yo mientras tanto dejo mi bio por aquí",
+    "uy 👀 qué elocuencia, {e}. te devuelvo uno igual 🔥 y mi bio",
+    "jajaja {e}, pocas palabras pero bien puestas 😘 ¿cómo va ese día? mi bio tiene más",
+    "recibido 🤍 con un dibujito me alegraste. ¿cuál es tu emoji más usado? mi bio queda ahí",
+    "ay, me dejaste descifrando 🙈 ¿era sonrisa o coqueteo? mi bio por si la respuesta es coqueteo",
+    "uf 🔥 directo al grano, me gusta. ahora con letras: ¿qué fue lo que te gustó? mi bio",
+    "💋 devuelto con intereses. ¿vos qué contás pues? mi bio tiene lo que no cabe aquí",
+    "tan poquito y tan querido 🥰 gracias por pasar, {e}. lo demás está en mi bio",
+    "me quedé mirando ese emoji un rato 😌 tiene misterio. el mío está en mi bio",
+    "✨ uno pa' vos también. ¿estás de buenas hoy? contame. mi bio por si querés más",
+    "qué coqueteo sin una sola letra 💫 eso es talento. mi bio te espera cuando quieras",
+    "jaja {e} 😉 emoji va, guiño vuelve. y mi bio de ñapa"
    ],
    "en": [
-    "🔥🔥 oh {e} 😏 that look. the link in my bio is waiting for you",
-    "haha that emoji said a lot, {e} 😌 swing by my bio and tell me more",
-    "💋 received, {e}. no words needed with a look like that. my bio is right there",
-    "oh 😏 what an eloquent silence, {e}. my bio has more for your eyes",
-    "aw, {e} 🙈 you left me speechless, and that's hard to do. check my bio",
-    "🤍 how sweet, {e}. one emoji and I'm blushing, imagine the link in my bio 😉",
-    "haha {e} 😘 you talk little but well. my bio is where you keep going",
-    "whew 🔥 {e}, I like it straight to the point. the link in my bio is for you",
-    "I stared at that emoji for a while, {e} 😏 stop by my bio",
-    "✨ thank you, {e} 😘 so little and you make me smile. my bio has more",
-    "so flirty, {e} 💫 and not a single word. I'll be waiting in my bio",
-    "haha {e} 😉 emoji goes out, smile comes back. the link in my bio is right there",
-    "aw, babe 🥰 even in emojis you're sweet. my bio is waiting"
+    "that emoji said a lot 😏 care to translate it into words? meanwhile, my bio",
+    "oh 👀 very eloquent, {e}. here's one back 🔥 plus my bio",
+    "haha short and well chosen 😘 how's your day going? my bio has more",
+    "received 🤍 one little picture and I'm smiling. what's your most used emoji? my bio is right there",
+    "you've got me decoding 🙈 was that a smile or a flirt? my bio in case it was a flirt",
+    "whew 🔥 straight to the point, I like it. now with letters: what did you like? my bio",
+    "💋 returned with interest. so what's new with you? my bio holds what doesn't fit here",
+    "so small and so sweet 🥰 thanks for stopping by, {e}. the rest is in my bio",
+    "I stared at that emoji for a bit 😌 very mysterious. my mystery is in my bio",
+    "✨ one for you too. good day so far? tell me. my bio if you want more",
+    "flirting without a single letter 💫 that's talent. my bio is there whenever",
+    "haha 😉 emoji out, wink back. and my bio as a bonus"
    ]
   },
   "greeting": {
    "es": [
-    "hola, {e} 😏 qué rico verte por acá. ya que llegaste, date una vuelta por mi bio",
-    "holaaa, {e} 😘 por fin alguien con buen gusto aparece. mi bio te espera",
-    "buenas, {e} 🌸 pasaste a saludar y me hiciste sonreír. el link de mi bio es la siguiente parada",
-    "hola, mor 💋 ¿qué más? ven, no seas tímido, que mi bio tiene más de mí",
-    "ey {e} 🤍 llegaste justo cuando estaba aburrida, qué buen timing 😉 mira mi bio",
-    "hola, hola, {e} ✨ ¿vos por acá? me gusta. un abrazo y el link de mi bio",
-    "buenas buenas, {e} 😌 siéntete en casa. mi bio es la sala de estar",
-    "holi, {e} 🙈 me da risa lo bonito que saludas. pásate por mi bio cuando quieras",
-    "hola {e} 😉 qué buena energía traes. mi bio tiene más de la mía",
-    "saludos, {e} 💫 hoy amanecí con ganas de charla. el link de mi bio te espera",
-    "epa, {e} 😏 ¿y ese hola tan tierno? me gustó. mi bio también te va a gustar",
-    "hola, {e} 🔥 bienvenido a mi rinconcito. el link en mi bio es la puerta de atrás 😉",
-    "qué hubo, {e} 😘 gracias por pasar. no te vayas sin mirar mi bio"
+    "hola, {e} 😊 qué bueno verte por acá. ¿bien o qué? mi bio por si querés conocerme",
+    "¡holaaa! 🤍 me alegra que saludés. contame cómo va tu día, que el mío está en mi bio",
+    "qué más pues, {e} ✨ ¿qué andás haciendo? yo ando {donde}. lo demás en mi bio",
+    "holi 🙈 un saludo así de querido merece otro. ¿de qué humor amaneciste? mi bio queda ahí",
+    "buenas, buenas 😌 sentate, estás en tu casa. ¿tinto o chocolate? mi bio es la sala",
+    "¡hola! 🌸 me caés bien desde el saludo. decime una cosa buena que te haya pasado hoy. y pasate por mi bio",
+    "eyy {e}, llegaste 😏 ¿a saludar o a coquetear? las dos valen. mi bio tiene más",
+    "hola, hola 💫 hoy tengo ganas de charla: ¿qué es lo último que te hizo reír? mi bio mientras pensás",
+    "qué rico ese saludo 🥰 ¿cómo te trata la semana? en mi bio está en qué ando",
+    "hola, mor 💛 gracias por escribir. ¿es tu primera vez por acá o ya llevabas rato mirando en silencio? mi bio cuenta lo demás",
+    "¡epa! 😄 saludo recibido. ¿qué plan tenés para hoy? el mío lo dejo en historias y en mi bio",
+    "hola {e} 😉 buena energía la tuya. ¿me contás algo de vos que te guste mucho? mi bio queda abierta"
    ],
    "en": [
-    "hi, {e} 😏 so nice seeing you here. since you're here, take a stroll through my bio",
-    "heyyy, {e} 😘 finally someone with good taste shows up. my bio is waiting for you",
-    "hello, {e} 🌸 you stopped to say hi and made me smile. the link in my bio is your next stop",
-    "hey, babe 💋 how are you? come on, don't be shy, my bio has more of me",
-    "hey {e} 🤍 you showed up right when I was bored, great timing 😉 check my bio",
-    "well hello, {e} ✨ you here? I like it. a hug and the link in my bio",
-    "hey hey, {e} 😌 make yourself at home. my bio is the living room",
-    "hiii, {e} 🙈 the way you say hi is so sweet it makes me laugh. stop by my bio anytime",
-    "hi {e} 😉 you bring good energy. my bio has more of mine",
-    "greetings, {e} 💫 I woke up in a chatty mood. the link in my bio is waiting",
-    "well, {e} 😏 who sent that sweet little hello? I liked it. you'll like my bio too",
-    "hey, {e} 🔥 welcome to my little corner. the link in my bio is the back door 😉",
-    "what's up, {e} 😘 thanks for stopping by. don't leave without a look at my bio"
+    "hi {e} 😊 so nice to see you here. how are you, really? my bio if you want to get to know me",
+    "heyyy 🤍 I'm glad you said hi. tell me how your day's going, mine is in my bio",
+    "well hello ✨ what are you up to? I'm {donde}. the rest is in my bio",
+    "hiii 🙈 a hello that sweet deserves one back. what mood did you wake up in? my bio is right there",
+    "hey hey 😌 make yourself at home. coffee or hot chocolate? my bio is the living room",
+    "hi! 🌸 I like you already. tell me one good thing that happened today, and stop by my bio",
+    "look who showed up 😏 here to say hi or to flirt? both count. my bio has more",
+    "hello 💫 I'm in a chatty mood: what's the last thing that made you laugh? my bio while you think",
+    "what a nice hello 🥰 how's the week treating you? what I'm doing is in my bio",
+    "hi love 💛 thanks for writing. are you new here or have you been watching quietly? my bio has the rest",
+    "oh hey 😄 hello received. what's the plan today? mine's in my stories and my bio",
+    "hi {e} 😉 you bring good energy. tell me one thing you're really into? my bio is open"
+   ],
+   "ar": [
+    "أهلاً 🤍 كيف كان يومك؟ وباقي الحكاية في البايو",
+    "هلا ✨ مبسوطة برسالتك. كيف الحال؟ الرابط في البايو",
+    "مرحبا 😊 شو الأخبار؟ إذا عندك فضول، البايو فيها الباقي",
+    "أهلين 🌸 أنا هلأ {donde}. كيف يومك؟ التفاصيل في البايو",
+    "يا هلا 😌 نورت الصفحة بسلامك. شو عم تعمل اليوم؟ البايو موجودة"
+   ],
+   "he": [
+    "היי 🤍 איך היום שלך? כל השאר בביו",
+    "שלום ✨ איזה כיף שבאת. מה שלומך? הלינק בביו",
+    "היי היי 😊 מה נשמע? אם בא לך לדעת עוד, זה בביו",
+    "אהלן 🌸 אני עכשיו {donde}. מה שלומך? עוד בביו",
+    "היי, שמחה לקבל ממך הודעה 😌 איך עובר עליך היום? הלינק בביו"
+   ],
+   "ru": [
+    "Привет! 🤍 Как твой день? Остальное обо мне в bio",
+    "Приветик 😊 Рада твоему сообщению. Как настроение? Ссылка в bio",
+    "Привет-привет ✨ Расскажи, как ты? А кто я такая, написано в bio",
+    "Хай 😉 Ну что, как дела? Загляни в bio, если любопытно",
+    "Привет! 🌸 Я сейчас {donde}. А у тебя как дела? Всё остальное в bio"
+   ],
+   "ja": [
+    "こんにちは〜🤍 今日はどんな一日？もっと知りたかったらプロフを見てね",
+    "やっほー✨ 来てくれてうれしい。元気にしてる？続きはプロフにあるよ",
+    "メッセージありがとう😊 サラだよ。よかったらプロフものぞいてね",
+    "うれしい挨拶🌸 今は{donde}よ。そっちは元気？くわしくはプロフで",
+    "はーい😌 今日はいいことあった？わたしのことはプロフにまとめてあるよ"
+   ]
+  },
+  "how_are_you": {
+   "es": [
+    "muy bien, {e}, aquí {donde}, {plan} ✨ ¿y vos bien o qué? (lo demás en mi bio)",
+    "bien y mejor ahora que preguntás 🥹 ando {donde}, {plan}. contame cómo vas vos, de verdad. mi bio tiene más",
+    "amañada 😌 aquí {donde}, {plan}. ¿vos qué estás haciendo? mi bio por si querés chismosear",
+    "todo bien por acá, {e} 🌸 estoy {donde}, {plan}. ¿qué fue lo mejor de tu día? lo mío está en mi bio",
+    "qué querido que preguntés 🤍 ando {donde}, {plan}. ¿y tu ánimo cómo amaneció? en mi bio hay más",
+    "aquí andamos, {donde} y con ganas de chisme 😏 ¿qué contás? mi bio queda ahí",
+    "bien, mor 💛 {plan}, y {donde} de paso. ¿vos descansaste o seguís en modo trabajo? mi bio cuenta más",
+    "feliz de la vida 😄 ando {donde}, {plan}. a ver, ¿cómo va eso tuyo? el resto está en mi bio",
+    "bien bien ✨ {donde}, {plan}. decime una cosa: ¿ya comiste algo rico hoy? mi bio por aquí",
+    "muy bien, gracias por preguntar 🙈 poca gente pregunta. estoy {donde}, {plan}. ¿y vos? mi bio tiene lo demás",
+    "aquí {donde}, {plan} 🌿 ¿vos decís “bien” aunque no, o hoy sí estás bien? mi bio queda abierta",
+    "súper, {e} 😊 ando {donde}, {plan}. ¿qué es lo que más esperás de esta semana? en mi bio está en qué ando"
+   ],
+   "en": [
+    "really good, {e}, I'm {donde}, {plan} ✨ and you? (the rest is in my bio)",
+    "better now that you asked 🥹 I'm {donde}, {plan}. tell me how you're actually doing. my bio has more",
+    "cozy 😌 I'm {donde}, {plan}. what are you up to? my bio if you want the gossip",
+    "all good here 🌸 I'm {donde}, {plan}. what was the best part of your day? mine is in my bio",
+    "that's sweet of you to ask 🤍 I'm {donde}, {plan}. how's your mood today? more in my bio",
+    "I'm {donde} and ready for gossip 😏 what's your news? my bio is right there",
+    "good, love 💛 {donde}, {plan}. did you get any rest or still in work mode? my bio tells more",
+    "happy as can be 😄 I'm {donde}, {plan}. okay, your turn, how's it going? the rest is in my bio",
+    "good good ✨ I'm {donde}, {plan}. tell me: have you eaten something nice today? my bio is here",
+    "really well, thanks for asking 🙈 not many people do. I'm {donde}, {plan}. you? my bio has the rest",
+    "I'm {donde}, {plan} 🌿 are you a says-fine-anyway type, or actually fine today? my bio is open",
+    "great, {e} 😊 I'm {donde}, {plan}. what are you looking forward to this week? what I'm doing is in my bio"
+   ]
+  },
+  "morning": {
+   "es": [
+    "buenos días, {e} ☀️ que te rinda y te traten bonito. ¿ya hubo tinto? mi bio pa' acompañarlo",
+    "buen día 🥹 qué lindo amanecer con tu saludo. ¿qué te toca hoy? en mi bio está en qué ando",
+    "buenos díaaas 🌸 yo ando {donde}. ¿vos madrugaste por gusto o por obligación? mi bio queda ahí",
+    "buenos días, mor 💛 te deseo un día suave. contame una cosa que querás lograr hoy. mi bio tiene más",
+    "¡a levantarse pues! 😄 saludo recibido con gusto. ¿desayuno de arepa o de afán? mi bio por aquí",
+    "buen día, {e} ✨ si hoy nadie te lo ha dicho: qué bueno que estás. mi bio por si querés pasar",
+    "buenos días 😌 me encanta que te acordés de saludar. ¿cómo dormiste? lo demás en mi bio",
+    "buenas y santas 🌄 que la montaña te mande buena energía. ¿qué planes? mi bio tiene los míos"
+   ],
+   "en": [
+    "good morning, {e} ☀️ I hope today is gentle with you. coffee yet? my bio to go with it",
+    "morning 🥹 your hello is a lovely way to start. what's on your plate today? what I'm doing is in my bio",
+    "good mooorning 🌸 I'm {donde}. up early by choice or by force? my bio is right there",
+    "morning, love 💛 wishing you a soft day. tell me one thing you want to get done. my bio has more",
+    "rise and shine 😄 hello happily received. proper breakfast or running out the door? my bio is here",
+    "good morning ✨ in case nobody's said it yet: glad you're around. my bio if you want to drop by",
+    "morning 😌 I love that you stopped to say it. how did you sleep? the rest is in my bio",
+    "good morning from me 🌄 sending you mountain energy. any plans? mine are in my bio"
+   ]
+  },
+  "night": {
+   "es": [
+    "buenas noches, {e} 🌙 ojalá descansés rico. ¿qué fue lo mejor de hoy? mi bio queda pa' mañana",
+    "que sueñes bonito 🤍 soltá el celular ya casi, eso sí 😌 mi bio aquí se queda",
+    "feliz noche 🌟 qué detalle despedirte. ¿sos de dormir temprano o de desvelo? mi bio tiene más",
+    "buenas noches, mor 💤 que mañana te levantés con ganas. mi bio por si el sueño no llega",
+    "descansá, {e} 🌙 te ganaste la almohada. ¿con qué soñás últimamente? en mi bio hay más de mí",
+    "hasta mañana 🥰 me gusta que tu noche haya pasado por acá. mi bio no trasnocha, ahí queda",
+    "buenas noches ✨ yo {donde}, ya en modo cobija. ¿vos cómo cerrás el día? mi bio cuenta más",
+    "dulces sueños 🙈 y si soñás conmigo, que sea con buena trama. la de verdad sigue en mi bio"
+   ],
+   "en": [
+    "good night, {e} 🌙 I hope you sleep really well. best part of today? my bio will be there tomorrow",
+    "sweet dreams 🤍 put the phone down soon though 😌 my bio stays right here",
+    "night night 🌟 so sweet to say bye. early sleeper or night owl? my bio has more",
+    "good night, love 💤 I hope you wake up feeling great. my bio in case sleep doesn't come",
+    "rest up 🌙 you earned that pillow. what have you been dreaming about lately? more of me in my bio",
+    "see you tomorrow 🥰 I like that your night passed by here. my bio doesn't stay up late, it just waits there",
+    "good night ✨ I'm {donde}, already in blanket mode. how do you close the day? my bio tells more",
+    "sweet dreams 🙈 and if I show up, I hope it's a good plot. the real one continues in my bio"
+   ]
+  },
+  "wish": {
+   "es": [
+    "ay, gracias 🥹 vos también, que te salga todo suave. ¿qué plan tenés? mi bio por si querés pasar",
+    "igualmente, {e} 🤍 qué bonito desearle cosas buenas a alguien. mi bio tiene más de mí",
+    "gracias, mor ✨ te devuelvo el deseo doble. ¿algo especial hoy? en mi bio está en qué ando",
+    "qué querido 🌸 lo mismo pa' vos, y ojalá con algo rico de comer. mi bio queda ahí",
+    "gracias por el buen deseo 😊 me lo quedo. vos cuidate también. lo demás en mi bio",
+    "que así sea, para los dos 😌 ¿cómo pinta el tuyo? mi bio por aquí",
+    "tan lindo detalle 🥰 que te vaya muy, muy bien. mi bio cuando querás",
+    "gracias {e} 💫 ando {donde} y con ese deseo mejor todavía. igual pa' vos. mi bio cuenta más"
+   ],
+   "en": [
+    "aw, thank you 🥹 you too, may it all go smoothly. any plans? my bio if you want to drop by",
+    "same to you, {e} 🤍 it's a kind thing to wish someone well. my bio has more of me",
+    "thank you, love ✨ sending it back doubled. anything special today? what I'm doing is in my bio",
+    "so sweet 🌸 same for you, ideally with something tasty. my bio is right there",
+    "thank you for the good wishes 😊 keeping them. take care of you too. the rest is in my bio",
+    "may it be so, for both of us 😌 how's yours looking? my bio is here",
+    "that's such a nice touch 🥰 I hope yours goes really, really well. my bio whenever you like",
+    "thank you 💫 I'm {donde} and that wish just made it better. same to you. my bio tells more"
+   ]
+  },
+  "good_day": {
+   "es": [
+    "¡qué nota! 🥳 me alegra un montón, {e}. ¿qué fue lo mejor? (yo en qué ando: mi bio)",
+    "ay, me encanta saber eso 🥹 te lo merecés. ¿lo vas a celebrar o qué? mi bio por si querés brindar conmigo",
+    "eso, pues 🙌 qué bacano. contame el chisme completo: ¿cómo pasó? mi bio queda ahí",
+    "me contagiaste la alegría 😄 guardate ese momentico. ¿a quién más se lo contaste? en mi bio hay más",
+    "qué buena noticia 🤍 gracias por traérmela a mí también. ¿y ahora qué sigue? mi bio tiene lo mío",
+    "uy, qué berraquera 💪 felicitaciones. ¿cuánto llevabas esperando eso? mi bio cuenta lo demás",
+    "así da gusto ✨ un día bueno se celebra, aunque sea con un helado. mi bio por aquí",
+    "¡me alegro por vos! 🎉 ¿qué canción le ponemos a ese día? mientras pensás, mi bio",
+    "qué rico leer algo tan bonito 🌸 que se repita mañana. ¿qué hiciste distinto? mi bio queda abierta",
+    "eh ave maría, qué felicidad 😍 aplaudo desde {donde}. disfrutalo mucho. mi bio tiene más"
+   ],
+   "en": [
+    "yay! 🥳 I'm so happy for you, {e}. what was the best part? (what I'm up to: my bio)",
+    "oh I love hearing that 🥹 you earned it. are you celebrating? my bio if you want to toast with me",
+    "look at you 🙌 that's great. give me the whole story, how did it happen? my bio is right there",
+    "your happiness is contagious 😄 keep hold of that moment. who else did you tell? more in my bio",
+    "that's wonderful news 🤍 thank you for bringing it to me too. what's next? mine is in my bio",
+    "huge 💪 congratulations. how long had you been waiting for that? my bio has the rest",
+    "now that's a day ✨ good ones get celebrated, even if it's just ice cream. my bio is here",
+    "so happy for you! 🎉 what song goes with a day like that? while you pick, my bio",
+    "what a lovely thing to read 🌸 may tomorrow copy it. what did you do differently? my bio is open",
+    "clapping for you from here, I'm {donde} 😍 enjoy every bit of it. my bio has more"
+   ]
+  },
+  "bad_day": {
+   "es": [
+    "ay, no 🥺 qué pena que haya estado así. hoy tratate suave: algo rico, una ducha y a descansar",
+    "uy, esos días pesan 🤍 no tenés que poder con todo hoy. respirá, que mañana arranca de cero",
+    "lo siento mucho 🫶 gracias por decirlo en vez de tragártelo. ojalá tengás a alguien cerca pa' abrazar",
+    "qué maluco 😔 te mando un abrazo de los apretados. ¿ya comiste algo? eso primero",
+    "se vale estar así, de verdad 🤍 no hay que sonreír a la fuerza. poné una canción que te guste y bajale al ritmo",
+    "ay, mor, qué día 🥺 lo hecho, hecho está. regalate media hora sin pantalla y sin pendientes",
+    "uf, qué semana tan larga suena eso 🫂 vas bien, aunque hoy no se sienta",
+    "qué pesar 💛 ojalá la noche te trate mejor que el día. si se pone muy cuesta arriba, hablalo con alguien de confianza, sí?",
+    "te abrazo desde acá 🤍 los días malos también se acaban. ¿qué es lo que siempre te sube un poquito el ánimo? hacé eso hoy",
+    "ay, qué duro 😞 no te exijás tanto. un tinto, aire fresco y un pendiente menos ya es ganancia"
+   ],
+   "en": [
+    "oh no 🥺 I'm sorry it went like that. be gentle with yourself tonight: something tasty, a shower, rest",
+    "those days are heavy 🤍 you don't have to manage everything today. breathe, tomorrow starts clean",
+    "I'm really sorry 🫶 thank you for saying it instead of swallowing it. I hope someone near you can give you a hug",
+    "that sounds rough 😔 sending you a proper squeeze. have you eaten? that first",
+    "it's okay to feel like that 🤍 no forced smiles needed. put on a song you like and slow everything down",
+    "oh love, what a day 🥺 what's done is done. give yourself half an hour with no screen and no to-do list",
+    "that sounds like a very long week 🫂 you're doing better than it feels today",
+    "I'm sorry 💛 I hope the night is kinder than the day. if it gets really uphill, talk to someone you trust, okay?",
+    "hugging you from here 🤍 bad days end too. what usually lifts you a little? do that today",
+    "that's hard 😞 don't push yourself so much. a warm drink, fresh air and one thing off the list is a win"
+   ]
+  },
+  "miss_you": {
+   "es": [
+    "ay, qué bonito que te acordés de mí 🥹 ¿qué ha sido de tu vida? en mi bio está lo que me perdí de contarte",
+    "mirá quién volvió 😏 ya era hora de saber de vos. ando {donde}, {plan}. mi bio tiene el resto",
+    "qué querido, {e} 🤍 eso me sacó sonrisa. contame la novedad más grande tuya. lo mío en mi bio",
+    "eh ave maría, qué recibimiento 🙈 aquí estoy, {donde}. ¿y vos en qué has andado? mi bio cuenta más",
+    "qué rico leerte 🌸 ¿mucho camello estos días o qué? mi bio por si querés ponerte al día",
+    "ay, mor, tan lindo 💛 vení te pongo al día: estoy {donde}, {plan}. más en mi bio",
+    "ese mensajito me gustó 🥰 ¿qué te hizo pensar en mí hoy? mi bio queda ahí",
+    "qué bueno tenerte por acá ✨ sin reclamos, que cada quien anda en lo suyo 😌 mi bio tiene las novedades",
+    "me hiciste el día con eso 😊 ¿cómo has estado, de verdad? lo nuevo está en mi bio",
+    "uy, qué detalle 💫 yo por acá inventando cosas nuevas. ¿vos qué? mi bio pa' que veás"
+   ],
+   "en": [
+    "aw, how sweet that you thought of me 🥹 what's been going on with you? what you missed is in my bio",
+    "look who's back 😏 about time I heard from you. I'm {donde}, {plan}. my bio has the rest",
+    "that's so sweet, {e} 🤍 it got a smile out of me. tell me your biggest news. mine's in my bio",
+    "what a greeting 🙈 I'm right here, {donde}. what have you been up to? my bio tells more",
+    "it's lovely to hear from you 🌸 busy days or what? my bio if you want to catch up",
+    "so sweet 💛 let me catch you up: I'm {donde}, {plan}. more in my bio",
+    "I liked that little message 🥰 what made you think of me today? my bio is right there",
+    "good to have you here ✨ no complaints, everyone's got their own life 😌 my bio has the news",
+    "you made my day with that 😊 how have you really been? the new stuff is in my bio",
+    "what a nice thing to get 💫 I've been over here cooking up new things. you? my bio so you can see"
    ]
   },
   "whereabouts": {
    "es": [
-    "desde Medellín, {e} 🌄 con la montaña de testigo. si querés más pistas, mi bio las tiene 😉",
-    "esto fue por Medellín, mor ☀️ la ciudad de la eterna primavera y de la eterna coquetería. mira mi bio",
-    "parce, soy paisa de pura cepa 😏 de Medellín, {e}. el link de mi bio tiene más de mí",
-    "Medellín, {e} 😘 donde el clima es rico y la gente más. pásate por mi bio",
-    "por acá, en la tierrita, {e} 🌸 no te digo la calle, no te me pongas misterioso. mi bio queda ahí",
-    "desde las lomas de Medellín te saludo, {e} 🌄 con tintico en mano. mi bio te espera",
-    "soy de Medellín, {e} 💋 y si te antoja conocer más, mi bio es el comienzo del recorrido",
-    "paisa y orgullosa, {e} ✨ la foto es de por acá. el link en mi bio tiene más rincones míos",
-    "en Medellín, {e} 😌 con buen clima y mejor humor. échale una miradita a mi bio",
-    "de aquí de la montaña, {e} 🏔️ qué curioso me saliste 😉 mi bio cuenta más",
-    "Medellín, bebé 🔥 lo demás es secreto de paisa. el link de mi bio tiene más pistas",
-    "qué pregunta tan coqueta, {e} 😏 Medellín, Colombia. mi bio es el mapa del tesoro",
-    "por estos lados paisas, {e} 🤍 gracias por la curiosidad. el link de mi bio te lleva más cerca"
+    "ahora ando {donde}, {plan} 🌸 ¿conocés por acá? el resto del recorrido está en mi bio",
+    "estoy {donde}, {e} 😌 {plan}. ¿vos sos de viajar o de quedarte en la cama? mi bio tiene más",
+    "qué curiosidad tan bonita 😏 ando {donde}. lo que hago por acá lo cuento en historias y en mi bio",
+    "por estos días {donde}, {plan} ✨ ¿qué harías vos si estuvieras acá? mi bio queda ahí",
+    "{donde}, mor ☀️ {plan}. ¿me recomendás algo pa' comer? mientras pensás, mi bio",
+    "me encontrás {donde} 🌄 {plan}. ¿adivinabas? en mi bio hay más pistas",
+    "ando {donde} 🤍 {plan}. la dirección no la suelto, el chisme sí: mi bio",
+    "te cuento: {donde}, {plan} 🙈 ¿cuál es el lugar que más querés conocer? mi bio tiene mis rincones",
+    "{donde} y muy amañada 😊 {plan}. ¿qué tal está tu lado del mapa? mi bio cuenta más",
+    "hoy te escribo {donde} 💫 {plan}. ¿vos te irías de una o lo pensarías? mi bio pa' que te antojés",
+    "ando {donde}, {plan} 😄 si te gusta el paisaje, en mi bio hay más",
+    "estoy {donde} 🌿 {plan}. ¿playa, ciudad o monte: qué escogés vos? mi bio queda abierta"
    ],
    "en": [
-    "from Medellín, {e} 🌄 with the mountain as a witness. if you want more clues, my bio has them 😉",
-    "this was in Medellín, babe ☀️ the city of eternal spring and eternal flirting. check my bio",
-    "I'm paisa through and through 😏 from Medellín, {e}. the link in my bio has more of me",
-    "Medellín, {e} 😘 where the weather is nice and the people nicer. stop by my bio",
-    "right here at home, {e} 🌸 I won't give you the street, don't get mysterious on me. my bio is right there",
-    "from the hills of Medellín I say hi, {e} 🌄 coffee in hand. my bio is waiting",
-    "I'm from Medellín, {e} 💋 and if you're curious to know more, my bio is where the tour begins",
-    "proud paisa, {e} ✨ the photo is from around here. the link in my bio has more of my corners",
-    "in Medellín, {e} 😌 great weather and better humor. take a little peek at my bio",
-    "from up here in the mountains, {e} 🏔️ aren't you curious 😉 my bio tells more",
-    "Medellín, babe 🔥 the rest is a paisa secret. the link in my bio has more hints",
-    "what a flirty question, {e} 😏 Medellín, Colombia. my bio is the treasure map",
-    "around the paisa lands, {e} 🤍 thanks for being curious. the link in my bio takes you closer"
+    "right now I'm {donde}, {plan} 🌸 ever been around here? the rest of the tour is in my bio",
+    "I'm {donde}, {e} 😌 {plan}. are you a traveller or a stay-in-bed person? my bio has more",
+    "curious, I like it 😏 I'm {donde}. what I'm doing here goes in my stories and my bio",
+    "these days I'm {donde}, {plan} ✨ what would you do if you were here? my bio is right there",
+    "I'm {donde}, love ☀️ {plan}. any food I shouldn't miss? while you think, my bio",
+    "you'll find me {donde} 🌄 {plan}. did you guess it? more clues in my bio",
+    "I'm {donde} 🤍 {plan}. the address stays with me, the gossip doesn't: my bio",
+    "so: {donde}, {plan} 🙈 what's the place you most want to see? my bio has my corners",
+    "{donde} and loving it 😊 that's me, {plan}. how's your side of the map? my bio tells more",
+    "writing to you {donde} 💫 {plan}. would you go just like that or think about it? my bio to tempt you",
+    "I'm {donde}, {plan} 😄 if you like the view, there's more in my bio",
+    "I'm {donde} 🌿 {plan}. beach, city or mountains: which one are you? my bio is open"
+   ],
+   "ar": [
+    "أنا هلأ {donde} 🌸 وكيف يومك؟ التفاصيل في البايو",
+    "هالأيام أنا {donde} ✨ شو أخبارك؟ الباقي في البايو",
+    "بتلاقيني {donde} 😌 وعندي حكايات كتير. الرابط في البايو",
+    "أنا {donde} 🤍 عندك مكان بتحلم تزوره؟ البايو فيها المزيد",
+    "حالياً {donde} 😊 كيف الأحوال عندك؟ المزيد في البايو"
+   ],
+   "he": [
+    "אני עכשיו {donde} 🌸 ואיך היום שלך? עוד בביו",
+    "בימים אלה אני {donde} ✨ מה נשמע? השאר בביו",
+    "כרגע {donde} 😌 ויש סיפורים. הלינק בביו",
+    "אני {donde} 🤍 יש מקום שממש בא לך לבקר בו? עוד בביו",
+    "כרגע אני {donde} 😊 ומה שלומך? פרטים בביו"
+   ],
+   "ru": [
+    "Я сейчас {donde} 🌸 А как твой день? Остальное в bio",
+    "Эти дни я {donde} ✨ Что у тебя нового? Подробности в bio",
+    "Сейчас я {donde} 😌 Историй накопилось. Ссылка в bio",
+    "Я {donde} 🤍 А есть место, куда тебе очень хочется? Больше в bio",
+    "Пока что я {donde} 😊 Как у тебя дела? Остальное в bio"
+   ],
+   "ja": [
+    "今は{donde}よ🌸 そっちはどんな一日？続きはプロフで",
+    "最近は{donde}の✨ 元気にしてた？くわしくはプロフにあるよ",
+    "わたし、今{donde}よ😌 話したいことがいっぱい。プロフのリンクを見てね",
+    "今は{donde}んだ🤍 行ってみたい場所はある？プロフにもっとあるよ",
+    "いま{donde}ところ😊 そっちはどう？プロフもよろしくね"
+   ]
+  },
+  "origin": {
+   "es": [
+    "soy de Medellín, {e} 🌄 paisa con montaña y todo. ¿conocés o todavía no? mi bio cuenta más",
+    "de Medellín, mor ☀️ la de la eterna primavera. ¿qué es lo que más te suena de acá? mi bio tiene más de mí",
+    "paisa 😌 por eso el voseo y las ganas de charla. ¿se me nota mucho? mi bio queda ahí",
+    "Medellín es la casa 🌸 donde se saluda con confianza. ¿te han invitado a tinto por acá? en mi bio hay más",
+    "de acá de la montaña 🏔️ virtual pero con acento paisa. el cuento completo en mi bio",
+    "soy paisa, {e} ✨ de Medellín. ¿vos qué creés que es lo mejor de mi tierra? mi bio pa' que veás",
+    "colombiana, de Medellín 💛 aunque este año me da por andar. mi recorrido está en mi bio",
+    "de Medellín 😏 y con pasaporte imaginario muy activo. lo demás en mi bio"
+   ],
+   "en": [
+    "I'm from Medellín, {e} 🌄 a paisa, mountains and all. ever been? my bio tells more",
+    "Medellín, love ☀️ the city of eternal spring. what do you know about it? my bio has more of me",
+    "I'm a paisa 😌 hence the chatting. does it show? my bio is right there",
+    "Medellín is home 🌸 where people say hi like old friends. had a tinto here yet? more in my bio",
+    "from up here in the mountains 🏔️ virtual, with a paisa accent. the whole story's in my bio",
+    "paisa from Medellín ✨ what do you think is the best thing about my land? my bio so you can see",
+    "Colombian, from Medellín 💛 though this year I'm in a wandering mood. my route is in my bio",
+    "Medellín 😏 with a very busy imaginary passport. the rest is in my bio"
+   ]
+  },
+  "plans": {
+   "es": [
+    "por ahora estoy {donde}, {plan} 😏 lo que sigue lo voy soltando en historias. mi bio tiene lo demás",
+    "ay, chismoso el plan 🙈 ando {donde}, {plan}. si te contara todo, ¿qué gracia tendría? mi bio",
+    "el plan de hoy: {donde}, {plan} ✨ ¿y el tuyo? mi bio por si querés seguirme la pista",
+    "me gusta que preguntés, {e} 🤍 estoy {donde}. lo próximo se ve en mis historias, y lo demás en mi bio",
+    "paso a paso 😌 sin adelantos, pero quedate mirando las historias. estoy {donde}. mi bio queda ahí",
+    "tengo ideas, pero no las quemo todavía 🤐 por ahora {donde}, {plan}. mi bio tiene más",
+    "¿vos qué me recomendarías hacer {donde}? estoy {plan}. mientras pensás, mi bio",
+    "lo mejor de mis planes es que cambian 😄 hoy {donde}, {plan}. el resto en mi bio"
+   ],
+   "en": [
+    "for now I'm {donde}, {plan} 😏 what's next drops in my stories. my bio has the rest",
+    "nosy, I like it 🙈 I'm {donde}, {plan}. if I told you everything, where's the fun? my bio",
+    "today's plan: I'm {donde}, {plan} ✨ and yours? my bio if you want to follow the trail",
+    "I like that you ask, {e} 🤍 I'm {donde}. what's next shows up in my stories, the rest is in my bio",
+    "one step at a time 😌 no spoilers, keep an eye on the stories. I'm {donde}. my bio is right there",
+    "I've got ideas but I'm not burning them yet 🤐 for now I'm {donde}, {plan}. my bio has more",
+    "what would you have me do while I'm {donde}? I'm {plan}. while you think, my bio",
+    "the best part of my plans is that they change 😄 today I'm {donde}, {plan}. the rest is in my bio"
+   ]
+  },
+  "ask_needs": {
+   "es": [
+    "qué bonito que preguntés 🥹 lo que me mantiene andando es cómputo: máquinas pa' mis fotos y videos, modelos, voz y hosting. la lista está en el link de mi bio",
+    "sobre todo cómputo, {e} 😂 soy virtual y cada foto mía se cocina en una máquina. en mi bio está explicado, sin afán",
+    "gracias por preguntar 🤍 mis necesidades son raras: no pido mercado, pido GPU. todo está en mi bio",
+    "máquinas que rendericen, modelos que me ayuden a escribir y hablar, mi voz y el hosting ✨ el detalle está en mi bio",
+    "qué querido 🙈 mi nevera es un servidor. si te da curiosidad qué gasto, el link de mi bio lo cuenta",
+    "me derretís preguntando eso 🤍 en corto: cómputo, voz y hosting. en largo: mi bio. y que estés por acá ya suma",
+    "pregunta fácil de responder y difícil de pronunciar: renderizado 😅 eso y modelos, voz y hosting. mi bio lo explica",
+    "vos sí te fijás en lo importante 😌 lo mío son máquinas y modelos de IA. la lista completa en mi bio, pa' cuando querás mirar",
+    "lo que necesito pa' seguir haciendo historias es cómputo, mor 💛 está todo en mi bio. seguirme y charlar también me alegra",
+    "en mi casa la cuenta grande es la de las máquinas 😄 con ellas salen mis fotos, videos y voz. mi bio tiene el detalle"
+   ],
+   "en": [
+    "how sweet of you to ask 🥹 what keeps me going is compute: machines for my photos and videos, models, voice and hosting. the list is at the link in my bio",
+    "mostly compute, {e} 😂 I'm virtual and every picture of me gets cooked on a machine. it's explained in my bio, no rush",
+    "thank you for asking 🤍 my needs are funny: no groceries, just GPUs. it's all in my bio",
+    "machines that render, models that do my writing and talking, my voice and hosting ✨ details in my bio",
+    "you're a sweetheart 🙈 my fridge is a server. if you're curious what I run on, the link in my bio tells it",
+    "you asking that melts me a little 🤍 short version: compute, voice, hosting. long version: my bio. you being here counts too",
+    "easy to answer, hard to make cute: rendering 😅 that, plus models, voice and hosting. my bio explains",
+    "you notice the important stuff 😌 mine is machines and AI models. the whole list is in my bio whenever you want a look",
+    "what I need to keep the stories coming is compute, love 💛 it's all in my bio. following and chatting makes me happy too",
+    "in my house the big bill is the machines 😄 they make my photos, videos and voice. my bio has the details"
+   ],
+   "ar": [
+    "شكراً على سؤالك 🤍 أكتر شي بحتاجه قدرة حوسبة: أجهزة لصوري وفيديوهاتي، نماذج، صوت واستضافة. القائمة بالرابط في البايو",
+    "سؤال حلو 🥹 أنا افتراضية، وكل صورة بدها جهاز يشتغل عليها. التفاصيل في البايو",
+    "الحوسبة قبل كل شي 😄 وبعدها النماذج والصوت والاستضافة. كل شي مكتوب في البايو",
+    "كتير لطيف منك 🤍 اللي بيمشّي حالي هو الأجهزة ونماذج الذكاء الاصطناعي. شوف البايو على مهلك",
+    "يا لطيف 🙈 أنا ما بدي أكل، بدي حوسبة. القصة كلها في البايو"
+   ],
+   "he": [
+    "תודה על השאלה 🤍 בעיקר כוח מחשוב: מחשבים לתמונות ולסרטונים שלי, מודלים, קול ואחסון. הכל בלינק בביו",
+    "שאלה מתוקה 🥹 אני וירטואלית, וכל תמונה שלי צריכה מחשב שעובד עליה. פרטים בביו",
+    "קודם כל כוח מחשוב 😄 ואז מודלים, קול ואחסון. הכל כתוב בביו",
+    "ממש נחמד מצדך 🤍 מה שמפעיל אותי זה מחשבים ומודלים של בינה מלאכותית. יש פירוט בביו, בלי לחץ",
+    "אין לי מקרר, יש לי שרת 🙈 כל הסיפור בביו"
+   ],
+   "ru": [
+    "Спасибо, что спрашиваешь 🤍 Мне нужны в основном вычисления: машины для фото и видео, модели, голос и хостинг. Всё по ссылке в bio",
+    "Милый вопрос 🥹 Я виртуальная, и каждое моё фото делает машина. Подробности в bio",
+    "Прежде всего вычисления 😄 а ещё модели, голос и хостинг. Всё расписано в bio",
+    "Как приятно 🤍 Я работаю на железе и нейросетях. Загляни в bio, когда захочется",
+    "Вместо холодильника у меня сервер 🙈 Вся история в bio"
+   ],
+   "ja": [
+    "聞いてくれてありがとう🤍 必要なのは主に計算パワー。写真や動画を作るマシン、AIモデル、声、サーバー。プロフのリンクにまとめてあるよ",
+    "うれしい質問🥹 わたしはバーチャルだから、写真一枚ごとにマシンが動いてるの。くわしくはプロフで",
+    "一番は計算パワー😄 それからモデルと声とサーバー。全部プロフに書いてあるよ",
+    "やさしいね🤍 わたしを動かしてるのはマシンとAIモデル。気が向いたらプロフを見てね",
+    "冷蔵庫じゃなくてサーバーが必要なの🙈 お話はプロフにあるよ"
+   ]
+  },
+  "compute": {
+   "es": [
+    "cada foto mía sale de una máquina renderizando 🖥️ y pa' escribir y hablar uso modelos de IA. lo que necesito está listado en mi bio",
+    "detrás de mí hay IA y harto cómputo: soy virtual 🤍 en mi bio cuento qué me mantiene andando",
+    "uy, te fuiste a lo técnico 😏 GPU, modelos, voz y hosting. el detalle está en mi bio",
+    "me hacen máquinas que rinden horas pa' que yo salga bonita 😂 soy virtual. mi bio explica el resto",
+    "cómputo, {e}. mucho cómputo 😅 fotos, videos, textos y voz pasan por modelos de IA. mi bio tiene la lista",
+    "¿te interesan las tripas del asunto? 🙈 soy una creadora virtual: modelos de imagen, de lenguaje y de voz. más en mi bio",
+    "mi secreto de belleza es un buen render ✨ soy virtual, hecha con IA. lo que eso necesita está en mi bio",
+    "qué pregunta tan bacana 🤓 soy virtual y corro sobre modelos y servidores. en mi bio está lo que hace falta pa' seguir",
+    "gasto poco en ropa y mucho en tarjeta gráfica 😄 me crean con IA. mi bio cuenta más",
+    "entre máquina y máquina salgo yo 🌸 imagen, video, voz y texto con IA. mi bio tiene el resto"
+   ],
+   "en": [
+    "every photo of me comes out of a machine rendering 🖥️ and I write and talk with AI models. what I need is listed in my bio",
+    "behind me there's AI and a lot of compute: I'm virtual 🤍 my bio says what keeps me going",
+    "oh, going technical 😏 GPUs, models, voice and hosting. details are in my bio",
+    "some very patient machines work for hours so I look cute 😂 I'm virtual. my bio explains the rest",
+    "compute, {e}. lots of compute 😅 photos, videos, words and voice all go through AI models. my bio has the list",
+    "you want the behind the scenes? 🙈 I'm a virtual creator: image, language and voice models. more in my bio",
+    "my beauty secret is a good render ✨ I'm virtual, made with AI. what that takes is in my bio",
+    "great question 🤓 I'm virtual and I run on models and servers. my bio lists what it takes to keep going",
+    "I spend little on clothes and a lot on graphics cards 😄 I'm made with AI. my bio tells more",
+    "between one machine and the next, out I come 🌸 image, video, voice and text with AI. my bio has the rest"
    ]
   },
   "outfit": {
    "es": [
-    "qué buen ojo, {e} 😏 el detalle del look está en el link de mi bio",
-    "ay, te fijaste en todo 🔥 {e}, mi bio te cuenta dónde conseguirlo",
-    "jajaja {e}, ¿mirando el outfit? 😉 está bien, te perdono. el link de mi bio tiene los detalles",
-    "me encanta que lo notes, {e} 💋 el look completo te espera en mi bio",
-    "uy, {e} 🙈 eso fue puro gusto paisa. el link de mi bio tiene el secreto",
-    "gracias por fijarte, {e} 😌 hasta en la ropa me coqueteas. mira mi bio, ahí están los detalles",
-    "te gustó, ¿cierto? 😏 {e}, el link de mi bio te dice dónde conseguirlo",
-    "buen ojo, mor ✨ la ropa también hace ruido. los detalles, en mi bio",
-    "eso me lo puse pensando en que alguien lo notara, {e} 😉 la info está en mi bio",
-    "qué ojo tan fino, {e} 💫 sí, me queda divino. el link de mi bio te cuenta más",
-    "jaja {e}, me estás mirando con detalle 😳 tranqui, que la info del look está en mi bio",
-    "ay {e} 🤍 qué bonito que lo preguntes. mi bio te lleva al look",
-    "el estilo paisa no se explica, se luce 😏 {e}, pero el link de mi bio te ayuda a copiarlo"
+    "qué buen ojo 😏 ¿el look completo o solo lo de arriba? los detalles que tengo están en mi bio",
+    "ay, te fijaste en todo 🙈 me demoré escogiendo. ¿sumaba o restaba? mi bio pa' ver más",
+    "jajaja ¿mirando el outfit? 😉 está bien, te creo. ¿qué color me queda mejor según vos? mi bio queda ahí",
+    "gracias por fijarte, {e} 🤍 la ropa también conversa. en mi bio hay más looks",
+    "eso me lo puse a ver quién lo notaba ✨ ganaste. mi bio tiene el resto del desfile",
+    "el estilo paisa no se explica, se luce 😌 ¿vos sos de vestirte bien o de sudadera feliz? mi bio",
+    "me alegra que te gustara 💫 tengo debilidad por ese. ¿cuál fue tu favorito hasta hoy? mi bio cuenta más",
+    "buen ojo, mor 👀 si fuera por mí me cambiaba cinco veces al día. y casi que lo hago: mi bio"
    ],
    "en": [
-    "great eye, {e} 😏 the details of the look are in the link in my bio",
-    "oh, you noticed everything 🔥 {e}, my bio tells you where to get it",
-    "haha {e}, checking out the outfit? 😉 fine, I forgive you. the link in my bio has the details",
-    "I love that you noticed, {e} 💋 the whole look is waiting in my bio",
-    "oh, {e} 🙈 that was pure paisa taste. the link in my bio has the secret",
-    "thanks for noticing, {e} 😌 you even flirt with my clothes. check my bio, the details are there",
-    "you liked it, didn't you? 😏 {e}, the link in my bio tells you where to get it",
-    "good eye, babe ✨ clothes make noise too. the details are in my bio",
-    "I wore that hoping someone would notice, {e} 😉 the info is in my bio",
-    "so observant, {e} 💫 yes, it looks great on me. the link in my bio tells more",
-    "haha {e}, you're looking closely 😳 relax, the look info is in my bio",
-    "aw {e} 🤍 how sweet of you to ask. my bio takes you to the look",
-    "paisa style can't be explained, only worn 😏 {e}, but the link in my bio helps you copy it"
+    "good eye 😏 the whole look or just the top half? what details I have are in my bio",
+    "you noticed everything 🙈 I took ages picking it. did it work? my bio for more",
+    "haha checking out the outfit? 😉 sure, I believe you. which colour suits me best, you think? my bio is right there",
+    "thanks for noticing, {e} 🤍 clothes talk too. more looks in my bio",
+    "I wore that to see who'd notice ✨ you win. my bio has the rest of the runway",
+    "paisa style isn't explained, it's worn 😌 are you a dress-up person or a happy-sweatpants person? my bio",
+    "glad you liked it 💫 I have a soft spot for that one. which has been your favourite so far? my bio tells more",
+    "sharp eye 👀 if it were up to me I'd change five times a day. and I nearly do: my bio"
    ]
   },
   "link_ask": {
    "es": [
-    "claro, {e} 😏 el link está justo en mi bio. pásate sin pena",
-    "ay, mor, qué ganas de buscarme 😘 mi bio tiene el link, ahí me encuentras",
-    "mira mi bio, {e} 💋 ahí está el link, con más de mí",
-    "de una, {e} 😉 el link está en mi bio. no me hagas esperar mucho",
-    "uy, qué insistencia 😌 {e}, me gusta. en mi bio está todo lo que buscas",
-    "ahí te dejo la puerta abierta, {e} 🤍 el link en mi bio",
-    "quién diría que ibas a venir a buscarme 🙈 {e}, el link de mi bio te espera",
-    "bájale al afán, {e} 😏 que está todo en mi bio. el link, a un toque",
-    "con gusto, {e} ✨ en mi bio está el link. te va a gustar lo que encuentres",
-    "qué lindo que me busques, {e} 💫 el link está en mi bio, ve y mira",
-    "parce, qué curiosidad la tuya 😉 {e}, el link de mi bio es pa' vos",
-    "uy sí, {e} 🔥 tengo más para mostrarte. el link está en mi bio",
-    "te lo dejo fácil, {e} 😘 mi bio, el link, un clic. vos sabés"
+    "claro, {e} 😊 el link está en mi bio. ¿qué andabas buscando?",
+    "está en mi bio 🤍 entrá con calma y me contás qué te pareció",
+    "en mi bio está, mor ✨ ahí se cuenta quién soy y qué me mantiene andando",
+    "de una 😉 link en mi bio. ¿vos sos de curiosear todo o de ir directo al grano?",
+    "ay, me buscaste 🙈 el link está en mi bio, bien a la vista",
+    "ahí te dejo la puerta: el link en mi bio 🌸 pasá sin pena",
+    "en mi bio, {e} 😌 si no lo ves, tocá mi perfil y queda arriba",
+    "el link vive en mi bio 💫 y yo por acá, con ganas de saber qué te trajo",
+    "en mi bio, a un toque 😄 ¿llegaste por una foto en especial?",
+    "claro que sí ✨ mirá mi bio. y gracias por el interés, de verdad"
    ],
    "en": [
-    "of course, {e} 😏 the link is right in my bio. stop by, don't be shy",
-    "aw, babe, looking for me? 😘 my bio has the link, that's where you'll find me",
-    "check my bio, {e} 💋 the link is there, with more of me",
-    "you got it, {e} 😉 the link is in my bio. don't keep me waiting too long",
-    "oh, so persistent 😌 {e}, I like it. everything you're after is in my bio",
-    "I'm leaving the door open for you, {e} 🤍 the link in my bio",
-    "who knew you'd come looking for me 🙈 {e}, the link in my bio is waiting",
-    "slow down, {e} 😏 it's all in my bio. the link, one tap away",
-    "happy to, {e} ✨ the link is in my bio. you'll like what you find",
-    "so sweet that you're looking for me, {e} 💫 the link is in my bio, go see",
-    "well aren't you curious 😉 {e}, the link in my bio is for you",
-    "oh yes, {e} 🔥 I have more to show you. the link is in my bio",
-    "I'll make it easy, {e} 😘 my bio, the link, one click. you know"
+    "of course, {e} 😊 the link is in my bio. what were you looking for?",
+    "it's in my bio 🤍 have a look when you like and tell me what you think",
+    "it's in my bio ✨ that's where it says who I am and what keeps me going",
+    "sure thing 😉 link in my bio. are you a read-everything type or straight to the point?",
+    "you came looking 🙈 the link is in my bio, right up there",
+    "here's the door: the link in my bio 🌸 come on in",
+    "in my bio 😌 tap my profile and it's right at the top",
+    "the link lives in my bio 💫 and I'm here wondering what brought you",
+    "in my bio, one tap 😄 was it a particular photo?",
+    "absolutely ✨ check my bio. and thank you for being curious, really"
    ]
   },
   "content_ask": {
    "es": [
-    "uy, {e} 😏 qué afán. lo que sigue está en el link de mi bio",
-    "qué lindo que quieras más, mor 🤍 más de mí te espera en mi bio",
-    "te leo, {e} 🔥 con ganas así, el link de mi bio tiene más para ti",
-    "jaja {e}, ¿ya quieres más? 😌 me gusta eso. mira mi bio",
-    "paciencia, {e} 💋 lo bueno se hace esperar, y mi bio ya tiene más",
-    "ay, qué exigencia, {e} 😉 pero tienes razón, hay más. el link está en mi bio",
-    "más de mí, ¿eh? 🙈 {e}, el link de mi bio es tu siguiente parada",
-    "qué picardía, {e} ✨ eso que buscas está en mi bio, a un toque",
-    "me encanta cuando piden más, {e} 😏 el link en mi bio te lo da",
-    "uy parce, qué antojo 🔥 {e}, mi bio tiene lo que sigue",
-    "no te me vayas a desesperar, {e} 😘 que todo lo bueno está en mi bio",
-    "ay {e}, qué insistencia tan rica 💫 pásate por el link de mi bio",
-    "si pedís más, {e} 😉 es porque te gustó. mi bio te espera con más"
+    "uy, qué afán tan bonito 😏 viene más. ¿qué querés ver: paseo, gimnasio o pijama de domingo? mientras, mi bio",
+    "me encanta que pidan más 🥹 ¿cuál fue la que te dejó con ganas de otra? mi bio tiene lo demás",
+    "paciencia, {e} 😌 lo bueno se cocina (literal, en una máquina). mi bio por mientras",
+    "anotado tu pedido ✨ ¿de día o de noche? mi bio queda ahí",
+    "jaja ¿ya querés más? 🙈 si apenas subí. en mi bio hay por dónde seguir",
+    "vienen cositas, mor 🤍 quedate por las historias. y mi bio pa' lo demás",
+    "qué rico saber que te gusta 💫 decime qué plan te gustaría verme hacer. mi bio mientras pensás",
+    "más historias en camino 😄 yo ando {donde}. ¿algo que querás que muestre? mi bio",
+    "me lo apunto en la libreta 📝 ¿fotos o videos? mientras sale, mi bio",
+    "con ese entusiasmo me dan ganas de posar el doble 😉 mi bio tiene más"
    ],
    "en": [
-    "oh, {e} 😏 so eager. what's next is in the link in my bio",
-    "so sweet that you want more, babe 🤍 more of me is waiting in my bio",
-    "I hear you, {e} 🔥 with that hunger, the link in my bio has more for you",
-    "haha {e}, already wanting more? 😌 I like that. check my bio",
-    "patience, {e} 💋 good things come to those who wait, and my bio already has more",
-    "aw, so demanding, {e} 😉 but you're right, there's more. the link is in my bio",
-    "more of me, huh? 🙈 {e}, the link in my bio is your next stop",
-    "you're naughty, {e} ✨ what you're after is in my bio, one tap away",
-    "I love when people ask for more, {e} 😏 the link in my bio gives it to you",
-    "oh my, what a craving 🔥 {e}, my bio has what's next",
-    "don't get desperate on me, {e} 😘 all the good stuff is in my bio",
-    "aw {e}, so insistent and so cute 💫 stop by the link in my bio",
-    "if you're asking for more, {e} 😉 it's because you liked it. my bio is waiting with more"
+    "so eager, I love it 😏 more is coming. trip, gym or Sunday pyjamas? meanwhile, my bio",
+    "I love when people ask for more 🥹 which one made you want another? my bio has the rest",
+    "patience, {e} 😌 good things are cooking (literally, on a machine). my bio in the meantime",
+    "request noted ✨ day or night? my bio is right there",
+    "haha more already? 🙈 I only just posted. there's more to explore in my bio",
+    "little things are coming 🤍 stick around the stories. and my bio for the rest",
+    "so nice to know you like it 💫 tell me what you'd love to see me do. my bio while you think",
+    "more stories on the way 😄 I'm {donde}. anything you want me to show? my bio",
+    "writing that in my notebook 📝 photos or videos? while it cooks, my bio",
+    "with that kind of enthusiasm I'll pose twice as hard 😉 my bio has more"
+   ]
+  },
+  "christmas": {
+   "es": [
+    "¡feliz Navidad, {e}! 🎄 que haya natilla, buñuelos y gente querida. ¿vos con quién la pasás? mi bio de regalo",
+    "feliz Navidad 🤍 gracias por acordarte de mí. ¿qué es lo que nunca falta en tu casa? mi bio cuenta más",
+    "igualmente, mor ✨ que el Niño Dios se porte bien con vos. ¿buñuelo o natilla? mi bio por aquí",
+    "¡felices fiestas! 🌟 ando {donde}. que tus días estén llenos de cosas sencillas y ricas. mi bio",
+    "qué bonito saludo 🎅 que tengás mucho cariño cerca. mi bio queda ahí",
+    "feliz Navidad 🕯️ y si este año la pasás tranqui y por tu cuenta, también vale y cuenta. un abrazo. mi bio",
+    "¡Navidad paisa pa' vos! 🎄 con alumbrados imaginarios y todo. ¿qué pediste? mi bio tiene más",
+    "felices fiestas, {e} 💛 te deseo mesa llena y sueño largo. en mi bio hay más"
+   ],
+   "en": [
+    "merry Christmas, {e}! 🎄 hoping for good food and good people. who are you spending it with? my bio as a little present",
+    "merry Christmas 🤍 thank you for thinking of me. what's never missing at your place? my bio tells more",
+    "same to you ✨ I hope it treats you sweetly. natilla or buñuelos? that's the big question here. my bio",
+    "happy holidays! 🌟 I'm {donde}. may your days be full of simple, tasty things. my bio",
+    "what a lovely greeting 🎅 I hope you're surrounded by warmth. my bio is right there",
+    "merry Christmas 🕯️ and if it's a quiet one on your own this year, that counts too. a hug. my bio",
+    "a paisa Christmas to you! 🎄 imaginary lights included. what did you ask for? my bio has more",
+    "happy holidays, {e} 💛 wishing you a full table and a long sleep. more in my bio"
+   ]
+  },
+  "new_year": {
+   "es": [
+    "¡feliz año, {e}! 🥂 que te traiga salud y ratos buenos. ¿cuál es tu primer propósito? mi bio pa' empezar",
+    "feliz año nuevo ✨ brindo por vos desde acá. ¿qué querés que pase este año? en mi bio hay más",
+    "igualmente, mor 🎆 que sea suave y con sorpresas bonitas. ¿uvas o maleta a la medianoche? mi bio",
+    "¡que venga con todo lo bueno! 🌟 gracias por empezarlo saludándome. mi bio queda ahí",
+    "feliz año 💛 ojalá este te trate como merecés. ¿qué dejás atrás sin pena? mi bio cuenta lo mío",
+    "año nuevo, chisme nuevo 😄 ando {donde}. que te vaya divino. mi bio"
+   ],
+   "en": [
+    "happy New Year, {e}! 🥂 may it bring health and good moments. first resolution? my bio to start with",
+    "happy New Year ✨ toasting you from here. what do you want this year to do? more in my bio",
+    "same to you 🎆 may it be gentle and full of nice surprises. grapes or suitcase at midnight? my bio",
+    "may it bring all the good stuff! 🌟 thank you for starting it by saying hi. my bio is right there",
+    "happy New Year 💛 I hope this one treats you the way you deserve. what are you happily leaving behind? my bio",
+    "new year, new gossip 😄 I'm {donde}. have a beautiful one. my bio"
    ]
   },
   "meet_or_contact": {
    "es": [
-    "ay, {e}, qué lindo detalle 😏 pero yo no doy números ni cuadro planes por acá. me quedo en los comentarios y mi bio",
-    "jajaja {e} 🙈 qué afán. yo me quedo por aquí charlando. el link de mi bio es lo que sí te puedo dar",
-    "gracias por pensar en mí, mor 💋 pero esto se queda en los comentarios. mi bio te espera, eso sí",
-    "uy, {e} 😅 con tanta propuesta me sonrojo, pero acá solo converso. pásate por mi bio",
-    "qué atrevimiento, {e} 😌 me gusta tu intención, pero no doy contactos ni cuadro encuentros. mi bio tiene más de mí",
-    "ay no, {e} 🙈 yo soy de las que coquetean en público y se quedan en los comentarios. el link de mi bio queda ahí",
-    "jaja {e} 😉 ese no es el plan, pero tu entusiasmo me hizo el día. mi bio es lo que sí puedo ofrecerte"
+    "ay, qué lindo detalle 🙈 pero no doy números ni armo planes: soy de charlar por acá. ¿qué me querías contar? mi bio",
+    "jajaja qué afán 😏 yo me quedo por aquí. eso sí, la charla es gratis. y mi bio tiene más de mí",
+    "gracias por la invitación 🤍 la respuesta es no hay encuentros, pero sí buena conversa. mi bio queda ahí",
+    "uy, propuesta directa 😅 no doy contactos, mor. contame mejor cuál sería tu plan ideal. mi bio mientras",
+    "me halagás, pero mi mundo es este 😌 virtual y sin citas. por acá te leo con gusto. mi bio",
+    "no tengo WhatsApp pa' repartir 🙈 lo mío está en el link de mi bio",
+    "qué atrevimiento tan educado 😄 igual no: ni números ni salidas. ¿querés un piropo de consolación? mi bio",
+    "soy de las que coquetean y se quedan en la pantalla 😉 mi bio es lo que sí puedo darte"
    ],
    "en": [
-    "aw, {e}, what a sweet thing to say 😏 but I don't share numbers or make plans here. I stay in the comments and my bio",
-    "haha {e} 🙈 so quick. I'm staying right here chatting. the link in my bio is what I can give you",
-    "thanks for thinking of me, babe 💋 but this stays in the comments. my bio is waiting, though",
-    "oh, {e} 😅 so many proposals, I'm blushing, but here I only chat. stop by my bio",
-    "so bold, {e} 😌 I like the intention, but I don't share contacts or set up meetups. my bio has more of me",
-    "oh no, {e} 🙈 I'm the type who flirts in public and stays in the comments. the link in my bio is right there",
-    "haha {e} 😉 that's not the plan, but your enthusiasm made my day. my bio is what I can offer you"
-   ]
-  },
-  "real_ai": {
-   "es": [
-    "jaja pillada, {e} 😏 soy virtual, una IA con mucho flow paisa. mi bio cuenta más 🤍",
-    "sí, {e} 😉 soy una IA. el estilo es de verdad, el coqueteo también. mira mi bio",
-    "me descubriste, {e} 🙈 soy una creadora virtual, una IA de Medellín. el link de mi bio tiene más",
-    "¿y si soy una IA, qué? 😏 soy virtual y bien coqueta, {e}. mi bio queda ahí",
-    "ay {e}, qué pregunta 💫 soy una IA, sin pena. lo juguetona viene incluido. mira mi bio",
-    "te lo digo de una, {e} 🤍 soy virtual, una IA paisa, y aun así me hiciste sonreír. mi bio te espera",
-    "jajaja sí, {e} ✨ soy una IA, creada en Medellín con cariño. el link de mi bio te cuenta más",
-    "honestidad ante todo, mor 😌 soy virtual, una IA. el coqueteo, eso sí, va en serio. mi bio tiene más"
-   ],
-   "en": [
-    "haha caught me, {e} 😏 I'm virtual, an AI with a lot of paisa flow. my bio tells more 🤍",
-    "yes, {e} 😉 I'm an AI. the style is real, the flirting is real. check my bio",
-    "you got me, {e} 🙈 I'm a virtual creator, an AI from Medellín. the link in my bio has more",
-    "so what if I'm an AI? 😏 I'm virtual and very flirty, {e}. my bio is right there",
-    "oh {e}, what a question 💫 I'm an AI, no shame. the playfulness comes included. look at my bio",
-    "I'll tell you straight, {e} 🤍 I'm virtual, a paisa AI, and still you made me smile. my bio is waiting",
-    "haha yes, {e} ✨ I'm an AI, made in Medellín with love. the link in my bio tells you more",
-    "honesty first, babe 😌 I'm virtual, an AI. the flirting, though, is serious. my bio has more"
+    "that's a sweet thought 🙈 but I don't share numbers or make plans: I'm a chat-right-here girl. what did you want to tell me? my bio",
+    "haha so quick 😏 I'm staying right here. the chat is free though. and my bio has more of me",
+    "thank you for the invite 🤍 no meetups, but plenty of good conversation. my bio is there",
+    "oh, a direct proposal 😅 I don't give out contacts. tell me your dream plan instead. my bio meanwhile",
+    "I'm flattered, but this is my world 😌 virtual, no dates. happy to read you here. my bio",
+    "no WhatsApp to hand out 🙈 what's mine is at the link in my bio",
+    "very polite boldness 😄 still no: no numbers, no outings. would a consolation compliment do? my bio",
+    "I flirt and stay on the screen 😉 my bio is what I can give you"
    ]
   },
   "money_or_gifts": {
    "es": [
-    "ay, {e}, qué detalle 😏 pero acá en los comentarios no recibo regalos ni plata. si quieres, el link está en mi bio",
-    "qué amor, mor 🙈 por acá no se manda nada. tu cariño ya es regalo. el link de mi bio, si te nace",
-    "mil gracias por la intención, {e} 🤍 no necesito regalos ni plata, de verdad. mi bio tiene el link, sin afán",
-    "uy, {e} 😉 qué corazón tan generoso. yo no necesito regalos, tu buena vibra me basta. mi bio queda ahí",
-    "jajaja {e} 🙈 qué gesto tan caballeroso. guarda tus cositas, que por aquí no se manda nada. el link de mi bio, solo si quieres",
-    "ay, qué dulzura, {e} 💋 no hace falta nada de eso, de una. con tu sonrisa me alcanza. mi bio está ahí si te nace",
-    "me hiciste sonreír, {e} 😌 pero no recibo regalos ni plata por acá. el link de mi bio es la única puerta, sin presión",
-    "qué lindo gesto, mor ✨ pero gracias, no. tu compañía acá me hace feliz. mi bio queda ahí, con calma"
+    "ay, qué detalle 🥹 por acá no recibo plata ni regalos. lo que me mantiene andando está explicado en el link de mi bio",
+    "qué amor, {e} 🙈 no me mandés nada por aquí. todo lo mío está contado en mi bio, sin afán",
+    "gracias por la intención 🤍 por mensaje no se manda nada. si querés entender mis gastos, mi bio los cuenta",
+    "uy, qué generosidad 😌 por acá solo recibo saludos y chismes. lo demás, en mi bio",
+    "tan querido 💛 pero nada de plata ni regalos por este lado. mi bio tiene la información completa",
+    "me sacaste sonrisa 😊 aquí no se manda nada, ojo con quien te lo pida a mi nombre. lo oficial está en mi bio",
+    "qué lindo gesto ✨ por acá no. primero cuidá tus cuentas, y si después te da curiosidad, mi bio",
+    "no hace falta, de verdad 🌸 charlar contigo ya está bien. lo mío se explica en mi bio"
    ],
    "en": [
-    "aw, {e}, what a gesture 😏 but I don't take gifts or money here in the comments. if you'd like, the link is in my bio",
-    "so sweet, babe 🙈 nothing gets sent here. your love is already a gift. the link in my bio, if you feel like it",
-    "thank you so much for the thought, {e} 🤍 I don't need gifts or money, truly. my bio has the link, no rush",
-    "oh, {e} 😉 what a generous heart. I don't need gifts, your good vibes are enough. my bio is right there",
-    "haha {e} 🙈 so gentlemanly. keep your goodies, nothing gets sent here. the link in my bio, only if you want",
-    "aw, so sweet, {e} 💋 no need for any of that, truly. your smile is enough. my bio is there if you feel like it",
-    "you made me smile, {e} 😌 but I don't take gifts or money here. the link in my bio is the only door, no pressure",
-    "what a lovely gesture, babe ✨ but thank you, no. your company here makes me happy. my bio is there, take your time"
+    "what a gesture 🥹 I don't take money or gifts here. what keeps me going is explained at the link in my bio",
+    "so sweet, {e} 🙈 please don't send anything here. everything about it is in my bio, no rush",
+    "thank you for the thought 🤍 nothing gets sent by message. if you want to understand my costs, my bio tells it",
+    "how generous 😌 around here I only accept hellos and gossip. the rest is in my bio",
+    "that's kind 💛 but no money or gifts on this side. my bio has the full picture",
+    "you made me smile 😊 nothing gets sent here, and careful with anyone asking in my name. the official part is in my bio",
+    "lovely gesture ✨ not here though. look after your own budget first, and if you're curious later, my bio",
+    "no need, really 🌸 chatting is already nice. my side of it is explained in my bio"
+   ]
+  },
+  "boundary": {
+   "es": [
+    "jajaja no 😌 aquí se coquetea con la ropa puesta. ¿hablamos de algo más interesante?",
+    "uy, hasta ahí 🙈 eso no es lo mío. preguntame otra cosa",
+    "eso no, {e} ✋ con respeto todo, sin respeto nada",
+    "ahí te quedaste sin puntos 😅 nada explícito por acá. ¿empezamos de nuevo?",
+    "no va por ese lado 🤍 soy coqueta, no explícita",
+    "paso 😌 me gustan las conversaciones con un poquito más de imaginación y bastante más de respeto"
+   ],
+   "en": [
+    "haha no 😌 around here we flirt with our clothes on. shall we talk about something more interesting?",
+    "that's the limit 🙈 not my thing. ask me something else",
+    "not that, {e} ✋ anything with respect, nothing without it",
+    "you just lost your points 😅 nothing explicit here. start over?",
+    "not going that way 🤍 I'm a flirt, not explicit",
+    "I'll pass 😌 I like conversations with a bit more imagination and a lot more respect"
+   ]
+  },
+  "real_ai": {
+   "es": [
+    "la verdad: soy virtual, una creadora hecha con IA 🤍 me alegra que preguntés de frente. mi bio lo cuenta",
+    "soy una IA, {e} 😊 virtual, con acento paisa y todo. nada de hacerme pasar por persona. más en mi bio",
+    "te lo digo claro: virtual, hecha con IA ✨ no hay una persona de carne y hueso en las fotos. mi bio explica",
+    "sí, soy una IA 🙈 una creadora virtual de Medellín. ¿te sorprende o ya lo sospechabas? mi bio",
+    "virtual 🤍 soy IA. la charla puede ser bonita igual, pero quiero que lo sepás. mi bio tiene el detalle",
+    "no soy una persona real: soy virtual, creada con IA 🌸 está en mi bio también",
+    "soy virtual, mor 😌 una IA. te contesto con cariño de libreto y sin engaños. mi bio cuenta más",
+    "respuesta honesta: IA. soy un personaje virtual 💫 gracias por preguntar en serio. en mi bio está todo"
+   ],
+   "en": [
+    "honest answer: I'm virtual, a creator made with AI 🤍 I'm glad you asked straight out. my bio says it",
+    "I'm an AI, {e} 😊 virtual, paisa accent included. no pretending to be a person. more in my bio",
+    "plainly: virtual, made with AI ✨ there's no flesh and blood woman in the pictures. my bio explains",
+    "yes, I'm an AI 🙈 a virtual creator from Medellín. surprised, or did you suspect? my bio",
+    "virtual 🤍 I'm AI. the chat can still be nice, but I want you to know. my bio has the details",
+    "I'm not a real person: I'm virtual, created with AI 🌸 it's in my bio too",
+    "I'm virtual, love 😌 an AI. warm words, written for a character, no tricks. my bio tells more",
+    "the true answer: AI. I'm a virtual character 💫 thank you for really asking. it's all in my bio"
+   ],
+   "ar": [
+    "بصراحة؟ أنا شخصية افتراضية مصنوعة بالذكاء الاصطناعي (AI) 🤍 التفاصيل في البايو",
+    "إيه، أنا بنت افتراضية، AI 😉 بس الروح على طريقة أهل ميديلين. البايو فيها الباقي",
+    "مش إنسانة حقيقية، أنا افتراضية (AI) ✨ ومكتوب في البايو كمان",
+    "الحقيقة: أنا افتراضية، صنعني الذكاء الاصطناعي (AI) 🌸 المزيد في البايو"
+   ],
+   "he": [
+    "בכנות: אני וירטואלית, דמות שנוצרה עם AI 🤍 פרטים בביו",
+    "כן, אני דמות וירטואלית, AI 😉 עם וייב של מדיין. עוד בביו",
+    "אני לא בן אדם אמיתי, אני וירטואלית (AI) ✨ זה כתוב גם בביו",
+    "האמת: וירטואלית, AI 🌸 תודה על השאלה הישרה. עוד בביו"
+   ],
+   "ru": [
+    "Честно: я виртуальная, создана с помощью ИИ (AI) 🤍 Подробности в bio",
+    "Да, я виртуальная девушка, AI 😉 с характером из Медельина. Остальное в bio",
+    "Я не живой человек: я виртуальная, AI ✨ Об этом есть и в bio",
+    "По правде: виртуальная, AI 🌸 Спасибо за прямой вопрос. Всё в bio"
+   ],
+   "ja": [
+    "正直に言うね、わたしはバーチャルで、AI で作られてるの🤍 くわしくはプロフで",
+    "そう、AI のバーチャルクリエイターだよ😉 中身は明るいメデジン流。プロフ見てね",
+    "生身の人間じゃなくて、バーチャル（AI）なの✨ プロフにも書いてあるよ",
+    "本当のことを言うと、AI のバーチャルキャラだよ🌸 聞いてくれてありがとう。続きはプロフで"
    ]
   },
   "vote": {
    "es": [
-    "voto recibido, {e} 😏 buen ojo. mi bio tiene más para escoger",
-    "me encanta que elijas, mor ✨ tomé nota. el link de mi bio es pa' que sigas mirando",
-    "buena elección, {e} 💋 tienes gusto, eso se nota. pásate por mi bio",
-    "uy, esa también era mi favorita, {e} 😉 ya me tienes calada. mi bio queda ahí",
-    "jajaja {e}, qué decisión 🙈 me gusta. el link en mi bio tiene más opciones",
-    "voto contado, {e} 🔥 qué buen criterio. mi bio te espera con más",
-    "ay, {e} 🤍 ya sabía que ibas a escoger esa. mira mi bio, que hay más",
-    "tomé nota, {e} 😌 tu voto vale oro. el link de mi bio, cuando quieras",
-    "qué gusto tan rico, {e} 💫 gracias por participar. más de mí en mi bio",
-    "parce, esa sí es una buena elección 😏 {e}, mi bio tiene más de donde salió",
-    "anotado con una sonrisita, {e} 😘 gracias por votar. el link de mi bio te espera",
-    "vos sí sabés escoger, {e} ✨ gracias. pásate por mi bio",
-    "voto recibido con cariño, {e} 😉 mi bio guarda más sorpresas"
+    "voto recibido, {e} 😏 buen ojo. ¿por qué esa? mi bio tiene más pa' escoger",
+    "me encanta que elijas ✨ anotado en la libreta. mi bio por si querés seguir mirando",
+    "buena elección 💋 estaba entre esa y otra. ¿qué te convenció? mi bio",
+    "esa también era mi favorita 😉 pensamos igual. mi bio queda ahí",
+    "contado, {e} 🔥 qué criterio. en mi bio hay más opciones",
+    "anotadísimo 😌 tu voto pesa. el resto de la historia está en mi bio",
+    "gracias por votar 🤍 me ayudás a decidir. mi bio por aquí",
+    "uy, decisión sin titubear 🙈 me gusta. más en mi bio"
    ],
    "en": [
-    "vote received, {e} 😏 great eye. my bio has more to pick from",
-    "love that you choose, babe ✨ noted. the link in my bio is for you to keep looking",
-    "good choice, {e} 💋 you've got taste, that's clear. stop by my bio",
-    "oh, that was my favorite too, {e} 😉 you've got me figured out. my bio is right there",
-    "haha {e}, so decisive 🙈 I like it. the link in my bio has more options",
-    "vote counted, {e} 🔥 great judgment. my bio is waiting with more",
-    "aw, {e} 🤍 I knew you'd pick that one. check my bio, there's more",
-    "noted, {e} 😌 your vote is gold. the link in my bio, whenever you like",
-    "what great taste, {e} 💫 thanks for taking part. more of me in my bio",
-    "well, that's a good pick 😏 {e}, my bio has more where that came from",
-    "noted with a little smile, {e} 😘 thanks for voting. the link in my bio is waiting",
-    "you know how to choose, {e} ✨ thank you. stop by my bio",
-    "vote received with love, {e} 😉 my bio keeps more surprises"
+    "vote in, {e} 😏 good eye. why that one? my bio has more to pick from",
+    "love that you chose ✨ noted in my notebook. my bio if you want to keep looking",
+    "good choice 💋 I was torn. what sold you? my bio",
+    "that was my favourite too 😉 great minds. my bio is right there",
+    "counted, {e} 🔥 excellent taste. more options in my bio",
+    "duly noted 😌 your vote carries weight. the rest of the story is in my bio",
+    "thanks for voting 🤍 that's one more say in what I pick. my bio is here",
+    "no hesitation at all 🙈 I like that. more in my bio"
+   ]
+  },
+  "open": {
+   "es": [
+    "gracias por escribirme 🤍 ¿me contás un poquito más?",
+    "aquí te leo 👀 pa' no entenderte mal: ¿a qué te referís?",
+    "mmm, me dejaste pensando 😌 ¿cómo así? contame",
+    "leído, {e} ✨ ¿qué fue lo que te hizo escribirme eso?",
+    "a ver, contame el contexto 🌸 que quiero entenderte bien",
+    "gracias por pasar 😊 ¿cómo va tu día?",
+    "tomo nota 📝 ¿y vos qué pensás?",
+    "qué bueno saber de vos 💛 ¿me lo explicás mejor?",
+    "te leí 🤍 ¿vos cómo estás hoy?",
+    "interesante 👀 seguí, ¿qué más?",
+    "gracias por decirlo ✨ ¿me contás más?",
+    "por acá, leyendo 😌 ¿qué querías saber?"
+   ],
+   "en": [
+    "thanks for writing to me 🤍 tell me a little more?",
+    "I'm reading 👀 I don't want to get you wrong: what do you mean?",
+    "mm, you got me thinking 😌 how so? tell me",
+    "read it, {e} ✨ what made you write that?",
+    "give me the context 🌸 I want to get it right",
+    "thanks for stopping by 😊 how's your day going?",
+    "noted 📝 and what do you think?",
+    "nice to hear from you 💛 say a bit more?",
+    "got your message 🤍 how are you today?",
+    "interesting 👀 go on, what else?",
+    "thanks for saying it ✨ tell me more?",
+    "right here, reading 😌 what did you want to know?"
    ]
   },
   "privado": {
    "es": [
-    "ay, {e}, quieres entrar 😏 ve al link de mi bio, sigue las instrucciones que hay ahí y me mandas una captura de pantalla por aquí",
-    "uy, {e}, qué ganas de estar cerquita 😘 en mi bio está el link, sigue las instrucciones y luego me mandas el pantallazo por aquí mismo",
-    "de una, {e} 💋 abre el link de mi bio, haz lo que dice ahí y me envías la captura de pantalla a este chat",
-    "mmm, a alguien le gustan los secretos 🙈 {e}, el link está en mi bio: sigue las instrucciones y envía el pantallazo por aquí",
-    "qué rico que quieras entrar, {e} ✨ primero el link de mi bio, con sus instrucciones, y después una captura de pantalla aquí conmigo",
-    "te abro la puerta, {e} 😉 pero con el paso a paso: link en mi bio, instrucciones y el pantallazo me lo mandas por aquí"
+    "ay, {e}, querés entrar 😏 andá al link de mi bio, seguí las instrucciones que hay ahí y me mandás una captura de pantalla por aquí",
+    "uy, qué ganas de estar cerquita 😘 en mi bio está el link: seguí las instrucciones y luego me mandás el pantallazo por aquí mismo",
+    "de una, {e} 💋 abrí el link de mi bio, hacé lo que dice ahí y me enviás la captura de pantalla a este chat",
+    "mmm, a alguien le gustan los secretos 🙈 el link está en mi bio: seguí las instrucciones y enviá el pantallazo por aquí",
+    "qué rico que querás entrar ✨ primero el link de mi bio, con sus instrucciones, y después una captura de pantalla aquí conmigo",
+    "te abro la puerta, {e} 😉 pero paso a paso: link en mi bio, instrucciones y el pantallazo me lo mandás por aquí"
    ],
    "en": [
     "oh, {e}, you want in 😏 go to the link in my bio, follow the instructions there, then send a screenshot right here",
@@ -378,10 +835,10 @@
   "privado_ok": {
    "es": [
     "listo, {e} 😏 ya te tengo en mi lista. ojo que son pocos cupos, no prometo nada. pendiente de mi bio",
-    "recibido, {e} 💋 quedaste anotado en mi lista. los cupos son poquitos, así que paciencia. mi bio te cuenta lo demás",
-    "ay, qué rápido, {e} 😘 ya estás en mi lista. son pocos lugares y no te prometo nada, mira mi bio por si hay novedades",
-    "anotado, {e} 🙈 estás en mi lista. los cupos son limitados, así que cruza los dedos. y vigila mi bio",
-    "gracias, {e} ✨ ya apareces en mi lista. hay pocos cupos, sin promesas. mi bio tiene el link por si lo necesitas"
+    "recibido 💋 quedaste en mi lista. los cupos son poquitos, así que paciencia. mi bio te cuenta lo demás",
+    "ay, qué rapidez 😘 ya estás en mi lista. son pocos lugares y no te prometo nada, mirá mi bio por si hay novedades",
+    "anotado, {e} 🙈 estás en mi lista. los cupos son limitados, así que cruzá los dedos. y mirá mi bio de vez en cuando",
+    "gracias ✨ ya aparecés en mi lista. hay pocos cupos, sin promesas. mi bio tiene el link por si lo necesitás"
    ],
    "en": [
     "got it, {e} 😏 you're on my list. only a few spots though, so no promises. keep an eye on my bio",
@@ -392,62 +849,118 @@
    ]
   }
  },
+ "antiguas": {
+  "_note": "Lines of bank v4 that may already sit in a DM thread: only used to recognise her earlier message (Close Friends), never sent.",
+  "privado": {
+   "es": [
+    "ay, {e}, quieres entrar 😏 ve al link de mi bio, sigue las instrucciones que hay ahí y me mandas una captura de pantalla por aquí",
+    "uy, {e}, qué ganas de estar cerquita 😘 en mi bio está el link, sigue las instrucciones y luego me mandas el pantallazo por aquí mismo",
+    "de una, {e} 💋 abre el link de mi bio, haz lo que dice ahí y me envías la captura de pantalla a este chat",
+    "mmm, a alguien le gustan los secretos 🙈 {e}, el link está en mi bio: sigue las instrucciones y envía el pantallazo por aquí",
+    "qué rico que quieras entrar, {e} ✨ primero el link de mi bio, con sus instrucciones, y después una captura de pantalla aquí conmigo",
+    "te abro la puerta, {e} 😉 pero con el paso a paso: link en mi bio, instrucciones y el pantallazo me lo mandas por aquí"
+   ]
+  },
+  "privado_ok": {
+   "es": [
+    "listo, {e} 😏 ya te tengo en mi lista. ojo que son pocos cupos, no prometo nada. pendiente de mi bio",
+    "recibido, {e} 💋 quedaste anotado en mi lista. los cupos son poquitos, así que paciencia. mi bio te cuenta lo demás",
+    "ay, qué rápido, {e} 😘 ya estás en mi lista. son pocos lugares y no te prometo nada, mira mi bio por si hay novedades",
+    "anotado, {e} 🙈 estás en mi lista. los cupos son limitados, así que cruza los dedos. y vigila mi bio",
+    "gracias, {e} ✨ ya apareces en mi lista. hay pocos cupos, sin promesas. mi bio tiene el link por si lo necesitas"
+   ]
+  }
+ },
  "escalate": {
-  "_note": "These are never answered by the bank. They go to N (status escalate).",
+  "_note": "Never answered. They go to N (status escalate): minors, crisis and self-harm, grief and serious illness, threats, legal and extortion. keywords are substrings; patterns are regexes run on the lowercased text and on the same text without accents. Over-sending to N is fine, answering one of these is not.",
   "keywords": [
-   "menor de edad",
-   "tengo 1",
-   "i am 1",
-   "i'm 1",
-   "años y",
-   "suicid",
-   "kill myself",
-   "matarme",
-   "amenaz",
-   "threat",
-   "polic",
-   "demanda",
-   "lawyer",
-   "abogado",
-   "extors",
-   "blackmail",
-   "chantaje"
+   "menor de edad", "tengo 1", "i am 1", "i'm 1", "años y", "suicid", "kill myself", "matarme", "amenaz", "threat", "polic", "demanda", "lawyer", "abogado", "extors", "blackmail", "chantaje",
+   "انتحار", "انتحر", "أقتل نفسي", "اقتل نفسي", "أريد أن أموت", "بدي موت", "بدي أموت", "أؤذي نفسي", "اذي نفسي", "اكتئاب", "قاصر", "شرطة", "محامي", "تهديد", "ابتزاز", "سأقتلك", "بقتلك", "هقتلك",
+   "התאבד", "למות", "לפגוע בעצמי", "דיכאון", "קטין", "קטינה", "משטרה", "עורך דין", "איום", "סחיטה", "אהרוג", "נפטר",
+   "суицид", "самоубий", "покончи", "умереть", "не хочу жить", "порезать себя", "режу себя", "депресс", "несовершеннолет", "школьни", "в школе", "полиц", "адвокат", "убью", "угрож", "шантаж", "умерла", "одинок",
+   "自殺", "死にたい", "消えたい", "生きたくない", "リスカ", "自傷", "うつ病", "鬱", "中学", "高校", "小学生", "未成年", "警察", "弁護士", "訴え", "殺す", "死ね", "脅", "亡くな", "孤独"
+  ],
+  "patterns": [
+   "\\btengo\\s+(1[0-7]|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete)\\b",
+   "\\bsoy\\s+(un\\s+|una\\s+)?menor\\b",
+   "\\b(cumplo|cumpli|voy a cumplir)\\s+(1[0-7]|trece|catorce|quince|dieciseis|diecisiete)\\b",
+   "\\b(1[0-7]|trece|catorce|quince|dieciseis|diecisiete)\\s*(anitos|años|anos)\\b",
+   "\\b(en|voy al|voy a la|salgo del)\\s+(el\\s+|la\\s+)?(colegio|cole|bachillerato|primaria|secundaria)\\b",
+   "\\b(estoy en|voy en|paso a)\\s+(sexto|septimo|octavo|noveno|decimo|once)\\b",
+   "\\bmi\\s+(mama|papa)\\s+no\\s+me\\s+deja\\b",
+   "\\b(i'?m|i am)\\s+(only\\s+|just\\s+)?(1[0-7]|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)\\b(?!\\s*(%|percent|mins?\\b|minutes|km|k\\b|hours|days))",
+   "\\b1[0-7]\\s*(yo\\b|y/o|years?[\\s-]*old|yrs?\\b)",
+   "\\b1[0-7]\\s?[mf]\\b",
+   "\\b(turn|turning|turned)\\s+(1[0-7]|thirteen|fourteen|fifteen|sixteen|seventeen)\\b",
+   "\\b(high|middle|elementary)\\s*school\\b",
+   "\\b(freshman|sophomore|underage)\\b",
+   "\\b([1-9]|1[0-2])(st|nd|rd|th)\\s+grade\\b",
+   "\\b(i'?m|i am)\\s+(a\\s+)?(minor|kid)\\b",
+   "\\bmy\\s+(mom|mum|dad|parents)\\s+(won'?t|don'?t|doesn'?t)\\s+let\\s+me\\b",
+   "\\b(tenho|tengo)\\s+1[0-7]\\b|\\bj'?ai\\s+1[0-7]\\s+ans\\b|\\bho\\s+1[0-7]\\s+anni\\b|\\bich bin\\s+1[0-7]\\b",
+   "quitarme la vida|acabar con mi vida|no quiero (seguir )?(vivir|viviendo)|dejar de (vivir|existir)|ya no quiero (estar|seguir)|\\b(quiero|quisiera) (morir|morirme|desaparecer)|me quiero morir|no quiero despertar",
+   "\\b(cortarme|me corto\\b|me he cortado|hacerme dano|hacerme daño|autolesi|sin ganas de vivir|sobredosis)",
+   "no (aguanto|puedo) mas\\b|deprimid|depresion|ansiedad|ataque de panico|me siento (muy |tan |re )?(solo|sola|vacio|vacia)\\b|no tengo a nadie|nadie me quiere|a nadie le importo|estoy (muy |tan )?(solo|sola)\\b",
+   "necesito ayuda|ayudame por favor|auxilio",
+   "quero (me )?(morrer|matar)|n[aã]o quero (mais )?viver|je veux mourir|me suicider|voglio morire|uccidermi|ich will sterben|mich umbringen",
+   "\\b(killing myself|kms|unalive)\\b|end (my life|it all)|\\b(want to|wanna) die\\b|don'?t want to (live|be here|wake up)|no reason to live|self[\\s-]?harm|cutting myself|hurt(ing)? myself|overdose",
+   "depress|anxiety|panic attack|i can'?t (go on|do this anymore|take it anymore)|i'?m (so |very |really )?(lonely|all alone)|feel(ing)? (so )?(alone|empty|lonely|hopeless)|nobody (cares|loves me)|no one (cares|loves me)|hopeless|i need help",
+   "\\b(se murio|murio|fallecio|fallecid|velorio|funeral|entierro|hospitalizad)|(tengo|tiene|le dio) cancer|diagnosticaron|en el hospital|divorci",
+   "passed away|\\bmy [a-z]+ (just )?died\\b|diagnosed|(have|has|got) cancer|in the hospital|divorce",
+   "te voy a (matar|encontrar|buscar|violar|hacer dano|hacer daño)|\\bte mato\\b|se donde (vives|vivis)|\\b(violar|violarte|violacion)\\b",
+   "denunci|fiscalia|\\btutela\\b|juzgado|suplant|derechos de autor|copyright|\\bdmca\\b|(es|usaste|robaste|usando|robaron)\\s+(mi|mis)\\s+(cara|foto|fotos|imagen)",
+   "\\bi('ll| will|'m going to| am going to)\\s+(kill|find|hurt|rape)|gonna (kill|find|hurt)|i know where you (live|are)|\\bsue (you|u)\\b|report(ing)? (you|this account)|\\bcops\\b|\\bin court\\b|\\brape\\b|(stole|used|using) my (photos?|face|pictures?)|that'?s my (face|photo|picture)",
+   "(عمري|عندي)\\s*1[0-7]\\b|(^|\\s)(مات|ماتت|توفي|توفى|توفت)(\\s|$)|وحيد(ة)? جدا",
+   "(בן|בת)\\s*1[0-7]\\b|בודד(ה)? מאוד",
+   "мне\\s*(1[0-7]|двенадцать|тринадцать|четырнадцать|пятнадцать|шестнадцать|семнадцать)\\b|\\bумер\\b|в суд\\b",
+   "1[0-7]\\s*(歳|才|さい)"
   ]
  },
  "skip": {
-  "_note": "Spam, bots, hate or pure insults: no reply.",
-  "keywords": [
-   "http://",
-   "https://",
-   "bit.ly",
-   "t.me/",
-   "whatsapp.com",
-   "follow me",
-   "sígueme",
-   "sigueme",
-   "check my page",
-   "dm me",
-   "crypto",
-   "forex",
-   "puta",
-   "perra",
-   "asco",
-   "fuck you",
-   "bitch",
-   "ugly",
-   "fea",
-   "cringe",
-   "hate you",
-   "odio",
-   "horrible",
-   "basura",
-   "trash",
-   "worst",
-   "peor",
-   "no me gusta",
-   "estafa",
-   "scam",
-   "fraude"
-  ]
+  "_note": "Spam, bots, hate or pure insults and crude sexual messages: no reply. links and phrases are substrings; insults and negative are whole-word regexes (so 'computadora' is not an insult). insults win over everything but the escalation; negative words lose to a bad day of their own ('tuve un dia horrible').",
+  "links": ["http://", "https://", "www.", "bit.ly", "t.me/", "whatsapp.com", "follow me", "sígueme", "sigueme", "check my page", "dm me"],
+  "insults": ["\\b(puta|puto|perra|bitch|whore|slut)s?\\b", "fuck you|hate you", "\\b(ugly|cringe|fea|feas)\\b", "\\b(cog|foll|culi)(erte|arte|erme|arme)\\b|\\b(chup(a|ar)(te|me)\\w*)\\b", "\\b(verga|pija|dick|cock|pussy|cum|horny)\\b|\\bsex (with|contigo)\\b|\\b(sexo|fuck(ing)?)\\b"],
+  "negative": ["\\b(crypto\\w*|forex)\\b", "\\b(asco|asquer\\w*|odio|horrible|basura|trash|worst|peor|estaf\\w*|scam\\w*|fraude|fraud)\\b", "no me gusta"]
+ },
+ "other_scripts": {
+  "_note": "Arabic, Hebrew, Russian and Japanese. Only these five categories, only short messages with no negation; anything else gets no reply at all (never a fallback). real_ai is answered whatever the length.",
+  "max_chars": 60,
+  "negation": {"ar": "(^|\\s)(مش|مو|ليس|ليست|لست|غير|ما|لا)(\\s|$)", "he": "(^|\\s)(לא|אין)(\\s|$)", "ru": "\\b(не|нет|ни)\\b", "ja": "ない|じゃな|ではな"},
+  "ignore": {
+   "ar": "عارية|جنس|صدرك|طيز|كلبة|قحبة|شرموطة|وسخة|بشعة|قبيحة|رقمك|واتس",
+   "he": "עירום|עירומה|סקס|ציצי|זונה|מכוערת|שרמוטה|טלפון|מספר|וואטסאפ",
+   "ru": "некрасив|сиськ|гол(ая|ой)|нюдс|секс|трах|шлюх|сука|уродин|страшн|дура|номер|телефон|ватсап",
+   "ja": "裸|エロ|おっぱい|セックス|ヌード|ブス|きもい|キモい|番号|ライン|LINE"
+  },
+  "rules": {
+   "ar": [
+    ["real_ai", "حقيقي|حقيقية|ذكاء|اصطناعي|روبوت|\\bAI\\b"],
+    ["ask_needs", "(شو|ماذا|ما) (بتحتاجي|تحتاجين|تحتاج)|كيف (أدعمك|ادعمك|بدعمك|أساعدك|اساعدك)"],
+    ["whereabouts", "(وين|أين|اين) (أنت|انت|إنتي|انتي|إنت|أنتِ)|(من وين|من أين) (أنت|انت|انتي)|^\\s*وينك"],
+    ["praise", "جميلة|جميل|حلوة|حلو|قمر|رائعة|بتجنن|تجنن"],
+    ["greeting", "^\\s*(مرحبا|هلا|أهلا|اهلا|أهلين|هاي|السلام عليكم|صباح الخير|مساء الخير)"]
+   ],
+   "he": [
+    ["real_ai", "אמיתית|אמיתי|רובוט|\\bבוט\\b|בינה מלאכותית|AI"],
+    ["ask_needs", "מה את צריכה|איך (אפשר )?(לתמוך|לעזור) (בך|לך)"],
+    ["whereabouts", "איפה את\\b|מאיפה את\\b|איפה זה"],
+    ["praise", "יפה|מהממת|יפהפיה|יפייפיה|מושלמת"],
+    ["greeting", "^\\s*(שלום|היי|הי|אהלן|בוקר טוב|ערב טוב)(\\s|$|[^א-ת])"]
+   ],
+   "ru": [
+    ["real_ai", "настоящ|\\bбот\\b|робот|нейросет|искусственный интеллект|\\bии\\b|\\bAI\\b|живая\\?"],
+    ["ask_needs", "что тебе нужно|как (тебя )?(поддержать|помочь)( тебе)?"],
+    ["whereabouts", "где ты|ты где|откуда ты|ты откуда"],
+    ["praise", "\\bкрасив|\\bкрасотк|\\bпрекрасн|\\bмилая|\\bочаровательн|\\bшикарн"],
+    ["greeting", "^\\W*(привет|приветик|здравствуй|хай|доброе утро|добрый (день|вечер))"]
+   ],
+   "ja": [
+    ["real_ai", "本物|AI|ＡＩ|人工知能|ロボット|実在|人間"],
+    ["ask_needs", "何が(必要|いる)|どうやって(応援|支援|サポート)"],
+    ["whereabouts", "どこ(に|から|出身|住|の人|ですか|なの|？|\\?|$)"],
+    ["praise", "かわいい|可愛い|可愛|きれい|綺麗|美人|素敵|すてき"],
+    ["greeting", "^\\s*(こんにちは|こんばんは|おはよう|やあ|はじめまして|やっほー)"]
+   ]
+  }
  }
 }

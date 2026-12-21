@@ -1,0 +1,117 @@
+{
+ "_nota": "Where Sara is and what is happening, so her replies match her posts. Times are Medellin (UTC-5), from sara-plan/PLAN.md (23 Dec to 5 Jan, to the hour) and inventory_dated.csv (month by month after that). tramos: the first one that contains the moment wins, else por_defecto. sitios: which tagged photos may go with a DM in that stretch. hilos: story questions she may answer only inside their window, so she never spoils what is not posted yet. Change this file when the plan changes; delete a hilo if its pieces are not armed.",
+ "zona_horas": -5,
+ "tramos": [
+  {"desde": "2026-12-01T00:00", "hasta": "2026-12-23T07:30", "lugar": "medellin",
+   "plan": {"es": "con las luces de Navidad prendidas por toda la ciudad", "en": "with the Christmas lights on all over town"}},
+  {"desde": "2026-12-23T07:30", "hasta": "2026-12-26T07:00", "lugar": "medellin",
+   "plan": {"es": "tachando cosas de mi libreta roja antes del 31", "en": "ticking things off my red notebook before the 31st"}},
+  {"desde": "2026-12-26T07:00", "hasta": "2026-12-26T20:30", "lugar": "finca",
+   "plan": {"es": "en plan campo y sin afán", "en": "having a slow countryside day"}},
+  {"desde": "2026-12-26T20:30", "hasta": "2026-12-29T06:00", "lugar": "medellin",
+   "plan": {"es": "aguantando las ganas de abrir la caja de mi abuelo", "en": "trying very hard not to open my grandpa's box"}},
+  {"desde": "2026-12-29T06:00", "hasta": "2026-12-29T11:30", "lugar": "camino_cartagena",
+   "plan": {"es": "con la maleta y la caja a cuestas", "en": "with my suitcase and that box in tow"}},
+  {"desde": "2026-12-29T11:30", "hasta": "2027-01-01T00:10", "lugar": "cartagena",
+   "plan": {"es": "contando las horas para el 31", "en": "counting down to the 31st"}},
+  {"desde": "2027-01-01T00:10", "hasta": "2027-01-01T13:00", "lugar": "cartagena",
+   "plan": {"es": "estrenando año", "en": "trying out the new year"}},
+  {"desde": "2027-01-01T13:00", "hasta": "2027-01-04T07:00", "lugar": "cartagena",
+   "plan": {"es": "con una carta de mi abuelo dándome vueltas en la cabeza", "en": "with a letter from my grandpa going round my head"}},
+  {"desde": "2027-01-04T07:00", "hasta": "2027-02-01T00:00", "lugar": "medellin",
+   "plan": {"es": "peleando con el parqueo y aprendiendo salsa", "en": "losing to parallel parking and learning salsa"}},
+  {"desde": "2027-02-01T00:00", "hasta": "2027-03-01T00:00", "lugar": "costa",
+   "plan": {"es": "con arena hasta en la libreta", "en": "with sand even in my notebook"}},
+  {"desde": "2027-03-01T00:00", "hasta": "2027-03-15T00:00", "lugar": "ruta",
+   "plan": {"es": "con la música a todo volumen", "en": "with the music way up"}},
+  {"desde": "2027-03-15T00:00", "hasta": "2027-05-01T00:00", "lugar": "europa",
+   "plan": {"es": "caminando calles viejas y perdiéndome a propósito", "en": "walking old streets and getting lost on purpose"}},
+  {"desde": "2027-05-01T00:00", "hasta": "2027-06-01T00:00", "lugar": "dubai",
+   "plan": {"es": "con calor del serio", "en": "handling some serious heat"}},
+  {"desde": "2027-06-01T00:00", "hasta": "2027-06-15T00:00", "lugar": "tokio",
+   "plan": {"es": "embobada con las luces de neón", "en": "staring at all the neon"}},
+  {"desde": "2027-06-15T00:00", "hasta": "2027-07-01T00:00", "lugar": "nueva_york",
+   "plan": {"es": "caminando sin parar", "en": "walking non stop"}},
+  {"desde": "2027-07-01T00:00", "hasta": "2027-07-19T00:00", "lugar": "medellin",
+   "plan": {"es": "feliz de estar otra vez en mi tierra", "en": "happy to be back home"}}
+ ],
+ "por_defecto": {"lugar": "medellin", "plan": {"es": "en mi rincón de siempre", "en": "in my usual corner"}},
+ "lugares": {
+  "medellin": {"es": "en Medellín", "en": "in Medellín", "ar": "في ميديلين", "he": "במדיין", "ru": "в Медельине", "ja": "メデジンにいる", "sitios": ["medellin"]},
+  "finca": {"es": "en una finca", "en": "at a country house", "ar": "في مزرعة بالريف", "he": "בבית כפרי", "ru": "за городом", "ja": "田舎にいる", "sitios": ["medellin"]},
+  "camino_cartagena": {"es": "de camino a Cartagena", "en": "on my way to Cartagena", "ar": "على الطريق إلى كارتاخينا", "he": "בדרך לקרטחנה", "ru": "по дороге в Картахену", "ja": "カルタヘナに向かってる", "sitios": []},
+  "cartagena": {"es": "en Cartagena", "en": "in Cartagena", "ar": "في كارتاخينا", "he": "בקרטחנה", "ru": "в Картахене", "ja": "カルタヘナにいる", "sitios": ["cartagena", "costa"]},
+  "costa": {"es": "por la costa", "en": "on the Caribbean coast", "ar": "على ساحل الكاريبي", "he": "בחוף הקריבי", "ru": "на карибском побережье", "ja": "カリブ海の町にいる", "sitios": ["costa", "cartagena"]},
+  "ruta": {"es": "de road trip", "en": "on a road trip", "ar": "في رحلة بالسيارة", "he": "בטיול בדרכים", "ru": "в поездке на машине", "ja": "車で旅してる", "sitios": ["ruta"]},
+  "europa": {"es": "por Europa", "en": "in Europe", "ar": "في أوروبا", "he": "באירופה", "ru": "в Европе", "ja": "ヨーロッパにいる", "sitios": ["europa"]},
+  "dubai": {"es": "en Dubái", "en": "in Dubai", "ar": "في دبي", "he": "בדובאי", "ru": "в Дубае", "ja": "ドバイにいる", "sitios": ["dubai"]},
+  "tokio": {"es": "en Tokio", "en": "in Tokyo", "ar": "في طوكيو", "he": "בטוקיו", "ru": "в Токио", "ja": "東京にいる", "sitios": ["tokio"]},
+  "nueva_york": {"es": "en Nueva York", "en": "in New York", "ar": "في نيويورك", "he": "בניו יורק", "ru": "в Нью-Йорке", "ja": "ニューヨークにいる", "sitios": ["nueva_york"]}
+ },
+ "hilos": [
+  {"id": "libreta", "desde": "2026-12-23T07:30", "hasta": "2027-01-01T00:10",
+   "pregunta": "\\b(12|doce|twelve) (cosas|things)\\b|libreta( roja)?\\b|red notebook|your notebook|bucket list",
+   "es": [
+    "voy tachando de a una 📒 ¿vos cuál harías antes de la medianoche del 31? la historia sigue en mis historias y el link en mi bio",
+    "la libreta roja manda 😅 voy cumpliendo como puedo. ¿vos qué pondrías en la tuya? en mi bio hay más",
+    "cada cosa que tacho la muestro en historias ✨ ¿me ayudás con ideas? mi bio queda ahí"
+   ],
+   "en": [
+    "crossing them off one by one 📒 which one would you do before midnight on the 31st? the rest is in my stories and my bio",
+    "the red notebook is the boss 😅 I'm doing my best. what would go in yours? more in my bio",
+    "every one I cross off goes up in my stories ✨ got ideas for me? my bio is right there"
+   ]},
+  {"id": "caja", "desde": "2026-12-24T23:20", "hasta": "2027-01-01T00:10",
+   "pregunta": "\\bcaja\\b|\\bthe box\\b|what'?s in (that|the) box|that box",
+   "es": [
+    "ni yo sé todavía 🤐 abuela dijo que antes del 31 no. ¿vos qué creés que hay? en mi bio está mi rincón",
+    "la caja sigue cerrada y yo sufriendo 😩 apostá: ¿cartas, plata vieja o un chisme familiar? mi bio queda ahí",
+    "cerradita todavía 🤐 me muero de curiosidad. quedate pa' cuando se abra, y mientras, mi bio"
+   ],
+   "en": [
+    "not even I know yet 🤐 grandma says not before the 31st. what's your guess? my corner is in my bio",
+    "still shut and I'm suffering 😩 place your bet: letters, old coins or family gossip? my bio is right there",
+    "still locked 🤐 the curiosity is killing me. stick around for when it opens, and meanwhile, my bio"
+   ]},
+  {"id": "caja_abierta", "desde": "2027-01-01T00:10", "hasta": "2027-02-01T00:00",
+   "pregunta": "\\bcaja\\b|\\bthe box\\b|what'?s in (that|the) box|that box",
+   "es": [
+    "se abrió 🥹 cartas en árabe, un libro viejo y una inicial: L. ¿vos quién creés que es? mi bio queda ahí",
+    "había cartas de mi abuelo, un libro viejo y una L que no me deja dormir 👀 lo voy contando en historias. mi bio"
+   ],
+   "en": [
+    "it opened 🥹 letters in Arabic, an old book and one initial: L. who do you think it is? my bio is right there",
+    "grandpa's letters, an old book and an L that won't let me sleep 👀 I'm telling it in my stories. my bio"
+   ]},
+  {"id": "anillo_perdido", "desde": "2026-12-24T16:30", "hasta": "2026-12-25T13:00",
+   "pregunta": "\\banillo\\b|\\bring\\b",
+   "es": [
+    "sigue perdido 🙈 y Panela no declara. ¿dónde buscarías vos? lo demás en mi bio",
+    "ni rastro 😩 el gato tiene cara de inocente, mala señal. mi bio queda ahí"
+   ],
+   "en": [
+    "still missing 🙈 and Panela isn't talking. where would you look? the rest is in my bio",
+    "not a trace 😩 the cat looks far too innocent, bad sign. my bio is right there"
+   ]},
+  {"id": "anillo_aparecio", "desde": "2026-12-25T13:00", "hasta": "2027-01-01T00:10",
+   "pregunta": "\\banillo\\b|\\bring\\b",
+   "es": [
+    "¡apareció! estaba en la azucarera 😂 y al lado había una llave chiquitica. mi bio tiene lo demás",
+    "en la azucarera, podés creer 🙈 y con una llavecita de compañera. mi bio queda ahí"
+   ],
+   "en": [
+    "found it! it was in the sugar bowl 😂 next to a tiny little key. my bio has the rest",
+    "in the sugar bowl, can you believe it 🙈 with a tiny key for company. my bio is right there"
+   ]},
+  {"id": "quien_es_l", "desde": "2027-01-01T13:00", "hasta": "2027-02-01T00:00",
+   "pregunta": "qui[eé]n (es|era) (la )?l\\b|who (is|was) l\\b",
+   "es": [
+    "esa L me tiene sin dormir 👀 si descubro algo, sale primero en historias. mi bio queda ahí",
+    "ojalá supiera 🤐 en la familia nadie suelta prenda. ¿vos qué teoría tenés? mi bio"
+   ],
+   "en": [
+    "that L is keeping me up 👀 if I find anything, it goes to my stories first. my bio is right there",
+    "I wish I knew 🤐 nobody in the family will say. what's your theory? my bio"
+   ]}
+ ]
+}

@@ -61,7 +61,7 @@ MAX_EDAD = dt.timedelta(days=60)
 DIAS_POSTS = 90
 MAX_RONDA = 10
 MAX_DIA = 100
-TODOS = True  # unsure comments get the fallback category (praise or greeting) instead of being left alone
+TODOS = True  # unsure comments get the fallback category (open: a neutral question back, no link) instead of being left alone
 PAUSA = (20, 60)
 # Meta error classes that mean "stop the whole run and tell N" (ig.py ErrorMeta.clase)
 FATALES = {"PERMISO", "TOKEN", "INVALIDADO", "VENCIDO", "LIMITE", "APP_QUITADA", "CHECKPOINT"}
@@ -165,9 +165,12 @@ def control(texto, cat):
         return False
     if re.search(r"https?://|www\.|\.com\b|\.co\b|@|#", texto):
         return False
-    if "bio" not in texto.lower():
+    con_bio = bool(re.search(R.MENCION_BIO, texto, re.I))
+    if cat in R.SIN_BIO:   # a bad day, a boundary or a message she did not understand never points at her link
+        return not con_bio
+    if not con_bio:
         return False
-    if cat == "real_ai" and not re.search(r"\b(IA|AI)\b", texto):
+    if cat == "real_ai" and not re.search(r"(?<![A-Za-z])(IA|AI)(?![A-Za-z])", texto):
         return False
     return True
 
@@ -216,7 +219,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
         if ahora - tc < MIN_EDAD or ahora - tc > MAX_EDAD:
             res["omitidos"] += 1
             continue
-        cat, segura = R.classify_conf(texto)
+        cat, segura = R.classify_conf(texto, ahora=ahora)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": m.get("permalink", ""), "categoria": "sensitive"})
             continue
@@ -237,7 +240,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
             break
         if user in vistos:
             continue
-        texto = R.pick(cat, lang, seed=c["id"])
+        texto = R.pick(cat, lang, seed=c["id"], ahora=ahora)
         if not control(texto, cat):
             res["omitidos"] += 1
             continue
@@ -361,9 +364,10 @@ def diagnostico_messenger(api):
 
 
 def _lineas_re(cat):
-    """Regexes of every bank line of a category (the endearment {e} is any short text), to recognise Sara's own earlier message in a thread."""
+    """Regexes of every bank line of a category, today's and the earlier bank's (the endearment {e} is any short text), to recognise Sara's
+    own earlier message in a thread."""
     return [(lang, re.compile("^" + re.escape(ln).replace(re.escape("{e}"), ".{1,20}") + "$"))
-            for lang, lns in R.BANK["categories"][cat].items() for ln in lns]
+            for banco in (R.BANK["categories"], R.BANK.get("antiguas", {})) for lang, lns in banco.get(cat, {}).items() for ln in lns]
 
 
 LINEAS_PRIVADO, LINEAS_ACK = _lineas_re("privado"), _lineas_re("privado_ok")
@@ -503,7 +507,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             res["omitidos"] += 1
             om("ella_ya_en_hilo_24h")
             continue
-        cat, segura = R.classify_conf(texto, dm=cf)
+        cat, segura = R.classify_conf(texto, dm=cf, ahora=ahora)
         if cat == "privado":   # only reached when the thread is not eligible above (kept out of the generic path)
             res["omitidos"] += 1
             om("privado_ya_respondido")
@@ -524,7 +528,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     for tl, cid, uid, cat, lang, cf_ev in cand:
         if len(res["para_responder"]) >= MAX_DM_RONDA:
             break
-        texto = para_dm(R.pick(cat, lang, seed="dm" + cid))
+        texto = para_dm(R.pick(cat, lang, seed="dm" + cid, ahora=ahora))
         if not control(texto, cat):
             res["omitidos"] += 1
             continue
@@ -539,9 +543,9 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         for x in res["para_responder"]:
             if len(con_foto) >= cupo:
                 break
-            if x["categoria"] not in IMG.CATEGORIAS or x["uid"] in propios or x["id"] in con_foto:
+            if IMG.categoria_foto(x["categoria"]) not in IMG.CATEGORIAS or x["uid"] in propios or x["id"] in con_foto:
                 continue
-            foto = IMG.elegir(banco, x["categoria"], x["uid"], ahora.astimezone(dt.timezone.utc).date())
+            foto = IMG.elegir(banco, IMG.categoria_foto(x["categoria"]), x["uid"], ahora.astimezone(dt.timezone.utc).date(), sitios=R.sitios(ahora))
             if not foto or not IMG.url_ok(foto["url"]):
                 continue
             texto = IMG.con_nota(x["respuesta"], x["idioma"])
@@ -706,7 +710,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         if ahora - tc < MIN_EDAD or ahora - tc > MAX_EDAD:
             res["omitidos"] += 1
             continue
-        cat, segura = R.classify_conf(texto)
+        cat, segura = R.classify_conf(texto, ahora=ahora)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": p.get("permalink_url", ""), "categoria": "sensitive"})
             continue
@@ -726,7 +730,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
             break
         if de in vistos:
             continue
-        texto = R.pick(cat, lang, seed="fb" + cid)
+        texto = R.pick(cat, lang, seed="fb" + cid, ahora=ahora)
         if not control(texto, cat):
             res["omitidos"] += 1
             continue

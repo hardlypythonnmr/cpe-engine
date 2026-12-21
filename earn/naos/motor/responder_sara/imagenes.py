@@ -25,6 +25,8 @@ MODOS = ("apagado", "simulacro", "enviar")
 
 # categories of the text reply that may carry a photo; never money_or_gifts, meet_or_contact, real_ai, vote, unsure or sensitive
 CATEGORIAS = frozenset({"praise", "flirty", "greeting", "emoji", "link_ask", "outfit", "whereabouts", "content_ask"})
+# newer text categories borrow the photos of an older one; every other new category (bad day, needs, story, holidays...) goes without a photo
+ALIAS = {"how_are_you": "greeting", "morning": "greeting", "night": "greeting", "origin": "whereabouts", "plans": "whereabouts"}
 HOST = "hardlypythonnmr.github.io"
 RUTA = "/sara-site/assets/respuestas/"
 EXTENSIONES = (".jpg", ".jpeg", ".png")   # Meta: image attachments are png or jpeg, up to 8 MB
@@ -67,12 +69,17 @@ def cargar(archivo=BANCO_ARCHIVO):
                   key=lambda x: x["id"])
 
 
-def elegir(banco, categoria, persona_id, fecha):
+def categoria_foto(categoria):
+    return ALIAS.get(categoria, categoria)
+
+
+def elegir(banco, categoria, persona_id, fecha, sitios=None):
     """One photo for this person today (fecha = UTC date), or None. A hash of the person's id gives a starting point and the day number
     moves it one step a day, so the same person gets a different photo on consecutive days when the category has more than one."""
     if categoria not in CATEGORIAS or not persona_id:
         return None
-    cands = [x for x in banco if categoria in x.get("categorias", ())]
+    # a photo tagged with a place only goes out while she is there (calendario.json), so a picture never contradicts the story
+    cands = [x for x in banco if categoria in x.get("categorias", ()) and (sitios is None or not x.get("sitio") or x["sitio"] in sitios)]
     if not cands:
         return None
     base = int(hashlib.sha256(str(persona_id).encode()).hexdigest(), 16)
