@@ -7,7 +7,7 @@
 #  It runs until 20 Jan, or until a PARAR file exists; free on a public repo."
 # Cost: none in money, the repo is public so Actions minutes are free (about 35 min of runner per half hour, one run at a time).
 # Start/restart it: push a new timestamp to .github/latido/latido, or run this workflow by hand.
-# STOP IT: create the file .github/latido/PARAR on main (any content). The next run ends the chain. It also ends by itself on 2027-01-20.
+# STOP IT: create the file .github/latido/PARAR on main (any content). The next run ends the chain. It also ends by itself on 2027-07-31.
 name: latido
 
 on:
@@ -67,7 +67,7 @@ jobs:
       - name: Start the next beat
         run: |
           hoy=$(date -u +%Y-%m-%d)
-          if [[ ! "$hoy" < "2027-01-20" ]]; then echo "past 2027-01-20, the chain ends"; exit 0; fi
+          if [[ ! "$hoy" < "2027-07-31" ]]; then echo "past 2027-07-31, the chain ends"; exit 0; fi
           if gh api "repos/$GITHUB_REPOSITORY/contents/.github/latido/PARAR?ref=main" >/dev/null 2>"$RUNNER_TEMP/err"; then
             echo "PARAR exists, the chain ends"; exit 0
           fi
