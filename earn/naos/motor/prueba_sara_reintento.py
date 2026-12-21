@@ -110,6 +110,14 @@ class Reintento(unittest.TestCase):
         for carpeta in (".github/workflows", "earn/naos/motor", "earn/naos/medicion"):
             self.assertIn(carpeta, paso["with"]["sparse-checkout"].split())
 
+    def test_latido_la_arranca_en_cada_latido_y_nunca_con_parar(self):
+        import yaml
+        ruta = os.path.join(AQUI, "..", "..", "..", ".github", "workflows", "latido.yml")
+        with open(ruta, encoding="utf-8") as f:
+            guion = yaml.safe_load(f)["jobs"]["latir"]["steps"][-1]["run"]
+        self.assertIn("gh workflow run sara-reintento.yml", guion)
+        self.assertGreater(guion.index("sara-reintento.yml"), guion.index("PARAR"))  # a stopped chain starts nothing
+
 
 if __name__ == "__main__":
     unittest.main()

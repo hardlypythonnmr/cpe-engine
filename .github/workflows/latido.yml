@@ -73,3 +73,6 @@ jobs:
           fi
           if ! grep -q "404" "$RUNNER_TEMP/err"; then echo "could not check PARAR: $(head -c 200 "$RUNNER_TEMP/err")"; exit 1; fi
           gh workflow run latido.yml -R "$GITHUB_REPOSITORY"
+          # Sara's retry net: GitHub's schedule runs it only about 5 times a day. Here, after the sleep, the one-offs of this
+          # beat have had their turn; its own job still checks PUBLICAR_SARA.
+          gh workflow run sara-reintento.yml --ref main -R "$GITHUB_REPOSITORY" || echo "::warning::sara-reintento did not start"
