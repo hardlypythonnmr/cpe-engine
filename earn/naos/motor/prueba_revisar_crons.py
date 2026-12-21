@@ -338,6 +338,71 @@ class DoblePublicacion(Pieza):
         self.assertIn("run 222 is not over", detalle)
 
 
+def latido_pasos():
+    import yaml
+    with open(os.path.join(publicar.REPO, ".github", "workflows", "latido.yml"), encoding="utf-8") as f:
+        return yaml.safe_load(f)["jobs"]["latir"]["steps"]
+
+
+class Latido(unittest.TestCase):
+    """21-dic: latido checked every NAOS cron without the queue, so all 162 read "no pieza.json" and none was rescued."""
+
+    def test_su_checkout_trae_la_cola_sin_medios_y_el_medio_llega_al_leerlo(self):
+        con = latido_pasos()[0]["with"]
+        self.assertIs(con.get("sparse-checkout-cone-mode"), False)
+        with tempfile.TemporaryDirectory() as t:
+            def g(cwd, *a):
+                return subprocess.run(["git", "-C", cwd, *a], capture_output=True, text=True, check=True).stdout
+            origen, w = os.path.join(t, "origen"), os.path.join(t, "w")
+            subprocess.run(["git", "init", "-q", "-b", "main", origen], check=True)
+            rutas = {"earn/naos/cola/aprobar/s/pieza.json": "{}", "earn/naos/cola/aprobar/s/estado.json": "{}",
+                     "earn/naos/cola/aprobar/s/video.mp4": "medio", "earn/naos/motor/x.py": "", "earn/naos/medicion/publicar.csv": "a",
+                     ".github/workflows/x.yml": ""}
+            for rel, texto in rutas.items():
+                os.makedirs(os.path.dirname(os.path.join(origen, rel)), exist_ok=True)
+                with open(os.path.join(origen, rel), "w") as f:
+                    f.write(texto)
+            for a in (("config", "user.name", "t"), ("config", "user.email", "t@t"), ("config", "uploadpack.allowFilter", "true"),
+                      ("add", "-A"), ("commit", "-q", "-m", "base")):
+                g(origen, *a)
+            subprocess.run(["git", "clone", "-q", "--no-checkout", "--filter=blob:none", "file://" + origen, w], check=True,
+                           capture_output=True)
+            g(w, "sparse-checkout", "set", "--no-cone", *con["sparse-checkout"].split())
+            g(w, "checkout", "-q", "main")
+            medio = os.path.join(w, "earn/naos/cola/aprobar/s/video.mp4")
+            self.assertEqual(sorted(r for r in rutas if os.path.exists(os.path.join(w, r))), sorted(set(rutas) - {"earn/naos/cola/aprobar/s/video.mp4"}))
+            self.assertEqual(registro.materializar([medio]), [])
+            with open(medio) as f:
+                self.assertEqual(f.read(), "medio")
+
+    def test_no_toma_reclamos_y_le_deja_un_latido_al_cron(self):
+        paso = next(p for p in latido_pasos() if p.get("name") == "Check the one-off Instagram crons")
+        argv = next(l for l in paso["run"].splitlines() if "revisar_crons.py" in l).split()[2:]
+        self.assertIn("--de-verdad", argv)
+        vistos = []
+
+        def falso(c, filas, ahora, compuerta, reclamo, en_curso, muerto=None, margen=rc.MARGEN):
+            vistos.append((muerto, margen))
+            return "pendiente", ""
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(rc, "FLUJOS", d), mock.patch.object(rc, "decidir", falso), \
+                mock.patch.object(rc, "sh", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", "")), mock.patch("sys.stdout"):
+            with open(os.path.join(d, "publicar-una-vez-dtt-x.yml"), "w") as f:
+                f.write(publicar.yml_una_vez("dtt-x", "naos", ["instagram"], T))
+            rc.main([a for a in argv if a != "--de-verdad"])  # dry: the same flags, nothing sent
+        self.assertEqual(vistos, [(None, dt.timedelta(minutes=45))])
+
+    def test_el_margen_de_latido_manda_en_la_decision(self):
+        c = dict(slug="s", hora=T, canal="naos", donde="instagram")
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "s"))
+            guardar_json(os.path.join(d, "s", "pieza.json"), {"canales": ["reel"]})
+            with mock.patch.object(publicar, "COLA", d):
+                def a_los(m):
+                    return rc.decidir(c, [fila()], T + dt.timedelta(minutes=m), lambda s, f: (None, {}), lambda s, v: "",
+                                      lambda c, s: False, None, dt.timedelta(minutes=45))[0]
+                self.assertEqual((a_los(30), a_los(50)), ("pendiente", "despachar"))
+
+
 class AlarmaDeArmar(unittest.TestCase):
     """armar_reels.py writes an alarm row to medicion/publicar.csv; the hourly check prints it while the Reel has no cron."""
 

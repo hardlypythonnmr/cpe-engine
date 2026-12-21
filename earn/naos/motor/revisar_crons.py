@@ -26,7 +26,8 @@ Only NAOS Instagram crons are handled (canal naos, donde instagram); any other i
 alarm armar_reels.py wrote in the last 24 hours (medicion/publicar.csv, modo armar, resultado alarma) whose mesa Reel still
 has no cron and is not out: nothing armed it and no cron of it exists to rescue. Dry never writes, commits,
 pushes or dispatches. --de-verdad first pulls main (the Action reads main), and does not dispatch when it cannot read the
-runs list.
+runs list. latido.yml runs it every beat with --solo-sin-reclamo --margen-min 45: it rescues only a piece whose dispatch
+was lost (no claim at all, so no run ever tried to post it), after its one-off has had a beat.
 """
 import argparse, csv, datetime as dt, glob, json, os, re, subprocess, sys
 
@@ -67,11 +68,12 @@ def enlace_ig(filas, slug, version):
     return ""
 
 
-def decidir(c, filas, ahora, compuerta, reclamo, en_curso, muerto=None):
+def decidir(c, filas, ahora, compuerta, reclamo, en_curso, muerto=None, margen=MARGEN):
     """(estado, detalle). compuerta(slug, fila) -> (reason or None, row); reclamo(slug, version) -> '' or the claim ref(s);
     en_curso(canal, slug) -> True, False or None (could not read the runs); muerto(slug, version, refs, ahora) -> (True,
     why) only when the claim is proven to be from a dead run that posted nothing (reclamo_muerto), else (False, why).
-    Without muerto every claim holds (the rule before B1)."""
+    Without muerto every claim holds (the rule before B1; latido uses that, --solo-sin-reclamo). margen: how late the
+    piece has to be."""
     if c.get("error"):
         return "error", c["error"]
     if c["canal"] != "naos" or c["donde"] != "instagram":
@@ -91,8 +93,8 @@ def decidir(c, filas, ahora, compuerta, reclamo, en_curso, muerto=None):
     vence = registro.de_utc(vig["vence_utc"])
     if "short" in (pieza.get("canales") or []) and sale:
         sale = sale + publicar.DESPUES_SHORT      # the Reel waits for its Short (PUBLICAR.md section 6)
-    if ahora < c["hora"] + MARGEN or (sale and ahora < sale + MARGEN):
-        listo = max(c["hora"], sale or c["hora"]) + MARGEN
+    if ahora < c["hora"] + margen or (sale and ahora < sale + margen):
+        listo = max(c["hora"], sale or c["hora"]) + margen
         return "pendiente", f"cron {registro.a_utc(c['hora'])}, approved {vig['sale_utc']}; due from {registro.a_utc(listo)}"
     if not vence or ahora > vence:
         return "vencida", f"v{vig['version']} approval closed {vig['vence_utc'] or '?'} with no Instagram link; not dispatched"
@@ -239,6 +241,10 @@ def main(argv=None):
     ap.add_argument("--de-verdad", action="store_true", help="dispatch, remove, commit and push (default: dry, print only)")
     ap.add_argument("--sin-quitar", action="store_true",
                     help="leave the crons of pieces that are out (the Action: its token cannot change workflow files)")
+    ap.add_argument("--solo-sin-reclamo", action="store_true",
+                    help="never take over a dead run's claim: dispatch only a piece no run ever got to posting (latido)")
+    ap.add_argument("--margen-min", type=int, default=int(MARGEN.total_seconds() // 60),
+                    help="minutes past its time before a piece counts as missed (latido: 45, one beat for its one-off)")
     ap.add_argument("--ahora", help="ISO UTC time to judge against (tests); default now")
     a = ap.parse_args(argv)
     ahora = registro.de_utc(a.ahora) if a.ahora else registro.ahora()
@@ -266,7 +272,8 @@ def main(argv=None):
 
     cuenta = {}
     for c in crons:
-        estado, detalle = decidir(c, filas, ahora, compuerta, reclamo_remoto, en_curso_real, reclamo_muerto)
+        estado, detalle = decidir(c, filas, ahora, compuerta, reclamo_remoto, en_curso_real,
+                                  None if a.solo_sin_reclamo else reclamo_muerto, dt.timedelta(minutes=a.margen_min))
         cuenta[estado] = cuenta.get(estado, 0) + 1
         if estado == "pendiente":
             continue

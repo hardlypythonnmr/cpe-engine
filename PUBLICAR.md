@@ -258,6 +258,8 @@ succeeded, so its link would be on main; B1, 14-dic-2026) and no live `publicar.
 `publicar.yml` (`modo publicar`, `cuando now`, `seco false`).
 Once the link is in `publicados.csv` it runs `publicar.py --quitar-cron S`, commits and pushes. Expired ones are reported,
 never dispatched. Dry by default; `--de-verdad` acts. Tests: `prueba_revisar_crons.py`.
+`latido.yml` also runs it every beat as `--solo-sin-reclamo --margen-min 45`: only a piece 45 minutes late that no run
+ever claimed (its dispatch was lost); it never takes over a dead run's claim.
 
 ### 4d. The daily arming step (N, 15-dec-2026: "Build it, tests first (Recommended)")
 

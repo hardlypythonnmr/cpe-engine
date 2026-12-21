@@ -36,14 +36,21 @@ jobs:
           fetch-depth: 1
           filter: blob:none
           lfs: false
+          # the queue's pieza.json and estado.json, never its media (3.7 GB): the cron check reads a piece's media one blob
+          # at a time, only for a piece it is about to judge (registro.materializar)
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            .github
-            earn/naos/motor
+            /.github/
+            /earn/naos/motor/
+            /earn/naos/medicion/
+            /earn/naos/cola/aprobar/*/pieza.json
+            /earn/naos/cola/aprobar/*/estado.json
       - name: Check the one-off Instagram crons
         continue-on-error: true
+        timeout-minutes: 5
         run: |
           git config user.name "cpe-latido"; git config user.email "cpe-latido@users.noreply.github.com"
-          python3 earn/naos/motor/revisar_crons.py --de-verdad --sin-quitar
+          python3 earn/naos/motor/revisar_crons.py --de-verdad --sin-quitar --solo-sin-reclamo --margen-min 45
       - name: Dispatch the one-off workflows that are due
         run: python3 earn/naos/motor/despachar_una_vez.py --de-verdad
       - name: Dispatch the daily A/B rotation (ab.yml), once per Pacific day, only for a channel whose plan is active
