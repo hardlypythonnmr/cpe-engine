@@ -214,10 +214,13 @@ jobs:
           git diff --cached --quiet && { echo "nothing to save"; exit 0; }
           git commit -q -m "publicar: $CANAL $MODO $SLUG"
           git status --short | head -20   # what is left outside the commit (autostash keeps it out of the way)
-          for i in 1 2 3 4; do
-            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
-            sleep $((i * 10))
+          for i in 1 2 3 4 5 6; do
+            git push -q origin HEAD:main && exit 0
+            # another run pushed first: put our rows on top of theirs, record by record (a rebase stops on neighbouring rows)
+            python3 earn/naos/motor/guardar_libro.py || true
+            sleep $((i * 4 + RANDOM % 5))
           done
+          git push -q origin HEAD:main && exit 0
           echo "::error::could not save to main; the result is in this run's log"
           exit 1
       - name: Move the posted Reel out of the served site (C1, keeps the Pages site under 1 GB)
