@@ -915,11 +915,13 @@ def abrir_issue(escalar, donde="Instagram"):
 
     try:
         ya = " ".join((i.get("body") or "") for i in pedir("GET", f"issues?labels={ETIQUETA_ISSUE}&state=all&per_page=100"))
-        nuevos = [x for x in escalar if f"sara-esc:{x['id']}" not in ya]
+        # the repository is public: a keyed code goes in, never the comment or chat id (old entries carried the id)
+        clave = {x["id"]: CF.codigo(x["id"]) or "sin-clave" for x in escalar}
+        nuevos = [x for x in escalar if f"sara-esc:{x['id']}" not in ya and f"sara-esc:{clave[x['id']]}" not in ya]
         if not nuevos:
             return
         cuerpo = (f"Sara did not answer these on purpose (money, minors, threats, legal or similar). Read them on {donde} and answer yourself, or leave them.\n\n"
-                  + "\n".join(f"- {x['id']} on {x['post'] or 'a post'}  <!-- sara-esc:{x['id']} -->" for x in nuevos))
+                  + "\n".join(f"- on {x['post'] or 'a post'}  <!-- sara-esc:{clave[x['id']]} -->" for x in nuevos))
         pedir("POST", "issues", {"title": f"Sara: {len(nuevos)} item(s) on {donde} for N", "body": cuerpo, "labels": [ETIQUETA_ISSUE]})
     except Exception as e:  # noqa: BLE001
         print(f"AVISO: no pude abrir el issue ({type(e).__name__})", file=sys.stderr)

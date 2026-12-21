@@ -2,6 +2,7 @@
 """Tests for responder_sara.py with a simulated Instagram (no network, no credentials): python3 prueba_responder_sara.py"""
 import contextlib
 import datetime as dt
+import json
 import io
 import os
 import sys
@@ -733,6 +734,75 @@ def cf_tests():
     api = FalsoDM([cfconv("c3", "33", [("el", "privado porfa", 30, False)])])
     S.ronda_dm(api, "simulacro", AHORA, YO_ID, YO, dormir=lambda s: None, lista=l2)
     ok &= prueba("CF: simulacro sends nothing and lists nobody", not api.enviados and not l2.pidio("33"))
+    ok &= privacidad_tests()
+    return ok
+
+
+def privacidad_tests():
+    """21 Dec 2026: the repository is public, so nothing written there may name a person (Close Friends list and notes for N)."""
+    import contextlib
+    import io
+    ok = True
+    guardado, n = [], [0]
+
+    def pedir(metodo, ruta, cuerpo=None):
+        if metodo == "GET":
+            if ruta.startswith("issues?labels"):
+                return [{"title": S.CF.TITULO, "number": 7}] if guardado else []
+            return [{"id": i, "body": b} for i, b in guardado]
+        if cuerpo and "body" in cuerpo:
+            if ruta.endswith("/comments") and metodo == "POST":
+                n[0] += 1
+                guardado.append((n[0], cuerpo["body"]))
+                return {"id": n[0]}
+            if ruta.startswith("issues/comments/"):
+                i = int(ruta.rsplit("/", 1)[1])
+                guardado[:] = [(j, cuerpo["body"] if j == i else b) for j, b in guardado]
+        return {"number": 7, "id": 0}
+
+    l = S.CF.ListaGitHub(pedir, clave=b"k" * 32)
+    l.anotar_pedido("17841400000000001", "maria.gomez", AHORA)
+    l.anotar_captura("17841400000000001", "maria.gomez", AHORA)
+    todo = " ".join(b for _, b in guardado) + S.CF.texto_cabecera(l.cuentas())
+    ok &= prueba("CF public: no id and no username is written", "17841400000000001" not in todo and "maria" not in todo)
+    l3 = S.CF.ListaGitHub(pedir, clave=b"k" * 32)
+    ok &= prueba("CF public: a new run knows the same person by the code", l3.con_captura("17841400000000001") and not l3.anotar_pedido("17841400000000001", "x", AHORA))
+    antes = list(guardado)
+    S.CF.ListaGitHub(pedir, clave=b"").anotar_pedido("555", "pepe", AHORA)
+    ok &= prueba("CF public: with no key nothing is written", guardado == antes)
+
+    cuerpos = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def falso(req, timeout=0):
+        if req.get_method() == "POST":
+            cuerpos.append(json.loads(req.data)["body"])
+            return Resp(b'{"number": 8}')
+        return Resp(json.dumps([{"body": c} for c in cuerpos]).encode())
+
+    original = S.urllib.request.urlopen
+    previo = {k: os.environ.get(k) for k in ("GITHUB_TOKEN", "GITHUB_REPOSITORY", "SARA_LISTA_SAL")}
+    os.environ.update(GITHUB_TOKEN="x", GITHUB_REPOSITORY="o/r", SARA_LISTA_SAL="sal de prueba")
+    S.urllib.request.urlopen = falso
+    try:
+        items = [{"id": "17900000000000123", "post": "https://www.instagram.com/p/abc/"}]
+        with contextlib.redirect_stderr(io.StringIO()):
+            S.abrir_issue(items)
+            S.abrir_issue(items)
+    finally:
+        S.urllib.request.urlopen = original
+        for k, v in previo.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+    ok &= prueba("notes for N: the post link is there, the comment id is not, and it is filed once",
+                 len(cuerpos) == 1 and "instagram.com/p/abc/" in cuerpos[0] and "17900000000000123" not in cuerpos[0])
     return ok
 
 
