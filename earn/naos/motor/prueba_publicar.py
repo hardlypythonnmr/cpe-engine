@@ -242,6 +242,39 @@ class TestNaos(Linea):
         self.assertEqual(plan.fallas, [])
         self.assertTrue(any(f.startswith("cron: an Action cannot write a workflow file") for f in plan2.fallas))
 
+    def _guarda(self, yml, ahora):
+        """Runs the date guard of a one-off with the clock at `ahora` (a fake `date` on PATH; `date -d` stays real)."""
+        import shutil, subprocess, yaml
+        guion = yaml.safe_load(yml)["jobs"]["disparar"]["steps"][0]["run"]
+        real = shutil.which("date")
+        falso = os.path.join(self.tmp.name, "date")
+        with open(falso, "w") as f:
+            f.write(f'#!/bin/sh\nfor a in "$@"; do [ "$a" = "-d" ] && exec {real} "$@"; done\nexec {real} -d "$AHORA" "$@"\n')
+        os.chmod(falso, 0o755)
+        salida = os.path.join(self.tmp.name, "salida")
+        open(salida, "w").close()
+        env = {"PATH": self.tmp.name + os.pathsep + os.environ["PATH"], "AHORA": ahora, "GITHUB_OUTPUT": salida}
+        subprocess.run(["bash", "-e", "-c", guion], env=env, check=True, capture_output=True)
+        return open(salida).read().strip()
+
+    def test_el_flujo_de_una_vez_dispara_tambien_despues_de_medianoche(self):
+        """20-dic: sara-b14-f4-q (23:45Z) was dispatched by latido at 00:07:41Z and its date guard dropped it (run 50698753490)."""
+        yml = publicar.yml_una_vez("cierre", "sara", ["instagram"], registro.de_utc("2026-12-21T23:45:00Z"))
+        for ahora in ("2026-12-21T10:00:00Z", "2026-12-21T23:45:00Z", "2026-12-22T00:07:41Z", "2026-12-22T02:44:59Z"):
+            self.assertEqual(self._guarda(yml, ahora), "si=true", ahora)
+        for ahora in ("2026-12-20T23:59:00Z", "2026-12-22T02:45:00Z", "2026-12-22T12:00:00Z",  # before the day; over 3 h late
+                      "2027-12-21T23:45:00Z", "2027-12-22T00:07:00Z"):  # next year's cron
+            self.assertEqual(self._guarda(yml, ahora), "si=false", ahora)
+        import despachar_una_vez, revisar_crons
+        ahora = registro.de_utc("2026-12-22T00:07:00Z")
+        hora, hasta = despachar_una_vez.leer(yml, ahora)
+        self.assertTrue(despachar_una_vez.veredicto(hora, hasta, ahora, False)[0])  # what latido would dispatch, the guard accepts
+        ruta = os.path.join(self.tmp.name, "publicar-una-vez-cierre.yml")
+        with open(ruta, "w") as f:
+            f.write(yml)
+        c = revisar_crons.leer_cron(ruta)  # the nets still read the file
+        self.assertEqual((c.get("error"), c["hora"], c["cuando"]), (None, hora, "2026-12-21T23:45:00Z"))
+
     def test_programar_youtube_es_publishat(self):
         plan = self.plan(modo="programar", donde="youtube", cuando=self.e["sale_utc"])
         self.assertEqual(plan.fallas, [])

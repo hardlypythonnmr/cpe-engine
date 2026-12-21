@@ -223,7 +223,8 @@ python3 earn/naos/motor/publicar.py --modo programar --slug S --canal <c> --dond
 
 It writes `.github/workflows/publicar-una-vez-S.yml`: one cron for that minute, day and month, a guard on the year,
 one dispatch of `publicar.yml` (`modo publicar`, `seco=false`), then `gh workflow disable` of itself. It needs no key in
-the session: the Action it dispatches holds them. Lauren commits and pushes it to `main` (a scheduled workflow runs
+the session: the Action it dispatches holds them. The file fires on the slot's day or up to 3 hours after the slot
+(latido can start it after midnight). Lauren commits and pushes it to `main` (a scheduled workflow runs
 only from the default branch). GitHub can start a cron a few minutes late; the approval row stays valid for 3 hours after
 the approved time. After it fired, Lauren removes it: `python3 earn/naos/motor/publicar.py --quitar-cron S`, then commit
 and push.

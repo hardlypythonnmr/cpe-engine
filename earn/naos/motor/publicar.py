@@ -691,7 +691,9 @@ jobs:
       - name: Only in {t.year}
         id: hoy
         run: |
-          if [ "$(date -u +%Y-%m-%d)" = "{t:%Y-%m-%d}" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "si=false" >> "$GITHUB_OUTPUT"; fi
+          # the slot's day, or up to 3 h after the slot: latido beats at :07 and :37, so a 23:4x slot is dispatched after midnight
+          tarde=$(( $(date -u +%s) - $(date -u -d {registro.a_utc(t)} +%s) ))
+          if [ "$(date -u +%Y-%m-%d)" = "{t:%Y-%m-%d}" ] || {{ [ "$tarde" -ge 0 ] && [ "$tarde" -lt 10800 ]; }}; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "si=false" >> "$GITHUB_OUTPUT"; fi
       - name: Dispatch publicar.yml
         if: steps.hoy.outputs.si == 'true'
         env:
