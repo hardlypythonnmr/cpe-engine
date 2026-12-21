@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-18-taurus-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-09T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "f72b5f276cc3080a0085c82f0891225f2f081ce3abac84ce8a950b16c3551256",
+ "hashes": {
+  "historia": "bea27b48d12fa75335607f1929a406ea55bc31847329a8bf34a241cff59ca013"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "f72b5f276cc3080a0085c82f0891225f2f081ce3abac84ce8a950b16c3551256",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:27Z"
+ }
+}

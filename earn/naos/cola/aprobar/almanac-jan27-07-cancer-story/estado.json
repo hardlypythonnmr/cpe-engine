@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-07-cancer-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-04T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "a708b3332abdfe05b137bebc90d8d756204500be0a793fb64d75a86d8d1929e4",
+ "hashes": {
+  "historia": "6cf47bbc42d1f3300416ca1632cdd94e629c1967ab0cd9bbfaa1bda73e329bd3"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "a708b3332abdfe05b137bebc90d8d756204500be0a793fb64d75a86d8d1929e4",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:17Z"
+ }
+}

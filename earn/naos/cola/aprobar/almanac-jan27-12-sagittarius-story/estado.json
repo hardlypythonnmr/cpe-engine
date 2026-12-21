@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-12-sagittarius-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-06T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "9510eeb1304dc03f0aab3104305e1f2e78fc635162afc38e8ecf58365a5c8cee",
+ "hashes": {
+  "historia": "f456f020c4cc8eda7f1e5d8b74d0fefcc5077a5cb5f3fa9d7b62bee5ef057881"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "9510eeb1304dc03f0aab3104305e1f2e78fc635162afc38e8ecf58365a5c8cee",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:22Z"
+ }
+}

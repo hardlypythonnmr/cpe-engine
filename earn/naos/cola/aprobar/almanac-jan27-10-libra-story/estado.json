@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-10-libra-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-05T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "12f075b239959530adbe90f9d7d91c28bed277a92c7a026623ddd0f38a65303e",
+ "hashes": {
+  "historia": "9b7cfa642dc2f4fbcf51e042adb30b551c570d2e48becd58a116c4d49bad95fd"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "12f075b239959530adbe90f9d7d91c28bed277a92c7a026623ddd0f38a65303e",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:20Z"
+ }
+}

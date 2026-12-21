@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-28-pisces-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-14T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "ec2c4e767f35938e0ff53372cffccfea940c8afebfc770a081befe3f45376cbd",
+ "hashes": {
+  "historia": "6216e2f05e8670a44a2a4b8596490a56ae11cb808ea93d19a0b0156632c6f2bc"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "ec2c4e767f35938e0ff53372cffccfea940c8afebfc770a081befe3f45376cbd",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:33Z"
+ }
+}

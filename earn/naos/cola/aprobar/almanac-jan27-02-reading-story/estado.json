@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-02-reading-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-01T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "ce9b8d64aa928991cacf8b45f4b9401f35910f90cb3ba5d704966aafd0f4a26c",
+ "hashes": {
+  "historia": "6f8e75265bfbd88c736fe22f83f527e1e28839922e4b53c5b93d518044374953"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "ce9b8d64aa928991cacf8b45f4b9401f35910f90cb3ba5d704966aafd0f4a26c",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:13Z"
+ }
+}

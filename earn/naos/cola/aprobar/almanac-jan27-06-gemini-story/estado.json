@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-06-gemini-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-03T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "bcef634e736caa8526c928bc6f7ddd21073e39b0661ee2369e37bdffe2108d1f",
+ "hashes": {
+  "historia": "6f97e68bd7b04c7381e52ec1c8b2081bd3d8123958f0e3e7727ab6fc02c27d49"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "bcef634e736caa8526c928bc6f7ddd21073e39b0661ee2369e37bdffe2108d1f",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:16Z"
+ }
+}

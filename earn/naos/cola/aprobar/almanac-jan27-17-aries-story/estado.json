@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-17-aries-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-09T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "c5104e95da669cea20e4a1b7caa626088e65b9da2c657452560af2733c581e21",
+ "hashes": {
+  "historia": "75fe4cd1c99da685c8cfedb17673cd1dd2d2f6d6893f499a47baea28fcdab863"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "c5104e95da669cea20e4a1b7caa626088e65b9da2c657452560af2733c581e21",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:26Z"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-27-aquarius-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-14T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "af3d860125377131c57cd5383fb27931f620fe8417a3ebfccadee39903031e19",
+ "hashes": {
+  "historia": "5ed4cc73dd581ddadda5fbff1f35a699e6c35f1fcc233483a7590e6fb8e5f218"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "af3d860125377131c57cd5383fb27931f620fe8417a3ebfccadee39903031e19",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:33Z"
+ }
+}

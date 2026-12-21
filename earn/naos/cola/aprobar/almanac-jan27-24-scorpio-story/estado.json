@@ -1,0 +1,31 @@
+{
+ "slug": "almanac-jan27-24-scorpio-story",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-12T20:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "808864f347b5d9ebbc47dba9f55de58a38aa303978912e86d66edf140c932db1",
+ "hashes": {
+  "historia": "b7e4a95dd404e078337e99cfc2e9e31619f896f325b54f13dfbfb308a6263dff"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "808864f347b5d9ebbc47dba9f55de58a38aa303978912e86d66edf140c932db1",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:31Z"
+ }
+}

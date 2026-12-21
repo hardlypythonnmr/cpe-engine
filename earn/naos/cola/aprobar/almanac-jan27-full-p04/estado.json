@@ -2,7 +2,7 @@
  "slug": "almanac-jan27-full-p04",
  "issue": null,
  "version": 1,
- "estado": "por-aprobar",
+ "estado": "aprobado",
  "sale_utc": "2026-12-26T16:06:00Z",
  "datos_utc": "",
  "hash_contenido": "4b24b030effdeed52d55bc4916782e1da0b8fb46fb031fef88f7a9b9d10e39f4",
@@ -16,5 +16,16 @@
  "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "preparado": "sin-issue"
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 1,
+  "hash_contenido": "4b24b030effdeed52d55bc4916782e1da0b8fb46fb031fef88f7a9b9d10e39f4",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:11Z"
+ }
 }

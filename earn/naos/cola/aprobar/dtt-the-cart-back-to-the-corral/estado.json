@@ -1,7 +1,7 @@
 {
  "slug": "dtt-the-cart-back-to-the-corral",
- "issue": 98,
- "version": 1,
+ "issue": null,
+ "version": 2,
  "estado": "aprobado",
  "sale_utc": "2027-01-05T15:15:00Z",
  "datos_utc": "",
@@ -12,12 +12,27 @@
  "canales": [
   "reel"
  ],
- "comentario_vista_previa_id": 6886621244,
  "fix": false,
- "aprobador": "hardlypythonnmr",
+ "aprobador": "N",
  "sin_cifras": true,
  "datos_max_h": 12.0,
- "tanda": "enea-0107",
- "aprobado_evento_utc": "2026-11-15T11:55:29Z",
- "issue_n_system": 1408
+ "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-21T22:36:34Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "0d15cd9d7175f3079dcb1f5d3365fc4fcf2a3adc86382c64c2d7a1f0e95f0288",
+  "retirado": false
+ },
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-21T22:29:54Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "arm naos and arm sara up until june i dont wanna have to worry about it",
+  "decidido_utc": "2026-12-21T22:29:54Z",
+  "version": 2,
+  "hash_contenido": "0d15cd9d7175f3079dcb1f5d3365fc4fcf2a3adc86382c64c2d7a1f0e95f0288",
+  "leyenda": "aprobado por N en la mesa, 2026-12-21T22:29:54Z: arm naos and arm sara up until june i dont wanna have to worry about it",
+  "registrado_utc": "2026-12-21T22:36:34Z"
+ }
 }
