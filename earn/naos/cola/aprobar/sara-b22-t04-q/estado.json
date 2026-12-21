@@ -1,0 +1,31 @@
+{
+ "slug": "sara-b22-t04-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-21T21:40:00Z",
+ "datos_utc": "",
+ "hash_contenido": "79f522607931169f98827d625b6e319724f730314f0eefdc0862022e216e27f1",
+ "hashes": {
+  "historia": "0b6793231f0f9808204357da840ec7746fc272b471c885b160e593a1d1326abe"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-16T19:10:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "las apruebo para que las armes el 21 despues de las 7am, y por ahora solo postea lo ya planeado hasta el 22",
+  "decidido_utc": "2026-12-16T19:10:00Z",
+  "version": 1,
+  "hash_contenido": "79f522607931169f98827d625b6e319724f730314f0eefdc0862022e216e27f1",
+  "leyenda": "aprobado por N en la mesa, 2026-12-16T19:10:00Z: las apruebo para que las armes el 21 despues de las 7am, y por ahora solo postea lo ya planeado hasta el 22",
+  "registrado_utc": "2026-12-21T12:14:17Z"
+ }
+}
