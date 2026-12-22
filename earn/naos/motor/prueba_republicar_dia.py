@@ -195,5 +195,35 @@ class TestPrepararEnSlot(unittest.TestCase):
         self.assertEqual(open(self.ruta, encoding="utf-8").read(), self.texto)
 
 
+class TestSoloReel(unittest.TestCase):
+    """A Reel-only piece in a YouTube row skips; it must not stop the day (om-mani-padme-hum-16-seconds-yt, 12-dic)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.antes = rd.COLA, rd.correr, rd.copiar_medios, rd.cuota_yt.puede
+        rd.COLA = self.tmp.name
+        os.makedirs(os.path.join(rd.COLA, "x"))
+        self.llamadas = []
+        rd.correr = lambda argv, eco=True: self.llamadas.append(argv) or (1, "NO  the piece has no 'short' format")
+        rd.copiar_medios = lambda slug, r, seco: ""
+        rd.cuota_yt.puede = lambda *a, **k: True
+
+    def tearDown(self):
+        rd.COLA, rd.correr, rd.copiar_medios, rd.cuota_yt.puede = self.antes
+        self.tmp.cleanup()
+
+    def pieza(self, canales):
+        for nombre, datos in (("pieza", {"slug": "x", "canales": canales}), ("estado", {"estado": "aprobado", "version": 5})):
+            with open(os.path.join(rd.COLA, "x", nombre + ".json"), "w", encoding="utf-8") as f:
+                json.dump(datos, f)
+
+    def test_solo_reel_se_salta_sin_tocar_nada(self):
+        self.pieza(["reel"])
+        a = rd.argumentos(["--csv", "c.csv", "--dia", "2027-01-08"])
+        linea = rd.una("x", ["youtube"], "2099-01-01T00:00:00Z", fila(), a, set(), [])
+        self.assertTrue(linea.startswith("skip x: no 'short'"), linea)
+        self.assertEqual(self.llamadas, [])
+
+
 if __name__ == "__main__":
     unittest.main()

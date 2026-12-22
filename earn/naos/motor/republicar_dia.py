@@ -388,6 +388,14 @@ def una(slug, donde, slot, r, a, refs, informe):
     p = leer_json(os.path.join(COLA, slug, "pieza.json"))
     if p and str(p.get("marca") or "naos").lower() != "naos":
         return f"skip {slug}: marca {p.get('marca')} (Dee Dee or other), not NAOS"
+    if "youtube" in donde:  # a Reel-only piece has nothing to upload: publicar refuses it, and that stopped the whole queue (12-dic)
+        fuente = fuente_de(r, slug)
+        canales = (p or (leer_json(os.path.join(fuente, "pieza.json")) if fuente else None) or {}).get("canales")
+        if canales is not None and "short" not in canales:
+            donde = [d for d in donde if d != "youtube"]
+            if not donde:
+                return f"skip {slug}: no 'short' in pieza.json canales {canales}, nothing to upload; the day goes on"
+            print(f"  [{slug}] no 'short' in pieza.json canales {canales}: YouTube left out, {'+'.join(donde)} goes on")
     nuestra = bool(e and e.get("reabierto") and str(e.get("reabierto", {}).get("utc", "")) >= "2026-12-04")
     pendientes = [d for d in donde if not hecho(slug, d, e, refs=refs)] if nuestra else list(donde)
     if nuestra and not pendientes:
