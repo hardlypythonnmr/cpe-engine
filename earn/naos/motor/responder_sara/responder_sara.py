@@ -2,7 +2,7 @@
 """responder_sara.py: Sara answers the comments on her own posts (N, 16-dic-2026: "have her start answering ... now",
 "do whatever you have to so she answers").
 
-What it does, in one pass (the workflow runs it every two hours):
+What it does, in one pass (the workflow runs it every 30 minutes):
   1. reads her recent posts and their top-level comments (Instagram Graph API, Facebook Login, SARA_INSTAGRAM_TOKEN),
   2. sorts each comment with the rules in responder.py and picks a line from replies.json in the commenter's language
      (flirty, generic endearments, always pointing to the link in the bio; "are you real / AI" always gets the truth),
@@ -21,16 +21,18 @@ Modes (earn/naos/motor/responder_sara/modo.txt, or --modo):  apagado | simulacro
   enviar     posts. It falls back to simulacro if the repo variable PUBLICAR_SARA (N's valve for Sara) is not "on".
 
 Limits (code, not prompt): only top-level comments written 10 minutes to 60 days ago on posts from the last 90 days; nothing under a
-thread she already answered; one reply per person per 24 h; at most 8 per run and 40 per 24 h (counted from her own replies on Instagram,
-so no state file is needed); 20 to 60 seconds between replies. seguro.py decides what she may answer at all, on every channel: a possible
-minor, self-harm, abuse, violence or a threat is never answered and comes back as a permalink (no text) in the run summary and in one
-GitHub issue for N; a sincere "are you a real person?" is told she is virtual; anything else gets a line only when every word and emoji
-in it is on the harmless list. Spam, links, insults, negativity and unfamiliar words get silence.
+thread she already answered; one reply per person per 24 h; at most 10 per run and 100 per 24 h (counted from her own replies on
+Instagram); 20 to 60 seconds between replies.
+
+What she may answer (seguro.py, the narrow gate of 22 Dec, every channel): only a whole message that is affection emoji, one entry of
+the closed lists, or a sincere "are you a real person?" (she is virtual). A risk signal gets no reply, a note for N and silence from
+then on; anything unrecognised silences that person for 24 h (memoria.py). Every channel is read before anything is sent, and nothing
+is sent if the block list cannot be read or written. The run log holds counts and categories only.
 
 Facebook (N, 16 Dec 2026: "Haz el resto para dejar todo esto listo y armado con respuestas a comentarios y mensajes"): after the
 Instagram rounds, ronda_fb answers top-level comments on her Page's posts (POST /{comment-id}/comments, text only) and ronda_dm with
 plataforma="messenger" answers Messenger conversations of the Page (same rules and photo hook as Instagram DMs). Switch: modo_fb.txt.
-Both Facebook rounds read and write with the Page token, print ids and counts only, and never turn the run red.
+Both Facebook rounds read and write with the Page token, print counts and categories only, and never turn the run red.
 
 Time: every send loop stops before the run's budget (SARA_PRESUPUESTO_MIN, default 12 minutes from the start) so the workflow's
 timeout is never hit in the middle of a reply; what was left is counted as "sin tiempo" and waits for the next run.
