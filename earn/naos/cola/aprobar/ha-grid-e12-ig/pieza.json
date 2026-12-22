@@ -1,0 +1,39 @@
+{
+ "slug": "ha-grid-e12-ig",
+ "clave": "2027-01-01|ha-grid-e12-ig",
+ "sale_utc": "2027-01-01T17:40:00Z",
+ "titulo": "Long and short",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-12.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-12.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-12, The Grid: PASS, 111 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, Long and short. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "caption": "Long and short\n\nUp is long, down is short, both with a stop.\nWhich one feels stranger to you? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": []
+}

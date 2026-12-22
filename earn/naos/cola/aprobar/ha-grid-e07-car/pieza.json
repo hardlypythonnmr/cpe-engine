@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e07-car",
+ "clave": "2027-01-03|ha-grid-e07-car",
+ "sale_utc": "2027-01-03T12:20:00Z",
+ "titulo": "The stop that jumped",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-07.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-07.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-07, The Grid: PASS, 110 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The stop that jumped\n\nA stop is where the exit starts.\nSave it for the first time you set a stop.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "17.6%. A paper trade lost this much with a stop set at 12%.",
+  "2": "The plan. $1,000 short on a small coin called HOME. If it rose 12%, the stop would close it.",
+  "3": "What a stop is. An order that wakes up when the price touches your line, and then sells or buys at once.",
+  "4": "The jump. The price went past the line and kept going. The door closed at 17.6% down.",
+  "5": "The bill. -$176.37 in 47.6 minutes, on paper.",
+  "6": "A stop is a door, not a wall. Save this for the first time you set one."
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "slug": "ha-grid-e16-yt",
+ "clave": "2027-01-06|ha-grid-e16-yt",
+ "sale_utc": "2027-01-06T20:45:00Z",
+ "titulo": "The empty shelf",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-16.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-16.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-16, The Grid: PASS, 108 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, The empty shelf. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). Instagram goes as its own piece (ha-grid-e16-ig).",
+ "descripcion": "A price is only as good as the shelf behind it.\nSave it before you decide how big to go.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "trading explained"
+ ]
+}

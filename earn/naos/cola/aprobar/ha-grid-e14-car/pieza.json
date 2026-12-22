@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e14-car",
+ "clave": "2026-12-31|ha-grid-e14-car",
+ "sale_utc": "2026-12-31T12:10:00Z",
+ "titulo": "Three questions",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-14.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-14.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-14, The Grid: PASS, 115 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "Three questions\n\nThree questions, then maybe a trade.\nSave them for the next idea that looks too good.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "3. Questions our agent answers before a trade on its demo account.",
+  "2": "Who's paying me?. Somebody has to be in a hurry or forced to act. For Oracle: people selling for the tax.",
+  "3": "Does the move beat the cost?. It must expect at least 1.6 times what getting in and out will cost.",
+  "4": "Where do I get out?. For Oracle: a stop at $106.72, or out on 7 January.",
+  "5": "No answer, no trade. If one is missing, the ticket stays blank.",
+  "6": "Try it on yours. Save the three for your next idea."
+ }
+}

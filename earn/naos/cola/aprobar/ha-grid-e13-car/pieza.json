@@ -1,0 +1,52 @@
+{
+ "slug": "ha-grid-e13-car",
+ "clave": "2027-01-04|ha-grid-e13-car",
+ "sale_utc": "2027-01-04T11:30:00Z",
+ "titulo": "The floor",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-13.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-13.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-13, The Grid: PASS, 114 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The floor\n\nThe limits were written before the first order.\nSave it before you write limits of your own.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg"
+ ],
+ "alt": {
+  "1": "20%. If our demo account falls that far under its start, everything closes and the agent stops.",
+  "2": "Start. $62,624 in practice dollars.",
+  "3": "The floor. Under $50,099, read twice in a row, it cancels and closes all of it.",
+  "4": "One bad day. Lose 7% in a day and everything closes until the next one.",
+  "5": "One trade. No single trade may lose more than 2.25% of the account at its stop.",
+  "6": "Who holds the stop. The exchange does. If the agent goes quiet, the stops stay.",
+  "7": "Limits first. Save this before you write your own."
+ }
+}

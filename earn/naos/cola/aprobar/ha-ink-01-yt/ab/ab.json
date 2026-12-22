@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-ink-01-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The one who waits",
+   "miniatura": "../portada.jpg",
+   "sha256": "979781854b940fcec422eab390ee5f947974f92188fb254cf26bdf25a972c267"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One order sits 1% under the price",
+   "miniatura": "b.jpg",
+   "sha256": "2e13b70de505ab9014dff7e9402fd931c760a03e636c748cd2aec0f703a280cb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@4.20s",
+    "sha256_cuadro": "b64462ad69f435d408ee39993536665303cbe61fd954ac9d24d5c50c4f6dbad8",
+    "detalle": 104.54,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you chase the price or wait?",
+   "miniatura": "c.jpg",
+   "sha256": "4b6338b96998f478c776472b9b2870fbf3973ee8fa10e0ce1c2bb56f0e302e94",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "stop chasing",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "stop chasing"
+    ],
+    "caja": [
+     75,
+     268,
+     749,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@13.07s",
+    "sha256_cuadro": "d5957822be6e5c217f6269078ca292a0d55a09b8780f31c6800277d1f7af04e7",
+    "detalle": 75.55,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 27,
+  "a_b": 15,
+  "a_c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "35188440d38e0c37"
+}

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e07-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:29Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The stop that jumped",
+   "miniatura": "../portada.jpg",
+   "sha256": "8c80002364b2cecd213e30cb2c0faa1d1cf459c92990796795fb44dd7ba12d74"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Stop at 12%, closed at 17.6%",
+   "miniatura": "b.jpg",
+   "sha256": "45658396f4d62255cecb862f06f318846c3f4038e6965b79d60b6e4b060b6705",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@18.50s",
+    "sha256_cuadro": "7e4ef762c809e2c73c1ec7a6802de5d30fb4076202e30f58874da14c0960d617",
+    "detalle": 103.35,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would your stop really hold there?",
+   "miniatura": "c.jpg",
+   "sha256": "63cea974639c9a3763268e2f4e16585f1924b5913284c7bb3827e198d3467b89",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "stops can jump",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "stops can jump"
+    ],
+    "caja": [
+     75,
+     268,
+     872,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@13.81s",
+    "sha256_cuadro": "5c3047ed719aa0bcfa9362a2d67de2acfaacfbc2eb9a07d0abb4735eb70b708f",
+    "detalle": 99.65,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 24,
+  "a_c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9ce5b81e841e964a"
+}

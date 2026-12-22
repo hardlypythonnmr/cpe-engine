@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e10-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Where the money went",
+   "miniatura": "../portada.jpg",
+   "sha256": "dbe34d48b143fb16a38811c10826f0d106859036143728874ebaa83118d20964"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "743 paper trades and where the money went",
+   "miniatura": "b.jpg",
+   "sha256": "01d72c1dc707e287ef10a421645932f710c4a243a53c5fa0143976309d0f74d9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@20.00s",
+    "sha256_cuadro": "6f6d4322ab0078c398ff5c409b4ffa2ebba8eaa2dcbbf7f6dff289c0088de325",
+    "detalle": 92.23,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you know what one trade costs you?",
+   "miniatura": "c.jpg",
+   "sha256": "de775c422bca278f1a2a2e0f37718f7e848dd348714fef900744491eefb3f008",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "the toll",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "the toll"
+    ],
+    "caja": [
+     75,
+     268,
+     443,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@9.87s",
+    "sha256_cuadro": "2de59f5e713a901529b6ab0ab44c2fdfe35615092e1a0912ff9c43236f93918e",
+    "detalle": 86.92,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 18,
+  "a_c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e7bd7abe13702ab1"
+}

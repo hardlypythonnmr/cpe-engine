@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-ink-02-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:35Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "While they sleep",
+   "miniatura": "../portada.jpg",
+   "sha256": "a2b0044a6e21b4800266a03020efa330bb190b283a5f5702448571c6857ce043"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "13 of 17 night paper trades came out ahead",
+   "miniatura": "b.jpg",
+   "sha256": "609705dc17221bb32e65e3a168d02a76d096a1e1ca38ee954876e05c98659b49",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@8.39s",
+    "sha256_cuadro": "85aaad471b758877fd573ea00ab71af88518db64880e1400ac651c4b93f029b9",
+    "detalle": 92.8,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What is awake while you sleep?",
+   "miniatura": "c.jpg",
+   "sha256": "5ff7ffd588ed700dd4dd7d2a83238522a4a82ad0370f48da076c2ffef98efbc0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "the night net",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "the night net"
+    ],
+    "caja": [
+     75,
+     268,
+     740,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@25.61s",
+    "sha256_cuadro": "fdabdd209f0c6eca8de04ae46362b128ba5898649cbcd0cd68b2a346a525b7ba",
+    "detalle": 89.09,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 32,
+  "a_b": 32,
+  "a_c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "87435686b81a07b4"
+}
