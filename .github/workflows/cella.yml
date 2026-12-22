@@ -6,8 +6,11 @@
 # POSTS:  cella.py, with INSTAGRAM_TOKEN (YouTube too once its secrets exist). It checks every line before it goes out.
 # Mode: comentarios/modo.txt and modo_dm.txt (apagado | simulacro | enviar), or the `modo` input by hand. enviar also needs
 # the repo variable PUBLICAR_NAOS = on; direct messages also need CELLA_DM = on (off until Meta approves messaging).
-# Brake: set modo.txt to apagado. Sensitive comments are not answered: one issue with the post link goes to N.
-# This repo is public: the log shows counts only, never what anyone wrote or their name.
+# Brake: set modo.txt to apagado. Sensitive comments are not answered. Crisis and legal ones open an issue with the post link for N;
+# the ones only the care net catches (possible minor, distress, grief, illness, hate) are noted in the private repository or nowhere.
+# Private notes: secrets SARA_NOTAS_REPO (owner/name of a PRIVATE repository) and SARA_NOTAS_TOKEN (issues read and write there).
+# With both set, every note goes there; if it cannot be used, nothing is sent.
+# This repo is public: the log shows counts only, never what anyone wrote or their name, and nothing about what was flagged.
 name: cella
 
 on:
@@ -57,6 +60,8 @@ jobs:
           PUBLICAR_NAOS: ${{ vars.PUBLICAR_NAOS }}
           CELLA_DM: ${{ vars.CELLA_DM }}
           GITHUB_TOKEN: ${{ github.token }}
+          SARA_NOTAS_REPO: ${{ secrets.SARA_NOTAS_REPO }}     # optional: the private repository for N's notes
+          SARA_NOTAS_TOKEN: ${{ secrets.SARA_NOTAS_TOKEN }}   # the writer's own process never gets these (escritora.entorno_limpio)
           MODO: ${{ inputs.modo }}
           PYTHONUNBUFFERED: "1"
         run: if [ "$MODO" = "probar" ]; then python3 earn/naos/motor/comentarios/cella.py --probar; else python3 earn/naos/motor/comentarios/cella.py --modo "$MODO"; fi

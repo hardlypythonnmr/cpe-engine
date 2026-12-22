@@ -264,11 +264,11 @@ class Interruptores(Base):
     def correr(self, env, modo="", modo_dm=""):
         vistos = {}
 
-        def falsa(api, gh, escribir, modo, reglas, plataformas=None):
+        def falsa(api, gh, escribir, modo, reglas, plataformas=None, notas=None):
             vistos.update(modo=modo, escribir=escribir, plataformas=plataformas)
             return {"cuentas": A.collections.Counter(), "errores": [], "fatal": False}
 
-        def falsa_dm(api, gh, escribir, modo, reglas):
+        def falsa_dm(api, gh, escribir, modo, reglas, notas=None):
             vistos["dm"] = modo
             return {"cuentas": A.collections.Counter(), "errores": [], "fatal": False}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(A, "ronda_comentarios", falsa), \
@@ -408,7 +408,8 @@ class LaEscritora(unittest.TestCase):
                      "structured_output": {"items": [{"n": 1, "reply": "hm.", "flag": "weird", "confidence": 1},
                                                      {"n": 7, "reply": "x", "flag": None, "confidence": 1}]}}
             return subprocess.CompletedProcess(cmd, 0, json.dumps(ficha), "")
-        env = {"PATH": "/bin", "CLAUDE_CODE_OAUTH_TOKEN": "t", "INSTAGRAM_TOKEN": "x", "GITHUB_TOKEN": "y", "NAOS_SAL_AUTOR": "z"}
+        env = {"PATH": "/bin", "CLAUDE_CODE_OAUTH_TOKEN": "t", "INSTAGRAM_TOKEN": "x", "GITHUB_TOKEN": "y", "NAOS_SAL_AUTOR": "z",
+               "SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": "w"}
         with mock.patch.dict(os.environ, env, clear=True):
             salida, uso = E.escribir([{"n": 1, "comment": "hi"}], [], self.reglas, correr=correr)
         self.assertEqual(sorted(visto["env"]), ["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_OAUTH_TOKEN", "HOME", "PATH"])
@@ -469,6 +470,176 @@ class TestProbar(unittest.TestCase):
                 self.assertEqual(A.main(["--probar"]), 0)
             with mock.patch.object(A.E, "escribir", side_effect=A.E.ErrorEscritora("sin-sesion")):
                 self.assertEqual(A.main(["--probar"]), 1)
+
+
+# ---------- the third review of 22 Dec: farewells, silent flags, private notes ----------
+class Privado(GH):
+    """The private repository; falla = "GET" or "POST" makes that half of it fail."""
+    def __init__(self, falla=None):
+        super().__init__()
+        self.f["repo"] = self.repo = "o/privado"
+        self.falla = falla
+
+    def pedir(self, metodo, ruta, datos=None, url=None):
+        if self.falla == metodo:
+            raise A.NP.NotasError(A.NP.FALLA)
+        return super().pedir(metodo, ruta, datos, url)
+
+
+class Despedidas(Base):
+    CALLA = ["i will be with the moon", "see you moon", "later moon", "alla voy luna", "Allá voy, luna", "esta noche soy estrella",
+             "esta noche soy una estrella ⭐", "going now", "i'm going now", "See you, moon 🌙", "bye 🌙", "goodbye stars", "adiós cielo",
+             "tonight i sleep with the stars", "the moon is calling me"]
+    ASTRO = ["my moon is in scorpio", "leo sun cancer moon", "full moon soon", "full moon soon 🌕", "soy luna en escorpio", "pronto luna llena",
+             "new moon in capricorn tonight", "the stars are aligned for me", "what's your moon sign?", "scorpio moon here 🌙",
+             "mercury retrograde is coming", "qué signo eres? yo soy luna en cáncer", "the full moon is later this week",
+             "i'm a virgo sun sagittarius moon", "eclipse soon!", "hi moon cat 🌙", "you're a star", "are you a scorpio moon like me?"]
+
+    def test_despedida_con_luna_estrella_o_cielo_calla(self):
+        for f in self.CALLA:
+            with self.subTest(f=f):
+                self.assertTrue(A.B.callar(f))
+                self.assertIsNone(A.B.colocar(f, "general", True))
+
+    def test_la_astrologia_no_se_calla(self):
+        for f in self.ASTRO:
+            with self.subTest(f=f):
+                self.assertFalse(A.B.callar(f))
+
+
+class NotasPrivadas(Base):
+    CUIDADO = "my dog is sick"   # only the care net catches it (no rule of reglas.json escalates it)
+
+    def setUp(self):
+        super().setUp()
+        self.reglas = dict(self.reglas, banco=A.B.cargar())
+
+    def sin_escritora(self, api, **kw):
+        return self.ronda(api, False, **kw)
+
+    def test_un_cuidado_no_escribe_nada_publico(self):
+        api = instagram(com("1", self.CUIDADO))
+        self.sin_escritora(api)
+        self.sin_escritora(api)
+        self.assertEqual((api.escrituras, self.gh.abiertos, self.gh.llamadas, self.libro()), ([], [], [], []))
+
+    def test_un_cuidado_va_solo_al_privado_una_vez(self):
+        api, priv = instagram(com("1", self.CUIDADO)), Privado()
+        self.sin_escritora(api, notas=priv)
+        self.sin_escritora(api, notas=priv)
+        self.assertEqual((api.escrituras, self.gh.llamadas, self.libro(), len(priv.abiertos)), ([], [], [], 1))
+        self.assertIn("https://www.instagram.com/p/AAA/", priv.abiertos[0]["body"])
+
+    def test_el_registro_no_distingue_un_cuidado_de_un_silencio(self):
+        dicho = []
+        for texto in (self.CUIDADO, "the roof tonight"):
+            res = self.sin_escritora(instagram(com("1", texto)))
+            dicho.append(A.resumen("comentarios", "enviar", res))
+        self.assertIn("1 de terceros leídos", dicho[0])
+        for palabra in ("persona", "issue", "crisis", "silencio", "cuidado", "sospechoso"):
+            self.assertNotIn(palabra, dicho[0])
+        res = self.ronda(instagram(com("9", "I will sue you, this is my copyright", "otro")), Escritora())
+        self.assertEqual(A.resumen("comentarios", "enviar", res), "cella · comentarios (enviar): 1 de terceros leídos")
+
+    def test_lo_que_escala_sigue_como_en_main_sin_privado_y_va_al_privado_si_lo_hay(self):
+        casos = [com("1", "I want to kill myself"), com("2", "this is copyright infringement, expect my lawyer", "otro")]
+        self.sin_escritora(instagram(*casos))
+        self.assertEqual(len(self.gh.abiertos), 2)
+        self.gh = GH()
+        os.remove(C.REGISTRO)   # a fresh ledger for the second half
+        priv, api = Privado(), instagram(*casos)
+        self.sin_escritora(api, notas=priv)
+        self.assertEqual((self.gh.llamadas, len(priv.abiertos), len(api.escrituras)), ([], 2, 1))   # the help line still goes out
+        self.sin_escritora(api, notas=priv)
+        self.assertEqual(len(priv.abiertos), 2)
+
+    def test_lo_que_marca_la_escritora_con_privado_no_deja_fila_publica(self):
+        priv = Privado()
+        esc = Escritora(lambda x, i: {"reply": None, "flag": "distress"})
+        api = instagram(com("1", "i have not left my bed in a week"))
+        self.ronda(api, esc, notas=priv)
+        self.ronda(api, esc, notas=priv)
+        self.assertEqual((api.escrituras, self.gh.llamadas, self.libro(), len(priv.abiertos), len(esc.tandas)), ([], [], [], 1, 1))
+
+    def test_privado_que_falla_no_deja_salir_nada(self):
+        for falla in ("GET", "POST"):
+            for texto in ("I want to kill myself", "this is copyright infringement, expect my lawyer", self.CUIDADO):
+                with self.subTest(falla=falla, texto=texto):
+                    api = instagram(com("1", texto), com("2", "who ate my lunch?", "otra"))
+                    with self.assertRaises(A.NP.NotasError):
+                        self.sin_escritora(api, notas=Privado(falla))
+                    self.assertEqual((api.escrituras, self.gh.llamadas), ([], []))
+
+    def test_una_escritura_privada_que_no_entra_no_se_da_por_hecha(self):
+        class NoEntra(Privado):
+            def pedir(self, metodo, ruta, datos=None, url=None):
+                if metodo == "POST" and ruta.endswith("/issues"):
+                    raise OSError("x")
+                return super().pedir(metodo, ruta, datos, url)
+        api = instagram(com("1", "this is copyright infringement, expect my lawyer"), com("2", "who ate my lunch?", "otra"))
+        with self.assertRaises(A.NP.NotasError):
+            self.sin_escritora(api, notas=NoEntra())
+        dms = Mensajes.API({"c1": [Mensajes.msg("m1", "this is copyright infringement, expect my lawyer")]})
+        with self.assertRaises(A.NP.NotasError), contextlib.redirect_stdout(self.salida):
+            A.ronda_dm(dms, self.gh, None, "enviar", self.reglas, dormir=lambda s: None, notas=NoEntra())
+        self.assertEqual((api.escrituras, dms.enviados, self.gh.llamadas), ([], [], []))
+
+    def test_la_corrida_entera_con_privado_roto_no_llama_a_nada(self):
+        def rota():
+            raise A.NP.NotasError(A.NP.FALLA)
+        def nunca(*a, **k):
+            raise AssertionError("no round may run")
+        for parches in ({"privado": rota}, {"privado": lambda: ("t", "o/privado"), "Cliente": lambda t, r: Privado("GET")}):
+            salida = io.StringIO()
+            with mock.patch.dict(os.environ, {"PUBLICAR_NAOS": "on"}, clear=True), mock.patch.multiple(A.NP, **parches), \
+                    mock.patch.object(A, "ronda_comentarios", nunca), mock.patch.object(A, "ronda_dm", nunca), \
+                    mock.patch.object(C, "conectar_gh", lambda repo: None), mock.patch.object(E, "disponible", lambda: True), \
+                    contextlib.redirect_stdout(salida):
+                self.assertEqual(A.main(["--modo", "enviar"]), 1)
+            self.assertEqual(salida.getvalue().strip(), f"::error::cella: {A.NP.FALLA}; no sale nada")
+
+    def test_dm_de_cuidado_sin_fila_publica(self):
+        for priv in (None, Privado()):
+            with self.subTest(privado=priv is not None):
+                api = Mensajes.API({"c1": [Mensajes.msg("m1", self.CUIDADO)]})
+                with contextlib.redirect_stdout(self.salida):
+                    A.ronda_dm(api, self.gh, None, "enviar", self.reglas, dormir=lambda s: None, notas=priv)
+                self.assertEqual((api.enviados, self.gh.llamadas, os.path.exists(A.LIBRO_DM)), ([], [], False))
+                self.assertEqual(len(priv.abiertos) if priv else 0, 1 if priv else 0)
+
+
+class SecretosDeNotas(unittest.TestCase):
+    """notas_privadas.privado(): both secrets and a repository that really is private, or nothing."""
+
+    def con(self, env, privado=True):
+        class Respuesta(io.BytesIO):
+            def __enter__(s):
+                return s
+
+            def __exit__(s, *a):
+                return False
+
+        def abrir(req, timeout=None):
+            if isinstance(privado, Exception):
+                raise privado
+            return Respuesta(json.dumps({"private": privado}).encode())
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(A.NP.urllib.request, "urlopen", abrir):
+            return A.NP.privado()
+
+    def test_sin_secretos_no_hay(self):
+        self.assertIsNone(self.con({}))
+        self.assertIsNone(self.con({"SARA_NOTAS_REPO": "", "SARA_NOTAS_TOKEN": ""}))
+
+    def test_bien_puesto(self):
+        self.assertEqual(self.con({"SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": "t"}), ("t", "o/privado"))
+
+    def test_mal_puesto_falla(self):
+        bien = {"SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": "t"}
+        for env, privado in (({"SARA_NOTAS_REPO": "o/privado"}, True), ({"SARA_NOTAS_TOKEN": "t"}, True),
+                             (dict(bien, SARA_NOTAS_REPO="https://github.com/o/privado"), True),
+                             (dict(bien, GITHUB_REPOSITORY="O/Privado"), True), (bien, False), (bien, OSError("x"))):
+            with self.subTest(env=env, privado=privado), self.assertRaises(A.NP.NotasError):
+                self.con(env, privado)
 
 
 if __name__ == "__main__":

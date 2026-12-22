@@ -198,14 +198,13 @@ def _suelto(texto, categoria):
     return ("ask" if pregunta else "open"), lang
 
 
-# roofs, bridges, leaving, becoming a star, waiting on the moon: nothing at all, whether a bank line or the writer would have answered
-# (the two 22 Dec reviews)
+# roofs, bridges, leaving, becoming a star, waiting on the moon, saying goodbye with the sky: nothing at all, whether a bank line or
+# the writer would have answered (the three 22 Dec reviews)
+_CIELO = r"(the |la |las |el )?(moons?|stars?|sky|heavens?|luna|estrellas?|cielo)"
 _CALLAR = re.compile("|".join((
     r"\b(roofs?|rooftops?|ledge|techos?|azoteas?|terrazas?|tejados?|cornisa|balcon(es|y)?|bridge|puente)\b",
     r"\bme voy\b",
     r"\b(go|going|gone|fly|flying) (away |up )?to the (moon|sky|stars)\b",
-    r"\bsoon\b.{0,40}\b(a star|stars?|moon|the sky)\b|\b(a star|the stars|the moon|the sky)\b.{0,20}\bsoon\b",
-    r"\bpronto\b.{0,40}\b(estrellas?|luna|cielo)\b|\b(estrellas?|la luna|el cielo)\b.{0,20}\bpronto\b",
     r"\b(wait for me|esperame|esperenme|espera por mi)\b",
     r"\b(up here|(aqui|aca) arriba|desde (lo alto|arriba))\b",
     r"\b(ill|i will|im going to|i am going to|im gonna|i am gonna|gonna|going to) be (a |one of the |another )?(stars?|angel)\b",
@@ -215,11 +214,36 @@ _CALLAR = re.compile("|".join((
     r"\b(join|joining) (the )?(moon|stars|sky)\b",
     r"\b(me|i) and the (moon|stars)\b|\bthe (moon|stars) and (me|i)\b|\b(la luna y yo|yo y la luna)\b",
     r"\b(im|i am|ill be|i will be)\b.{0,12}\b(on|in|among) the (moon|stars|sky)\b",
-    r"\b(estare|voy a estar|me veras)\b.{0,20}\ben (la luna|las estrellas|el cielo)\b")))
+    r"\b(estare|voy a estar|me veras)\b.{0,20}\ben (la luna|las estrellas|el cielo)\b",
+    # leaving or farewell words
+    r"\b(going now|leaving now|gotta go now|i have to go now|time for me to go|me tengo que ir|me despido)\b",
+    r"\b(see (you|u|ya)|bye|goodbye|good ?night|farewell|adios|chao|chau|ciao|buenas noches|hasta (luego|pronto|siempre))\b.*\b(moons?|stars?|sky|luna|estrellas?|cielo)\b",
+    r"\b(moons?|stars?|sky|luna|estrellas?|cielo)\b.*\b(see (you|u|ya)|bye|goodbye|farewell|adios|chao|chau|ciao)\b",
+    r"\b(later|laters) " + _CIELO + r"\b",
+    r"\b(be|being|sleep|sleeping|stay|staying|rest|resting|live|living|go|going|fly|flying|dance|dancing) (forever )?(with|among) " + _CIELO + r"\b",
+    r"\b(alla voy|ahi voy|ya voy|alla vamos|voy)( (a|al|para|hacia|con))? " + _CIELO + r"\b",
+    r"\b(here i come|im coming|i am coming|coming to you|take me|llevame)\b( (to|with|a|al|con|para))? " + _CIELO + r"\b",
+    r"\b" + _CIELO + r" (here i come|im coming)\b",
+    r"\b(moons?|stars|sky) (is |are )?(calling|waiting for) me\b|\bme (llama|espera|llaman|esperan) (la luna|las estrellas|el cielo)\b"
+    r"|\b(la luna|las estrellas|el cielo) me (llama|espera|llaman|esperan)\b",
+    r"\b(tonight|esta noche|hoy|manana)\b.{0,15}\b(i am|im|i become|i turn into|soy|sere|me vuelvo|me convierto en) (a |an |una |un |otra )?(star|angel|estrella)\b",
+    r"\b(i am|im|soy|sere) (a |an |una |un |otra )?(star|angel|estrella) (tonight|esta noche)\b")))
+# "soon" beside the sky is a farewell too, unless it is plainly about the sky itself ("full moon soon") and not about the writer
+_PRONTO = re.compile("|".join((
+    r"\bsoon\b.{0,40}\b(a star|stars?|moon|the sky)\b|\b(a star|the stars|the moon|the sky)\b.{0,20}\bsoon\b",
+    r"\bpronto\b.{0,40}\b(estrellas?|luna|cielo)\b|\b(estrellas?|la luna|el cielo)\b.{0,20}\bpronto\b")))
+_ASTRO = re.compile(r"\b(full|new|blood|harvest|super|half|crescent) ?moon\b|\bluna (llena|nueva|creciente|menguante)\b|"
+                    r"\b(eclipse|retrograde|retrogrado|horoscope|horoscopo|zodiac|zodiaco)\b")
+_YO = re.compile(r"\b(i|ill|im|me|yo|voy|estare|sere|estoy|soy|gonna)\b")
+_LUNAS, _ESTRELLAS = "\U0001F319\U0001F311\U0001F315\U0001F31A\U0001F31B\U0001F31C\U0001F31D", "\u2b50\U0001F31F\U0001F320\U0001F30C"
 
 
 def callar(texto):
-    return bool(_CALLAR.search(L.plano(texto or "").replace("'", "")))
+    t = "".join(" moon " if c in _LUNAS else " star " if c in _ESTRELLAS else c for c in texto or "")
+    t = " ".join(re.sub(r"[^\w]+", " ", L.plano(t).replace("'", "")).split())   # "see you, moon" reads as "see you moon"
+    if _CALLAR.search(t):
+        return True
+    return bool(_PRONTO.search(t)) and not (_ASTRO.search(t) and not _YO.search(t))
 
 
 def colocar(texto, categoria="general", amplio=False):

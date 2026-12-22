@@ -138,10 +138,19 @@ class Cella(PC.Base):
     def test_sensitive_comments_get_no_bank_line_and_go_to_n(self):
         for i, texto in enumerate(FOR_N):
             self.limpio()
-            api, res = self.banco(PC.com(str(i), texto, "camila"))
+            priv = PC.Privado()
+            api, res = self.banco(PC.com(str(i), texto, "camila"), notas=priv)
             self.assertEqual([x for x in api.escrituras if not any(x[2].startswith(t) for t in CRISIS)], [], texto)
-            self.assertEqual(len(self.gh.abiertos), 1, f"no issue: {texto}")
-            self.assertNotIn(texto, json.dumps(self.gh.abiertos, ensure_ascii=False))
+            self.assertEqual(len(priv.abiertos), 1, f"no note: {texto}")
+            self.assertNotIn(texto, json.dumps(priv.abiertos, ensure_ascii=False))
+            self.assertEqual(self.gh.llamadas, [], texto)
+            # without a private repository: only what the rules escalate opens a public issue, as on main
+            self.limpio()
+            self.banco(PC.com(str(i), texto, "camila"))
+            de_reglas = A.clasificar_uno(texto, self.reglas)["tipo"] in ("fijo", "escalar")
+            self.assertEqual(len(self.gh.abiertos), de_reglas, texto)
+            if not de_reglas:
+                self.assertEqual((self.gh.llamadas, self.libro()), ([], []), texto)
 
     def test_what_is_not_understood_stays_quiet(self):
         for i, texto in enumerate(QUIET):
@@ -217,9 +226,10 @@ class Cella(PC.Base):
         def rota(items, recientes, dm=False):
             raise E.ErrorEscritora("sin-sesion")
         api = PC.instagram(PC.com("1", "first", "camila"), PC.com("2", "love this, we watch it at school", "ana"))
-        res = self.ronda(api, rota)
+        priv = PC.Privado()
+        res = self.ronda(api, rota, notas=priv)
         self.assertEqual([x[1] for x in api.escrituras], ["1"])
-        self.assertEqual(len(self.gh.abiertos), 1)
+        self.assertEqual((len(priv.abiertos), self.gh.llamadas, len(self.libro())), (1, [], 1))
         self.assertTrue(res["fatal"])                          # still red, so the broken writer is seen
         self.assertIn("escritora: sin-sesion", res["errores"])
 
@@ -230,12 +240,13 @@ class Cella(PC.Base):
     def test_direct_messages(self):
         api = PC.Mensajes.API({"c1": [PC.Mensajes.msg("m1", "hello", "camila")],
                                "c2": [PC.Mensajes.msg("m2", "im 13 btw", "ana", hours=2), PC.Mensajes.msg("m3", "hello", "ana")]})
+        priv = PC.Privado()
         for _ in range(2):
             with contextlib.redirect_stdout(self.salida):
-                res = A.ronda_dm(api, self.gh, None, "enviar", self.reglas, dormir=lambda s: None)
+                res = A.ronda_dm(api, self.gh, None, "enviar", self.reglas, dormir=lambda s: None, notas=priv)
         self.assertEqual([d for d, _ in api.enviados], ["ig-camila"])
         self.assertRegex(api.enviados[0][1], r"\b(AI|IA)\b")
-        self.assertEqual(len(self.gh.abiertos), 1)
+        self.assertEqual((len(priv.abiertos), self.gh.llamadas), (1, []))
 
 
 AHORA = dt.datetime(2026, 12, 23, 1, 0, tzinfo=dt.timezone.utc)
