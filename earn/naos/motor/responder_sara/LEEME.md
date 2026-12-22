@@ -28,7 +28,8 @@ This section wins over anything older below (categories, fallbacks, Close Friend
   be linked.
 - **Anything else unrecognised:** that person gets nothing while that message is among what is read (the latest 50 comments of each
   recent post, the latest 20 messages of the 30 latest conversations), however old it is. A sincere question from them too.
-- **All or nothing:** if any read fails on any channel that is on (error, rate limit, missing permission, no Page id), that run sends
+- **All or nothing:** if any read fails on any channel that is on (error, rate limit, missing permission, no Page id, a mode file
+  with a typo), that run sends
   nothing on any channel, likes included, and turns red. What was heard is still recorded. A permission that is missing for one
   channel therefore keeps her silent everywhere until it is granted, or that channel's mode file says `apagado` (it is then no longer
   listened to either).

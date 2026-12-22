@@ -1085,23 +1085,26 @@ def main():
         modo_like = "apagado"
     # a run that is not sending (--modo simulacro, or modo.txt) does not send on the other channels either
     tope = lambda m: "simulacro" if m == "enviar" and (valvula != "on" or modo != "enviar") else m  # noqa: E731
+    fallos = []   # channels that should have been heard and were not
     try:
         modo_dm = tope(leer_modo_dm())
     except SystemExit as e:
         print(f"mensajes directos: no corrieron ({e})")
         modo_dm = "apagado"
+        fallos.append("mensajes directos (su archivo de modo no vale)")
     try:
         modo_fb = tope(leer_modo_fb())
     except SystemExit as e:
         print(f"Facebook: no corrió ({e})")
         modo_fb = "apagado"
-    memoria, pedir, fallos = MEM.Memoria(), MEM.pedir_github() if a.issue else None, []
+        fallos.append("Facebook (su archivo de modo no vale)")
+    memoria, pedir = MEM.Memoria(), MEM.pedir_github() if a.issue else None
     try:
         if modo == "enviar" and pedir is None:
             raise MEM.ListaError("no está: falta --issue o GITHUB_TOKEN")
         if pedir is not None:
             memoria.cargar(pedir)
-        fallos = escuchar(api, memoria, dt.datetime.now(dt.timezone.utc), yo, modo_dm != "apagado", modo_fb != "apagado")
+        fallos += escuchar(api, memoria, dt.datetime.now(dt.timezone.utc), yo, modo_dm != "apagado", modo_fb != "apagado")
         if modo == "enviar":
             print(f"avisos nuevos para N: {memoria.guardar(pedir)}")
     except MEM.ListaError as e:

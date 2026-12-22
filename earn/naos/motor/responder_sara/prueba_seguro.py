@@ -532,6 +532,11 @@ class LecturaQueFalla(Corrida):
         rc, out = self.correr(cuenta, gh)
         self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)
 
+    def test_un_archivo_de_modo_mal_escrito_no_deja_salir_nada(self):
+        cuenta, gh = Cuenta(**self.datos()), GitHub()
+        rc, out = self.correr(cuenta, gh, otros="envia")
+        self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)   # the comments were still heard
+
     def test_en_simulacro_solo_avisa(self):
         cuenta = Rota("posts", OSError("x"), **self.datos())
         rc, out = self.correr(cuenta, GitHub(), argumento="simulacro")

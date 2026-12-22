@@ -7,8 +7,9 @@
 # Mode: earn/naos/motor/responder_sara/modo.txt, modo_dm.txt, modo_imagen.txt (and modo_fb.txt) (apagado | simulacro | enviar), or the `modo` input by hand. In enviar it also needs the
 # repo variable PUBLICAR_SARA = on (N's valve for Sara); without it the run is a simulacro.
 # Brake: set modo.txt to apagado (or turn PUBLICAR_SARA off); no typed mode overrides it. She answers only whole messages from the closed
-# lists in seguro.py. Risk is never answered: a note goes to N (no text, name or id) and that person is blocked for good. A Meta permission
-# or token error, or a block list that cannot be read or written, turns the run red, so GitHub tells N.
+# lists in seguro.py. Risk is never answered: a note goes to N (no text, name or id) and that person is blocked for good. In enviar it
+# needs the secret SARA_LISTA_SAL. If any read fails on any channel that is on, or the block list cannot be read or written, nothing is
+# sent on any channel and the run turns red, so GitHub tells N.
 # Minutes: 1 to 12 per run (replies wait 20 to 60 s between each), every 30 min. latido.yml also starts it; the concurrency group runs
 # one at a time and a run skips what already has her reply, so two starts never post twice. By hand: Actions > responder-sara > Run workflow.
 name: responder-sara
@@ -25,7 +26,7 @@ on:
 
 permissions:
   contents: read
-  issues: write   # the block list and the notes for N: keyed codes and dates, never text, names or ids
+  issues: write   # the block list and the notes for N: keyed codes, channels and DM times, never text, names or ids
 
 concurrency: { group: responder-sara, cancel-in-progress: false }
 
