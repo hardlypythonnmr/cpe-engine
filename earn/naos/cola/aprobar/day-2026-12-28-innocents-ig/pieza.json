@@ -1,0 +1,54 @@
+{
+  "slug": "day-2026-12-28-innocents-ig",
+  "titulo": "Paper dolls on backs: Spain’s joke for 28 December",
+  "clave": "2026-12-28|day-2026-12-28-innocents-ig",
+  "sale_utc": "2026-12-28T16:20:00Z",
+  "caption": "Paper dolls on backs: Spain’s joke for 28 December\n\n28 December: in Spain people stick paper dolls on each other’s backs, and in Mexico nobody should lend anything. Cella has been very busy and very careful. Check your own back.\n\nSources: RTVC, Ajuntament de Barcelona, two Catalan dictionaries, Expansión, México Desconocido, N+, Nació Digital, Ara, Escapada amb nens.\n\nMore of this: link in bio.\n\n#naos #cella #28december #dayoftheinnocents #diadelosinocentes",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art at dusk. Cella, a grey tabby cat with green eyes, sticks paper dolls on the backs of three cats sitting on a wall, then sits with them, unaware of the doll on her own back, which waves. She reads a front page at a kiosk, lends a chair, a door, a house, the sky and the pavement in a Mexican street, conducts a choir under a giant paper doll hanging from a bell tower, and checks over both shoulders while the doll swings to the other side.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-28-innocents",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-28-innocents/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}
