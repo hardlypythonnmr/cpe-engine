@@ -1128,7 +1128,7 @@
   },
   "cella": {
     "descripcion": "Ajustes de cella.py (la ronda sola en GitHub Actions). modelo: quién escribe. max_por_dia y max_dm_por_dia: respuestas en 24 h. max_edad_dias: un comentario más viejo ya no se responde (lo sensible y la crisis no tienen edad). legal: reclamos y amenazas legales van a una persona.",
-    "modelo": "claude-sonnet-5-6",
+    "modelo": "sonnet",
     "max_por_dia": 40,
     "max_dm_por_dia": 20,
     "max_edad_dias": 14,
