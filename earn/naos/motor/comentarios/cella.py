@@ -21,7 +21,7 @@ sys.path.insert(0, AQUI)
 import comentarios as C  # noqa: E402  (deja en sys.path instagram/, investigacion/ y aprobar/)
 import escritora as E  # noqa: E402
 import banco_cella as B  # noqa: E402
-sys.path.insert(0, os.path.join(AQUI, ".."))
+sys.path.append(os.path.join(AQUI, ".."))   # at the end: motor/ has generic names
 import notas_privadas as NP  # noqa: E402
 
 MODOS = ("apagado", "simulacro", "enviar")

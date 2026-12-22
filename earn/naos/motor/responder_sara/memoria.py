@@ -21,7 +21,7 @@ import urllib.request
 import close_friends as CF
 import seguro as SG
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))   # at the end: motor/ has generic names
 import notas_privadas as NP  # noqa: E402
 
 ETIQUETA = "sara-responder"
