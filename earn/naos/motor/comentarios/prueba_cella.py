@@ -91,6 +91,13 @@ class Comentarios(Base):
         self.assertEqual((api.escrituras, self.libro(), self.gh.abiertos), ([], [], []))
         self.assertEqual(len(res["borradores"]), 1)
 
+    def test_techo_y_me_voy_ni_siquiera_llegan_a_quien_escribe(self):
+        frases = ["the roof tonight", "from the roof", "hoy me voy a la luna"]
+        api, esc = instagram(*[com(str(i), f, f"persona{i}") for i, f in enumerate(frases)], com("9", "who ate my lunch?", "otra")), Escritora()
+        self.ronda(api, esc)
+        self.assertEqual([x[1] for x in api.escrituras], ["9"])
+        self.assertEqual(len([x for tanda in esc.tandas for x in tanda]), 1)
+
     def test_publica_firmada_y_anota_sin_texto_ni_usuario(self):
         api = instagram(com("1", "who ate my lunch?"))
         res = self.ronda(api)
