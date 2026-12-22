@@ -18,6 +18,7 @@ import seguro as SG
 
 ETIQUETA = "sara-responder"
 ESPERA = dt.timedelta(hours=24)
+POR_NOTA = 100   # people and messages per issue (an issue body holds 65,536 characters)
 MARCA = re.compile(r"sara-(no|clave|esc):([0-9a-f]{16})")
 
 
@@ -110,6 +111,11 @@ class Memoria:
                   if self.codigo(m) not in self.avisados and f"sara-esc:{m}" not in self.viejo]
         if not personas and not avisos:
             return 0
+        for n in range(0, max(len(personas), len(avisos)), POR_NOTA):
+            self._nota(pedir, personas[n:n + POR_NOTA], avisos[n:n + POR_NOTA])
+        return len(avisos)
+
+    def _nota(self, pedir, personas, avisos):
         lineas = []
         for _, (canal, cuando, post) in avisos:
             privado = "message" in canal
@@ -121,9 +127,11 @@ class Memoria:
                   "a sexual disclosure, money or legal). Please read them and decide what to do. This repository is public, so "
                   "nothing about them is written here.\n\n" + "\n".join(lineas) + "\n\n" + "\n".join(marcas))
         try:
-            pedir("POST", "issues", {"title": f"Sara: {len(avisos)} message(s) for N", "body": cuerpo, "labels": [ETIQUETA]})
+            hecho = pedir("POST", "issues", {"title": f"Sara: {len(avisos)} message(s) for N", "body": cuerpo, "labels": [ETIQUETA]})
         except Exception as e:  # noqa: BLE001
             raise ListaError(f"no se pudo escribir ({type(e).__name__})") from None
+        # GitHub drops labels silently when the token may not set them, and without the label the block would never be read again
+        if isinstance(hecho, dict) and "labels" in hecho and ETIQUETA not in [x.get("name") for x in hecho["labels"]]:
+            raise ListaError("se escribió sin su etiqueta y no se volvería a leer")
         self.guardados.update(personas)
         self.avisados.update(c for c, _ in avisos)
-        return len(avisos)

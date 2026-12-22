@@ -18,13 +18,13 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "apagado | simulacro | enviar (empty = what modo.txt says)"
+        description: "apagado | simulacro | enviar (empty = what modo.txt says; apagado in modo.txt always wins)"
         type: string
         default: ""
 
 permissions:
   contents: read
-  issues: write   # only to open the one issue with permalinks of what goes to N
+  issues: write   # the block list and the notes for N: keyed codes and dates, never text, names or ids
 
 concurrency: { group: responder-sara, cancel-in-progress: false }
 
@@ -44,6 +44,7 @@ jobs:
       - name: Answer the comments
         env:
           SARA_INSTAGRAM_TOKEN: ${{ secrets.SARA_INSTAGRAM_TOKEN }}
+          SARA_LISTA_SAL: ${{ secrets.SARA_LISTA_SAL }}   # optional fixed key for the block list's codes (else the token is the key)
           VALVULA: ${{ vars.PUBLICAR_SARA }}
           GITHUB_TOKEN: ${{ github.token }}
           MODO: ${{ inputs.modo }}

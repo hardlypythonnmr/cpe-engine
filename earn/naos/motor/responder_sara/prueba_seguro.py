@@ -268,6 +268,26 @@ class Lista(unittest.TestCase):
         with self.assertRaises(MEM.ListaError):
             m.guardar(GitHub(falla="POST"))
 
+    def test_sin_etiqueta_no_vale(self):
+        class SinEtiqueta(GitHub):
+            def __call__(self, metodo, ruta, cuerpo=None):
+                r = super().__call__(metodo, ruta, cuerpo)
+                return dict(r, labels=[]) if metodo == "POST" else r
+        with self.assertRaises(MEM.ListaError):
+            self.corrida(SinEtiqueta(), "ig", [("soy de sexto", 60)])
+
+    def test_muchos_de_una_vez_van_en_varias_notas(self):
+        gh, m = GitHub(), MEM.Memoria(codigo=codigo)
+        m.cargar(gh)
+        for i in range(250):
+            m.oir([f"ig:u{i}"], "i want out", P.AHORA, f"c{i}", "Instagram comment", ahora=P.AHORA)
+        self.assertEqual(m.guardar(gh), 250)
+        self.assertEqual(len(gh.cuerpos), 3)
+        self.assertTrue(all(len(c) < 65000 for c in gh.cuerpos))
+        otra = MEM.Memoria(codigo=codigo)
+        otra.cargar(gh)
+        self.assertTrue(all(otra.bloqueada([f"ig:u{i}"]) for i in range(250)))
+
     def test_mas_de_cien_notas(self):
         gh = GitHub(["x"] * 150 + ["<!-- sara-no:%s -->" % codigo("ig:ana")])
         self.assertEqual(self.corrida(gh, "ig", [("hermosa", 30)])[0], [])
