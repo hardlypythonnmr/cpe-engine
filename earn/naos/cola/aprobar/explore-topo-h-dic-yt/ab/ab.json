@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "explore-topo-h-dic-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:34:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Gas giant planet animation: weather set by an orchestra",
+   "miniatura": "../portada.jpg",
+   "sha256": "de8ae7e60942f6d6adeeea48f6ed6c27d9511b0330de24923a3965dd4fd714cd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat conducts a planet and the planet turns out to be a cat",
+   "miniatura": "b.jpg",
+   "sha256": "93e38d21c150ca6e8c780ca88fdcf97dec52159a5175edb0154078196fb98f0b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/explore-topo-h-dic.py@26.80s, no words",
+    "sha256_cuadro": "93e38d21c150ca6e8c780ca88fdcf97dec52159a5175edb0154078196fb98f0b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What weather would your favorite song make?",
+   "miniatura": "c.jpg",
+   "sha256": "c50d96db8308255ecfcbb5133b5b70cd0d232109dd2ddce8b3db8659c7a9e144",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You have the baton",
+   "fuente": {
+    "origen": "engine/films/explore-topo-h-dic.py@25.50s, label only",
+    "sha256_cuadro": "c50d96db8308255ecfcbb5133b5b70cd0d232109dd2ddce8b3db8659c7a9e144"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 26,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a157f2801ceb37c1"
+}

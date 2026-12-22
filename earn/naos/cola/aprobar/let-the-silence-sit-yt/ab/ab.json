@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "let-the-silence-sit-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:34:52Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me letting the silence sit",
+   "miniatura": "../portada.jpg",
+   "sha256": "aecb811889865bc7642ef79e01ed8e95bfa0a5131643014d89ed9a68df0036f7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Only her two cat ears are left above the snow, still waiting",
+   "miniatura": "b.jpg",
+   "sha256": "bc52b54f30c8b7b347ccdf13eed39ac0b5484e9b9acc7142b9635f29981c78fb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/let-the-silence-sit.py@7.40s, no words",
+    "sha256_cuadro": "bc52b54f30c8b7b347ccdf13eed39ac0b5484e9b9acc7142b9635f29981c78fb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can you wait out a long silence?",
+   "miniatura": "c.jpg",
+   "sha256": "177c0488437fc39c441688b388a24cb62fbe9c6695550be5d1a1e8934a5e332c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Take your time",
+   "fuente": {
+    "origen": "engine/films/let-the-silence-sit.py@5.10s, label only",
+    "sha256_cuadro": "177c0488437fc39c441688b388a24cb62fbe9c6695550be5d1a1e8934a5e332c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 34,
+  "a-c": 37,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9f4fa2f40f728e15"
+}

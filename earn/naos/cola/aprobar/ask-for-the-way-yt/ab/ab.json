@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "ask-for-the-way-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:34:42Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me not asking for directions",
+   "miniatura": "../portada.jpg",
+   "sha256": "6fe7895595bfb85f1672e06e4add88e5f89bfaefcc1b49ecfa6c8f23c247c7e1"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "This cat ends up on the Moon before asking the way",
+   "miniatura": "b.jpg",
+   "sha256": "c7c2de9fb2620943d8b3783dfd3d6990a675c24c4c66d2800df2e5ab28f6cafc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/ask-for-the-way.py@8.60s, no words",
+    "sha256_cuadro": "c7c2de9fb2620943d8b3783dfd3d6990a675c24c4c66d2800df2e5ab28f6cafc"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you ask the way or keep walking?",
+   "miniatura": "c.jpg",
+   "sha256": "d91548caf4b7cc99e2cd20fcd4c1eba3251db624f4d20e194311cd033e549ea4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "The door was right there",
+   "fuente": {
+    "origen": "engine/films/ask-for-the-way.py@7.90s, label only",
+    "sha256_cuadro": "d91548caf4b7cc99e2cd20fcd4c1eba3251db624f4d20e194311cd033e549ea4"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 37,
+  "a-c": 34,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "33ff0d089bbc4edb"
+}

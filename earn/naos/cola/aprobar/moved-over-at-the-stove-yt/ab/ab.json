@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "moved-over-at-the-stove-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:35:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me making room for you at the stove",
+   "miniatura": "../portada.jpg",
+   "sha256": "563cbac5858c42d3a745b03cfd5e94fde1946da90e8ae0252c8edf7ec3531132"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The Moon gets a spoonful from a cat cooking on a volcano",
+   "miniatura": "b.jpg",
+   "sha256": "48c5c9bf3e00963f6df9f436767c852932f4e3c012f33394b685e5ed699b232e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/moved-over-at-the-stove.py@10.40s, no words",
+    "sha256_cuadro": "48c5c9bf3e00963f6df9f436767c852932f4e3c012f33394b685e5ed699b232e"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who do you always make room for?",
+   "miniatura": "c.jpg",
+   "sha256": "c8bdf1e70eead218ea6ed496404b31c03497eb443c12f09a5e7bfd0f55d0f2fd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Come cook with me",
+   "fuente": {
+    "origen": "engine/films/moved-over-at-the-stove.py@7.55s, label only",
+    "sha256_cuadro": "c8bdf1e70eead218ea6ed496404b31c03497eb443c12f09a5e7bfd0f55d0f2fd"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 34,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e2e1dfdd6f78f7a5"
+}

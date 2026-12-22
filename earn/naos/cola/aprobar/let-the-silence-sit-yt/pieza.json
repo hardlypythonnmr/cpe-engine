@@ -1,0 +1,68 @@
+{
+  "slug": "let-the-silence-sit-yt",
+  "titulo": "Me letting the silence sit",
+  "clave": "2026-12-24|let-the-silence-sit-yt",
+  "sale_utc": "2026-12-24T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella asks Mocho how it was, and the silence hops onto the stool between them on two little legs. Night falls and the snow piles up to her ears while she waits, until Mocho says: okay, so...\n\nFor the friend who finishes everyone's sentences.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #AwkwardSilence #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A frozen lake in the snow. Cella, a grey tabby, asks a dark cat so, how was it? A speech bubble with three dots pops out over the dark cat, hops on the stool between them on two little legs and sits there. Day turns into night and the snow buries Cella up to the ears while she says take your time. The bubble jumps back and the dark cat says okay, so... Words on screen: me letting the silence sit.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "let-the-silence-sit",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "awkward silence",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "listening"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Only her two cat ears are left above the snow, still waiting",
+    "c": "Can you wait out a long silence?",
+    "rotulo": "Take your time"
+  },
+  "comentario_fijado": "How long can you wait before you fill a silence?"
+}

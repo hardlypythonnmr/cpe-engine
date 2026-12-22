@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "explore-topo-a-dic-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:35:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Topographic map animation: the cat's goal is a fish",
+   "miniatura": "../portada.jpg",
+   "sha256": "4e97c08b5a0474f6c6c0d6db7f812f5c0973dd435078ee3190c19095b01e5c73"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "While the hikers take the trail, a cat walks under it upside down",
+   "miniatura": "b.jpg",
+   "sha256": "a77ca373df637d51c4d072a6aaba95949706035538e42473f5e4a1345d4d8168",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/explore-topo-a-dic.py@25.00s, no words",
+    "sha256_cuadro": "a77ca373df637d51c4d072a6aaba95949706035538e42473f5e4a1345d4d8168"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Honestly, what is your real goal?",
+   "miniatura": "c.jpg",
+   "sha256": "602ea92955a6f851247bbf889980b371bc874a762b9d66ac0a7eb72430de438e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Mine is a fish",
+   "fuente": {
+    "origen": "engine/films/explore-topo-a-dic.py@11.70s, label only",
+    "sha256_cuadro": "602ea92955a6f851247bbf889980b371bc874a762b9d66ac0a7eb72430de438e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 23,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "10ebda99c4f29278"
+}

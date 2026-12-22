@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "blanket-for-the-napper-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:34:33Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Putting a blanket on a friend who fell asleep",
+   "miniatura": "../portada.jpg",
+   "sha256": "3f891cd64e0ec3625f8f545c0929557afc74ae0b00682d2a25cd45405228accd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The second blanket in this snowy hut is a cat",
+   "miniatura": "b.jpg",
+   "sha256": "6b9f158617cfff93cf33085d679a13df36d3670b3cafad9e9151b8ae3fdf8dab",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/blanket-for-the-napper.py@10.00s, no words",
+    "sha256_cuadro": "6b9f158617cfff93cf33085d679a13df36d3670b3cafad9e9151b8ae3fdf8dab"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who last put a blanket over you?",
+   "miniatura": "c.jpg",
+   "sha256": "edb0f08525f2e5211036b130b77b9fd1c62a9698a943045f44a50468ed1a868a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You looked cold",
+   "fuente": {
+    "origen": "engine/films/blanket-for-the-napper.py@4.70s, label only",
+    "sha256_cuadro": "edb0f08525f2e5211036b130b77b9fd1c62a9698a943045f44a50468ed1a868a"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 30,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7f9e5da087d902f9"
+}

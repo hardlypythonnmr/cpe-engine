@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "recalculating-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:35:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me knowing exactly where I'm going",
+   "miniatura": "../portada.jpg",
+   "sha256": "7942edf1755131dc42405c841861ce67d3331ac77d63a2c094cea80d2bb0797f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "With an arrow on her tail, a cat moonwalks back past the Moon",
+   "miniatura": "b.jpg",
+   "sha256": "44361f98afb81227c1196eb925056f31582dfc1032f74c914dbdc5048306cf04",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/recalculating.py@10.40s, no words",
+    "sha256_cuadro": "44361f98afb81227c1196eb925056f31582dfc1032f74c914dbdc5048306cf04"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How far did you once walk the wrong way?",
+   "miniatura": "c.jpg",
+   "sha256": "92f6f40b96bef62a3142087c366de72fec58c3c08512620ffd42cbbd2dac6029",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Trust me, this way",
+   "fuente": {
+    "origen": "engine/films/recalculating.py@4.75s, label only",
+    "sha256_cuadro": "92f6f40b96bef62a3142087c366de72fec58c3c08512620ffd42cbbd2dac6029"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 9,
+  "a-c": 23,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bfb63e9c5399304e"
+}

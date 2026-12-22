@@ -1,0 +1,68 @@
+{
+  "slug": "blanket-for-the-napper-yt",
+  "titulo": "Putting a blanket on a friend who fell asleep",
+  "clave": "2026-12-24|blanket-for-the-napper-yt",
+  "sale_utc": "2026-12-24T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Pepino has fallen asleep on the cold floor of a mountain hut. Cella nudges a folded blanket off the window sill so it lands right on top, taps off the lamp and lies down on the pile.\n\nFor the friend who covers whoever falls asleep on the couch.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #FallingAsleep #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A wooden mountain hut in the snow, with a stove. A pink hairless cat is asleep on the stone floor, shivering, its breath showing. Up on the window sill Cella, a grey tabby, pushes a folded blanket towards the edge, nudge by nudge, staring at the camera. The blanket falls, opens and lands right on the sleeper. She taps the lamp off, jumps down and falls asleep on top. There are no words, only music.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "blanket-for-the-napper",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "falling asleep",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "cozy animation"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The second blanket in this snowy hut is a cat",
+    "c": "Who last put a blanket over you?",
+    "rotulo": "You looked cold"
+  },
+  "comentario_fijado": "Where is your favorite place to nap?"
+}

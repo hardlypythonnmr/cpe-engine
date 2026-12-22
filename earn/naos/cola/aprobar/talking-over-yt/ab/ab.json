@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "talking-over-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:36:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me and my friend starting to talk at the same time",
+   "miniatura": "../portada.jpg",
+   "sha256": "378ddfacfe6544bcb1434c87f61bef32461fc928555de41b72647e2e55e50ce4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two cats cannot take turns talking, but they dance in perfect time",
+   "miniatura": "b.jpg",
+   "sha256": "0d4edf6a8343249cff4b125284747d03604a44041f7fd77c592a4b7ed47952dc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/talking-over.py@8.20s, no words",
+    "sha256_cuadro": "0d4edf6a8343249cff4b125284747d03604a44041f7fd77c592a4b7ed47952dc"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Is there a friend you always talk over?",
+   "miniatura": "c.jpg",
+   "sha256": "9ac1e583c0eb1514c546b663ffa0cef7d43ab7d40741421a2e1f30ca556c6c80",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "No, you go",
+   "fuente": {
+    "origen": "engine/films/talking-over.py@3.00s, label only",
+    "sha256_cuadro": "9ac1e583c0eb1514c546b663ffa0cef7d43ab7d40741421a2e1f30ca556c6c80"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 33,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5c202e44c200dee3"
+}

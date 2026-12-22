@@ -1,0 +1,68 @@
+{
+  "slug": "moved-over-at-the-stove-yt",
+  "titulo": "Me making room for you at the stove",
+  "clave": "2026-12-25|moved-over-at-the-stove-yt",
+  "sale_utc": "2026-12-25T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella stirs her pot on top of a volcano. Bruno walks in, so she hops round to make room, and the Moon has to move over too. It gets a spoonful.\n\nFor whoever makes room without being asked.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CookingTogether #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A giant Cella stirs a red pot on top of a smoking volcano, with the full Moon beside her: me, at the stove. A big brown cat walks in over the mountains. Cella hops round the pot to make room, and the Moon has to move over too: you walk in. I move over. At the end the Moon gets a spoonful.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "moved-over-at-the-stove",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cooking together",
+    "cat animation",
+    "pixel art",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The Moon gets a spoonful from a cat cooking on a volcano",
+    "c": "Who do you always make room for?",
+    "rotulo": "Come cook with me"
+  },
+  "comentario_fijado": "Which dish is best cooked by two?"
+}

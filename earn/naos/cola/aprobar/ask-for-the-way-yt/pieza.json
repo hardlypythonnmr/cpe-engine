@@ -1,0 +1,68 @@
+{
+  "slug": "ask-for-the-way-yt",
+  "titulo": "Me not asking for directions",
+  "clave": "2026-12-24|ask-for-the-way-yt",
+  "sale_utc": "2026-12-24T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella walks past Nona with a map over her face, in a forest, under the sea and in a submarine. On the Moon she finally asks, and Nona points at the door.\n\nFor the friend who would rather circle the block.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #AskingForDirections #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Nona, a calico cat, sits beside a green door in a forest and points at it. Cella, a grey tabby, walks past with a map over her face. The same happens in a tunnel under the sea and in a submarine, where the map has two eye holes, and the board over the door goes from 0 min to 21 min. On the Moon she finally asks, Nona points and Cella goes through the door. Words on screen: me not asking for directions. asked: 10 seconds. found it: 2 minutes.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "ask-for-the-way",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "asking for directions",
+    "cat animation",
+    "pixel art",
+    "getting lost",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "This cat ends up on the Moon before asking the way",
+    "c": "Do you ask the way or keep walking?",
+    "rotulo": "The door was right there"
+  },
+  "comentario_fijado": "Who asks for directions in your family?"
+}

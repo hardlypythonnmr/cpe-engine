@@ -1,0 +1,68 @@
+{
+  "slug": "talking-over-yt",
+  "titulo": "Me and my friend starting to talk at the same time",
+  "clave": "2026-12-25|talking-over-yt",
+  "sale_utc": "2026-12-25T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella and Frac share one desk and one microphone, and they keep starting to talk together. Then the lights go out and they dance on the desk in perfect time. When the lights come back, they sit down as if nothing had happened.\n\nFor the friend who starts talking exactly when you do.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #TalkingAtTheSameTime #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "In a television news studio, Cella, a grey tabby, and a black and white cat with a moustache share a desk and one microphone, under the words: me and my friend talking at once. Both start with so..., Cella says you go, the friend says no, you, and then both start again with I... and bump heads. Both say never mind, the lights go out, and in the dark the two dance on the desk in perfect time, two shadows in front of the bright screens. The lights come back on, they are caught in mid step, and they sit down as if nothing had happened.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "talking-over",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "talking at the same time",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "friends"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Two cats cannot take turns talking, but they dance in perfect time",
+    "c": "Is there a friend you always talk over?",
+    "rotulo": "No, you go"
+  },
+  "comentario_fijado": "Who says you go first, you or your friend?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "first-line-out-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:35:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me deleting my first sentence",
+   "miniatura": "../portada.jpg",
+   "sha256": "f91fb8b03c823cf19d1bcb6ad0bba0a8c11ef5f3964c55861756970b6c3ab161"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat slurps the word sorry off the page like a noodle",
+   "miniatura": "b.jpg",
+   "sha256": "807912bb696125a4b925a4e7a461db366f9426b7744cd38bf4ed426f6443a2f1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/first-line-out.py@6.50s, no words",
+    "sha256_cuadro": "807912bb696125a4b925a4e7a461db366f9426b7744cd38bf4ed426f6443a2f1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How many sorrys do you delete before sending?",
+   "miniatura": "c.jpg",
+   "sha256": "cf1a09a2fd5f442b2de69936a41debb6bf379c8ca622b232f070c03f80de8d64",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Sorry, random, but",
+   "fuente": {
+    "origen": "engine/films/first-line-out.py@5.60s, label only",
+    "sha256_cuadro": "cf1a09a2fd5f442b2de69936a41debb6bf379c8ca622b232f070c03f80de8d64"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 20,
+  "a-c": 24,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "af61d94a5fbd6864"
+}

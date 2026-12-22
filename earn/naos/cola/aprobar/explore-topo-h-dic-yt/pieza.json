@@ -1,0 +1,68 @@
+{
+  "slug": "explore-topo-h-dic-yt",
+  "titulo": "Gas giant planet animation: weather set by an orchestra",
+  "clave": "2026-12-23|explore-topo-h-dic-yt",
+  "sale_utc": "2026-12-23T18:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella conducts a giant striped planet from a small golden moon. Behind her back it opens two green eyes, and on the last chord it wears her face.\n\nFor whoever conducts along with the radio.\n\nImages: stills made with Higgsfield, animated in code. Music made with ElevenLabs. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #GasGiantAnimation #PixelArt #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art film with orchestral music and no voice: Cella, a grey tabby cat, stands on a small golden moon and conducts a huge striped gas giant with a baton. The cloud bands tremble with each plucked string, churn when the orchestra storms, and stop dead in every silence. In the storm two giant green cat eyes open on the planet behind her back and shut whenever she turns round; on the last chord the planet becomes a grey tabby face like hers, the two slow-blink at each other, and it freezes over and falls asleep. Words on screen: Weather set by an orchestra.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "explore-topo-h-dic",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.25 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.8 dBFS; Music made with ElevenLabs."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "gas giant animation",
+    "pixel art",
+    "cat animation",
+    "orchestra music",
+    "planets"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat conducts a planet and the planet turns out to be a cat",
+    "c": "What weather would your favorite song make?",
+    "rotulo": "You have the baton"
+  },
+  "comentario_fijado": "Which music would you conduct from a moon?"
+}

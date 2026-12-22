@@ -1,0 +1,68 @@
+{
+  "slug": "recalculating-yt",
+  "titulo": "Me knowing exactly where I'm going",
+  "clave": "2026-12-25|recalculating-yt",
+  "sale_utc": "2026-12-25T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella crosses the dunes with an arrow on her tail, and other cats fall in behind her. The line is one big circle, so she moonwalks back to the start.\n\nFor the friend who is sure it's this way.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #BadSenseOfDirection #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Red dunes at night under a giant orange moon. Cella, a grey tabby, walks along the ridge with an arrow sign on her tail that points ahead, and at every chime another cat falls in behind her. From far away one sees that the caravan walks in a circle: she follows the last of her own followers. She bumps into that cat, the arrow spins round, and she moonwalks back past the moon to where she started. Words on screen: me knowing exactly where i'm going, then: recalculating...",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "recalculating",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "bad sense of direction",
+    "funny cat animation",
+    "pixel art",
+    "desert",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "With an arrow on her tail, a cat moonwalks back past the Moon",
+    "c": "How far did you once walk the wrong way?",
+    "rotulo": "Trust me, this way"
+  },
+  "comentario_fijado": "Do you turn the map to face the way you walk?"
+}

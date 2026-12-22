@@ -1,0 +1,68 @@
+{
+  "slug": "just-milk-yt",
+  "titulo": "Me going out for just milk",
+  "clave": "2026-12-25|just-milk-yt",
+  "sale_utc": "2026-12-25T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella rolls into the corner shop for milk, and Tinta sets the carton on her head. Bread, sweets and then Tinta drop into the cart. On the way out the bell knocks the milk off.\n\nFor the friend who comes back with everything except the milk.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #GroceryShopping #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A corner shop with a glass counter. Cella, a grey tabby, rolls in standing in a shopping cart, with a list that says one word: milk. A black cat behind the counter offers a milk carton again and again and at last sets it on her head, while bread, mandarins and sweets fall into the cart, and then the shopkeeper too. On the way out the shop bell knocks the milk off her head and it stays behind on the floor. Cella cries. Words on screen: me going out for just milk, then: i forgot the milk.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "just-milk",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "grocery shopping",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "forgetful"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The forgotten milk rode round the shop on a cat's head",
+    "c": "Have you ever forgotten the one thing you came for?",
+    "rotulo": "The list said milk"
+  },
+  "comentario_fijado": "What was on your last shopping list?"
+}

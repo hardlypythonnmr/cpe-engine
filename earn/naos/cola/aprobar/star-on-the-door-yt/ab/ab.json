@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "star-on-the-door-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:36:11Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "A star on the door, left in secret",
+   "miniatura": "../portada.jpg",
+   "sha256": "c5d67537e4e4018cc80abc793ba10de18d3f4c61ea50295fc55c0c4d7f9e46d7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One cat empties the sky to put a star on every door",
+   "miniatura": "b.jpg",
+   "sha256": "ad5c895d6fb8b4447984a9ffaaef354e702fa71fb3af6b38d0c994fc3405af78",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/star-on-the-door.py@10.40s, no words",
+    "sha256_cuadro": "ad5c895d6fb8b4447984a9ffaaef354e702fa71fb3af6b38d0c994fc3405af78"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Whose little surprise do you still keep?",
+   "miniatura": "c.jpg",
+   "sha256": "c4245ec72763507fd943e245b8e60fb17a71352d29ee94f2856853ee44c2f0ee",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "This one is for you",
+   "fuente": {
+    "origen": "engine/films/star-on-the-door.py@3.10s, label only",
+    "sha256_cuadro": "c4245ec72763507fd943e245b8e60fb17a71352d29ee94f2856853ee44c2f0ee"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 29,
+  "b-c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6457618fa8e3ff3a"
+}

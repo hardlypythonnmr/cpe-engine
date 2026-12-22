@@ -1,0 +1,68 @@
+{
+  "slug": "first-line-out-yt",
+  "titulo": "Me deleting my first sentence",
+  "clave": "2026-12-24|first-line-out-yt",
+  "sale_utc": "2026-12-24T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella eats sorry, random, but off the page, word by word, until only dinner Friday? is left. Then she types the same words again.\n\nFor the friend whose texts always start with sorry, random, but.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SayingSorryTooMuch #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A typewriter on a desk in front of a forest window. Cella, a grey tabby, peeks over the sheet, where it says sorry, random, but. She frowns and eats the line off the page from the end, word by word, until the sheet only says dinner Friday? The last word, sorry, she sucks in like a noodle, looking at the camera. Then she types sorry, random, but again. Words on screen: me deleting my first sentence.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "first-line-out",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "saying sorry too much",
+    "funny cat animation",
+    "pixel art",
+    "texting",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat slurps the word sorry off the page like a noodle",
+    "c": "How many sorrys do you delete before sending?",
+    "rotulo": "Sorry, random, but"
+  },
+  "comentario_fijado": "What was the last text you rewrote three times?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "just-milk-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:35:18Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me going out for just milk",
+   "miniatura": "../portada.jpg",
+   "sha256": "a1061ff1b5b31640ad142078598c64927f6c98ca0013056a5643cfaafbfaa041"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The forgotten milk rode round the shop on a cat's head",
+   "miniatura": "b.jpg",
+   "sha256": "6f8cca90e9ac896d5c2d186c9f3627904c31cba75aa3a4195931388d8ea6b209",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/just-milk.py@6.00s, no words",
+    "sha256_cuadro": "6f8cca90e9ac896d5c2d186c9f3627904c31cba75aa3a4195931388d8ea6b209"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Have you ever forgotten the one thing you came for?",
+   "miniatura": "c.jpg",
+   "sha256": "090579eda86131f26e882e64c792b163d22a9542d583cc4d15d9622fed3ef90e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "The list said milk",
+   "fuente": {
+    "origen": "engine/films/just-milk.py@9.40s, label only",
+    "sha256_cuadro": "090579eda86131f26e882e64c792b163d22a9542d583cc4d15d9622fed3ef90e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 27,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "4a86e606c0148d50"
+}

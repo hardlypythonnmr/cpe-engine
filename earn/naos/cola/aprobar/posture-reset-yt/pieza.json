@@ -1,0 +1,68 @@
+{
+  "slug": "posture-reset-yt",
+  "titulo": "Me fixing my posture again",
+  "clave": "2026-12-24|posture-reset-yt",
+  "sale_utc": "2026-12-24T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella hangs over her office chair like a soft clock. One word, posture, sits her up straight for a moment. The second time, the whole office hears it, and they all sink back down together.\n\nFor the friend who sits up straight, then slowly melts.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Posture #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A dark office at night with one lamp on. Cella, a grey tabby, hangs over the office chair like a soft clock, legs down to the floor. A speech bubble says posture! and she sits up very straight and smiles at the camera, then slowly melts again until she is a puddle under the chair. The second posture! is heard by the whole office: cats pop up behind every desk, sitting tall, and then they all sink down together. Words on screen: me fixing my posture again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "posture-reset",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "posture",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "office"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "This cat melts off her office chair into a striped puddle",
+    "c": "How long does your good posture last?",
+    "rotulo": "Still sitting straight?"
+  },
+  "comentario_fijado": "Are you sitting up straight right now?"
+}

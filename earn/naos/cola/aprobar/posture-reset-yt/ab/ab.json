@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "posture-reset-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:35:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me fixing my posture again",
+   "miniatura": "../portada.jpg",
+   "sha256": "10c40a7252f539b3d45ec5b19604750da3f69f42a642e6daf08a3e461bc9cfe5"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "This cat melts off her office chair into a striped puddle",
+   "miniatura": "b.jpg",
+   "sha256": "dadcae2336436c5d2676ecc4242e0ff7965636c20c0c926ea51af04c8fb66c4f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/posture-reset.py@5.40s, no words",
+    "sha256_cuadro": "dadcae2336436c5d2676ecc4242e0ff7965636c20c0c926ea51af04c8fb66c4f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How long does your good posture last?",
+   "miniatura": "c.jpg",
+   "sha256": "b27c5d7cf27f2a59b26ad879563c40fc183490668ebcf9239073ba1828836a20",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Still sitting straight?",
+   "fuente": {
+    "origen": "engine/films/posture-reset.py@3.00s, label only",
+    "sha256_cuadro": "b27c5d7cf27f2a59b26ad879563c40fc183490668ebcf9239073ba1828836a20"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 30,
+  "b-c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a110cce1f25b69b6"
+}
