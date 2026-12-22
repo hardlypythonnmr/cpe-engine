@@ -1,0 +1,61 @@
+{
+  "slug": "cushion-for-the-hard-chair-px",
+  "titulo": "A cushion for the hard chair",
+  "clave": "2027-01-22|cushion-for-the-hard-chair-px",
+  "sale_utc": "2027-01-22T12:35:00Z",
+  "caption": "A cushion for the hard chair\n\nThe chair is stone and Brisa will sit in it for the whole evening, so Cella kneads it until it gives. A cushion takes ten seconds to set out. But then she would not have a soft pavilion.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "An old stone pool in a garden. Brisa, a Siamese cat, sits very upright in a hard stone chair, and Cella, a grey tabby, taps it with her paw. She gets in and kneads the stone until it goes soft like dough. Brisa jumps back in, sinks down and says: ah. so soft. Cella cannot stop kneading: the pavilion bows, the walls sag, and the whole garden wobbles in time with her paws until she lies down and the paving becomes her bed. Words on screen: me making the chair kinder. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "cushion-for-the-hard-chair",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "cushion-for-the-hard-chair",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ponerle un cojin a la silla dura antes de que se siente la visita",
+  "blanco": "Cella y quien deja a la visita en la silla mas dura de la casa",
+  "destinatario": "puts a cushion on the hard chair before the guest sits",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

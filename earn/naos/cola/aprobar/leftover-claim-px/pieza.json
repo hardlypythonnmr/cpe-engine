@@ -1,0 +1,57 @@
+{
+  "slug": "leftover-claim-px",
+  "titulo": "Claiming the leftovers, no sorry",
+  "clave": "2026-12-26|leftover-claim-px",
+  "sale_utc": "2026-12-26T18:35:00Z",
+  "caption": "Claiming the leftovers, no sorry\n\nClaiming the leftovers.\n\nIt was a very big fish. It fits if you sit on the lid.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A museum at night, with the skeleton of a whale hanging from the roof. Cella, a grey tabby, looks at it with a small open lunch box beside her. She pulls three times and the whole skeleton slides down, bone after bone, into the box. She jumps on the skull until it fits, sits on the lid and says: mine. Then the night guard, a black and white cat, comes with his own plate, and gets a bone. The words on screen: claiming the leftovers. For whoever's having their own plate.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "leftover-claim",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "leftover-claim",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tema": "reclamar lo propio sin disculpa (las sobras)",
+  "destinatario": "whoever is having their own plate on Thursday",
+  "cara": "A",
+  "tipo": "CM"
+}

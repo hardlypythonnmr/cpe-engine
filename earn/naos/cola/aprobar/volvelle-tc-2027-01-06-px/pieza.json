@@ -1,0 +1,54 @@
+{
+  "slug": "volvelle-tc-2027-01-06-px",
+  "titulo": "Tomorrow the dial turns to Thu 7 Jan: Christmas for several Orthodox churches and the first new",
+  "clave": "2027-01-06|volvelle-tc-2027-01-06-px",
+  "sale_utc": "2027-01-06T17:00:00Z",
+  "caption": "Tomorrow the dial turns to Thu 7 Jan: Christmas for several Orthodox churches and the first new moon of 2027. Answer in the Story today.\n\nMore from NAOS: link in bio.",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Night on a roof terrace. The Moon is a big ball in a brass stand with a hoop of dates round it. Cella, a grey tabby cat, walks on top of it, the hoop turns from 6 to 7 and the last thin light goes out. In the dark ball two large amber eyes open, then two ears and a tail: the new moon is a giant black cat. Cella jumps, stays very still, and they blink at each other slowly. It purrs so hard that she shakes.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "volvelle",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "volvelle-tc-2027-01-06",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-tc-2027-01-06",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.21 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; Night air, ring clicks and notes made in code; one meow: fam-trill (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}

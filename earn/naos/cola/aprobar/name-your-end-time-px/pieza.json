@@ -1,0 +1,61 @@
+{
+  "slug": "name-your-end-time-px",
+  "titulo": "Naming ten as the end time",
+  "clave": "2027-01-21|name-your-end-time-px",
+  "sale_utc": "2027-01-21T21:35:00Z",
+  "caption": "Naming ten as the end time\n\nCella's end time has a name tag and a leash. At ten it rang and took her home.\n\nSaying when you will leave takes one sentence, and the host stops guessing how long the evening is.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A garden dinner under a lantern. Nona, a calico cat, can hardly keep her eyes open and says: stay as long as you like! Beside a pile of plates Cella, a grey tabby, keeps an alarm clock that behaves like a dog, with a leash and a winding key for a tail. She hangs a name tag on it, 10:00, and says: I'll head out at ten. Nona beams and says: perfect. thank you! At ten the clock rings and drags Cella home across a courtyard with lanterns; she stays a loaf the whole way, a bun on her head, and falls asleep. The words read: me, naming my end time. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "name-your-end-time",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "name-your-end-time",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "decirle al anfitrion a que hora uno piensa irse",
+  "blanco": "Cella y quien deja al anfitrion sin saber cuanto va a durar la visita",
+  "destinatario": "tells the host when they plan to leave",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

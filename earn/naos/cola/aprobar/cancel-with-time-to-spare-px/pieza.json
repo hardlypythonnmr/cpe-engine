@@ -1,0 +1,61 @@
+{
+  "slug": "cancel-with-time-to-spare-px",
+  "titulo": "Canceling Tuesday for a Saturday plan",
+  "clave": "2027-01-21|cancel-with-time-to-spare-px",
+  "sale_utc": "2027-01-21T23:05:00Z",
+  "caption": "Canceling Tuesday for a Saturday plan\n\nAn hour before, Cella landed on the dinner like a stone. On Tuesday she came by parachute and gave Frac his Saturday back.\n\nA cancellation with days to spare lets the other person use the time, and it lands softer than the same news an hour out.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A terrace at sunset, with a calendar that says Sat. Cella, a grey tabby loafing in mid air, drops on Frac's set table like a stone and says from the wreck: can't do Saturday. The film runs back to Tuesday. Now she floats down under a striped parachute with the Sat page in her paws and lands so softly that the candle does not flicker. Frac, a black and white cat, takes the page and says: thanks for telling me! The parachute settles over him and he dances underneath, two ears and four white socks. The words read: me canceling an hour before. Then: told them days ahead. they were glad. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "cancel-with-time-to-spare",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "cancel-with-time-to-spare",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "cancelar un plan con tiempo en vez de a ultima hora",
+  "blanco": "Cella y quien cancela cuando ya es tarde",
+  "destinatario": "cancels with time to spare",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

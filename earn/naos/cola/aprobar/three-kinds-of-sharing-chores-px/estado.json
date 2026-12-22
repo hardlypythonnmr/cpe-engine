@@ -1,9 +1,9 @@
 {
  "slug": "three-kinds-of-sharing-chores-px",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-12-27T19:20:00Z",
+ "sale_utc": "2027-01-21T20:05:00Z",
  "datos_utc": "",
  "hash_contenido": "2eda02211dda0baa903e0bd2d4d388474671289ecadf1323133a4d7f7ca85c5b",
  "hashes": {
@@ -17,15 +17,22 @@
  "sin_cifras": true,
  "datos_max_h": 12.0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-22T16:07:28Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "2eda02211dda0baa903e0bd2d4d388474671289ecadf1323133a4d7f7ca85c5b",
+  "retirado": false
+ },
  "aprobacion": "mesa",
  "aprobado_evento_utc": "2026-12-22T13:13:00Z",
  "mesa": {
   "decision": "aprobar",
   "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
   "decidido_utc": "2026-12-22T13:13:00Z",
-  "version": 1,
+  "version": 2,
   "hash_contenido": "2eda02211dda0baa903e0bd2d4d388474671289ecadf1323133a4d7f7ca85c5b",
   "leyenda": "aprobado por N en la mesa, 2026-12-22T13:13:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
-  "registrado_utc": "2026-12-22T14:30:37Z"
+  "registrado_utc": "2026-12-22T16:07:29Z"
  }
 }

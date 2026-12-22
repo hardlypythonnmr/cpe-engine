@@ -1,0 +1,54 @@
+{
+  "slug": "volvelle-tc-2027-01-16-px",
+  "titulo": "Saturday 16 Jan on the dial",
+  "clave": "2027-01-16|volvelle-tc-2027-01-16-px",
+  "sale_utc": "2027-01-16T16:20:00Z",
+  "caption": "Saturday 16 Jan on the dial. Answer in the Story today.\n\nMore from NAOS: link in bio.",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Night over an Andean town. The gibbous Moon is a ball in a brass stand with a hoop of dates round it that clicks to 16. Cella, a grey tabby cat, sits on top. A cream cat peeks out behind the Moon and ducks when she turns. Then an orange one. Then four at once, all ears and eyes. She looks behind the Moon, finds nobody and shrugs, and they all jump out: five cats round one Moon.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "volvelle",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "volvelle-tc-2027-01-16",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-tc-2027-01-16",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.2 LUFS, true peak -1.8 dBFS; Night air, ring clicks and notes made in code; one meow: fam-question (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "volvelle-tc-2027-01-14-px",
+  "titulo": "Thursday 14 Jan on the dial",
+  "clave": "2027-01-14|volvelle-tc-2027-01-14-px",
+  "sale_utc": "2027-01-14T16:20:00Z",
+  "caption": "Thursday 14 Jan on the dial. Answer in the Story today.\n\nMore from NAOS: link in bio.",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Dusk on a roof terrace. The Moon, not quite half lit, is a ball in a brass stand with a hoop of dates round it that clicks to 14. Cella, a grey tabby cat, walks on top, looks down and dives head first behind the round date glass. The glass fills with one huge green eye. It looks left, it looks right toward the 15, and small kites drift across it. She climbs back up, pleased, and waits, her tail swaying.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "volvelle",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "volvelle-tc-2027-01-14",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-tc-2027-01-14",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; Night air, ring clicks and notes made in code; one meow: fam-question (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "the-table-fills-up-px",
+  "titulo": "The table fills up",
+  "clave": "2026-12-31|the-table-fills-up-px",
+  "sale_utc": "2026-12-31T21:35:00Z",
+  "caption": "The table fills up\n\nThe table got longer with every guest, so Cella had to say thanks a little louder.\n\nSend it to whoever sits you down at their table.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A table with a white cloth in a street full of lanterns. Cella, a grey tabby, sits across from us. With every guest the table gets longer, and she slides further and further away, until ten cats sit along it and she is tiny at the far end. She taps a glass, nobody hears it, so she says thanks so loud that a wave runs down the table and blows out the candles. A red heart lands on our plate. The words on screen: if you're seeing this, say thanks out loud to someone at your table.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "the-table-fills-up",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "the-table-fills-up",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "14.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "destinatario": "quien te sienta a su mesa este jueves"
+}

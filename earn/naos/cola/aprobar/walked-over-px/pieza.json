@@ -1,0 +1,61 @@
+{
+  "slug": "walked-over-px",
+  "titulo": "A long message to the next desk, then a walk",
+  "clave": "2027-01-22|walked-over-px",
+  "sale_utc": "2027-01-22T14:05:00Z",
+  "caption": "A long message to the next desk, then a walk\n\nCella's message went down the castle road and once round the world, and came back to her own desk. The next desk was three steps away.\n\nA question that takes a paragraph to type often takes one sentence to ask in person.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A classroom with two desks side by side. Cella, a grey tabby, types on a typewriter; the paper runs out of the room, down the snowy road of a castle with a tiny cat sliding on it, and once round the world, where the two desks stand next to each other at the North Pole. It comes back in through the other side, to her own desk. She looks at it, looks at the desk beside her, walks three steps on the message and asks. Tinta, a black cat, says: oh, easy. Then the message is pulled back in, with little Arepa on it, who starts to type. The words read: me typing a long message to the next desk. Then: walked over. answered right there.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "walked-over",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "walked-over",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntar en persona (cruzar la sala en vez de escribir)",
+  "blanco": "Cella y quien le escribe a quien tiene al lado",
+  "destinatario": "walks over instead of typing",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

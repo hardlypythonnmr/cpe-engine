@@ -1,0 +1,53 @@
+{
+  "slug": "no-hands-for-two-px",
+  "titulo": "Kitchen's ours.",
+  "clave": "2027-01-21|no-hands-for-two-px",
+  "sale_utc": "2027-01-21T17:05:00Z",
+  "caption": "Kitchen's ours.\n\nNo hands. Things come to me.\n\nOne nod for the tangerine, one for Bruno, one for the oven. For whoever shares your kitchen.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A bakery at night, with snow outside. Cella, a grey tabby, sits on the baker's table like a loaf, all paws tucked in. She looks at a tangerine and nods, and it rolls to her by itself, with three sesame rings behind it. It opens in two in front of her nose. She nods again and her big friend Bruno slides in along the table and gets one half. Then the whole brick oven slides over to warm them, and at last the picture itself comes closer to her. The words on screen: No hands. Things come to me. I saved you half. Kitchen's ours.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "no-hands-for-two",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "no-hands-for-two",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

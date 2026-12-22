@@ -1,9 +1,9 @@
 {
  "slug": "dtt-the-charger-for-the-next-one-px",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-12-26T15:00:00Z",
+ "sale_utc": "2027-01-08T16:20:00Z",
  "datos_utc": "",
  "hash_contenido": "5ba17d2e1f3685b40d863b4dc55c248080c13bfa2613073a629810883b4e79d3",
  "hashes": {
@@ -17,15 +17,22 @@
  "sin_cifras": true,
  "datos_max_h": 12.0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-22T16:05:58Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "5ba17d2e1f3685b40d863b4dc55c248080c13bfa2613073a629810883b4e79d3",
+  "retirado": false
+ },
  "aprobacion": "mesa",
  "aprobado_evento_utc": "2026-12-22T13:13:00Z",
  "mesa": {
   "decision": "aprobar",
   "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
   "decidido_utc": "2026-12-22T13:13:00Z",
-  "version": 1,
+  "version": 2,
   "hash_contenido": "5ba17d2e1f3685b40d863b4dc55c248080c13bfa2613073a629810883b4e79d3",
   "leyenda": "aprobado por N en la mesa, 2026-12-22T13:13:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
-  "registrado_utc": "2026-12-22T14:13:01Z"
+  "registrado_utc": "2026-12-22T16:05:58Z"
  }
 }

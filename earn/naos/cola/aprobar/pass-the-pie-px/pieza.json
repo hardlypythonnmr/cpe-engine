@@ -1,0 +1,53 @@
+{
+  "slug": "pass-the-pie-px",
+  "titulo": "Pass the pie (Thanksgiving)",
+  "clave": "2026-12-25|pass-the-pie-px",
+  "sale_utc": "2026-12-25T17:05:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A stone pool in the daytime. A wooden chair is drowning in it. Cella, a grey tabby, sits on a stone post inside a red and white ring like a lifeguard, jumps in and swims back with the chair on her head. She pumps the water out of it until it stands up. Then she throws the ring to a slice of pie that is sinking. A friend, an orange cat, sits on the wet chair and eats the slice, and behind them a small table with a candle goes under. The words on screen: if someone sent you this, save them a seat, and a slice.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "humanity",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "pass-the-pie",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "pass-the-pie",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "7.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "destinatario": "quien te sienta a su mesa este jueves"
+}

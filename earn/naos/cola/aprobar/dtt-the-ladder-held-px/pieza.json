@@ -1,0 +1,61 @@
+{
+  "slug": "dtt-the-ladder-held-px",
+  "titulo": "Hold the ladder while they change the bulb",
+  "clave": "2026-12-31|dtt-the-ladder-held-px",
+  "sale_utc": "2026-12-31T15:00:00Z",
+  "caption": "Hold the ladder while they change the bulb\n\nThe bulb is out. Mango climbs up and holds it, and Cella holds the ladder the whole time. She also turns it.\n\nFor whoever holds the ladder.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #dothething #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a city roof in the dark hangs the sun, and it is an enormous light bulb that is out. Mango, an orange cat, stands on a ladder with both arms round it and eyes closed, and Cella, a grey tabby, holds the ladder below. Then she walks round and round with it, faster and faster, turning ladder, Mango and bulb, until it clicks on and it is day. The sun goes up on its cable, Mango whirls away, still turning, and Cella leaves with the ladder balanced on the tip of her tail. Words on screen: 1 ladder, held the whole time. For whoever holds the ladder. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "dtt-the-ladder-held",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "dtt-the-ladder-held",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "sostener la escalera mientras otra persona cambia el foco",
+  "blanco": "Cella (y quien sostiene la escalera)",
+  "destinatario": "whoever holds the ladder",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Do the thing (mudo)"
+}

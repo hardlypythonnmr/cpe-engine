@@ -1,0 +1,61 @@
+{
+  "slug": "wipe-your-own-spill-px",
+  "titulo": "Wiping up her own spill",
+  "clave": "2027-01-22|wipe-your-own-spill-px",
+  "sale_utc": "2027-01-22T21:35:00Z",
+  "caption": "Wiping up her own spill\n\nCella spills something, and Frac is up before the mug stops rolling. She wipes the whole bay herself. Wiping your own spill takes ten seconds, a bay takes a little longer, and Frac gets to stay in his seat.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A bay full of glowing blue water at night, and a mug lying on its side in a canoe: Cella, a grey tabby, has spilled all that light. Frac, a black and white cat, offers to wipe it up, and she does it herself, with a cloth in her mouth, until the bay is dark. She wrings the cloth out over the mug, they both drink, and her stripes and his shirt front light up. Then her paw finds the mug again. Words on screen: me, wiping up my own spill. Leave it, I'll get it. No, I've got it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "wipe-your-own-spill",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "wipe-your-own-spill",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "limpiar uno mismo lo que se derramo en la mesa del anfitrion",
+  "blanco": "Cella y quien deja que el anfitrion limpie lo que derramo",
+  "destinatario": "wipes up their own spill at a friend's table",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}
