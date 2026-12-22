@@ -1,0 +1,53 @@
+{
+  "slug": "volvelle-t-2026-12-24-a-px",
+  "titulo": "Today on the Dial, 2026-12-24",
+  "clave": "2026-12-24|volvelle-t-2026-12-24-a-px",
+  "sale_utc": "2026-12-24T13:30:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Night on a roof terrace above a town. Cella, a grey tabby cat, walks inside a big brass calendar ring with the Moon in its middle. The number in the lens goes from 16 to 24, and with each night one more home in the town lights its windows and a small music note rises. She sits down at 24 and looks out.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "volvelle",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "volvelle-t-2026-12-24-a",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-t-2026-12-24-a",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-s07-2026-12-25-ig-px",
+  "titulo": "108 bells, soba and a first shrine visit: Japan turns the year",
+  "clave": "2026-12-25|almanac-s07-2026-12-25-ig-px",
+  "sale_utc": "2026-12-25T23:00:00Z",
+  "caption": "108 bells, soba and a first shrine visit: Japan turns the year\n\nThursday 31 December is Ōmisoka in Japan: shrines purify the year, families eat long soba noodles, and at midnight temple bells ring 108 times. From Friday to Sunday comes Hatsumōde, when millions make their first shrine visit of the year. Friday 1 January is a holiday in Colombia, and at midnight here, fireworks. Then our reading of Western astrology for the week of 28 December to 3 January, sun or rising: the Sun in Capricorn, the earth signs, and a line for Capricorn.\n\nSources: Wikipedia, \"Ōmisoka\" (https://en.wikipedia.org/wiki/%C5%8Cmisoka) and \"Hatsumōde\" (https://en.wikipedia.org/wiki/Hatsum%C5%8Dde); timeanddate.com, Colombia holidays.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#omisoka #hatsumode #newyear #capricorn #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art film of Cella, a grey tabby cat, in the last days of the year. She paws the pages off a calendar, 28 to 31, over a city with fireworks. Then Japan: she sits before a red shrine gate in the snow, puts her nose too close to a bowl of long soba noodles, and counts the strikes of a green temple bell at midnight until she loses count at 43 and starts again at one. A gate at dawn and a lantern path in snow stand for Hatsumōde, the first shrine visit. In Colombia she dozes in a street of painted balconies on New Year's Day; at midnight fireworks open over the valley, she jumps, runs, and watches from under the bed. Our reading of Western astrology follows: the Sun in Capricorn over a sea cliff, a plan for a mountain with a fish on top, stairs taken one at a time, the earth signs, an open door, and a card with one word: nap. It ends on a rooftop with the Moon: Every week of 2027, Follow NAOS.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "almanac",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "almanac-s07-2026-12-25-ig",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-s07-2026-12-25-ig",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "57.88 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.4 LUFS, true peak -1.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}

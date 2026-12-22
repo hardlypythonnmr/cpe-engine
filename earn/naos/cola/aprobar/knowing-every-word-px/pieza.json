@@ -1,0 +1,60 @@
+{
+  "slug": "knowing-every-word-px",
+  "titulo": "Me knowing every word of the song",
+  "clave": "2027-01-04|knowing-every-word-px",
+  "sale_utc": "2027-01-04T18:35:00Z",
+  "caption": "Me knowing every word of the song\n\nMe knowing every word of the song.\n\nLyrics stick better when you sing them than when you read them. The second verse still needs practice.\n\nSend it to the friend who sings the chorus and hums the rest.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A theatre with red curtains. Cella, a grey tabby, sings la la la, oh oh oh, yeah yeah into a microphone in the spotlight; Arepa, a small cream kitten, copies every move, and three cats in the front row sway. The words change from me knowing every word to the second verse: mm mm mm. Cella's eyes go wide, then she hums, looks straight at us and slowly pushes the microphone off the stage.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "knowing-every-word",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "knowing-every-word",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "música (saberse la canción hasta la segunda estrofa)",
+  "blanco": "Cella (y quien se sabe el coro y tararea el resto)",
+  "destinatario": "the friend who sings the chorus and hums the rest",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}
