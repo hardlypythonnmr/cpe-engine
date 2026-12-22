@@ -9,7 +9,7 @@
 # Brake: set modo.txt to apagado. Sensitive comments are not answered. Crisis and legal ones open an issue with the post link for N;
 # the ones only the care net catches (possible minor, distress, grief, illness, hate) are noted in the private repository or nowhere.
 # Private notes: secrets SARA_NOTAS_REPO (owner/name of a PRIVATE repository) and SARA_NOTAS_TOKEN (issues read and write there).
-# With both set, every note goes there; if it cannot be used, nothing is sent.
+# With both set, every note goes there; if it cannot be used, only the crisis help line goes out, and one public issue says so.
 # This repo is public: the log shows counts only, never what anyone wrote or their name, and nothing about what was flagged.
 name: cella
 

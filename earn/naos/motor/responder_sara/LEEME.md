@@ -27,7 +27,8 @@ This section wins over anything older below (categories, fallbacks, Close Friend
    - In this repository add the secrets **`SARA_NOTAS_REPO`** (`owner/name`) and **`SARA_NOTAS_TOKEN`** (that token). Set both or
      neither. Cella uses the same two.
    - With them, every note and block code goes there. If it cannot be used (one secret missing, token expired, repository not
-     private, a failed read or write), **nothing is sent** and the run turns red. Renew the token before it expires.
+     private, a failed read or write), **nothing is sent** and the run turns red. Cella is the one exception: her crisis help
+     line still goes out, and one public issue says the private notes are failing. Renew the token before it expires.
 3. The mode files and the valve (`PUBLICAR_SARA=on`), as below. `modo.txt` turns on every channel whose own mode file says
    `enviar`: comments, Instagram messages, Facebook comments, Messenger, likes and photos.
 

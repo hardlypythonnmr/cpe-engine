@@ -249,6 +249,21 @@ def avisar(gh, que, marca, urgente, fecha, enlace="", extra=""):
         return False
 
 
+def aviso_sin_notas(gh):
+    """The one public issue for a run where the private repository failed and a help line went out. It says nothing about whose."""
+    try:
+        C.asegurar_etiquetas(gh, C.ETIQUETAS_CRISIS)
+    except Exception:  # noqa: BLE001  (a missing label must not stop the issue)
+        pass
+    try:
+        gh.pedir("POST", f"/repos/{gh.repo}/issues", {
+            "title": "URGENT · Cella: private notes failing, a crisis reply was sent",
+            "body": f"@{APROBADOR} The private notes are failing and a crisis reply was sent. Check Cella's latest comments.",
+            "labels": list(C.ETIQUETAS_CRISIS), "assignees": [APROBADOR]})
+    except Exception:  # noqa: BLE001  (without its message: it could quote anything)
+        print("::error::cella: no se pudo abrir el aviso público; mira los últimos comentarios de Cella")
+
+
 # ---------- comentarios ----------
 
 def leer(api, plataformas):
@@ -315,8 +330,10 @@ def pies_de_post(api):
         return {}
 
 
-def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",), dormir=time.sleep, rnd=None, notas=None):
-    """Devuelve {"cuentas", "errores", "fatal", "borradores"}. Solo en `enviar` escribe algo (respuestas, issues, libro)."""
+def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",), dormir=time.sleep, rnd=None, notas=None,
+                      solo_ayuda=False, ayudas=None):
+    """Devuelve {"cuentas", "errores", "fatal", "borradores"}. Solo en `enviar` escribe algo (respuestas, issues, libro).
+    `solo_ayuda`: sale la línea de ayuda y nada más. `ayudas`: lista donde queda anotada cada línea de ayuda que salió."""
     rnd, ahora = rnd or random.Random(), C.ahora()
     ctl, cfg = reglas["control_respuesta"], reglas["cella"]
     n = collections.Counter()
@@ -336,11 +353,6 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
         C.sincronizar(e, None)
         gh_sirve = False
         res["errores"].append("issues: no se pudieron leer; en esta ronda no se abre ninguno")
-    if notas is not None:   # the private repository: its notes are not written twice either
-        try:
-            C.sincronizar(e, notas, exigir_issues=True)
-        except SystemExit:
-            raise NP.NotasError(NP.FALLA) from None
     n["sospechosos"] = sum(c.get("categoria") == "sospechoso" for c in todos.values())
 
     def publicar(c, texto, aprobo, libro=None):
@@ -418,32 +430,30 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
             C.anotar_ronda(secrets.token_hex(8), listadas=listadas, respondidas=n["publicadas"], silenciadas=n["silencios"],
                            sospechosas=n["sospechosos"])
 
-    # 1. crisis: el texto fijo que N aprobó (sin topes: es la línea de ayuda)
-    # 2. a una persona: crisis y lo que escala. No se repite: la marca queda en el issue (abierto o cerrado)
-    # Con repositorio privado las notas van antes: si no se pueden escribir, no sale nada.
+    # 1. crisis: el texto fijo que N aprobó (sin topes: es la línea de ayuda). Va primero: ninguna nota la demora ni la frena
     textos, aprobo_fijo, defecto = C.respuesta_fija(reglas)
     texto_fijo_mal = C.revisar_texto_fijo(textos)
     if texto_fijo_mal:
         res["errores"].append("el texto fijo de crisis no pasa la revisión")
-    def crisis():
-        for c in todos.values():
-            if not c["propio"] and c.get("tipo") == "fijo" and c["estado"] == "clasificado" and not ya_contestado(todos, c):
-                n["crisis"] += 1
-                if not texto_fijo_mal:
-                    publicar(c, textos[C.detectar_idioma(c["texto"], defecto)], aprobo_fijo)
+    for c in todos.values():
+        if not c["propio"] and c.get("tipo") == "fijo" and c["estado"] == "clasificado" and not ya_contestado(todos, c):
+            n["crisis"] += 1
+            if not texto_fijo_mal and publicar(c, textos[C.detectar_idioma(c["texto"], defecto)], aprobo_fijo) and ayudas is not None:
+                ayudas.append(c["clave"])
+    if solo_ayuda:   # the private repository cannot be used: nothing else leaves
+        return res
 
-    def a_una_persona():
-        sensibles = [c for c in todos.values() if not c["propio"] and c.get("tipo") in ("fijo", "escalar") and not c.get("issue")
-                     and not (c["tipo"] == "escalar" and ya_contestado(todos, c))]
-        for c in sorted(sensibles, key=lambda c: not c.get("urgente")):
-            n["a_persona"] += 1
-            extra = "Cella posted the approved help text under it." if c.get("contestado_ahora") else ""
-            if notas is not None and c["tipo"] == "fijo" and enviar and not texto_fijo_mal and not ya_contestado(todos, c):
-                extra = "Cella posts the approved help text under it."
-            abrir(c, bool(c.get("urgente")), extra)
-
-    for paso in (a_una_persona, crisis) if notas is not None else (crisis, a_una_persona):
-        paso()
+    # 2. a una persona: crisis y lo que escala. No se repite: la marca queda en el issue (abierto o cerrado)
+    if notas is not None:   # the private repository: its notes are not written twice either
+        try:
+            C.sincronizar(e, notas, exigir_issues=True)
+        except SystemExit:
+            raise NP.NotasError(NP.FALLA) from None
+    sensibles = [c for c in todos.values() if not c["propio"] and c.get("tipo") in ("fijo", "escalar") and not c.get("issue")
+                 and not (c["tipo"] == "escalar" and ya_contestado(todos, c))]
+    for c in sorted(sensibles, key=lambda c: not c.get("urgente")):
+        n["a_persona"] += 1
+        abrir(c, bool(c.get("urgente")), "Cella posted the approved help text under it." if c.get("contestado_ahora") else "")
 
     cuidados = red(todos.values()) if banco and escribir is None else set()
 
@@ -595,7 +605,7 @@ def leer_libro_dm():
         return []
 
 
-def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas=None):
+def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas=None, solo_ayuda=False, ayudas=None):
     """Contesta solo cuando la persona escribió de último, hace entre 5 minutos y 24 horas (la ventana de Meta), con texto, y
     nadie de la casa escribió en ese hilo en 24 h. La primera respuesta de un hilo dice que es una IA."""
     rnd, ahora = rnd or random.Random(), C.ahora()
@@ -646,6 +656,7 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
             return
         anotar(h, "respondido")
         n["publicadas"] += 1
+        return True
 
     def abrir(h, urgente, fecha, cuidado=False):
         destino = notas if notas is not None else None if cuidado else gh
@@ -665,7 +676,7 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
         n["issues"] += ok
         return ok
 
-    elegidas = []
+    elegidas, avisos = [], []   # avisos: notes for N, written once every help line is out
     for conv in [c for c in convs if reciente(c.get("updated_time"), ahora)][:20]:
         try:
             msgs = [api.mensaje(m["id"]) for m in api.mensajes(conv["id"])[:8]]
@@ -693,13 +704,15 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
         if r["tipo"] == "fijo":
             n["crisis"] += 1
             textos, _, defecto = C.respuesta_fija(reglas)
-            abrir(h, True, fecha)
-            if not C.revisar_texto_fijo(textos):
-                mandar(de["id"], textos[C.detectar_idioma(texto, defecto)], h)
+            if not C.revisar_texto_fijo(textos) and mandar(de["id"], textos[C.detectar_idioma(texto, defecto)], h) \
+                    and ayudas is not None:
+                ayudas.append(h)
+            avisos.append((h, True, fecha, False))
+        elif solo_ayuda:
+            continue
         elif r["tipo"] == "escalar":
             n["a_persona"] += 1
-            if abrir(h, r["urgente"], fecha):   # with private notes the public ledger says only "silencio"
-                anotar(h, "escalado" if notas is None else "silencio")
+            avisos.append((h, r["urgente"], fecha, True))
         elif r["tipo"] == "sospechoso" or r["accion"] == "ignorar":
             n["silencios"] += 1
             anotar(h, "silencio")
@@ -708,6 +721,12 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
             elegidas.append({"h": h, "destino": de["id"], "texto": texto, "categoria": r["categoria"], "primera": primera, "fecha": fecha,
                              "usuario": de.get("username", ""),
                              "antes": [m.get("message") or "" for m in msgs if not es_mio(m)]})
+
+    if solo_ayuda:
+        return res
+    for h, urgente, fecha, fila in avisos:
+        if abrir(h, urgente, fecha) and fila:   # with private notes the public ledger says only "silencio"
+            anotar(h, "escalado" if notas is None else "silencio")
 
     def red_dm(xs):
         """Lo de cualquier mensaje suyo en el hilo: algo sensible o dudoso y la conversación va a N, sin respuesta."""
@@ -823,28 +842,47 @@ def correr(a):
         escribir = lambda items, recientes, dm=False: E.escribir(items, recientes, reglas, dm=dm)  # noqa: E731
     elif banco is not None:
         print("sin escritora en esta ronda: contesta el banco de líneas, y calla lo delicado")
+    rotas = False
     try:
         par = NP.privado()
         notas = NP.Cliente(*par) if par else None
         if notas is not None:
-            C.marcas_de_issues(notas)   # it must answer before anything goes out
-        return rondas(gh, notas, escribir, modo, modo_dm, reglas, cerrada)
-    except NP.NotasError:
-        print(f"::error::cella: {NP.FALLA}; no sale nada")   # the same line for a failed read and a failed write
+            C.marcas_de_issues(notas)   # it must answer before anything but the help line goes out
+    except Exception:  # noqa: BLE001  (whatever the notes do, the help line goes out)
+        notas, rotas = None, True
+    try:
+        return rondas(gh, notas, escribir, modo, modo_dm, reglas, cerrada, rotas)
+    except NP.NotasError:   # the same line for a failed read and a failed write
+        print(f"::error::cella: {NP.FALLA}; no sale nada más que la línea de ayuda")
         return 1
 
 
-def rondas(gh, notas, escribir, modo, modo_dm, reglas, cerrada):
-    fatal, esperan = False, 0
-    if modo != "apagado":
-        plataformas = ["instagram"] + (["youtube"] if all(os.environ.get(k) for k in YT_LLAVES) else [])
-        res = ronda_comentarios(C.Real("naos"), gh, escribir, modo, reglas, plataformas, notas=notas)
-        mostrar(resumen("comentarios", modo, res))
-        fatal, esperan = res["fatal"], res["cuentas"]["sin_escritora"]
-    if modo_dm != "apagado":
-        res = ronda_dm(ApiDM(), gh, escribir, modo_dm, reglas, notas=notas)
-        mostrar(resumen("mensajes directos", modo_dm, res))
-        fatal, esperan = fatal or res["fatal"], esperan + res["cuentas"]["sin_escritora"]
+def rondas(gh, notas, escribir, modo, modo_dm, reglas, cerrada, rotas=False):
+    """`rotas`: the private repository failed the startup check. Then, and from the moment it fails later on, only the help line
+    goes out; if one did, a public issue says so. Raises NotasError in both cases."""
+    fatal, esperan, ayudas = False, 0, []
+    try:
+        if modo != "apagado":
+            plataformas = ["instagram"] + (["youtube"] if all(os.environ.get(k) for k in YT_LLAVES) else [])
+            try:
+                res = ronda_comentarios(C.Real("naos"), gh, escribir, modo, reglas, plataformas, notas=notas, solo_ayuda=rotas,
+                                        ayudas=ayudas)
+                mostrar(resumen("comentarios", modo, res))
+                fatal, esperan = res["fatal"], res["cuentas"]["sin_escritora"]
+            except NP.NotasError:
+                rotas = True   # the messages still get their help line
+        if modo_dm != "apagado":
+            try:
+                res = ronda_dm(ApiDM(), gh, escribir, modo_dm, reglas, notas=notas, solo_ayuda=rotas, ayudas=ayudas)
+                mostrar(resumen("mensajes directos", modo_dm, res))
+                fatal, esperan = fatal or res["fatal"], esperan + res["cuentas"]["sin_escritora"]
+            except NP.NotasError:
+                rotas = True
+    finally:
+        if rotas and ayudas:
+            aviso_sin_notas(gh)
+    if rotas:
+        raise NP.NotasError(NP.FALLA)
     if esperan and not cerrada:
         print(f"::warning::{esperan} esperan respuesta y no hay ni escritora ni banco de líneas: falta el secreto {E.CLAVE} o {E.TOKEN} "
               "(o el programa claude), y motor/lotes/cella/ no se pudo leer.")

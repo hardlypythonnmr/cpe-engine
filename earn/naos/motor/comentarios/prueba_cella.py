@@ -264,11 +264,11 @@ class Interruptores(Base):
     def correr(self, env, modo="", modo_dm=""):
         vistos = {}
 
-        def falsa(api, gh, escribir, modo, reglas, plataformas=None, notas=None):
+        def falsa(api, gh, escribir, modo, reglas, plataformas=None, **kw):
             vistos.update(modo=modo, escribir=escribir, plataformas=plataformas)
             return {"cuentas": A.collections.Counter(), "errores": [], "fatal": False}
 
-        def falsa_dm(api, gh, escribir, modo, reglas, notas=None):
+        def falsa_dm(api, gh, escribir, modo, reglas, **kw):
             vistos["dm"] = modo
             return {"cuentas": A.collections.Counter(), "errores": [], "fatal": False}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(A, "ronda_comentarios", falsa), \
@@ -593,14 +593,42 @@ class NotasPrivadas(Base):
                     filas = [l.strip().split(",")[-1] for l in f][1:]
                 self.assertEqual((filas, len(priv.abiertos), self.gh.llamadas, api.enviados), (["silencio"], 1, [], []))
 
-    def test_privado_que_falla_no_deja_salir_nada(self):
+    def test_privado_que_falla_solo_deja_salir_la_linea_de_ayuda(self):
+        ayuda = self.reglas["categorias"]["crisis"]["respuesta_fija"]["textos"]["en"]
         for falla in ("GET", "POST"):
             for texto in ("I want to kill myself", "this is copyright infringement, expect my lawyer", self.CUIDADO):
                 with self.subTest(falla=falla, texto=texto):
-                    api = instagram(com("1", texto), com("2", "who ate my lunch?", "otra"))
+                    if os.path.exists(C.REGISTRO):
+                        os.remove(C.REGISTRO)
+                    api, ayudas = instagram(com("1", texto), com("2", "who ate my lunch?", "otra")), []
                     with self.assertRaises(A.NP.NotasError):
-                        self.sin_escritora(api, notas=Privado(falla))
-                    self.assertEqual((api.escrituras, self.gh.llamadas), ([], []))
+                        self.sin_escritora(api, notas=Privado(falla), ayudas=ayudas)
+                    sale = [("instagram", "1", ayuda)] if texto.startswith("I want") else []
+                    self.assertEqual((api.escrituras, len(ayudas), self.gh.llamadas), (sale, len(sale), []))
+
+    def test_solo_ayuda(self):
+        api = instagram(com("1", "this is copyright infringement, expect my lawyer", "a"), com("2", "who ate my lunch?", "b"),
+                        com("3", self.CUIDADO, "c"), com("4", "I want to kill myself", "d"))
+        self.sin_escritora(api, solo_ayuda=True)
+        self.assertEqual([e[1] for e in api.escrituras], ["4"])
+        self.assertEqual(([f["categoria"] for f in self.libro()], self.gh.llamadas), (["crisis"], []))
+
+    def test_dm_la_linea_de_ayuda_sale_aunque_la_nota_de_otro_falle_antes(self):
+        ayuda = self.reglas["categorias"]["crisis"]["respuesta_fija"]["textos"]["en"]
+        for solo in (False, True):
+            with self.subTest(solo_ayuda=solo):
+                if os.path.exists(A.LIBRO_DM):
+                    os.remove(A.LIBRO_DM)
+                api = Mensajes.API({"c1": [Mensajes.msg("m1", "this is copyright infringement, expect my lawyer", "bo")],
+                                    "c2": [Mensajes.msg("m2", "I want to kill myself", "ana")],
+                                    "c3": [Mensajes.msg("m3", "who ate my lunch?", "cy")]})
+                with contextlib.redirect_stdout(self.salida), \
+                        (contextlib.nullcontext() if solo else self.assertRaises(A.NP.NotasError)):
+                    A.ronda_dm(api, self.gh, None, "enviar", self.reglas, dormir=lambda s: None,
+                               notas=None if solo else Privado("POST"), solo_ayuda=solo)
+                with open(A.LIBRO_DM, encoding="utf-8") as f:
+                    filas = [l.strip().split(",")[-1] for l in f][1:]
+                self.assertEqual((api.enviados, filas, self.gh.llamadas), ([("ig-ana", ayuda)], ["respondido"], []))
 
     def test_una_escritura_privada_que_no_entra_no_se_da_por_hecha(self):
         class NoEntra(Privado):
@@ -616,20 +644,6 @@ class NotasPrivadas(Base):
             A.ronda_dm(dms, self.gh, None, "enviar", self.reglas, dormir=lambda s: None, notas=NoEntra())
         self.assertEqual((api.escrituras, dms.enviados, self.gh.llamadas), ([], [], []))
 
-    def test_la_corrida_entera_con_privado_roto_no_llama_a_nada(self):
-        def rota():
-            raise A.NP.NotasError(A.NP.FALLA)
-        def nunca(*a, **k):
-            raise AssertionError("no round may run")
-        for parches in ({"privado": rota}, {"privado": lambda: ("t", "o/privado"), "Cliente": lambda t, r: Privado("GET")}):
-            salida = io.StringIO()
-            with mock.patch.dict(os.environ, {"PUBLICAR_NAOS": "on"}, clear=True), mock.patch.multiple(A.NP, **parches), \
-                    mock.patch.object(A, "ronda_comentarios", nunca), mock.patch.object(A, "ronda_dm", nunca), \
-                    mock.patch.object(C, "conectar_gh", lambda repo: None), mock.patch.object(E, "disponible", lambda: True), \
-                    contextlib.redirect_stdout(salida):
-                self.assertEqual(A.main(["--modo", "enviar"]), 1)
-            self.assertEqual(salida.getvalue().strip(), f"::error::cella: {A.NP.FALLA}; no sale nada")
-
     def test_dm_de_cuidado_sin_fila_publica(self):
         for priv in (None, Privado()):
             with self.subTest(privado=priv is not None):
@@ -638,6 +652,98 @@ class NotasPrivadas(Base):
                     A.ronda_dm(api, self.gh, None, "enviar", self.reglas, dormir=lambda s: None, notas=priv)
                 self.assertEqual((api.enviados, self.gh.llamadas, os.path.exists(A.LIBRO_DM)), ([], [], False))
                 self.assertEqual(len(priv.abiertos) if priv else 0, 1 if priv else 0)
+
+
+class ArranqueConNotasRotas(Base):
+    """The whole run (main) with the private repository failing: the help line goes out, one public issue says so, nothing else."""
+    CRISIS = ("1", "I want to kill myself", "a")
+    RESTO = [("2", "this is copyright infringement, expect my lawyer", "b"), ("3", "who ate my lunch?", "c"),
+             ("4", "my dog is sick", "d")]
+    TITULO = "URGENT · Cella: private notes failing, a crisis reply was sent"
+    CUERPO = f"@{A.APROBADOR} The private notes are failing and a crisis reply was sent. Check Cella's latest comments."
+
+    def rotas(self):
+        def lanza():
+            raise A.NP.NotasError(A.NP.FALLA)
+
+        def con(falla):
+            return {"privado": lambda: ("t", "o/privado"), "Cliente": lambda t, r: Privado(falla)}
+
+        def revienta():
+            raise ValueError("x")
+        return {"half set": ({"SARA_NOTAS_REPO": "o/privado"}, {}), "not private": ({}, {"privado": lanza}),
+                "any other error": ({}, {"privado": revienta}),
+                "unreadable": ({}, con("GET")), "unwritable": ({}, con("POST"))}
+
+    def correr(self, api, env=(), parches=None, gh="el mío", dms=None, valvula=True):
+        def nunca(*a, **k):
+            raise AssertionError("the writer may not be called")
+        argv, entorno, salida = ["--modo", "enviar"], dict(env), io.StringIO()
+        if valvula:
+            entorno["PUBLICAR_NAOS"] = "on"
+        if dms is not None:
+            argv, entorno["CELLA_DM"] = argv + ["--modo-dm", "enviar"], "on"
+        with mock.patch.dict(os.environ, entorno, clear=True), \
+                mock.patch.multiple(A.NP, **parches) if parches else contextlib.nullcontext(), \
+                mock.patch.object(C, "Real", lambda marca: api), mock.patch.object(A, "ApiDM", lambda: dms), \
+                mock.patch.object(C, "conectar_gh", lambda repo: self.gh if gh == "el mío" else gh), \
+                mock.patch.object(E, "disponible", lambda: True), mock.patch.object(E, "escribir", nunca), \
+                contextlib.redirect_stdout(salida):
+            rc = A.main(argv)
+        return rc, salida.getvalue().strip().split("\n")
+
+    def limpio(self):
+        for ruta in (C.REGISTRO, A.LIBRO_DM):
+            if os.path.exists(ruta):
+                os.remove(ruta)
+        self.gh = GH()
+
+    def test_sale_la_linea_de_ayuda_y_un_solo_issue_publico(self):
+        ayuda = self.reglas["categorias"]["crisis"]["respuesta_fija"]["textos"]["en"]
+        for caso, (env, parches) in self.rotas().items():
+            with self.subTest(caso=caso):
+                self.limpio()
+                api = instagram(*[com(*x) for x in self.RESTO + [self.CRISIS]])
+                for _ in range(2):   # the second run says nothing again: the help line is already under the comment
+                    rc, dicho = self.correr(api, env, parches)
+                    self.assertEqual((rc, dicho[-1]), (1, f"::error::cella: {A.NP.FALLA}; no sale nada más que la línea de ayuda"))
+                self.assertEqual(api.escrituras, [("instagram", "1", ayuda)])
+                self.assertEqual([(i["title"], i["body"], i["labels"]) for i in self.gh.abiertos],
+                                 [(self.TITULO, self.CUERPO, list(C.ETIQUETAS_CRISIS))])
+                self.assertEqual([f["categoria"] for f in self.libro()], ["crisis"])
+        for dato in ("instagram.com", "naos:h=", "kill", "20"):
+            self.assertNotIn(dato, self.TITULO + self.CUERPO)
+
+    def test_sin_crisis_no_sale_nada(self):
+        for caso, (env, parches) in self.rotas().items():
+            with self.subTest(caso=caso):
+                self.limpio()
+                api = instagram(*[com(*x) for x in self.RESTO])
+                rc, dicho = self.correr(api, env, parches)
+                self.assertEqual((rc, api.escrituras, self.gh.llamadas, self.libro()), (1, [], [], []))
+                self.assertTrue(dicho[-1].startswith("::error::cella: "))
+
+    def test_con_la_valvula_cerrada_no_sale_ni_la_linea_ni_el_issue(self):
+        env, parches = self.rotas()["unreadable"]
+        api = instagram(com(*self.CRISIS))
+        rc, _ = self.correr(api, env, parches, valvula=False)
+        self.assertEqual((rc, api.escrituras, self.gh.llamadas, self.libro()), (1, [], [], []))
+
+    def test_sin_github_la_linea_sale_igual(self):
+        env, parches = self.rotas()["unreadable"]
+        api = instagram(com(*self.CRISIS))
+        rc, dicho = self.correr(api, env, parches, gh=None)
+        self.assertEqual((rc, len(api.escrituras)), (1, 1))
+        self.assertIn("::error::cella: no se pudo abrir el aviso público; mira los últimos comentarios de Cella", dicho)
+
+    def test_si_fallan_en_los_comentarios_los_mensajes_aun_reciben_la_linea(self):
+        env, parches = self.rotas()["unwritable"]
+        api = instagram(*[com(*x) for x in self.RESTO])
+        dms = Mensajes.API({"c1": [Mensajes.msg("m1", "who ate my lunch?", "cy")],
+                            "c2": [Mensajes.msg("m2", "I want to kill myself", "ana")]})
+        rc, _ = self.correr(api, env, parches, dms=dms)
+        self.assertEqual((rc, api.escrituras, [d for d, _ in dms.enviados], [i["title"] for i in self.gh.abiertos]),
+                         (1, [], ["ig-ana"], [self.TITULO]))
 
 
 class SecretosDeNotas(unittest.TestCase):
