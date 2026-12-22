@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-not-knowing-px",
+  "titulo": "Three ways to say I don't know",
+  "clave": "2027-01-23|three-kinds-of-not-knowing-px",
+  "sale_utc": "2027-01-23T22:20:00Z",
+  "caption": "Three ways to say I don't know\n\nI used to answer every question with a confident guess. Then I started saying I don't know.\n\nA confident guess can send someone the wrong way, while an honest I don't know leaves room to find out together.\n\nFor whoever says I don't know out loud.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes in which a little cream cat asks: is it Tuesday? The bluff: in a classroom an orange cat says: definitely. and on the blackboard every day of the week suddenly reads TUE. The brush-off: in the desert at night a dark cat turns its back and says: ask someone else. Then even the Moon looks away and sinks behind the dunes. The plain one: on the top of a mountain the grey cat Cella says: I don't know. and the little one laughs and waits with her. The text says: three kinds of not knowing. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-not-knowing",
+    "film": "three-kinds-of-not-knowing",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-not-knowing",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "no saber",
+  "blanco": "Cella (y quien adivina con seguridad)",
+  "destinatario": "says I don't know out loud",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

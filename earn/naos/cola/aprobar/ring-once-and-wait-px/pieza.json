@@ -3,7 +3,7 @@
   "titulo": "Ring once and wait",
   "clave": "2027-01-13|ring-once-and-wait-px",
   "sale_utc": "2027-01-13T15:35:00Z",
-  "caption": "Ring once and wait\n\nCella rings once and sits down. Ringing again only makes the wait feel longer, and the door was already on its way. It just happens to live on a snail.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "caption": "Ring once and wait\n\nCella rings once and sits down. The door is already on its way. It just happens to live on a snail.\n\nRinging again only makes the wait feel longer.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
   "descripcion": "",
   "sintetico": true,
   "alt": "In a dark forest full of fireflies a doorbell stands on a wooden post, with no house anywhere. Cella, a grey tabby, rings it once and settles down like a loaf, while Mango, an orange cat, points and says: press it again. Then: ten whole seconds. Behind his back a tiny light grows into a giant snail with a front door, a window and a smoking chimney in its shell. Its eyes come up behind his head. Bruno opens the door, and they all ride off, Cella on the roof. Words on screen: me ringing once and waiting. Choose friction.",
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "ring-once-and-wait",
+    "film": "ring-once-and-wait",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {

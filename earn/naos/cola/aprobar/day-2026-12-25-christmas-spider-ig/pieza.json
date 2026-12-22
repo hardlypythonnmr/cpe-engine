@@ -1,0 +1,54 @@
+{
+  "slug": "day-2026-12-25-christmas-spider-ig",
+  "titulo": "Why Ukrainians hang spiders on the Christmas tree",
+  "clave": "2026-12-25|day-2026-12-25-christmas-spider-ig",
+  "sale_utc": "2026-12-25T16:20:00Z",
+  "caption": "Why Ukrainians hang spiders on the Christmas tree\n\nIn Ukraine a spider on the Christmas tree is good luck, and the big one of straw under the ceiling turns when you breathe on it. Legend says spiders once dressed a poor family's tree, and at sunrise the webs turned gold and silver. Cella only wanted to touch it for luck.\n\nSources: The Ukrainian Museum (in TODAY), Ukrainian National Women's League of America, Local History, Radio Svoboda.\n\nMore of this: link in bio.\n\n#naos #cella #ukrainianchristmas #christmasspider #pavuk",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat with green eyes, hangs in a dark green fir as a Christmas ornament, with a gold cap on her head and gold thread around her fur, and a small red wool spider stands on her nose. In a Ukrainian village room at night a large straw spider with five wool pompoms turns under the beam, and two other cats touch it with their ears while she keeps missing it. The pompoms wake up as spiders, dress the tree with webs and hang Cella from the beam. At sunrise everything shines gold and silver, and it is her that the others touch for luck.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-25-christmas-spider",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "32.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.7 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-25-christmas-spider/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

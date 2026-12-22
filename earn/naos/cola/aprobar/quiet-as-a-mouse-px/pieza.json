@@ -1,0 +1,61 @@
+{
+  "slug": "quiet-as-a-mouse-px",
+  "titulo": "Me sneaking to the kitchen without a sound",
+  "clave": "2027-01-14|quiet-as-a-mouse-px",
+  "sale_utc": "2027-01-14T23:05:00Z",
+  "caption": "Me sneaking to the kitchen without a sound\n\nCella puts on four socks and takes the wall, then the ceiling, so that nobody touches the floor. The floor says creak all by itself.\n\nWalk close to the wall, where the boards are nailed down tighter, and it creaks less.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A house at night, cut open like a doll's house. Cella, a grey tabby in four coloured socks, tiptoes past two sleeping friends to the fridge. Two knots in the floorboards are eyes, and they follow her. She does not trust the floor, so she walks up the wall and along the ceiling, and opens the fridge upside down. Nobody is touching the floor, and the floor opens its mouth and creaks. She falls down with the cheese, the light goes on, and the others are awake. The words on screen: me sneaking to the kitchen without a sound. The floor: creak.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "quiet-as-a-mouse",
+    "film": "quiet-as-a-mouse",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "quiet-as-a-mouse",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "noche (ir a la cocina sin hacer ruido)",
+  "blanco": "Cella (y quien camina de puntitas por su propia casa)",
+  "destinatario": "the friend who raids the kitchen at midnight",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}

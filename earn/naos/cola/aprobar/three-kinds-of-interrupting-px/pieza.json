@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-interrupting-px",
+  "titulo": "Three ways to cut in",
+  "clave": "2027-01-24|three-kinds-of-interrupting-px",
+  "sale_utc": "2027-01-24T16:20:00Z",
+  "caption": "Three ways to cut in\n\nI used to finish my friend's sentences for them. Then I started waiting for the end of the pause.\n\nA pause is often a person still thinking, and letting it run tends to bring out the part they were about to say.\n\nFor whoever waits out a pause before answering.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes with a brown cat that is trying to tell something. The cut-in: at dinner the brown cat says: so yesterday I... and a little cream cat shoots up out of the plate of fritters: oh, me too! One fritter lands on the head of the grey cat Cella. The finisher: on a stage the brown cat says: so then I was... and a black cat has the curtain dropped: late. I know. The roses are for the black cat. The pause: in a train the brown cat says: so yesterday I... and stops to think. Cella says nothing and waits while hills, snow, savanna, a castle and the Moon go by in the window, until it comes: found my keys. The text says: three kinds of interrupting. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-interrupting",
+    "film": "three-kinds-of-interrupting",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-interrupting",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "interrumpir",
+  "blanco": "Cella (y quien termina la frase del otro)",
+  "destinatario": "waits out a pause before answering",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

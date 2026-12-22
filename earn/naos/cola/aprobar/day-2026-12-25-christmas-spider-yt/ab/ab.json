@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2026-12-25-christmas-spider-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:19:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why Ukrainians hang spiders on the Christmas tree",
+   "miniatura": "../portada.jpg",
+   "sha256": "0f16e5f7f9764a48dfb63ede1a2436bc8165081929f891161be9bc33ba7d393b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Ukraine's Christmas spider is made of straw. Touch it for luck",
+   "miniatura": "b.jpg",
+   "sha256": "198c7984a5aa384abc474ee93b00b03cb6f00de69e8b3b222d6d3197e902cdba",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2026-12-25-christmas-spider.py@27.03s, no words",
+    "sha256_cuadro": "198c7984a5aa384abc474ee93b00b03cb6f00de69e8b3b222d6d3197e902cdba"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you leave a spider in your Christmas tree?",
+   "miniatura": "c.jpg",
+   "sha256": "88c492a03ce3094ef95dcddf33ee6dabc52394b02fe2f3656e7723f4036ff537",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Christmas spiders",
+   "fuente": {
+    "origen": "engine/films/day-2026-12-25-christmas-spider.py@19.90s, label only",
+    "sha256_cuadro": "88c492a03ce3094ef95dcddf33ee6dabc52394b02fe2f3656e7723f4036ff537"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 27,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dd561986ea5aa78b"
+}

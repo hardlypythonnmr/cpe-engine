@@ -1,0 +1,74 @@
+{
+  "slug": "day-2026-12-25-christmas-spider-yt",
+  "titulo": "Why Ukrainians hang spiders on the Christmas tree",
+  "clave": "2026-12-25|day-2026-12-25-christmas-spider-yt",
+  "sale_utc": "2026-12-25T15:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (day-2026-12-25-christmas-spider-ig).",
+  "descripcion": "In Ukraine a spider on the Christmas tree is good luck. Some families hang small spiders and webs among the ornaments, and some hang a bigger one of rye straw from the ceiling: a pavuk, which turns when somebody walks past or breathes on it. People used to touch it with the head, for luck.\n\nThe legend says that spiders dressed the tree of a family too poor for ornaments, and that at sunrise the webs turned gold and silver. Cella wanted the luck very badly. The spiders had another plan for her.\n\nSources:\nUkrainian National Women's League of America, Our Life magazine, December 2024: https://unwla.org/pdf-publications/our-life-magazine-2024-december-issue-08/page/16\nLocal History (Lviv), the Christmas weaver: https://localhistory.org.ua/texts/statti/rizdvianii-tkach/\nRadio Svoboda: https://www.radiosvoboda.org/a/975124.html\nThe Kyiv Independent: https://kyivindependent.com/ukrainian-christmas-drop-weave-a-centuries-old-tradition-at-home-with-kyiv-independent-and-pavuk/\nThe Ukrainian Museum, New York: https://www.theukrainianmuseum.org/christmas-tree-ornament-workshop-the-ukrainian-christmas-legend-of-the-spider/\nTODAY: https://www.today.com/home/spider-ornaments-christmas-trees-symbolize-good-luck-t120335\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #UkrainianChristmas #ChristmasSpider #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat with green eyes, hangs in a dark green fir as a Christmas ornament, with a gold cap on her head and gold thread around her fur, and a small red wool spider stands on her nose. In a Ukrainian village room at night a large straw spider with five wool pompoms turns under the beam, and two other cats touch it with their ears while she keeps missing it. The pompoms wake up as spiders, dress the tree with webs and hang Cella from the beam. At sunrise everything shines gold and silver, and it is her that the others touch for luck.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-25-christmas-spider",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "32.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.7 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-25-christmas-spider/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Ukrainian Christmas",
+    "Christmas spider",
+    "pavuk",
+    "pavuchky",
+    "Ukraine traditions",
+    "straw spider",
+    "Christmas legend",
+    "Christmas tree ornaments",
+    "world Christmas traditions",
+    "pixel art",
+    "cat animation"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Ukraine's Christmas spider is made of straw. Touch it for luck",
+    "c": "Would you leave a spider in your Christmas tree?",
+    "rotulo": "Christmas spiders"
+  },
+  "comentario_fijado": "What hangs on your tree that a visitor would not understand?"
+}

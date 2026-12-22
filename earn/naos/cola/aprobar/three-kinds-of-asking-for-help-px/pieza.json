@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-asking-for-help-px",
+  "titulo": "Three ways to ask for a hand",
+  "clave": "2027-01-16|three-kinds-of-asking-for-help-px",
+  "sale_utc": "2027-01-16T12:35:00Z",
+  "caption": "Three ways to ask for a hand\n\nI used to sigh at a heavy load until someone offered. Then I started saying I needed help.\n\nPeople are often glad to help and unsure whether to offer, so a clear ask tends to take the guessing out for both.\n\nFor whoever says what help is needed.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes with a black cat who could help. In a snowy street a dark brown cat pulls a sledge with a piano, with the black cat sitting on top and Cella, a grey tabby, at the keys, and says this is heavy..., and gets a flower pot on top: the hint. In an old boat at night the water rises around a white and ginger cat who smiles and says sorry, never mind., while Cella holds the plug: the retreat. In the desert Cella stands under a huge rock and says I need help., the black cat comes at once, and when they both step away the rock stays in the air and they have tea in its shade: the plain ask. The text says: three kinds of asking for help. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-asking-for-help",
+    "film": "three-kinds-of-asking-for-help",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-asking-for-help",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "pedir ayuda",
+  "blanco": "Cella (y quien insinua en vez de pedir)",
+  "destinatario": "says what help is needed",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

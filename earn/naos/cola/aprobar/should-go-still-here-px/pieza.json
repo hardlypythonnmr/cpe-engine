@@ -1,0 +1,62 @@
+{
+  "slug": "should-go-still-here-px",
+  "titulo": "I should go. Still here",
+  "clave": "2027-01-27|should-go-still-here-px",
+  "sale_utc": "2027-01-27T23:05:00Z",
+  "caption": "I should go. Still here\n\nCella should go, and stays for one more story. The house gets one more story too, and by now it is a long way down.\n\nAfter a conversation, people tend to underestimate how much the other person enjoyed it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "At night on a moor, Cella, a grey tabby cat with a scarf, sits on the roof of a small house with a calico cat. Cella says I should go, the calico says stay!, and the house grows a storey under them. Cella says one more story, and it grows another one, with the story as a shadow play in its window. She says then I really should go, the calico says one more!, and storey after storey shoots up. At last the crooked tower reaches the Moon, and Cella is curled up in her scarf, half asleep. The words read: me saying I should go. Then: 11:40. still here.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "should-go-still-here",
+    "film": "should-go-still-here",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "should-go-still-here",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "quedarse un rato mas con alguien",
+  "blanco": "Cella (y quien dice 'I should go' y se queda)",
+  "destinatario": "whoever stays for one more story",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

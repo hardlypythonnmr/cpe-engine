@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-waiting-px",
+  "titulo": "Three ways to wait for a friend",
+  "clave": "2027-01-30|three-kinds-of-waiting-px",
+  "sale_utc": "2027-01-30T14:05:00Z",
+  "caption": "Three ways to wait for a friend\n\nI used to wait for friends with my face in my phone. Then I started just being there when they arrived.\n\nWhen someone arrives, the first few seconds of how they are met set the tone for the rest of the visit.\n\nFor whoever is calm while someone is late.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes in which a white and ginger cat comes too late and says: sorry, late! The scroller: a little cream cat on a harbour wall is so deep in its phone that the grey cat Cella has moored her sailboat to it, and when she sails off it glides away over the water behind her, still scrolling. The sigher: on old steps in autumn a calico says: finally. and sighs so hard that the late cat flies off with the leaves, while Cella goes up into the air on a pinwheel. The one who stays: on a metro platform Cella sits knitting next to a steaming mug, says: no rush. and puts the end of her scarf round the friend. The text says: three kinds of waiting. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-waiting",
+    "film": "three-kinds-of-waiting",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-waiting",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "esperar a alguien",
+  "blanco": "Cella (y quien espera con cara de reloj)",
+  "destinatario": "is calm while someone is late",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

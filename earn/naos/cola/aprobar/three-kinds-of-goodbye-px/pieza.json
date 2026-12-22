@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-goodbye-px",
+  "titulo": "Three kinds of goodbye",
+  "clave": "2026-12-31|three-kinds-of-goodbye-px",
+  "sale_utc": "2026-12-31T23:05:00Z",
+  "caption": "Three kinds of goodbye\n\nI used to slip out of every visit without a word. Then I started turning around at the door.\n\nHow a visit ends tends to color how it is remembered, so the last few seconds do a lot of the work.\n\nFor whoever turns around at the door to say goodbye.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes about leaving. The vanish: at a table with a candle a black cat disappears in a puff without a word, only a dashed outline and the cup stay in the air, and the grey cat Cella sits down in the outline. The shout: in a rainy alley a pink cat walks away under an umbrella, back turned, and shouts: bye! All the neighbours wave from their windows, but the little cream cat behind is not seen. The turn: at a door in the middle of a meadow Cella turns around and says: bye! and the little cat waves back, happy. The text says: three kinds of goodbye. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-goodbye",
+    "film": "three-kinds-of-goodbye",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-goodbye",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "el adios",
+  "blanco": "Cella (y quien se va sin despedirse)",
+  "destinatario": "turns around at the door to say goodbye",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

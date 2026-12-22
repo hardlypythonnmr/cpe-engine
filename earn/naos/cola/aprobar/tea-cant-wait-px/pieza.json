@@ -3,7 +3,7 @@
   "titulo": "Her tea drunk hot, mine left steaming",
   "clave": "2027-01-14|tea-cant-wait-px",
   "sale_utc": "2027-01-14T18:35:00Z",
-  "caption": "Her tea drunk hot, mine left steaming\n\nCella drinks her tea hot, and keeps yours warm\n\nA hot drink is at its warmest in the first minutes, so she takes the first sip right then. After that she can heat the second mug herself.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "caption": "Her tea drunk hot, mine left steaming\n\nCella drinks her tea hot, and keeps yours warm. After the first sip she can heat the second mug herself, and the lake too.\n\nA hot drink is at its warmest in the first minutes, so the first sip is right then.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
   "descripcion": "",
   "sintetico": true,
   "alt": "A frozen lake under three towers of rock. Two steaming mugs stand on a table made of ice, with a goldfish frozen inside it. Cella, a grey tabby, says: tea's ready, and drinks hers at once. Ahh: fire comes out of her mouth and steam out of her ears. She keeps the other mug hot with small flames, the table melts and the goldfish gets out. Marea, a white and orange cat, slides in: sorry, late! Yours is hot, says Cella. Marea takes a sip and breathes fire too, and the two of them sit on the last piece of ice in a warm lake. Words on screen: me drinking my tea before you get here. Choose friction.",
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "tea-cant-wait",
+    "film": "tea-cant-wait",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {

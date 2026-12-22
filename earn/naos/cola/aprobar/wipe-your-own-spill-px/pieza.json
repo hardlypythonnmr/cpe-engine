@@ -3,7 +3,7 @@
   "titulo": "Wiping up her own spill",
   "clave": "2027-01-22|wipe-your-own-spill-px",
   "sale_utc": "2027-01-22T21:35:00Z",
-  "caption": "Wiping up her own spill\n\nCella spills something, and Frac is up before the mug stops rolling. She wipes the whole bay herself. Wiping your own spill takes ten seconds, a bay takes a little longer, and Frac gets to stay in his seat.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "caption": "Wiping up her own spill\n\nCella spills something, and Frac is up before the mug stops rolling. She wipes the whole bay herself, and Frac gets to stay in his seat.\n\nWiping your own spill takes ten seconds. A bay takes a little longer.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
   "descripcion": "",
   "sintetico": true,
   "alt": "A bay full of glowing blue water at night, and a mug lying on its side in a canoe: Cella, a grey tabby, has spilled all that light. Frac, a black and white cat, offers to wipe it up, and she does it herself, with a cloth in her mouth, until the bay is dark. She wrings the cloth out over the mug, they both drink, and her stripes and his shirt front light up. Then her paw finds the mug again. Words on screen: me, wiping up my own spill. Leave it, I'll get it. No, I've got it. Choose friction.",
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "wipe-your-own-spill",
+    "film": "wipe-your-own-spill",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {

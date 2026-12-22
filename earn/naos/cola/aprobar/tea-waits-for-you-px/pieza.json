@@ -3,7 +3,7 @@
   "titulo": "Her tea waits until I sit down",
   "clave": "2027-01-13|tea-waits-for-you-px",
   "sale_utc": "2027-01-13T18:35:00Z",
-  "caption": "Her tea waits until I sit down\n\nCella's tea waits until you sit down\n\nA hot drink cools fastest at the start, so waiting for someone costs the first and warmest sips. On a frozen lake it costs all of them, and she still would not touch it without you.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "caption": "Her tea waits until I sit down\n\nCella's tea waits until you sit down. On a frozen lake that costs her every warm sip, and she still would not touch it without you.\n\nA hot drink cools fastest at the start, so waiting for someone costs the first and warmest sips.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
   "descripcion": "",
   "sintetico": true,
   "alt": "A frozen lake under three towers of rock. Two steaming mugs stand on a table made of ice, with a goldfish frozen inside it. Cella, a grey tabby, holds her paw over her mug and says: tea's ready, then I'll wait. Night falls, the steam freezes into curls of ice and frost grows on her face. Marea, a white and orange cat, slides past twice before the ice lets her stop: sorry, late! Now we start, says Cella. Both lick their frozen tea and get stuck, and the mugs hang from their tongues. Words on screen: me not touching my tea until you get here. Choose friction.",
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "tea-waits-for-you",
+    "film": "tea-waits-for-you",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {

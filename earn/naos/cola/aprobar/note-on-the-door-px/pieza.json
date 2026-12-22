@@ -3,7 +3,7 @@
   "titulo": "One note on the broken bell",
   "clave": "2027-01-22|note-on-the-door-px",
   "sale_utc": "2027-01-22T23:05:00Z",
-  "caption": "One note on the broken bell\n\nThe bell is broken, so Cella puts a note on the door. A note takes thirty seconds to write and saves every visitor a wait on the step. Tonight all of them knock.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "caption": "One note on the broken bell\n\nThe bell is broken, so Cella puts a note on the door. Tonight all of them read it, and all of them knock.\n\nA note takes thirty seconds to write and saves every visitor a wait on the step.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
   "descripcion": "",
   "sintetico": true,
   "alt": "A small stone hut in a crater land at night, with meteors coming down all around. The bell is broken, so Cella, a grey tabby, sticks a note on the door that says KNOCK. A burning meteor comes straight at the hut, stops in the air, reads the note and knocks three times, very softly. Cella opens the door and lets it in, and all the other meteors of the night are queueing outside. Words on screen: bell's broken, so: a note. Choose friction.",
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "note-on-the-door",
+    "film": "note-on-the-door",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {

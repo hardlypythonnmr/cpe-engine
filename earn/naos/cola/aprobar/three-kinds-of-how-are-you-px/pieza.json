@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-how-are-you-px",
+  "titulo": "Three answers to how are you",
+  "clave": "2027-01-04|three-kinds-of-how-are-you-px",
+  "sale_utc": "2027-01-04T12:35:00Z",
+  "caption": "Three answers to how are you\n\nI used to answer how are you with fine on autopilot. Then I started saying how I actually was.\n\nFine is usually a reflex, and a slightly more honest answer tends to give the other person something to answer back to.\n\nFor whoever answers how are you with something true.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes about one question: how are you? The reflex: on a hospital bench sits a black cat with an ice bag on its head and a thermometer in its mouth, and each time the grey cat Cella taps its knee with a small hammer it says: fine. The shield: late at night in an office a pink cat hides behind a knight's shield, the question bounces off it, and the cat says: busy, busy! The real one: on a terrace above a green valley Cella says: tired, but good. and the big brown cat laughs. The text says: three kinds of how are you. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-how-are-you",
+    "film": "three-kinds-of-how-are-you",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-how-are-you",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "contestar how are you",
+  "blanco": "Cella (y quien responde fine sin pensar)",
+  "destinatario": "answers how are you with something true",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "ask-when-its-due-px",
+  "titulo": "Two seconds asking when it's due",
+  "clave": "2027-01-25|ask-when-its-due-px",
+  "sale_utc": "2027-01-25T16:20:00Z",
+  "caption": "Two seconds asking when it's due\n\nCella saw a light coming down the tunnel and braced for it, and then she asked. It was a snail with a headlamp, due on Friday, so she rolled up her tail and went along at its speed.\n\nAsking for the real deadline replaces a guess with a date, and a guess is usually more stressful than the answer.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, sits on the rails of a dark tunnel while a light comes closer and closer. She trembles and asks: when is it due? The light goes down, and it is a huge snail with a headlamp and Brisa, a Siamese cat, sitting on its shell. Brisa says: Friday, no rush. Then the snail creeps through the stations Tuesday, Wednesday and Thursday. Cella walks past it, waits, washes, and at last lies down flat, rolls her tail up on her back like a shell and glides along at the same speed. In the golden station Friday the snail goes into its shell and Cella sleeps next to it, curled up just as round. The words read: me assuming it's due right now. Then: asked. it's Friday. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "ask-when-its-due",
+    "film": "ask-when-its-due",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "ask-when-its-due",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntar para cuando es en vez de suponer que es para ya",
+  "blanco": "Cella y quien se apura por una fecha que no sabe",
+  "destinatario": "asks when it is actually due",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

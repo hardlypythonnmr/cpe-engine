@@ -1,13 +1,13 @@
 {
  "slug": "cushion-for-the-hard-chair-px",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
  "sale_utc": "2027-01-22T12:35:00Z",
  "datos_utc": "",
- "hash_contenido": "38d3ba5f0934e742b4ec97bf8c866a86cbd3875358669d9649e9293c6d790e42",
+ "hash_contenido": "e11708c4aba019b7d57d0af20ebc97622acee4576477d932db035705e5f4901e",
  "hashes": {
-  "reel": "b833855e27e5e41e2d58287d47177170b196262f6de01de971ca690afc7829f8"
+  "reel": "67c4fa17fd3cc023bc5c67811dccdce7a7f878e66249be4ff6c9d4acc9b5028c"
  },
  "canales": [
   "reel"
@@ -17,15 +17,22 @@
  "sin_cifras": true,
  "datos_max_h": 12.0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-22T17:25:01Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "38d3ba5f0934e742b4ec97bf8c866a86cbd3875358669d9649e9293c6d790e42",
+  "retirado": false
+ },
  "aprobacion": "mesa",
  "aprobado_evento_utc": "2026-12-22T13:13:00Z",
  "mesa": {
   "decision": "aprobar",
   "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
   "decidido_utc": "2026-12-22T13:13:00Z",
-  "version": 1,
-  "hash_contenido": "38d3ba5f0934e742b4ec97bf8c866a86cbd3875358669d9649e9293c6d790e42",
+  "version": 2,
+  "hash_contenido": "e11708c4aba019b7d57d0af20ebc97622acee4576477d932db035705e5f4901e",
   "leyenda": "aprobado por N en la mesa, 2026-12-22T13:13:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
-  "registrado_utc": "2026-12-22T16:10:10Z"
+  "registrado_utc": "2026-12-22T17:25:02Z"
  }
 }

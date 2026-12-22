@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-sorry-px",
+  "titulo": "Three ways to say sorry",
+  "clave": "2027-01-15|three-kinds-of-sorry-px",
+  "sale_utc": "2027-01-15T14:05:00Z",
+  "caption": "Three ways to say sorry\n\nI used to apologize with a but attached. Then I started saying I was wrong and stopping there.\n\nAn apology tends to land when it names the thing and stops, and to fall apart when it comes with a but.\n\nFor whoever says sorry and stops there.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes with a pink hairless cat who gets an apology. On a stairway in autumn a cat with a white moustache says sorry, but... and a paper full of reasons unrolls down all the steps, with Cella, a grey tabby, rolled up in it and a line to sign at the end: the but. In a cafe a big brown cat sits down on the birthday cake and says sorry you're upset.: the pass. On a slab of ice under the northern lights, next to a beach umbrella and a swimming ring, Cella says I was wrong., and then they both sunbathe there until they are green, with pale marks where the goggles and the ring were: the plain one. The text says: three kinds of sorry. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-sorry",
+    "film": "three-kinds-of-sorry",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-sorry",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "pedir perdon",
+  "blanco": "Cella (y quien pide perdon con un pero)",
+  "destinatario": "says sorry and stops there",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

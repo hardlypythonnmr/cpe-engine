@@ -1,0 +1,60 @@
+{
+  "slug": "full-tomorrow-px",
+  "titulo": "The moon is full tomorrow. It has never once been late.",
+  "clave": "2027-01-21|full-tomorrow-px",
+  "sale_utc": "2027-01-21T22:20:00Z",
+  "caption": "The moon is full tomorrow. It has never once been late.\n\nTonight the Moon is almost full. Tomorrow, Jan 22, it is full at 12:17 UTC.\n\nIt has never once been late. Cella brings the last slice.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night on a high moor. The Moon is almost full: one thin slice is missing at its lower edge, and Cella, a grey tabby, has it in her mouth like a very wide smile. Her friend, a dark brown cat, sits by a clock that says 7:58. She runs with the slice through a dawn, a day and a sunset, reaches a mountain top and pushes it into its place. Then both sit under the full Moon, look at us and at an empty cushion. The words on screen: if this found you: the moon is full tomorrow. It has never once been late. You have.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "full-tomorrow",
+    "film": "full-tomorrow",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "full-tomorrow",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "puntualidad",
+  "blanco": "quien llega tarde a todo (y la luna que siempre llega a tiempo)",
+  "destinatario": "the friend who arrives late to everything",
+  "cara": "A",
+  "tipo": "LUNA"
+}

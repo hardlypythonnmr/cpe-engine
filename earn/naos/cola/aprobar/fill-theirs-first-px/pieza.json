@@ -3,7 +3,7 @@
   "titulo": "His glass first, then hers",
   "clave": "2027-01-14|fill-theirs-first-px",
   "sale_utc": "2027-01-14T17:05:00Z",
-  "caption": "His glass first, then hers\n\nTheir glass first, then hers\n\nCella fills theirs first, and she pours from as high up as she can. Her own takes a little longer to arrive. Filling theirs first costs nothing, and the person across the table notices who thinks of them.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "caption": "His glass first, then hers\n\nCella fills their glass first, and she pours from as high up as she can. Her own takes a little longer to arrive.\n\nFilling theirs first costs nothing, and the person across the table notices who thinks of them.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
   "descripcion": "",
   "sintetico": true,
   "alt": "A candlelit courtyard at night, a table for two. Cella, a grey tabby, sits on top of a tower of chairs and pours water from up there into the glass of Frac, a black and white cat. The tower goes on above the clouds, where she pours her own, jumps, overtakes the water on the way down and is back in her seat with a cloud on her head before it lands in her glass. Then she sends the cloud over and it rains into his empty glass first. Words on screen: me pouring water at dinner. Poured theirs first, then mine. Choose friction.",
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "fill-theirs-first",
+    "film": "fill-theirs-first",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {

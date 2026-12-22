@@ -1,0 +1,54 @@
+{
+  "slug": "end-of-the-feed-late-px",
+  "titulo": "End of the feed, night scroller. Nothing else to do but rest.",
+  "clave": "2027-01-27|end-of-the-feed-late-px",
+  "sale_utc": "2027-01-27T04:15:00Z",
+  "caption": "End of the feed, night scroller. Nothing else to do but rest.\n\nThe feed comes off a roll of paper, and Cella pulls until there is no more. The roll was the Moon.\n\nWhatever you have not seen tonight can wait until tomorrow.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night over a valley full of city lights. The feed is a strip of paper with little pictures on it, and it comes off a roll that is the Moon. Cella, a grey tabby, pulls it down paw over paw until only the cardboard tube is left, and looks at us through it. She switches off her lamp, the lights of the city go out, and she curls up in the heap of paper. A friend, a bald pink cat, puts his head out of the same heap and falls asleep beside her. The words on screen: End of the feed, night scroller. Nothing else to do but rest.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "end-of-the-feed-late",
+    "film": "end-of-the-feed-late",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "end-of-the-feed-late",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

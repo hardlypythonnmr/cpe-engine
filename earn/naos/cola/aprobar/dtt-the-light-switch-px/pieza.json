@@ -1,0 +1,62 @@
+{
+  "slug": "dtt-the-light-switch-px",
+  "titulo": "Turn off the light in the empty room",
+  "clave": "2027-01-11|dtt-the-light-switch-px",
+  "sale_utc": "2027-01-11T12:35:00Z",
+  "caption": "Turn off the light in the empty room\n\nOne lamp on, nobody in the room. Cella walks in and switches it off.\n\nFor whoever turns off the light in the room nobody is in.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #dothething #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A house cut open like a cake. Upstairs a lamp is on in an empty living room, and downstairs in the cellar Marea, a white and ginger cat in a red sweatband, pedals a red bicycle that makes the light. Cella walks in, says empty room, clicks the switch, clicks it on again because the click is fun, and then off for good. Marea jumps straight from the saddle into a tub of hot water, freezes when Cella listens at the floor, and ends with a towel, foam and two slices of cucumber on the eyes, one of which gets eaten. The words say: 1 light on. 0 people in the room. For whoever turns off the light in the room nobody is in. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "dtt-the-light-switch",
+    "film": "dtt-the-light-switch",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "dtt-the-light-switch",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "apagar la luz del cuarto donde no hay nadie",
+  "blanco": "Cella (y quien apaga la luz del cuarto vacio)",
+  "destinatario": "whoever turns off the light in the room nobody is in",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Do the thing (mudo)"
+}

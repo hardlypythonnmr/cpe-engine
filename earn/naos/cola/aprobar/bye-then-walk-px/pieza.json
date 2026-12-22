@@ -1,0 +1,62 @@
+{
+  "slug": "bye-then-walk-px",
+  "titulo": "Goodbye from the couch, then out the door",
+  "clave": "2027-01-30|bye-then-walk-px",
+  "sale_utc": "2027-01-30T20:05:00Z",
+  "caption": "Goodbye from the couch, then out the door\n\nCella says bye and walks out. The wall is knitted and she has the thread on her tail, so her friend can see her all the way home.\n\nPeople tend to remember how an encounter ended more than how the middle went, so the last few seconds of a visit do a lot of the work.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A living room with a red knitted wall. A calico cat knits in an armchair. Cella, a grey tabby cat with a striped tail warmer, says bye! and the calico says bye! A thread of the wall is still on her tail. She walks out of the door and the wall comes undone behind her, until the calico sits in the open, with a snowy hill, a castle and a winding road in front of her. She watches the tiny Cella walk home. Then she knits the wall again, and the thread pulls Cella back, backwards. The words read: me saying bye then walking out. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "bye-then-walk",
+    "film": "bye-then-walk",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "bye-then-walk",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "el orden de despedirse y salir",
+  "blanco": "Cella (y quien se despide ya en la puerta)",
+  "destinatario": "turns around at the door to say goodbye",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "una-variable",
+  "modo": "Cella con música"
+}

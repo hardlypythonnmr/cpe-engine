@@ -3,7 +3,7 @@
   "titulo": "A cushion for the hard chair",
   "clave": "2027-01-22|cushion-for-the-hard-chair-px",
   "sale_utc": "2027-01-22T12:35:00Z",
-  "caption": "A cushion for the hard chair\n\nThe chair is stone and Brisa will sit in it for the whole evening, so Cella kneads it until it gives. A cushion takes ten seconds to set out. But then she would not have a soft pavilion.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "caption": "A cushion for the hard chair\n\nThe chair is stone and Brisa will sit in it for the whole evening, so Cella kneads it until it gives. The pavilion gives a little too.\n\nA cushion takes ten seconds to set out.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
   "descripcion": "",
   "sintetico": true,
   "alt": "An old stone pool in a garden. Brisa, a Siamese cat, sits very upright in a hard stone chair, and Cella, a grey tabby, taps it with her paw. She gets in and kneads the stone until it goes soft like dough. Brisa jumps back in, sinks down and says: ah. so soft. Cella cannot stop kneading: the pavilion bows, the walls sag, and the whole garden wobbles in time with her paws until she lies down and the paving becomes her bed. Words on screen: me making the chair kinder. Choose friction.",
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "cushion-for-the-hard-chair",
+    "film": "cushion-for-the-hard-chair",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {

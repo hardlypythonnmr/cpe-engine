@@ -1,0 +1,62 @@
+{
+  "slug": "start-on-the-minute-px",
+  "titulo": "It's two. We start",
+  "clave": "2027-01-26|start-on-the-minute-px",
+  "sale_utc": "2027-01-26T19:00:00Z",
+  "caption": "It's two. We start\n\nCella started at two on the dot, and because the carousel was one horse short, she was the horse. Marea came late and got on at the next round.\n\nStarting when you said respects everyone who came on time, and the late one catches up faster than you'd think.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A red and white carousel stands in the middle of a big empty square. The clock says 1:59. Nona, a calico cat on a wooden fish, looks out for somebody and says: wait for one more. One wooden duck is still free and one pole has only a saddle. The clock turns to 2:00 and Cella, a grey tabby, says: it's two, we start. She jumps onto the empty pole and is the horse, with little Arepa on her back and a very serious face. While they go round, Marea, a white and orange cat, comes running, waits for the next round and gets on the duck. Nona says: ...ok. starting. At night all of them sleep on the carousel, the clock turns from 1:59 to 2:00, and it starts again. The words read: me starting on the minute. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "start-on-the-minute",
+    "film": "start-on-the-minute",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "start-on-the-minute",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "empezar a la hora dicha en vez de esperar a uno mas",
+  "blanco": "Cella y quien retrasa a los que si llegaron a tiempo",
+  "destinatario": "starts on the minute for the ones who came on time",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

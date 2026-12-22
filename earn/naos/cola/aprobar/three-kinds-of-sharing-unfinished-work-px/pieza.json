@@ -1,0 +1,62 @@
+{
+  "slug": "three-kinds-of-sharing-unfinished-work-px",
+  "titulo": "Three ways to show rough work",
+  "clave": "2027-01-28|three-kinds-of-sharing-unfinished-work-px",
+  "sale_utc": "2027-01-28T17:05:00Z",
+  "caption": "Three ways to show rough work\n\nI used to hide my work until it was polished. Then I started showing it rough.\n\nEarly eyes catch problems while they are still cheap to fix, and rough work invites a better kind of comment.\n\nFor whoever shows the work before it is ready.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes where Nona, a calico cat, asks can I see? In a museum hall an orange cat stands before something under a sheet and says it's nothing. and the sheet slides off a huge stone statue of himself, with Cella, a grey tabby, asleep on its head. The cover-up. In an attic a white and ginger cat says it's not good. about a glowing picture of a lake where a tiny Cella walks along and birds fly out. The apology. In the green hills Cella says here. It's rough. and shows a rocket made of cardboard boxes; a fin falls off, and then it takes both of them up. The show. The text says: three kinds of sharing unfinished work. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-sharing-unfinished-work",
+    "film": "three-kinds-of-sharing-unfinished-work",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-sharing-unfinished-work",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "mostrar algo a medias",
+  "blanco": "Cella (y quien esconde lo que no está pulido)",
+  "destinatario": "shows the work before it is ready",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}
