@@ -1,0 +1,60 @@
+{
+  "slug": "stop-the-beep-px",
+  "titulo": "Me beating the timer before it beeps",
+  "clave": "2026-12-30|stop-the-beep-px",
+  "sale_utc": "2026-12-30T18:35:00Z",
+  "caption": "Me beating the timer before it beeps\n\nMe beating the timer before it beeps.\n\nA fake deadline makes a dull wait feel shorter. You invented the race, so you always win it.\n\nSend it to the friend who stops the microwave at 0:01.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dark kitchen at night. Cella, a grey tabby, hunts a microwave that counts down from 0:05, the numbers shining in her pupils, and slaps the button at 0:01. She sets it again and comes back down from the ceiling on a thread of red wool, turning slowly the wrong way, until her nose touches the button, at 0:01 again. The door opens: on the plate there is only another timer, and it says 0:05. The text stays: me beating the timer before it beeps.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "stop-the-beep",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "stop-the-beep",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "pequeñas carreras (parar el temporizador antes del pitido)",
+  "blanco": "Cella (y quien para el microondas en 0:01)",
+  "destinatario": "the friend who stops the microwave at 0:01",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base"
+}
