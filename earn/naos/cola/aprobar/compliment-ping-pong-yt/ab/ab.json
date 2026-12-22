@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "compliment-ping-pong-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me and a compliment I can't take",
+   "miniatura": "../portada.jpg",
+   "sha256": "c857dd936ac1f0e1961605c1895a98b38b8f28d0c4b102b187f3475cdf6d0127"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "This compliment grows so big that a cat sits on it like an egg",
+   "miniatura": "b.jpg",
+   "sha256": "1080b3b8cb5bfb5e51ecc081de9b9aa083c817eb69afd317aee66ac14e2ca6dd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/compliment-ping-pong.py@10.00s, no words",
+    "sha256_cuadro": "1080b3b8cb5bfb5e51ecc081de9b9aa083c817eb69afd317aee66ac14e2ca6dd"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What compliment do you still think about?",
+   "miniatura": "c.jpg",
+   "sha256": "009bf05ad77bac81bb73c69836a0405dd41034eb484cceb4e0b303fbd5f0b4f0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You look great too",
+   "fuente": {
+    "origen": "engine/films/compliment-ping-pong.py@8.00s, label only",
+    "sha256_cuadro": "009bf05ad77bac81bb73c69836a0405dd41034eb484cceb4e0b303fbd5f0b4f0"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 13,
+  "a-c": 29,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bd2e1fd1ea88ca05"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "tidy-for-guests-yt",
+  "titulo": "Me tidying up before guests arrive",
+  "clave": "2026-12-30|tidy-for-guests-yt",
+  "sale_utc": "2026-12-30T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella, with a sock on her head, packs the living room into one green wardrobe: dishes, lamp, rug and even the window. The door bulges. Inside, the room has put itself back together and three friends are still dancing.\n\nFor the friend whose closet is a plot twist.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CleaningBeforeGuests #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night Cella, a grey tabby with a sock on her head, clears a messy living room into one green wardrobe: a tower of dishes, the floor lamp carried like a lance, the rug with everything on it, and even the window off the wall. The room is spotless, the door bulges, and the text changes from: me tidying up before guests arrive, to: don't open it. Inside, the living room has put itself back together and three friends in party hats are still dancing. A hat lands on Cella and the door shuts again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "tidy-for-guests",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cleaning before guests",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "party"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Three cats in party hats are still dancing inside her wardrobe",
+    "c": "Where do you hide the mess?",
+    "rotulo": "Don't open it"
+  },
+  "comentario_fijado": "What do you hide last, just before the doorbell?"
+}

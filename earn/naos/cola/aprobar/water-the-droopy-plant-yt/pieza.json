@@ -1,0 +1,68 @@
+{
+  "slug": "water-the-droopy-plant-yt",
+  "titulo": "Cella waters a plant that isn't hers",
+  "clave": "2026-12-31|water-the-droopy-plant-yt",
+  "sale_utc": "2026-12-31T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella finds a drooping plant in an empty office at night, and her ears droop too. She pushes in a watering can, and as the plant comes up leaf by leaf, so does she.\n\nFor the friend who waters everyone's plants.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WateringPlants #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "In an empty office at night, with one desk lamp on, Cella, a grey tabby, finds a drooping plant that somebody left behind, and her ears droop too. She pushes in a watering can and tips it over the pot, and as the plant comes up leaf by leaf she comes up with it, until she stands beside it with her paws out like leaves, swaying. Fireworks open behind the glass. There are no words, only music.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "water-the-droopy-plant",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "watering plants",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "office plant"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The cat and the plant droop, then grow back together",
+    "c": "Whose plant are you keeping alive?",
+    "rotulo": "Not my plant"
+  },
+  "comentario_fijado": "Which plant have you kept alive the longest?"
+}

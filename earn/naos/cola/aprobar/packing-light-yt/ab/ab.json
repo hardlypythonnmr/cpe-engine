@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "packing-light-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:53:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me packing light for the trip",
+   "miniatura": "../portada.jpg",
+   "sha256": "d59815d01c5f890ec4e4542d94518dc79e14bcd8f8d5cdb43bc0f42eb7123763"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Four bags arrive, then the cat packs herself",
+   "miniatura": "b.jpg",
+   "sha256": "d2934be2fb974aa31abfaa1c26228ad493f360c7e513aeede6b36eac67752fbc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/packing-light.py@8.50s, no words",
+    "sha256_cuadro": "d2934be2fb974aa31abfaa1c26228ad493f360c7e513aeede6b36eac67752fbc"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Is there anything you pack and never wear?",
+   "miniatura": "c.jpg",
+   "sha256": "0646833c845970daa70b9f2e71c25a43277e1f0172a30a29d75b9cbe0d002874",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Four bags later",
+   "fuente": {
+    "origen": "engine/films/packing-light.py@9.25s, label only",
+    "sha256_cuadro": "0646833c845970daa70b9f2e71c25a43277e1f0172a30a29d75b9cbe0d002874"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 8,
+  "a-c": 23,
+  "b-c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "19cc06102c581c41"
+}

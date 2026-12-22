@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "crown-hold-the-door-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:22Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Hold the door or let it close?",
+   "miniatura": "../portada.jpg",
+   "sha256": "11cd555a298732fc4bb8c8c927ad5a298cd1f82f395a7926c0e94ff0dbee64d9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The crowned cat lies down right in the elevator door",
+   "miniatura": "b.jpg",
+   "sha256": "612aa95b5bbfd7d64c9a58b095bc8bf6258c135f39da1f58afe078890ca64400",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/crown-hold-the-door.py@10.00s, no words",
+    "sha256_cuadro": "612aa95b5bbfd7d64c9a58b095bc8bf6258c135f39da1f58afe078890ca64400"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Have you ever pretended not to see someone running?",
+   "miniatura": "c.jpg",
+   "sha256": "abeb9b87bab7b6461f2a68e287b1b5aa19405b523b0069b1a3bf0dac7dec4751",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I did not see you",
+   "fuente": {
+    "origen": "engine/films/crown-hold-the-door.py@3.10s, label only",
+    "sha256_cuadro": "abeb9b87bab7b6461f2a68e287b1b5aa19405b523b0069b1a3bf0dac7dec4751"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 14,
+  "a-c": 15,
+  "b-c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e799ebfd98405da3"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "crown-hold-the-door-yt",
+  "titulo": "Hold the door or let it close?",
+  "clave": "2027-01-02|crown-hold-the-door-yt",
+  "sale_utc": "2027-01-02T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella holds the elevator for Pepino and again for Bruno, and a crown lands on her head. Then she lies down in the doorway and the gate bumps into her.\n\nFor whoever waits for the last one running.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #HoldingTheDoor #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, is alone in an old brass lift, under a dial that can point to HOLD IT or to LET IT CLOSE, and the folding gate is closing when Pepino, a pink hairless cat, comes running. She looks smug, then guilty, and throws out her paws to hold it, and she holds it again for Bruno, a huge brown cat. The words say she held it twice, a crown lands on her head and Pepino says clap. Then she lies down on the sill, neither in nor out, the gate bumps into her over and over, and the words ask: hold it or not?",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "crown-hold-the-door",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "holding the door",
+    "funny cat animation",
+    "pixel art",
+    "elevator",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The crowned cat lies down right in the elevator door",
+    "c": "Have you ever pretended not to see someone running?",
+    "rotulo": "I did not see you"
+  },
+  "comentario_fijado": "How long do you hold a door for someone?"
+}

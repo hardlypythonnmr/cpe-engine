@@ -1,0 +1,68 @@
+{
+  "slug": "yawn-group-project-yt",
+  "titulo": "Yawns are a group project",
+  "clave": "2027-01-02|yawn-group-project-yt",
+  "sale_utc": "2027-01-02T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On the first train home after a party, Cella yawns and Mango tries hard not to. Her second yawn gets him, and she puts her paw in it, then in the next two. Then she holds it up for yours.\n\nFor the friend you just made yawn.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Yawning #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "On the first train home after a party, Cella, a grey tabby, yawns next to Mango, an orange cat in a party hat, who does his best not to. Her second yawn gets him, and as his mouth opens she puts her paw in it, and when the yawn crosses to two more cats she does the same to each. With the whole carriage asleep, she looks at the camera and holds her paw up, ready for yours. The words on screen: yawns are a group project.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "yawn-group-project",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "yawning",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "contagious yawn"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Every yawn on this train gets a cat paw inside",
+    "c": "Are you yawning yet?",
+    "rotulo": "Ready for yours"
+  },
+  "comentario_fijado": "Who in your house yawns the loudest?"
+}

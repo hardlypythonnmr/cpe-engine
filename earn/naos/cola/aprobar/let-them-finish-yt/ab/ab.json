@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "let-them-finish-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:15Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Letting a friend finish a long story",
+   "miniatura": "../portada.jpg",
+   "sha256": "92fa63a167ff4b25bfbe47f8b2b8ae3c15222a1baf353e34e31a318e689fb13d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Her friend talks until night, and the cat eats her replies",
+   "miniatura": "b.jpg",
+   "sha256": "bbc5852d4ff9b3b94917d9b2906d0117aeec3bda33f9c7a01877b84af9893646",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/let-them-finish.py@6.45s, no words",
+    "sha256_cuadro": "bbc5852d4ff9b3b94917d9b2906d0117aeec3bda33f9c7a01877b84af9893646"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Whose stories do you never interrupt?",
+   "miniatura": "c.jpg",
+   "sha256": "7396f8c184c63d0bf37d7defa5d92515acb7be0c341f91ad35b2ffab8884799b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Go on, I'm listening",
+   "fuente": {
+    "origen": "engine/films/let-them-finish.py@7.50s, label only",
+    "sha256_cuadro": "7396f8c184c63d0bf37d7defa5d92515acb7be0c341f91ad35b2ffab8884799b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 23,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e23a23474bd98bd7"
+}

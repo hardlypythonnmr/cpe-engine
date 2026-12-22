@@ -1,0 +1,68 @@
+{
+  "slug": "compliment-ping-pong-yt",
+  "titulo": "Me and a compliment I can't take",
+  "clave": "2026-12-31|compliment-ping-pong-yt",
+  "sale_utc": "2026-12-31T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella says nice jacket, Frac says this old thing, and the heart grows with every return. When it lands on her, she says thank you and sits on it like an egg.\n\nFor the friend who answers every compliment with this old thing.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #TakingACompliment #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "In a dance hall with an empty stage, Cella, a grey tabby, bats a small pink heart to Frac, a black and white cat with a white moustache, and says nice jacket. He says this old thing and pushes it back, she says no, it's great, and the heart grows with every return, until he says you look great too and it lands on her, as big as she is. She says thank you and sits on it like an egg, and a small heart hops out and stays on his jacket. The words on screen: me and a compliment I can't take.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "compliment-ping-pong",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "taking a compliment",
+    "cat animation",
+    "pixel art",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "This compliment grows so big that a cat sits on it like an egg",
+    "c": "What compliment do you still think about?",
+    "rotulo": "You look great too"
+  },
+  "comentario_fijado": "Who gives the best compliments you know?"
+}

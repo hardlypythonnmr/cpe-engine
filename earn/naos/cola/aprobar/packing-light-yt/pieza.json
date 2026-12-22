@@ -1,0 +1,68 @@
+{
+  "slug": "packing-light-yt",
+  "titulo": "Me packing light for the trip",
+  "clave": "2026-12-31|packing-light-yt",
+  "sale_utc": "2026-12-31T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella starts with a suitcase that holds only her. She fetches a red case, a duffel, groceries and a backpack, then shuts herself in with her tail out.\n\nFor the friend who packs light and arrives with four bags.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #PackingForATrip #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "On the golden platform of a metro station, Cella, a grey tabby, sits in an open suitcase that holds nothing but her. She runs off and comes back with a red suitcase, a duffel bag, a bag of groceries and a backpack, until her own case is walled in and she stares at the camera in shock. Then she lies down in her case and the lid shuts, with her tail sticking out. The words on screen: me packing light, and at the end: four bags later.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "packing-light",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -4.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "packing for a trip",
+    "funny cat animation",
+    "pixel art",
+    "travel",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Four bags arrive, then the cat packs herself",
+    "c": "Is there anything you pack and never wear?",
+    "rotulo": "Four bags later"
+  },
+  "comentario_fijado": "What is the first thing you put in your suitcase?"
+}

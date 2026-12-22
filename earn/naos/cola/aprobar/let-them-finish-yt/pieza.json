@@ -1,0 +1,68 @@
+{
+  "slug": "let-them-finish-yt",
+  "titulo": "Letting a friend finish a long story",
+  "clave": "2027-01-01|let-them-finish-yt",
+  "sale_utc": "2027-01-01T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Pepino tells a story until the sky turns to night. Cella swallows her replies, one and then another, and lets them all out when he is done.\n\nFor the friend who always lets you finish.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ListeningWithoutInterrupting #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no text, with music. Two cats on a terrace over old rooftops at sunset. Pepino, a pink hairless cat, tells a long story, and the speech bubble above him grows line by line while the sky goes from orange to starry night. Twice a small bubble comes up over Cella, a grey tabby, and twice she eats it so as not to interrupt. When his story is over and has floated away, she opens her mouth and out come both bitten bubbles and one with a heart. He smiles, and she hiccups one more.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "let-them-finish",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "listening without interrupting",
+    "cat animation",
+    "pixel art",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Her friend talks until night, and the cat eats her replies",
+    "c": "Whose stories do you never interrupt?",
+    "rotulo": "Go on, I'm listening"
+  },
+  "comentario_fijado": "Are you the talker or the listener?"
+}

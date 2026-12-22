@@ -1,0 +1,68 @@
+{
+  "slug": "phone-keys-wallet-yt",
+  "titulo": "Phone, keys, wallet: me patting my pockets",
+  "clave": "2027-01-02|phone-keys-wallet-yt",
+  "sale_utc": "2027-01-02T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "At base camp Cella pats her belly and pulls out a phone, a fish, her keys, a whole floor lamp and at last her wallet. Up on the summit she pats herself again and plants the lamp in the snow, lit.\n\nFor the friend who does the pocket check every time.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #PhoneKeysWallet #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Night at base camp under a huge white mountain and the Milky Way. Cella, a grey tabby, sits by the glowing tent and pats her belly, which turns out to be her pocket: she pulls out a phone, then a fish, then her keys, then a whole floor lamp that she quickly puts back, and at last a wallet. She says phone, keys and wallet, walks off between the tents, and on the summit she pats herself once more and plants the lamp in the snow, lit. The words on screen: me patting my pockets before I leave.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "phone-keys-wallet",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "phone keys wallet",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "leaving the house"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Phone, fish, keys and a floor lamp come out of one cat's belly",
+    "c": "What is in your pockets right now?",
+    "rotulo": "Phone, keys, wallet"
+  },
+  "comentario_fijado": "What do you forget most: phone, keys or wallet?"
+}

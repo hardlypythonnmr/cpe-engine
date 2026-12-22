@@ -1,0 +1,68 @@
+{
+  "slug": "stop-the-beep-yt",
+  "titulo": "Me beating the timer before it beeps",
+  "clave": "2026-12-30|stop-the-beep-yt",
+  "sale_utc": "2026-12-30T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella stops the microwave at 0:01, then comes down on a thread of wool to do it all again. When the door opens, what she was heating is another timer.\n\nFor the friend who stops the microwave at 0:01.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #MicrowaveTimer #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dark kitchen at night. Cella, a grey tabby, hunts a microwave that counts down from 0:05, the numbers shining in her pupils, and slaps the button at 0:01. She sets it again and comes back down from the ceiling on a thread of red wool, turning slowly the wrong way, until her nose touches the button, at 0:01 again. The door opens: on the plate there is only another timer, and it says 0:05. The text stays: me beating the timer before it beeps.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "stop-the-beep",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "microwave timer",
+    "funny cat animation",
+    "pixel art",
+    "kitchen",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The microwave countdown shines in this cat's eyes",
+    "c": "What do you race for no reason?",
+    "rotulo": "One second left"
+  },
+  "comentario_fijado": "What do you heat up most often at night?"
+}

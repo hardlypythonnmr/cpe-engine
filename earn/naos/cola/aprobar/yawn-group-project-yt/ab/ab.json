@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "yawn-group-project-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Yawns are a group project",
+   "miniatura": "../portada.jpg",
+   "sha256": "f42394d24a3300d2aaf9c7d16db8b80d2de86604d995b5d4063981d37387677e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Every yawn on this train gets a cat paw inside",
+   "miniatura": "b.jpg",
+   "sha256": "d7b093994f43d683ecc0a90382c5cd1b4f78e1063e2a96be912b9ee0e988ca65",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/yawn-group-project.py@5.80s, no words",
+    "sha256_cuadro": "d7b093994f43d683ecc0a90382c5cd1b4f78e1063e2a96be912b9ee0e988ca65"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Are you yawning yet?",
+   "miniatura": "c.jpg",
+   "sha256": "3914c585c814c6a77ea6f58e3a3e0e7f34927b30cf7dc7b03fa62c18bab3f510",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Ready for yours",
+   "fuente": {
+    "origen": "engine/films/yawn-group-project.py@10.20s, label only",
+    "sha256_cuadro": "3914c585c814c6a77ea6f58e3a3e0e7f34927b30cf7dc7b03fa62c18bab3f510"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 23,
+  "b-c": 39
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6407f9f19ccee170"
+}

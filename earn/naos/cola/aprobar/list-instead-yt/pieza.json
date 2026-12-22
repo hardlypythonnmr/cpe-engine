@@ -1,0 +1,68 @@
+{
+  "slug": "list-instead-yt",
+  "titulo": "Me writing the list instead of doing it",
+  "clave": "2026-12-31|list-instead-yt",
+  "sale_utc": "2026-12-31T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella has a laptop, a phone, a lamp, a letter and an empty bowl waiting. She gives each one a sticky note, and the last note lands on her own forehead.\n\nFor whoever writes a list and already feels better.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ToDoList #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "An attic on a rainy day, with a laptop, a ringing phone, a flickering lamp, a sealed letter and an empty bowl in a row on the floor. Cella, a grey tabby with a pencil in her mouth, touches none of them: she writes a sticky note for each one and slaps it on, email, call, fix, reply, buy. The last note, plan, lands on her own forehead, and she stares, then walks out backwards wearing it. The words on screen: me writing the list instead of doing it.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "list-instead",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "to do list",
+    "funny cat animation",
+    "pixel art",
+    "procrastination",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The last sticky note goes on this cat's own forehead",
+    "c": "What has been on your list the longest?",
+    "rotulo": "It's on the list"
+  },
+  "comentario_fijado": "What did you last cross off your list?"
+}

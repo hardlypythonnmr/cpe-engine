@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "stop-the-beep-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:53:46Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me beating the timer before it beeps",
+   "miniatura": "../portada.jpg",
+   "sha256": "a58ef506233aabaea251c1ea6d513c9c22977716c67202d1a770b924fc4bc1d0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The microwave countdown shines in this cat's eyes",
+   "miniatura": "b.jpg",
+   "sha256": "df400da09f758c7ebf994166ec72222a660b3ca165163dd340faad505a57f95a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/stop-the-beep.py@3.50s, no words",
+    "sha256_cuadro": "df400da09f758c7ebf994166ec72222a660b3ca165163dd340faad505a57f95a"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you race for no reason?",
+   "miniatura": "c.jpg",
+   "sha256": "52309aaad90118c07f41d17ee29d27dc7546b49d396e41a6c8536b05527aca5f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One second left",
+   "fuente": {
+    "origen": "engine/films/stop-the-beep.py@4.95s, label only",
+    "sha256_cuadro": "52309aaad90118c07f41d17ee29d27dc7546b49d396e41a6c8536b05527aca5f"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 29,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "afb681a635bc7ee7"
+}

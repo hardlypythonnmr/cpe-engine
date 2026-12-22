@@ -1,0 +1,68 @@
+{
+  "slug": "lost-my-own-point-yt",
+  "titulo": "Me losing the point of my own story",
+  "clave": "2026-12-31|lost-my-own-point-yt",
+  "sale_utc": "2026-12-31T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On a rooftop on New Year's Eve, Cella is telling Mocho a story when her red yarn rolls off the ledge. She asks what she was saying and climbs on his head to look. He has had a paw on the thread all along.\n\nFor the friend who stops mid-story to ask what they were saying.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LosingYourTrainOfThought #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "On a rooftop on New Year's Eve, Cella, a grey tabby, tells Mocho, a dark tabby, a story that goes so anyway, and then, while she bats a ball of red yarn along the ledge. The ball rolls off the roof, a firework opens, and she asks what was I saying, sniffs the ledge and climbs on his head to look for it. He has had a paw on the thread all along, hands it back and says the dog, and the ball flies up and lands on her head. The words on screen: me losing the point of my own story.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "lost-my-own-point",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "losing your train of thought",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "new year's eve"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She climbs onto another cat's head to look for her story",
+    "c": "When did you last lose your own point?",
+    "rotulo": "Where was I?"
+  },
+  "comentario_fijado": "Who in your family tells the longest stories?"
+}

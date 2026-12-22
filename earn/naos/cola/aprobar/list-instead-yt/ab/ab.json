@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "list-instead-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me writing the list instead of doing it",
+   "miniatura": "../portada.jpg",
+   "sha256": "d22940e7cfb55a07c70a68ab9b68821d5c27512aab17e94d3c113cfafe08a50a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The last sticky note goes on this cat's own forehead",
+   "miniatura": "b.jpg",
+   "sha256": "a252c3fbf0ade9aeda67397a79efc899699a5ec43b54c752770dfeae9e09fa78",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/list-instead.py@8.50s, no words",
+    "sha256_cuadro": "a252c3fbf0ade9aeda67397a79efc899699a5ec43b54c752770dfeae9e09fa78"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What has been on your list the longest?",
+   "miniatura": "c.jpg",
+   "sha256": "6a65138aeead6740af202adcde475e4971ca7539d64024dab9674de1b9fec063",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's on the list",
+   "fuente": {
+    "origen": "engine/films/list-instead.py@6.30s, label only",
+    "sha256_cuadro": "6a65138aeead6740af202adcde475e4971ca7539d64024dab9674de1b9fec063"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 34,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2b8542a1120e03dd"
+}

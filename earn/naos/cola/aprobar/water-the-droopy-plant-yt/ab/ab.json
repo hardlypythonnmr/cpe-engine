@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "water-the-droopy-plant-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:53:59Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Cella waters a plant that isn't hers",
+   "miniatura": "../portada.jpg",
+   "sha256": "edfb9ec066d652497abc4dbe4f19f6219ad2e3edb8d7ea8d37973c8404d9d85d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The cat and the plant droop, then grow back together",
+   "miniatura": "b.jpg",
+   "sha256": "5a8f612209332b8e970d04d5fd780c70d94801388125b9a5d318280ac4c2ad53",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/water-the-droopy-plant.py@8.50s, no words",
+    "sha256_cuadro": "5a8f612209332b8e970d04d5fd780c70d94801388125b9a5d318280ac4c2ad53"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Whose plant are you keeping alive?",
+   "miniatura": "c.jpg",
+   "sha256": "42b452114750f6daa6a6205e4d782e98941b04078212a3ca655d7ab0177c2a12",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Not my plant",
+   "fuente": {
+    "origen": "engine/films/water-the-droopy-plant.py@1.40s, label only",
+    "sha256_cuadro": "42b452114750f6daa6a6205e4d782e98941b04078212a3ca655d7ab0177c2a12"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 5,
+  "a-c": 29,
+  "b-c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7b8963ebb5aff740"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "tidy-for-guests-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:53:53Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me tidying up before guests arrive",
+   "miniatura": "../portada.jpg",
+   "sha256": "aef6bdf964334adb550f4bcc17c7c1952a61ce00a3ea99951521a5a39f8d737c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three cats in party hats are still dancing inside her wardrobe",
+   "miniatura": "b.jpg",
+   "sha256": "0fe4e02dcb01070d714999b87a850055da3c48315a698b0a8d1afa32ce6709fd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/tidy-for-guests.py@10.00s, no words",
+    "sha256_cuadro": "0fe4e02dcb01070d714999b87a850055da3c48315a698b0a8d1afa32ce6709fd"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where do you hide the mess?",
+   "miniatura": "c.jpg",
+   "sha256": "51ebdcf8d830bb405c4a54c2470fca1350d737f532a52b9fec87b855fe1408f4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Don't open it",
+   "fuente": {
+    "origen": "engine/films/tidy-for-guests.py@6.60s, label only",
+    "sha256_cuadro": "51ebdcf8d830bb405c4a54c2470fca1350d737f532a52b9fec87b855fe1408f4"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 20,
+  "a-c": 27,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "350aaa1498f29e63"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "lost-my-own-point-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:05Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me losing the point of my own story",
+   "miniatura": "../portada.jpg",
+   "sha256": "5d1b2bdde5d7100c93f9c0f3087e2f340d66c139d11c58ce92dfb287ef8158bf"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She climbs onto another cat's head to look for her story",
+   "miniatura": "b.jpg",
+   "sha256": "15eafac349f2272e63f57ef65dbe8caee3d680a84bf78bc1c8b5573f51da57dd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/lost-my-own-point.py@7.70s, no words",
+    "sha256_cuadro": "15eafac349f2272e63f57ef65dbe8caee3d680a84bf78bc1c8b5573f51da57dd"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When did you last lose your own point?",
+   "miniatura": "c.jpg",
+   "sha256": "97a90bd25afb15bdcc77062f7a0b4fe874d8c841e5be2f5f3e2290ea41575406",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Where was I?",
+   "fuente": {
+    "origen": "engine/films/lost-my-own-point.py@8.90s, label only",
+    "sha256_cuadro": "97a90bd25afb15bdcc77062f7a0b4fe874d8c841e5be2f5f3e2290ea41575406"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 24,
+  "a-c": 21,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a15b453afec06f6b"
+}

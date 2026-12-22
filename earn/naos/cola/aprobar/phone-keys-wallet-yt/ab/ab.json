@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "phone-keys-wallet-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Phone, keys, wallet: me patting my pockets",
+   "miniatura": "../portada.jpg",
+   "sha256": "b34ddb20abcd4b5c0795491ce082a512021c9a5d61dd405fb988d974a5438f17"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Phone, fish, keys and a floor lamp come out of one cat's belly",
+   "miniatura": "b.jpg",
+   "sha256": "da2d74aa77a43e39aae3b60215e291bd8138cc4712e6acace0edb4cbc3b8d713",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/phone-keys-wallet.py@5.60s, no words",
+    "sha256_cuadro": "da2d74aa77a43e39aae3b60215e291bd8138cc4712e6acace0edb4cbc3b8d713"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What is in your pockets right now?",
+   "miniatura": "c.jpg",
+   "sha256": "30cbc106ae4cd4f3d306e0558a5b2ea4e01cc419219c92ef6f2a8c95c7f305fb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Phone, keys, wallet",
+   "fuente": {
+    "origen": "engine/films/phone-keys-wallet.py@6.50s, label only",
+    "sha256_cuadro": "30cbc106ae4cd4f3d306e0558a5b2ea4e01cc419219c92ef6f2a8c95c7f305fb"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 25,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0e2e2c8ce021dacb"
+}

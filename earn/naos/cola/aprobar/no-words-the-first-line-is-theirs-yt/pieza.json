@@ -1,0 +1,68 @@
+{
+  "slug": "no-words-the-first-line-is-theirs-yt",
+  "titulo": "Jan 1: the first name on the calendar is a friend's",
+  "clave": "2027-01-01|no-words-the-first-line-is-theirs-yt",
+  "sale_utc": "2027-01-01T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On New Year's morning the calendar turns to Saturday the 2nd, and Cella walks across the typewriter keys to write Bruno. Bruno sees his name and hugs her so hard that the o goes on and on.\n\nFor whoever puts someone else on the calendar first.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #NewYear #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "New Year's morning at a desk by a forest window, with a party hat left over from the night and a calendar page that says jan 1 in a typewriter. The page turns to sat 2, and Cella, a grey tabby, walks across the keys and types Bruno. Bruno, a big brown cat who was looking out of the window, sees his name and hugs her so hard that the o goes on and on. The words on screen: jan 1, the first name on it is theirs, and on the last card: for whoever puts someone else on the calendar first, choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "no-words-the-first-line-is-theirs",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "no claim; the calendar is right: 1 January 2027 is a Friday, 2 January a Saturday"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "new year",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "friendship"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Bruno hugs so hard that the cat stays pressed on the o key",
+    "c": "Whose name goes first on your calendar?",
+    "rotulo": "Their name first"
+  },
+  "comentario_fijado": "Who gets your first free Saturday this year?"
+}

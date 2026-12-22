@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "no-words-the-first-line-is-theirs-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:54:10Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Jan 1: the first name on the calendar is a friend's",
+   "miniatura": "../portada.jpg",
+   "sha256": "5190033ab5bd8ead1b57164ee25a1bbeea81a974e2f08f07228c9c0663390bc9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Bruno hugs so hard that the cat stays pressed on the o key",
+   "miniatura": "b.jpg",
+   "sha256": "69881401548f90cfed7a2afc74234319cd23e00459cfcd68387979fc41616e0f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/no-words-the-first-line-is-theirs.py@8.10s, no words",
+    "sha256_cuadro": "69881401548f90cfed7a2afc74234319cd23e00459cfcd68387979fc41616e0f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Whose name goes first on your calendar?",
+   "miniatura": "c.jpg",
+   "sha256": "89420edaeb1cc2807cfb8b99be9d5edb6091eae4c81cc939518362e9965461d0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Their name first",
+   "fuente": {
+    "origen": "engine/films/no-words-the-first-line-is-theirs.py@6.60s, label only",
+    "sha256_cuadro": "89420edaeb1cc2807cfb8b99be9d5edb6091eae4c81cc939518362e9965461d0"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 21,
+  "b-c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0c863c9095a296e9"
+}
