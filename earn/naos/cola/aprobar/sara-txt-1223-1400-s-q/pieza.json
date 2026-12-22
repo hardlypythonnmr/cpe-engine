@@ -1,0 +1,36 @@
+{
+ "titulo": "hoy hay luna llena en mi signo",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: hoy hay luna llena en mi signo. no respondo por lo que escriba después de las 8:28. antes tampoco.",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool, one still per piece, big words over it; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "slug": "sara-txt-1223-1400-s-q",
+ "clave": "2026-12-23|sara-txt-1223-1400-s-q",
+ "sale_utc": "2026-12-23T19:00:00Z",
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}

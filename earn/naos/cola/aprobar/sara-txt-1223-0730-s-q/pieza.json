@@ -1,0 +1,36 @@
+{
+ "titulo": "página uno: portarme bien",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: página uno: portarme bien. hice café, lavé la taza, regué las matas y contesté todos los mensajes. eran las siete y media de la mañana y ya me sobraba día. así que arranqué la hoja. por eso mi libreta empieza en la págin",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool, one still per piece, big words over it; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "slug": "sara-txt-1223-0730-s-q",
+ "clave": "2026-12-23|sara-txt-1223-0730-s-q",
+ "sale_utc": "2026-12-23T12:30:00Z",
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}
