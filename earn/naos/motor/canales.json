@@ -96,8 +96,9 @@
    "ia_obligatoria": true,
    "ia_nota": "Sara is an AI-generated persona and says so. Every piece must carry pieza.json 'sintetico': true; the line refuses a sara piece with false or no 'sintetico' (publicar.py check 'ia', accion_reel.py datos). With it, Reels, images and carousels go out with Meta's AI label (is_ai_generated). Stories carry no per-post label in the line; the account carries the AI-generated profile label, set by N in the app.",
    "identidad": "n-system: the Sara Salazar persona brief (N's)",
-   "medir": false,
-   "medir_nota": "Not in the daily read (medir_diario.py) yet: medir.yml holds no SARA_* key and medir.py reads only naos and mercury. Turning it on is a later PR.",
+   "medir": true,
+   "medir_args": ["--dias", "7", "--historias-h", "24"],
+   "medir_nota": "In the daily read since 22-dec-2026: followers and post stats in medicion/sara/. Only the last 7 days of posts, and stories only while Meta still gives their insights (24 h): she posts about 20 a day and the job has 10 minutes.",
    "nombre_nota": "The engine key is 'sara' (marca_motor and pieza.json 'marca'), so the engine's own <MARCA>_* names are her registry names: SARA_PAGES_REPO, SARA_PAGES_BASE, SARA_PAGINA_TOKEN, SARA_INSTAGRAM_TOKEN. No alias layer like nombres_dd.py.",
    "pages": {
     "repo_variable": "SARA_PAGES_REPO",

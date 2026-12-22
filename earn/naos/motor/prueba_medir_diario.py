@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """prueba_medir_diario.py: dry tests of the one daily read (medir_diario.py and .github/workflows/medir.yml). Stdlib + pyyaml.
 
-No network and no secrets: the command runner is a fake. What is checked: both channels are read with read-only commands
+No network and no secrets: the command runner is a fake. What is checked: every channel is read with read-only commands
 only, ids come from canales.json, the workflow has one short daily job off the busy hours, never posts or comments, and
 commits only measurement files.
 """
-import contextlib, csv, datetime as dt, io, os, re, sys, tempfile, unittest
+import contextlib, csv, datetime as dt, io, os, re, subprocess, sys, tempfile, unittest
+from unittest import mock
 
 import yaml
 
@@ -32,24 +33,22 @@ class TestOrdenes(unittest.TestCase):
                                    ahora=dt.datetime(2026, 11, 26, 18, 47, tzinfo=dt.timezone.utc))
         return rc, out.getvalue()
 
-    def test_solo_lecturas_de_los_dos_canales(self):
+    def test_solo_lecturas_de_los_tres_canales(self):
         ords = medir_diario.ordenes(self.reg)
-        self.assertEqual([(c, q) for c, q, _ in ords], [("naos", "medir"), ("naos", "salud"), ("deedee", "medir"), ("deedee", "salud")])
+        self.assertEqual([(c, q) for c, q, _ in ords], [(c, q) for c in ("naos", "deedee", "sara") for q in ("medir", "salud")])
         for _, q, argv in ords:
             guion = os.path.relpath(argv[1], AQUI)
             self.assertIn(guion, ("medir.py", os.path.join("instagram", "ig.py")))
             if guion.endswith("ig.py"):
                 self.assertEqual(argv[-1], "salud")  # the only ig.py order here: read-only
-        self.assertEqual([a[3] for _, _, a in ords], ["naos", "naos", "mercury", "mercury"])
+        self.assertEqual([a[3] for _, _, a in ords], ["naos", "naos", "mercury", "mercury", "sara", "sara"])
+        self.assertEqual([a[4:] for _, q, a in ords if q == "medir"], [[], [], ["--dias", "7", "--historias-h", "24"]])
         self.assertTrue(all("--seco" in a for _, q, a in medir_diario.ordenes(self.reg, seco=True) if q == "medir"))
 
     def test_un_canal_con_medir_false_no_entra_en_la_lectura_del_dia(self):
-        """sara is in the registry for the publishing line but not in the daily read yet (medir.yml holds no SARA_* key)."""
-        self.assertIs(self.reg["sara"]["medir"], False)
-        self.assertNotIn("sara", {c for c, _, _ in medir_diario.ordenes(self.reg)})
         reg = {k: dict(v) for k, v in self.reg.items()}
-        reg["sara"]["medir"] = True
-        self.assertEqual([(c, q) for c, q, _ in medir_diario.ordenes(reg) if c == "sara"], [("sara", "medir"), ("sara", "salud")])
+        reg["sara"]["medir"] = False
+        self.assertNotIn("sara", {c for c, _, _ in medir_diario.ordenes(reg)})
 
     def test_los_ids_salen_de_canales_json(self):
         vistos = []
@@ -68,8 +67,12 @@ class TestOrdenes(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("deedee salud", out)
         filas = list(csv.DictReader(open(self.salud, encoding="utf-8")))
-        self.assertEqual([(f["canal"], f["resultado"]) for f in filas], [("naos", "OK"), ("deedee", "FAIL")])
+        self.assertEqual([(f["canal"], f["resultado"]) for f in filas], [("naos", "OK"), ("deedee", "FAIL"), ("sara", "OK")])
         self.assertEqual(filas[1]["detalle"], "FAIL: the token is for @otra")
+
+    def test_un_canal_lento_falla_solo_y_no_tumba_a_los_de_despues(self):
+        with mock.patch.object(medir_diario.subprocess, "run", side_effect=subprocess.TimeoutExpired("medir.py", 240)):
+            self.assertEqual(medir_diario.correr_orden(["medir.py"], {}), (1, "FAIL: no answer after 240 s"))
 
     def test_en_seco_no_escribe(self):
         rc, _ = self.correr(["--seco"], lambda argv, e: (0, "OK\n"))
@@ -115,6 +118,12 @@ class TestFlujo(unittest.TestCase):
         self.assertTrue(usados)
         self.assertLessEqual(usados - {"DD_YOUTUBE_API_KEY"}, nombres)
         self.assertNotIn("GITHUB_TOKEN", usados)
+
+    def test_sara_entra_con_su_llave_y_se_guarda_su_carpeta(self):
+        job = self.wf["jobs"]["medir"]
+        leer = next(p for p in job["steps"] if p.get("id") == "leer")
+        self.assertEqual(leer["env"]["SARA_INSTAGRAM_TOKEN"], "${{ secrets.SARA_INSTAGRAM_TOKEN }}")
+        self.assertIn("earn/naos/medicion/sara", job["steps"][-1]["run"].split())
 
     def test_los_flujos_viejos_quedaron_en_el_archivo(self):
         vivos = os.listdir(os.path.dirname(FLUJO))

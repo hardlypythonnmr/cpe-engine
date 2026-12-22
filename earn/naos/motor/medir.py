@@ -15,6 +15,10 @@ ejecutivo. No publica, no despacha, no escribe nada en Meta ni en YouTube.
                                                    de NAOS. El corte de NAOS (sin --canal) deja fuera las piezas de Mercury. En la columna
                                                    `tipo` va la serie de la pieza
 
+  python3 earn/naos/motor/medir.py --canal sara --dias 7 --historias-h 24
+                                                   Sara: sus archivos en medicion/sara/, sin YouTube (no tiene canal) y sin las historias
+                                                   de más de 24 h (Meta ya no da sus insights y cada una costaba cinco pedidos)
+
 Facebook (solo mercury): fb-publicados.csv con el cliente de fb_pagina.py; alcance = post_total_media_view_unique, vistas =
 post_media_view, me_gusta = reacciones; sin token o con la API caída no escribe filas FB.
 
@@ -106,6 +110,12 @@ def piezas(filas, ahora, dias):
         if m and f["canal"] == "short":
             yt[m.group(1)] = {"slug": f["slug"], "canal": "short", "publicado_utc": f.get("sale_utc") or pub}
     return ig, yt
+
+
+def sin_youtube(canal):
+    """True si motor/canales.json dice que el canal de esa marca no tiene YouTube (sara): no se le pide nada a YouTube."""
+    reg = json.loads((MOTOR / "canales.json").read_text(encoding="utf-8"))["canales"]
+    return any(c["marca_motor"] == canal and not c["plataformas"]["youtube"].get("activo") for c in reg.values())
 
 
 def leer_ig(ig_piezas, canal="naos"):
@@ -258,7 +268,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dias", type=int, default=30)
     ap.add_argument("--seco", action="store_true")
-    ap.add_argument("--canal", default="naos", help="naos (por defecto) o mercury: sus piezas, su token y sus archivos")
+    ap.add_argument("--canal", default="naos", help="naos (por defecto), mercury o sara: sus piezas, su token y sus archivos")
+    ap.add_argument("--historias-h", type=int, help="deja fuera las historias de Instagram publicadas hace más de estas horas")
     ap.add_argument("--una-al-dia", metavar="HH:MM", nargs="?", const="16:41",
                     help="para la ronda de la operadora (mesa 20-nov): solo después de esa hora UTC y si hoy no hay corte de ese canal")
     a = ap.parse_args()
@@ -283,6 +294,9 @@ def main():
     ig_p, yt_p = piezas([f for f in publicados() if marca_de(f["slug"]) == a.canal], ahora, a.dias)
     if a.canal != "naos":
         tp = {s: m[1] for s, m in _marcas.items()}  # en otro canal el tipo es la serie
+    if a.historias_h:
+        desde = (ahora - dt.timedelta(hours=a.historias_h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ig_p = {k: p for k, p in ig_p.items() if p["canal"] != "historia" or p["publicado_utc"] >= desde}
     filas = []
     ig_ins, seg_ig = leer_ig(ig_p, a.canal)
     if ig_ins is None:  # la cuenta de Instagram de ese canal no está conectada: no se escriben filas vacías
@@ -296,7 +310,10 @@ def main():
                       "me_gusta": num(m.get("likes")), "comentarios": num(m.get("comments", m.get("replies"))),
                       "tiempo_medio_s": round(m["ig_reels_avg_watch_time"] / 1000, 1)
                       if m.get("ig_reels_avg_watch_time") else "", "retencion_pct": "", "subs": "", "vistas_comprometidas": ""})
-    stats, extra, seg_yt = leer_yt(yt_p, ahora, a.canal) if yt_p or a.canal != "naos" else ({}, {}, None)
+    if sin_youtube(a.canal):
+        yt_p, stats, extra, seg_yt = {}, {}, {}, None
+    else:
+        stats, extra, seg_yt = leer_yt(yt_p, ahora, a.canal) if yt_p or a.canal != "naos" else ({}, {}, None)
     if stats is None:  # YouTube could not be read: no empty rows
         stats, extra, yt_p = {}, {}, {}
     for vid, p in yt_p.items():

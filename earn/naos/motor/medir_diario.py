@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""medir_diario.py: the one daily read-only measurement of both channels (N, 25-nov-2026: "one daily read").
+"""medir_diario.py: the one daily read-only measurement of every channel (N, 25-nov-2026: "one daily read").
 
   python3 earn/naos/motor/medir_diario.py [--seco]
 
 .github/workflows/medir.yml runs it once a day. For each channel in canales.json:
-  medir.py --canal <marca_motor>     per-piece metrics and followers (YouTube, Instagram; Facebook for Dee Dee), GET only
+  medir.py --canal <marca_motor>     per-piece metrics and followers (YouTube, Instagram; Facebook for Dee Dee), GET only,
+                                     plus the channel's "medir_args" (sara: the last 7 days, stories only while live)
   ig.py --marca <marca_motor> salud  Instagram token health and account (GET only), one row in medicion/salud-cuentas.csv
 Account ids, Page id and handles come from canales.json (publicar.entorno_motor, the same mapping the publishing line
 uses), so nobody edits a workflow when a handle changes. It posts nothing, comments nothing, edits no account and opens
@@ -26,17 +27,21 @@ def ordenes(reg, seco=False):
     """(canal, what, argv) for every read of the day. Only medir.py and ig.py salud: both GET only."""
     out = []
     for canal, cfg in reg.items():
-        if cfg.get("medir") is False:  # a channel the daily read does not cover yet (sara: no keys in medir.yml)
+        if cfg.get("medir") is False:  # a channel the daily read does not cover yet
             continue
         m = cfg["marca_motor"]
-        out.append((canal, "medir", [PY, os.path.join(AQUI, "medir.py"), "--canal", m] + (["--seco"] if seco else [])))
+        out.append((canal, "medir", [PY, os.path.join(AQUI, "medir.py"), "--canal", m] + cfg.get("medir_args", [])
+                    + (["--seco"] if seco else [])))
         if cfg["plataformas"]["instagram"].get("activo"):
             out.append((canal, "salud", [PY, os.path.join(AQUI, "instagram", "ig.py"), "--marca", m, "salud"]))
     return out
 
 
 def correr_orden(argv, entorno):
-    p = subprocess.run(argv, capture_output=True, text=True, env=entorno, stdin=subprocess.DEVNULL, timeout=240)
+    try:
+        p = subprocess.run(argv, capture_output=True, text=True, env=entorno, stdin=subprocess.DEVNULL, timeout=240)
+    except subprocess.TimeoutExpired:  # a slow channel fails alone; the ones after it are still read
+        return 1, "FAIL: no answer after 240 s"
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
@@ -70,7 +75,7 @@ def main(argv=None, ejecutar=correr_orden, reg=None, entorno=None, salud=SALUD, 
     if fallas:
         print("medir: these reads failed (nothing was posted or changed): " + ", ".join(fallas))
         return 1
-    print("medir: both channels read.")
+    print("medir: every channel read.")
     return 0
 
 

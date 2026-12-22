@@ -254,6 +254,27 @@ class TestMedir(Base):
         self.assertNotIn("MERCURYvid", " ".join(p["url"] for p in self.yt.pedidos))
         self.assertFalse(any("mercury" in p["data"] + p["auth"] for p in self.yt.pedidos))
 
+    def test_sara_mide_lo_suyo_sin_youtube_y_sin_historias_viejas(self):
+        for slug in ("sara-foto", "sara-historia-hoy", "sara-historia-vieja"):
+            os.makedirs(os.path.join(self.cola, slug))
+            json.dump({"slug": slug, "marca": "sara"}, open(os.path.join(self.cola, slug, "pieza.json"), "w"))
+        hace = lambda h: (AHORA - dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        filas = [{"slug": s, "canal": c, "media_id": m, "publicado_utc": hace(h), "url_short": ""} for s, c, m, h in
+                 (("sara-foto", "imagen", "IGSARA1", 48), ("sara-historia-hoy", "historia", "IGSARA2", 3),
+                  ("sara-historia-vieja", "historia", "IGSARA3", 30), ("a-cup-left-warm", "reel", "IGNAOS1", 3))]
+        os.environ["SARA_INSTAGRAM_TOKEN"] = "EAAtokenFALSOdeSARA1234567890"
+        os.environ["SARA_INSTAGRAM_USER_ID"] = "17841400000000111"
+        self.addCleanup(os.environ.pop, "SARA_INSTAGRAM_TOKEN", None)
+        self.addCleanup(os.environ.pop, "SARA_INSTAGRAM_USER_ID", None)
+        with mock.patch.object(medir, "publicados", lambda: filas):
+            self.medir("--canal", "sara", "--dias", "7", "--historias-h", "24")
+        self.assertEqual(sorted(f["slug"] for f in self.filas("sara", "metricas-piezas.csv")), ["sara-foto", "sara-historia-hoy"])
+        self.assertEqual([(f["plataforma"], f["seguidores"]) for f in self.filas("sara", "seguidores.csv")], [("IG", "77")])
+        self.assertTrue(all(m[0] == "sara" and "SARA" in m[1] for m in self.meta))
+        self.assertFalse(any("IGSARA3" in m[2] or "IGNAOS1" in m[2] for m in self.meta))
+        self.assertEqual(self.yt.pedidos, [])  # she has no YouTube channel: nothing is asked of YouTube
+        self.assertFalse(os.path.exists(self.ruta("medicion", "seguidores.csv")))
+
     def test_seco_no_escribe(self):
         self.mercury()
         out, _ = self.medir("--canal", "mercury", "--seco")
