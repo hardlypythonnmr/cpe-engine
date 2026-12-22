@@ -126,8 +126,12 @@ class Memoria:
         cuerpo = ("Sara did not answer these and will not answer these people again (possible minor, self-harm, abuse, a threat, "
                   "a sexual disclosure, money or legal). Please read them and decide what to do. This repository is public, so "
                   "nothing about them is written here.\n\n" + "\n".join(lineas) + "\n\n" + "\n".join(marcas))
+        nota = {"title": f"Sara: {len(avisos)} message(s) for N", "body": cuerpo, "labels": [ETIQUETA]}
+        dueno = os.environ.get("GITHUB_REPOSITORY", "").split("/")[0]
+        if dueno:   # assigned to the repository's owner, as Cella's notes are, so that GitHub tells him
+            nota["assignees"] = [dueno]
         try:
-            hecho = pedir("POST", "issues", {"title": f"Sara: {len(avisos)} message(s) for N", "body": cuerpo, "labels": [ETIQUETA]})
+            hecho = pedir("POST", "issues", nota)
         except Exception as e:  # noqa: BLE001
             raise ListaError(f"no se pudo escribir ({type(e).__name__})") from None
         # GitHub drops labels silently when the token may not set them, and without the label the block would never be read again

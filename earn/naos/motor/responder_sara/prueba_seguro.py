@@ -205,7 +205,7 @@ class GitHub:
     """The issues API: GET pages of 100, POST one."""
 
     def __init__(self, cuerpos=(), falla=None):
-        self.cuerpos, self.falla, self.titulos = list(cuerpos), falla, []
+        self.cuerpos, self.falla, self.titulos, self.asignados = list(cuerpos), falla, [], []
 
     def __call__(self, metodo, ruta, cuerpo=None):
         if self.falla == metodo:
@@ -215,6 +215,7 @@ class GitHub:
             return [{"body": b} for b in self.cuerpos[(pagina - 1) * 100:pagina * 100]]
         self.cuerpos.append(cuerpo["body"])
         self.titulos.append(cuerpo["title"])
+        self.asignados.append(cuerpo.get("assignees"))
         return {"number": len(self.cuerpos)}
 
 
@@ -252,6 +253,12 @@ class Lista(unittest.TestCase):
             self.assertIn("<!-- sara-no:", todo)
             self.corrida(gh, canal, [(mensaje, 60)], quien="17841400000000009")
             self.assertEqual(len(gh.cuerpos), 1, "the same message is reported once")
+
+    def test_la_nota_se_asigna_al_dueno(self):
+        gh = GitHub()
+        with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "dueno/repo"}):
+            self.corrida(gh, "ig", [("i want out", 60)])
+        self.assertEqual(gh.asignados, [["dueno"]])
 
     def test_lista_ilegible_o_con_otra_llave(self):
         with self.assertRaises(MEM.ListaError):
