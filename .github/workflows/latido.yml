@@ -76,3 +76,6 @@ jobs:
           # Sara's retry net: GitHub's schedule runs it only about 5 times a day. Here, after the sleep, the one-offs of this
           # beat have had their turn; its own job still checks PUBLICAR_SARA.
           gh workflow run sara-reintento.yml --ref main -R "$GITHUB_REPOSITORY" || echo "::warning::sara-reintento did not start"
+          # Sara's Facebook copies (N, 22-dec): each must go out before N's approval closes, 3 h after its slot, and GitHub's
+          # schedule alone misses that. seco=false: the workflow is dry by default.
+          gh workflow run sara-facebook.yml --ref main -R "$GITHUB_REPOSITORY" -f seco=false || echo "::warning::sara-facebook did not start"

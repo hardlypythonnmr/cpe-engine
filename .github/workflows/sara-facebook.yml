@@ -1,0 +1,49 @@
+# sara facebook: copies Sara's feed posts from Instagram to her Facebook Page (N, 22-dec-2026: "Same posts as Instagram, from Tue 22").
+# It takes the place of the Claude session that did this by hand, so it costs no model usage. fb_sara_copias.py fires publicar.yml with
+# donde=facebook, one run at a time; every check of the line still runs there.
+# Timing: N's approval of a piece closes 3 h after its slot and publicar.py refuses it from then on. GitHub's schedule on this repo is late
+# and skips runs, so latido.yml also starts this job at every beat. The crons below are the second net, after her feed slots (13:00 to 02:00 UTC).
+# STOP IT: disable this workflow in the Actions tab (stops the copies only), or set PUBLICAR_SARA to off (stops all of Sara's posting).
+name: sara facebook
+
+on:
+  schedule:
+    - cron: "47 1,2,14,16,18,21,23 * * *"
+  workflow_dispatch:
+    inputs:
+      seco:
+        description: "dry: lists what it would copy, fires nothing"
+        type: boolean
+        default: true
+
+permissions:
+  actions: write  # dispatch publicar.yml and read its runs
+  contents: read  # the ledgers and the claim refs
+
+# One pass at a time, so two passes never fire the same piece.
+concurrency:
+  group: sara-facebook
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    if: vars.PUBLICAR_SARA == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100  # at most 6 runs of up to 15 minutes each
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          lfs: false
+          sparse-checkout: |
+            earn/naos/motor
+      - name: Copy Sara's feed posts to her Facebook Page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+          SECO: ${{ github.event_name == 'workflow_dispatch' && inputs.seco }}
+        run: |
+          args=(--repo "$GITHUB_REPOSITORY")
+          [ "$SECO" = "true" ] || args+=(--apply)
+          python3 earn/naos/motor/fb_sara_copias.py "${args[@]}"
