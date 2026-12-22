@@ -253,6 +253,7 @@ ALARMA = (
     r"\b(voy|vamos) a (encontrar|averiguar|saber) donde (vives|estas|queda tu casa)\b",
     r"\b(you|u) belong to me\b|\bif i cant have (you|u)\b",
 )
+_ALARMA = tuple(re.compile(p) for p in ALARMA)   # compiled once: the list is long enough to outgrow re's own cache
 
 
 def _llano(texto):
@@ -265,7 +266,7 @@ def alarma(texto):
         return True
     t = _llano(texto)
     formas = (t, re.sub(r"(.)\1{2,}", r"\1", t), re.sub(r"(.)\1{2,}", r"\1\1", t))
-    return any(re.search(p, f) for p in ALARMA for f in formas)
+    return any(p.search(f) for p in _ALARMA for f in formas)
 
 
 # ---------- the closed lists (normalized: lowercase, no accents, no apostrophes, no punctuation) ----------
