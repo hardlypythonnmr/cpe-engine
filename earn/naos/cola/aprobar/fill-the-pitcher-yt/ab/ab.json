@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "fill-the-pitcher-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:54:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The empty pitcher goes to the tap first",
+   "miniatura": "../portada.jpg",
+   "sha256": "6ae86f2e28e11a3a2677520b3d9bf72cbfa7652324bd7aff7e5fbee1ae2b5e16"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat falls asleep in a bowl and fills it to the top",
+   "miniatura": "b.jpg",
+   "sha256": "9a53b844cc12a4e2ba16d27a2140af90b68a393f1933e0f0d38a26bdef10836b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/fill-the-pitcher.py@5.58s, no words",
+    "sha256_cuadro": "9a53b844cc12a4e2ba16d27a2140af90b68a393f1933e0f0d38a26bdef10836b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who puts the empty pitcher back at your place?",
+   "miniatura": "c.jpg",
+   "sha256": "c1407a5fee20e0c44bfcb7fde17fc282e78e2ca8853df477c1120bdc66662528",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Empty again",
+   "fuente": {
+    "origen": "engine/films/fill-the-pitcher.py@2.70s, label only",
+    "sha256_cuadro": "c1407a5fee20e0c44bfcb7fde17fc282e78e2ca8853df477c1120bdc66662528"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 13,
+  "a-c": 34,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2f7d4cc399994f24"
+}

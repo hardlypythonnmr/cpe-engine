@@ -1,0 +1,68 @@
+{
+  "slug": "book-the-slot-yt",
+  "titulo": "Eight-thirty, booked",
+  "clave": "2026-12-22|book-the-slot-yt",
+  "sale_utc": "2026-12-22T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "\"I'll find the time.\" \"Eight-thirty, booked.\" Cella bats the note onto the clock and lies down on top of it until nobody reaches for it any more.\n\nFor whoever puts the task on a clock time instead of waiting to find one.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WorkHumor #Procrastination #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A clock shop at night. Cella, a grey tabby, and a Siamese cat sit on the workbench beside a digital clock that says 8:30, with a yellow note that says draft above it. The Siamese says: I'll find the time. Cella answers: eight-thirty, booked, and bats the note onto the clock. The Siamese looks shocked, then says: ...ok, it's real now. Cella is already loafing on top of the clock, and stares until the other cat stops reaching for the note. Words on screen: me booking it on the clock. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "book-the-slot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "work humor",
+    "procrastination",
+    "cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat lies on the clock until the note stays put",
+    "c": "When exactly are you going to do it?",
+    "rotulo": "I'll find the time"
+  },
+  "comentario_fijado": "Which task of yours needs an hour of its own?"
+}

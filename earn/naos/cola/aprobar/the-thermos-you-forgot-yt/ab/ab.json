@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "the-thermos-you-forgot-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:54:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The thing you forgot",
+   "miniatura": "../portada.jpg",
+   "sha256": "3f9a6f6ad7a994409a419c3b0d1b658f413e8303c53fad74443cc0e18765935b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat rides a thermos through the snow to catch you",
+   "miniatura": "b.jpg",
+   "sha256": "0ec6c03a59c3eb0cd3c136a5885c9ee15a23c3b61d9ffe5f14d3ed11e2124038",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/the-thermos-you-forgot.py@6.82s, no words",
+    "sha256_cuadro": "0ec6c03a59c3eb0cd3c136a5885c9ee15a23c3b61d9ffe5f14d3ed11e2124038"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you always leave behind?",
+   "miniatura": "c.jpg",
+   "sha256": "ef9aa2ba1620b70b8b056166440ce16c600a61f6302cdac764f37eaaabc5ff92",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You forgot this",
+   "fuente": {
+    "origen": "engine/films/the-thermos-you-forgot.py@3.30s, label only",
+    "sha256_cuadro": "ef9aa2ba1620b70b8b056166440ce16c600a61f6302cdac764f37eaaabc5ff92"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 20,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3d2bdcf05b2e9521"
+}

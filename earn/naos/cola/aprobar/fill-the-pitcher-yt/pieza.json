@@ -1,0 +1,68 @@
+{
+  "slug": "fill-the-pitcher-yt",
+  "titulo": "The empty pitcher goes to the tap first",
+  "clave": "2026-12-22|fill-the-pitcher-yt",
+  "sale_utc": "2026-12-22T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella finds the pitcher empty and takes it to the tap. The big bowl next to it is empty too, so she takes care of that one herself.\n\nFor whoever puts the pitcher back full.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #KitchenHumor #Roommates #NAOS",
+  "sintetico": true,
+  "alt": "A sunny kitchen above a green valley. Cella, a grey tabby, pats an empty glass pitcher and says: empty. She hits the tap, and the pitcher fills to the top. Then she sees the big glass bowl next to it, also empty, jumps in and falls asleep, filling it completely. The text says: me filling it back up before I forget. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "fill-the-pitcher",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "kitchen humor",
+    "roommates",
+    "cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat falls asleep in a bowl and fills it to the top",
+    "c": "Who puts the empty pitcher back at your place?",
+    "rotulo": "Empty again"
+  },
+  "comentario_fijado": "Who fills the pitcher where you live?"
+}

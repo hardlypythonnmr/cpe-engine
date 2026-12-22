@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "book-the-slot-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:54:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Eight-thirty, booked",
+   "miniatura": "../portada.jpg",
+   "sha256": "fb2111aeb73ba42d1d4b72579f1a9cc235483e8c627d866802a7f7711f266416"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat lies on the clock until the note stays put",
+   "miniatura": "b.jpg",
+   "sha256": "a38087312db5c451eb69433cd7a6c5016cf14e5ee536538f1bcd050857ade313",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/book-the-slot.py@5.58s, no words",
+    "sha256_cuadro": "a38087312db5c451eb69433cd7a6c5016cf14e5ee536538f1bcd050857ade313"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When exactly are you going to do it?",
+   "miniatura": "c.jpg",
+   "sha256": "69616c724bed0fde425f23e3f5c1ec858729618683d69f9dc6b3af67558181e6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I'll find the time",
+   "fuente": {
+    "origen": "engine/films/book-the-slot.py@2.70s, label only",
+    "sha256_cuadro": "69616c724bed0fde425f23e3f5c1ec858729618683d69f9dc6b3af67558181e6"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 10,
+  "b-c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "69143aa04422cf2f"
+}
