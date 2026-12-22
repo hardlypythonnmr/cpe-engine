@@ -2,7 +2,10 @@
 
   Blocked for good: whoever sent a risk signal (seguro.py "escalate"). Kept in the GitHub issues for N as keyed codes
                     (close_friends.codigo). The repository is public: never an id, a handle or a word anyone wrote.
-  Held:             whoever has, anywhere in what was read, a message not on her lists, however old.
+                    A flag from a comment writes NOTHING in it (a note would point at the comment). It goes to the private
+                    repository (notas_privadas.py) or, without one, nowhere: the comment is read again on every run.
+  Held:             whoever has, anywhere in what was read, a message not on her lists. Comments are read back over
+                    every post of the last 90 days.
                     Nothing is stored: it is read again from the platforms on every run.
 
 If the block list cannot be read or written, or the key behind the codes changed, nothing is sent.
@@ -12,10 +15,14 @@ import datetime as dt
 import json
 import os
 import re
+import sys
 import urllib.request
 
 import close_friends as CF
 import seguro as SG
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import notas_privadas as NP  # noqa: E402
 
 ETIQUETA = "sara-responder"
 POR_NOTA = 100   # people and messages per issue (an issue body holds 65,536 characters)
@@ -26,11 +33,7 @@ class ListaError(Exception):
     """The block list is not usable: nothing may be sent."""
 
 
-def pedir_github():
-    """pedir(method, route, body) against this repository's API, or None outside the workflow."""
-    tok, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
-    if not tok or not repo:
-        return None
+def _api(tok, repo):
     cab = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"}
 
     def pedir(metodo, ruta, cuerpo=None):
@@ -40,6 +43,21 @@ def pedir_github():
             return json.load(r)
 
     return pedir
+
+
+def pedir_github():
+    """pedir(method, route, body) against this repository's API, or None outside the workflow."""
+    tok, repo = os.environ.get("GITHUB_TOKEN", ""), os.environ.get("GITHUB_REPOSITORY", "")
+    return _api(tok, repo) if tok and repo else None
+
+
+def pedir_privado():
+    """pedir() against the private notes repository; None when it is not configured, ListaError when it is and cannot be used."""
+    try:
+        p = NP.privado()
+    except NP.NotasError as e:
+        raise ListaError(str(e)) from None
+    return _api(*p) if p else None
 
 
 def claves_dm(persona, instagram):
@@ -56,39 +74,48 @@ class Memoria:
         self.guardados = set()   # codes of people blocked in earlier runs
         self.avisados = set()    # codes of messages already reported to N
         self.viejo = ""          # text of the earlier notes (they used to mark messages by id)
-        self.nuevos = set()      # keys of people flagged in this run (in memory only)
-        self.avisos = {}         # message key -> (channel, when)
+        self.nuevos = set()      # keys of people flagged in a private message in this run (in memory only)
+        self.de_comentarios = set()   # keys of people flagged in a comment: written to the private repository or nowhere
+        self.avisos = {}         # message key -> (channel, when, link of the post)
         self.raro = set()        # keys of people with something not on her lists in what was read
 
-    def oir(self, claves, texto, cuando, mensaje, canal, usuario="", dm=False, ahora=None):
+    def oir(self, claves, texto, cuando, mensaje, canal, usuario="", dm=False, ahora=None, enlace=""):
         """One message from somebody else, on any channel. Called for every message read, answered or not."""
         claves = [k for k in claves if k]
         cat = SG.clasificar(texto, usuario, dm=dm, ahora=ahora)[0]
         if cat == "escalate":
-            self.nuevos.update(claves)
-            self.avisos.setdefault(str(mensaje), (canal, cuando))
+            (self.nuevos if canal.endswith("message") else self.de_comentarios).update(claves)
+            self.avisos.setdefault(str(mensaje), (canal, cuando, enlace))
         elif cat == "skip":
             self.raro.update(claves)
 
     def bloqueada(self, claves):
-        return any(k and (k in self.nuevos or (self.codigo(k) or "") in self.guardados) for k in claves)
+        return any(k and (k in self.nuevos or k in self.de_comentarios or (self.codigo(k) or "") in self.guardados) for k in claves)
 
     def calla(self, claves):
         """True when she sends this person nothing: blocked, or something unrecognised from them in what was read."""
         return self.bloqueada(claves) or any(k in self.raro for k in claves)
 
-    def cargar(self, pedir):
-        """Reads every note to N: the blocks, the messages already reported and the key's fingerprint."""
-        textos, pagina = [], 1
-        try:
+    def cargar(self, pedir, privado=None):
+        """Reads every note to N, private ones too: the blocks, the messages already reported and the key's fingerprint."""
+        def leer(de):
+            textos, pagina = [], 1
             while True:
-                lote = pedir("GET", f"issues?labels={ETIQUETA}&state=all&per_page=100&page={pagina}")
+                lote = de("GET", f"issues?labels={ETIQUETA}&state=all&per_page=100&page={pagina}")
                 textos += [i.get("body") or "" for i in lote]
                 if len(lote) < 100:
-                    break
+                    return textos
                 pagina += 1
+
+        try:
+            textos = leer(pedir)
         except Exception as e:  # noqa: BLE001  (only the class: an API error message may quote anything)
             raise ListaError(f"no se pudo leer ({type(e).__name__})") from None
+        if privado is not None:
+            try:
+                textos += leer(privado)
+            except Exception:  # noqa: BLE001
+                raise ListaError(NP.FALLA) from None
         self.viejo = " ".join(textos)
         marcas = MARCA.findall(self.viejo)
         huella = self.codigo("huella-de-la-llave")
@@ -101,28 +128,34 @@ class Memoria:
         self.guardados = {c for tipo, c in marcas if tipo == "no"}
         self.avisados = {c for tipo, c in marcas if tipo == "esc"}
 
-    def guardar(self, pedir):
-        """One issue with what is new: where to look, never who or what was said. Returns how many messages it reports."""
-        personas = sorted({self.codigo(k) for k in self.nuevos} - self.guardados)
+    def guardar(self, pedir, privado=None):
+        """With a private repository, everything new goes there. Without one, only what came from private messages is written, in the
+        public repository as keyed codes; a flag from a comment is written nowhere. Returns how many messages it reports."""
+        claves = self.nuevos | self.de_comentarios if privado is not None else self.nuevos
+        personas = sorted({self.codigo(k) for k in claves} - self.guardados)
         avisos = [(self.codigo(m), v) for m, v in self.avisos.items()
-                  if self.codigo(m) not in self.avisados and f"sara-esc:{m}" not in self.viejo]
+                  if (privado is not None or v[0].endswith("message"))
+                  and self.codigo(m) not in self.avisados and f"sara-esc:{m}" not in self.viejo]
         if not personas and not avisos:
             return 0
         for n in range(0, max(len(personas), len(avisos)), POR_NOTA):
-            self._nota(pedir, personas[n:n + POR_NOTA], avisos[n:n + POR_NOTA])
+            self._nota(privado or pedir, personas[n:n + POR_NOTA], avisos[n:n + POR_NOTA], privado is not None)
         return len(avisos)
 
-    def _nota(self, pedir, personas, avisos):
+    def _nota(self, pedir, personas, avisos, en_privado):
         lineas = []
-        for _, (canal, cuando) in avisos:
-            # a comment is public: a date or time here would point at it, so only private messages say when
-            privado = "message" in canal and cuando is not None
-            lineas.append(f"- {canal}" + (f", received {cuando.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M} UTC" if privado else ""))
+        for _, (canal, cuando, enlace) in avisos:
+            linea = f"- {canal}"
+            if cuando is not None:
+                linea += f", received {cuando.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M} UTC"
+            lineas.append(linea + (f", post: {enlace}" if en_privado and enlace else ""))
         marcas = [f"<!-- sara-clave:{self.codigo('huella-de-la-llave')} -->"]
         marcas += [f"<!-- sara-no:{c} -->" for c in personas] + [f"<!-- sara-esc:{c} -->" for c, _ in avisos]
         cuerpo = ("Sara did not answer these and will not answer these people again (possible minor, self-harm, abuse, a threat, "
-                  "a sexual disclosure, money or legal). Please read them and decide what to do. This repository is public, so "
-                  "nothing about them is written here.\n\n" + "\n".join(lineas) + "\n\n" + "\n".join(marcas))
+                  "a sexual disclosure, money or legal). Please read them and decide what to do. "
+                  + ("Nothing they wrote is copied here.\n\n" if en_privado else
+                     "This repository is public, so nothing about them is written here.\n\n")
+                  + "\n".join(lineas) + "\n\n" + "\n".join(marcas))
         nota = {"title": f"Sara: {len(avisos)} message(s) for N", "body": cuerpo, "labels": [ETIQUETA]}
         dueno = os.environ.get("GITHUB_REPOSITORY", "").split("/")[0]
         if dueno:   # assigned to the repository's owner, as Cella's notes are, so that GitHub tells him
@@ -132,9 +165,9 @@ class Memoria:
                 pedir("POST", "labels", {"name": ETIQUETA, "color": "b60205"})
             hecho = pedir("POST", "issues", nota)
         except Exception as e:  # noqa: BLE001
-            raise ListaError(f"no se pudo escribir ({type(e).__name__})") from None
+            raise ListaError(NP.FALLA if en_privado else f"no se pudo escribir ({type(e).__name__})") from None
         # GitHub drops labels silently when the token may not set them, and without the label the block would never be read again
         if isinstance(hecho, dict) and "labels" in hecho and ETIQUETA not in [x.get("name") for x in hecho["labels"]]:
-            raise ListaError("se escribió sin su etiqueta y no se volvería a leer")
+            raise ListaError(NP.FALLA if en_privado else "se escribió sin su etiqueta y no se volvería a leer")
         self.guardados.update(personas)
         self.avisados.update(c for c, _ in avisos)

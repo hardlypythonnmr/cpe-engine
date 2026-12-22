@@ -25,15 +25,17 @@ thread she already answered; one reply per person per 24 h; at most 10 per run a
 Instagram); 20 to 60 seconds between replies.
 
 What she may answer (seguro.py, the narrow gate of 22 Dec, every channel): only a whole message that is affection emoji, one entry of
-the closed lists, or a sincere "are you a real person?" (she is virtual). A risk signal gets no reply, a note for N and silence from
-then on; anything unrecognised silences that person for 24 h (memoria.py). Every channel is read before anything is sent, and nothing
-is sent if the block list cannot be read or written, if any read fails on any channel, or if SARA_LISTA_SAL is not set. The run log
-holds counts and categories only.
+the closed lists, or a sincere "are you a real person?" (she is virtual). A risk signal gets no reply and that person nothing more;
+anything unrecognised silences that person while it is among what is read (memoria.py). Every channel is read before anything is
+sent, comments over every page of the last 90 days, and nothing is sent if any read fails, if the notes cannot be read or written, or
+if SARA_LISTA_SAL is missing or shorter than 16 characters. Notes for N: to the private repository (SARA_NOTAS_REPO and
+SARA_NOTAS_TOKEN) when set; without it only flags from private messages are noted in this one, and a flag from a comment writes
+nothing. The public log shows what was read and sent, never a count of what was flagged or skipped.
 
 Facebook (N, 16 Dec 2026: "Haz el resto para dejar todo esto listo y armado con respuestas a comentarios y mensajes"): after the
 Instagram rounds, ronda_fb answers top-level comments on her Page's posts (POST /{comment-id}/comments, text only) and ronda_dm with
 plataforma="messenger" answers Messenger conversations of the Page (same rules and photo hook as Instagram DMs). Switch: modo_fb.txt.
-Both Facebook rounds read and write with the Page token, print counts and categories only, and never turn the run red.
+Both Facebook rounds read and write with the Page token and print only what was read and sent, by category.
 
 Time: every send loop stops before the run's budget (SARA_PRESUPUESTO_MIN, default 12 minutes from the start) so the workflow's
 timeout is never hit in the middle of a reply; what was left is counted as "sin tiempo" and waits for the next run.
@@ -50,6 +52,7 @@ import random
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -192,6 +195,30 @@ def control(texto, cat):
     return True
 
 
+TOPE_PAGINAS = 200   # per edge and run; more than this counts as a failed read, so nothing is sent from a partial picture
+
+
+class LecturaIncompleta(Exception):
+    clase = "PAGINAS"
+
+
+def paginas(lee, ruta, params):
+    """Every page of an edge, following its cursor from the first call. A next page that cannot be asked for, or more than
+    TOPE_PAGINAS of them, is a failed read."""
+    despues = {}
+    for _ in range(TOPE_PAGINAS):
+        r = lee(ruta, {**params, **despues}) or {}
+        yield r.get("data") or []
+        mas = r.get("paging") or {}
+        if not mas.get("next"):
+            return
+        cursor = (mas.get("cursors") or {}).get("after")
+        if not cursor or despues.get("after") == cursor:
+            break
+        despues = {"after": cursor}
+    raise LecturaIncompleta()
+
+
 def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic, modo_like="apagado",
           lotes=None, historial=None, memoria=None):
     """lotes (banco_sara.cargar()): compose from the batch banks; None keeps replies.json. historial: what she already said this run.
@@ -204,40 +231,62 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
            "likes_parados": False}
     historial = historial if historial is not None else BS.L.Historial()
     memoria = memoria if memoria is not None else MEM.Memoria()
-    medios = api.get("me/media", {"fields": "id,permalink,timestamp,comments_count,caption", "limit": "40"}).get("data", [])
-    hilos, hechos24, usuarios24, dijeron = [], 0, set(), set()   # dijeron: told in the last 24 h that she is virtual
-    for m in medios:
+    def viejo(m):
         t = ts(m.get("timestamp"))
-        if not m.get("comments_count") or (t and ahora - t > dt.timedelta(days=DIAS_POSTS)):
+        return bool(t and ahora - t > dt.timedelta(days=DIAS_POSTS))
+
+    medios, primeros = [], set()   # primeros: the posts she may answer on (the first page); the others are only listened to
+    for n, tanda in enumerate(paginas(api.get, "me/media", {"fields": "id,permalink,timestamp,comments_count,caption", "limit": "40"})):
+        medios += tanda
+        if not n:
+            primeros = {m.get("id") for m in tanda}
+        if tanda and all(viejo(m) for m in tanda):
+            break
+    hilos, hechos24, usuarios24, dijeron = [], 0, set(), set()   # dijeron: told in the last 24 h that she is virtual
+
+    def oir(x, canal, m):
+        u = x.get("username") or ""
+        if u != yo:
+            memoria.oir([f"ig:{u.lower()}"] if u else [], x.get("text"), ts(x.get("timestamp")), x.get("id"), canal, usuario=u, ahora=ahora,
+                        enlace=m.get("permalink", ""))
+
+    for m in medios:
+        if not m.get("comments_count") or viejo(m):
             continue
         res["posts"] += 1
         try:
-            cs = api.get(f"{m['id']}/comments", {"fields": "id,text,timestamp,username,replies{id,text,timestamp,username}", "limit": "50"}).get("data", [])
+            tandas = paginas(api.get, f"{m['id']}/comments", {"fields": "id,text,timestamp,username,replies{id,text,timestamp,username}", "limit": "50"})
+            for n, cs in enumerate(tandas):
+                for c in cs:   # remembered as it is read, before any early return: one bad message silences the person everywhere
+                    oir(c, "Instagram comment", m)
+                    respuestas = (c.get("replies") or {}).get("data") or []
+                    for r in respuestas:
+                        oir(r, "Instagram comment reply", m)
+                    if ((c.get("replies") or {}).get("paging") or {}).get("next"):   # more replies than came with the comment
+                        respuestas = []
+                        for mas in paginas(api.get, f"{c['id']}/replies", {"fields": "id,text,timestamp,username", "limit": "50"}):
+                            for r in mas:
+                                oir(r, "Instagram comment reply", m)
+                            respuestas += mas
+                    res["comentarios"] += 1
+                    propia = False
+                    for r in respuestas:
+                        if r.get("username") == yo:
+                            propia = True
+                            tr = ts(r.get("timestamp"))
+                            historial.anotar(r.get("text"), c.get("username"), tr)
+                            if tr and ahora - tr <= dt.timedelta(hours=24):
+                                hechos24 += 1
+                                usuarios24.add(c.get("username"))
+                                if SG.ya_dijo_virtual(r.get("text")):
+                                    dijeron.add(c.get("username"))
+                    if not n and m["id"] in primeros:
+                        hilos.append((m, c, propia))
         except Exception as e:  # one post failing must not stop the others
             res["errores"].append(f"leer comentarios de un post: {getattr(e, 'clase', type(e).__name__)}")
             if getattr(e, "clase", "") in FATALES:
                 res["fatal"] = True
                 return res
-            continue
-        for c in cs:   # remembered as it is read, before any early return: one bad message silences the person everywhere
-            for x, canal in [(c, "Instagram comment")] + [(r, "Instagram comment reply") for r in ((c.get("replies") or {}).get("data") or [])]:
-                u = x.get("username") or ""
-                if u != yo:
-                    memoria.oir([f"ig:{u.lower()}"] if u else [], x.get("text"), ts(x.get("timestamp")), x.get("id"), canal, usuario=u, ahora=ahora)
-        for c in cs:
-            res["comentarios"] += 1
-            propia = False
-            for r in ((c.get("replies") or {}).get("data") or []):
-                if r.get("username") == yo:
-                    propia = True
-                    tr = ts(r.get("timestamp"))
-                    historial.anotar(r.get("text"), c.get("username"), tr)
-                    if tr and ahora - tr <= dt.timedelta(hours=24):
-                        hechos24 += 1
-                        usuarios24.add(c.get("username"))
-                        if SG.ya_dijo_virtual(r.get("text")):
-                            dijeron.add(c.get("username"))
-            hilos.append((m, c, propia))
     res["hechos_24h"] = hechos24
     candidatos = []
     for m, c, propia in hilos:
@@ -426,33 +475,33 @@ def _iso_t(d):
     return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def leer_conversaciones(api, plataforma):
-    """(threads, class of the failure or None): the 30 latest threads with 20 messages each. If Meta refuses that much in one go, the
-    same is asked in pages of 5 threads. Whatever was read before a failure comes back too, to be remembered."""
+def leer_conversaciones(api, plataforma, desde=None):
+    """(threads, class of the failure or None): every thread, 30 to a page with 20 messages each, following the cursor from the first
+    call, back to a page whose threads were all last touched before `desde`. If Meta refuses that much in one go, the same is asked
+    in pages of 5 threads. Whatever was read before a failure comes back too, to be remembered."""
     campos = "id,updated_time,messages.limit(20){%s}" % CAMPOS_MENSAJE
 
-    def pide(**mas):
-        return api.pg_get(f"{api.page_id}/conversations", {"platform": plataforma, "limit": "30", "fields": campos, **mas})
+    def todas(limite, convs):
+        params = {"platform": plataforma, "limit": limite, "fields": campos}
+        for tanda in paginas(api.pg_get, f"{api.page_id}/conversations", params):
+            convs += tanda
+            if desde and tanda and all((ts(c.get("updated_time")) or desde) < desde for c in tanda):
+                break
 
+    primero, en_cinco = [], []
     try:
-        return pide().get("data", []), None
+        todas("30", primero)
+        return primero, None
     except Exception as e:  # noqa: BLE001  (only the class goes out)
         clase = getattr(e, "clase", type(e).__name__)
-        if clase in FATALES:
-            return [], clase
-    convs, despues = [], {}
+        if clase in FATALES or clase == LecturaIncompleta.clase:
+            return primero, clase
     try:
-        for _ in range(6):
-            r = pide(limit="5", **despues)
-            convs += r.get("data", [])
-            pagina = r.get("paging") or {}
-            cursor = (pagina.get("cursors") or {}).get("after")
-            if not pagina.get("next") or not cursor:
-                break
-            despues = {"after": cursor}
+        todas("5", en_cinco)
     except Exception as e:  # noqa: BLE001
-        return convs, getattr(e, "clase", type(e).__name__)
-    return convs, None
+        vistos = {c.get("id") for c in en_cinco}
+        return en_cinco + [c for c in primero if c.get("id") not in vistos], getattr(e, "clase", type(e).__name__)
+    return en_cinco, None
 
 
 def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, modo_img="apagado", banco=None, plataforma="instagram",
@@ -477,7 +526,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     res = {"modo": modo, "plataforma": plataforma, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
            "errores": [], "fatal": False, "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0, "sin_tiempo": 0,
            "privado": 0, "capturas": 0}
-    convs, fallo = leer_conversaciones(api, plataforma)
+    convs, fallo = leer_conversaciones(api, plataforma, desde=ahora - dt.timedelta(days=DIAS_POSTS))
     if fallo:
         res["errores"].append(f"leer conversaciones: {fallo}")
         res["fatal"] = fallo in FATALES
@@ -694,9 +743,7 @@ def resumen_dm(res, titulo="mensajes directos", con_texto=True):
     """Language and category only: never an id, the planned line or anything the person wrote."""
     n = len(res["para_responder"])
     l = [f"responder-sara · {titulo} · modo {res['modo']} · {res['conversaciones']} conversaciones leídas",
-         f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (no se tocan): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
-    if res.get("motivos"):
-        l.append("  omitidos por: " + ", ".join(f"{k} {v}" for k, v in sorted(res["motivos"].items())))
+         f"  para responder ahora: {n}, enviados: {res['enviados']}"]
     if res.get("sin_tiempo"):
         l.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     if res.get("lista"):
@@ -747,8 +794,18 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
     if not pagina:
         res["errores"].append("sin ID de Página")
         return res
+    def viejo(p):
+        t = ts(p.get("created_time"))
+        return bool(t and ahora - t > dt.timedelta(days=DIAS_POSTS))
+
     try:
-        posts = api.pg_get(f"{pagina}/posts", {"fields": CAMPOS_FB, "limit": POSTS_FB}).get("data", []) or []
+        posts, primeros = [], set()   # primeros: the posts she may answer on (the first page); the others are only listened to
+        for n, tanda in enumerate(paginas(api.pg_get, f"{pagina}/posts", {"fields": CAMPOS_FB, "limit": POSTS_FB})):
+            posts += tanda
+            if not n:
+                primeros = {p.get("id") for p in tanda}
+            if tanda and all(viejo(p) for p in tanda):
+                break
     except Exception as e:  # noqa: BLE001  (the round skips cleanly)
         clase = getattr(e, "clase", type(e).__name__)
         res["errores"].append(f"leer posts de la Página: {clase}")
@@ -758,36 +815,68 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
     historial = historial if historial is not None else BS.L.Historial()
     memoria = memoria if memoria is not None else MEM.Memoria()
     hilos, hechos24, usuarios24, dijeron = [], 0, set(), set()   # dijeron: told in the last 24 h that she is virtual
+
+    def oir(x, canal, p):
+        uid = str((x.get("from") or {}).get("id") or "")
+        if uid not in propios:
+            memoria.oir([f"fb:{uid}"] if uid else [], x.get("message"), ts(x.get("created_time")), x.get("id"), canal, ahora=ahora,
+                        enlace=p.get("permalink_url", ""))
+
+    def comentarios(p):
+        """(comment, is on the first page), every page of the post."""
+        primera = p.get("comments") or {}
+        vistos = set()
+        for c in primera.get("data") or []:
+            vistos.add(c.get("id"))
+            yield c, True
+        if (primera.get("paging") or {}).get("next"):
+            campos = "id,message,created_time,from,can_comment,comment_count,comments.limit(25){id,from,created_time,message}"
+            for tanda in paginas(api.pg_get, f"{p['id']}/comments", {"filter": "toplevel", "fields": campos, "limit": "50"}):
+                for c in tanda:
+                    if c.get("id") not in vistos:
+                        vistos.add(c.get("id"))
+                        yield c, False
+
     for p in posts:
-        t = ts(p.get("created_time"))
-        cs = (p.get("comments") or {}).get("data") or []
-        if not cs or (t and ahora - t > dt.timedelta(days=DIAS_POSTS)):
+        if not (p.get("comments") or {}).get("data") or viejo(p):
             continue
         res["posts"] += 1
-        for c in cs:
-            res["comentarios"] += 1
-            de = str((c.get("from") or {}).get("id") or "")
-            respuestas = (c.get("comments") or {}).get("data") or []
-            propia = False
-            for r in respuestas:
-                if str((r.get("from") or {}).get("id") or "") in propios:
-                    propia = True
-                    tr = ts(r.get("created_time"))
-                    historial.anotar(r.get("message"), de, tr)
-                    if tr and ahora - tr <= dt.timedelta(hours=24):
-                        hechos24 += 1
-                        if de:
-                            usuarios24.add(de)
-                            if SG.ya_dijo_virtual(r.get("message")):
-                                dijeron.add(de)
-            incompleto = int(c.get("comment_count") or 0) > len(respuestas)
-            hilos.append((p, c, de, propia or incompleto))
+        try:
+            for c, en_primera in comentarios(p):
+                de = str((c.get("from") or {}).get("id") or "")
+                respuestas = (c.get("comments") or {}).get("data") or []
+                leidas = len(respuestas)   # threads with more replies than came with the comment stay closed to her, as before
+                oir(c, "Facebook comment", p)
+                for r in respuestas:
+                    oir(r, "Facebook comment reply", p)
+                if ((c.get("comments") or {}).get("paging") or {}).get("next"):
+                    respuestas = []
+                    for mas in paginas(api.pg_get, f"{c['id']}/comments", {"fields": "id,from,created_time,message", "limit": "50"}):
+                        for r in mas:
+                            oir(r, "Facebook comment reply", p)
+                        respuestas += mas
+                res["comentarios"] += 1
+                propia = False
+                for r in respuestas:
+                    if str((r.get("from") or {}).get("id") or "") in propios:
+                        propia = True
+                        tr = ts(r.get("created_time"))
+                        historial.anotar(r.get("message"), de, tr)
+                        if tr and ahora - tr <= dt.timedelta(hours=24):
+                            hechos24 += 1
+                            if de:
+                                usuarios24.add(de)
+                                if SG.ya_dijo_virtual(r.get("message")):
+                                    dijeron.add(de)
+                if en_primera and p.get("id") in primeros:
+                    hilos.append((p, c, de, propia or int(c.get("comment_count") or 0) > leidas))
+        except Exception as e:  # noqa: BLE001  (one post failing must not stop the others)
+            clase = getattr(e, "clase", type(e).__name__)
+            res["errores"].append(f"leer comentarios de un post: {clase}")
+            if clase in FATALES:
+                res["fatal"] = True
+                return res
     res["hechos_24h"] = hechos24
-    for p, c, _, _ in hilos:
-        for x, canal in [(c, "Facebook comment")] + [(r, "Facebook comment reply") for r in ((c.get("comments") or {}).get("data") or [])]:
-            uid = str((x.get("from") or {}).get("id") or "")
-            if uid not in propios:
-                memoria.oir([f"fb:{uid}"] if uid else [], x.get("message"), ts(x.get("created_time")), x.get("id"), canal, ahora=ahora)
     cand = []
     for p, c, de, cerrado in hilos:
         tc, texto = ts(c.get("created_time")), (c.get("message") or "").strip()
@@ -858,8 +947,7 @@ def resumen_fb(res):
     """Counts and categories only: never an id, a person's name or what they wrote."""
     l = [f"responder-sara · Facebook comentarios · modo {res['modo']} · {res['posts']} posts con comentarios, {res['comentarios']} comentarios leídos",
          f"  la Página ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_FB_DIA})",
-         f"  para responder ahora: {len(res['para_responder'])}, enviados: {res['enviados']}, dudosos (con respuesta comodín si TODOS): {res['dudosos']}, "
-         f"omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+         f"  para responder ahora: {len(res['para_responder'])}, enviados: {res['enviados']}"]
     if texto_likes(res):
         l.append(f"  modo_like {res['modo_like']}: {texto_likes(res)}")
     if res.get("sin_tiempo"):
@@ -876,7 +964,7 @@ def _parte(r, fotos=False):
         return "apagado"
     if isinstance(r, str):
         return r
-    s = f"modo {r['modo']}, {r['enviados']} enviados de {len(r['para_responder'])}, a N {len(r['escalar'])}"
+    s = f"modo {r['modo']}, {r['enviados']} enviados de {len(r['para_responder'])}"
     if fotos and r.get("modo_imagen", "apagado") != "apagado":
         s += f", fotos {r.get('imagenes_enviadas', 0)} enviadas de {sum(1 for x in r['para_responder'] if x.get('imagen'))}"
     if texto_likes(r):
@@ -978,7 +1066,7 @@ def resumen(res):
     n = len(res["para_responder"])
     lineas = [f"responder-sara · modo {res['modo']} · {res['posts']} posts con comentarios, {res['comentarios']} comentarios leídos",
               f"  ya respondió en las últimas 24 h: {res['hechos_24h']} (tope {MAX_DIA})",
-              f"  para responder ahora: {n}, enviados: {res['enviados']}, dudosos (con respuesta comodín si TODOS): {res['dudosos']}, omitidos: {res['omitidos']}, a N: {len(res['escalar'])}"]
+              f"  para responder ahora: {n}, enviados: {res['enviados']}"]
     if texto_likes(res):
         lineas.append(f"  modo_like {res['modo_like']}: {texto_likes(res)}")
     if res.get("sin_tiempo"):
@@ -1051,6 +1139,15 @@ def escuchar(api, memoria, ahora, yo, con_dm, con_fb):
     return fallos
 
 
+MIN_SAL = 16
+_EN_BLANCO = "\u115f\u1160\u2800\u3164\uffa0"   # letters and symbols that show as nothing
+
+
+def lo_visible(s):
+    """What is left of a secret without spaces and invisible characters."""
+    return "".join(c for c in s if unicodedata.category(c)[0] not in "CZM" and c not in _EN_BLANCO)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--modo", default="")
@@ -1065,9 +1162,9 @@ def main():
     if modo == "enviar" and valvula != "on":
         print(f"responder-sara: modo enviar pero la válvula PUBLICAR_SARA es '{valvula or 'vacía'}' (no 'on'): corre en simulacro.")
         modo = "simulacro"
-    if modo == "enviar" and not os.environ.get("SARA_LISTA_SAL", "").strip():
-        print("responder-sara: falta el secreto SARA_LISTA_SAL en el repositorio: no sale nada en ningún canal. Créalo (un texto largo al "
-              "azar) y no lo cambies después; ver LEEME.md.")
+    if modo == "enviar" and len(lo_visible(os.environ.get("SARA_LISTA_SAL", ""))) < MIN_SAL:
+        print(f"responder-sara: el secreto SARA_LISTA_SAL falta o tiene menos de {MIN_SAL} caracteres visibles: no sale nada en ningún "
+              "canal. Créalo (un texto largo al azar) y no lo cambies después; ver LEEME.md.")
         return 1
     api = UnaLectura(ApiIG())
     yo = api.get("me", {"fields": "id,username"}).get("username", "")
@@ -1098,15 +1195,16 @@ def main():
         print(f"Facebook: no corrió ({e})")
         modo_fb = "apagado"
         fallos.append("Facebook (su archivo de modo no vale)")
-    memoria, pedir = MEM.Memoria(), MEM.pedir_github() if a.issue else None
+    memoria, pedir, privado = MEM.Memoria(), MEM.pedir_github() if a.issue else None, None
     try:
         if modo == "enviar" and pedir is None:
             raise MEM.ListaError("no está: falta --issue o GITHUB_TOKEN")
         if pedir is not None:
-            memoria.cargar(pedir)
+            privado = MEM.pedir_privado()
+            memoria.cargar(pedir, privado)
         fallos += escuchar(api, memoria, dt.datetime.now(dt.timezone.utc), yo, modo_dm != "apagado", modo_fb != "apagado")
         if modo == "enviar":
-            print(f"avisos nuevos para N: {memoria.guardar(pedir)}")
+            memoria.guardar(pedir, privado)   # nothing printed: a count would show that a comment was flagged
     except MEM.ListaError as e:
         print(f"responder-sara: la lista de bloqueados {e}. No sale nada.")
         if modo == "enviar":
@@ -1142,7 +1240,7 @@ def main():
     mostrar(resumen_total(res, None if modo_dm == "apagado" else rd, fb, fb_dm))
     if modo == "enviar":
         try:   # anything first seen while answering
-            memoria.guardar(pedir)
+            memoria.guardar(pedir, privado)
         except MEM.ListaError as e:
             print(f"responder-sara: la lista de bloqueados {e}.")
             return 1

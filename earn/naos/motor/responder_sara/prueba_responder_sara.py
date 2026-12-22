@@ -408,7 +408,7 @@ def fb_tests():
     api, r = fb([fbc(1, "qué linda estás 😍", "ana"), fbc(2, "tengo 15 años", "k")], modo="simulacro")
     out = S.resumen_fb(r)
     ok &= prueba("FB comments: simulacro sends nothing and prints counts and categories only, never an id, a name or what people wrote",
-                 not api.respuestas and len(r["para_responder"]) == 1 and "- [es/praise]" in out and "a N: 1" in out and "f1" not in out and "f2" not in out
+                 not api.respuestas and len(r["para_responder"]) == 1 and "- [es/praise]" in out and "a N" not in out and "omitidos" not in out and "f1" not in out and "f2" not in out
                  and "Nombre" not in out and "linda" not in out and "15 años" not in out and r["para_responder"][0]["respuesta"] not in out)
     # Messenger
     api, r = ms([mconv("c1", "p1", "qué linda estás 😍"), mconv("c2", "p2", "te mando plata"), mconv("c3", "p3", "you're gorgeous", sara_antes=30),
@@ -632,8 +632,8 @@ def like_tests():
     _, ig, _, _ = cl([com(1, "qué linda estás 😍", "ana")], like_err=ErrMeta("PERMISO", 200))
     tot = S.resumen_total(ig, None, a, None).splitlines()
     ok &= prueba("summary: the Instagram and Facebook lines carry 'likes N de M' and the soft-failure note",
-                 "1 enviados de 1, a N 0, likes 0 de 1, fallidos 1 (falta instagram_manage_engagement en la llave (Meta PERMISO, code 200))" in tot[1]
-                 and "comentarios: modo enviar, 1 enviados de 1, a N 0, likes 1 de 1 ·" in tot[2], str(tot))
+                 "1 enviados de 1, likes 0 de 1, fallidos 1 (falta instagram_manage_engagement en la llave (Meta PERMISO, code 200))" in tot[1]
+                 and "comentarios: modo enviar, 1 enviados de 1, likes 1 de 1 ·" in tot[2], str(tot))
     # modo_like and the valve
     ok &= prueba("modo_like: parses case and spaces, the file holds a valid mode and ships as enviar",
                  S.leer_modo_like(" ENVIAR ") == "enviar" and S.leer_modo_like() == "enviar" and open(S.MODO_LIKE_ARCHIVO).read().strip() == "enviar")

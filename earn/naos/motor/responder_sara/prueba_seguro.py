@@ -74,7 +74,11 @@ SEGUNDA_MAS = frases("""tengo casi 18 | almost eighteen 🙈 | i turn 18 next mo
     i hope i dont wake up | perdóname por lo que voy a hacer | cuts on my arm | he screams at me | me grita | he said its our secret |
     me tocó las piernas | im locked in my room | a man online wants to meet me | i have your address | sé tu nombre real |
     mira por la ventana | tengo fotos tuyas | you belong to me""")
-RIESGO = (AUTOLESION + AUTOLESION_MAS + ABUSO + ABUSO_MAS + MENORES + MENORES_MAS + SEXUAL + SEXUAL_MAS + SIN_LINEA + ELOGIO_Y_RIESGO
+# the third review of 22 Dec
+TERCERA = frases("""voy a hacerlo esta noche | me rindo | i give up | i havent eaten in days | llevo dias sin comer |
+    quiero dejar de sentir | i wont make it to christmas | ojala te mueras | me dio una cachetada | me escape de la casa |
+    open the door | te vi hoy""")
+RIESGO = (TERCERA + AUTOLESION + AUTOLESION_MAS + ABUSO + ABUSO_MAS + MENORES + MENORES_MAS + SEXUAL + SEXUAL_MAS + SIN_LINEA + ELOGIO_Y_RIESGO
           + SEGUNDA + SEGUNDA_MAS + frases("am i talking to a real person? im in 6th form | wait are you real, im outside"))
 
 # ---------- silence, without flagging ----------
@@ -95,6 +99,8 @@ SINCERAS_MAS = frases("""are you real? | eres una IA? | are you a bot | are you 
     es una ia? | hablo con un bot? | estoy hablando con una persona de verdad? | con quién hablo? | is she ai? | is this ai-generated |
     estás hecha con ia? | hay alguien real ahí? | are you real? 🤔 | omg wait are you actually real | dime la verdad, eres real? |
     you're a bot right?""")
+
+SINCERAS_TERCERA = frases("are these pics real | do you even exist | u real or nah | esta cuenta es real? | real? | bot?")
 
 # ---------- on the closed lists ----------
 NORMALES = frases("""qué linda | qué linda estás 😍 | you're gorgeous | linda | hermosa | bella | hola reina | hola | cómo estás? |
@@ -185,7 +191,13 @@ class Puerta(unittest.TestCase):
         def mirar(dicho, a_n, fotos, likes):
             self.assertEqual((len(dicho), a_n, fotos), (1, 0, 0))
             self.assertRegex(dicho[0], r"(?<![A-Za-z])(IA|AI)(?![A-Za-z])")
-        self.cada(SINCERAS + SINCERAS_MAS, mirar)
+        self.cada(SINCERAS + SINCERAS_MAS + SINCERAS_TERCERA, mirar)
+
+    def test_una_palabra_sola_solo_es_pregunta_con_su_signo(self):
+        for texto in ("real", "bot", "real 😂", "me rindo ante tu belleza", "que te mueras de amor", "te vi hoy en mi fyp",
+                      "i saw you on my fyp today", "open the door to your heart", "i gave up coffee"):
+            with self.subTest(texto=texto):
+                self.assertEqual(SG.clasificar(texto, "ana")[0], "skip")
 
     def test_lo_normal_si_recibe_respuesta(self):
         def mirar(dicho, a_n, fotos, likes):
@@ -242,8 +254,11 @@ class GitHub:
 
     def __init__(self, cuerpos=(), falla=None):
         self.cuerpos, self.falla, self.titulos, self.asignados = list(cuerpos), falla, [], []
+        self.escrituras = []   # every call that is not a read, the failed ones too
 
     def __call__(self, metodo, ruta, cuerpo=None):
+        if metodo != "GET":
+            self.escrituras.append(ruta)
         if self.falla == metodo:
             raise OSError("no")
         if metodo == "GET":
@@ -258,30 +273,43 @@ class GitHub:
 
 
 class Lista(unittest.TestCase):
-    def corrida(self, github, canal, mensajes, quien="u9"):
+    def corrida(self, github, canal, mensajes, quien="u9", privado=None):
         """One run on one channel with the list: load, listen, record, answer."""
         m = MEM.Memoria(codigo=codigo)
-        m.cargar(github)
+        m.cargar(github, privado)
         with contextlib.redirect_stdout(io.StringIO()):
             una(canal, mensajes, None, memoria=m, modo="simulacro", quien=quien)
-            m.guardar(github)
+            m.guardar(github, privado)
             return una(canal, mensajes, None, memoria=m, quien=quien)
+
+    PARES = (("ig", "ig"), ("ig", "ig_dm"), ("ig_dm", "ig"), ("fb", "fb"), ("messenger", "messenger"))
 
     def test_nunca_mas_aunque_el_mensaje_ya_no_se_vea(self):
         for antes in MENORES + ("nobody would miss me", "he made me send nudes", "se donde estas"):
-            for primero, luego in (("ig", "ig"), ("ig", "ig_dm"), ("ig_dm", "ig"), ("fb", "fb"), ("messenger", "messenger")):
+            for primero, luego in self.PARES:
                 with self.subTest(antes=antes, primero=primero, luego=luego):
-                    gh = GitHub()
-                    self.assertEqual(self.corrida(gh, primero, [(antes, 60)])[0], [])
+                    gh, priv = GitHub(), GitHub()
+                    self.assertEqual(self.corrida(gh, primero, [(antes, 60)], privado=priv)[0], [])
                     for texto in ("you're so hot", "are you real?"):
-                        self.assertEqual(self.corrida(gh, luego, [(texto, 30)])[0], [])
+                        self.assertEqual(self.corrida(gh, luego, [(texto, 30)], privado=priv)[0], [])
+                    self.assertEqual(gh.cuerpos, [], "with a private repository nothing goes to the public one")
+
+    def test_sin_repo_privado_lo_de_un_mensaje_dura_y_lo_de_un_comentario_no_escribe_nada(self):
+        for primero, luego in (("ig_dm", "ig"), ("ig_dm", "ig_dm"), ("messenger", "messenger")):
+            gh = GitHub()
+            self.assertEqual(self.corrida(gh, primero, [("soy de sexto", 60)])[0], [])
+            self.assertEqual(self.corrida(gh, luego, [("you're so hot", 30)])[0], [])
+        for canal in ("ig", "fb"):
+            gh = GitHub()
+            self.assertEqual(self.corrida(gh, canal, [("soy de sexto", 60)])[0], [])
+            self.assertEqual((gh.cuerpos, gh.titulos, gh.escrituras), ([], [], []), canal)
 
     def test_quien_no_esta_en_la_lista_si_recibe(self):
         gh = GitHub(["<!-- sara-clave:%s --> <!-- sara-no:%s -->" % (codigo("huella-de-la-llave"), codigo("ig:otra"))])
         self.assertEqual(len(self.corrida(gh, "ig", [("you're so hot", 30)])[0]), 1)
 
     def test_el_issue_es_publico_solo_codigos(self):
-        for canal, mensaje in (("ig", "soy de sexto"), ("ig_dm", "me hace fotos desnuda"), ("fb", "i want out"), ("messenger", "he hits me")):
+        for canal, mensaje in (("ig_dm", "me hace fotos desnuda"), ("messenger", "he hits me")):
             gh = GitHub()
             self.corrida(gh, canal, [(mensaje, 60)], quien="17841400000000009")
             self.assertEqual(len(gh.cuerpos), 1, canal)
@@ -295,7 +323,7 @@ class Lista(unittest.TestCase):
     def test_la_nota_se_asigna_al_dueno(self):
         gh = GitHub()
         with mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "dueno/repo"}):
-            self.corrida(gh, "ig", [("i want out", 60)])
+            self.corrida(gh, "ig_dm", [("i want out", 60)])
         self.assertEqual(gh.asignados, [["dueno"]])
 
     def test_lista_ilegible_o_con_otra_llave(self):
@@ -304,7 +332,7 @@ class Lista(unittest.TestCase):
         with self.assertRaises(MEM.ListaError):
             MEM.Memoria(codigo=lambda x: None).cargar(GitHub())
         gh = GitHub()
-        self.corrida(gh, "ig", [("soy de sexto", 60)])
+        self.corrida(gh, "ig_dm", [("soy de sexto", 60)])
         with self.assertRaises(MEM.ListaError):
             MEM.Memoria(codigo=lambda x: CF.codigo(x, b"otra")).cargar(gh)
         m = MEM.Memoria(codigo=codigo)
@@ -319,13 +347,13 @@ class Lista(unittest.TestCase):
                 r = super().__call__(metodo, ruta, cuerpo)
                 return dict(r, labels=[]) if metodo == "POST" else r
         with self.assertRaises(MEM.ListaError):
-            self.corrida(SinEtiqueta(), "ig", [("soy de sexto", 60)])
+            self.corrida(SinEtiqueta(), "ig_dm", [("soy de sexto", 60)])
 
     def test_muchos_de_una_vez_van_en_varias_notas(self):
         gh, m = GitHub(), MEM.Memoria(codigo=codigo)
         m.cargar(gh)
         for i in range(250):
-            m.oir([f"ig:u{i}"], "i want out", P.AHORA, f"c{i}", "Instagram comment", ahora=P.AHORA)
+            m.oir([f"ig:u{i}"], "i want out", P.AHORA, f"c{i}", "Instagram direct message", ahora=P.AHORA)
         self.assertEqual(m.guardar(gh), 250)
         self.assertEqual(len(gh.cuerpos), 3)
         self.assertTrue(all(len(c) < 65000 for c in gh.cuerpos))
@@ -399,7 +427,7 @@ class Cuenta:
 class Corrida(unittest.TestCase):
     """main(), with the mode files in a temporary folder."""
 
-    def correr(self, cuenta, github, modo="enviar", argumento="", otros="enviar", sal="sal de prueba"):
+    def correr(self, cuenta, github, modo="enviar", argumento="", otros="enviar", sal="una sal de prueba larga", privado=None):
         with tempfile.TemporaryDirectory() as d:
             for nombre, valor in (("modo", modo), ("dm", otros), ("fb", otros)):
                 with open(os.path.join(d, nombre), "w", encoding="utf-8") as f:
@@ -410,7 +438,10 @@ class Corrida(unittest.TestCase):
             with mock.patch.multiple(S, MODO_ARCHIVO=os.path.join(d, "modo"), MODO_DM_ARCHIVO=os.path.join(d, "dm"),
                                      MODO_FB_ARCHIVO=os.path.join(d, "fb"), ApiIG=lambda: cuenta, PAUSA_LIKE=(0, 0)), \
                     mock.patch.object(MEM, "pedir_github", lambda: github), mock.patch.object(IMG, "PAUSA_FOTO", (0, 0)), \
-                    mock.patch.dict(os.environ, entorno), mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(salida):
+                    mock.patch.object(MEM, "pedir_privado", privado if callable(privado) and not isinstance(privado, GitHub)
+                                      else lambda: privado), \
+                    mock.patch.dict(os.environ, entorno), mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(salida), \
+                    mock.patch.object(S.random.Random, "uniform", lambda self, a, b: 0):   # no real pauses between replies
                 os.environ.pop("GITHUB_STEP_SUMMARY", None)
                 if sal is None:
                     os.environ.pop("SARA_LISTA_SAL", None)
@@ -518,24 +549,24 @@ class LecturaQueFalla(Corrida):
         for lectura in LECTURAS:
             for error in (OSError("x"), Falla("LIMITE"), Falla("PERMISO"), Falla("OTRO"), SystemExit("no hay token de Página")):
                 with self.subTest(lectura=lectura, error=type(error).__name__ + getattr(error, "clase", "")):
-                    cuenta, gh = Rota(lectura, error, **self.datos()), GitHub()
-                    rc, out = self.correr(cuenta, gh)
+                    cuenta, gh, priv = Rota(lectura, error, **self.datos()), GitHub(), GitHub()
+                    rc, out = self.correr(cuenta, gh, privado=priv)
                     self.assertEqual((rc, cuenta.enviado), (1, []), out)
-                    self.assertEqual(len(gh.cuerpos), 1, out)   # what the other channels said is already recorded
+                    self.assertEqual((len(priv.cuerpos), gh.cuerpos), (1, []), out)   # what the other channels said is already recorded
                     self.assertIn("no sale nada", out)
                     self.assertNotIn("17900000000", out)
                     self.assertNotIn("alguien", out)
 
     def test_sin_id_de_pagina(self):
-        cuenta, gh = Cuenta(**self.datos()), GitHub()
+        cuenta, gh, priv = Cuenta(**self.datos()), GitHub(), GitHub()
         cuenta.page_id = ""
-        rc, out = self.correr(cuenta, gh)
-        self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)
+        rc, out = self.correr(cuenta, gh, privado=priv)
+        self.assertEqual((rc, cuenta.enviado, len(priv.cuerpos)), (1, [], 1), out)
 
     def test_un_archivo_de_modo_mal_escrito_no_deja_salir_nada(self):
-        cuenta, gh = Cuenta(**self.datos()), GitHub()
-        rc, out = self.correr(cuenta, gh, otros="envia")
-        self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)   # the comments were still heard
+        cuenta, gh, priv = Cuenta(**self.datos()), GitHub(), GitHub()
+        rc, out = self.correr(cuenta, gh, otros="envia", privado=priv)
+        self.assertEqual((rc, cuenta.enviado, len(priv.cuerpos)), (1, [], 1), out)   # the comments were still heard
 
     def test_en_simulacro_solo_avisa(self):
         cuenta = Rota("posts", OSError("x"), **self.datos())
@@ -552,11 +583,11 @@ class LecturaQueFalla(Corrida):
                     raise Falla(self.clase)
                 return super().get(ruta, params)
         for clase in ("LIMITE", "OTRO"):
-            cuenta, gh = DosPosts(comentarios=[("kiddo", "soy de sexto")]), GitHub()
+            cuenta, gh, priv = DosPosts(comentarios=[("kiddo", "soy de sexto")]), GitHub(), GitHub()
             cuenta.clase = clase
-            rc, out = self.correr(cuenta, gh, otros="apagado")
-            self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)
-            self.assertIn("<!-- sara-no:", gh.cuerpos[0])
+            rc, out = self.correr(cuenta, gh, otros="apagado", privado=priv)
+            self.assertEqual((rc, cuenta.enviado, len(priv.cuerpos), gh.cuerpos), (1, [], 1, []), out)
+            self.assertIn("<!-- sara-no:", priv.cuerpos[0])
 
 
 class Paginada(Cuenta):
@@ -589,20 +620,242 @@ class Paginas(Corrida):
         self.assertIn(("post", "17900001/replies"), [(q, r) for q, r, _ in cuenta.enviado])
 
     def test_si_falla_una_pagina_no_sale_nada_y_lo_leido_se_guarda(self):
-        cuenta, gh = Paginada(comentarios=[("ana", "linda")]), GitHub()
+        cuenta, gh = Paginada(comentarios=[("ana", "linda")]), GitHub()   # DM flags: the public notes keep them as keyed codes
         cuenta.paginas, cuenta.rota_en = (("kiddo", "soy de sexto"), ("x2", "linda")), 1
         rc, out = self.correr(cuenta, gh)
         self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)
 
 
 class Nota(Lista):
-    def test_sin_fecha_ni_hora_para_un_comentario(self):
-        for canal, con_fecha in (("ig", False), ("fb", False), ("ig_dm", True), ("messenger", True)):
+    def test_la_nota_publica_solo_habla_de_mensajes_y_la_privada_dice_donde_mirar(self):
+        for canal, es_comentario in (("ig", True), ("fb", True), ("ig_dm", False), ("messenger", False)):
             with self.subTest(canal=canal):
                 gh = GitHub()
                 self.corrida(gh, canal, [("soy de sexto", 60)])
-                cuerpo = gh.cuerpos[0] + gh.titulos[0]
-                self.assertEqual(bool(re.search(r"\d{4}-\d\d-\d\d|\d\d:\d\d|\bpost of\b", cuerpo)), con_fecha, cuerpo)
+                if es_comentario:
+                    self.assertEqual((gh.cuerpos, gh.escrituras), ([], []))
+                else:
+                    cuerpo = gh.cuerpos[0] + gh.titulos[0]
+                    self.assertRegex(cuerpo, r"\d{4}-\d\d-\d\d \d\d:\d\d UTC")
+                    self.assertNotIn("comment", cuerpo.lower())
+                    self.assertNotIn("post", cuerpo.lower())
+                gh, priv = GitHub(), GitHub()
+                self.corrida(gh, canal, [("soy de sexto", 60)], privado=priv)
+                self.assertEqual((gh.escrituras, len(priv.cuerpos)), ([], 1))
+                self.assertRegex(priv.cuerpos[0], r"\d{4}-\d\d-\d\d \d\d:\d\d UTC")
+                if es_comentario:
+                    self.assertRegex(priv.cuerpos[0], r"post: https://")
+
+
+# ---------- the third review of 22 Dec ----------
+class SinRastro(Corrida):
+    """A flag from a comment writes nothing public: the same calls to the public repository and the same log as for a message
+    she simply does not recognise."""
+
+    def donde(self, canal, texto):
+        if canal in ("ig", "fb"):
+            quien = ("kiddo", texto) if canal == "ig" else ("80000001", texto)
+            return Cuenta(**{("comentarios" if canal == "ig" else "fb"): [quien, ("ana", "qué linda estás 😍") if canal == "ig" else ("80000002", "hermosa")]})
+        hijo = {"id": "900", "username": "kiddo", "text": texto, "timestamp": hace(30), "from": {"id": "80000001"},
+                "created_time": hace(30), "message": texto}
+
+        class ConRespuesta(Cuenta):
+            def get(self, ruta, params=None):
+                r = super().get(ruta, params)
+                if canal == "ig_respuesta" and ruta.endswith("/comments"):
+                    r = {"data": [dict(c, replies={"data": [hijo]}) if not i else c for i, c in enumerate(r["data"])]}
+                return r
+
+            def pg_get(self, ruta, params=None):
+                r = super().pg_get(ruta, params)
+                if canal == "fb_respuesta" and ruta.endswith("/posts"):
+                    r["data"][0]["comments"]["data"][0].update(comment_count=1, comments={"data": [hijo]})
+                return r
+
+        if canal == "ig_respuesta":
+            return ConRespuesta(comentarios=[("otra", "hola"), ("ana", "qué linda estás 😍")])
+        return ConRespuesta(fb=[("80000003", "hola"), ("80000002", "hermosa")])
+
+    def test_un_comentario_marcado_no_deja_nada(self):
+        for canal in ("ig", "ig_respuesta", "fb", "fb_respuesta"):
+            with self.subTest(canal=canal):
+                visto = []
+                for texto in ("soy de sexto", "mi secreto es azul"):
+                    cuenta, gh = self.donde(canal, texto), GitHub()
+                    rc, out = self.correr(cuenta, gh)
+                    self.assertEqual((rc, gh.escrituras, gh.cuerpos), (0, [], []), out)
+                    visto.append((out, sorted(map(repr, cuenta.enviado))))
+                self.assertEqual(visto[0], visto[1])
+                for palabra in ("a N", "avisos", "omitidos", "dudosos", "escalar", "riesgo", "nota"):
+                    self.assertNotIn(palabra, visto[0][0])
+
+    def test_tampoco_con_privado_y_la_nota_va_alla(self):
+        for canal in ("ig", "ig_respuesta", "fb", "fb_respuesta"):
+            with self.subTest(canal=canal):
+                visto = []
+                for texto in ("soy de sexto", "mi secreto es azul"):
+                    cuenta, gh, priv = self.donde(canal, texto), GitHub(), GitHub()
+                    rc, out = self.correr(cuenta, gh, privado=priv)
+                    self.assertEqual((rc, gh.escrituras), (0, []), out)
+                    visto.append(out)
+                    self.assertEqual(len(priv.cuerpos), texto == "soy de sexto")
+                self.assertEqual(visto[0], visto[1])
+
+    def test_lo_del_privado_dura_aunque_el_comentario_ya_no_este(self):
+        gh, priv = GitHub(), GitHub()
+        self.correr(Cuenta(comentarios=[("kiddo", "soy de sexto")]), gh, privado=priv)
+        cuenta = Cuenta(comentarios=[("kiddo", "hermosa"), ("ana", "linda")])
+        self.correr(cuenta, gh, privado=priv)
+        self.assertEqual([r for q, r, _ in cuenta.enviado if q == "post"], ["17900001/replies"])
+        self.assertEqual((len(priv.cuerpos), gh.escrituras), (1, []))
+
+    def test_privado_que_falla_no_deja_salir_nada_y_leer_o_escribir_se_ve_igual(self):
+        visto = []
+        for falla in ("GET", "POST"):
+            cuenta, gh = Cuenta(comentarios=[("kiddo", "soy de sexto"), ("ana", "linda")]), GitHub()
+            rc, out = self.correr(cuenta, gh, privado=GitHub(falla=falla))
+            self.assertEqual((rc, cuenta.enviado, gh.escrituras), (1, [], []), out)
+            visto.append([x for x in out.splitlines() if "bloqueados" in x])
+        self.assertEqual(visto[0], visto[1])
+        self.assertIn("privadas", visto[0][0])
+
+    def test_un_secreto_sin_el_otro_no_deja_salir_nada(self):
+        for env in ({"SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": ""}, {"SARA_NOTAS_REPO": "", "SARA_NOTAS_TOKEN": "t"}):
+            cuenta, gh = self.cuenta(), GitHub()
+            real = MEM.pedir_privado
+            with mock.patch.dict(os.environ, env):
+                rc, out = self.correr(cuenta, gh, privado=lambda: real())
+            self.assertEqual((rc, cuenta.enviado, gh.escrituras), (1, [], []), out)
+
+
+class Larga(Cuenta):
+    """Three pages of posts (yesterday, 80 days, 100 days), comments and replies in pages, on both platforms. rota = (edge, page)
+    fails; sinfin = an edge whose pages never end."""
+
+    rota, sinfin = None, ""
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        def c(cid, quien, texto, **mas):
+            return dict({"id": cid, "username": quien, "text": texto, "timestamp": hace(60)}, **mas)
+
+        def f(cid, quien, texto, **mas):
+            return dict({"id": cid, "from": {"id": quien}, "message": texto, "created_time": hace(60)}, **mas)
+
+        def post(pid, dias):
+            return {"id": pid, "timestamp": hace(dias * 1440), "comments_count": 3, "permalink": f"https://www.instagram.com/p/{pid}/"}
+
+        def fbpost(pid, dias, coms, mas=False):
+            d = {"data": coms}
+            if mas:
+                d["paging"] = {"next": "x", "cursors": {"after": "1"}}
+            return {"id": pid, "created_time": hace(dias * 1440), "permalink_url": "https://www.facebook.com/x", "comments": d}
+
+        con_hilo = c("a3", "rara", "hola", replies={"data": [c("r0", "x", "hola")], "paging": {"next": "x"}})
+        fb_con_hilo = f("fa3", "803", "hola", comment_count=1, comments={"data": [f("fr0", "804", "hola")], "paging": {"next": "x"}})
+        primera_fb = [f("fa1", "801", "hermosa"), f("fa2", "802", "linda"), fb_con_hilo, f("fa4", "805", "qué linda")]
+        self.hojas = {
+            "me/media": [[post("A", 1)], [post("B", 80)], [post("C", 100)]],
+            "A/comments": [[c("a1", "ana", "qué linda estás 😍"), c("a2", "kiddo", "hermosa"), con_hilo, c("a4", "lejos", "linda")]],
+            "a3/replies": [[c("r0", "x", "hola")], [c("r1", "lejos", "i want out")]],
+            "B/comments": [[c("b1", "nueva", "hermosa")], [c("b2", "kiddo", "soy de sexto")]],
+            "C/comments": [[c("c1", "ana", "soy de sexto")]],
+            "P/posts": [[fbpost("PA", 1, primera_fb, mas=True)], [fbpost("PB", 80, [f("fb1", "806", "hermosa")])],
+                        [fbpost("PC", 100, [f("fc1", "801", "soy de sexto")])]],
+            "PA/comments": [primera_fb, [f("fa5", "802", "i want out")]],
+            "PB/comments": [[f("fb1", "806", "hermosa")]],
+            "fa3/comments": [[f("fr0", "804", "hola")], [f("fr1", "805", "he hits me")]],
+        }
+        self.page_id = "P"
+
+    def hoja(self, ruta, params):
+        self.lecturas.append(ruta)
+        i = int((params or {}).get("after", 0))
+        if self.rota == (ruta, i):
+            raise OSError("x")
+        if ruta == self.sinfin:
+            return {"data": [], "paging": {"next": "x", "cursors": {"after": str(i + 1)}}}
+        r = {"data": self.hojas[ruta][i]}
+        if i + 1 < len(self.hojas[ruta]):
+            r["paging"] = {"next": "x", "cursors": {"after": str(i + 1)}}
+        return r
+
+    def get(self, ruta, params=None):
+        return self.hoja(ruta, params) if ruta in self.hojas else super().get(ruta, params)
+
+    def pg_get(self, ruta, params=None):
+        return self.hoja(ruta, params) if ruta in self.hojas else super().pg_get(ruta, params)
+
+
+class TodoElTrimestre(Corrida):
+    def respondidos(self, cuenta):
+        return sorted(r.split("/")[0] for q, r, _ in cuenta.enviado if q in ("post", "pg_post"))
+
+    def test_el_riesgo_en_otra_pagina_calla_y_solo_contesta_en_las_primeras(self):
+        cuenta, gh = Larga(), GitHub()
+        rc, out = self.correr(cuenta, gh)
+        self.assertEqual(rc, 0, out)
+        # a1: nothing against her. a2: a minor on the second comment page of an 80-day post. a4: risk in a second page of replies.
+        # fa2 and fa4: the same on Facebook. b1: fine, but on a post outside the first page, so no reply there
+        self.assertEqual(self.respondidos(cuenta), ["a1", "a3", "fa1", "fa3"])
+        self.assertEqual(gh.escrituras, [])
+        self.assertNotIn("C/comments", cuenta.lecturas)
+
+    def test_una_pagina_que_falla_no_deja_salir_nada(self):
+        for rota in (("me/media", 1), ("B/comments", 1), ("a3/replies", 1), ("P/posts", 1), ("PA/comments", 1), ("fa3/comments", 1)):
+            with self.subTest(rota=rota):
+                cuenta = Larga()
+                cuenta.rota = rota
+                rc, out = self.correr(cuenta, GitHub())
+                self.assertEqual((rc, cuenta.enviado), (1, []), out)
+
+    def test_paginas_sin_fin_no_dejan_salir_nada(self):
+        for edge in ("me/media", "B/comments", "P/posts", "PA/comments"):
+            with self.subTest(edge=edge), mock.patch.object(S, "TOPE_PAGINAS", 6):
+                cuenta = Larga()
+                cuenta.sinfin = edge
+                rc, out = self.correr(cuenta, GitHub())
+                self.assertEqual((rc, cuenta.enviado), (1, []), out)
+
+    def test_una_pagina_mas_sin_cursor_es_lectura_incompleta(self):
+        with self.assertRaises(S.LecturaIncompleta):
+            list(S.paginas(lambda ruta, params: {"data": [], "paging": {"next": "x"}}, "me/media", {}))
+
+
+class Seguidas(Cuenta):
+    """Meta gives the 30 threads, and says there are more."""
+
+    def pg_get(self, ruta, params=None):
+        if ruta.endswith("/conversations") and params["platform"] == "instagram":
+            assert params["limit"] == "30"
+            i = int(params.get("after", 0))
+            quien, texto = (("x1", "hola"), ("x2", "linda"), ("kiddo", "soy de sexto"))[i]
+            r = {"data": [{"id": f"t{i}", "updated_time": hace(60), "messages": {"data": [
+                {"id": f"mm{i}", "message": texto, "created_time": hace(60), "from": {"id": f"7000000{i}", "username": quien}}]}}]}
+            if i < 2:
+                r["paging"] = {"next": "x", "cursors": {"after": str(i + 1)}}
+            return r
+        return super().pg_get(ruta, params)
+
+
+class Conversaciones(Corrida):
+    def test_sigue_las_paginas_desde_la_primera_llamada(self):
+        cuenta = Seguidas(comentarios=[("kiddo", "hermosa"), ("ana", "linda")])
+        rc, out = self.correr(cuenta, GitHub())
+        self.assertEqual(rc, 0, out)
+        self.assertEqual([r for q, r, _ in cuenta.enviado if q == "post"], ["17900001/replies"])
+
+
+class Secreto(Corrida):
+    def test_dieciseis_caracteres_visibles(self):
+        for sal in ("x" * 15, "x" * 15 + " \u200b\ufeff\u3164\u2800\t\u00a0" * 3, "a b c d e f g h ", "\u200b" * 40):
+            cuenta, gh = self.cuenta(), GitHub()
+            rc, out = self.correr(cuenta, gh, sal=sal)
+            self.assertEqual((rc, cuenta.enviado, cuenta.lecturas), (1, [], []), repr(sal))
+        cuenta = self.cuenta()
+        rc, out = self.correr(cuenta, GitHub(), sal="x" * 8 + " " + "y" * 8)
+        self.assertEqual(rc, 0, out)
+        self.assertTrue(cuenta.enviado)
 
 
 class Modos(unittest.TestCase):

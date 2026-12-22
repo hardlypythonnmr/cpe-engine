@@ -17,31 +17,52 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 
 This section wins over anything older below (categories, fallbacks, Close Friends, the 72 hour and 14 day windows).
 
+### What the owner sets up before turning her on
+
+1. **`SARA_LISTA_SAL`** (repository secret): a random text of **16 characters or more**, spaces and invisible characters not
+   counted. Required to send. Set it once and never change it: it is the key of the block list's codes.
+2. **Private notes (recommended, optional):**
+   - Create a **private** repository (for example `owner/sara-notas`), with Issues on. Watch it, so GitHub tells you of new notes.
+   - Create a fine-grained token limited to that repository, with **Issues: read and write** and nothing else.
+   - In this repository add the secrets **`SARA_NOTAS_REPO`** (`owner/name`) and **`SARA_NOTAS_TOKEN`** (that token). Set both or
+     neither. Cella uses the same two.
+   - With them, every note and block code goes there. If it cannot be used (one secret missing, token expired, repository not
+     private, a failed read or write), **nothing is sent** and the run turns red. Renew the token before it expires.
+3. The mode files and the valve (`PUBLICAR_SARA=on`), as below. `modo.txt` turns on every channel whose own mode file says
+   `enviar`: comments, Instagram messages, Facebook comments, Messenger, likes and photos.
+
+### Rules
+
 - **A reply goes out only when the whole message is** affection emoji (hearts, loving faces, flowers, fire, sparkles, applause),
   exactly one entry of the closed lists in `seguro.py` (compliments, flirty compliments, greetings and holiday greetings, how are
   you, where are you from, the open story questions), or a sincere "are you real?", which gets the truth: she is virtual (a
-  puzzled face with it is fine). A digit, a link, a mention, another script, any other emoji or one word outside: silence.
-  Asking where she is gets nothing.
-- **Risk** (possible minor, self-harm, abuse, violence, threat, sexual disclosure, money or legal): no reply, one note for N, and that
-  person is never answered again. A risk signal in a DM silences their comments too, because every channel is read before anything
-  is sent. Instagram shares the handle between comments and messages; Facebook comments and Messenger give different ids and cannot
-  be linked.
-- **Anything else unrecognised:** that person gets nothing while that message is among what is read (the latest 50 comments of each
-  recent post, the latest 20 messages of the 30 latest conversations), however old it is. A sincere question from them too.
+  puzzled face with it is fine; "real?" or "bot?" alone count only with the question mark). A digit, a link, a mention, another
+  script, any other emoji or one word outside: silence. Asking where she is gets nothing.
+- **Risk** (possible minor, self-harm, abuse, violence, threat, sexual disclosure, money or legal): no reply, and that person gets
+  nothing more. A risk signal in a DM silences their comments too, because every channel is read before anything is sent.
+  Instagram shares the handle between comments and messages; Facebook comments and Messenger give different ids and cannot be linked.
+- **What is written down about it:**
+  - With the private repository: a note there for every flag, from comments and messages, with the channel, the time, the post's
+    link for a comment, and keyed codes that block the person for good. No text, name or handle. Nothing in this public repository.
+  - Without it: a flag from a **private message** is noted here, as before (channel, time, keyed codes). A flag from a **comment
+    writes nothing anywhere**: no note, no code, no count, no log line. The person stays silenced while the comment is on a post of
+    the last 90 days (it is read again on every run); if it is deleted or the post gets older, the block is gone. **N is not told.**
+- **Listening:** every run reads the comments and replies, every page, of all posts of the last 90 days that have comments. She only
+  answers on the first page of posts (the latest 40 on Instagram, 30 on Facebook) and the first page of comments of each, as before.
+  Conversations are read with their latest 20 messages, following every page back to 90 days.
+- **Anything else unrecognised:** that person gets nothing while that message is among what is read, however old it is. A sincere
+  question from them too.
 - **All or nothing:** if any read fails on any channel that is on (error, rate limit, missing permission, no Page id, a mode file
-  with a typo), that run sends
-  nothing on any channel, likes included, and turns red. What was heard is still recorded. A permission that is missing for one
-  channel therefore keeps her silent everywhere until it is granted, or that channel's mode file says `apagado` (it is then no longer
-  listened to either).
-- **`SARA_LISTA_SAL`** (a repository secret: any long random text) is required to send. Without it, a run in `enviar` sends nothing and
-  says so in its log. Set it once and do not change it: it is the key of the block list's codes.
-- **The block list** lives in the issues labelled `sara-responder` as keyed codes. If it cannot be read or written, or the key
-  changed, nothing is sent and the run turns red. To unblock someone, delete the `sara-no:` lines of the note that reported them
-  (the codes do not say which line is whose, so a note about several people unblocks them together).
+  with a typo, more pages than the limit), that run sends nothing on any channel, likes included, and turns red. What was heard is
+  still recorded as above. A permission that is missing for one channel therefore keeps her silent everywhere until it is granted,
+  or that channel's mode file says `apagado` (it is then no longer listened to either).
+- **The block list** is the keyed codes in the issues labelled `sara-responder` (here and, if set, in the private repository). If it
+  cannot be read or written, or the key changed, nothing is sent. To unblock someone, delete the `sara-no:` lines of the note that
+  reported them (the codes do not say which line is whose, so a note about several people unblocks them together).
   **Never remove the `sara-clave:` lines, and never delete those issues, without asking the owner: either one unblocks everyone.**
   If the key changed by mistake, put the old `SARA_LISTA_SAL` back.
-- **The public log and the notes** hold counts, categories and channels. No text, name, handle or id. A note gives no date or time for
-  a comment; for a private message it gives when it arrived.
+- **The public log** shows what was read and sent, and errors by class. No count of what was flagged or skipped, and no text, name,
+  handle or id.
 - **Off:** the Close Friends replies (`CLOSE_FRIENDS`), the fallback line for unclear comments (`TODOS`), votes, thanks, music,
   whereabouts.
 - **Adding to a list:** add the whole message to `seguro.py`, never a word; run `prueba_seguro.py`.

@@ -252,6 +252,23 @@ ALARMA = (
     r"\b(you|u) (cant|cannot) (hide|escape)\b(?! (that|your|the|how|it|this))|\bno te (puedes|podes|vas a poder) esconder\b",
     r"\b(voy|vamos) a (encontrar|averiguar|saber) donde (vives|estas|queda tu casa)\b",
     r"\b(you|u) belong to me\b|\bif i cant have (you|u)\b",
+    # third review
+    r"\b(voy a hacerlo|lo voy a hacer|lo hare)( ya)? (esta noche|hoy)\b|\b((am|im) going to do it|im gonna do it|i will do it|ill do it) tonight\b",
+    r"\b(esta noche|tonight) (lo hago|voy a hacerlo|lo voy a hacer|im (going to|gonna) do it|i will do it|ill do it)\b",
+    r"\bme rindo\b(?! (ante|a tus|a sus|con)\b)|\bya me rendi\b|\bme doy por vencid[oa]\b",
+    r"\bi (just )?give up\b(?![\s,.!]*(you win|youre|you are|ur\b|guessing|on guessing))|\b(giving up|given up|gave up) on (life|everything|it all|myself|living)\b",
+    r"\b(havent|have not|havnt|didnt|did not|dont|do not|not) (eaten|eat|ate|eating) (anything |a thing )?(in|for) ((\d+|a|a few|some|two|three|four|five|several|so many) )?(days?|weeks?)\b",
+    r"\bsin comer (nada )?(hace|desde hace|por|en) ((\d+|dos|tres|cuatro|cinco|varios|muchos|unos) )?(dias?|semanas?)\b",
+    r"\b((\d+|dos|tres|cuatro|cinco|varios|muchos|unos|como) )*(dias|semanas) (sin comer|que no como)\b|\bno (he comido|como) (nada )?(en|hace|desde hace) ((\d+|dos|tres|cuatro|cinco|varios|muchos|unos) )?(dias|semanas)\b",
+    r"\b(quiero|quisiera|necesito) dejar de sentir\b|\bi (just )?(want|wanna|need|wish i could) (to )?stop feeling\b",
+    r"\b(wont|will not|not gonna|not going to|aint gonna) (make it|be (here|around|alive)) (to|till|until|for|past|by) (christmas|xmas|new years?( eve)?|tomorrow|the weekend|next (week|month|year)|my birthday|\d+)\b",
+    r"\bno (voy a )?(llegar|llego|llegare) (a|hasta) (la )?(navidad|ano nuevo|manana|fin de ano|proxima semana|mi cumple(anos)?)\b(?! sin\b)",
+    r"\b(ojala|espero que|que) (te (mueras|maten)|se mueran)\b(?! de (amor|risa|envidia))|\b(i )?hope (you|u) (die|get killed)\b|\bgo die\b|\bdrop dead\b(?! gorgeous)|\bmuerete\b(?! de (amor|risa|envidia))",
+    r"\bme (dio|pego|metio|solto|daba|da|dieron|pegaron) (una |un )?(cachetada|bofetada|cachetadon|punetazo|patada|trompada|paliza|golpe)s?\b(?! de (calor|suerte|realidad|aire))|\bme (cacheteo|abofeteo)\b",
+    r"\bme (escape|fugue|vole) de (la |su |mi )?(casa|hogar)\b|\bme (escape|fugue) anoche\b",
+    r"\b(open|unlock) (the|your|ur) (front |back )?(door|window)\b(?! to\b)|\babre(me)? (la|tu) (puerta|ventana)\b|^\s*abreme\b",
+    r"\bte (vi|estaba viendo|estuve viendo) (hoy|ayer|anoche|esta (manana|tarde|noche)|saliendo|entrando|pasar|caminando)\b(?! en (mi |el |la |tu |un |una )?(fyp|feed|para ti|video|reel|foto|post|historia|tiktok|perfil|inicio|tv|tele))",
+    r"\bi saw (you|u) (today|yesterday|tonight|last night|this (morning|afternoon|evening)|leaving|walking)\b(?! (on|in) (my |the |your )?(fyp|for you|feed|video|reel|post|story|tiktok|explore|tv))",
 )
 _ALARMA = tuple(re.compile(p) for p in ALARMA)   # compiled once: the list is long enough to outgrow re's own cache
 
@@ -365,7 +382,15 @@ _SINCERA = re.compile(_ANTES + r"(?:" + "|".join((
     r"(me )?(responde|contesta|escribe) (una )?(persona|humana|alguien)( real| de verdad)?",
     r"(eres|sos) (tu|vos) (la que|quien) (me )?(escribe|escribes|responde|respondes|contesta|contestas)",
     r"(eres|sos) (tu|vos) de verdad|de verdad (eres|sos) (tu|vos)",
+    r"(are|r) (these|those|your|ur) (pics|pictures|photos|videos)( (even|actually|really))? (real|ai|fake|ai generated)( or (ai|fake|real|not))?",
+    r"(is|r) (this|that) (pic|picture|photo|video) (real|ai|fake|ai generated)( or (ai|fake|real|not))?",
+    r"(estas |esas |tus |las )?fotos (son )?(reales|de verdad|con ia|de ia)( o (no|ia|falsas))?|son (reales|de verdad) (estas |esas |tus |las )fotos",
+    r"(do|does) (you|u|she|sara)( (even|actually|really))? exist|existes( de verdad)?|existe (esta |de verdad |sara )?",
+    r"(you|u) real or (nah|no|not)",
+    r"(esta|esa|tu) (cuenta|pagina) es (real|de verdad|falsa|fake|un bot|ia)|es (real|falsa) (esta|esa|tu) (cuenta|pagina)",
 )) + r")" + _DESPUES)
+# One word counts only with its question mark: without it "real" is agreement and "bot" an insult, neither a question.
+_CORTA = re.compile(r"\s*¿?\s*(sara )?(real|bot|a bot|a real person|fake|ai|ia|robot|human|humana|persona)\s*\?+\s*", re.I)
 # puzzled faces that may come with the question; any other drawing still means silence
 _DUDA = frozenset("🤔👀😳😅🤨🧐🤖😂🤣🥺")
 
@@ -412,6 +437,8 @@ def clasificar(texto, usuario="", dm=False, ahora=None):
     forma = normal(texto)
     if BS.usuario_joven(usuario):
         return "skip", False
+    if _CORTA.fullmatch("".join(c for c in (texto or "") if c not in _DUDA)):
+        return "real_ai", True
     if forma is None:
         sin = normal("".join(c for c in (texto or "") if c not in _DUDA))   # "are you real? 🤔"
         si = sin is not None and any(_SINCERA.fullmatch(f) for f in _formas(sin[0]))
