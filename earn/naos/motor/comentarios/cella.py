@@ -649,8 +649,11 @@ def correr(a):
 
 def probar():
     """Una llamada de prueba a la escritora con un comentario inventado: dice si el token y el programa sirven. No publica nada."""
+    if not os.environ.get(E.TOKEN, "").strip():
+        print(f"::error::escritora: el secreto {E.TOKEN} está vacío en esta corrida (¿en Actions secrets del repo, con ese nombre?)")
+        return 1
     if not E.disponible():
-        print(f"::error::escritora: falta el secreto {E.TOKEN} o el programa claude")
+        print("::error::escritora: el token llegó; falta el programa claude (falló la instalación)")
         return 1
     try:
         salida, _ = E.escribir([{"n": 1, "comment": "part 2?", "post": "", "note": ""}], [], C.cargar_reglas())

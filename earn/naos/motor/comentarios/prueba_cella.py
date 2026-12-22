@@ -448,7 +448,7 @@ class TestProbar(unittest.TestCase):
 
     def test_ok_y_error(self):
         ok = ({1: {"reply": "noted."}}, {})
-        with mock.patch.object(A.E, "disponible", return_value=True), contextlib.redirect_stdout(io.StringIO()):
+        with mock.patch.dict(os.environ, {A.E.TOKEN: "x"}), mock.patch.object(A.E, "disponible", return_value=True), contextlib.redirect_stdout(io.StringIO()):
             with mock.patch.object(A.E, "escribir", return_value=ok):
                 self.assertEqual(A.main(["--probar"]), 0)
             with mock.patch.object(A.E, "escribir", side_effect=A.E.ErrorEscritora("sin-sesion")):
