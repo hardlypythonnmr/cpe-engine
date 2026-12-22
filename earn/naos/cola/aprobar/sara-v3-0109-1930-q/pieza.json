@@ -1,0 +1,36 @@
+{
+ "slug": "sara-v3-0109-1930-q",
+ "titulo": "Sara las12 Saturday Story 4",
+ "clave": "2027-01-09|sara-v3-0109-1930-q",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar, from Medellin.",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "sale_utc": "2027-01-10T00:30:00Z",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "n-system branch claude/sara-roster-1797364832, group v3-0109-1930, 1080-wide JPEG with the AI XMP"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N pre-approved everything to go out when scheduled (15-dic-2026)"
+  }
+ ],
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}
