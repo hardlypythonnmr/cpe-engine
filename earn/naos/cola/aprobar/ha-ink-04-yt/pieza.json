@@ -1,0 +1,43 @@
+{
+ "slug": "ha-ink-04-yt",
+ "clave": "2026-12-23|ha-ink-04-yt",
+ "sale_utc": "2026-12-23T23:10:00Z",
+ "titulo": "The long train",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/ink-04.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: ink-04.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: ink-04, One Bird: PASS, 99 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, The long train. Ink brush painting on warm paper with a grey heron and hand-painted words; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). Instagram goes as its own piece (ha-ink-04-ig).",
+ "descripcion": "The train that shows you where it goes, until it stops.\nSave it before you follow anybody big.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "trading explained"
+ ]
+}

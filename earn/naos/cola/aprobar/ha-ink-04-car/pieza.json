@@ -1,0 +1,48 @@
+{
+ "slug": "ha-ink-04-car",
+ "clave": "2026-12-23|ha-ink-04-car",
+ "sale_utc": "2026-12-23T20:45:00Z",
+ "titulo": "The long train",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/ink-04.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: ink-04.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: ink-04, One Bird: PASS, 99 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The long train\n\nThe train that shows you where it goes, until it stops.\nSave it before you follow anybody big.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg"
+ ],
+ "alt": {
+  "1": "A very long train. One order in slices, in plain sight. We follow it on paper.",
+  "2": "Everyone can see it. On this public exchange the plan is there to read.",
+  "3": "We hook on. A small cart rides behind it, on paper.",
+  "4": "It can stop. The SpaceX one ended or was cancelled after about 59 minutes. Paper: -$120.37.",
+  "5": "Ride, then check. Save this before you follow somebody big."
+ }
+}

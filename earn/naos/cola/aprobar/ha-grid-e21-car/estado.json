@@ -1,0 +1,31 @@
+{
+ "slug": "ha-grid-e21-car",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-22T21:00:00Z",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "hash_contenido": "42ba55ba525e55b8e9cc2c47c55fd9ac3a483893edd4cc85aa1639a6b422a784",
+ "hashes": {
+  "carrusel": "3d94a7683025f6e3c8c309c1000c88c426b331f00b753e841e6d5206eb3987ce"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T18:59:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735)",
+  "decidido_utc": "2026-12-22T18:59:00Z",
+  "version": 1,
+  "hash_contenido": "42ba55ba525e55b8e9cc2c47c55fd9ac3a483893edd4cc85aa1639a6b422a784",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T18:59:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735)",
+  "registrado_utc": "2026-12-22T18:59:20Z"
+ }
+}
