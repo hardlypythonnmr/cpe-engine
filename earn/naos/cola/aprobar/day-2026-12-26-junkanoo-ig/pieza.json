@@ -1,0 +1,54 @@
+{
+  "slug": "day-2026-12-26-junkanoo-ig",
+  "titulo": "What is Junkanoo? The Bahamas' Boxing Day street parade",
+  "clave": "2026-12-26|day-2026-12-26-junkanoo-ig",
+  "sale_utc": "2026-12-26T20:05:00Z",
+  "caption": "What is Junkanoo? The Bahamas' Boxing Day street parade\n\nJunkanoo is the street parade of the Bahamas, from Christmas night until after sunrise, and again at New Year. The costumes are cardboard and crepe paper, and they stay secret until the day. When it ends, many are left in the street. Cella kept hers on, so she thinks she won. Sources: UNESCO, Smithsonian Folklife Festival, Caribbean Beat, Grand Bahama Museum, The Tribune.\n\nMore of this: link in bio.\n\n#naos #cella #junkanoo #bahamas #junkanooparade",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. A grey striped cat guards a lump under a striped sheet outside a shed that shakes with light and has a sign: nothing in here. Cats dressed as a paper sun, a marlin, a flamingo and a conch burst out and dance down a street of painted wooden houses until sunrise. The grey cat's costume is a cardboard box, and when everybody else has left theirs in the street she says: So I won.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-26-junkanoo",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "30.83 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -3.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-26-junkanoo/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

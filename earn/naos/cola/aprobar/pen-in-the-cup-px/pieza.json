@@ -1,0 +1,61 @@
+{
+  "slug": "pen-in-the-cup-px",
+  "titulo": "The pen back in its cup",
+  "clave": "2027-01-24|pen-in-the-cup-px",
+  "sale_utc": "2027-01-24T20:05:00Z",
+  "caption": "The pen back in its cup\n\nThe pen at the edge of the desk is a feather, and the goose is still on it. Cella shows it back to its cup, where the other pens turn out to be birds as well. A pen with a home is found in one glance, and a pen without one is found never.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A writing desk by candlelight in an old observatory. Three coloured quills stand in a big mug, and a white one lies at the edge of the desk. Cella, a grey tabby, takes it in her teeth and pulls, and a whole goose comes up with it. She points at the mug, and the goose goes in head first. When its feather tickles her nose she sneezes, and all the pens lift their heads: a flamingo, a heron, an owl and the goose. Frac, a black and white cat, writes a letter with the goose and leaves it at the edge again. On screen: me, pen back in its cup. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "pen-in-the-cup",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "pen-in-the-cup",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "devolver el lapicero al vaso donde vive",
+  "blanco": "Cella y quien busca el lapicero que rodo",
+  "destinatario": "puts the pen back in its cup after using it",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

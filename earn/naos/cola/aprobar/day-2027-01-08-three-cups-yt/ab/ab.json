@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-08-three-cups-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:37:34Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Ethiopian coffee ceremony: why you stay for three cups",
+   "miniatura": "../portada.jpg",
+   "sha256": "999500c9cda63159694b01e8c4af0982d54599d2c3a95333736639b65d5f6d84"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Coffee in Ethiopia and Eritrea can come with grass on the floor",
+   "miniatura": "b.jpg",
+   "sha256": "4c5653376efe5d4614517af39ca27aba69f0b042344ebb59fbdd85c96248a47f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-08-three-cups.py@18.38s, no words",
+    "sha256_cuadro": "4c5653376efe5d4614517af39ca27aba69f0b042344ebb59fbdd85c96248a47f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who would you keep at your table for three cups?",
+   "miniatura": "c.jpg",
+   "sha256": "e642a1a11ec1bd948b86e6b823b356ae4e16c52b5c2f0795d6d5c1232f18df26",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Three cups",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-08-three-cups.py@25.62s, label only",
+    "sha256_cuadro": "e642a1a11ec1bd948b86e6b823b356ae4e16c52b5c2f0795d6d5c1232f18df26"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 20,
+  "b-c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7b1d055a8a0f0b32"
+}

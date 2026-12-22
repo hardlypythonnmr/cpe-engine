@@ -1,0 +1,75 @@
+{
+  "slug": "day-2026-12-26-junkanoo-yt",
+  "titulo": "What is Junkanoo? The Bahamas' Boxing Day street parade",
+  "clave": "2026-12-26|day-2026-12-26-junkanoo-yt",
+  "sale_utc": "2026-12-26T15:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Junkanoo is the street parade of the Bahamas, held in Nassau and on other islands on Boxing Day and New Year's Day. Groups build costumes of cardboard and crepe paper for months, keep their theme a secret until the day, tighten goatskin drums with fire and dance from Christmas night until after sunrise. When it ends, many costumes are left in the street, and Cella, who never took hers off, draws her own conclusion.\n\nSources:\nhttps://ich.unesco.org/en/RL/junkanoo-01988\nhttps://folklife-media.si.edu/docs/festival/program-book-articles/FESTBK1994_35.pdf\nhttps://www.caribbean-beat.com/issue-82/junkanoo-rush\nhttps://www.bahamas.com/pressroom/seasons-greetings-from-the-bahamas-unwrap-new-ways-to-explore-the-islands-this-december\nhttps://temp.historymiami.org/folklifecenter/highlighted-projects/caribbean-percussion-traditions-in-miami\nhttps://www.grandbahamamuseum.org/exhibits/culture/junkanoo\nhttps://www.grandbahamamuseum.org/exhibits/culture/music\nhttp://www.tribune242.com/news/2020/jan/08/alicia-wallace-back-heartbeat-junkanoo-i-missed-so\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Junkanoo #Bahamas #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. A grey striped cat guards a lump under a striped sheet outside a shed that shakes with light and has a sign: nothing in here. Cats dressed as a paper sun, a marlin, a flamingo and a conch burst out and dance down a street of painted wooden houses until sunrise. The grey cat's costume is a cardboard box, and when everybody else has left theirs in the street she says: So I won.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-26-junkanoo",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "30.83 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -3.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-26-junkanoo/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Junkanoo",
+    "Bahamas",
+    "Junkanoo parade",
+    "Boxing Day",
+    "Nassau",
+    "Bay Street",
+    "goatskin drums",
+    "cowbells",
+    "crepe paper costumes",
+    "New Year's Day parade",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "They build costumes for months, then leave many in the street",
+    "c": "What would you make for months, just for one night?",
+    "rotulo": "Secret costumes"
+  },
+  "comentario_fijado": "What do you make for months and use for one night?"
+}

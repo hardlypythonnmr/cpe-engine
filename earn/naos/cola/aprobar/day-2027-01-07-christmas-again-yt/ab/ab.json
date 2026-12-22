@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-07-christmas-again-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:37:00Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why is Christmas on 7 January? Two calendars, 13 days apart",
+   "miniatura": "../portada.jpg",
+   "sha256": "9b8f7bbcc8ab517f601f2d84ba8e1df4473483d618d9ad3f7d0b89f17d89f69a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Some Serbian children chirp like chicks at Christmas",
+   "miniatura": "b.jpg",
+   "sha256": "eecc0d6c70a22b2370b36b9b092fb1aad843fbf215975833907e3af1f32846e6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-07-christmas-again.py@28.70s, no words",
+    "sha256_cuadro": "eecc0d6c70a22b2370b36b9b092fb1aad843fbf215975833907e3af1f32846e6"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When is Christmas in your house: 25 December or 7 January?",
+   "miniatura": "c.jpg",
+   "sha256": "adffe0ded7af30c5adb84b458acfb5c5bbccb49a8b42b42959dc0398ae4c698b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Christmas, again",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-07-christmas-again.py@23.00s, label only",
+    "sha256_cuadro": "adffe0ded7af30c5adb84b458acfb5c5bbccb49a8b42b42959dc0398ae4c698b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 25,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7f8eb99ba694821a"
+}

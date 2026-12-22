@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2026-12-26-junkanoo-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:39:39Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "What is Junkanoo? The Bahamas' Boxing Day street parade",
+   "miniatura": "../portada.jpg",
+   "sha256": "977ada7c51ca9d817c228437088569ca265ed9e53618f790709e3935f10df214"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "They build costumes for months, then leave many in the street",
+   "miniatura": "b.jpg",
+   "sha256": "de102b518999161c2ea3da9d7cf2b27372359c59d48af6c60ae1cd38defc9782",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2026-12-26-junkanoo.py@21.40s, no words",
+    "sha256_cuadro": "de102b518999161c2ea3da9d7cf2b27372359c59d48af6c60ae1cd38defc9782"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What would you make for months, just for one night?",
+   "miniatura": "c.jpg",
+   "sha256": "418ee9879464d4f0d016028f1c95b5f256989d4d34e2b182ee817ab7e9238512",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Secret costumes",
+   "fuente": {
+    "origen": "engine/films/day-2026-12-26-junkanoo.py@10.33s, label only",
+    "sha256_cuadro": "418ee9879464d4f0d016028f1c95b5f256989d4d34e2b182ee817ab7e9238512"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 29,
+  "b-c": 18
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c19f720672b3c08c"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "day-2027-01-08-three-cups-ig",
+  "titulo": "Ethiopian coffee ceremony: why you stay for three cups",
+  "clave": "2027-01-08|day-2027-01-08-three-cups-ig",
+  "sale_utc": "2027-01-08T12:35:00Z",
+  "caption": "Ethiopian coffee ceremony: why you stay for three cups\n\nIn Ethiopia and Eritrea, one cup of coffee is only the start. There are three, each with its own name, and the beans are roasted in front of you. It takes an hour or more, on an ordinary day. Cella stayed for the carpet. Sources: Cultural Atlas, Eritrea Ministry of Information, The Guardian, Going.\n\nMore of this: link in bio.\n\n#naos #cella #ethiopiancoffeeceremony #eritreancoffeeceremony #buna",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. In a warm room with woven baskets on the wall and fresh grass on the floor, a black clay pot pours coffee by itself into small cups while a calico cat waits on a stool. A grey striped cat wants to leave after one cup, comes back, and starts to eat the grass. By evening she has mown the whole floor and lies on her back, and then a new armful of grass falls.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-08-three-cups",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.54 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-08-three-cups/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

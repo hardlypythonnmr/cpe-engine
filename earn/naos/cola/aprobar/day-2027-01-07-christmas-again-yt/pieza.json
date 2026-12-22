@@ -1,0 +1,74 @@
+{
+  "slug": "day-2027-01-07-christmas-again-yt",
+  "titulo": "Why is Christmas on 7 January? Two calendars, 13 days apart",
+  "clave": "2027-01-07|day-2027-01-07-christmas-again-yt",
+  "sale_utc": "2027-01-07T15:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (day-2027-01-07-christmas-again-ig).",
+  "descripcion": "Churches in Serbia, Georgia, Egypt and many other countries keep older calendars, so their Christmas comes 13 days later, on 7 January. On Christmas Eve in some Serbian homes children chirp like chicks and look for sweets in the straw, in Georgia the tree is a hazel branch shaved into curls, and in Egypt many Copts reach Christmas after 43 days without meat. Cella has had that dinner once already and sees no reason to stop.\n\nSources:\nhttps://www.aljazeera.com/news/2026/1/7/why-do-250-million-christians-celebrate-christmas-on-january-7\nhttps://www.timeanddate.com/calendar/julian-calendar.html\nhttps://www.rferl.org/a/gerogia-cristmas-celebrations-alilo-chichilaki-satsivi/31009368.html\nhttps://www.danas.rs/bbc-news-serbian/zasto-kitimo-jelku-i-palimo-badnjak-pred-bozic/\nhttps://n1info.rs/kultura/badnji-dan-obicaji-nasih-predaka/\nhttps://www.rferl.org/a/balkans-christmas-traditions-badnjak-serbia-montenegro-bosnia-macedonia-kosovo/31010497.html\nhttps://georgia.travel/en_US/experience/new-year-in-georgia\nhttps://en.wikipedia.org/wiki/Fasting_and_abstinence_of_the_Coptic_Orthodox_Church\nhttps://www.middleeasteye.net/discover/what-different-about-coptic-christmas\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #OrthodoxChristmas #ChristmasOn7January #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. A grey striped cat sits on a table under two wall calendars, one on 25 December and one on 7 January, and eats a fish in one gulp. She runs back over thirteen calendar pages, digs for sweets in the straw under a table in Serbia, watches a tree being shaved from a hazel branch in Georgia and scratches 43 marks into a bench in Egypt. At home the old calendar shows 26, so she turns the page back to 25 and the fish returns.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-07-christmas-again",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.92 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-07-christmas-again/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Orthodox Christmas",
+    "Christmas on 7 January",
+    "Julian calendar",
+    "Christmas in Serbia",
+    "Badnje vece",
+    "chichilaki",
+    "Christmas in Georgia",
+    "Coptic Christmas",
+    "Christmas in Egypt",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Some Serbian children chirp like chicks at Christmas",
+    "c": "When is Christmas in your house: 25 December or 7 January?",
+    "rotulo": "Christmas, again"
+  },
+  "comentario_fijado": "When is Christmas in your house, and what is always on the table?"
+}

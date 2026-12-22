@@ -1,0 +1,61 @@
+{
+  "slug": "read-the-sign-px",
+  "titulo": "The door marked pull, pushed three times",
+  "clave": "2027-01-24|read-the-sign-px",
+  "sale_utc": "2027-01-24T18:35:00Z",
+  "caption": "The door marked pull, pushed three times\n\nThe sign over the door says pull. Cella pushed until the house had gone once around the world, and then she looked up. A sign is cheap to read, and one glance usually spares the second and third try.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A small wooden house stands in the desert at night, and over its door hangs a big sign that says pull. Cella, a grey tabby, pushes, and the whole house slides away with Frac, a black and white cat, having tea at the window. Mango and Bruno help her push it through a city, over ice and past palm trees, until it is back on its own doormat. She looks up, reads the sign and pulls, and the door opens. Frac steps out in sunglasses with a suitcase while the other three run inside, and now he is the one who pushes. On screen: me pushing the door that says pull. Then: read the sign. it opened.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "read-the-sign",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "read-the-sign",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "leer el aviso (la puerta que dice pull)",
+  "blanco": "Cella y quien empuja la puerta que se jala",
+  "destinatario": "reads the sign before pushing the door",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

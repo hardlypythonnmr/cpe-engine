@@ -1,0 +1,54 @@
+{
+  "slug": "day-2027-01-07-christmas-again-ig",
+  "titulo": "Why is Christmas on 7 January? Two calendars, 13 days apart",
+  "clave": "2027-01-07|day-2027-01-07-christmas-again-ig",
+  "sale_utc": "2027-01-07T16:20:00Z",
+  "caption": "Why is Christmas on 7 January? Two calendars, 13 days apart\n\nToday is 25 December. Again. Many churches keep an older calendar that runs 13 days behind, so Christmas falls on 7 January in Serbia, Georgia, Egypt and beyond. Cella has had that dinner once and sees no reason to stop. Sources: Al Jazeera, BBC News na srpskom, N1, RFE/RL, Middle East Eye.\n\nMore of this: link in bio.\n\n#naos #cella #orthodoxchristmas #christmason7january #juliancalendar",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. A grey striped cat sits on a table under two wall calendars, one on 25 December and one on 7 January, and eats a fish in one gulp. She runs back over thirteen calendar pages, digs for sweets in the straw under a table in Serbia, watches a tree being shaved from a hazel branch in Georgia and scratches 43 marks into a bench in Egypt. At home the old calendar shows 26, so she turns the page back to 25 and the fish returns.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-07-christmas-again",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.92 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-07-christmas-again/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

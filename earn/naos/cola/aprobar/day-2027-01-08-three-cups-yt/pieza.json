@@ -1,0 +1,74 @@
+{
+  "slug": "day-2027-01-08-three-cups-yt",
+  "titulo": "Ethiopian coffee ceremony: why you stay for three cups",
+  "clave": "2027-01-08|day-2027-01-08-three-cups-yt",
+  "sale_utc": "2027-01-08T15:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (day-2027-01-08-three-cups-ig).",
+  "descripcion": "In Ethiopia and Eritrea coffee is roasted in front of the guests, brewed in a clay pot called a jebena and poured in three rounds, each with its own name: abol, tona and baraka (awel, kalay and bereka in Eritrea). In Ethiopia, leaving after one cup is rude. It takes an hour or more, on ordinary days, and fresh grass is often spread on the floor. Cella has understood the coffee, and nothing about the grass.\n\nSources:\nhttps://theculturalatlas.org/ethiopian-culture/ethiopian-culture-etiquette\nhttps://www.going.com/guides/ethiopian-coffee\nhttps://www.zawya.com/en/press-release/africa-press-releases/karora-to-rahayta-inside-the-eritrean-coffee-ceremony-472881\nhttps://uk.news.yahoo.com/rude-not-offer-three-cups-040010556.html\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #EthiopianCoffeeCeremony #EritreanCoffeeCeremony #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. In a warm room with woven baskets on the wall and fresh grass on the floor, a black clay pot pours coffee by itself into small cups while a calico cat waits on a stool. A grey striped cat wants to leave after one cup, comes back, and starts to eat the grass. By evening she has mown the whole floor and lies on her back, and then a new armful of grass falls.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-08-three-cups",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.54 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-08-three-cups/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Ethiopian coffee ceremony",
+    "Eritrean coffee ceremony",
+    "buna",
+    "jebena",
+    "abol tona baraka",
+    "awel kalay bereka",
+    "coffee traditions",
+    "Ethiopia",
+    "Eritrea",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Coffee in Ethiopia and Eritrea can come with grass on the floor",
+    "c": "Who would you keep at your table for three cups?",
+    "rotulo": "Three cups"
+  },
+  "comentario_fijado": "Who would you keep at your table for three cups?"
+}

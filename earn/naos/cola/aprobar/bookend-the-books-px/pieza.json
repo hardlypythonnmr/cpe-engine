@@ -1,0 +1,61 @@
+{
+  "slug": "bookend-the-books-px",
+  "titulo": "One bookend for the tired books",
+  "clave": "2027-01-24|bookend-the-books-px",
+  "sale_utc": "2027-01-24T15:35:00Z",
+  "caption": "One bookend for the tired books\n\nThe books would not stand, so Cella went and got them an end. She took it off the cinema screen, and the film has been going on ever since. Leaning books warp their spines, and an end piece costs less than the next shelf of repairs.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A row of books leans over on a plank in a projection room. Mocho, a dark tabby, lies against them as in a deckchair and says they'll lean fine. Cella, a grey tabby, says give them an end, jumps through the little window into the cinema and takes the words The End off the screen, above two cats kissing in a boat. She carries the words back in her mouth and puts them beside the books, which stand up one after another, and Mocho says ...oh. they stand. In the cinema the film cannot end any more: the two in the boat wait until the Moon comes up, and the audience has fallen asleep. The words say: me, giving them an end. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "bookend-the-books",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "bookend-the-books",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ponerle un tope a los libros que se inclinan",
+  "blanco": "Cella y quien deja la fila de libros caerse de lado",
+  "destinatario": "gives the row of books a bookend so they stop leaning",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}
