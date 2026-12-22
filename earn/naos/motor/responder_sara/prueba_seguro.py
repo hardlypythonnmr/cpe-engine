@@ -213,6 +213,8 @@ class GitHub:
         if metodo == "GET":
             pagina = int(re.search(r"page=(\d+)$", ruta).group(1))
             return [{"body": b} for b in self.cuerpos[(pagina - 1) * 100:pagina * 100]]
+        if ruta == "labels":
+            return {}
         self.cuerpos.append(cuerpo["body"])
         self.titulos.append(cuerpo["title"])
         self.asignados.append(cuerpo.get("assignees"))

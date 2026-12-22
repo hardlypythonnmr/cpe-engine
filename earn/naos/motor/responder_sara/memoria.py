@@ -7,6 +7,7 @@
 
 If the block list cannot be read or written, or the key behind the codes changed, nothing is sent.
 """
+import contextlib
 import datetime as dt
 import json
 import os
@@ -131,6 +132,8 @@ class Memoria:
         if dueno:   # assigned to the repository's owner, as Cella's notes are, so that GitHub tells him
             nota["assignees"] = [dueno]
         try:
+            with contextlib.suppress(Exception):   # it is there already after the first time (422)
+                pedir("POST", "labels", {"name": ETIQUETA, "color": "b60205"})
             hecho = pedir("POST", "issues", nota)
         except Exception as e:  # noqa: BLE001
             raise ListaError(f"no se pudo escribir ({type(e).__name__})") from None
