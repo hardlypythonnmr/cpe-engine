@@ -1,0 +1,61 @@
+{
+  "slug": "leave-ten-early-px",
+  "titulo": "Leaving ten minutes early",
+  "clave": "2027-01-25|leave-ten-early-px",
+  "sale_utc": "2027-01-25T18:35:00Z",
+  "caption": "Leaving ten minutes early\n\nCella left ten minutes early. The train was the one that had to run.\n\nTen minutes of margin is the whole difference between walking on and running for it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Dawn in a mountain valley. A digital clock on an old stone says 8:50, and beside it stands a bed. Cella, a grey tabby cat, is asleep in it. The words say: me: I'll make it. Far away a train comes running down the hillside on legs, in white sneakers. It skids to a stop at the bed at nine sharp, sweating and out of breath. The words change to: left early. no running. Cella pats it, the train kneels, she gets in. Then the train walks over a small stone bridge with Cella on the roof, and the bed trots behind it. The last words say: Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "leave-ten-early",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "leave-ten-early",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "salir diez minutos antes para llegar caminando al tren",
+  "blanco": "Cella y quien sale a la hora justa y llega corriendo",
+  "destinatario": "leaves ten minutes before they have to",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

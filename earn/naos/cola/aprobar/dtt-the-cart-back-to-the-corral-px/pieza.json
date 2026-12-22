@@ -1,0 +1,61 @@
+{
+  "slug": "dtt-the-cart-back-to-the-corral-px",
+  "titulo": "Take the cart back to the corral",
+  "clave": "2027-01-05|dtt-the-cart-back-to-the-corral-px",
+  "sale_utc": "2027-01-05T16:05:00Z",
+  "caption": "Take the cart back to the corral\n\nA lone cart has wandered off to graze. Cella brings a carrot and rides it back to the corral where it lives.\n\nFor whoever returns the cart when nobody checks.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #dothething #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A shopping cart grazes all alone in a green steppe at sunset, its red handle down in the grass like the head of a horse. Cella feeds it a carrot, leaps into the basket and gallops off, laughing. At the corral three more carts are waiting; at night she pulls a blanket over the one that came back, it nudges her in thanks, and she walks away while they all sleep. Words: 1 cart, 0 witnesses. Back it goes. For whoever returns the cart when nobody checks. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "dtt-the-cart-back-to-the-corral",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "dtt-the-cart-back-to-the-corral",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "devolver el carrito al corral aunque nadie mire",
+  "blanco": "Cella (y quien devuelve el carrito sin que nadie lo revise)",
+  "destinatario": "whoever returns the cart when nobody checks",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Do the thing (mudo)"
+}

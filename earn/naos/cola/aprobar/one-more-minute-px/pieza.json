@@ -1,0 +1,61 @@
+{
+  "slug": "one-more-minute-px",
+  "titulo": "One more minute for the soup",
+  "clave": "2027-01-25|one-more-minute-px",
+  "sale_utc": "2027-01-25T14:05:00Z",
+  "caption": "One more minute for the soup\n\nCella gives the soup one more minute. She keeps it on her head, in the hot spring, until it steams and so does she. Pepino, who said lukewarm was fine, has moved in.\n\nOne more minute on the heat turns lukewarm soup into soup that steams.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A hot spring in the snow at night. Cella, a grey tabby, sits in the hot water with a bowl of soup on her head. Pepino, a bald pink cat, shivers in a small tub beside her and says: lukewarm is fine. She answers: one more minute. The water boils, there is a cloud of steam, and she comes out of it as one enormous ball of fluff. Pepino jumps into the fluff and says: ...steaming. better. Then four more cats look out of it. The words say: me, one more minute on the heat. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "one-more-minute",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "one-more-minute",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejar la sopa un minuto mas al fuego antes de servirla",
+  "blanco": "Cella y quien sirve la sopa apenas tibia",
+  "destinatario": "heats it one more minute before serving",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

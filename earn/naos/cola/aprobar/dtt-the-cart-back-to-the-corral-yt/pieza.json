@@ -1,0 +1,68 @@
+{
+  "slug": "dtt-the-cart-back-to-the-corral-yt",
+  "titulo": "Take the cart back to the corral",
+  "clave": "2027-01-05|dtt-the-cart-back-to-the-corral-yt",
+  "sale_utc": "2027-01-05T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "One shopping cart, grazing all alone in the hills. Cella brings a carrot, rides it back to the corral and puts a blanket on it for the night.\n\nFor whoever returns the cart when nobody checks.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ShoppingCart #Kindness #NAOS",
+  "sintetico": true,
+  "alt": "A shopping cart grazes all alone in a green steppe at sunset, its red handle down in the grass like the head of a horse. Cella feeds it a carrot, leaps into the basket and gallops off, laughing. At the corral three more carts are waiting; at night she pulls a blanket over the one that came back, it nudges her in thanks, and she walks away while they all sleep. Words: 1 cart, 0 witnesses. Back it goes. For whoever returns the cart when nobody checks. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-cart-back-to-the-corral",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "shopping cart",
+    "kindness",
+    "cat animation",
+    "pixel art",
+    "cute cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She tucks the shopping cart in for the night",
+    "c": "Do you return the cart when nobody is watching?",
+    "rotulo": "Lost cart"
+  },
+  "comentario_fijado": "Cart back to the corral, every time? Be honest."
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "two-trips-px",
+  "titulo": "Two trips, and nothing hits the floor",
+  "clave": "2027-01-25|two-trips-px",
+  "sale_utc": "2027-01-25T20:05:00Z",
+  "caption": "Two trips, and nothing hits the floor\n\nCella is bringing the sea into town. Mango thinks it can be done in one trip.\n\nThe second trip costs a minute, and the one-trip dare is how the box lands on the stairs.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A small stone fort by the sea at dusk. Cella, a grey tabby cat, stands on her hind legs and carries half the sea on her head like a slice of cake, with fish in it and a sailing boat on top. The bay behind her is dry on one side. Mango, an orange cat, says: one trip. be brave. She says: two trips. She puts the first half down in a big city square, where two cats are waiting under a beach umbrella, then brings the second half with Mango floating in it. He says: huh. nothing dropped. The others jump in. At night a single drop falls off the edge and Cella catches it with her paw. The words say: me taking two trips. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "two-trips",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "two-trips",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hacer dos viajes en vez de cargar todo de una vez",
+  "blanco": "Cella y quien arriesga todo en un solo viaje",
+  "destinatario": "makes two trips instead of one risky one",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

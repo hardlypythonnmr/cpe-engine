@@ -1,0 +1,61 @@
+{
+  "slug": "heavy-box-label-px",
+  "titulo": "One word on the heavy box",
+  "clave": "2027-01-26|heavy-box-label-px",
+  "sale_utc": "2027-01-26T12:35:00Z",
+  "caption": "One word on the heavy box\n\nThe box is small and the whole street leans towards it, so Cella puts a label on.\n\nA label costs three seconds, and the next person to lift it won't have to find out the hard way.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Dusk in an old street with lanterns. A small cardboard box is so heavy that the whole street sags towards it like a mattress, houses and festival tower included, and Mango and a ball of wool slide down to it. Cella the tabby walks up and sticks on a yellow label that says 'heavy', and the street sinks a little more. Tiny Arepa reads it, bends the knees first and lifts the box: the street springs up, everybody is in the air, and Arepa walks off with the box and Mango on the head while the hollow in the street goes along. The words say 'me labeling it for whoever lifts it next' and then 'Choose friction.'",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "heavy-box-label",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "heavy-box-label",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ponerle un rotulo de pesado a la caja para quien la levante despues",
+  "blanco": "Cella y quien deja la caja sin avisar lo que pesa",
+  "destinatario": "writes heavy on the box for whoever lifts it next",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

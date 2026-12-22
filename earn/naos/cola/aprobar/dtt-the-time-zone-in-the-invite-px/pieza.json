@@ -1,0 +1,61 @@
+{
+  "slug": "dtt-the-time-zone-in-the-invite-px",
+  "titulo": "Put their time zone in the invite too",
+  "clave": "2027-01-04|dtt-the-time-zone-in-the-invite-px",
+  "sale_utc": "2027-01-04T15:00:00Z",
+  "caption": "Put their time zone in the invite too\n\nCella puts up the meeting time, 3 PM ET, and then the other one right next to it: 12 PM PT. Over there, lunch is still a whole fish.\n\nFor whoever writes the time in their time zone too.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #dothething #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A patio cut in two by a white line: late golden afternoon on the left, bright noon on the right, and one long table across both. Next to the sign that says 3 PM ET, Cella turns over a second one: 12 PM PT. She pushes a plate of fish bones over the line to Brisa, a Siamese cat, and on that side it is a whole fish; then she nods off across the line, and only the noon half of her face wakes up. Words: 1 meeting, 2 time zones. For whoever writes the time in their time zone too. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "dtt-the-time-zone-in-the-invite",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "dtt-the-time-zone-in-the-invite",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "poner en la invitacion tambien la hora de la otra persona",
+  "blanco": "Cella (y quien escribe la hora en la zona de la otra persona)",
+  "destinatario": "whoever writes the time in their time zone too",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Do the thing (mudo)"
+}

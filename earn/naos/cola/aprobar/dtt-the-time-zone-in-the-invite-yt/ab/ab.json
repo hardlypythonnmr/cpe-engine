@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-time-zone-in-the-invite-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:47:01Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Put their time zone in the invite too",
+   "miniatura": "../portada.jpg",
+   "sha256": "c92aa7b9da1b2d086cf6fcec4ca82cf2406432a5988b1242d9b019b94b43bd9f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Half of her face wakes up three hours earlier",
+   "miniatura": "b.jpg",
+   "sha256": "c3593ef627a4a7c8e171fbf13034bba775ad0525e1f606bfb3009b05a66dab16",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-time-zone-in-the-invite.py@6.90s, no words",
+    "sha256_cuadro": "c3593ef627a4a7c8e171fbf13034bba775ad0525e1f606bfb3009b05a66dab16"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Whose time zone do you write in the invite?",
+   "miniatura": "c.jpg",
+   "sha256": "322621d811ca45a6854d70857f4f536d6b6920e93f05b0f95e8dd73597812f22",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "3 PM where?",
+   "fuente": {
+    "origen": "engine/films/dtt-the-time-zone-in-the-invite.py@2.90s, label only",
+    "sha256_cuadro": "322621d811ca45a6854d70857f4f536d6b6920e93f05b0f95e8dd73597812f22"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 18,
+  "b-c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c5a04d8c62499bac"
+}

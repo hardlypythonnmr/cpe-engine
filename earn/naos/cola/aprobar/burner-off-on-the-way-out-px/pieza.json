@@ -1,0 +1,61 @@
+{
+  "slug": "burner-off-on-the-way-out-px",
+  "titulo": "The burner off on the way out",
+  "clave": "2027-01-24|burner-off-on-the-way-out-px",
+  "sale_utc": "2027-01-24T23:05:00Z",
+  "caption": "The burner off on the way out\n\nThree cats purr under three pots, and Cella is already at the gate with her suitcase. She goes back and turns them off, one by one. Then she hears one more, and that one is on her own head.\n\nTurning a burner off is one motion, and nothing is left running behind you.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a courtyard with red lanterns stands a big stove, and its three burners are purring cats with pots on their heads: a rattling pot, a red stew and a pan with two fried eggs. Cella, a grey tabby with a kettle on her head, is on her way out, turns back and switches off one knob after the other, and each cat falls asleep; the two yolks land on the kitten's eyes. Then something whistles: it is Cella's own kettle. She turns the knob on her collar and falls asleep in front of the gate, and all the lanterns go out. At the end it says: Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "burner-off-on-the-way-out",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "burner-off-on-the-way-out",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "apagar la hornilla antes de irse de la cocina",
+  "blanco": "Cella (y quien deja la olla hirviendo sola)",
+  "destinatario": "turns the burner off before walking away",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}

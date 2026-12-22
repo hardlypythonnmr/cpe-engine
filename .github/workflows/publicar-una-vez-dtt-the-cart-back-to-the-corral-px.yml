@@ -1,6 +1,6 @@
 # One-off dispatch written by publicar.py on N's word (via Lauren). It fires once, dispatches publicar.yml and disables itself.
-# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron dtt-the-cart-back-to-the-corral
-name: publicar una vez dtt-the-cart-back-to-the-corral
+# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron dtt-the-cart-back-to-the-corral-px
+name: publicar una vez dtt-the-cart-back-to-the-corral-px
 on:
   schedule:
     - cron: "5 16 5 1 *"
@@ -22,9 +22,9 @@ jobs:
         if: steps.hoy.outputs.si == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=dtt-the-cart-back-to-the-corral -f canal=naos -f donde=instagram -f cuando=2027-01-05T16:05:00Z -f modo=publicar -f seco=false
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=dtt-the-cart-back-to-the-corral-px -f canal=naos -f donde=instagram -f cuando=2027-01-05T16:05:00Z -f modo=publicar -f seco=false
       - name: Disable this one-off workflow
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow disable publicar-una-vez-dtt-the-cart-back-to-the-corral.yml -R "$GITHUB_REPOSITORY"
+        run: gh workflow disable publicar-una-vez-dtt-the-cart-back-to-the-corral-px.yml -R "$GITHUB_REPOSITORY"

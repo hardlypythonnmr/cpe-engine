@@ -1,0 +1,68 @@
+{
+  "slug": "dtt-the-time-zone-in-the-invite-yt",
+  "titulo": "Put their time zone in the invite too",
+  "clave": "2027-01-04|dtt-the-time-zone-in-the-invite-yt",
+  "sale_utc": "2027-01-04T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "One meeting, two time zones. A white line cuts the patio in two: 3 PM on one side, noon on the other. Fish bones pushed over the line are a whole fish again, and when Cella nods off on it, only half of her wakes up.\n\nFor whoever writes the time in their time zone too.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #TimeZones #RemoteWork #NAOS",
+  "sintetico": true,
+  "alt": "A patio cut in two by a white line: late golden afternoon on the left, bright noon on the right, and one long table across both. Next to the sign that says 3 PM ET, Cella turns over a second one: 12 PM PT. She pushes a plate of fish bones over the line to Brisa, a Siamese cat, and on that side it is a whole fish; then she nods off across the line, and only the noon half of her face wakes up. Words: 1 meeting, 2 time zones. For whoever writes the time in their time zone too. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-time-zone-in-the-invite",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "time zones",
+    "remote work",
+    "office humor",
+    "cat animation",
+    "pixel art"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Half of her face wakes up three hours earlier",
+    "c": "Whose time zone do you write in the invite?",
+    "rotulo": "3 PM where?"
+  },
+  "comentario_fijado": "How many time zones does your week have?"
+}

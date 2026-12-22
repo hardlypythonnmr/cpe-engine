@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-cart-back-to-the-corral-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:47:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Take the cart back to the corral",
+   "miniatura": "../portada.jpg",
+   "sha256": "29623a4a2f85b187d9684d362302976ea8933b641d7ec36709508c113ace559f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She tucks the shopping cart in for the night",
+   "miniatura": "b.jpg",
+   "sha256": "313f2165fda874bd859f118e1bec6f9bee4b25aecf167150fd890dfd47f8287d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-cart-back-to-the-corral.py@4.60s, no words",
+    "sha256_cuadro": "313f2165fda874bd859f118e1bec6f9bee4b25aecf167150fd890dfd47f8287d"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you return the cart when nobody is watching?",
+   "miniatura": "c.jpg",
+   "sha256": "5cd4562a2f340225e013f89144b3cfcce39ba8ce2a555c9eac5bfd4782eee898",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Lost cart",
+   "fuente": {
+    "origen": "engine/films/dtt-the-cart-back-to-the-corral.py@2.40s, label only",
+    "sha256_cuadro": "5cd4562a2f340225e013f89144b3cfcce39ba8ce2a555c9eac5bfd4782eee898"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 19,
+  "b-c": 18
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ad0b44f851a10558"
+}
