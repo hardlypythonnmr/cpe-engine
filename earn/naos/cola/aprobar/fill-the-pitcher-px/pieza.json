@@ -1,0 +1,61 @@
+{
+  "slug": "fill-the-pitcher-px",
+  "titulo": "The empty pitcher goes to the tap first",
+  "clave": "2026-12-22|fill-the-pitcher-px",
+  "sale_utc": "2026-12-22T20:05:00Z",
+  "caption": "The empty pitcher goes to the tap first\n\nCella found the pitcher empty, so it goes to the tap before it goes back to the shelf. The bowl was empty too. She took care of that one herself.\n\nRefilling takes thirty seconds now, and an empty pitcher on the shelf is a small chore waiting for whoever is thirsty next.\n\nFor whoever puts the pitcher back full, not empty.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A sunny kitchen above a green valley. Cella, a grey tabby, pats an empty glass pitcher and says: empty. She hits the tap, and the pitcher fills to the top. Then she sees the big glass bowl next to it, also empty, jumps in and falls asleep, filling it completely. The text says: me filling it back up before I forget. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "fill-the-pitcher",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "fill-the-pitcher",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "volver a llenar la jarra apenas se vacia",
+  "blanco": "Cella y quien deja la jarra vacia en el estante",
+  "destinatario": "puts the pitcher back full, not empty",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}
