@@ -136,8 +136,8 @@ python3 earn/naos/motor/publicar.py --slug S --canal naos --donde youtube,instag
 ```
 
 Dry first; then the same with `--de-verdad` on N's word. YouTube is uploaded from the session, private with `publishAt`
-= the approved time. Instagram gets the one-off cron (section 4) for 5 minutes after that time (the Reel waits for its
-Short to be public). Then Lauren commits and pushes to `main`: `publicados.csv` (it carries the Short's link the Reel
+= the approved time. Instagram gets the one-off cron (section 4) for 5 minutes after that time (on NAOS the Reel
+posts even if its Short is not public by then). Then Lauren commits and pushes to `main`: `publicados.csv` (it carries the Short's link the Reel
 needs), `medicion/publicar.csv` and `.github/workflows/publicar-una-vez-S.yml`. For a piece whose Instagram part goes
 alone (a Reel without a Short, an image, a carousel, a story) and should go now: `--modo publicar`, and the Instagram part
 is dispatched at once.
@@ -321,12 +321,13 @@ python3 earn/naos/motor/armar_reels.py --de-verdad --valvula-run <run id> # writ
   and then edits. Between those two calls the post is out without the label for about a second. The first live sara
   Facebook post: check the label on the post before the next one.
 - A piece whose `pieza.json` `canales` has both `short` and `reel`: the code still requires the Short to be uploaded
-  and public before the Reel (an old rule, PROD-08.7, that org v3 section 5 lists as stripped; the code removal is not
-  ported yet). `accion_reel.py datos` needs the Short's `url_short` in `publicados.csv` (on `main`, for the Action), and
-  `ig.py` checks the Short is public. That is why the one command uses `modo programar --cuando now --cron`: YouTube at
-  `sale_utc`, Instagram 5 minutes later. `modo publicar --donde youtube,instagram` on such a piece stops at the Instagram
-  checks (the Short is still private). Instagram and YouTube at the same minute need two pieces: one with `canales`
-  `["short"]` and one with `["reel"]`, each approved by N.
+  before the Reel (an old rule, PROD-08.7, that org v3 section 5 lists as stripped; the code removal is not fully
+  ported yet). `accion_reel.py datos` needs the Short's `url_short` in `publicados.csv` (on `main`, for the Action).
+  On NAOS a Short that is not public only prints a warning and the Reel posts (N, 22-dic-2026: "Post it anyway"); on
+  other channels `ig.py` still refuses it. The one command uses `modo programar --cuando now --cron`: YouTube at
+  `sale_utc`, Instagram 5 minutes later. On Dee Dee, `modo publicar --donde youtube,instagram` on such a piece stops at
+  the Instagram checks (the Short is still private). Instagram and YouTube at the same minute need two pieces: one with
+  `canales` `["short"]` and one with `["reel"]`, each approved by N.
 - `aprobar.py mesa` needs the piece in `por-aprobar`: `aprobar.py preparar` writes it with no issue (section 2).
 - The gate (`registro.verificar`) still accepts old VP and agent rows (`es_auto`) when `subir.py`, `ig.py` or
   `accion_reel.py` are called directly. `publicar.py` refuses any row that is not via mesa. Call the platform scripts only

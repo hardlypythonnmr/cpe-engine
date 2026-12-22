@@ -19,7 +19,7 @@ la cita de N) nunca pasa por el shell: viaja en archivos y en listas de argument
                                                          (<MARCA>_PAGES_REPO con <MARCA>_PAGINA_TOKEN); nunca va al repo naos
                                                          ni al repo de otro canal
   python3 accion_reel.py esperar <slug> --dir D          duerme hasta la hora del Short + 4 min; sin Short, hasta la hora aprobada (tope --antes 20 min)
-  python3 accion_reel.py short <slug> --dir D            el Short es público y con ese título (ig.revisar_short); una pieza
+  python3 accion_reel.py short <slug> --dir D            el Short es público y con ese título (ig.revisar_short; NAOS solo avisa); una pieza
                                                          solo Reel ("short" no está en canales, los etéreos) no tiene Short y pasa
   python3 accion_reel.py publicar <slug> --dir D [--naos N]  ig.py preparar, espera FINISHED, ig.py publicar --ok "<cita>"
   python3 accion_reel.py reclamar <slug> --dir D         etiqueta reel-claim/<slug>-v<N> en el remoto (crearla es atómico): solo una corrida
@@ -1244,10 +1244,10 @@ def main():
         print(f"{slug}: solo Reel, sin Short que revisar")
     elif a.orden == "short":
         import ig
-        fallas = ig.revisar_short(info["short_url"], info["titulo"])
+        fallas = ig.revisar_short(info["short_url"], info["titulo"], info.get("marca"))
         if fallas:
             sys.exit("el Short no está listo:\n" + "\n".join(f"- {f}" for f in fallas))
-        print(f"Short público con su título: {info['short_url']}")
+        print(f"Short revisado: {info['short_url']}")
     elif a.orden == "publicar" and info.get("tipo"):
         if not a.seco:
             guarda_reintento(info, a.dir)

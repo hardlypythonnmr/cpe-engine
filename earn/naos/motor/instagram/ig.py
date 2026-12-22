@@ -13,7 +13,7 @@ Flujo en dos pasos, con N en el medio (D-177: N es chairman y editor):
 
 El Reel sale después de su Short (PROD-08.7): revisar, preparar y publicar piden --short-url, el enlace del Short, y
 --titulo, su título. Se comprueba con YouTube (Data API videos.list part=status si hay YOUTUBE_API_KEY; si no, oEmbed) que
-el Short sea público de verdad, que su título sea --titulo y que el caption lo traiga; con --clave, --semana y --enlaces,
+el Short sea público de verdad (en NAOS solo avisa, N 22-dic-2026), que su título sea --titulo y que el caption lo traiga; con --clave, --semana y --enlaces,
 que ninguna pieza anterior del día tenga Short sin Reel. El caption lleva "link in bio" (el pie de mercados dejó de exigirse, D-263)
 menos Cella contesta (D-328) y el etéreo (--clave "...|etereo", D-342). Sin --short-url es un Reel solo Instagram (los etéreos,
 D-335): no se revisa Short ni título.
@@ -750,14 +750,18 @@ def estado_del_short(vid):
         return False, "", f"no pude preguntarle a YouTube: {e}"
 
 
-def revisar_short(short_url, titulo=""):
+def revisar_short(short_url, titulo="", marca=None):
     """El Short sale primero (PROD-08.7): su id tiene que ser un video público de YouTube, y si llega --titulo, el
-    título público del Short tiene que ser ese."""
+    título público del Short tiene que ser ese. En NAOS (N, 22-dic-2026: "Post it anyway") un Short que no se puede
+    ver público no frena el Reel: solo avisa. `marca` es la de la pieza; sin ella, la que fijó usar_marca()."""
     vid = id_de_short(short_url)
     if not vid:
         return [f"--short-url no es un enlace de Short de YouTube ({' o '.join(SHORT_PREFIJOS)}<id>)"]
     publico, publico_titulo, razon = estado_del_short(vid)
     if not publico:
+        if (marca or MARCA) in ("naos", "naos-fb"):
+            print(f"AVISO: el Short {vid} {razon}. El Reel de NAOS sale igual (N, 22-dic-2026).", file=sys.stderr)
+            return []
         return [f"el Short {vid} {razon}"]
     if titulo and _norm(publico_titulo) != _norm(titulo[:100]):
         return [f"el título del Short en YouTube es {publico_titulo!r} y --titulo dice {titulo!r}: tienen que ser el mismo"]

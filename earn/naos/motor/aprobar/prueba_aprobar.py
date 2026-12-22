@@ -529,16 +529,17 @@ class TestIgYSubir(Base):
         self.assertNotIn(("POST", "me/media_publish"), self.llamadas)
 
     # ---- el Short tiene que ser público de verdad (PROD-08.7), el título y el orden ----
-    def short_con(self, items=None, oembed=None, key=True):
-        """revisar_short real, con la respuesta de YouTube de mentira (la prueba con un video privado real es de N)."""
+    def short_con(self, items=None, oembed=None, key=True, marca="mercury"):
+        """revisar_short real, con la respuesta de YouTube de mentira (la prueba con un video privado real es de N).
+        Por defecto de Dee Dee, el canal donde un Short no público sigue frenando el Reel."""
         ig = cargar_modulo("ig_real", os.path.join(AQUI, "..", "instagram", "ig.py"))
         env = {"YOUTUBE_API_KEY": "k"} if key else {}
         yt = mock.Mock(yt=mock.Mock(return_value={"items": items or []}))
         with mock.patch.dict(os.environ, env, clear=not key), mock.patch.dict(sys.modules, {"yt": yt}):
             if oembed:
                 with mock.patch.object(ig.urllib.request, "urlopen", side_effect=oembed):
-                    return ig.revisar_short("https://www.youtube.com/shorts/abcdefghijk", "Close brief")
-            return ig.revisar_short("https://www.youtube.com/shorts/abcdefghijk", "Close brief")
+                    return ig.revisar_short("https://www.youtube.com/shorts/abcdefghijk", "Close brief", marca)
+            return ig.revisar_short("https://www.youtube.com/shorts/abcdefghijk", "Close brief", marca)
 
     def v(self, **st):
         return [{"status": {"privacyStatus": "public", "uploadStatus": "processed", **st}, "snippet": {"title": "Close brief"}}]
@@ -571,6 +572,26 @@ class TestIgYSubir(Base):
     def test_sin_llave_oembed_404_es_no_publico(self):
         err = self.ig.urllib.error.HTTPError("u", 404, "nf", {}, None)
         self.assertTrue(any("oEmbed respondió 404" in f for f in self.short_con(oembed=err, key=False)))
+
+    def test_naos_short_no_publico_solo_avisa(self):
+        """N, 22-dic-2026 ("Post it anyway"): en NAOS el Short no público no frena el Reel; en los demás canales, sí."""
+        def err403():
+            return self.ig.urllib.error.HTTPError("u", 403, "no", {}, None)
+        for marca in (None, "naos", "naos-fb"):  # sin marca, la del módulo (naos por defecto)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(self.short_con(oembed=err403(), key=False, marca=marca), [])
+            self.assertIn("oEmbed respondió 403", err.getvalue())
+            self.assertIn("sale igual", err.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(self.short_con(self.v(privacyStatus="private"), marca="naos"), [])
+        for marca in ("mercury", "sara"):
+            self.assertTrue(any("oEmbed respondió 403" in f for f in self.short_con(oembed=err403(), key=False, marca=marca)))
+
+    def test_naos_short_publico_con_otro_titulo_se_sigue_negando(self):
+        items = self.v()
+        items[0]["snippet"]["title"] = "Another title"
+        self.assertTrue(any("tienen que ser el mismo" in f for f in self.short_con(items, marca="naos")))
 
     def test_titulo_y_orden(self):
         f = self.ig.revisar("https://x.test/v.mp4", "No title here. " + aprobar.PIE, None, "https://youtu.be/abcdefghijk", "Close brief")

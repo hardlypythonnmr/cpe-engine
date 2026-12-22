@@ -121,7 +121,7 @@ Paso a paso de una pieza (el Short sale primero; el Reel nunca antes que su Shor
 3. El mp4 va a `assets/reels/<slug>.mp4` en `hardlypythonnmr/naos-site` (push a main, esperar el despliegue de Pages).
 4. `python3 ig.py revisar <url> --caption caption.txt --short-url <enlace del Short> --titulo "<título del Short>" --archivo <mp4>
    [--clave AAAA-MM-DD|slot --semana semana.json --enlaces enlaces.json]`: revisión sin llamar a Meta. Falla si el caption no trae
-   el pie "More today: link in bio. Not financial advice." ni el título del Short; si el Short no es público de verdad (Data API
+   el pie "More today: link in bio. Not financial advice." ni el título del Short; si el Short no es público de verdad (en NAOS esto solo avisa, N 22-dic-2026; Data API
    `videos.list part=status`: `privacyStatus=public`, sin `publishAt` futuro y procesado; con `YOUTUBE_API_KEY`. Un video privado o
    programado no vuelve con la llave. Sin llave usa oEmbed, que da 404/400 para privados pero no distingue uno no listado); si el título
    en YouTube no es el mismo; o si una pieza anterior del mismo día tiene Short y todavía no Reel (orden de los Shorts).
