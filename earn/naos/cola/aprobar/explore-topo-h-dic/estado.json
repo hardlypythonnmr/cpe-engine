@@ -2,7 +2,7 @@
  "slug": "explore-topo-h-dic",
  "issue": null,
  "version": 1,
- "estado": "aprobado",
+ "estado": "vetada",
  "sale_utc": "2026-12-23T18:00:00Z",
  "datos_utc": "",
  "hash_contenido": "8a7e228d0619ca10e5e8b1a15efdafac296a4da0e1fe176d71aa5b9726420c4f",
@@ -29,5 +29,9 @@
   "hash_contenido": "8a7e228d0619ca10e5e8b1a15efdafac296a4da0e1fe176d71aa5b9726420c4f",
   "leyenda": "aprobado por N en la mesa, 2026-11-27T18:15:00Z: DJ first, explorations later (Recommended)",
   "registrado_utc": "2026-11-27T18:12:20Z"
- }
+ },
+ "short_bajado_utc": "2026-12-22T18:39:47Z",
+ "short_bajado": "privado y sin fecha",
+ "retirado_utc": "2026-12-22T18:39:47Z",
+ "retirado_por": "N (D-742): «Replace scheduled ones»"
 }
