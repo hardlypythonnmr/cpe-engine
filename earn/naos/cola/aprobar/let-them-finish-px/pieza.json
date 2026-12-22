@@ -1,0 +1,61 @@
+{
+  "slug": "let-them-finish-px",
+  "titulo": "Cella lets them finish",
+  "clave": "2027-01-01|let-them-finish-px",
+  "sale_utc": "2027-01-01T15:35:00Z",
+  "caption": "Cella lets them finish\n\nCella let them finish before she answered.\n\nWhen you rehearse your reply while someone is still talking, you miss the end of what they said, and the end is often the point.\n\nSend it to the friend who always lets you finish.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no text, with music. Two cats on a terrace over old rooftops at sunset. Pepino, a pink hairless cat, tells a long story, and the speech bubble above him grows line by line while the sky goes from orange to starry night. Twice a small bubble comes up over Cella, a grey tabby, and twice she eats it so as not to interrupt. When his story is over and has floated away, she opens her mouth and out come both bitten bubbles and one with a heart. He smiles, and she hiccups one more.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "let-them-finish",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "let-them-finish",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "escuchar (esperar a que la otra termine)",
+  "blanco": "Cella y quien habla sin que la interrumpan",
+  "destinatario": "the friend who always lets you finish",
+  "cara": "A",
+  "tipo": "NW",
+  "variante": "no-words",
+  "modo": "No words"
+}

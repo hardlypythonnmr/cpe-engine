@@ -1,0 +1,54 @@
+{
+  "slug": "crown-we-should-hang-out-receipt-px",
+  "titulo": "We should hang out, itemized",
+  "clave": "2026-12-29|crown-we-should-hang-out-receipt-px",
+  "sale_utc": "2026-12-29T18:35:00Z",
+  "caption": "We should hang out, itemized\n\nWe should hang out, itemized.\nSaid it: 5 times. Days proposed: 0.\nPick a day?\n\nCloser to yourself.\n\nMore of this: link in bio.\n\n#relatable #friendship #cella",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At a party table with buns and mugs of hot chocolate, Cella, a grey tabby in a red paper crown, blows a receipt out of her mouth like a party blower while her friend Marea, white with an orange tail, reads along. Headline: We should hang out. The receipt unrolls one line per puff: Said it: 5 times. Days proposed: 0. Calendars opened: 0. Sincerity: 100%. TOTAL: 1 coffee, someday. Cella stamps it PENDING. Then the paper snaps back, Marea slides a coffee across, and the blower boops Marea on the nose twice under a new headline: Pick a day?",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "crown-we-should-hang-out-receipt",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "crown-we-should-hang-out-receipt",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "C"
+}

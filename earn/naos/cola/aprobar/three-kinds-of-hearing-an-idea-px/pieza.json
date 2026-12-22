@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-hearing-an-idea-px",
+  "titulo": "Three replies to a new idea",
+  "clave": "2026-12-30|three-kinds-of-hearing-an-idea-px",
+  "sale_utc": "2026-12-30T19:20:00Z",
+  "caption": "Three replies to a new idea\n\nI used to answer a new idea with yes, but. Then I started saying tell me more.\n\nA but ends an idea before it has a shape, and a question lets the other person finish building it.\n\nFor whoever asks for more before judging.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes with a pink cat without fur who says I have an idea., a light bulb over its head. In a room full of gears a black and white cat says yes, but..., and the bulb and the room go dark. The but. In a laundromat a brown cat says sure, whatever. and looks away while the bulb drops to the floor. The shrug. In a dark lighthouse Cella, a grey tabby, says tell me more. and leans in, further and further, until the great lamp lights up. The lean-in. The text says: three kinds of hearing an idea. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-hearing-an-idea",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-hearing-an-idea",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "escuchar una idea",
+  "blanco": "Cella (y quien responde con un pero)",
+  "destinatario": "asks for more before judging",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

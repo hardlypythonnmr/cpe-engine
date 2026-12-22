@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-sharing-chores-px",
+  "titulo": "Three ways to split the dishes",
+  "clave": "2026-12-27|three-kinds-of-sharing-chores-px",
+  "sale_utc": "2026-12-27T19:20:00Z",
+  "caption": "Three ways to split the dishes\n\nI used to say I'll do it all and sigh through the dishes. Then I started saying you wash, I dry.\n\nSplitting a chore out loud keeps it from turning into a quiet scoreboard, and it usually goes faster.\n\nFor whoever splits the chore out loud.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes where a big brown cat asks who's on dishes?. In a mountain hut a white cat says not it!, jumps into the pot, and the pot walks away on four paws. The dodge. In a coffee bar a calico on a stool says I'll do it all. under a tower of plates, and Cella, a grey tabby, puts one more cup on top. The martyr. In a kitchen Cella says you wash, I dry., dries the plates with her own fur, and ends up pegged to the washing line, asleep and dripping. The split. The text says: three kinds of sharing chores. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-sharing-chores",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-sharing-chores",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "repartir una tarea",
+  "blanco": "Cella (y quien se escabulle o carga con todo)",
+  "destinatario": "splits the chore out loud",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

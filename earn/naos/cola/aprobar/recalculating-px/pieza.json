@@ -1,0 +1,60 @@
+{
+  "slug": "recalculating-px",
+  "titulo": "Me knowing exactly where I'm going",
+  "clave": "2026-12-25|recalculating-px",
+  "sale_utc": "2026-12-25T14:05:00Z",
+  "caption": "Me knowing exactly where I'm going\n\nMe knowing exactly where I'm going.\n\nA map is not a sense of direction. Check the first turn before you start walking, not after.\n\nSend it to the friend who is confidently going the wrong way.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Red dunes at night under a giant orange moon. Cella, a grey tabby, walks along the ridge with an arrow sign on her tail that points ahead, and at every chime another cat falls in behind her. From far away one sees that the caravan walks in a circle: she follows the last of her own followers. She bumps into that cat, the arrow spins round, and she moonwalks back past the moon to where she started. Words on screen: me knowing exactly where i'm going, then: recalculating...",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "recalculating",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "recalculating",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "orientación (ir seguro hacia donde no es)",
+  "blanco": "Cella (y quien camina con total seguridad al lado equivocado)",
+  "destinatario": "the friend who is confidently going the wrong way",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}

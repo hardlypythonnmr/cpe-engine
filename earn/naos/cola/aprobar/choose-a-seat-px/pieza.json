@@ -1,0 +1,60 @@
+{
+  "slug": "choose-a-seat-px",
+  "titulo": "Me choosing a seat in an empty room",
+  "clave": "2026-12-27|choose-a-seat-px",
+  "sale_utc": "2026-12-27T14:05:00Z",
+  "caption": "Me choosing a seat in an empty room\n\nMe choosing a seat in an empty room.\n\nWith every seat free, choosing gets harder, not easier. Take the first one that felt right: the fourth look rarely finds a better one.\n\nSend it to the friend who circles the whole room before sitting.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, stands with her back to us in front of hundreds of empty red theatre seats. She tries one in the first row, then pops up as two green eyes at the far dark end, then takes a seat that folds up with her inside and throws her back out. She lands in the first seat again, content, and suddenly she is in every seat of the theatre, all of her looking at us. Words on screen: me choosing a seat in an empty room.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "choose-a-seat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "choose-a-seat",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "decisiones (elegir entre lo igual)",
+  "blanco": "Cella (y quien da la vuelta al cuarto antes de sentarse)",
+  "destinatario": "the friend who circles the whole room before sitting",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base"
+}

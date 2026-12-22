@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-giving-feedback-px",
+  "titulo": "Three ways to review a draft",
+  "clave": "2027-01-03|three-kinds-of-giving-feedback-px",
+  "sale_utc": "2027-01-03T19:20:00Z",
+  "caption": "Three ways to review a draft\n\nI used to say looks great to every draft I was shown. Then I started naming the page that dragged.\n\nPraise with no detail gives a writer nothing to change, and one specific note is easier to use than a long list.\n\nFor whoever gives one specific note.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes with a little cream cat who asks thoughts on this?. In a print shop the page is on fire and an orange cat says looks great!. The pat. In a courtroom a Siamese on the judge's bench says redo it all. and a red pen crosses out the whole picture. The pile. In front of a writing desk three pages lie on the floor, and Cella, a grey tabby, says page two drags., takes page two in her teeth and drags it round and round, with the little one riding on it. The one note. The text says: three kinds of giving feedback. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-giving-feedback",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-giving-feedback",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dar una opinión",
+  "blanco": "Cella (y quien elogia sin mirar)",
+  "destinatario": "gives one specific note",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

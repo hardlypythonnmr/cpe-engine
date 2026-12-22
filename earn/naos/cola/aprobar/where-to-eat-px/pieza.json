@@ -1,0 +1,60 @@
+{
+  "slug": "where-to-eat-px",
+  "titulo": "Me and my friend picking where to eat",
+  "clave": "2027-01-04|where-to-eat-px",
+  "sale_utc": "2027-01-04T21:35:00Z",
+  "caption": "Me and my friend picking where to eat\n\nMe and my friend picking where to eat.\n\nAn open question gets stuck. Offering one concrete idea, like pizza, is easier to answer than anything.\n\nSend it to the friend who never has a preference.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Two cats sit in a village square: Cella, a grey tabby, on a flat pizza box, and Marea, a white cat with a ginger tail. While they dither a whole year passes behind them. Summer: where to eat? Autumn, with leaves on their heads: I don't mind. Winter, with a hat of snow on Marea and none near Cella's warm box: me neither. Spring, with a bird nesting on Marea's head: anything! In summer again Cella asks: pizza? Marea says: yes! and the box under Cella opens, the pizza still steaming. The words on screen: me and my friend picking where to eat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "where-to-eat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "where-to-eat",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "amistad (decidir dónde comer)",
+  "blanco": "Cella y quien nunca tiene preferencia",
+  "destinatario": "the friend who never has a preference",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}
