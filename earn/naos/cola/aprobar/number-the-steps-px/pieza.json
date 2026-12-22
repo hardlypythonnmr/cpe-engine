@@ -1,0 +1,61 @@
+{
+  "slug": "number-the-steps-px",
+  "titulo": "Fill, pod, go. Three numbered notes",
+  "clave": "2027-01-23|number-the-steps-px",
+  "sale_utc": "2027-01-23T15:35:00Z",
+  "caption": "Fill, pod, go. Three numbered notes\n\n1 fill, 2 pod, 3 go. Three notes on the water tower, and the kitten launched without asking anyone.\n\nSteps with numbers on them take a minute to write and save everyone the question afterward.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A city roof at sunset with an old wooden water tower, a red wheel, a round hatch and a big red button. Cella, a grey tabby, numbers the steps for a cream kitten on yellow notes: 1 fill, 2 pod, 3 go. She pats the last note flat on the button, and the water tower takes off with the kitten in it. The water towers all over the city follow, then the tall red and white tower. One note is still stuck to Cella's back, and she takes off too. Words on screen: me numbering the steps. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "number-the-steps",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "number-the-steps",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "numerar los pasos en notas para quien lo haga despues",
+  "blanco": "Cella y quien explica de memoria y se olvida del paso dos",
+  "destinatario": "numbers the steps for whoever does it next",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

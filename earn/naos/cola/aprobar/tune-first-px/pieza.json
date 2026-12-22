@@ -1,0 +1,61 @@
+{
+  "slug": "tune-first-px",
+  "titulo": "One check on the tuner",
+  "clave": "2027-01-24|tune-first-px",
+  "sale_utc": "2027-01-24T12:35:00Z",
+  "caption": "One check on the tuner\n\nOne bridge, one loose cable, three cars waiting. Cella turns the peg until the needle settles in the middle, and then she plays the whole bridge.\n\nTuning first takes ten seconds, and it tells you whether the wrong note is you or the string.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A red bridge over a lake at dawn, and the traffic stands still: Mango, Bruno and Frac wait in their open cars while Cella, a grey tabby, plucks one of the cables of the bridge, turns its peg and listens. Then she plays: she slides down the big curved cable and every hanger rings and lights up like the string of a harp. The three drivers slide down after her. In the end she goes back and tunes it again. Words on screen: me tuning before I play. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "tune-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "tune-first",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "afinar el instrumento antes de tocar para saber si el error es de uno o de la cuerda",
+  "blanco": "Cella y quien culpa a la cancion en vez de afinar",
+  "destinatario": "tunes up before blaming the song",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

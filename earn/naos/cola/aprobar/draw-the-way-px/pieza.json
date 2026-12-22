@@ -1,0 +1,61 @@
+{
+  "slug": "draw-the-way-px",
+  "titulo": "Drawing the way to her place",
+  "clave": "2027-01-23|draw-the-way-px",
+  "sale_utc": "2027-01-23T16:20:00Z",
+  "caption": "Drawing the way to her place\n\nOne red line with a loop in it and a star at the end. The way to her place took less time to draw than to describe.\n\nA drawing of the route beats three sentences of left, right and the one with the tree.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A sunny street with painted houses, two old jeeps and green mountains. Marea, a white cat, sits lost on her suitcase. Cella, a grey tabby with a pencil in her mouth, draws the way as a dashed red line, just as a cat goes: over a jeep, along a roof, through a loop in the sky, round the sun and twice round a gold star. Marea rides it on her suitcase like a roller coaster and lands one step from where she started. Cella joins the end to the beginning, and Marea goes again. Words on screen: me drawing the way, not describing it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "draw-the-way",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "draw-the-way",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dibujar el camino en un papel en vez de explicarlo con palabras",
+  "blanco": "Cella y quien da indicaciones largas que nadie retiene",
+  "destinatario": "draws the way instead of describing it",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

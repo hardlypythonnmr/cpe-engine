@@ -1,0 +1,61 @@
+{
+  "slug": "show-the-finished-one-px",
+  "titulo": "The butterfly explains itself",
+  "clave": "2027-01-23|show-the-finished-one-px",
+  "sale_utc": "2027-01-23T23:05:00Z",
+  "caption": "The butterfly explains itself\n\nA whole board of arrows, and one of the caterpillars was crying. Then Cella showed them the butterfly.\n\nSeeing the finished thing first makes every step after it make sense, and it takes ten seconds.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A basket of fruit in a sunny yard by a wheat field is a classroom: three caterpillars sit in their apples like at desks. Cella, a grey tabby, points at a board with more and more arrows. One pupil falls asleep, one yawns, one eats its apple. She throws the board away, wraps herself up in silk and comes out with huge blue wings. The caterpillars do the same, and each one comes out as a tiny Cella with ears, stripes and wings, doing everything she does. Words on screen: me: let me explain the steps. Then: here's how it ends. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "show-the-finished-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "show-the-finished-one",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "mostrar primero como se ve terminado antes de explicar los pasos",
+  "blanco": "Cella y quien explica paso por paso sin mostrar a donde va",
+  "destinatario": "shows what it looks like finished before explaining the steps",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

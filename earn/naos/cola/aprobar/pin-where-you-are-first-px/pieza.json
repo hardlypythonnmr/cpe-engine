@@ -1,0 +1,61 @@
+{
+  "slug": "pin-where-you-are-first-px",
+  "titulo": "A red pin where she stands",
+  "clave": "2027-01-24|pin-where-you-are-first-px",
+  "sale_utc": "2027-01-24T14:05:00Z",
+  "caption": "A red pin where she stands\n\nThe map had a whale, a beach and no start. A red pin dropped where she stood, and the route could begin.\n\nFinding where you are comes before finding the way.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, stands lost in a meadow at sunset with a big map and points one way, then the other. On the map she finds a very small Cella and sticks a red pin next to her, and a red pin as tall as a tower lands in the meadow beside the real one. Then she strokes the small Cella on the map, and a huge grey paw comes out of the sky and strokes her. Her friends sit down next to her to be stroked too, and at night they all sleep under the paw. Words on screen: me: it's that way, somewhere. Then: start from where I am. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "pin-where-you-are-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "pin-where-you-are-first",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ubicar primero donde se esta en el mapa antes de buscar el camino",
+  "blanco": "Cella y quien mira el destino sin saber donde esta parado",
+  "destinatario": "finds where they are on the map before the way",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}
