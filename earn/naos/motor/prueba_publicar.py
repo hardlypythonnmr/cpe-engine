@@ -376,6 +376,29 @@ class TestDeeDee(Linea):
         self.assertEqual(e["MERCURY_INSTAGRAM_TOKEN"], "x")  # DD_* reaches the engine's MERCURY_* names (nombres_dd)
         self.assertEqual(e["MERCURY_PAGES_BASE"], "https://hardlypythonnmr.github.io/mercury-now/assets/reels")
 
+    def test_retirar_presta_las_llaves_de_dee_dee_con_los_nombres_que_lee_el_cliente(self):
+        """21-dic: four retire runs failed, MERCURY_OAUTH_* missing: the Action gives DD_*, and bajar_shorts reads os.environ."""
+        filas = registro.leer(self.csv)
+        for f in filas:
+            if f["canal"] == "short":
+                f["url_short"] = "https://www.youtube.com/shorts/abcdefghijk"
+        registro.escribir(filas, self.csv)
+        plan = self.plan(modo="retirar", donde="youtube", cita="Bájalo", de_verdad=True)
+        nombres = ("MERCURY_OAUTH_CLIENT_ID", "MERCURY_OAUTH_CLIENT_SECRET", "MERCURY_OAUTH_REFRESH_TOKEN")
+        visto = {}
+
+        def falso(**kw):
+            visto.update({k: os.environ.get(k) for k in nombres})
+            return ["BAJADO"], 0
+        import agente
+        limpio = {k: v for k, v in os.environ.items() if not k.startswith(("MERCURY_", "DD_"))}
+        with mock.patch.dict(os.environ, limpio, clear=True), mock.patch.object(agente, "bajar_shorts", side_effect=falso):
+            rc, out = self.correr(plan, ejecutar=mock.Mock(), reclamar=mock.Mock())
+            despues = [os.environ.get(k) for k in nombres]
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(visto, dict.fromkeys(nombres, "x"))
+        self.assertEqual(despues, [None, None, None])  # lent for the call only
+
     def test_la_valvula_de_dee_dee_es_la_suya(self):
         plan = self.plan(entorno=dict(LLAVES, PUBLICAR_DEEDEE="", PUBLICAR_NAOS="on"))
         self.assertTrue(any(f.startswith("valvula: the repo variable PUBLICAR_DEEDEE") for f in plan.fallas))
@@ -1287,7 +1310,7 @@ class TestAction(unittest.TestCase):
         import subprocess, shutil
         paso = next(p for p in self.wf["jobs"]["linea"]["steps"] if p.get("name", "").startswith("Save to main"))
         self.assertIn("contenedores", paso["run"])
-        self.assertIn("--autostash", paso["run"])
+        self.assertIn("guardar_libro.py", paso["run"])
         with tempfile.TemporaryDirectory() as t:
             g = lambda cwd, *a: subprocess.run(["git", "-C", cwd, *a], capture_output=True, text=True, check=True).stdout
             bare, w = os.path.join(t, "o.git"), os.path.join(t, "w")
@@ -1302,6 +1325,7 @@ class TestAction(unittest.TestCase):
             for rel, txt in (("earn/naos/motor/instagram/publicados.csv", "a\n"), ("earn/naos/motor/instagram/contenedores.json", "{}"),
                              ("earn/naos/medicion/publicar.csv", "a\n"), ("earn/naos/motor/investigacion/datos/cuota.json", "{}")):
                 open(os.path.join(w, rel), "w").write(txt)
+            shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guardar_libro.py"), os.path.join(w, "earn", "naos", "motor"))
             g(w, "add", "-A"); g(w, "commit", "-q", "-m", "base"); g(w, "push", "-q", "origin", "HEAD:main")
             open(os.path.join(ig, "contenedores.json"), "w").write('{"1": "h"}')
             open(os.path.join(ig, "publicados.csv"), "a").write("b\n")

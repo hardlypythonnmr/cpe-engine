@@ -579,9 +579,21 @@ def pasos_retirar(plan, d, ahora):
 
     def bajar():
         import agente
-        lineas, fallos = agente.bajar_shorts(seco=not a.de_verdad, cola=plan_cola(plan), filas=filas, fila_gobierno=registro.FILA_RETIRO,
-                                             autor="vp", publicos={a.slug}, nota=f"N via Lauren: «{' '.join(a.cita.split())}»",
-                                             cliente_de=getattr(a, "cliente_de", None))
+        # The YouTube client reads its keys from os.environ. The Action gives Dee Dee's as DD_*, and only plan.entorno carries the
+        # MERCURY_* names the client asks for (nombres_dd): lend them for this call (21 Dec 2026: four retire runs failed without).
+        nuevas = {k: v for k, v in plan.entorno.items() if k.startswith("MERCURY_") and os.environ.get(k) != v}
+        antes = {k: os.environ.get(k) for k in nuevas}
+        os.environ.update(nuevas)
+        try:
+            lineas, fallos = agente.bajar_shorts(seco=not a.de_verdad, cola=plan_cola(plan), filas=filas, fila_gobierno=registro.FILA_RETIRO,
+                                                 autor="vp", publicos={a.slug}, nota=f"N via Lauren: «{' '.join(a.cita.split())}»",
+                                                 cliente_de=getattr(a, "cliente_de", None))
+        finally:
+            for k, v in antes.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
         print("\n".join(lineas))
         return 1 if fallos else 0
     plan.paso("youtube", f"take private and without date: {' '.join(r['url_short'] for r in filas)} (agente.bajar_shorts)", funcion=bajar)
