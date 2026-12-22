@@ -1,0 +1,53 @@
+{
+  "slug": "volvelle-t-2027-01-17-b-px",
+  "titulo": "Today on the Dial, 2027-01-17: What do you do to slow down a Sunday morning?",
+  "clave": "2027-01-17|volvelle-t-2027-01-17-b-px",
+  "sale_utc": "2027-01-17T22:30:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. A golden morning over a town, seen through a big brass calendar ring. Cella, a grey tabby cat, asks in a speech bubble: What do you do to slow down a Sunday morning? The ring starts to turn by itself, the sun races across the sky and it is night. She claws the ring back, once, twice, three times, until the sun is low again. She sits down on the 17 and closes her eyes in the warm light.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "volvelle",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "volvelle-t-2027-01-17-b",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-t-2027-01-17-b",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; Night air, ring clicks and notes made in code; one meow: meow-soft-01 (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}
