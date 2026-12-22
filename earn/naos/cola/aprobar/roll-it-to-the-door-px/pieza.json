@@ -1,0 +1,62 @@
+{
+  "slug": "roll-it-to-the-door-px",
+  "titulo": "A rolled towel across the gap",
+  "clave": "2027-01-30|roll-it-to-the-door-px",
+  "sale_utc": "2027-01-30T15:35:00Z",
+  "caption": "A rolled towel across the gap\n\nThe wind comes in under the door of a mountain hut so hard that Pepino hangs from the stove pipe like a flag. Cella rolls a towel into the gap. The towel fills up with the storm, stands up through the roof and dances, and Cella rides on its head as if that were normal.\n\nA rolled towel at the foot of the door costs nothing and keeps the hallway draft out all winter.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A mountain hut in a snowstorm at night, cut open so that one can see the room inside. The wind rushes in under the door and Pepino, a cat without fur, hangs from the stove pipe like a flag. Cella pushes a rolled towel against the wind until it sits in the gap, and the room is quiet and warm. Then the towel fills with wind and shoots up through the roof as a long dancing tube with a cat's face, with Cella lying on its head. Other huts on the mountain send up dancing tubes too, and at last a giant one rises behind them. The words read: me, rolling it against the draft. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "roll-it-to-the-door",
+    "film": "roll-it-to-the-door",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "roll-it-to-the-door",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "poner una toalla enrollada contra la rendija bajo la puerta",
+  "blanco": "Cella y quien deja pasar el aire frio por debajo de la puerta",
+  "destinatario": "rolls a towel against the gap under the door",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

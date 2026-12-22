@@ -1,0 +1,55 @@
+{
+  "slug": "dj-p1-px",
+  "titulo": "Everyone Wants to Be a DJ, No One Wants to Dance",
+  "clave": "2027-01-21|dj-p1-px",
+  "sale_utc": "2027-01-21T14:05:00Z",
+  "caption": "\"Everyone Wants to Be a DJ, No One Wants to Dance\"\n\nAn essay by the songwriter Dani Offline. She writes that when everyone is a DJ and nobody dances, the work has to get louder just to be seen.\n\nIn our film a cactus, a fish and the Moon are DJs too, and the dance floor stays empty until one cat sees from above what it really is.\n\nTo us, taking part, sharing with others, is spiritual, because we are all connected. And parties are godlike events, spiritual events. People share their energy there, through music and through their bodies, in one of the most primal ways. So try this: go to the party, keep your phone in your pocket, and dance with the people there. When did you last dance with people, phone away?\n\nFrom \"everyone wants to be a DJ, no one wants to dance\" by Dani Offline, offline soul, 11 Sep 2025: https://danioffline.substack.com/p/everyone-wants-to-be-a-dj-no-one . Her words are quoted as hers. The sentences about taking part and parties, the \"try this\" and the question are ours: our words, our view. Dani Offline did not make or endorse this video. Her essay and every NAOS strategy are on the NAOS page linked in our bio.\n\nMore strategies: link in bio.\n\n#dancefloor #pixelart #deephouse\n\nIf this touches something hard for you, free help is at findahelpline.com.",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night. Nine cats stand behind DJ desks with headphones on, around an empty dance floor. A ball of wool rolls across it and nobody looks up. A cactus, a fish in a bowl and the Moon are DJs too. Their desks rise on towers of loudspeakers until Cella, a grey tabby, is up among the stars where nobody can see her. In a short silence she looks down: the dance floor is a giant record. She jumps, lands on the beat, and the record begins to turn. One by one the others drop down to her, the Moon loses its headphones and becomes a mirror ball, and they all dance. Cella has no pocket, so her phone goes into Frac's dinner suit, and so do all the others. At dawn they walk home past a hopeful pillar box with nothing to post, and sleep in one bed under one blanket, their tails still swaying together at the foot of it. Captions follow the voice, with a small \"our words, our view\" tag on our sentences. Her quote, \"I am most happy when I feel myself exist beyond any fixed identity or role.\", appears with \"Dani Offline\" under it. End card: when did you last dance with people, phone away? and the credit, while a tail drums on a phone that lies face down.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "dj",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "dj-p1",
+    "film": "dj-p1",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "dj-p1",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "57.29 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.1 LUFS, true peak -1.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More strategies: link in bio."
+}

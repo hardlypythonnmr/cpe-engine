@@ -1,0 +1,62 @@
+{
+  "slug": "bag-out-before-it-spills-px",
+  "titulo": "The bag out before it spills",
+  "clave": "2027-01-31|bag-out-before-it-spills-px",
+  "sale_utc": "2027-01-31T18:35:00Z",
+  "caption": "The bag out before it spills\n\nThe bag has to go out, but an open bag is the best seat in the house and all her friends are already in it. Cella presses them down, pushes the lot through the door backwards and rides it down the ice. The rubbish itself is one very small bag.\n\nA bag taken out while it still holds is an easy job, and one that spilled is a long one.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella stands on a big bin bag that is full to the top with her friends and hops on their heads to press them down. She holds the real rubbish, one tiny bag, in her mouth. She pushes the big bag backwards through a door and says: taking it out. Behind the door is an ice tunnel. She rides the bag down it with the string as reins, everybody flies up at a bump, and two enormous furry arms catch them. In a lane at night a white yeti hugs the bag with all the cats while Cella drops the tiny one into the bin, and then the yeti sits in the bag too. The words read: me, the bag's full but it'll hold. Then: took it out. nothing spilled. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "bag-out-before-it-spills",
+    "film": "bag-out-before-it-spills",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "bag-out-before-it-spills",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "sacar la basura antes de que se desborde",
+  "blanco": "Cella y quien aguanta una bolsa llena un dia mas",
+  "destinatario": "takes the trash out before it spills",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

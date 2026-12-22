@@ -1,0 +1,62 @@
+{
+  "slug": "cover-the-plant-px",
+  "titulo": "A cloth over the plant for one cold night",
+  "clave": "2027-01-29|cover-the-plant-px",
+  "sale_utc": "2027-01-29T18:35:00Z",
+  "caption": "A cloth over the plant for one cold night\n\nThe cold comes over the desert and pulls the night behind it like a blanket. Cella has just enough time to throw her picnic sheet over the cactus, and under the sheet it stays a warm evening. Then she lets the cold one in too, because nobody out there is colder.\n\nA cloth over a plant for one frosty night costs a minute, and the plant is alive in the morning.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella sunbathes on a picnic sheet beside a cactus at a desert lagoon and shrugs. A small figure with icicles for hair walks over the water and drags the whole starry night behind him by its hem, and everything he passes freezes. The edge of the night slides over Cella's face and turns it blue. She leaps over the cactus with the sheet and covers it. Under the sheet the warm evening goes on, and she lets the little frost in for a cup of tea. Outside, the sheet glows in the frozen night and a pink flower opens on top. The words read: me: it's only one cold night. Then: covered it. frost tonight. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "cover-the-plant",
+    "film": "cover-the-plant",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "cover-the-plant",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "cubrir la planta con un pano antes de una noche de helada",
+  "blanco": "Cella y quien deja la planta sin abrigo una noche fria",
+  "destinatario": "covers the plant before a frost",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

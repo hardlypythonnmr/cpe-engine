@@ -1,13 +1,13 @@
 {
  "slug": "volvelle-t-2027-01-02-a-px",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
  "sale_utc": "2027-01-02T13:30:00Z",
  "datos_utc": "",
- "hash_contenido": "cd6aebf4b5ba7986f04ad9ba19c803844e35c0d9da3848edc92c1e6c670ed383",
+ "hash_contenido": "8bceac93e5ac34e8fbacccfe92c27a57300510078caf8d6233c549d6d9662255",
  "hashes": {
-  "historia": "7092a742e18b0733e6c50094c4c864599753283652c10159197b52f63b956eb1"
+  "historia": "fd7d0ebf1ee86d0c4f2dc28ea718b111179d368478e20b52ce154fd55ce5645e"
  },
  "canales": [
   "historia"
@@ -17,15 +17,22 @@
  "sin_cifras": true,
  "datos_max_h": 12.0,
  "preparado": "sin-issue",
+ "reabierto": {
+  "utc": "2026-12-22T18:12:18Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "cd6aebf4b5ba7986f04ad9ba19c803844e35c0d9da3848edc92c1e6c670ed383",
+  "retirado": false
+ },
  "aprobacion": "mesa",
  "aprobado_evento_utc": "2026-12-22T13:13:00Z",
  "mesa": {
   "decision": "aprobar",
   "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
   "decidido_utc": "2026-12-22T13:13:00Z",
-  "version": 1,
-  "hash_contenido": "cd6aebf4b5ba7986f04ad9ba19c803844e35c0d9da3848edc92c1e6c670ed383",
+  "version": 2,
+  "hash_contenido": "8bceac93e5ac34e8fbacccfe92c27a57300510078caf8d6233c549d6d9662255",
   "leyenda": "aprobado por N en la mesa, 2026-12-22T13:13:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
-  "registrado_utc": "2026-12-22T14:22:31Z"
+  "registrado_utc": "2026-12-22T18:12:19Z"
  }
 }

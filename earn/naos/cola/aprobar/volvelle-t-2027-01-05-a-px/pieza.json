@@ -16,6 +16,7 @@
   "archivo": "historia.mp4",
   "casa": {
     "id": "volvelle-t-2027-01-05-a",
+    "film": "volvelle-t-2027-01-05-a",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {
@@ -31,7 +32,7 @@
     {
       "que": "Sound",
       "estado": "OK",
-      "nota": "-15.3 LUFS, true peak -3.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+      "nota": "-15.3 LUFS, true peak -3.2 dBFS; Night air and ring clicks made in code."
     },
     {
       "que": "Text",
