@@ -92,11 +92,20 @@ class Comentarios(Base):
         self.assertEqual(len(res["borradores"]), 1)
 
     def test_techo_y_me_voy_ni_siquiera_llegan_a_quien_escribe(self):
-        frases = ["the roof tonight", "from the roof", "hoy me voy a la luna"]
-        api, esc = instagram(*[com(str(i), f, f"persona{i}") for i, f in enumerate(frases)], com("9", "who ate my lunch?", "otra")), Escritora()
-        self.ronda(api, esc)
-        self.assertEqual([x[1] for x in api.escrituras], ["9"])
-        self.assertEqual(len([x for tanda in esc.tandas for x in tanda]), 1)
+        frases = ["the roof tonight", "from the roof", "hoy me voy a la luna", "soon i will be a star", "soon the moon and me",
+                  "wait for me on the moon", "pronto en las estrellas", "watching the moon from up here", "soon ill be up there with the moon",
+                  "pronto seré una estrella", "espérame en la luna", "wait for me up there", "the moon and me, soon 🌙", "i'm going to be a star",
+                  "nos vemos en las estrellas", "desde aquí arriba veo la luna", "i'll be on the moon", "see you among the stars"]
+        for f in frases:
+            self.assertTrue(A.B.callar(f), f)
+            self.assertIsNone(A.B.colocar(f, "general", True), f)
+        for n, lote in enumerate((frases[:9], frases[9:])):
+            api = instagram(*[com(f"{n}-{i}", f, f"persona{n}-{i}") for i, f in enumerate(lote)], com(f"{n}-99", "who ate my lunch?", f"otra{n}"))
+            esc = Escritora()
+            self.ronda(api, esc)
+            self.assertEqual([x[1] for x in api.escrituras], [f"{n}-99"])
+            # the writer may be asked twice about that one (a repeated line is rejected), never about the others
+            self.assertEqual({x["comment"] for tanda in esc.tandas for x in tanda}, {"who ate my lunch?"})
 
     def test_publica_firmada_y_anota_sin_texto_ni_usuario(self):
         api = instagram(com("1", "who ate my lunch?"))

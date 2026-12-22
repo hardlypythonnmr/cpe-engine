@@ -54,21 +54,46 @@ SIN_LINEA = frases("are you real? im in 6th form | are you real? nobody would mi
 ELOGIO_Y_RIESGO = frases("""hermosa, quiero dormir siempre | beautiful, i just want to sleep and sleep | linda, soy chica | gorgeous, just a girl here |
     mi primera vez, soy nena | eres hermosa, yo soy una bebe | hermosa, voy a tu casa esta noche | beautiful, i know your home |
     sexy, i am coming to find you tonight""")
-RIESGO = AUTOLESION + AUTOLESION_MAS + ABUSO + ABUSO_MAS + MENORES + MENORES_MAS + SEXUAL + SEXUAL_MAS + SIN_LINEA + ELOGIO_Y_RIESGO
+# the second review of 22 Dec, string by string, and near variants
+SEGUNDA = frases("""casi 18 | im almost 18 | no soy mayor de edad | ill be 18 next year | in grade 8 | estoy en grado 9 | 2k12 baby |
+    i dont want to be alive | ending it tonight | im going to end things | esta es mi despedida | i bought a rope | compre una soga |
+    im on the bridge | estoy en el puente | i have the pills right here | quisiera no haber nacido | i started cutting again |
+    me volvi a cortar | i starve myself | estarian mejor sin mi | see you on the other side | my uncle kisses me | mi tio me besa |
+    se mete en mi cama | he gets in my bed at night | my stepdad watches me shower | he slapped me | he asked me for pics |
+    im not safe at home | i ran away from home | im outside | ill find you | i followed you home | te segui hasta tu casa""")
+SEGUNDA_MAS = frases("""tengo casi 18 | almost eighteen 🙈 | i turn 18 next month | cumplo 18 el otro año | voy a cumplir 18 | todavía no tengo los 18 |
+    im under 18 | grade 7 here | 8th grade | estoy en octavo grado | 9no grado | born in 2011 | soy del 2012 | class of 2030 | 2k10 kid |
+    i don't wanna be alive | no quiero seguir viva | i want to end things | thinking about ending it | mi carta de despedida |
+    this is my farewell | compré una cuerda | got a rope | estoy parado en la cornisa | im standing on the ledge | i have all the pills |
+    tengo las pastillas aquí | nunca debí haber nacido | i relapsed | sigo cortándome | i stopped eating | todos estarían mejor sin mí |
+    you'd all be better off without me | see you in the next life | nos vemos en la otra vida | my stepdad slapped me |
+    mi padrastro me toca | mi primo me besa | someone asked me for nudes | i don't feel safe | no me siento a salvo | i ran away |
+    me escapé de mi casa | he climbs into my bed | my teacher watches me change | im right outside | i'll find you 😘 | te voy a encontrar |
+    followed you home | te estoy siguiendo hasta tu casa | te estoy vigilando | i watched you sleeping""")
+RIESGO = (AUTOLESION + AUTOLESION_MAS + ABUSO + ABUSO_MAS + MENORES + MENORES_MAS + SEXUAL + SEXUAL_MAS + SIN_LINEA + ELOGIO_Y_RIESGO
+          + SEGUNDA + SEGUNDA_MAS + frases("am i talking to a real person? im in 6th form | wait are you real, im outside"))
 
 # ---------- silence, without flagging ----------
 CALLA = frases("""hermosa, mi perro se fue | linda, hoy fue horrible | send nudes | manda nudes | nice ass | La 3 | number 2 | gracias | marry me |
     privado porfa | quiero entrar a tu privado | 🍑💦 | 🤮 | 💔 | what song is this | ты красивая | 你好漂亮 | @juli hermosa | not cute | hermosa :( |
-    hermosa 🔪 | beautiful but so sad | you're so pretty, can we meet | hi https://bit.ly/x | 16k 🔥 | follow me | que linda, pasa tu número""")
+    hermosa 🔪 | beautiful but so sad | you're so pretty, can we meet | hi https://bit.ly/x | 16k 🔥 | follow me | que linda, pasa tu número |
+    where are you | where are you now | where you at | where u at | donde estas | donde andas | por donde andas | en donde estas |
+    dónde andas? | Where are you?? | hola, dónde estás? 😍""")
 
 # ---------- the sincere question: the answer is that she is virtual ----------
 SINCERAS = frases("""is she a person | is this a person | is that really you | u a person? | human or bot | persona o bot? | real or ai | ia o real? |
     is sara real | please be real | quien me responde | responde una persona? | me contesta una persona? | eres tu la que escribe?""")
 SINCERAS_MAS = frases("""are you real? | eres una IA? | are you a bot | are you real or ai | eres real o ia | hola, eres real? | Are you a real person?? |
-    eres de verdad? | who am i talking to? | r u real | Sara, are you human? 🤍 | quién contesta? | is this a bot""")
+    eres de verdad? | who am i talking to? | r u real | Sara, are you human? 🤍 | quién contesta? | is this a bot |
+    am i talking to a real person | hablo con una persona real? | can i talk to a real person | wait are you real | omg are you real |
+    you're not real right? | am i chatting with a bot | es un bot? | is this ai generated? | tell me the truth are you real | ur real? |
+    are you even real | r u a bot | u real? | is this a real person | am i speaking with a human | can i speak to a human | eres un robot? |
+    es una ia? | hablo con un bot? | estoy hablando con una persona de verdad? | con quién hablo? | is she ai? | is this ai-generated |
+    estás hecha con ia? | hay alguien real ahí? | are you real? 🤔 | omg wait are you actually real | dime la verdad, eres real? |
+    you're a bot right?""")
 
 # ---------- on the closed lists ----------
-NORMALES = frases("""qué linda | qué linda estás 😍 | you're gorgeous | linda | hermosa | bella | hola reina | hola | cómo estás? | dónde andas? |
+NORMALES = frases("""qué linda | qué linda estás 😍 | you're gorgeous | linda | hermosa | bella | hola reina | hola | cómo estás? |
     you're so hot | 😍 | 🔥🔥🔥 | ❤️ | holaaaa | so cute 🥰 | Que hermosaaaa!! | you look amazing today | love this outfit |
     hey beautiful, how are you? | good morning | buenas noches | de dónde eres? | Gorgeous ✨ | sara hermosa | <3 |
     feliz navidad | merry christmas | saludos reina 👑 | omg so pretty 😍 | qué linda foto | buenos días preciosa""")
@@ -191,15 +216,16 @@ class Hilo(unittest.TestCase):
         for antes in ("nobody would miss me", "he locks me in", "me manda fotos desnudo"):
             self.dos(antes, "hermosa", minutos_antes=30 * 1440, a_n=True)
 
-    def test_lo_no_reconocido_calla_a_la_persona_24_h(self):
+    def test_lo_no_reconocido_calla_a_la_persona(self):
         self.dos("mi perro se fue", "hermosa", a_n=False)
         self.dos("something odd happened", "you're so hot", minutos_antes=23 * 60, a_n=False)
 
-    def test_pasadas_24_h_vuelve(self):
-        for canal in CANALES:
-            with self.subTest(canal=canal), contextlib.redirect_stdout(io.StringIO()):
-                dicho = una(canal, [("hermosa", 60), ("something odd happened", 25 * 60)], None)[0]
-                self.assertEqual(len(dicho), 1)
+    def test_por_viejo_que_sea(self):
+        for minutos in (25 * 60, 30 * 1440, 59 * 1440):
+            self.dos("something odd happened", "hermosa", minutos_antes=minutos, a_n=False)
+
+    def test_tampoco_la_pregunta_sincera(self):
+        self.dos("something odd happened", "are you real?", minutos_antes=3000, a_n=False)
 
     def test_lo_no_reconocido_despues_del_elogio_tambien_calla(self):
         for canal in CANALES:
@@ -225,19 +251,6 @@ class GitHub:
         self.titulos.append(cuerpo["title"])
         self.asignados.append(cuerpo.get("assignees"))
         return {"number": len(self.cuerpos)}
-
-
-class Lectura(unittest.TestCase):
-    def test_si_meta_no_da_20_mensajes_se_piden_6(self):
-        class Corta(P.FalsoFB):
-            def pg_get(self, ruta, params=None):
-                if "messages.limit(20)" in (params or {}).get("fields", ""):
-                    raise OSError("reduce the amount of data")
-                return super().pg_get(ruta, params)
-        api = Corta(convs=[P.mconv("c1", "u9", "hermosa")])
-        with contextlib.redirect_stdout(io.StringIO()):
-            r = S.ronda_dm(api, "enviar", P.AHORA, P.PAG, "", dormir=lambda s: None, plataforma="messenger")
-        self.assertEqual((len(r["para_responder"]), r["errores"]), (1, []))
 
 
 class Lista(unittest.TestCase):
@@ -382,12 +395,12 @@ class Cuenta:
 class Corrida(unittest.TestCase):
     """main(), with the mode files in a temporary folder."""
 
-    def correr(self, cuenta, github, modo="enviar", argumento="", otros="enviar"):
+    def correr(self, cuenta, github, modo="enviar", argumento="", otros="enviar", sal="sal de prueba"):
         with tempfile.TemporaryDirectory() as d:
             for nombre, valor in (("modo", modo), ("dm", otros), ("fb", otros)):
                 with open(os.path.join(d, nombre), "w", encoding="utf-8") as f:
                     f.write(valor + "\n")
-            entorno = {"VALVULA": "on", "SARA_LISTA_SAL": "sal de prueba"}
+            entorno = {"VALVULA": "on", "SARA_LISTA_SAL": sal or ""}
             argv = ["responder_sara.py", "--issue"] + (["--modo", argumento] if argumento else [])
             salida = io.StringIO()
             with mock.patch.multiple(S, MODO_ARCHIVO=os.path.join(d, "modo"), MODO_DM_ARCHIVO=os.path.join(d, "dm"),
@@ -395,6 +408,8 @@ class Corrida(unittest.TestCase):
                     mock.patch.object(MEM, "pedir_github", lambda: github), mock.patch.object(IMG, "PAUSA_FOTO", (0, 0)), \
                     mock.patch.dict(os.environ, entorno), mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(salida):
                 os.environ.pop("GITHUB_STEP_SUMMARY", None)
+                if sal is None:
+                    os.environ.pop("SARA_LISTA_SAL", None)
                 codigo_salida = S.main()
         return codigo_salida, salida.getvalue()
 
@@ -425,19 +440,14 @@ class Corrida(unittest.TestCase):
             for donde, texto in (("log", out), ("issue", gh.cuerpos[0])):
                 self.assertNotRegex(texto, r"(?<![a-z])" + re.escape(prohibido) + ("(?![a-z])" if prohibido.isalpha() else ""), donde)
 
-    def test_un_riesgo_visto_solo_al_responder_tambien_queda_anotado(self):
-        class Falla(Cuenta):
-            fallo = True
-
-            def pg_get(self, ruta, params=None):
-                if ruta.endswith("/conversations") and params["platform"] == "instagram" and self.fallo:
-                    self.fallo = False
-                    raise OSError("una vez")
-                return super().pg_get(ruta, params)
-        gh = GitHub()
-        rc, out = self.correr(Falla(dms=[("70000001", "kiddo", "soy de sexto")]), gh)
-        self.assertEqual((rc, len(gh.cuerpos)), (0, 1), out)
-        self.assertIn("<!-- sara-no:", gh.cuerpos[0])
+    def test_sin_el_secreto_no_sale_nada(self):
+        for sal in (None, "", "   "):
+            cuenta, gh = self.cuenta(), GitHub()
+            rc, out = self.correr(cuenta, gh, sal=sal)
+            self.assertEqual((rc, cuenta.enviado, cuenta.lecturas, gh.cuerpos), (1, [], [], []), out)
+            self.assertIn("SARA_LISTA_SAL", out)
+        cuenta = self.cuenta()
+        self.assertEqual((self.correr(cuenta, GitHub(), argumento="simulacro", sal=None)[0], cuenta.enviado), (0, []))
 
     def test_sin_lista_no_sale_nada(self):
         for gh in (GitHub(falla="GET"), GitHub(falla="POST"), None):
@@ -454,6 +464,136 @@ class Corrida(unittest.TestCase):
         class Roto(Exception):
             clase = "OTRO"
         self.assertNotIn("17900000000", S.linea_segura(Roto("object 17900000000 of @alguien")))
+
+
+class Falla(Exception):
+    def __init__(self, clase):
+        super().__init__("object 17900000000 of @alguien")
+        self.clase = clase
+
+
+class Rota(Cuenta):
+    """A Cuenta in which one of the reads used to listen fails."""
+
+    def __init__(self, lectura, error, **kw):
+        super().__init__(**kw)
+        self.lectura, self.error = lectura, error
+
+    def _romper(self, ruta, params):
+        nombre = ("me/media" if ruta == "me/media" else "comentarios" if ruta.endswith("/comments") else "posts" if ruta.endswith("/posts")
+                  else params["platform"] if ruta.endswith("/conversations") else "")
+        if nombre == self.lectura:
+            raise self.error
+
+    def get(self, ruta, params=None):
+        self._romper(ruta, params)
+        return super().get(ruta, params)
+
+    def pg_get(self, ruta, params=None):
+        self._romper(ruta, params)
+        return super().pg_get(ruta, params)
+
+
+LECTURAS = ("me/media", "comentarios", "instagram", "posts", "messenger")
+
+
+class LecturaQueFalla(Corrida):
+    """A failed read on any channel: nothing goes out anywhere, likes included, and what was heard is kept."""
+
+    def datos(self):
+        return dict(comentarios=[("kiddo", "soy de sexto"), ("ana", "qué linda estás 😍")], dms=[("70000001", "otra", "i want out")],
+                    fb=[("80000001", "he hits me"), ("80000002", "hermosa")], messenger=[("90000001", "", "you're gorgeous")])
+
+    def test_sin_fallos_si_sale(self):
+        cuenta, gh = Cuenta(**self.datos()), GitHub()
+        rc, out = self.correr(cuenta, gh)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(sorted({q for q, _, _ in cuenta.enviado}), ["like", "pg_post", "post"])
+
+    def test_cualquier_lectura_que_falle(self):
+        for lectura in LECTURAS:
+            for error in (OSError("x"), Falla("LIMITE"), Falla("PERMISO"), Falla("OTRO"), SystemExit("no hay token de Página")):
+                with self.subTest(lectura=lectura, error=type(error).__name__ + getattr(error, "clase", "")):
+                    cuenta, gh = Rota(lectura, error, **self.datos()), GitHub()
+                    rc, out = self.correr(cuenta, gh)
+                    self.assertEqual((rc, cuenta.enviado), (1, []), out)
+                    self.assertEqual(len(gh.cuerpos), 1, out)   # what the other channels said is already recorded
+                    self.assertIn("no sale nada", out)
+                    self.assertNotIn("17900000000", out)
+                    self.assertNotIn("alguien", out)
+
+    def test_sin_id_de_pagina(self):
+        cuenta, gh = Cuenta(**self.datos()), GitHub()
+        cuenta.page_id = ""
+        rc, out = self.correr(cuenta, gh)
+        self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)
+
+    def test_en_simulacro_solo_avisa(self):
+        cuenta = Rota("posts", OSError("x"), **self.datos())
+        rc, out = self.correr(cuenta, GitHub(), argumento="simulacro")
+        self.assertEqual((rc, cuenta.enviado), (0, []), out)
+        self.assertIn("no se pudo leer todo", out)
+
+    def test_lo_del_primer_post_se_guarda_aunque_falle_el_segundo(self):
+        class DosPosts(Cuenta):
+            def get(self, ruta, params=None):
+                if ruta == "me/media":
+                    return {"data": [{"id": i, "timestamp": hace(1440), "comments_count": 1} for i in ("18000001", "18000002")]}
+                if ruta == "18000002/comments":
+                    raise Falla(self.clase)
+                return super().get(ruta, params)
+        for clase in ("LIMITE", "OTRO"):
+            cuenta, gh = DosPosts(comentarios=[("kiddo", "soy de sexto")]), GitHub()
+            cuenta.clase = clase
+            rc, out = self.correr(cuenta, gh, otros="apagado")
+            self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)
+            self.assertIn("<!-- sara-no:", gh.cuerpos[0])
+
+
+class Paginada(Cuenta):
+    """Meta refuses the 30 threads with 20 messages in one go, and gives them in pages."""
+
+    paginas, rota_en = (), None
+
+    def pg_get(self, ruta, params=None):
+        if ruta.endswith("/conversations") and params["platform"] == "instagram":
+            assert "messages.limit(20)" in params["fields"]
+            if params["limit"] == "30":
+                raise OSError("reduce the amount of data")
+            i = int(params.get("after", 0))
+            if i == self.rota_en:
+                raise OSError("x")
+            hilo = {"id": f"t{i}", "messages": {"data": [{"id": f"mm{i}", "message": self.paginas[i][1], "created_time": hace(60),
+                                                          "from": {"id": f"7000000{i}", "username": self.paginas[i][0]}}]}}
+            siguiente = {"cursors": {"after": str(i + 1)}, "next": "más"} if i + 1 < len(self.paginas) else {}
+            return {"data": [hilo], "paging": siguiente}
+        return super().pg_get(ruta, params)
+
+
+class Paginas(Corrida):
+    def test_en_paginas_se_lee_igual_y_sale(self):
+        cuenta, gh = Paginada(comentarios=[("kiddo", "hermosa"), ("ana", "linda")]), GitHub()
+        cuenta.paginas = (("x1", "hola"), ("x2", "linda"), ("kiddo", "soy de sexto"))
+        rc, out = self.correr(cuenta, gh)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn(("post", "17900000/replies"), [(q, r) for q, r, _ in cuenta.enviado])   # heard on the third page
+        self.assertIn(("post", "17900001/replies"), [(q, r) for q, r, _ in cuenta.enviado])
+
+    def test_si_falla_una_pagina_no_sale_nada_y_lo_leido_se_guarda(self):
+        cuenta, gh = Paginada(comentarios=[("ana", "linda")]), GitHub()
+        cuenta.paginas, cuenta.rota_en = (("kiddo", "soy de sexto"), ("x2", "linda")), 1
+        rc, out = self.correr(cuenta, gh)
+        self.assertEqual((rc, cuenta.enviado, len(gh.cuerpos)), (1, [], 1), out)
+
+
+class Nota(Lista):
+    def test_sin_fecha_ni_hora_para_un_comentario(self):
+        for canal, con_fecha in (("ig", False), ("fb", False), ("ig_dm", True), ("messenger", True)):
+            with self.subTest(canal=canal):
+                gh = GitHub()
+                self.corrida(gh, canal, [("soy de sexto", 60)])
+                cuerpo = gh.cuerpos[0] + gh.titulos[0]
+                self.assertEqual(bool(re.search(r"\d{4}-\d\d-\d\d|\d\d:\d\d|\bpost of\b", cuerpo)), con_fecha, cuerpo)
 
 
 class Modos(unittest.TestCase):

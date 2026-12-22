@@ -374,9 +374,9 @@ def fb_tests():
                  fbc(8, "linda", "b8", can=False), fbc(9, "", "b9")])
     ok &= prueba("FB comments: skips the Page's own, already answered, <10 min, >72 h, no writer shown, unread replies, can_comment false, empty",
                  [c for c, _, _ in api.respuestas] == ["f5"] and r["omitidos"] == 8, str([c for c, _, _ in api.respuestas]))
-    api, r = fb([fbc(1, "linda", "ana"), fbc(2, "hermosa", "ana"), fbc(3, "bella", "zoe"), fbc(4, "x", "zoe", minutos=300, respuestas=[(PAG, 120)])])
+    api, r = fb([fbc(1, "linda", "ana"), fbc(2, "hermosa", "ana"), fbc(3, "bella", "zoe"), fbc(4, "hola", "zoe", minutos=300, respuestas=[(PAG, 120)])])
     ok &= prueba("FB comments: one reply per person per run and none to someone the Page answered within 24 h", [c for c, _, _ in api.respuestas] == ["f1"])
-    api, r = fb([fbc(1, "linda", "ana", minutos=200), fbc(2, "x", "ana", minutos=3000, respuestas=[(PAG, 25 * 60)])])
+    api, r = fb([fbc(1, "linda", "ana", minutos=200), fbc(2, "hola", "ana", minutos=3000, respuestas=[(PAG, 25 * 60)])])
     ok &= prueba("FB comments: a Page reply older than 24 h does not block the person", [c for c, _, _ in api.respuestas] == ["f1"])
     # caps
     muchos = [fbc(i, "linda", "u%d" % i, minutos=60 + i) for i in range(1, 30)]
@@ -969,8 +969,8 @@ def voz_tests():
     # a round end to end, and the earlier bank's lines
     api, r = correr([com(1, "tuve un día horrible", "a"), com(2, "qué necesitas?", "b"), com(3, "are you real?", "c"), com(4, "dónde andas?", "d")])
     txt = dict(api.enviados)
-    ok &= prueba("round: the sincere question and 'dónde andas?' are answered; a bad day and the needs question get nothing",
-                 sorted(txt) == ["3", "4"] and "Medellín" in txt["4"], str(txt))
+    ok &= prueba("round: only the sincere question is answered; a bad day, the needs question and where she is get nothing",
+                 sorted(txt) == ["3"], str(txt))
     vieja = R.BANK["antiguas"]["privado"]["es"][0].replace("{e}", "mor")
     lista = S.CF.Lista()
     api = FalsoDM([cfconv("c1", "77", [("el", "", 10, True), ("ella", vieja, 25, False), ("el", "privado porfa", 30, False)])])

@@ -45,7 +45,7 @@ jobs:
       - name: Answer the comments
         env:
           SARA_INSTAGRAM_TOKEN: ${{ secrets.SARA_INSTAGRAM_TOKEN }}
-          SARA_LISTA_SAL: ${{ secrets.SARA_LISTA_SAL }}   # optional fixed key for the block list's codes (else the token is the key)
+          SARA_LISTA_SAL: ${{ secrets.SARA_LISTA_SAL }}   # required to send: the fixed key of the block list's codes (never change it)
           VALVULA: ${{ vars.PUBLICAR_SARA }}
           GITHUB_TOKEN: ${{ github.token }}
           MODO: ${{ inputs.modo }}

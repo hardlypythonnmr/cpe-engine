@@ -27,7 +27,8 @@ Instagram); 20 to 60 seconds between replies.
 What she may answer (seguro.py, the narrow gate of 22 Dec, every channel): only a whole message that is affection emoji, one entry of
 the closed lists, or a sincere "are you a real person?" (she is virtual). A risk signal gets no reply, a note for N and silence from
 then on; anything unrecognised silences that person for 24 h (memoria.py). Every channel is read before anything is sent, and nothing
-is sent if the block list cannot be read or written. The run log holds counts and categories only.
+is sent if the block list cannot be read or written, if any read fails on any channel, or if SARA_LISTA_SAL is not set. The run log
+holds counts and categories only.
 
 Facebook (N, 16 Dec 2026: "Haz el resto para dejar todo esto listo y armado con respuestas a comentarios y mensajes"): after the
 Instagram rounds, ronda_fb answers top-level comments on her Page's posts (POST /{comment-id}/comments, text only) and ronda_dm with
@@ -218,6 +219,11 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
                 res["fatal"] = True
                 return res
             continue
+        for c in cs:   # remembered as it is read, before any early return: one bad message silences the person everywhere
+            for x, canal in [(c, "Instagram comment")] + [(r, "Instagram comment reply") for r in ((c.get("replies") or {}).get("data") or [])]:
+                u = x.get("username") or ""
+                if u != yo:
+                    memoria.oir([f"ig:{u.lower()}"] if u else [], x.get("text"), ts(x.get("timestamp")), x.get("id"), canal, usuario=u, ahora=ahora)
         for c in cs:
             res["comentarios"] += 1
             propia = False
@@ -233,12 +239,6 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
                             dijeron.add(c.get("username"))
             hilos.append((m, c, propia))
     res["hechos_24h"] = hechos24
-    for m, c, _ in hilos:   # everything read is remembered, answered or not: one bad message silences the person everywhere
-        for x, canal in [(c, "Instagram comment")] + [(r, "Instagram comment reply") for r in ((c.get("replies") or {}).get("data") or [])]:
-            u = x.get("username") or ""
-            if u != yo:
-                memoria.oir([f"ig:{u.lower()}"] if u else [], x.get("text"), ts(x.get("timestamp")), x.get("id"), canal, usuario=u,
-                            post=ts(m.get("timestamp")), ahora=ahora)
     candidatos = []
     for m, c, propia in hilos:
         tc, texto, user = ts(c.get("timestamp")), (c.get("text") or "").strip(), c.get("username")
@@ -252,7 +252,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": m.get("permalink", ""), "categoria": "sensitive"})
             continue
-        if cat == "skip" or memoria.calla([f"ig:{user.lower()}"], tc, ahora):
+        if cat == "skip" or memoria.calla([f"ig:{user.lower()}"]):
             res["omitidos"] += 1
             res["dudosos"] += not segura
             continue
@@ -426,6 +426,35 @@ def _iso_t(d):
     return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def leer_conversaciones(api, plataforma):
+    """(threads, class of the failure or None): the 30 latest threads with 20 messages each. If Meta refuses that much in one go, the
+    same is asked in pages of 5 threads. Whatever was read before a failure comes back too, to be remembered."""
+    campos = "id,updated_time,messages.limit(20){%s}" % CAMPOS_MENSAJE
+
+    def pide(**mas):
+        return api.pg_get(f"{api.page_id}/conversations", {"platform": plataforma, "limit": "30", "fields": campos, **mas})
+
+    try:
+        return pide().get("data", []), None
+    except Exception as e:  # noqa: BLE001  (only the class goes out)
+        clase = getattr(e, "clase", type(e).__name__)
+        if clase in FATALES:
+            return [], clase
+    convs, despues = [], {}
+    try:
+        for _ in range(6):
+            r = pide(limit="5", **despues)
+            convs += r.get("data", [])
+            pagina = r.get("paging") or {}
+            cursor = (pagina.get("cursors") or {}).get("after")
+            if not pagina.get("next") or not cursor:
+                break
+            despues = {"after": cursor}
+    except Exception as e:  # noqa: BLE001
+        return convs, getattr(e, "clase", type(e).__name__)
+    return convs, None
+
+
 def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, modo_img="apagado", banco=None, plataforma="instagram",
              ya_dia=0, ya_ronda=0, hasta=None, reloj=time.monotonic, lista=None, lotes=None, historial=None, memoria=None):
     """Direct messages through the Page: plataforma "instagram" (her Instagram DMs, instagram_manage_messages) or "messenger" (her Facebook Page's
@@ -448,17 +477,10 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     res = {"modo": modo, "plataforma": plataforma, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
            "errores": [], "fatal": False, "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0, "sin_tiempo": 0,
            "privado": 0, "capturas": 0}
-    for cuantos in (20, 6):   # 20 messages a thread so a burst is not missed; 6 (the request used before) if Meta refuses that much
-        try:
-            convs = api.pg_get(f"{api.page_id}/conversations", {"platform": plataforma, "limit": "30",
-                               "fields": "id,updated_time,messages.limit(%d){%s}" % (cuantos, CAMPOS_MENSAJE)}).get("data", [])
-            break
-        except Exception as e:  # noqa: BLE001  (the round skips cleanly; the error class goes to the summary)
-            clase = getattr(e, "clase", type(e).__name__)
-            if cuantos == 6 or clase in FATALES:
-                res["errores"].append(f"leer conversaciones: {clase}")
-                res["fatal"] = clase in FATALES
-                return res
+    convs, fallo = leer_conversaciones(api, plataforma)
+    if fallo:
+        res["errores"].append(f"leer conversaciones: {fallo}")
+        res["fatal"] = fallo in FATALES
     if not convs and plataforma == "messenger":
         print("  " + diagnostico_messenger(api))
     elif not convs:   # diagnosis only (GET): does the account's own conversations edge, with the user token, see anything?
@@ -472,6 +494,15 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     minimo = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
     propios = {yo_id, getattr(api, "page_id", "")} - {""}   # her Instagram id and her Page id are both "her"
     suya = lambda m: (m.get("from") or {}).get("id") in propios or (bool(yo) and (m.get("from") or {}).get("username") == yo)  # noqa: E731
+    for c in convs:   # everything read is remembered first, anywhere in a thread, before any early return
+        for m in ((c.get("messages") or {}).get("data") or []):
+            if not suya(m):
+                quien = m.get("from") or {}
+                memoria.oir(MEM.claves_dm(quien, cf), m.get("message"), ts(m.get("created_time")),
+                            m.get("id") or f"{c['id']}:{m.get('created_time')}", "Instagram direct message" if cf else "Messenger message",
+                            usuario=quien.get("username", ""), dm=cf, ahora=ahora)
+    if fallo:
+        return res   # a read failed: nothing is sent from a partial picture
     for c in convs:
         res["conversaciones"] += 1
         msgs = sorted(((c.get("messages") or {}).get("data") or []), key=lambda m: ts(m.get("created_time")) or minimo, reverse=True)
@@ -483,12 +514,6 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         de = last.get("from") or {}
         otro = next((m.get("from") or {} for m in msgs if not suya(m) and m.get("from")), {})
         claves = MEM.claves_dm(otro or de, cf)
-        for m in msgs:   # everything read is remembered, anywhere in the thread, not only the last message
-            if not suya(m):
-                quien = m.get("from") or {}
-                memoria.oir(MEM.claves_dm(quien, cf), m.get("message"), ts(m.get("created_time")),
-                            m.get("id") or f"{c['id']}:{m.get('created_time')}", "Instagram direct message" if cf else "Messenger message",
-                            usuario=quien.get("username", ""), dm=cf, ahora=ahora)
         alarma_hilo = any(not suya(m) and SG.alarma(m.get("message")) for m in msgs)
         if lotes is not None:
             cuenta = otro.get("username") or otro.get("id") or c["id"]
@@ -569,7 +594,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             res["escalar"].append({"id": c["id"], "post": "a Facebook Messenger conversation" if plataforma == "messenger" else "an Instagram direct message",
                                    "categoria": "sensitive"})
             continue
-        if cat == "skip" or memoria.calla(claves, tl, ahora):
+        if cat == "skip" or memoria.calla(claves):
             res["omitidos"] += 1
             res["dudosos"] += not segura
             om("categoria_skip" if cat == "skip" else "persona_en_silencio")
@@ -762,8 +787,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         for x, canal in [(c, "Facebook comment")] + [(r, "Facebook comment reply") for r in ((c.get("comments") or {}).get("data") or [])]:
             uid = str((x.get("from") or {}).get("id") or "")
             if uid not in propios:
-                memoria.oir([f"fb:{uid}"] if uid else [], x.get("message"), ts(x.get("created_time")), x.get("id"), canal,
-                            post=ts(p.get("created_time")), ahora=ahora)
+                memoria.oir([f"fb:{uid}"] if uid else [], x.get("message"), ts(x.get("created_time")), x.get("id"), canal, ahora=ahora)
     cand = []
     for p, c, de, cerrado in hilos:
         tc, texto = ts(c.get("created_time")), (c.get("message") or "").strip()
@@ -777,7 +801,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": p.get("permalink_url", ""), "categoria": "sensitive"})
             continue
-        if cat == "skip" or memoria.calla([f"fb:{de}"], tc, ahora):
+        if cat == "skip" or memoria.calla([f"fb:{de}"]):
             res["omitidos"] += 1
             res["dudosos"] += not segura
             continue
@@ -979,7 +1003,7 @@ def presupuesto_min():
 
 
 class UnaLectura:
-    """Each read goes to Meta once per run: the listening pass and the answering pass see the same messages."""
+    """Each read goes to Meta once per run, failures included: the listening pass and the answering pass see the same."""
 
     def __init__(self, api):
         self._api, self._leido = api, {}
@@ -990,8 +1014,14 @@ class UnaLectura:
     def _una(self, metodo, ruta, params):
         k = (metodo, ruta, tuple(sorted((params or {}).items())))
         if k not in self._leido:
-            self._leido[k] = getattr(self._api, metodo)(ruta, params)
-        return self._leido[k]
+            try:
+                self._leido[k] = (getattr(self._api, metodo)(ruta, params), None)
+            except Exception as e:  # noqa: BLE001  (kept, to be raised again)
+                self._leido[k] = (None, e)
+        valor, fallo = self._leido[k]
+        if fallo is not None:
+            raise fallo
+        return valor
 
     def get(self, ruta, params=None):
         return self._una("get", ruta, params)
@@ -1001,21 +1031,24 @@ class UnaLectura:
 
 
 def escuchar(api, memoria, ahora, yo, con_dm, con_fb):
-    """Reads every channel that is on before anything is sent, so a risk signal in one place silences her in all of them."""
+    """Reads every channel that is on before anything is sent, so a risk signal in one place silences her in all of them.
+    -> what could not be read, as "channel (failure)": if anything is there, the run sends nothing on any channel."""
     rondas = [("Instagram comentarios", lambda: ronda(api, "simulacro", ahora, yo, memoria=memoria))]
     if con_dm:
         rondas.append(("Instagram mensajes", lambda: ronda_dm(api, "simulacro", ahora, api.ig.CUENTA["user_id"], yo, memoria=memoria)))
     if con_fb:
         rondas.append(("Facebook comentarios", lambda: ronda_fb(api, "simulacro", ahora, memoria=memoria)))
         rondas.append(("Messenger", lambda: ronda_dm(api, "simulacro", ahora, str(api.page_id), "", plataforma="messenger", memoria=memoria)))
+    fallos = []
     for nombre, escucha in rondas:
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 r = escucha()
-            if r["errores"]:
-                print(f"AVISO: {nombre}: {len(r['errores'])} lectura(s) fallaron al escuchar")
-        except Exception as e:  # noqa: BLE001  (one channel failing to read does not stop the others)
-            print(f"AVISO: {nombre}: no se pudo escuchar ({getattr(e, 'clase', type(e).__name__)})")
+            if r["errores"]:   # these hold the step and the failure class only, never an id or a text
+                fallos.append(f"{nombre} ({'; '.join(sorted(set(r['errores'])))})")
+        except (Exception, SystemExit) as e:  # noqa: BLE001  (the other channels are still heard)
+            fallos.append(f"{nombre} ({getattr(e, 'clase', type(e).__name__)})")
+    return fallos
 
 
 def main():
@@ -1032,6 +1065,10 @@ def main():
     if modo == "enviar" and valvula != "on":
         print(f"responder-sara: modo enviar pero la válvula PUBLICAR_SARA es '{valvula or 'vacía'}' (no 'on'): corre en simulacro.")
         modo = "simulacro"
+    if modo == "enviar" and not os.environ.get("SARA_LISTA_SAL", "").strip():
+        print("responder-sara: falta el secreto SARA_LISTA_SAL en el repositorio: no sale nada en ningún canal. Créalo (un texto largo al "
+              "azar) y no lo cambies después; ver LEEME.md.")
+        return 1
     api = UnaLectura(ApiIG())
     yo = api.get("me", {"fields": "id,username"}).get("username", "")
     if not yo:
@@ -1058,18 +1095,23 @@ def main():
     except SystemExit as e:
         print(f"Facebook: no corrió ({e})")
         modo_fb = "apagado"
-    memoria, pedir = MEM.Memoria(), MEM.pedir_github() if a.issue else None
+    memoria, pedir, fallos = MEM.Memoria(), MEM.pedir_github() if a.issue else None, []
     try:
         if modo == "enviar" and pedir is None:
             raise MEM.ListaError("no está: falta --issue o GITHUB_TOKEN")
         if pedir is not None:
             memoria.cargar(pedir)
-        escuchar(api, memoria, dt.datetime.now(dt.timezone.utc), yo, modo_dm != "apagado", modo_fb != "apagado")
+        fallos = escuchar(api, memoria, dt.datetime.now(dt.timezone.utc), yo, modo_dm != "apagado", modo_fb != "apagado")
         if modo == "enviar":
             print(f"avisos nuevos para N: {memoria.guardar(pedir)}")
     except MEM.ListaError as e:
         print(f"responder-sara: la lista de bloqueados {e}. No sale nada.")
         if modo == "enviar":
+            return 1
+    if fallos:
+        print("responder-sara: no se pudo leer todo: " + " | ".join(fallos))
+        if modo == "enviar":   # what was heard is already recorded above; nothing is sent from a partial picture, likes included
+            print("responder-sara: no sale nada en ningún canal en esta corrida.")
             return 1
     lotes, historial = BS.cargar(), BS.L.Historial()
     print(f"respuestas: banco de lotes ({len(lotes.posts)} publicaciones con líneas propias)" if lotes else "respuestas: replies.json (sin banco)")
@@ -1096,7 +1138,7 @@ def main():
                                 lotes=lotes, historial=historial, memoria=memoria)
     mostrar(resumen_total(res, None if modo_dm == "apagado" else rd, fb, fb_dm))
     if modo == "enviar":
-        try:   # anything first seen while answering (a channel that failed to load in the listening pass)
+        try:   # anything first seen while answering
             memoria.guardar(pedir)
         except MEM.ListaError as e:
             print(f"responder-sara: la lista de bloqueados {e}.")

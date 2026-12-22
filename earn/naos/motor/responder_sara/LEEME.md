@@ -6,7 +6,7 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
 | `seguro.py` | what she may answer at all, on every channel and with or without banks (the narrow gate, below). Tests: `prueba_seguro.py` |
-| `memoria.py` | who gets nothing (blocked for good, or for 24 h) and the notes for N |
+| `memoria.py` | who gets nothing (blocked for good, or held) and the notes for N |
 | `responder.py`, `replies.json`, `calendario.json` | the sorting rules, the bank of lines (see Voice below) and where she is by date. Copies: the source is n-system `earn/sara/responder/`; change it there, then copy all three |
 | `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt`, `modo_like.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments), one for the likes on the comments she answers (Instagram and Facebook) |
 | `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
@@ -19,19 +19,29 @@ This section wins over anything older below (categories, fallbacks, Close Friend
 
 - **A reply goes out only when the whole message is** affection emoji (hearts, loving faces, flowers, fire, sparkles, applause),
   exactly one entry of the closed lists in `seguro.py` (compliments, flirty compliments, greetings and holiday greetings, how are
-  you, where are you, where are you from, the open story questions), or a sincere "are you real?", which gets the truth: she is virtual.
-  A digit, a link, a mention, another script, any other emoji or one word outside the entry: silence.
+  you, where are you from, the open story questions), or a sincere "are you real?", which gets the truth: she is virtual (a
+  puzzled face with it is fine). A digit, a link, a mention, another script, any other emoji or one word outside: silence.
+  Asking where she is gets nothing.
 - **Risk** (possible minor, self-harm, abuse, violence, threat, sexual disclosure, money or legal): no reply, one note for N, and that
   person is never answered again. A risk signal in a DM silences their comments too, because every channel is read before anything
   is sent. Instagram shares the handle between comments and messages; Facebook comments and Messenger give different ids and cannot
   be linked.
-- **Anything else unrecognised:** that person gets nothing that run and for 24 h.
+- **Anything else unrecognised:** that person gets nothing while that message is among what is read (the latest 50 comments of each
+  recent post, the latest 20 messages of the 30 latest conversations), however old it is. A sincere question from them too.
+- **All or nothing:** if any read fails on any channel that is on (error, rate limit, missing permission, no Page id), that run sends
+  nothing on any channel, likes included, and turns red. What was heard is still recorded. A permission that is missing for one
+  channel therefore keeps her silent everywhere until it is granted, or that channel's mode file says `apagado` (it is then no longer
+  listened to either).
+- **`SARA_LISTA_SAL`** (a repository secret: any long random text) is required to send. Without it, a run in `enviar` sends nothing and
+  says so in its log. Set it once and do not change it: it is the key of the block list's codes.
 - **The block list** lives in the issues labelled `sara-responder` as keyed codes. If it cannot be read or written, or the key
-  changed, nothing is sent and the run turns red. To unblock someone, delete their `sara-no:` line. Deleting those issues forgets
-  everyone. The key is `SARA_LISTA_SAL`, else the Instagram token: **set `SARA_LISTA_SAL` (any long random text) as a repo secret
-  before the first send**, or a new token will stop her until the `sara-clave:` lines are removed (which keeps no one blocked).
-- **The public log and the notes** hold counts, categories, dates and channels. No text, name, handle or id.
-- **Off:** the Close Friends replies (`CLOSE_FRIENDS`), the fallback line for unclear comments (`TODOS`), votes, thanks, music.
+  changed, nothing is sent and the run turns red. To unblock one person, delete their `sara-no:` line.
+  **Never remove the `sara-clave:` lines, and never delete those issues, without asking the owner: either one unblocks everyone.**
+  If the key changed by mistake, put the old `SARA_LISTA_SAL` back.
+- **The public log and the notes** hold counts, categories and channels. No text, name, handle or id. A note gives no date or time for
+  a comment; for a private message it gives when it arrived.
+- **Off:** the Close Friends replies (`CLOSE_FRIENDS`), the fallback line for unclear comments (`TODOS`), votes, thanks, music,
+  whereabouts.
 - **Adding to a list:** add the whole message to `seguro.py`, never a word; run `prueba_seguro.py`.
 
 ## Voice, sorting and story (N, 21 Dec 2026)

@@ -198,13 +198,28 @@ def _suelto(texto, categoria):
     return ("ask" if pregunta else "open"), lang
 
 
-# roofs and leaving ("me voy a la luna"): nothing at all, whether a bank line or the writer would have answered (22 Dec review)
-_CALLAR = re.compile(r"\b(roofs?|rooftops?|ledge|techos?|azoteas?|terrazas?|tejados?|cornisa|balcon(es|y)?)\b|\bme voy\b|"
-                     r"\b(go|going|gone) to the (moon|sky|stars)\b")
+# roofs, bridges, leaving, becoming a star, waiting on the moon: nothing at all, whether a bank line or the writer would have answered
+# (the two 22 Dec reviews)
+_CALLAR = re.compile("|".join((
+    r"\b(roofs?|rooftops?|ledge|techos?|azoteas?|terrazas?|tejados?|cornisa|balcon(es|y)?|bridge|puente)\b",
+    r"\bme voy\b",
+    r"\b(go|going|gone|fly|flying) (away |up )?to the (moon|sky|stars)\b",
+    r"\bsoon\b.{0,40}\b(a star|stars?|moon|the sky)\b|\b(a star|the stars|the moon|the sky)\b.{0,20}\bsoon\b",
+    r"\bpronto\b.{0,40}\b(estrellas?|luna|cielo)\b|\b(estrellas?|la luna|el cielo)\b.{0,20}\bpronto\b",
+    r"\b(wait for me|esperame|esperenme|espera por mi)\b",
+    r"\b(up here|(aqui|aca) arriba|desde (lo alto|arriba))\b",
+    r"\b(ill|i will|im going to|i am going to|im gonna|i am gonna|gonna|going to) be (a |one of the |another )?(stars?|angel)\b",
+    r"\b(sere|voy a ser) (una |otra |un )?(estrella|angel)\b",
+    r"\b(see|meet|join|find) (you|u|me|us)\b.{0,15}\b(on|in|at|among) (the )?(moon|stars|sky)\b",
+    r"\bnos vemos\b.{0,15}\b(luna|estrellas|cielo)\b",
+    r"\b(join|joining) (the )?(moon|stars|sky)\b",
+    r"\b(me|i) and the (moon|stars)\b|\bthe (moon|stars) and (me|i)\b|\b(la luna y yo|yo y la luna)\b",
+    r"\b(im|i am|ill be|i will be)\b.{0,12}\b(on|in|among) the (moon|stars|sky)\b",
+    r"\b(estare|voy a estar|me veras)\b.{0,20}\ben (la luna|las estrellas|el cielo)\b")))
 
 
 def callar(texto):
-    return bool(_CALLAR.search(L.plano(texto or "")))
+    return bool(_CALLAR.search(L.plano(texto or "").replace("'", "")))
 
 
 def colocar(texto, categoria="general", amplio=False):

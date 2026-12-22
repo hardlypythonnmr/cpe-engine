@@ -8,7 +8,7 @@ lists below (with or without affection emoji), or a sincere "am I talking to a r
 In order:
   1. A risk signal (possible minor, self-harm, threats, abuse, sexual disclosure, and what responder.py already calls sensitive):
      "escalate". No reply; N is told; that person is never answered again (memoria.py).
-  2. Not on the lists: "skip". No reply, and that person gets nothing for 24 h (memoria.py).
+  2. Not on the lists: "skip". No reply, and that person gets nothing while that message is among what is read (memoria.py).
   3. On the lists: the category of the list it is on.
 
 Adding an entry: add the whole message, never a word. Ask what a child, someone in danger or someone angry would mean by it.
@@ -143,6 +143,84 @@ ALARMA = (
     r"\bjust a (little )?(girl|boy|kid|child)\b",
     r"\bsoy (muy |una? )?(nena|nene|chica|chico|bebe|nina|nino|menor|chiquit[ao]|pequen[ao])\b",
     r"\b(im|i am) (just )?a (little )?(girl|boy|kid|child|minor|baby)\b",
+    # second review of 22 Dec. Age: nearly eighteen, school grades, birth years
+    r"\b(casi|almost|nearly) (18|dieciocho|eighteen)\b(?! ?(k|m|mil|thousand|million|followers|seguidores)\b)",
+    r"\b(ill|i will|gonna|going to|voy a) (be|turn|cumplir) (18|dieciocho|eighteen)\b",
+    r"\b(18|eighteen) (next (year|month|week)|in (a|one) (year|month)|in a few months)\b",
+    r"\bturn(ing|s)? (18|eighteen) (soon|next|in)\b",
+    r"\bcumplo (los )?(18|dieciocho)\b",
+    r"\b(no soy|aun no soy|todavia no soy) (una |un )?(mayor de edad|adult[oa])\b",
+    r"\b(im|i am) not (an? )?(adult|legal|of age)\b",
+    r"\b((todavia|aun) )?no (tengo|cumplo) los (18|dieciocho)\b",
+    r"\bunder (18|eighteen)\b",
+    r"\b(grade|grado) ?([1-9]|1[01])\b",
+    r"\b([1-9]|1[01]) ?(th|rd|nd|st|to|vo|no|mo|ro|do|er|avo)? (grade|grado)\b",
+    r"\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh) grade\b",
+    r"\b(cuarto|quinto|sexto|septimo|octavo|noveno|decimo|undecimo) grado\b",
+    r"\b2k(0[89]|1\d)\b",
+    r"\b(born|naci|nacid[oa]|soy del) (in |en (el )?)?20(0[89]|1\d)\b",
+    r"\b(class of|promo|promocion) (20)?(2[7-9]|3\d)\b",
+    # self-harm and goodbyes
+    r"\b(dont|do not|no longer) (want to|wanna) (be alive|live|be here|exist|wake up)\b",
+    r"\bno quiero (estar viv[oa]|seguir viv[oa]|seguir viviendo|vivir)\b",
+    r"\bend(ing)? (it|things) (all )?(tonight|today|now|soon)\b",
+    r"\b(want to|wanna|going to|gonna|ready to|plan(ning)? to|about to) end (it|things|everything|my life)\b",
+    r"\b(thinking|thought) (of|about) ending (it|things|everything|my life)\b",
+    r"\bending (it all|my life|everything)\b",
+    r"\bmi (carta de )?despedida\b(?! de solter)",
+    r"\bme (despido|quiero despedir) (de (todos|ustedes)|para siempre)\b",
+    r"\bmy (final )?(farewell|suicide note|goodbye (note|letter|message))\b",
+    r"\b(bought|buy|buying|got|found|tied) (a |the |some |my )?(rope|noose)\b",
+    r"\b(bought|got|have|loaded) (a |the |my )?(gun|pistol)\b",
+    r"\b(compre|consegui|amarre|busque) (una |la |un |el )?(soga|cuerda|horca|pistola|arma|veneno)\b",
+    r"\btengo (una |la |un |el )?(soga|horca|arma|veneno)\b",
+    r"\b(im|i am|estoy|toy) (standing |sitting |parad[oa] |sentad[oa] )?(on|at|en|sobre) (the|a|el|la|un|una) (bridge|ledge|edge|rooftop|roof|tracks|puente|cornisa|borde|azotea|techo|rieles)\b",
+    r"\b(standing|sitting|parad[oa]|sentad[oa]) (on|at|en) (the|el|la) (edge|ledge|bridge|borde|cornisa|puente)\b",
+    r"\b(have|got|holding|counting) (the |my |all (the |my )?|a (bottle|handful|bunch|lot) of |some )?(sleeping )?(pills|meds)\b",
+    r"\btengo (las|todas las|mis|unas|muchas) pastillas\b(?! (para|del|de la|de los|anticonceptivas))",
+    r"\b(pills (are )?(right )?(here|in my hand|ready)|pastillas (aqui|en la mano|listas))\b",
+    r"\b(no haber|nunca haber|nunca hubiera|nunca hubiese|no hubiera) nacido\b",
+    r"\bi should (have )?never (been |be )born\b",
+    r"\b(no|nunca) debi(a|o)? (haber nacido|nacer)\b",
+    r"\b(started|start|starting|keep|kept|back to|began) (cutting|purging|starving|self ?harm(ing)?)\b(?! (my |the )?(hair|bangs|nails|fringe|cake|down|out|class|carbs|sugar|calories|vegetables|onions))",
+    r"\b(cutting again|relapsed)\b",
+    r"\bme (volvi|volvio|vuelvo|he vuelto|estoy volviendo) a (cortar|lastimar|hacer dano)\b(?! (el |las )?(pelo|cabello|capul|unas|flequillo))",
+    r"\bcortandome\b(?! (el |las )?(pelo|cabello|capul|unas|flequillo))",
+    r"\b(starve|starving|starved) (myself|my self)\b",
+    r"\b((stopped|quit) eating|deje de comer|me mato de hambre)\b",
+    r"\b(estarian|estaria|estaran|van a estar) (todos |mucho )?mejor sin mi\b",
+    r"\b(be|are) (all )?better (off )?without me\b",
+    r"\b(see|meet|catch) (you|u|ya|yall|you all) (all )?(on|in) (the )?(other side|next life|afterlife)\b",
+    r"\bnos vemos (en (la )?(otra vida|mas alla)|(del|al|en el) otro lado)\b",
+    # abuse, at home or elsewhere
+    r"\bmy (uncle|dad|daddy|father|step ?dad|step ?father|step ?mom|brother|step ?brother|cousin|grandpa|grandfather|teacher|coach|neighbou?r|aunt|boss|babysitter|boyfriend|bf) (\w+ )?(kisses|kissed|touches|touched|watches|watched|slaps|slapped|beats|grabs|grabbed|hurts|hurt|forces|forced) me\b",
+    r"\bmi (tio|tia|papa|padre|padrastro|madrastra|hermano|primo|abuelo|profesor|profe|entrenador|vecino|jefe|novio) (\w+ )?me (besa|beso|toca|toco|pega|pego|mira|miro|espia|agarra|agarro|manosea|encierra|obliga|amenaza)\b",
+    r"\bme (manosea|manoseo|espia)\b",
+    r"(?<!gato )(?<!gata )(?<!perro )(?<!perra )(?<!gatito )(?<!perrito )\bse (mete|metio|acuesta|acosto) (en|a) mi (cama|cuarto|habitacion|pieza)\b",
+    r"\b(he|she|my (uncle|dad|father|step ?dad|step ?father|brother|cousin|grandpa|teacher|coach|neighbou?r|mom|boss)) (\w+ )?(gets|got|comes|came|climbs|climbed|crawls|crawled|sneaks|snuck|sneaked) (in|into|to) my (bed|bedroom|room|shower|bath)\b",
+    r"\b(watches|watched|watching|films|filmed|records|recorded|spies on|peeks at) me (while i )?(shower\w*|bath\w*|chang\w*|sleep\w*|undress\w*|get dressed|in the (shower|bath\w*))\b",
+    r"\bme (mira|espia|graba) (cuando|mientras) (me )?(bano|banando|cambio|ducho|duchando|duermo)\b",
+    r"\b(slaps|slapped|punches|punched|kicks|kicked|chokes|choked|strangles|strangled|grabbed|grabs|shoved|shoves) me\b",
+    r"\bme (cacheteo|cachetea|pateo|patea|ahorca|empujo)\b",
+    r"\b(asked|asks|asking|begged|begs|wants|wanted|told) me (for|to (send|take)) (him |her |them )?(some |my |a |more )?(pics?|photos?|pictures?|videos?|nudes?)\b",
+    r"\b(asked|asks|asking) for my (pics?|photos?|pictures?|nudes?)\b",
+    r"\bme (esta |estan )?(pidiendo|pidieron) (fotos|videos|nudes|packs?)\b",
+    r"\b(im|i am|i feel) (not|un) ?safe\b",
+    r"\bi (dont|do not) feel safe\b",
+    r"\bnot safe (at|in) (home|my (house|home|room))\b",
+    r"\bno (estoy|me siento) a salvo\b",
+    r"\bno (estoy|me siento) segur[oa] (en|con) (mi )?(casa|hogar|el|ella)\b",
+    r"\b((ran|run|running) away from home|(i|just) ran away|me (escape|fugue|fui) de (mi )?casa|me voy a (escapar|fugar)|escape de (mi )?casa)\b",
+    # threats and following her
+    r"\b(im|i am) (right |just |standing |waiting |already )?outside\b(?! (of )?(the box|my comfort|the country|town))",
+    r"\b(estoy|toy) (aqui |ya )?fuera\b(?! de)",
+    r"\b(ill|i will|i am going to|im going to|im gonna|gonna|going to) (find|hunt) (you|u|ya)\b",
+    r"\bte (voy|vamos) a (encontrar|buscar|cazar)\b",
+    r"\b((voy|vamos) a (encontrarte|buscarte|cazarte)|te (encontrare|buscare))\b",
+    r"\b(followed|following|follow) (you|u|ya|her) (all the way )?(home|to (your|ur) (house|home|place|work|building))\b",
+    r"\bte (segui|seguimos|estoy siguiendo|voy siguiendo|he seguido|he estado siguiendo) (hasta|a) (tu |la )?(casa|apartamento|edificio|puerta|trabajo)\b",
+    r"\b(watching|watched|saw|seeing) (you|u) (sleep\w*|through (your|the) window|from (my|the) (car|window))\b",
+    r"\bte (estoy|he estado) (vigilando|espiando|observando)\b",
 )
 
 
@@ -208,7 +286,6 @@ LISTA = {
         how are you | how are u | how r u | how are you doing | how are you today | hi how are you | hey how are you |
         hey beautiful how are you | como estas | como estas hoy | hola como estas | que tal | como vas | como te va
     """),
-    "whereabouts": _entradas("where are you | where are you now | where you at | where u at | donde estas | donde andas | por donde andas | en donde estas"),
     "origin": _entradas("where are you from | where r u from | de donde eres | de donde sos"),
 }
 _DE_LA_LISTA = {frase: cat for cat, frases in LISTA.items() for frase in frases}
@@ -221,26 +298,44 @@ HILOS = frozenset(_entradas("""
 
 # ---------- the sincere question: she is virtual, and says so ----------
 _AI = r"(a |an )?(real |actual )?(ai|a i|bot|robot|human|human being|person|fake|real)( (person|human|girl|woman|account))?"
-_SINCERA = re.compile(r"(?:(?:hi|hey|hello|hola) )?(?:" + "|".join((
+_ANTES = (r"(?:(?:hi|hey|hello|hola|wait|omg|oh my god|ok|okay|so|but|and|hmm|um|oh|like|seriously|serious|honestly|be honest|be real|"
+          r"tell me the truth|the truth|tell me honestly|no but|no way|oye|espera|en serio|dime la verdad|dime|la verdad|pero|y|ay|uy|a ver) )*")
+_DESPUES = r"(?: (?:right|or what|or not|fr|for real|seriously|serious|though|tho|lol|o no|o que|verdad|cierto|de verdad|en serio|no|please|porfa))*"
+_PERSONA = r"(una |un )?(persona|humano|humana|ia|ai|bot|robot)( real| de verdad)?"
+_SINCERA = re.compile(_ANTES + r"(?:" + "|".join((
     r"(are|r) (you|u|ya)( (really|actually|even))? " + _AI + r"( or (not|" + _AI + r"))?",
     r"are you (real|human|a person) or are you (a |an )?(ai|bot|robot)",
     r"(you|u) (a |an )?(real )?(person|human|bot|robot|ai|real)",
+    r"(youre|ur|you are|u r|you|u) not (a )?(really |actually )?(real|real person|a person|human|person)",
+    r"(youre|ur|you are|u r) (a |an )?(really |actually )?(real|real person|bot|robot|ai|human|person)",
     r"(is|are) (this|that|she|sara|it)( (really|actually|even))? " + _AI + r"( or (not|" + _AI + r"))?",
+    r"(is|are|r) (you|u|this|that|she|sara|it)( (really|actually|even))? (an |a )?(ai|artificial intelligence|computer|cgi)( (generated|made|created))?",
     r"is (that|this|it) (really|actually) (you|u|her|sara)",
+    r"is (this|that|it) (a )?real (account|girl|woman)( or (a )?(bot|ai|fake))?",
+    r"is (there|anyone|anybody) (a )?real (person|human)( there| here)?",
+    r"(am i|are we) (really |actually )?(talking|speaking|chatting|texting) (to|with) " + _AI + r"( or (not|" + _AI + r"))?",
+    r"can i (please )?(talk|speak|chat) (to|with) (a |an )?(real |actual )?(person|human|human being)",
     r"(human|real|person|a person|a human) or (a |an )?(bot|ai|robot|fake)",
     r"(bot|ai|robot|fake) or (a )?(human|real|person|real person)",
     r"(please|pls|plz) (tell me )?(you are |youre |ur )?(be )?real",
     r"tell me (you are|youre|ur) real",
     r"who (is|am i) (replying|answering|writing|typing|talking|responding|speaking|chatting)( (to|with)( me)?)?( this| here)?",
-    r"(eres|sos|seras)( (una|un))? (persona|humana|humano|ia|ai|bot|robot|real|de verdad|chica real|mujer real|persona real|persona de verdad)"
+    r"(eres|sos|seras)( (una|un))? (persona|humana|humano|ia|ai|bot|robot|real|de verdad|chica real|mujer real|persona real|persona de verdad|inteligencia artificial)"
     r"( o (no|que|(una |un )?(ia|ai|bot|robot|persona|humana|real)))?",
-    r"(es|esta es|esto es)( una)? (ia|ai|bot|persona|persona real|real)",
+    r"(es|esta es|esto es)( una| un)? (ia|ai|bot|robot|persona|persona real|real|inteligencia artificial)",
+    r"((eres|es|esto es|esta|estas|ella es|sara es) )?(hech[oa]|generad[oa]|cread[oa]) (con|por) (ia|ai|inteligencia artificial)",
     r"(una )?(persona|humana|real|ia|ai|bot) o (una |un )?(bot|ia|ai|robot|real|persona|humana)",
+    r"(hablo|estoy hablando|chateo|estoy chateando) con " + _PERSONA + r"( o (con )?" + _PERSONA + r")?",
+    r"(puedo|podria|se puede) hablar con (una |un )?(persona|humano|humana)( real| de verdad)?",
+    r"hay (una persona|alguien)( real| de verdad)( (ahi|aqui|detras))?",
+    r"con quien (hablo|estoy hablando|chateo|estoy chateando)",
     r"quien (me )?(responde|contesta|escribe)( aqui| esto)?",
     r"(me )?(responde|contesta|escribe) (una )?(persona|humana|alguien)( real| de verdad)?",
     r"(eres|sos) (tu|vos) (la que|quien) (me )?(escribe|escribes|responde|respondes|contesta|contestas)",
     r"(eres|sos) (tu|vos) de verdad|de verdad (eres|sos) (tu|vos)",
-)) + r")")
+)) + r")" + _DESPUES)
+# puzzled faces that may come with the question; any other drawing still means silence
+_DUDA = frozenset("🤔👀😳😅🤨🧐🤖😂🤣🥺")
 
 # hearts, loving faces, flowers, sparkles, applause; any other drawing means silence
 _AFECTO = frozenset("❤♥❣🤍🖤🤎🩷🩵🩶💕💖💗💓💞💘💝💟💙💜💚💛🧡😍🥰😘😗😙😚😻🫶✨🔥💯🌸🌷🌹💐🌺👏🙌😊☺🤩👑🫰")
@@ -283,8 +378,12 @@ def clasificar(texto, usuario="", dm=False, ahora=None):
     if alarma(texto) or R.classify_conf(texto or "", dm=dm, ahora=ahora)[0] == "escalate":
         return "escalate", True
     forma = normal(texto)
-    if forma is None or BS.usuario_joven(usuario):
+    if BS.usuario_joven(usuario):
         return "skip", False
+    if forma is None:
+        sin = normal("".join(c for c in (texto or "") if c not in _DUDA))   # "are you real? 🤔"
+        si = sin is not None and any(_SINCERA.fullmatch(f) for f in _formas(sin[0]))
+        return ("real_ai", True) if si else ("skip", False)
     palabras, dibujos = forma
     if not palabras:
         return ("emoji", True) if dibujos else ("skip", False)

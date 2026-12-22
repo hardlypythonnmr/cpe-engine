@@ -2,7 +2,7 @@
 
   Blocked for good: whoever sent a risk signal (seguro.py "escalate"). Kept in the GitHub issues for N as keyed codes
                     (close_friends.codigo). The repository is public: never an id, a handle or a word anyone wrote.
-  Held:             whoever wrote something not on her lists in the last 24 h, or after the message she would answer.
+  Held:             whoever has, anywhere in what was read, a message not on her lists, however old.
                     Nothing is stored: it is read again from the platforms on every run.
 
 If the block list cannot be read or written, or the key behind the codes changed, nothing is sent.
@@ -18,7 +18,6 @@ import close_friends as CF
 import seguro as SG
 
 ETIQUETA = "sara-responder"
-ESPERA = dt.timedelta(hours=24)
 POR_NOTA = 100   # people and messages per issue (an issue body holds 65,536 characters)
 MARCA = re.compile(r"sara-(no|clave|esc):([0-9a-f]{16})")
 
@@ -58,29 +57,25 @@ class Memoria:
         self.avisados = set()    # codes of messages already reported to N
         self.viejo = ""          # text of the earlier notes (they used to mark messages by id)
         self.nuevos = set()      # keys of people flagged in this run (in memory only)
-        self.avisos = {}         # message key -> (channel, when, when her post went up)
-        self.raro = {}           # person key -> latest time of something not on her lists
+        self.avisos = {}         # message key -> (channel, when)
+        self.raro = set()        # keys of people with something not on her lists in what was read
 
-    def oir(self, claves, texto, cuando, mensaje, canal, usuario="", post=None, dm=False, ahora=None):
+    def oir(self, claves, texto, cuando, mensaje, canal, usuario="", dm=False, ahora=None):
         """One message from somebody else, on any channel. Called for every message read, answered or not."""
         claves = [k for k in claves if k]
         cat = SG.clasificar(texto, usuario, dm=dm, ahora=ahora)[0]
         if cat == "escalate":
             self.nuevos.update(claves)
-            self.avisos.setdefault(str(mensaje), (canal, cuando, post))
-        elif cat == "skip" and cuando is not None:
-            for k in claves:
-                self.raro[k] = max(self.raro.get(k, cuando), cuando)
+            self.avisos.setdefault(str(mensaje), (canal, cuando))
+        elif cat == "skip":
+            self.raro.update(claves)
 
     def bloqueada(self, claves):
         return any(k and (k in self.nuevos or (self.codigo(k) or "") in self.guardados) for k in claves)
 
-    def calla(self, claves, cuando, ahora):
-        """True when she sends this person nothing: blocked, or something unrecognised under 24 h old or newer than the message."""
-        if self.bloqueada(claves):
-            return True
-        t = max((self.raro[k] for k in claves if k in self.raro), default=None)
-        return t is not None and (ahora - t <= ESPERA or t >= cuando)
+    def calla(self, claves):
+        """True when she sends this person nothing: blocked, or something unrecognised from them in what was read."""
+        return self.bloqueada(claves) or any(k in self.raro for k in claves)
 
     def cargar(self, pedir):
         """Reads every note to N: the blocks, the messages already reported and the key's fingerprint."""
@@ -101,7 +96,8 @@ class Memoria:
             raise ListaError("no tiene llave para sus códigos")
         llaves = {c for tipo, c in marcas if tipo == "clave"}
         if llaves and huella not in llaves:
-            raise ListaError("se hizo con otra llave (cambió SARA_LISTA_SAL o el token): ver LEEME.md")
+            raise ListaError("se hizo con otra llave (cambió SARA_LISTA_SAL): vuelve a poner la anterior. No borres las líneas sara-clave "
+                             "sin preguntarle al dueño: desbloquea a todos (LEEME.md)")
         self.guardados = {c for tipo, c in marcas if tipo == "no"}
         self.avisados = {c for tipo, c in marcas if tipo == "esc"}
 
@@ -118,10 +114,10 @@ class Memoria:
 
     def _nota(self, pedir, personas, avisos):
         lineas = []
-        for _, (canal, cuando, post) in avisos:
-            privado = "message" in canal
-            fecha = cuando.astimezone(dt.timezone.utc).strftime("%Y-%m-%d %H:%M" if privado else "%Y-%m-%d") if cuando else "?"
-            lineas.append(f"- {canal}, received {fecha} UTC" + (f", under her post of {post:%Y-%m-%d}" if post else ""))
+        for _, (canal, cuando) in avisos:
+            # a comment is public: a date or time here would point at it, so only private messages say when
+            privado = "message" in canal and cuando is not None
+            lineas.append(f"- {canal}" + (f", received {cuando.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M} UTC" if privado else ""))
         marcas = [f"<!-- sara-clave:{self.codigo('huella-de-la-llave')} -->"]
         marcas += [f"<!-- sara-no:{c} -->" for c in personas] + [f"<!-- sara-esc:{c} -->" for c, _ in avisos]
         cuerpo = ("Sara did not answer these and will not answer these people again (possible minor, self-harm, abuse, a threat, "

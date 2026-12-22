@@ -55,7 +55,7 @@ It needs no secret, calls no Meta endpoint and changes no code, mode file or `PU
    is on the everyday list in `banco_cella.py` (English or Spanish), only a top-level comment on a post it knows, never in messages.
    One unfamiliar word means silence, so a veiled "one last moon for me" gets nothing; add words there with care. Crisis keeps its approved text; anything
    that could be a minor, abuse, distress, grief, legal or hate gets nothing and goes to the GitHub issue; spam, hostility and
-   delicate subjects get silence. Roof and "me voy" lines get nothing, from the bank or the writer.
+   delicate subjects get silence. Roofs, bridges, "me voy", becoming a star and waiting on the moon get nothing, from the bank or the writer.
 2. The most personal middle that fits: a topic the person mentioned (fixed list, their words are never repeated back), a line of
    that post, then the general ones. Sara falls back to `replies.json`.
 3. Around it: an opener (first name only when the username or display name is on the list in `lotes.py`; whether she has answered
