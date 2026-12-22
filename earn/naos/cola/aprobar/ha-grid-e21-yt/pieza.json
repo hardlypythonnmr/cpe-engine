@@ -1,0 +1,43 @@
+{
+ "slug": "ha-grid-e21-yt",
+ "clave": "2026-12-23|ha-grid-e21-yt",
+ "sale_utc": "2026-12-23T19:00:00Z",
+ "titulo": "It writes its reason first",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-21.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-21.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-21, The Grid: PASS, 105 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, It writes its reason first. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). Instagram goes as its own piece (ha-grid-e21-ig).",
+ "descripcion": "Write the reason first. Read it later.\nWhat would you write before the trade? Tell us in the comments.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "trading explained"
+ ]
+}

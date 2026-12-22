@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e09-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:59:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Was it luck?",
+   "miniatura": "../portada.jpg",
+   "sha256": "7cc2926a93e807c60c065a2632a8924f913ff8e9a0c1d102030398c7160c8645"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "First closed trade: +$5.33. Luck?",
+   "miniatura": "b.jpg",
+   "sha256": "d56d58cd18a2b6e7127cb00d96bc91130e455f9819314688695192bdc050ebe6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@14.56s",
+    "sha256_cuadro": "8b257168a93d7de9a932edc074837c79b2c9ab38c65cc400a02c64d5541edf50",
+    "detalle": 104.74,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Idea or luck? What would you call it?",
+   "miniatura": "c.jpg",
+   "sha256": "3af3b2e48194838cb11646f0c02f94fe8caa27f56c285defeb28df3882b3177c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "idea or luck",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "idea or luck"
+    ],
+    "caja": [
+     75,
+     268,
+     678,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@19.50s",
+    "sha256_cuadro": "7a9e516b5affa66d59ecfd19d55f42795790744b9f1442dbf469dbe088d641ff",
+    "detalle": 81.97,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 35,
+  "a_b": 24,
+  "a_c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5b07fded8db0ccd6"
+}

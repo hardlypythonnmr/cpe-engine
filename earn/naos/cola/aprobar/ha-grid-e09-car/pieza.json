@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e09-car",
+ "clave": "2026-12-23|ha-grid-e09-car",
+ "sale_utc": "2026-12-23T12:05:00Z",
+ "titulo": "Was it luck?",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-09.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-09.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-09, The Grid: PASS, 103 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "Was it luck?\n\nOne green trade, one honest question.\nLuck or a good idea? Tell us why in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "+$5.33. The first trade our agent closed on the demo account. Good idea, or luck?",
+  "2": "The trade. $997 in a fund that doubles SK hynix, held for about 67 minutes.",
+  "3": "The test. Same name, same size of wait, entered at random times. Where does ours rank?",
+  "4": "The answer. Ours beat 78 of every 100 random entries.",
+  "5": "So is it luck?. It can still be. One trade is one trade. We count again with many more.",
+  "6": "What would you call it?. Tell us in the comments: idea or luck?"
+ }
+}

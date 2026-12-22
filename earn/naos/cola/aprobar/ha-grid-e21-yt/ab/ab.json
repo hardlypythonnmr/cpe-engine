@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e21-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:59:08Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "It writes its reason first",
+   "miniatura": "../portada.jpg",
+   "sha256": "2927ca4c1a3054770fd935042de2985d1a50db86235cf387673a5d9e900f0f40"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Short $1,017 of Micron, the reason written first",
+   "miniatura": "b.jpg",
+   "sha256": "0a36de9f9dd338841c0d5ff8c61ba99a03c170c9913b0571366193706f4903f2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@18.50s",
+    "sha256_cuadro": "b5e8b2b4511bd48f5e5995d848fb89c9d89b0a938239cef413c07b2af4d03aa6",
+    "detalle": 99.03,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you write your reason before the trade?",
+   "miniatura": "c.jpg",
+   "sha256": "e48db11105387189609e6e3764a1b3f55334d782fe9aab0aead2aa6000b3b487",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "reason first",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "reason first"
+    ],
+    "caja": [
+     75,
+     268,
+     677,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@9.13s",
+    "sha256_cuadro": "f78d8aeda8eb00e0422b6af6f01e5a202d0251adbfb352c66abe03ea06d2ff9e",
+    "detalle": 89.27,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 28,
+  "a_c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2110e4e794b2ded3"
+}

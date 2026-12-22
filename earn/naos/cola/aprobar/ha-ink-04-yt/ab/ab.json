@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-ink-04-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:59:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The long train",
+   "miniatura": "../portada.jpg",
+   "sha256": "f31a9ad3edb86e489b850dd02f7d8a252fc1a714e435021a3a2778bc3ceb996a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A SpaceX order stopped, paper: -$120.37",
+   "miniatura": "b.jpg",
+   "sha256": "6012c80a574c4876fea9048e38b8a112c13e5d8f057e5b5e4d98939ffd7e977a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@12.69s",
+    "sha256_cuadro": "902ce89cddf96692c5b482d0f3119c6ba6182f70d9492162e46c154cbf4a593a",
+    "detalle": 105.97,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you follow somebody big?",
+   "miniatura": "c.jpg",
+   "sha256": "96abe8d1e8af2aee9a8fc14bd71c948a96596ba7cbb4337f50cf68ae043a8eb0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "it can stop",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "it can stop"
+    ],
+    "caja": [
+     75,
+     268,
+     627,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@4.08s",
+    "sha256_cuadro": "c0ff670630215d28af8b24d3f82929afa4e7210c6106a0e551e93781250f2348",
+    "detalle": 103.25,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 30,
+  "a_b": 28,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "4b0f0f0060fcef2b"
+}

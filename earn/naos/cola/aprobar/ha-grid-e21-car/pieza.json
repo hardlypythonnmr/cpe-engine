@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e21-car",
+ "clave": "2026-12-22|ha-grid-e21-car",
+ "sale_utc": "2026-12-22T21:00:00Z",
+ "titulo": "It writes its reason first",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-21.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-21.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-21, The Grid: PASS, 105 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "It writes its reason first\n\nWrite the reason first. Read it later.\nWhat would you write before the trade? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "Before. Some trades on our demo account start as a written call: the reason first, the result later.",
+  "2": "One call. Short $1,017 of Micron: record results were sold, and its Korean peers were falling.",
+  "3": "Kept small. These calls have nothing on the past to test them, so they stay small.",
+  "4": "The rival. Each is compared with a random twin: same name, same length, random time.",
+  "5": "The first plan. Most of the seven had until 23 December.",
+  "6": "Would you write yours?. Tell us what you would put on the note."
+ }
+}
