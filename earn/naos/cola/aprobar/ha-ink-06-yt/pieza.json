@@ -1,0 +1,43 @@
+{
+ "slug": "ha-ink-06-yt",
+ "clave": "2026-12-25|ha-ink-06-yt",
+ "sale_utc": "2026-12-25T23:40:00Z",
+ "titulo": "The first night",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/ink-06.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: ink-06.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: ink-06, One Bird: PASS, 177 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, The first night. Ink brush painting on warm paper with a grey heron and hand-painted words; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). Instagram goes as its own piece (ha-ink-06-ig).",
+ "descripcion": "The first board, in red and black.\nFollow for the next board.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "trading explained"
+ ]
+}

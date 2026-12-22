@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-ink-03-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:46:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "What people throw out",
+   "miniatura": "../portada.jpg",
+   "sha256": "257e5aa35eac50b3c14efca284c90cd938551dd011c999ebc59d1ac2d3d15034"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Four year-end stocks, down 37% to 61%",
+   "miniatura": "b.jpg",
+   "sha256": "a50243ee40082aa8021310a492bf6a80146e1241a31d684b1f7bc8055f09ca98",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@8.39s",
+    "sha256_cuadro": "50df2b2d4089b9fbc7c54917f984c2b600a15c387177804cb5aa4040efa00d81",
+    "detalle": 103.75,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you buy what others throw out?",
+   "miniatura": "c.jpg",
+   "sha256": "0a9deec40f833ec3bd899ec3b8d6630c33f2d2bd0cb7a8f981d0e439869e2fa7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "tax season",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "tax season"
+    ],
+    "caja": [
+     75,
+     268,
+     648,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@4.08s",
+    "sha256_cuadro": "21ebbe4dfc620da44082bf7864f25217a6b5c9d5a3a6f1f69ae2606fad08a822",
+    "detalle": 113.0,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 25,
+  "a_b": 26,
+  "a_c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "460dd3aa9e8e7616"
+}
