@@ -36,7 +36,8 @@ This section wins over anything older below (categories, fallbacks, Close Friend
 - **`SARA_LISTA_SAL`** (a repository secret: any long random text) is required to send. Without it, a run in `enviar` sends nothing and
   says so in its log. Set it once and do not change it: it is the key of the block list's codes.
 - **The block list** lives in the issues labelled `sara-responder` as keyed codes. If it cannot be read or written, or the key
-  changed, nothing is sent and the run turns red. To unblock one person, delete their `sara-no:` line.
+  changed, nothing is sent and the run turns red. To unblock someone, delete the `sara-no:` lines of the note that reported them
+  (the codes do not say which line is whose, so a note about several people unblocks them together).
   **Never remove the `sara-clave:` lines, and never delete those issues, without asking the owner: either one unblocks everyone.**
   If the key changed by mistake, put the old `SARA_LISTA_SAL` back.
 - **The public log and the notes** hold counts, categories and channels. No text, name, handle or id. A note gives no date or time for
