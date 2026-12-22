@@ -1,0 +1,61 @@
+{
+  "slug": "one-task-at-a-time-px",
+  "titulo": "Four sticky notes into the drawer",
+  "clave": "2027-01-08|one-task-at-a-time-px",
+  "sale_utc": "2027-01-08T15:35:00Z",
+  "caption": "Four sticky notes into the drawer\n\nOne light out of five\n\nMango stood on all five at once. Cella put a paw on one, and when it was done she hung it up. Then she did the next.\n\nOne task in sight gets done in twenty minutes, and five in sight get started and abandoned.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A planetarium. The star machine throws five round lights on the floor, and Mango, an orange cat, stretches his legs and his tail to stand on all of them. He says: do all five at once. Cella, a grey tabby, puts one paw on one light and says: just this one. The other four go out and Mango sits down. Cella lifts her paw: the light has become a star, and she throws it up on the dome, where it stays. Mango says: ...huh. it's done. Then she sits on top of the machine and hangs up the others, one after another, until five stars draw two cat ears over her head. The words read: me, one at a time. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "one-task-at-a-time",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "one-task-at-a-time",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejar una sola tarea a la vista y guardar las otras",
+  "blanco": "Cella y quien empieza cinco cosas a la vez",
+  "destinatario": "keeps one task on the desk and puts the rest away",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

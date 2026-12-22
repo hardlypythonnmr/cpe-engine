@@ -1,0 +1,60 @@
+{
+  "slug": "one-more-photo-px",
+  "titulo": "Me taking just one more photo",
+  "clave": "2026-12-28|one-more-photo-px",
+  "sale_utc": "2026-12-28T17:05:00Z",
+  "caption": "Me taking just one more photo\n\nMe taking just one more photo.\n\nThe tenth photo is rarely better than the third. Pick one, put the phone away, and enjoy the person you just photographed.\n\nSend it to the friend who says one more and means ten.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, photographs her friend Brisa, a Siamese cat, by a mountain lake at sunset: sitting up, lying on her back, hanging from a branch with the phone on her tail, and from inside the water, while a counter goes from #1 to #5 and Brisa falls asleep sitting. Then she opens the pictures: the camera was turned the wrong way and all five are of her own face, very close. She takes one more, #6, of the two of them, with Brisa asleep on her shoulder. Words on screen: me taking just one more photo.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "one-more-photo",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "one-more-photo",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "fotos (una más)",
+  "blanco": "Cella (la fotógrafa) y quien posa",
+  "destinatario": "the friend who says one more and means ten",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

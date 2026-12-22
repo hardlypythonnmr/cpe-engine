@@ -1,0 +1,61 @@
+{
+  "slug": "wipe-your-feet-first-px",
+  "titulo": "Wiping her feet before the clean house",
+  "clave": "2027-01-08|wipe-your-feet-first-px",
+  "sale_utc": "2027-01-08T17:05:00Z",
+  "caption": "Wiping her feet before the clean house\n\nCella wiped her feet until all of the beach was off. Pepino, who is always cold, had no complaints.\n\nThirty seconds on the mat saves the host a mop, and nobody has to say anything.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In the ice, by a cold sea, stands a wooden hut with a red door. A grey tabby called Cella wipes her paws on the doormat, and with every wipe more sand comes off: first a little heap, then a beach with a shell, a starfish, a sandcastle and a palm tree. A crab sits on her head. The host Pepino, a hairless pink cat in a scarf, opens the door, shivering, and stares. Next he is sunbathing on a towel under a parasol, and Cella walks in with clean paws and looks out of the window. Words: me wiping my feet at their door. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "wipe-your-feet-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "wipe-your-feet-first",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "limpiarse los pies en el tapete antes de entrar a la casa de un amigo",
+  "blanco": "Cella y quien entra con el barro de la calle",
+  "destinatario": "wipes their feet at a friend's door before walking in",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

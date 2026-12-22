@@ -1,0 +1,53 @@
+{
+  "slug": "almanac-story-s08-full-px",
+  "titulo": "Almanac Story S08: the complete Short (Venus before dawn and the first meteors of 2027, with Cella's alarm)",
+  "clave": "2026-12-29|almanac-story-s08-full-px",
+  "sale_utc": "2026-12-29T13:20:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art film. In a dark bedroom a grey tabby cat, Cella, stares at you beside a clock that says 4:59: The first weekend happens before dawn. She looks east at a misty fairground, then sits in a greenhouse under one bright light: Venus. On Sunday 3 January it is as far from the Sun as it gets, and she measures the gap with a ball of yarn: almost 47 degrees. Sunday night, 10:25 pm in Medellín, the Quadrantids peak: she watches meteors from the top of a lit tent, then from under an umbrella: the first meteor shower of the year. On a road between baobabs she switches off a lamp and the Milky Way comes out: about 80 an hour under dark skies. From Medellín the best hour is just before dawn on Monday 4 January, about 5:50 am, under a thin Moon. The clock says 5:00 and her face fills the room: Are you asleep? And now? Cella wakes us at five anyway. This time she has a reason: meteors cross the window. Then our reading of Western astrology, sun or rising: the Sun in Capricorn, early hours are yours; Scorpio, nearby: notice what your street sounds like at dawn; Aquarius, time alone: listen for the quietest sound in the house (Tuna can.); Pisces, friends: notice who you feel lighter around. Last, she sits on a chimney in front of the Moon: Every week of 2027. Follow NAOS.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-story-s08-full",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-story-s08-full",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "57.62 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.4 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "asked-twice-really-reel-px",
+  "titulo": "The second ask after fine",
+  "clave": "2027-01-19|asked-twice-really-reel-px",
+  "sale_utc": "2027-01-19T17:05:00Z",
+  "caption": "The second ask after fine\n\nMy aunt asks how the trip was, hears fine, and asks again. Then she got the whole story.\n\nFine is often a reflex, not an answer, and the second ask is where the real one tends to show up.\n\nFor whoever asks one more time after fine.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Mocho is back from a trip and sits on the lid of a blue suitcase in a street by the river. Cella asks how the trip was, he says fine, and a bit of rainbow cloth swells out of the suitcase. She asks again, really? He says so, listen, the suitcase opens, and a rainbow balloon lifts both cats above the clouds at sunset. When his story runs thin the balloon sinks, she asks really? once more, and it fills again. Text: me asking again after fine. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "asked-twice-really-reel",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "asked-twice-really-reel",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntar una vez o dos",
+  "blanco": "Cella (y quien acepta el 'fine' a la primera)",
+  "destinatario": "asks one more time after fine",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "una-variable",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "throw-away-draft-one-px",
+  "titulo": "Draft one, balled up on the floor",
+  "clave": "2027-01-09|throw-away-draft-one-px",
+  "sale_utc": "2027-01-09T21:35:00Z",
+  "caption": "Draft one, balled up on the floor\n\nDraft one went into a ball and onto the floor. Draft two had a tick on its first line within seconds.\n\nA first draft is allowed to be bad, and throwing it out costs less than polishing it.\n\nFor whoever lets the first draft be bad and starts the second.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On the zinc roofs of Paris Cella, a grey tabby, paints big brown Bruno, and the first draft comes out as a child's scribble of a cat. She balls it up and drops it. The paper opens and the scribble cat climbs out, alive, on five stick legs, looks at her and pushes the can of blue paint down the roof. Cella nods and paints it: draft two is its portrait in oils, with a white ruff, a red cloak and a gold frame. Words on screen: me: the first try has to be perfect. Draft one is allowed to be bad. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "throw-away-draft-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "throw-away-draft-one",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "tirar el primer borrador y empezar el segundo sin culpa",
+  "blanco": "Cella y quien no escribe nada porque el primero tiene que salir perfecto",
+  "destinatario": "lets the first draft be bad and starts the second",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

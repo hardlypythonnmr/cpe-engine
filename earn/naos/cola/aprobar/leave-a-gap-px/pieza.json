@@ -1,0 +1,61 @@
+{
+  "slug": "leave-a-gap-px",
+  "titulo": "A free slot between four blocks",
+  "clave": "2027-01-10|leave-a-gap-px",
+  "sale_utc": "2027-01-10T15:35:00Z",
+  "caption": "A free slot between four blocks\n\nA free slot in the wall\n\nCella built the day shut, hour by hour, and something kept knocking behind one o'clock. So she took that hour out. Then she sat in it.\n\nOne empty slot in the plan is where the surprise lands, and the rest of the day keeps its shape.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A wall of colored hours, nine to five, stands in front of a mountain lake. Cella, a grey tabby, leans on it with both paws, because something knocks behind one o'clock. She pushes that hour out and looks through the hole: her friends have been waiting there with party hats. A kitten jumps through with confetti. Then Cella gets into the gap herself, folds her paws and sits there like a brick, with a party hat on. The words read: me: no gaps in the day. Then: one gap left. room for surprises. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "leave-a-gap",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "leave-a-gap",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejar un hueco libre en el plan del dia para lo que aparezca",
+  "blanco": "Cella y quien llena cada hora del dia sin aire",
+  "destinatario": "leaves one gap in the plan for what turns up",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

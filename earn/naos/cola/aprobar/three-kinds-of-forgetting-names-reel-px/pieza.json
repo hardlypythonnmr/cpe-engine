@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-forgetting-names-reel-px",
+  "titulo": "Three ways to ask a name again",
+  "clave": "2027-01-20|three-kinds-of-forgetting-names-reel-px",
+  "sale_utc": "2027-01-20T14:05:00Z",
+  "caption": "Three ways to ask a name again\n\nI used to bluff my way through a name I had forgotten. Then I started asking for it again.\n\nMost people would rather repeat their name once than be met by someone pretending, and asking early is the easiest moment.\n\nFor whoever asks for the name again.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes with Nona, a calico cat who wears a big name badge. At her market stall, under a sign that says Nona, a long-haired brown cat hugs her and says hey, buddy! while Cella, a grey tabby, points at the sign. The guess. In a dance hall her name stands in lights on the stage, with Cella asleep as the letter O; a black and white cat nods yep, yep. and looks away. The bluff. On a mountain path Cella asks your name again? and Nona laughs; then the stripes on Cella's side move and spell Nona. The ask. The text says: three kinds of forgetting names. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-forgetting-names-reel",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-forgetting-names-reel",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "olvidar un nombre",
+  "blanco": "Cella (y quien disimula el nombre)",
+  "destinatario": "asks for the name again",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

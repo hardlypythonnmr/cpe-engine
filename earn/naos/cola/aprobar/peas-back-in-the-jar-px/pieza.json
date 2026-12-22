@@ -1,0 +1,61 @@
+{
+  "slug": "peas-back-in-the-jar-px",
+  "titulo": "Five peas back in the jar",
+  "clave": "2027-01-08|peas-back-in-the-jar-px",
+  "sale_utc": "2027-01-08T18:35:00Z",
+  "caption": "Five peas back in the jar\n\nCella counts her five peas back into the jar and is asleep before the last one. A pea under the fridge is still there at spring cleaning, and the jar was right there.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Five peas with thin legs and small pale faces graze on a green steppe like sheep, one of them on the head of Cella, a grey tabby with a straw in her mouth. Then they hop over a fence into a big jar, one by one, while Cella watches and falls asleep before the fifth. At night she sleeps, and the peas lie awake in the jar and watch little Cellas jump over the fence until they fall asleep too. Words on screen: me: I'll get them later. Got them all. None lost. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "peas-back-in-the-jar",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "peas-back-in-the-jar",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "recoger lo que se cayo apenas se cae, mientras esta a la mano",
+  "blanco": "Cella y quien deja las arvejas rodando debajo de la nevera",
+  "destinatario": "picks up what spilled right away, while it is still within reach",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "bed-by-ten-px",
+  "titulo": "Me going to bed early tonight",
+  "clave": "2027-01-06|bed-by-ten-px",
+  "sale_utc": "2027-01-06T18:35:00Z",
+  "caption": "Me going to bed early tonight\n\nMe going to bed early tonight.\n\nIt was 9:58 and the plan was real. Then three more minutes became three hours.\n\nNext time: put the phone to charge across the room before you sit down.\n\n#Cella #bedtime\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A bedroom with the lamp on. Cella, a grey tabby, sits in bed with her phone while a clock on the wall says 9:58. A sheep jumps over the foot of the bed and right over her head to be counted. She does not look up. The clock goes to 10:01, 10:04 and 10:07. The next sheep wait, put on nightcaps and lie down; one falls asleep in the middle of its jump, one takes her pillow. At 1:07 the bed is full of sleeping sheep and she is still awake with the phone. The words on screen go from: me going to bed early tonight, to: it's 1:07 AM.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "bed-by-ten",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "bed-by-ten",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "sueño (la hora de dormir que se corre)",
+  "blanco": "Cella (y quien se acuesta temprano a las 2)",
+  "destinatario": "the friend who says early night every night",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}

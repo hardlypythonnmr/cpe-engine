@@ -1,0 +1,59 @@
+{
+  "slug": "quick-check-47-px",
+  "titulo": "That 'quick check' of the app was 47 minutes",
+  "clave": "2027-01-10|quick-check-47-px",
+  "sale_utc": "2027-01-10T18:35:00Z",
+  "caption": "That 'quick check' of the app was 47 minutes\n\nThat \"quick check\" of the app was 47 minutes. The app says thanks.\n\nPut the phone down before you read this twice.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "At night, in the rain, Cella, a grey tabby, sits in an alley and checks her phone. With every quarter of an hour the phone grows and she goes into the screen head first: the nose, then to the hips, then only two feet and a tail. At 47 minutes it swallows her and bows twice. Inside the phone she is sitting in the same alley, in front of a phone, and it starts again. The words on screen: if this found you: that 'quick check' was 47 minutes. the app says thanks.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "quick-check-47",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "quick-check-47",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "redes sociales",
+  "blanco": "quien mira (y la app que se lo cobra)",
+  "destinatario": "the friend who just opens the app 'for a second'",
+  "cara": "A",
+  "tipo": "INV"
+}

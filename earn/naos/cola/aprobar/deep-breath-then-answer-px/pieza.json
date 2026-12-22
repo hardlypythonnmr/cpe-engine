@@ -1,0 +1,60 @@
+{
+  "slug": "deep-breath-then-answer-px",
+  "titulo": "Me taking a breath before I answer the call",
+  "clave": "2027-01-02|deep-breath-then-answer-px",
+  "sale_utc": "2027-01-02T20:05:00Z",
+  "caption": "Me taking a breath before I answer the call\n\nMe taking a breath before I answer the call.\n\nOne slow breath out before you answer steadies your voice. Three rings is nothing.\n\nSend it to the friend who lets it ring twice just to get ready.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "An empty theatre with red curtains, and an old teal telephone ringing on a stool in the spotlight. Cella, a grey tabby, takes a breath and swells up like a balloon until her paws leave the stage, then lets it out. It rings again: she takes a bigger one, floats up to the curtain and flies round the stage letting the air go. She lands by the stool, washes a paw as if nothing had happened, flips the receiver onto her head and says hello? Then the telephone takes a breath too, swells up and flies away. The words on screen: me taking a breath before I answer.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "deep-breath-then-answer",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "deep-breath-then-answer",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "calma (un respiro antes de contestar)",
+  "blanco": "Cella (y quien deja sonar el teléfono para prepararse)",
+  "destinatario": "the friend who lets it ring twice just to get ready",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base"
+}

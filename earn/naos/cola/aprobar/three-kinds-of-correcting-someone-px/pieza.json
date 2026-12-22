@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-correcting-someone-px",
+  "titulo": "Three ways to say it's Friday",
+  "clave": "2027-01-11|three-kinds-of-correcting-someone-px",
+  "sale_utc": "2027-01-11T15:35:00Z",
+  "caption": "Three ways to say it's Friday\n\nI used to let a wrong day slide to avoid a fuss. Then I started saying Friday, I think.\n\nA small mistake caught early costs one sentence, and the same mistake caught late can cost a whole plan.\n\nFor whoever fixes a small mistake gently.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes where a white and ginger cat says see you Thursday! although the cake is on Friday. On a street corner at night a little cream cat looks at the poster, says yep, bye! and then the friend waits there alone in the snow with a present. The nod. On a stage a Siamese at a jury desk says wrong. Friday. and a trapdoor opens, while Cella, a grey tabby, holds up a ten. The gotcha. In a classroom Cella says Friday, I think. and then eats Wednesday and Thursday from the calendar until it is Friday and the friend is back with the present. The soft fix. The text says: three kinds of correcting someone. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-correcting-someone",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-correcting-someone",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "corregir a alguien",
+  "blanco": "Cella (y quien deja pasar el error)",
+  "destinatario": "fixes a small mistake gently",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

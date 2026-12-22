@@ -1,0 +1,60 @@
+{
+  "slug": "talking-over-px",
+  "titulo": "Me and my friend starting to talk at the same time",
+  "clave": "2026-12-25|talking-over-px",
+  "sale_utc": "2026-12-25T20:05:00Z",
+  "caption": "Me and my friend starting to talk at the same time\n\nMe and my friend starting to talk at the same time.\n\nNobody wins a tie, so the quickest fix is one clear go ahead, and then actually going quiet.\n\nSend it to the friend you keep talking over.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In a television news studio, Cella, a grey tabby, and a black and white cat with a moustache share a desk and one microphone, under the words: me and my friend talking at once. Both start with so..., Cella says you go, the friend says no, you, and then both start again with I... and bump heads. Both say never mind, the lights go out, and in the dark the two dance on the desk in perfect time, two shadows in front of the bright screens. The lights come back on, they are caught in mid step, and they sit down as if nothing had happened.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "talking-over",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "talking-over",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "conversación (hablar los dos a la vez)",
+  "blanco": "Cella y quien empieza a hablar justo cuando ella",
+  "destinatario": "the friend you keep talking over",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "match-the-lids-px",
+  "titulo": "The lids swapped, and both close",
+  "clave": "2027-01-10|match-the-lids-px",
+  "sale_utc": "2027-01-10T17:05:00Z",
+  "caption": "The lids swapped, and both close\n\nTwo leaks, two lids, and Cella has them the wrong way round. A lid that almost fits lets the water in, and swapping two lids takes less time than the first look. Now she only has to drink up.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Inside a red-lit submarine there are two leaks, a round one and a long one, and a kitchen lid on each, the wrong way round. Water shoots out past the edges and rises to the chin of Cella, a grey tabby, while Arepa, a small cream cat, floats in with a soup pot for a boat. Cella swaps the lids, and both close. The water stays in too, so she starts to drink it up. Words on screen: me: close enough. Matched them. Nothing leaks. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "match-the-lids",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "match-the-lids",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "cambiar las tapas que no son para que cada taper cierre bien",
+  "blanco": "Cella y quien cierra con la tapa que casi sirve",
+  "destinatario": "swaps the mismatched lids so each box closes properly",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

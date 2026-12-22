@@ -1,0 +1,60 @@
+{
+  "slug": "starting-at-the-next-hour-px",
+  "titulo": "Me starting at 10:00",
+  "clave": "2026-12-28|starting-at-the-next-hour-px",
+  "sale_utc": "2026-12-28T15:35:00Z",
+  "caption": "Me starting at 10:00\n\nMe starting at 10:00.\n\nA fresh start helps, but any moment you pick can be one, including this one.\n\nSend it to the friend who is waiting for a rounder number.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, sits at a typewriter with a blank page, by a window on a forest, and looks at a clock that says 9:56. She keeps a paw ready over the keys, she stares at 9:58 from very close, and at 9:59 she starts washing that paw, so 10:00 passes behind her back. At 10:01 she is shocked, lies down on the typewriter and falls asleep; it types zzzz on its own and the long page folds over and tucks her in. Words on screen: me starting at 10:00, then: it's 10:01. next hour then.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "starting-at-the-next-hour",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "starting-at-the-next-hour",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hábitos (esperar la hora redonda para empezar)",
+  "blanco": "Cella (y quien espera un número redondo para empezar)",
+  "destinatario": "the friend who is waiting for a rounder number",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "volvelle-t-2027-01-11-a-px",
+  "titulo": "Today on the Dial, 2027-01-11",
+  "clave": "2027-01-11|volvelle-t-2027-01-11-a-px",
+  "sale_utc": "2027-01-11T13:30:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. A sunny terrace over an Andean town. Cella, a grey tabby cat, lies on her back in the sun inside a big brass calendar ring. The ring rolls on by itself and carries her up its side. She opens one eye and kicks it back to the 11th. It tries again; she opens one eye, and it creeps back.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "volvelle",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "volvelle-t-2027-01-11-a",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-t-2027-01-11-a",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.21 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.3 LUFS, true peak -1.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

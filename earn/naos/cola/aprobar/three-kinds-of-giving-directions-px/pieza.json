@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-giving-directions-px",
+  "titulo": "Three ways to point the way",
+  "clave": "2027-01-09|three-kinds-of-giving-directions-px",
+  "sale_utc": "2027-01-09T15:35:00Z",
+  "caption": "Three ways to point the way\n\nI used to point and say over there. Then I started giving a landmark and one turn.\n\nDirections stick when they name something you can see, and a landmark is easier to follow than a string of lefts and rights.\n\nFor whoever gives directions with a landmark.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes where a black and white cat with a blue suitcase asks the station? On a wide savanna an orange cat says over there. and points at nothing at all, and the traveller walks off, very small, while Cella, a grey tabby, looks out of the tall grass. The wave. In a round library a hairless cat says left, right, left? and unfolds a map that covers them both while the whole library turns. The maze. In a bakery Cella says past the bakery, turn left. and there, behind the glass of the fridge, a train arrives with bottles for passengers, and the traveller gets on. The landmark. The text says: three kinds of giving directions. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-giving-directions",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-giving-directions",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dar indicaciones",
+  "blanco": "Cella (y quien señala con 'por allá')",
+  "destinatario": "gives directions with a landmark",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}
