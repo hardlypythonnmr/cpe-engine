@@ -873,8 +873,9 @@ class Modos(unittest.TestCase):
                 with mock.patch.object(S, nombre, archivo):
                     self.assertEqual(leer("enviar"), "apagado", nombre)
 
-    def test_el_modo_en_el_repo_sigue_apagado(self):
-        self.assertEqual(S.leer_modo(), "apagado")
+    def test_el_modo_en_el_repo(self):
+        # on since 22 Dec; she still sends nothing without SARA_LISTA_SAL and the PUBLICAR_SARA valve
+        self.assertEqual(S.leer_modo(), "enviar")
 
 
 if __name__ == "__main__":
