@@ -1220,6 +1220,7 @@ def main():
     p.add_argument("--audio-id", default="", help="piloto de audio: este audio de la Audio API (audio_configuration)")
     p.add_argument("--audio-tema", default="", help="piloto de audio: busca un original_sound en tendencia por este tema")
     p.add_argument("--audio-dur", type=float, default=0, help="piloto de audio: segundos del video (el audio tiene que alcanzar)")
+    p.add_argument("--video-vol", type=int, default=VIDEO_VOL, help="volume of the video's own track next to --audio-id (1 to 100)")
     p.add_argument("--audio-vol", type=int, default=AUDIO_VOL, help="piloto de audio: volumen del sonido (25 con voz, 90 sin voz; mesa 19-nov)")
     p.add_argument("--ia", action="store_true", help="aviso de IA de la plataforma (is_ai_generated=true; N 19-nov: «Solo etiqueta de plataforma»)")
     rc = sub.add_parser("revisar-carrusel")
@@ -1322,7 +1323,7 @@ def main():
             elegido = elegir_audio(a.audio_tema, a.audio_dur, a.audio_id)
             if elegido:
                 extra["audio_configuration"] = json.dumps({"audio_id": elegido["audio_id"], "audio_volume": a.audio_vol,
-                                                           "video_volume": VIDEO_VOL})
+                                                           "video_volume": a.video_vol})
                 print("AUDIO " + json.dumps(elegido, ensure_ascii=False))
             else:
                 print("AUDIO-NINGUNO no hubo un sonido original que alcance; sale con su sonido propio")

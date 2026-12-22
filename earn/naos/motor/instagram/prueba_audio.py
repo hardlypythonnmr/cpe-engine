@@ -186,6 +186,18 @@ class Veto(unittest.TestCase):
         self.pieza("v", "2026-11-20T15:00:00Z", {"audio_id": "9", "comentario": 1, "audio_vol": 90})
         self.assertEqual(self.para("v"), ("tendencia", ["--audio-id", "9", "--audio-vol", "90"]))
 
+    def test_volumenes_de_la_pieza(self):
+        self.pieza("vol", "2026-11-20T15:00:00Z", audio_id="9", audio_vol=100, video_vol=1)
+        self.assertEqual(self.para("vol"), ("tendencia", ["--audio-id", "9", "--audio-vol", "100", "--video-vol", "1"]))
+        self.pieza("malo", "2026-11-20T15:00:00Z", audio_id="9", audio_vol=0, video_vol="7")
+        self.assertEqual(self.para("malo"), ("tendencia", ["--audio-id", "9"]))
+
+    def test_grid_solo_sara(self):
+        self.pieza("g", "2026-11-20T15:00:00Z", con_feed=True, marca="sara")
+        self.pieza("h", "2026-11-20T15:00:00Z", con_feed=True, marca="mercury")
+        self.pieza("i", "2026-11-20T15:00:00Z", marca="sara")
+        self.assertEqual([accion_reel.en_grid(x, self.cola) for x in "ghi"], [["--con-feed"], [], []])
+
     def test_con_veto_sale_propio(self):
         self.pieza("a", "2026-11-20T15:00:00Z", {"audio_id": "9", "comentario": 1})
         self.assertEqual(self.para("a", lambda c: True), ("propio-veto", []))

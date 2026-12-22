@@ -718,6 +718,24 @@ def grupo_audio(slug, cola=COLA, hoy=None, ab=None):
     return ("tendencia" if hoy.timetuple().tm_yday % 2 == 0 else "propio"), tema, ""
 
 
+def volumenes(p):
+    """Piece fields audio_vol and video_vol (1 to 100, optional) next to an explicit audio_id: the library sound and the video's own
+    track. Without them ig.py keeps its defaults. Outside the approved hash, like audio_id."""
+    r = []
+    for campo, op in (("audio_vol", "--audio-vol"), ("video_vol", "--video-vol")):
+        v = p.get(campo)
+        if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 100:
+            r += [op, str(v)]
+    return r
+
+
+def en_grid(slug, cola=COLA):
+    """sara only: "con_feed": true in pieza.json shows the Reel in the grid too (her feed posts became Reels with a library
+    sound, N 22-dic-2026). Every other brand keeps the default: the Reels tab only."""
+    p = leer_json(os.path.join(cola, slug, "pieza.json")) or {}
+    return ["--con-feed"] if p.get("con_feed") is True and registro.marca_de(p) == "sara" else []
+
+
 def audio_para_publicar(slug, cola=COLA, vetado=None):
     """(grupo, args de ig.py preparar) del piloto de audio. N 19-nov «Filtro automático + veto»: el sonido de un Reel del
     grupo tendencia es el que audio_aviso.py anunció en el issue de la tanda, si N no le puso 👎. Sin aviso no hay chance
@@ -726,7 +744,7 @@ def audio_para_publicar(slug, cola=COLA, vetado=None):
     if grupo != "tendencia":
         return grupo, []
     if audio_id:
-        return grupo, ["--audio-id", audio_id]
+        return grupo, ["--audio-id", audio_id] + volumenes(leer_json(os.path.join(cola, slug, "pieza.json")) or {})
     e = leer_json(os.path.join(cola, slug, "estado.json")) or {}
     av = e.get("audio_aviso") or {}
     if not av:
@@ -903,7 +921,7 @@ def publicar(info, d, naos=None, ruta=None):
     os.environ.pop("NAOS_IG_VIA", None)
     if via == "facebook":
         os.environ["NAOS_IG_VIA"] = "facebook"  # preparar y publicar por la misma vía: el contenedor es de esa API
-    rc, out = correr([ig, "preparar", info["slug"], info["video_url"], "--caption", cap, "--archivo", info["video"], *servido, *con_ia(info["slug"]), *audio,
+    rc, out = correr([ig, "preparar", info["slug"], info["video_url"], "--caption", cap, "--archivo", info["video"], *servido, *con_ia(info["slug"]), *audio, *en_grid(info["slug"]),
                       *comunes], log)
     out_preparar = out  # 20-nov: la línea AUDIO sale en preparar; `out` se pisa abajo con la salida de publicar
     m = re.search(r"^(\d+): FINISHED", out, re.M)
