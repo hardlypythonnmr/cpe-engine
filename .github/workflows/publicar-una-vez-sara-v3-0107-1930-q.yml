@@ -1,0 +1,30 @@
+# One-off dispatch written by publicar.py on N's word (via Lauren). It fires once, dispatches publicar.yml and disables itself.
+# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron sara-v3-0107-1930-q
+name: publicar una vez sara-v3-0107-1930-q
+on:
+  schedule:
+    - cron: "30 0 8 1 *"
+  workflow_dispatch:  # latido.yml starts it when GitHub's schedule misses (15-dic)
+permissions:
+  actions: write
+  contents: read
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only in 2027
+        id: hoy
+        run: |
+          # the slot's day, or up to 3 h after the slot: latido beats at :07 and :37, so a 23:4x slot is dispatched after midnight
+          tarde=$(( $(date -u +%s) - $(date -u -d 2027-01-08T00:30:00Z +%s) ))
+          if [ "$(date -u +%Y-%m-%d)" = "2027-01-08" ] || { [ "$tarde" -ge 0 ] && [ "$tarde" -lt 10800 ]; }; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "si=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Dispatch publicar.yml
+        if: steps.hoy.outputs.si == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=sara-v3-0107-1930-q -f canal=sara -f donde=instagram -f cuando=2027-01-08T00:30:00Z -f modo=publicar -f seco=false
+      - name: Disable this one-off workflow
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable publicar-una-vez-sara-v3-0107-1930-q.yml -R "$GITHUB_REPOSITORY"
