@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e12-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:15Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Long and short",
+   "miniatura": "../portada.jpg",
+   "sha256": "3cb26a0b72fbf30038e7676fba5f87328a8928dad647001abbb3dfd197f63b4c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Long $1,255 of INJ, short $1,017 of Micron",
+   "miniatura": "b.jpg",
+   "sha256": "2e32d1a7c941dc80d98af2ea7c5b434c4b1c405ddbf9a75a5a9fca61a1e9dfc9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@15.31s",
+    "sha256_cuadro": "d5557a5127270c6f9a416addfe9323e514364bd218e5fc062bb5a114d527ab77",
+    "detalle": 105.41,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which one feels stranger to you?",
+   "miniatura": "c.jpg",
+   "sha256": "1aacfceab3385e739af9ee204293072aac8e1a420471a6e8deefe06c16aae652",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "long or short",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "long or short"
+    ],
+    "caja": [
+     75,
+     268,
+     740,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@25.69s",
+    "sha256_cuadro": "f180f86cd9e6606040b04ee78ce06be8d9abc99654075c6ceec868fb40739039",
+    "detalle": 92.67,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 30,
+  "a_b": 23,
+  "a_c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b0fa5e9527a7302e"
+}

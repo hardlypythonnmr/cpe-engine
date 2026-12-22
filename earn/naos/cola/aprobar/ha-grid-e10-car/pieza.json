@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e10-car",
+ "clave": "2027-01-05|ha-grid-e10-car",
+ "sale_utc": "2027-01-05T11:40:00Z",
+ "titulo": "Where the money went",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-21T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-10.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-10.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-10, The Grid: PASS, 110 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "Where the money went\n\nThe price cost cents. The fees cost the rest.\nSend it to someone who wants to scalp all day.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "743. Paper trades in 80 minutes. The price barely mattered. The fees did.",
+  "2": "Put $1,000 in. On every $1,000 traded, the price itself cost about 2 cents on average.",
+  "3": "Now the fees. Fees took about $1.26 on the same $1,000.",
+  "4": "Add it up. About $1.28 gone per trade on average, again and again.",
+  "5": "Why so fast is hard. Tiny moves can't pay a fixed toll. Faster trading pays the toll more often.",
+  "6": "The toll wins. Send this to the friend who wants to scalp all day."
+ }
+}

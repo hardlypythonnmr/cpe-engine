@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e16-car",
+ "clave": "2027-01-06|ha-grid-e16-car",
+ "sale_utc": "2027-01-06T12:15:00Z",
+ "titulo": "The empty shelf",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-16.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-16.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-16, The Grid: PASS, 108 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The empty shelf\n\nA price is only as good as the shelf behind it.\nSave it before you decide how big to go.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "39%. What closing a $1,000 trade at once would have cost in one thin contract on our demo.",
+  "2": "The screen. It shows one clean price, as if any amount could trade there.",
+  "3": "The order book. Behind it's a list of who will buy or sell, how much, and at what price.",
+  "4": "Almost empty. Here the list was thin. Buying back had to climb past bad price after bad price.",
+  "5": "The rule now. It checks the book first, and if the exit is too costly, the trade stays on paper.",
+  "6": "Check the shelf. Save this before you size anything."
+ }
+}

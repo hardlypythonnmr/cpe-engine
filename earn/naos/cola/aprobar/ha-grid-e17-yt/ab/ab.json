@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e17-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:22Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The headline",
+   "miniatura": "../portada.jpg",
+   "sha256": "e6194dadeae77269e6fac3fc83cec5ef67dbbb3e887b70130c3be4b34b51a70b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "417 headlines, read in their first minute",
+   "miniatura": "b.jpg",
+   "sha256": "5ff199bc60c303e32b01410031c497f1a69653197aa7a318ef5bed449500bd0a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@8.39s",
+    "sha256_cuadro": "08a88423ef6e4a83021d58513ef8fb6085d5f1d61df38b0dbfc8f2f95cfc349a",
+    "detalle": 106.2,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you trade the news you just read?",
+   "miniatura": "c.jpg",
+   "sha256": "c5aa6d21253c2984d6990fcf818392b11fdee47271ff223ebf300b53bd0b533b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "too late?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "too late?"
+    ],
+    "caja": [
+     75,
+     268,
+     538,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@17.00s",
+    "sha256_cuadro": "2ef3a028dd0e97a09f538987e979ce294151e64d098c2349cdc0b79cc6cbc7d9",
+    "detalle": 86.94,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 29,
+  "a_b": 26,
+  "a_c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "fdc2106f3eab3120"
+}

@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e12-car",
+ "clave": "2027-01-01|ha-grid-e12-car",
+ "sale_utc": "2027-01-01T12:15:00Z",
+ "titulo": "Long and short",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-12.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-12.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-12, The Grid: PASS, 111 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "Long and short\n\nUp is long, down is short, both with a stop.\nWhich one feels stranger to you? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "Long. Short.. Two words on every line of our demo account. Here's each one with a real trade.",
+  "2": "Long. You gain if the price goes up. Our agent was long $1,255 of INJ, a coin.",
+  "3": "Short. You gain if the price goes down. It was short $1,017 of Micron, a chip maker.",
+  "4": "That morning. Micron short was up $30. INJ long was up $14.",
+  "5": "The catch with short. A price can rise far more than it can fall, so every short carries a stop.",
+  "6": "Which feels stranger?. Tell us in the comments."
+ }
+}

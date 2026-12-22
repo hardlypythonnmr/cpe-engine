@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e17-car",
+ "clave": "2027-01-02|ha-grid-e17-car",
+ "sale_utc": "2027-01-02T12:15:00Z",
+ "titulo": "The headline",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-17.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-17.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-17, The Grid: PASS, 110 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The headline\n\nThe news was right a bit more often than not. Still lost after fees.\nSend it to the friend who trades headlines.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "417. Headlines read in their first minute, in a paper replay of past prices.",
+  "2": "The hope. Read it fast, trade it before the crowd does.",
+  "3": "Before costs. On $1,000, about $1.04 ahead on average.",
+  "4": "After costs. On the same $1,000, about 55 cents behind.",
+  "5": "Why. By the time a post can be read, much of the move has happened.",
+  "6": "Late is late. Send this to the friend who trades the news."
+ }
+}

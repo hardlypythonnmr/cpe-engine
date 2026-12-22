@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e16-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:57Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The empty shelf",
+   "miniatura": "../portada.jpg",
+   "sha256": "01331fe8cff6a3f460d52b71522e6c91f3e4dc2c7735f5bbb10c498de7f443e0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A $1,000 exit that would have cost 39%",
+   "miniatura": "b.jpg",
+   "sha256": "c06c8fcc09ccad88f9ce65836dd8460b58f1f6cf38697717e9c02399b01828b6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@19.50s",
+    "sha256_cuadro": "3a3f313eaab3ad59b6fe8a367813b1320814b7740c7afd776ac46871c8bc427a",
+    "detalle": 94.9,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can you get out of what you buy?",
+   "miniatura": "c.jpg",
+   "sha256": "97adb4c915727f974bb96f283afe33b83daf650cd64bfcb3bf9b3768c1ada0aa",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "check the shelf",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "check the shelf"
+    ],
+    "caja": [
+     75,
+     268,
+     872,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@4.68s",
+    "sha256_cuadro": "7a82ba0667f059ec881a0f70f843fbea96a54a02ad5a90f7b57b521572dd526c",
+    "detalle": 88.37,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 28,
+  "a_b": 23,
+  "a_c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a63b76fc0a8e502c"
+}

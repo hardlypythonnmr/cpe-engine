@@ -1880,8 +1880,44 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-22T18:22:22Z,naos,wobbly-chair-year-yt,youtube,programar,now,ok,
 2026-12-22T18:22:50Z,naos,you-were-right-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
 2026-12-22T18:22:50Z,naos,you-were-right-yt,youtube,programar,now,ok,
+2026-12-22T18:22:53Z,deedee,ha-grid-e14-car,valvula,programar,2026-12-31T12:10:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:22:53Z,deedee,ha-grid-e14-car,instagram,programar,2026-12-31T12:10:00Z,ok,
+2026-12-22T18:22:55Z,deedee,ha-grid-e14-ig,valvula,programar,2026-12-31T17:45:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:22:55Z,deedee,ha-grid-e14-ig,instagram,programar,2026-12-31T17:45:00Z,ok,
+2026-12-22T18:22:57Z,deedee,ha-grid-e12-car,valvula,programar,2027-01-01T12:15:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:22:57Z,deedee,ha-grid-e12-car,instagram,programar,2027-01-01T12:15:00Z,ok,
+2026-12-22T18:22:59Z,deedee,ha-grid-e12-ig,valvula,programar,2027-01-01T17:40:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:22:59Z,deedee,ha-grid-e12-ig,instagram,programar,2027-01-01T17:40:00Z,ok,
+2026-12-22T18:23:01Z,deedee,ha-grid-e17-car,valvula,programar,2027-01-02T12:15:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:01Z,deedee,ha-grid-e17-car,instagram,programar,2027-01-02T12:15:00Z,ok,
+2026-12-22T18:23:02Z,deedee,ha-grid-e17-ig,valvula,programar,2027-01-02T17:45:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:02Z,deedee,ha-grid-e17-ig,instagram,programar,2027-01-02T17:45:00Z,ok,
+2026-12-22T18:23:04Z,deedee,ha-grid-e07-car,valvula,programar,2027-01-03T12:20:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:04Z,deedee,ha-grid-e07-car,instagram,programar,2027-01-03T12:20:00Z,ok,
+2026-12-22T18:23:06Z,deedee,ha-grid-e07-ig,valvula,programar,2027-01-03T17:40:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:06Z,deedee,ha-grid-e07-ig,instagram,programar,2027-01-03T17:40:00Z,ok,
+2026-12-22T18:23:08Z,deedee,ha-grid-e13-car,valvula,programar,2027-01-04T11:30:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:08Z,deedee,ha-grid-e13-car,instagram,programar,2027-01-04T11:30:00Z,ok,
+2026-12-22T18:23:10Z,deedee,ha-grid-e13-ig,valvula,programar,2027-01-04T17:50:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:10Z,deedee,ha-grid-e13-ig,instagram,programar,2027-01-04T17:50:00Z,ok,
+2026-12-22T18:23:12Z,deedee,ha-grid-e10-car,valvula,programar,2027-01-05T11:40:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:12Z,deedee,ha-grid-e10-car,instagram,programar,2027-01-05T11:40:00Z,ok,
 2026-12-22T18:23:13Z,naos,name-the-file-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
 2026-12-22T18:23:13Z,naos,name-the-file-yt,youtube,programar,now,ok,
+2026-12-22T18:23:14Z,deedee,ha-grid-e10-ig,valvula,programar,2027-01-05T17:40:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:14Z,deedee,ha-grid-e10-ig,instagram,programar,2027-01-05T17:40:00Z,ok,
+2026-12-22T18:23:16Z,deedee,ha-grid-e16-car,valvula,programar,2027-01-06T12:15:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:16Z,deedee,ha-grid-e16-car,instagram,programar,2027-01-06T12:15:00Z,ok,
+2026-12-22T18:23:17Z,deedee,ha-grid-e16-ig,valvula,programar,2027-01-06T17:45:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:17Z,deedee,ha-grid-e16-ig,instagram,programar,2027-01-06T17:45:00Z,ok,
+2026-12-22T18:23:19Z,deedee,ha-ink-01-car,valvula,programar,2026-12-31T23:40:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:19Z,deedee,ha-ink-01-car,instagram,programar,2026-12-31T23:40:00Z,ok,
+2026-12-22T18:23:21Z,deedee,ha-ink-01-ig,valvula,programar,2027-01-01T15:00:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:21Z,deedee,ha-ink-01-ig,instagram,programar,2027-01-01T15:00:00Z,ok,
+2026-12-22T18:23:23Z,deedee,ha-ink-02-car,valvula,programar,2027-01-03T23:40:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:23Z,deedee,ha-ink-02-car,instagram,programar,2027-01-03T23:40:00Z,ok,
+2026-12-22T18:23:25Z,deedee,ha-ink-02-ig,valvula,programar,2027-01-04T14:35:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
+2026-12-22T18:23:25Z,deedee,ha-ink-02-ig,instagram,programar,2027-01-04T14:35:00Z,ok,
 2026-12-22T18:23:40Z,naos,three-checks-at-the-door-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
 2026-12-22T18:23:40Z,naos,three-checks-at-the-door-yt,youtube,programar,now,ok,
 2026-12-22T18:24:04Z,naos,read-the-steps-first-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
@@ -1892,3 +1928,7 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-22T18:24:39Z,naos,two-columns-yt,youtube,programar,now,ok,
 2026-12-22T18:24:56Z,naos,day-2027-01-10-mars-walks-backwards-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
 2026-12-22T18:24:56Z,naos,day-2027-01-10-mars-walks-backwards-yt,youtube,programar,now,ok,
+2026-12-22T18:25:56Z,deedee,ha-grid-e14-yt,youtube,programar,2026-12-31T20:45:00Z,ok,
+2026-12-22T18:28:04Z,deedee,ha-grid-e12-yt,youtube,programar,2027-01-01T20:45:00Z,fallo,upload private with publishAt 2027-01-01T20:45:00Z (exit 1)
+2026-12-22T18:30:47Z,deedee,ha-grid-e17-yt,youtube,programar,2027-01-02T20:55:00Z,fallo,upload private with publishAt 2027-01-02T20:55:00Z (exit 1)
+2026-12-22T18:34:41Z,deedee,ha-grid-e07-yt,youtube,programar,2027-01-03T20:55:00Z,fallo,upload private with publishAt 2027-01-03T20:55:00Z (exit 1)
