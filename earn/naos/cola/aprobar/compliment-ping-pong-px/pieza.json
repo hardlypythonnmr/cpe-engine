@@ -1,0 +1,60 @@
+{
+  "slug": "compliment-ping-pong-px",
+  "titulo": "Me and a compliment I can't take",
+  "clave": "2026-12-31|compliment-ping-pong-px",
+  "sale_utc": "2026-12-31T21:35:00Z",
+  "caption": "Me and a compliment I can't take\n\nMe and a compliment I can't take.\n\nA plain thank you lands better than a deflection: brushing it off quietly tells the giver they were wrong.\n\nSend it to the friend who answers every compliment with this old thing.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dance hall with an empty stage. Cella, a grey tabby, bats a small pink heart to Frac, a black and white cat with a white moustache: nice jacket! He says this old thing? and pushes it back. No, it's great, she says, and the heart grows with every return, until he says you look great too and it lands on her, as big as she is. She says thank you! and sits on it like an egg, and a small heart hops out and stays on his jacket. The text stays: me and a compliment I can't take.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "compliment-ping-pong",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "compliment-ping-pong",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "conversación (recibir un cumplido sin quitarle valor)",
+  "blanco": "Cella y quien responde a todo cumplido con 'esto es viejo'",
+  "destinatario": "the friend who answers every compliment with this old thing",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

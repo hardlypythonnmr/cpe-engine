@@ -1,0 +1,53 @@
+{
+  "slug": "volvelle-t-2027-01-03-b-px",
+  "titulo": "Today on the Dial, 2027-01-03: Which day do your decorations come down, and why?",
+  "clave": "2027-01-03|volvelle-t-2027-01-03-b-px",
+  "sale_utc": "2027-01-03T22:30:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Dusk over a town, seen through a big brass calendar ring with a string of coloured bulbs across it. Cella, a grey tabby cat, asks in a speech bubble: Which day do your decorations come down, and why? She pulls the string with a paw, it falls all over her, and she sits there wearing the lights.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "volvelle",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "volvelle-t-2027-01-03-b",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-t-2027-01-03-b",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}
