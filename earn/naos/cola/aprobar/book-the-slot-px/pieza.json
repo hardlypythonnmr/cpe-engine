@@ -1,0 +1,62 @@
+{
+  "slug": "book-the-slot-px",
+  "titulo": "Eight-thirty, booked",
+  "clave": "2026-12-22|book-the-slot-px",
+  "sale_utc": "2026-12-22T18:58:00Z",
+  "caption": "Eight-thirty, booked\n\n\"I'll find the time.\" \"Eight-thirty. Booked.\" The note landed under the clock, and the task had a place to live.\n\nA task with a time on it gets done, and a task waiting for time to appear does not.\n\nFor whoever puts the task on a clock time instead of waiting to find one.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A clock shop at night. Cella, a grey tabby, and a Siamese cat sit on the workbench beside a digital clock that says 8:30, with a yellow note that says draft above it. The Siamese says: I'll find the time. Cella answers: eight-thirty, booked, and bats the note onto the clock. The Siamese looks shocked, then says: ...ok, it's real now. Cella is already loafing on top of the clock, and stares until the other cat stops reaching for the note. Words on screen: me booking it on the clock. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "book-the-slot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine",
+    "film": "films/book-the-slot.py"
+  },
+  "reemplaza": {
+    "slug": "book-the-slot",
+    "que": "the Reel of the old flat look; its YouTube Short is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz; no voice"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; the old piece's own code-made music and taps, plus Cella's meows (Sadiquecat (Perran), CC0)"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight; Cella does the ink block's part (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ponerle una hora en el reloj a la tarea en vez de esperar a encontrar tiempo",
+  "blanco": "Cella y quien dice que ya encontrara el tiempo",
+  "destinatario": "puts the task on a clock time instead of waiting to find one",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "wobbly-chair-year-px",
+  "titulo": "The wobbly chair",
+  "clave": "2026-12-23|wobbly-chair-year-px",
+  "sale_utc": "2026-12-23T14:05:00Z",
+  "caption": "The wobbly chair\n\nCella lived with the wobbly chair for a year.\n\nMost wobble comes from one leg a hair short, and a folded piece of paper under it usually fixes it.\n\nFor the friend who still has a coaster under one table leg.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dining room at night with candles and bread. Cella, a grey tabby, sits on a wooden chair that knocks from side to side while a paper beside her goes from January to December. She looks at the camera, more and more annoyed. She slides a folded paper under one leg, and the chair is still, and she rolls belly up on it. Then she bats the paper out again. Words on screen: me and the wobbly chair, one year. Fix: one folded paper. Wobble: gone.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "wobbly-chair-year",
+    "motor": "n-system earn/design-lab/naos-pixel/engine",
+    "film": "films/wobbly-chair-year.py"
+  },
+  "reemplaza": {
+    "slug": "wobbly-chair-year",
+    "que": "the Reel of the old flat look; its YouTube Short is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz; no voice"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; the old piece's own code-made music and taps, plus Cella's meows (Sadiquecat (Perran), CC0)"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight; Cella does the ink block's part (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "arreglar lo chico que molesta (la silla coja)",
+  "blanco": "Cella y quien convive con lo que se arregla en un minuto",
+  "destinatario": "the friend who still has a coaster under one table leg",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Remate"
+}
