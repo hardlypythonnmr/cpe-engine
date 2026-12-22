@@ -1,0 +1,39 @@
+{
+ "slug": "ha-grid-e02-ig",
+ "clave": "2026-12-25|ha-grid-e02-ig",
+ "sale_utc": "2026-12-25T17:40:00Z",
+ "titulo": "How it says no",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-02.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-02.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-02: PASS, 110 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: flat shapes and type drawn by code, music synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, How it says no. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "caption": "How it says no\n\nEvery trade starts a little behind.\nSave it for the next time a trade looks easy.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": []
+}

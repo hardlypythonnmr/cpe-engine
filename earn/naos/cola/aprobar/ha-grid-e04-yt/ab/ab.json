@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e04-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:01:58Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The night net",
+   "miniatura": "../portada.jpg",
+   "sha256": "7a0c254f37db80aceeb68388fb58e7b79e9ece90ee562a29f966b087b7e9f7ae"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two $3,000 paper trades, two endings",
+   "miniatura": "b.jpg",
+   "sha256": "7994b6124319cf9f022eccc791f0ba8b6d6c1a8112245344ca26d1dde8b12df2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@33.44s",
+    "sha256_cuadro": "cb0dab9264f1d21c194178459e435064a54f25f98c9ba68f7a09e10fc4c1fe01",
+    "detalle": 99.23,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which night would you have shown?",
+   "miniatura": "c.jpg",
+   "sha256": "1af903c89aaf4e5b64022973bfa3d71c92974a64ccd8d6f971452a2cb23c7c4a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "same rule",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "same rule"
+    ],
+    "caja": [
+     75,
+     268,
+     591,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@19.00s",
+    "sha256_cuadro": "93e0dcbea89d890e463342f833af086645e5ed31ad7aebbe8a633dbc9f2786fd",
+    "detalle": 87.38,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 22,
+  "a_c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0018537ef30b9e07"
+}

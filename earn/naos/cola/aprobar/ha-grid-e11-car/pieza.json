@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e11-car",
+ "clave": "2026-12-28|ha-grid-e11-car",
+ "sale_utc": "2026-12-28T11:40:00Z",
+ "titulo": "Two prices for every result",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-11.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-11.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-11: PASS, 102 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: flat shapes and type drawn by code, music synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "Two prices for every result\n\nThe demo said one thing. The honest count said another.\nSave it for your next practice account.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "Two numbers. On 22 December our demo account showed one result. The honest one was worse.",
+  "2": "Number one. What the demo says: -$102 that morning.",
+  "3": "Number two. The same trades at the worse of the demo price and the live price, plus fees: -$116.",
+  "4": "Why two. A demo can fill you at prices a live market would never give you.",
+  "5": "Which one we show. The harder one. Always.",
+  "6": "Check yours. Save this for your next practice account."
+ }
+}

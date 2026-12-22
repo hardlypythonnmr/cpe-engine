@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e03-car",
+ "clave": "2026-12-27|ha-grid-e03-car",
+ "sale_utc": "2026-12-27T12:15:00Z",
+ "titulo": "One line, one trade",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-03.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-03.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-03: PASS, 104 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: flat shapes and type drawn by code, music synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "One line, one trade\n\nName, direction, clock, result.\nWhich of the four would you check first? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "One line. On our demo account, one line on the phone is one whole trade.",
+  "2": "First, the name. What it bet on. Here it's Oracle, the software company.",
+  "3": "Second, the direction. Long means it gains if the price goes up. Short means it gains if it falls.",
+  "4": "Third, the clock. How long the trade has been open. Some last minutes, some are built to last weeks.",
+  "5": "Fourth, the result. What it's making or losing right now, in practice dollars. Oracle showed -$109.",
+  "6": "Four things, one glance. Which of the four would you check first? Tell us in the comments."
+ }
+}

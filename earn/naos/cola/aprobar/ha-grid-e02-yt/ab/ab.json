@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e02-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:01:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How it says no",
+   "miniatura": "../portada.jpg",
+   "sha256": "0e137cdb16b226969f4f599e816b9922dd6cd5ad68893760af3bec19b50f3fe4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "$1.30 to get in and out of $1,000",
+   "miniatura": "b.jpg",
+   "sha256": "451f548bc819a65b97e1009633651d7b78d56e9935ae2b5ee6f306eb5d94d3ed",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@21.00s",
+    "sha256_cuadro": "64886c1da8044551e94c90e7f8c8c16f3f3b18b7ce267df8dc5d94cff4f780ee",
+    "detalle": 105.16,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "You start every trade behind",
+   "miniatura": "c.jpg",
+   "sha256": "712e365ec9e69bd44fd6ce75198b3c9302e1f35c64907090a8ca02d6ac7e35ff",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "you start behind",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "you start behind"
+    ],
+    "caja": [
+     75,
+     268,
+     927,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@31.64s",
+    "sha256_cuadro": "e3a944b4c72181d279564b1f3a90d16b660f3df4da3511f9405265b2f135de40",
+    "detalle": 102.17,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 26,
+  "a_b": 32,
+  "a_c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "078ca89ad51eb4fc"
+}

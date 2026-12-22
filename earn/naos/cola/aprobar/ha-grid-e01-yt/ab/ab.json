@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e01-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:01:18Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The agent that waits for people in a hurry",
+   "miniatura": "../portada.jpg",
+   "sha256": "975a0641615eb222c3b81a2c00d85818ee30f78d3d979debf2b6014a545a7200"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "It sits still while everyone rushes",
+   "miniatura": "b.jpg",
+   "sha256": "b9fe550bb4b178dd052fd72617fdf783319248f89dc89a2fca382bcd9ee6c887",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@5.28s",
+    "sha256_cuadro": "46dfcdc14fed0ab45c52058ca46c530deaba0ba8bdc4f59ade7c4abc8cd3f4e8",
+    "detalle": 116.13,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you wait while everyone runs?",
+   "miniatura": "c.jpg",
+   "sha256": "6084fdb5f2afb9c29702d67c1fcc058b4495b19e98c51cf8580edca2a986fba8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "it just waits",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "it just waits"
+    ],
+    "caja": [
+     75,
+     268,
+     677,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@22.00s",
+    "sha256_cuadro": "7e81660109d215ea6116269130382eb908b84b8eb1febd8a57d7ac4038b944d9",
+    "detalle": 107.61,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 14,
+  "a_c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "41cdff1910bb6cbc"
+}

@@ -1,0 +1,52 @@
+{
+ "slug": "ha-grid-e01-car",
+ "clave": "2026-12-24|ha-grid-e01-car",
+ "sale_utc": "2026-12-24T12:10:00Z",
+ "titulo": "The agent that waits for people in a hurry",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-01.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-01.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-01: PASS, 142 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: flat shapes and type drawn by code, music synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The agent that waits for people in a hurry\n\nThe only one at the station who isn't running, and it's still down $50.\nWhich strategy do we open up next, and why? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg"
+ ],
+ "alt": {
+  "1": "Down $50 on day one. An agent got $62,624 of practice money to trade by itself. Here's what it does all day.",
+  "2": "It waits for people in a hurry. The market's a station. Whoever has to trade right now takes a worse price, and it sits where they run past.",
+  "3": "Night net. New York's asleep. A buy order waits about 1% under the price, for whoever sells in a rush.",
+  "4": "Year end. People dump the year's losers for the tax. It bought four of them and waits for January.",
+  "5": "Big order. Somebody shows the whole market an order that takes hours. It goes the same way until it's nearly done.",
+  "6": "Three questions before every trade. Who's paying me? Does the move beat the cost? Where do I get out?",
+  "7": "Twelve open, one closed for $5.33. Seven of the twelve are its own calls from the news, kept small. Which one do we open up next, and why?"
+ }
+}

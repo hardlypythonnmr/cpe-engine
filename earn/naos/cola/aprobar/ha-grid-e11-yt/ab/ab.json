@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e11-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:01:44Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Two prices for every result",
+   "miniatura": "../portada.jpg",
+   "sha256": "b48c27bd544d8bd3b63671586212c06acfa227dd56c50ca86bc94149b9e8eddd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "-$102 on screen, -$116 counted hard",
+   "miniatura": "b.jpg",
+   "sha256": "aaf3cab4a9b9fb8433d9919d236ebe8b6e968e50004bf47c58ddc9422fd017ed",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@27.87s",
+    "sha256_cuadro": "3333bf1c66f455ce170a1c9e6591207c665c3c9ac8cc4da14a86fcb38f932230",
+    "detalle": 102.67,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Is your practice account too kind?",
+   "miniatura": "c.jpg",
+   "sha256": "03312f5e0d70d43202107a810276bcb91e2f44c1da553535c662110a765b0ab3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "too kind?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "too kind?"
+    ],
+    "caja": [
+     75,
+     268,
+     567,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@4.44s",
+    "sha256_cuadro": "b5645bd8b5639fc90c40ae79e507778b8ccb9179403a30429e2147a799bb04f4",
+    "detalle": 92.83,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 22,
+  "a_c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d2c6934b0dd42610"
+}
