@@ -448,14 +448,17 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     res = {"modo": modo, "plataforma": plataforma, "conversaciones": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
            "errores": [], "fatal": False, "modo_imagen": modo_img, "imagenes_enviadas": 0, "conversaciones_suyas_24h": 0, "sin_tiempo": 0,
            "privado": 0, "capturas": 0}
-    try:
-        convs = api.pg_get(f"{api.page_id}/conversations", {"platform": plataforma, "limit": "30",
-                           "fields": "id,updated_time,messages.limit(20){" + CAMPOS_MENSAJE + "}"}).get("data", [])
-    except Exception as e:  # noqa: BLE001  (the round skips cleanly; the error class goes to the summary)
-        clase = getattr(e, "clase", type(e).__name__)
-        res["errores"].append(f"leer conversaciones: {clase}")
-        res["fatal"] = clase in FATALES
-        return res
+    for cuantos in (20, 6):   # 20 messages a thread so a burst is not missed; 6 (the request used before) if Meta refuses that much
+        try:
+            convs = api.pg_get(f"{api.page_id}/conversations", {"platform": plataforma, "limit": "30",
+                               "fields": "id,updated_time,messages.limit(%d){%s}" % (cuantos, CAMPOS_MENSAJE)}).get("data", [])
+            break
+        except Exception as e:  # noqa: BLE001  (the round skips cleanly; the error class goes to the summary)
+            clase = getattr(e, "clase", type(e).__name__)
+            if cuantos == 6 or clase in FATALES:
+                res["errores"].append(f"leer conversaciones: {clase}")
+                res["fatal"] = clase in FATALES
+                return res
     if not convs and plataforma == "messenger":
         print("  " + diagnostico_messenger(api))
     elif not convs:   # diagnosis only (GET): does the account's own conversations edge, with the user token, see anything?

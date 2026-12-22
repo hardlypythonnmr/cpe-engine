@@ -222,6 +222,19 @@ class GitHub:
         return {"number": len(self.cuerpos)}
 
 
+class Lectura(unittest.TestCase):
+    def test_si_meta_no_da_20_mensajes_se_piden_6(self):
+        class Corta(P.FalsoFB):
+            def pg_get(self, ruta, params=None):
+                if "messages.limit(20)" in (params or {}).get("fields", ""):
+                    raise OSError("reduce the amount of data")
+                return super().pg_get(ruta, params)
+        api = Corta(convs=[P.mconv("c1", "u9", "hermosa")])
+        with contextlib.redirect_stdout(io.StringIO()):
+            r = S.ronda_dm(api, "enviar", P.AHORA, P.PAG, "", dormir=lambda s: None, plataforma="messenger")
+        self.assertEqual((len(r["para_responder"]), r["errores"]), (1, []))
+
+
 class Lista(unittest.TestCase):
     def corrida(self, github, canal, mensajes, quien="u9"):
         """One run on one channel with the list: load, listen, record, answer."""
