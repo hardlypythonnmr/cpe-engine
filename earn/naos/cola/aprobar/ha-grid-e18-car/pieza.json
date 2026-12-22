@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e18-car",
+ "clave": "2027-01-09|ha-grid-e18-car",
+ "sale_utc": "2027-01-09T12:15:00Z",
+ "titulo": "When the exchange went quiet",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T11:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-18.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-18.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-18, The Grid: PASS, 106 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "When the exchange went quiet\n\nThree minutes of silence, and the stops held.\nWhere are your stops held? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "3 minutes. Our demo account's private pages stopped answering on 22 December.",
+  "2": "What you lose. You can't open, close or move anything.",
+  "3": "What stays. The stops are held by the exchange itself.",
+  "4": "After. All 12 open trades and their stops were still there.",
+  "5": "The fix. The agent used to stop itself after ten errors. Now it waits and looks again every 5 seconds.",
+  "6": "Ask your own. Where are your stops held? Tell us in the comments."
+ }
+}

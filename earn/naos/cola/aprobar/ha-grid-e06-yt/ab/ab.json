@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e06-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:40:13Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The big order",
+   "miniatura": "../portada.jpg",
+   "sha256": "034e3d708260371ac57829e7688376a9fb2565f533ae9fafc4146782bb1480c9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A $1.52 million order, gone in 59 minutes",
+   "miniatura": "b.jpg",
+   "sha256": "90111c8f16541c6429fe4203ced7d08406a148952fe54f671948f170764a8c4c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@4.68s",
+    "sha256_cuadro": "6e5b59daea60c68fda006696b16fea7f0fb9f6663f5ebc4a3aa184df51c84eab",
+    "detalle": 89.44,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you follow an order you can see?",
+   "miniatura": "c.jpg",
+   "sha256": "5519bcd70b6f88e7cd900c4681579e5414dd9e4ab873cfaca1dcc69505a9e238",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "still a promise",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "still a promise"
+    ],
+    "caja": [
+     75,
+     268,
+     799,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@14.56s",
+    "sha256_cuadro": "9aa087e93af5b73f414f33bab8b619b4a4f6c6df9b310bc5121b46b28742f495",
+    "detalle": 86.82,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 10,
+  "a_c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9cd61094158f6be9"
+}

@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e22-car",
+ "clave": "2027-01-10|ha-grid-e22-car",
+ "sale_utc": "2027-01-10T12:20:00Z",
+ "titulo": "The gap",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-22.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-22.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-22, The Grid: PASS, 110 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The gap\n\nTwo prices, one gap, and you pay it.\nSave it before you trade something small.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "The gap. Two prices exist at the same moment. Our demo account pays the space between them.",
+  "2": "Two prices. A buyer offers one price. A seller asks for a higher one.",
+  "3": "Right now. Buy at once and you pay the seller. Sell at once and you get the buyer.",
+  "4": "99.90 and 100.10. A worked example: buy, sell straight back, and 0.20 is gone.",
+  "5": "Our limit. No new demo trade when half the gap is wider than 0.08%.",
+  "6": "Look first. Save this before you trade something small."
+ }
+}

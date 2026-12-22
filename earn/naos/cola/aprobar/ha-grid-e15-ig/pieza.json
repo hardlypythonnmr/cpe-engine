@@ -1,0 +1,39 @@
+{
+ "slug": "ha-grid-e15-ig",
+ "clave": "2027-01-08|ha-grid-e15-ig",
+ "sale_utc": "2027-01-08T17:40:00Z",
+ "titulo": "The second agent",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T12:40:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-15.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-15.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-15, The Grid: PASS, 104 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, The second agent. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "caption": "The second agent\n\nThe one who trades doesn't get to grade itself.\nWho checks your work before the market does? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": []
+}
