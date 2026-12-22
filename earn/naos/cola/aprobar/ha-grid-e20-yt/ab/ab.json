@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e20-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:01:31Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The long weekend trade",
+   "miniatura": "../portada.jpg",
+   "sha256": "d280bf13dc13625a38ba0e6cf331a15a7df3cbeb122f400657e5b9bca4a95a9d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Wall Street shuts, prices keep moving",
+   "miniatura": "b.jpg",
+   "sha256": "5652388bdf0df68b63473d65da6b1eccc1cddf37521d0340bdfa8a7a2609b51d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@8.63s",
+    "sha256_cuadro": "684968f401d130f172dceeb5996b081a96461bf5cf4733dcbca8a3ef388079d3",
+    "detalle": 94.73,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What moves while you sleep in late?",
+   "miniatura": "c.jpg",
+   "sha256": "18adaae95e5640e6f35c7cea225651f842be687a8ca00e10395835ec2cfa7137",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "market is shut",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "market is shut"
+    ],
+    "caja": [
+     75,
+     268,
+     815,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@30.80s",
+    "sha256_cuadro": "d0c79b8292f1f8aa3f3fcf7535860b595a828aae6d8dc6f09286b1f5c8e48483",
+    "detalle": 93.58,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 29,
+  "a_b": 22,
+  "a_c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "597d9c946bdb9eb7"
+}

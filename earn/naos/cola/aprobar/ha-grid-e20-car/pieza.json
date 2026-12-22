@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e20-car",
+ "clave": "2026-12-26|ha-grid-e20-car",
+ "sale_utc": "2026-12-26T12:20:00Z",
+ "titulo": "The long weekend trade",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-20.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-20.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-20: PASS, 105 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: flat shapes and type drawn by code, music synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The long weekend trade\n\nA closed market, a drifting price, a door that reopens.\nFollow for what the next long closure does.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "Closed. When New York is shut for days, some contracts drift. Our desk trades that on demo and paper.",
+  "2": "The drift. Thin trading can push a price further than anyone meant.",
+  "3": "The return. When the real market opens again, the price can come back.",
+  "4": "On past prices. 144 trades, about +0.73% each after costs.",
+  "5": "The catch. This is history. Plan with about half.",
+  "6": "Next closure. Follow and we show what happens at the next one."
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e05-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:01:51Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Year end",
+   "miniatura": "../portada.jpg",
+   "sha256": "ea5d071eff310d8153a227f69d822bd38e6fdafc60ef6b26fb7c52b486dd7e5e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Oracle, with its sell date written down",
+   "miniatura": "b.jpg",
+   "sha256": "7caf383282317c61a0aed5bbb263a2130fa247e08545996f97ac82317d7afe3c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@30.13s",
+    "sha256_cuadro": "b1932069bb5de01db24c357057cc83f3467922ea5fe8578d8a310e8222a27603",
+    "detalle": 85.06,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you name your sell date first?",
+   "miniatura": "c.jpg",
+   "sha256": "afd253c95a599c9015ebfd7eb2ac3feb8049b59a13e5e9c47e225df786bf060f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "date written first",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "date written first"
+    ],
+    "caja": [
+     75,
+     268,
+     943,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@25.07s",
+    "sha256_cuadro": "ce9105f60a02460ec38189d72ba3e9fefdc6bb36eeffd68f700b9a996941836a",
+    "detalle": 83.73,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 24,
+  "a_b": 22,
+  "a_c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8887af451440c93d"
+}

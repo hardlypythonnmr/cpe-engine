@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e03-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:01:37Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "One line, one trade",
+   "miniatura": "../portada.jpg",
+   "sha256": "534a5137dc0797316084ac59dece841e95d35dac1a6de76738c572d9d84a4889"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One line on a phone is one trade",
+   "miniatura": "b.jpg",
+   "sha256": "448ec484f82b3650bf1deb63d52f6816dd97c827d1fed28ac7d790c52c152d82",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@25.69s",
+    "sha256_cuadro": "656bfed173bfd89b1fca65d80df27d9415cfe864da9e165d3a1db2c2bf5cb2ac",
+    "detalle": 90.59,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can you read a trade in one glance?",
+   "miniatura": "c.jpg",
+   "sha256": "f3cdd848cc8fe14cb3b6812ab5c0ebe9310f6356de62f771de214b48ef6fc5cb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "read one line",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "read one line"
+    ],
+    "caja": [
+     75,
+     268,
+     744,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@10.11s",
+    "sha256_cuadro": "696ebe7d21c369434e76907d3bb78cb79af3e2e1fdd6d5547f76f6d96279a0b2",
+    "detalle": 89.21,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 25,
+  "a_c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3adb234ba0da67ac"
+}
