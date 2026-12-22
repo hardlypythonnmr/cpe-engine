@@ -22,9 +22,10 @@ Modes (earn/naos/motor/responder_sara/modo.txt, or --modo):  apagado | simulacro
 
 Limits (code, not prompt): only top-level comments written 10 minutes to 60 days ago on posts from the last 90 days; nothing under a
 thread she already answered; one reply per person per 24 h; at most 8 per run and 40 per 24 h (counted from her own replies on Instagram,
-so no state file is needed); 20 to 60 seconds between replies. Sensitive comments (money, minors, threats, legal) are never answered:
-they come back as permalinks (no text) in the run summary and in one GitHub issue for N. Spam, links, insults, negativity and anything the
-rules cannot place with confidence are left alone.
+so no state file is needed); 20 to 60 seconds between replies. seguro.py decides what she may answer at all, on every channel: a possible
+minor, self-harm, abuse, violence or a threat is never answered and comes back as a permalink (no text) in the run summary and in one
+GitHub issue for N; a sincere "are you a real person?" is told she is virtual; anything else gets a line only when every word and emoji
+in it is on the harmless list. Spam, links, insults, negativity and unfamiliar words get silence.
 
 Facebook (N, 16 Dec 2026: "Haz el resto para dejar todo esto listo y armado con respuestas a comentarios y mensajes"): after the
 Instagram rounds, ronda_fb answers top-level comments on her Page's posts (POST /{comment-id}/comments, text only) and ronda_dm with
@@ -54,6 +55,7 @@ import responder as R  # noqa: E402  (the bank and the sorting rules)
 import imagenes as IMG  # noqa: E402  (the photo bank for DMs)
 import close_friends as CF  # noqa: E402  (the Close Friends list for N)
 import banco_sara as BS  # noqa: E402  (composes the line from the batch banks)
+import seguro as SG  # noqa: E402  (what she may answer at all)
 
 MODO_ARCHIVO = os.path.join(AQUI, "modo.txt")
 MODOS = ("apagado", "simulacro", "enviar")
@@ -64,7 +66,7 @@ MAX_EDAD = dt.timedelta(days=60)
 DIAS_POSTS = 90
 MAX_RONDA = 10
 MAX_DIA = 100
-TODOS = True  # unsure comments get the fallback category (open: a neutral question back, no link) instead of being left alone
+TODOS = True  # unsure comments made of harmless words (seguro.py) get the fallback category (open: a question back, no link)
 PAUSA = (20, 60)
 # Meta error classes that mean "stop the whole run and tell N" (ig.py ErrorMeta.clase)
 FATALES = {"PERMISO", "TOKEN", "INVALIDADO", "VENCIDO", "LIMITE", "APP_QUITADA", "CHECKPOINT"}
@@ -171,9 +173,9 @@ def control(texto, cat):
     con_bio = bool(re.search(R.MENCION_BIO, texto, re.I))
     if cat in R.SIN_BIO:   # a bad day, a boundary or a message she did not understand never points at her link
         return not con_bio
+    if cat == "real_ai":   # a sincere question gets the plain truth, with or without the link
+        return bool(re.search(r"(?<![A-Za-z])(IA|AI)(?![A-Za-z])", texto))
     if not con_bio and (cat in BS.BIO_SIEMPRE or not texto.endswith(BS.GUINO)):   # without the link, only a banked line and its wink
-        return False
-    if cat == "real_ai" and not re.search(r"(?<![A-Za-z])(IA|AI)(?![A-Za-z])", texto):
         return False
     return True
 
@@ -190,7 +192,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
            "likes_parados": False}
     historial = historial if historial is not None else BS.L.Historial()
     medios = api.get("me/media", {"fields": "id,permalink,timestamp,comments_count,caption", "limit": "40"}).get("data", [])
-    hilos, hechos24, usuarios24 = [], 0, set()
+    hilos, hechos24, usuarios24, dijeron = [], 0, set(), set()   # dijeron: told in the last 24 h that she is virtual
     for m in medios:
         t = ts(m.get("timestamp"))
         if not m.get("comments_count") or (t and ahora - t > dt.timedelta(days=DIAS_POSTS)):
@@ -215,10 +217,12 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
                     if tr and ahora - tr <= dt.timedelta(hours=24):
                         hechos24 += 1
                         usuarios24.add(c.get("username"))
+                        if SG.ya_dijo_virtual(r.get("text")):
+                            dijeron.add(c.get("username"))
             hilos.append((m, c, propia))
     res["hechos_24h"] = hechos24
-    # with the banks: whoever wrote something she must not answer gets nothing from her under their other comments either
-    delicadas = {c.get("username") for _, c, _ in hilos if c.get("username") != yo and BS.sensible(c.get("text"))} if lotes else set()
+    # whoever wrote something she must not answer gets nothing from her under their other comments either
+    delicadas = {c.get("username") for _, c, _ in hilos if c.get("username") != yo and SG.alarma(c.get("text"))}
     candidatos = []
     for m, c, propia in hilos:
         tc, texto, user = ts(c.get("timestamp")), (c.get("text") or "").strip(), c.get("username")
@@ -228,14 +232,13 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
         if ahora - tc < MIN_EDAD or ahora - tc > MAX_EDAD:
             res["omitidos"] += 1
             continue
-        cat, segura = R.classify_conf(texto, ahora=ahora)
-        if lotes:
-            cat = "escalate" if BS.posible_menor(texto) else BS.afinar(cat, texto)
+        cat, segura = SG.clasificar(texto, user, ahora=ahora)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": m.get("permalink", ""), "categoria": "sensitive"})
             continue
-        if cat == "skip" or (lotes and (user in delicadas or BS.usuario_joven(user))):
+        if cat == "skip" or user in delicadas:
             res["omitidos"] += 1
+            res["dudosos"] += not segura
             continue
         if not segura:
             res["dudosos"] += 1
@@ -245,11 +248,11 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
         candidatos.append((tc, m, c, cat, user, R.lang_of(texto)))
     candidatos.sort(key=lambda x: x[0])
     cupo = max(0, min(MAX_RONDA, MAX_DIA - hechos24))
-    vistos = set() if TODOS else set(usuarios24)
+    vistos = set(usuarios24)   # one reply per person per 24 h; a sincere "are you real?" not yet answered that day is the one exception
     for tc, m, c, cat, user, lang in candidatos:
         if len(res["para_responder"]) >= cupo:
             break
-        if user in vistos:
+        if user in vistos and (cat != "real_ai" or user in dijeron):
             continue
         x = {"id": c["id"], "categoria": cat, "idioma": lang}
         if lotes is None:
@@ -264,6 +267,8 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
             res["omitidos"] += 1
             continue
         vistos.add(user)
+        if cat == "real_ai":
+            dijeron.add(user)
         historial.anotar(texto, user, ahora)
         res["para_responder"].append(dict(x, respuesta=texto))
     if modo != "enviar":
@@ -469,28 +474,29 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             res["conversaciones_suyas_24h"] += 1   # counts toward the photo cap as if each held a photo (no state file, so it over-counts)
         last = msgs[0]
         de = last.get("from") or {}
+        otro = next((m.get("from") or {} for m in msgs if not suya(m) and m.get("from")), {})
+        if any(not suya(m) and SG.alarma(m.get("message")) for m in msgs):   # anywhere in the thread, not only the last message
+            delicadas.add(c["id"])
         if lotes is not None:
-            otro = next((m.get("from") or {} for m in msgs if not suya(m) and m.get("from")), {})
             cuenta = otro.get("username") or otro.get("id") or c["id"]
             quienes[c["id"]] = {"cuenta": cuenta, "usuario": otro.get("username", ""), "mostrado": otro.get("name", ""),
                                 "texto": (last.get("message") or "").strip()}
             for m in msgs:
                 if suya(m):
                     historial.anotar(m.get("message"), cuenta, ts(m.get("created_time")))
-            if any(not suya(m) and BS.sensible(m.get("message")) for m in msgs) or BS.usuario_joven(otro.get("username")):
-                delicadas.add(c["id"])
         tl, texto = ts(last.get("created_time")), (last.get("message") or "").strip()
         motivos = res.setdefault("motivos", {})
         om = lambda k: motivos.__setitem__(k, motivos.get(k, 0) + 1)  # noqa: E731  (reason codes only, never message text)
         extra = None
-        if cf and not suya(last) and de.get("id") and de["id"] not in propios and tl is not None:
+        joven = BS.usuario_joven(otro.get("username"))
+        if cf and not suya(last) and de.get("id") and de["id"] not in propios and tl is not None and c["id"] not in delicadas and not joven:
             uid, user = de["id"], de.get("username", "")
             mias = [m for m in msgs if suya(m)]
             vio_privado = lista.pidio(uid) or any(_idioma_linea(m.get("message"), LINEAS_PRIVADO) for m in mias)
             ya_ack = any(_idioma_linea(m.get("message"), LINEAS_ACK) for m in mias)
             suyo_t = max([ts(m.get("created_time")) or minimo for m in mias], default=minimo)
             pidio_t = [ts(m.get("created_time")) for m in msgs if not suya(m) and (m.get("message") or "").strip()
-                       and R.classify_conf(m["message"], dm=True)[0] == "privado" and ts(m.get("created_time"))]
+                       and SG.clasificar(m["message"], dm=True)[0] == "privado" and ts(m.get("created_time"))]
             capturas = [ts(m.get("created_time")) for m in msgs if not suya(m) and con_imagen(m) and (ts(m.get("created_time")) or minimo) > suyo_t]
             if capturas and (vio_privado or pidio_t):   # a person who asked (or got her privado reply) sends an image: the screenshot
                 if lista.con_captura(uid) or ya_ack:
@@ -514,7 +520,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
                 cand.append((tl, c["id"], uid, "privado_ok", idioma, cf_ev))
                 continue
             ya_dije = any(_idioma_linea(m.get("message"), LINEAS_PRIVADO) for m in mias)
-            if texto and R.classify_conf(texto, dm=True)[0] == "privado" and not ya_dije:
+            if texto and SG.clasificar(texto, dm=True)[0] == "privado" and not ya_dije:
                 if ahora - tl < MIN_EDAD_DM or ahora - tl > VENTANA_DM:
                     res["omitidos"] += 1
                     om("muy_reciente" if ahora - tl < MIN_EDAD_DM else "fuera_24h")
@@ -523,7 +529,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
                     continue
                 cand.append((tl, c["id"], uid, "privado", R.lang_privado(texto), {"uid": uid, "user": user, "pidio": tl}))   # skips the 24 h rule below
                 continue
-            if texto and R.classify_conf(texto, dm=True)[0] == "privado":   # asks again: she already told them, once
+            if texto and SG.clasificar(texto, dm=True)[0] == "privado":   # asks again: she already told them, once
                 res["omitidos"] += 1
                 om("privado_ya_respondido")
                 continue
@@ -535,13 +541,13 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             res["omitidos"] += 1
             om("muy_reciente" if ahora - tl < MIN_EDAD_DM else "fuera_24h")
             continue
-        if any(suya(m) and (ts(m.get("created_time")) or tl) >= ahora - VENTANA_DM for m in msgs):   # she or N is already in the thread
-            res["omitidos"] += 1
+        # a possible minor or something sensitive in the thread goes to N, even if unclear and even if she wrote there today
+        cat, segura = ("escalate", True) if c["id"] in delicadas else SG.clasificar(texto, otro.get("username", ""), dm=cf, ahora=ahora)
+        sin_saber = cat == "real_ai" and not any(suya(m) and SG.ya_dijo_virtual(m.get("message")) for m in msgs)
+        if cat != "escalate" and not sin_saber and any(suya(m) and (ts(m.get("created_time")) or tl) >= ahora - VENTANA_DM for m in msgs):
+            res["omitidos"] += 1   # she or N is already in the thread
             om("ella_ya_en_hilo_24h")
             continue
-        cat, segura = R.classify_conf(texto, dm=cf, ahora=ahora)
-        if lotes is not None and c["id"] in delicadas:   # possible minor or something sensitive in the thread: to N, even if unclear
-            cat = "skip" if BS.usuario_joven(quienes[c["id"]]["usuario"]) else "escalate"
         if cat == "privado":   # only reached when the thread is not eligible above (kept out of the generic path)
             res["omitidos"] += 1
             om("privado_ya_respondido")
@@ -552,6 +558,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             continue
         if cat == "skip":
             res["omitidos"] += 1
+            res["dudosos"] += not segura
             om("categoria_skip")
             continue
         if not segura:
@@ -567,12 +574,6 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             texto = para_dm(R.pick(cat, lang, seed="dm" + cid, ahora=ahora))
         else:
             yo_q = quienes[cid]
-            if cid in delicadas:
-                if not BS.usuario_joven(yo_q["usuario"]):
-                    res["escalar"].append({"id": cid, "post": "a Facebook Messenger conversation" if plataforma == "messenger"
-                                           else "an Instagram direct message", "categoria": "sensitive"})
-                res["omitidos"] += 1
-                continue
             hecho = BS.redactar(lotes, cat, lang, texto=yo_q["texto"], cuenta=yo_q["cuenta"], usuario=yo_q["usuario"],
                                 mostrado=yo_q["mostrado"], historial=historial, control=control, ahora=ahora, semilla="dm" + cid)
             texto = para_dm(hecho[0]) if hecho else ""
@@ -731,7 +732,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         return res
     propios = {pagina}
     historial = historial if historial is not None else BS.L.Historial()
-    hilos, hechos24, usuarios24 = [], 0, set()
+    hilos, hechos24, usuarios24, dijeron = [], 0, set(), set()   # dijeron: told in the last 24 h that she is virtual
     for p in posts:
         t = ts(p.get("created_time"))
         cs = (p.get("comments") or {}).get("data") or []
@@ -752,10 +753,12 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
                         hechos24 += 1
                         if de:
                             usuarios24.add(de)
+                            if SG.ya_dijo_virtual(r.get("message")):
+                                dijeron.add(de)
             incompleto = int(c.get("comment_count") or 0) > len(respuestas)
             hilos.append((p, c, de, propia or incompleto))
     res["hechos_24h"] = hechos24
-    delicadas = {de for _, c, de, _ in hilos if de and de not in propios and BS.sensible(c.get("message"))} if lotes else set()
+    delicadas = {de for _, c, de, _ in hilos if de and de not in propios and SG.alarma(c.get("message"))}
     cand = []
     for p, c, de, cerrado in hilos:
         tc, texto = ts(c.get("created_time")), (c.get("message") or "").strip()
@@ -765,14 +768,13 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         if ahora - tc < MIN_EDAD or ahora - tc > MAX_EDAD:
             res["omitidos"] += 1
             continue
-        cat, segura = R.classify_conf(texto, ahora=ahora)
-        if lotes:
-            cat = "escalate" if BS.posible_menor(texto) else BS.afinar(cat, texto)
+        cat, segura = SG.clasificar(texto, ahora=ahora)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": p.get("permalink_url", ""), "categoria": "sensitive"})
             continue
-        if cat == "skip" or (lotes and de in delicadas):
+        if cat == "skip" or de in delicadas:
             res["omitidos"] += 1
+            res["dudosos"] += not segura
             continue
         if not segura:
             res["dudosos"] += 1
@@ -781,11 +783,11 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         cand.append((tc, c["id"], de, cat, R.lang_of(texto), texto, (c.get("from") or {}).get("name", ""), p.get("message") or ""))
     cand.sort(key=lambda x: x[0])
     cupo = max(0, min(MAX_FB_RONDA, MAX_FB_DIA - hechos24))
-    vistos = set() if TODOS else set(usuarios24)
+    vistos = set(usuarios24)   # one reply per person per 24 h; a sincere "are you real?" not yet answered that day is the one exception
     for tc, cid, de, cat, lang, dicho, mostrado, pie in cand:
         if len(res["para_responder"]) >= cupo:
             break
-        if de in vistos:
+        if de in vistos and (cat != "real_ai" or de in dijeron):
             continue
         if lotes is None:
             texto = R.pick(cat, lang, seed="fb" + cid, ahora=ahora)
@@ -797,6 +799,8 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
             res["omitidos"] += 1
             continue
         vistos.add(de)
+        if cat == "real_ai":
+            dijeron.add(de)
         historial.anotar(texto, de, ahora)
         res["para_responder"].append({"id": cid, "categoria": cat, "idioma": lang, "respuesta": texto})
     if modo != "enviar":

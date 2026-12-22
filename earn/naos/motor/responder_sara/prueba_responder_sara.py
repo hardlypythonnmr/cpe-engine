@@ -1003,8 +1003,8 @@ def todos_tests():
     ok &= prueba("every comment: older than 60 days is left alone", "4" not in enviados)
     api, r = correr([com(1, "linda", "ana"), com(2, "hermosa", "ana"), com(3, "linda", "zoe"), com(10, "x", "zoe", respuestas=[(YO, 120)])])
     enviados = sorted(c for c, _ in api.enviados)
-    ok &= prueba("every comment: one per person per run, and a second comment from someone answered today still gets one",
-                 ("1" in enviados) != ("2" in enviados) and "3" in enviados)
+    ok &= prueba("every comment: one per person per 24 h, so someone answered today gets nothing more until tomorrow",
+                 ("1" in enviados) != ("2" in enviados) and "3" not in enviados)
     api, r = correr([com(1, "tengo 15 años", "k"), com(2, "follow me https://bit.ly/x", "s"), com(3, "this is cringe", "h")])
     ok &= prueba("every comment: minors, spam and negativity are still never answered", not api.enviados)
     api, r = correr([com(i, "linda", "u%d" % i) for i in range(30)])

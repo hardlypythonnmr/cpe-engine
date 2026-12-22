@@ -49,7 +49,7 @@ It needs no secret, calls no Meta endpoint and changes no code, mode file or `PU
 
 ## How a reply is chosen
 
-1. The classifiers and guards decide whether to answer at all. Cella with no writer places what `banco_cella.py` understands in
+1. The classifiers and guards decide whether to answer at all. For Sara that gate is `../responder_sara/seguro.py` (same allow-list rule: one unfamiliar word, no reply). Cella with no writer places what `banco_cella.py` understands in
    full (praise, thanks, first, part 2, emoji, a plain question about the post, greeting, casual tiredness, "are you AI"). A
    short comment it does not understand gets a playful catch-all that commits to nothing (N: "answer more"): only when EVERY word
    is on the everyday list in `banco_cella.py` (English or Spanish), only a top-level comment on a post it knows, never in messages.

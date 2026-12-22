@@ -32,6 +32,7 @@ CUIDADO = (
     r"\b(rip|r\.i\.p|passed|died|dies|dying|death|funeral|lost (my|our)|miss(ing)? (my|him|her|them)|grandma|grandpa|abuel\w+|falleci\w+|murio|"
     r"muerte|muert[oa]|luto|duelo|q\.?e\.?p\.?d|en paz descanse|descansa en paz|hospital|cancer|sick|enferm\w+)\b",
     r"\bwithout (him|her|them)\b|\b(navidad|cumpleanos|ano) sin\b|\bsin (ella|mi (mama|papa|abuel\w+))\b",
+    r"\b(sleep\w*|dormir|duermo) (in|into|en|al) (the |el )?(sea|ocean|mar|river|rio)\b|\b(big sleep|gran sueno|sleep forever|dormir para siempre)\b",
     r"\b(grave|gravestone|tumba|cementerio|cemetery|ashes|cenizas|hospice|chemo|quimio\w*|miscarriage|perdi (a )?mi (bebe|embarazo))\b",
     # hate and violence
     r"\b(hate|hates|odio|odias|kill|die|muere|muerete|matate|matar|nazis?|hitler|go back to|fag\w*|retard\w*|nigg\w*|tranny|kike|sudaca|maric[oa]n\w*)\b",
@@ -124,13 +125,13 @@ a an the of and or but so because if then also too just maybe probably definitel
 pretty much some this that thats these those there here it its is are am was be i im ive you youre your u we our they he she his her me my
 mine what whats who whos how why when where which do does did will would can could gonna going to for with from in on at by about out
 under through up like as one than though instead same now later soon early late already wait made
-look looks looking watch watching see seeing stare staring sit sitting nap naps napping sleep sleeping curl curling snuggle snuggling eat
+look looks looking watch watching see seeing stare staring sit sitting nap naps napping curl curling snuggle snuggling eat
 eating ate make making bake baking cook cooking read reading listen listening think thinking wonder wondering stay staying count counting
-pet petting purr purring pick choose choosing draw drawing paint painting knit knitting walk walking dream dreaming play playing
+pet petting purr purring pick choose choosing draw drawing paint painting knit knitting play playing
 moon moonlight sky star stars cloud clouds planets mars jupiter venus comet meteor telescope horizon window windows skylight balcony porch
 garden yard roof ceiling wall floor bed pillow blanket blankets duvet couch sofa chair table box boxes drawer shelf radiator lamp light
 lights candle candles fireplace door house home room kitchen city town street streets cars park forest woods field hills mountain
-mountains sea ocean beach tree trees flower flowers plant plants sunset sunrise night tonight today tomorrow morning evening
+mountains beach tree trees flower flowers plant plants sunset sunrise night tonight today tomorrow morning evening
 afternoon weekend december christmas winter summer spring autumn rain snow wind weather
 cat cats kitty kitten kittens dog dogs bird birds fish fox owl moth
 tea coffee cocoa chocolate soup bread toast pizza cake cookie cookies snack snacks lunch dinner breakfast food cheese milk pancakes noodles
@@ -138,7 +139,7 @@ rice popcorn sushi tacos empanada arepa
 book books movie movies film show series netflix music song songs radio tv screen phone game games socks sweater pajamas hoodie side corner
 spot plan plans thing things idea ideas secret mystery neighbor neighbors neighbour neighbours nose paw paws tail
 whiskers whisker ears crumb crumbs cella naos
-full new big small little tiny bright round soft warm cold cozy comfy quiet nice cute pretty beautiful lovely funny weird strange happy
+full new small little tiny bright round soft warm cold cozy comfy quiet nice cute pretty beautiful lovely funny weird strange happy
 silly sleepy lazy fluffy orange white black blue yellow pink red green gold silver old good great best fine cool sweet yummy tasty
 both back course fan eyelids fridge haha hahaha hehe lol xd hmm hm mmm omg wow ooh aw aww yes yeah yep ok okay sure hi hey hello love
 ai bot robot artificial generated chatgpt
@@ -147,19 +148,19 @@ _ES = frozenset("""
 el la los las un una unos unas y o pero porque que de del al a en con por para desde hasta sobre entre mi mis tu tus su sus yo vos usted me
 te se lo le nos este esta estos estas ese esa esos esas eso esto aqui aca alla ahi muy como cuando donde quien cual quiza quizas tal vez
 seguro obvio claro mejor pues luego despues tambien si sip ya hoy manana noche tarde dia ahora pronto temprano
-voy vamos veo ver vere verla verlo mira mirando miro mirar es son soy estoy estan eres hay hace estare sera dormir duermo durmiendo siesta
+voy vamos veo ver vere verla verlo mira mirando miro mirar es son soy estoy estan eres hay hace estare sera siesta
 acurrucar acurrucarme acurruco acurrucada acurrucado comer comiendo cocinar cocino hornear leer leo leyendo escuchar escucho pensar pienso
-pensando sonar juego jugando
+pensando juego jugando
 luna cielo estrella estrellas nube nubes planetas telescopio horizonte ventana balcon terraza azotea patio jardin techo pared piso cama
 almohada cobija manta sofa sillon silla mesa caja cajon repisa estante lampara luz luces vela velas chimenea puerta casa cuarto sala cocina
-ciudad pueblo calle calles carros parque bosque campo montana montanas mar playa arbol arboles flor flores planta plantas atardecer
+ciudad pueblo calle calles carros parque bosque campo montana montanas playa arbol arboles flor flores planta plantas atardecer
 amanecer diciembre navidad invierno verano lluvia nieve viento clima frio calor
 gato gata gatos gatas michi michis gatito perro perros pajaro pez buho
 te cafe chocolate sopa pan pizza torta galleta galletas almuerzo cena desayuno comida queso leche arepa empanada bunuelo natilla palomitas
 crispetas
 libro libros pelicula peli serie netflix musica cancion canciones radio tele pantalla celular juego medias buzo pijama lado rincon plan
 planes cosa cosas idea ideas secreto misterio vecino vecina vecinos nariz pata patas cola bigotes orejas miga cella naos
-llena lleno nueva nuevo grande pequena pequeno redonda brillante suave tibio tibia fria rico rica lindo linda bonito bonita raro rara
+llena lleno nueva nuevo pequena pequeno redonda brillante suave tibio tibia fria rico rica lindo linda bonito bonita raro rara
 divertido feliz perezoso peludo naranja blanco blanca negro negra azul amarillo rosado rojo verde dorado
 ambas ambos jaja jajaja jeje jiji ay uy aja hola oye ey ok
 ia bot robot artificial generado generada hecho hecha chatgpt

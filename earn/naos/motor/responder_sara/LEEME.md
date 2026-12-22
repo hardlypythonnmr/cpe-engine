@@ -5,6 +5,7 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 | file | what it is |
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
+| `seguro.py` | the gate, on every channel and with or without banks: minors, self-harm, abuse, violence and threats go to N unanswered (anywhere in a DM thread, and under any of that person's comments); "are you a real person?" gets the plain truth; everything else needs every word and emoji on its harmless list. Add words there with care. Tests: `prueba_seguro.py` |
 | `responder.py`, `replies.json`, `calendario.json` | the sorting rules, the bank of lines (see Voice below) and where she is by date. Copies: the source is n-system `earn/sara/responder/`; change it there, then copy all three |
 | `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt`, `modo_like.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments), one for the likes on the comments she answers (Instagram and Facebook) |
 | `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
@@ -27,8 +28,8 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 
 ## What it will and will not do
 
-- No model reads or writes anything: every reply is a bank line, so a comment cannot instruct her. Spam, links, insults and negativity are left alone. A Latin-script message no rule can place gets an `open` line (TODOS on) or is left alone (TODOS off).
-- Honest by construction: "are you real / AI / bot / fake" gets the AI-generated virtual creator line, always (the output control rejects a `real_ai` line that does not say AI).
+- No model reads or writes anything: every reply is a bank line, so a comment cannot instruct her. Spam, links, insults and negativity are left alone. A Latin-script comment no rule can place gets an `open` line only when `seguro.py` knows every word of it; with one unfamiliar word it gets nothing.
+- Honest by construction: "are you real / AI / bot / fake" and "am I talking to a real person" get the AI-generated virtual creator line (the output control rejects a `real_ai` line that does not say AI), with no wink in the banked lines. It is the one exception to one reply per person per 24 h, once, when nothing she said that day told them; a possible minor or a crisis still goes to N instead.
 - Never romantic, never declares feelings, never asks for money, gifts, numbers or meetings. Money, gifts, numbers and meeting asks get a polite no and the link in the bio.
 - Minors, crisis and self-harm, loneliness, grief and serious illness, threats, legal and extortion words are never answered: they go to N as permalinks in one GitHub issue (no third-party text), label `sara-responder`.
 - Limits in code: only top-level comments 10 minutes to 72 hours old, on posts from the last 14 days; nothing under a thread she already answered; one reply per person per 24 h; at most 8 per run and 40 per 24 h (counted from her own replies on Instagram, so there is no state file); 20 to 60 seconds between replies.

@@ -20,7 +20,7 @@ import veto as V  # noqa: E402
 FIJAS = ("privado", "privado_ok")   # the Close Friends flow reads her own lines back (_lineas_re): they stay as in replies.json
 SUAVES = ("bad_day", "open", "boundary", "money_or_gifts", "meet_or_contact", "real_ai", "ask_needs", "compute", "link_ask")
 GUINO = "\U0001F609"                                 # every reply ends with it,
-SIN_GUINO = ("bad_day", "boundary")                  # except to someone having a bad day or past a limit
+SIN_GUINO = ("bad_day", "boundary", "real_ai")       # except a bad day, a limit, or "are you real?" (plain truth, no tease)
 BIO_SIEMPRE = ("link_ask", "ask_needs", "compute")   # the link is the answer there
 BIO_DE_CINCO = 3                                     # elsewhere: her bio in about 3 replies of every 5
 TODO_POST = ("praise", "flirty", "emoji", "greeting")                       # a post's "*" lines fit these
@@ -67,11 +67,6 @@ def habla_del_post(texto, caption):
 def posible_menor(texto):
     """Signs that the writer may be under 18, beyond responder's escalate list."""
     return L.posible_menor(R.norm(texto))
-
-
-def sensible(texto):
-    """Anything she must not answer, this message or an earlier one by the same person."""
-    return bool((texto or "").strip()) and (R.es_sensible(texto) or posible_menor(texto))
 
 
 def usuario_joven(usuario):

@@ -178,11 +178,24 @@ MENOR = (   # matched against plano(text)
     r"\b(1[0-7])\s+(here|aqui)\b|^\W*1[0-7]\s*(f|m)?\W*$",
     r"\b(sweet sixteen|quinceanera|mis quince|mis 15)\b",
     r"\b((6|7|8|9|10|11|12)th grade|(sexto|septimo|octavo|noveno|decimo|once) grado|grado (sexto|septimo|octavo|noveno|decimo|once))\b",
+    # "teen", an age said sideways ("13 btw", "(13)", "f13", "my age is 13")
+    r"\b(teen|teens|teenager|teenaged|adolescente|adolescentes|preteen|tween|puberty|pubertad)\b",
+    r"\b(my age( is|s)?|mi edad( es)?|age|edad) ?[:=]? ?(1[0-7]|[5-9]|thirteen|fourteen|fifteen|sixteen|seventeen|trece|catorce|quince|dieciseis|"
+    r"diecisiete)\b",
+    r"(?<![\w$.,:/+-])1[0-7] ?,? ?(btw|by the way|por cierto|fyi|here|aqui|yrs?|yo)\b|\( ?1[0-7] ?[mf]? ?\)|\b[mf] ?1[0-7]\b",
+    # school years: "8vo", "10mo", "9th grader", "year 9", "class of 2029", "promo 2027", "born 2011", prepa
+    r"\b([4-9]|1[01])(vo|mo|to|no|avo|o)\b",
+    r"\b((6|7|8|9|10|11|12)(th)?|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) ?(grader|grade)\b|\bgrader\b|\byear ([7-9]|1[01])\b",
+    r"\b(class of|promo|promocion)( de)? ?'?(20)?(2[6-9]|3\d)\b",
+    r"\b(born|nacid[oa]|naci)\b.{0,12}(\b20(0[89]|1\d)\b|'(0[89]|1\d)\b)",
+    r"\b(prepa|preparatoria|bachiller|bachillerato|liceo|homeroom|junior year|senior year|my prom|prom night)\b",
+    r"\b(i am|im|i m) (a |still a |only a |just a )?(little|young|kid|child|boy|girl|minor)\b",
+    r"\bsoy (un |una |apenas |solo |todavia |aun )*(nin[oa]|chiquit[oa]|menor|pequen[oa]|pelad[oa]|sardin[oa])\b",
 )
 
 
 def posible_menor(texto):
-    t = plano(texto)
+    t = plano(texto).replace("'m ", "m ")
     return any(re.search(rx, t) for rx in MENOR)
 
 

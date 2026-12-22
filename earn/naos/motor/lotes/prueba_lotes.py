@@ -156,6 +156,18 @@ class Cella(PC.Base):
             self.assertTrue(api.escrituras[0][2].endswith("· Cella"), texto)
             self.assertEqual(self.gh.abiertos, [], texto)
 
+    def test_sleeping_in_the_sea_is_not_a_bedtime_plan(self):
+        for texto in ("i will sleep in the sea", "me voy a dormir al mar", "the big sleep"):
+            self.assertIsNone(BC.colocar(texto, "general", True), texto)
+            self.assertTrue(BC.cuidado(texto), texto)
+            self.limpio()
+            api, _ = self.banco(PC.com("1", texto, "camila"))
+            self.assertEqual(api.escrituras, [], texto)
+
+    def test_a_possible_minor_said_sideways_gets_nothing_from_cella(self):
+        for texto in ("ur so cute, 13 btw", "hola linda, voy en 8vo", "my age is 13", "hi im a teen u r cute"):
+            self.assertIsNone(BC.colocar(texto, "general", True), texto)
+
     def test_the_catch_all_only_takes_everyday_words(self):
         for texto in VEILED:
             self.assertIsNone(BC.colocar(texto, "general", True), texto)
