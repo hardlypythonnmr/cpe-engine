@@ -1,0 +1,62 @@
+{
+  "slug": "short-version-or-long-px",
+  "titulo": "Short version, or the long one",
+  "clave": "2026-12-29|short-version-or-long-px",
+  "sale_utc": "2026-12-29T17:05:00Z",
+  "caption": "Short version, or the long one\n\nMocho's cup has a plaster on it. Cella has a long story about that, with a ship and an octopus, and a short one, and she lets him choose. He takes the short one.\n\nIf you ask how much somebody wants to hear, they get their time back, and the long version is still there when they want it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In an espresso bar at night Cella, a grey tabby, sits next to a small cup with a plaster on it, and Mocho, a dark tabby, comes for it. She asks: short version or long? For the long one the cup grows as big as the bar, and in its foam an octopus, a ship and a tiny Cella with a spoon act out the whole story. The short one! says Mocho, and it is a little cup again with a very small octopus in it. All fixed. At the end he sails along in the big cup. Text: me asking how much you want to hear. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "short-version-or-long",
+    "film": "short-version-or-long",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "short-version-or-long",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ofrecer la version corta o la larga antes de contar",
+  "blanco": "Cella y quien suelta el relato completo sin preguntar",
+  "destinatario": "asks how much detail you want",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

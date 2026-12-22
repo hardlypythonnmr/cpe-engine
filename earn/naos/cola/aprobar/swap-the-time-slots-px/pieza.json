@@ -1,0 +1,62 @@
+{
+  "slug": "swap-the-time-slots-px",
+  "titulo": "Swap. Take my nine",
+  "clave": "2026-12-31|swap-the-time-slots-px",
+  "sale_utc": "2026-12-31T17:05:00Z",
+  "caption": "Swap. Take my nine\n\nPepino can't do three, three is freezing. So Cella slides her nine o'clock over to him, with the sun and the hot water, and keeps the night for herself.\n\nTrading for the slot that works for them costs you one inconvenient hour, and it saves them the whole day.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A bath house with two sliding doors side by side. Behind the left one it is nine in the morning and Cella, a grey tabby, sits in a steaming tub in the sun. Behind the right one it is three at night and Pepino, a pink hairless cat, sits in a frozen tub with snow on his head and says: I can't do three. Cella hops out and says: swap, take my nine. The doors slide past each other, and the morning goes over to him. He thaws and says: ...ok. thank you! Cella now has the night: in the dark half she gallops, and as soon as she steps over the line into the morning she strolls like a lady. The words read: me trading my time for theirs. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "swap-the-time-slots",
+    "film": "swap-the-time-slots",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "swap-the-time-slots",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "cambiar el horario propio por el del otro cuando a el no le sirve",
+  "blanco": "Cella y quien deja que el otro se acomode a su horario",
+  "destinatario": "trades slots so the other person's time works out",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

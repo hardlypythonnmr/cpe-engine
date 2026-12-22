@@ -1,0 +1,62 @@
+{
+  "slug": "fill-it-in-while-you-wait-px",
+  "titulo": "The form filled out while waiting in line",
+  "clave": "2027-01-03|fill-it-in-while-you-wait-px",
+  "sale_utc": "2027-01-03T18:35:00Z",
+  "caption": "The form filled out while waiting in line\n\nThe line goes back to the horizon and the Moon calls the numbers. The form has four empty boxes, so Cella fills them in with what she has: a face, a chest, a belly and two feet. When it says seven she is done, and she goes home as four cubes.\n\nThe minutes in a line are the best time to fill the form, and the desk never waits on you.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A savanna at night with a snow mountain and a big full Moon that says now: 5. A line of cats goes back to the horizon. In front stands a form as tall as a door, No. 7, with four empty boxes, and Cella the tabby has put her face in the first one. She runs down into the other boxes like something poured in, chest, belly, feet, and each box gets a green check mark while the Moon turns to 6 and to 7. The clerk stamps a red paw on her forehead, dead serious on both sides. He pulls the form off, she stands there as four cubes with a face on top, falls over in a row and walks away on eight short legs. The last picture is a caravan of square cats in front of the Moon. Words: 'me filling it in while I wait', then 'Choose friction.'",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "fill-it-in-while-you-wait",
+    "film": "fill-it-in-while-you-wait",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "fill-it-in-while-you-wait",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "llenar el formulario mientras se espera el turno para no hacer esperar al mostrador",
+  "blanco": "Cella y quien llega a la ventanilla con el formulario en blanco",
+  "destinatario": "fills in the form before their number is called",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

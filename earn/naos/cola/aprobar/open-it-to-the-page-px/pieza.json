@@ -1,0 +1,62 @@
+{
+  "slug": "open-it-to-the-page-px",
+  "titulo": "The book opened to page forty-two",
+  "clave": "2026-12-30|open-it-to-the-page-px",
+  "sale_utc": "2026-12-30T21:35:00Z",
+  "caption": "The book opened to page forty-two\n\nThe kitten wants page forty-two. Cella goes into the book to look for it, past a dinosaur, a ghost and a robot, and leaves it open with the tab on the right page. Then they all sit down to listen.\n\nA book left open at the right page saves the next reader the hunt, and they start reading at once.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, sits on a huge closed book in a red armchair, and a cream kitten shows her a gold tab that says p. 42. She takes the tab in her mouth and drops into the book: a dinosaur runs after her on page 7, a ghost joins in on page 19 and a robot on page 33. On page 42 her eyes light up. She jumps out, the tab stands on the open page and the kitten starts to read, while the dinosaur, the ghost and the robot, with Cella on its head, listen. Text: me opening it to their page. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "open-it-to-the-page",
+    "film": "open-it-to-the-page",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "open-it-to-the-page",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejar el libro abierto en la pagina que el otro necesita",
+  "blanco": "Cella y quien deja el libro cerrado para que el otro lo busque",
+  "destinatario": "opens the book to the page the next person needs",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

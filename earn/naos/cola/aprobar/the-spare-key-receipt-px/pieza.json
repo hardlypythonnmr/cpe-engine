@@ -1,0 +1,57 @@
+{
+  "slug": "the-spare-key-receipt-px",
+  "titulo": "A spare key, hung",
+  "clave": "2027-01-02|the-spare-key-receipt-px",
+  "sale_utc": "2027-01-02T19:20:00Z",
+  "caption": "A spare key, hung\n\nA spare key for someone, itemized: one hook, one initial.\n\nFor whoever keeps a spare key for someone.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#sparekey #pixelart #catsofinstagram #friendship #cozy",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel animation in a castle at night. A giant key falls on Cella's counter and a receipt starts to come out of the printer and never stops. She tests hooks by hanging from them, paints an M on her own forehead with her tail and hangs the key with herself curled up inside its ring. The receipt rolls out of the gate and becomes the snowy road that brings Mango, the orange cat, up to it. A red stamp reads HUNG.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "the-spare-key-receipt",
+    "film": "the-spare-key-receipt",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "the-spare-key-receipt",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "15.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "blanco": "la llave que se guarda para otra persona",
+  "destinatario": "whoever keeps a spare key for someone"
+}
