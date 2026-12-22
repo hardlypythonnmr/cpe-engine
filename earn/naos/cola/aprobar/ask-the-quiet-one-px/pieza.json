@@ -1,0 +1,62 @@
+{
+  "slug": "ask-the-quiet-one-px",
+  "titulo": "One question for the quiet one",
+  "clave": "2027-01-28|ask-the-quiet-one-px",
+  "sale_utc": "2027-01-28T18:35:00Z",
+  "caption": "One question for the quiet one\n\nMango points one way, Nona points the other, and nobody has asked the one who carries them all. Cella leans over the edge and asks.\n\nSome only speak when someone makes room, and one invitation is usually all it takes.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "On a tiny island with one palm tree, an orange cat points left and a calico cat points right, each louder than the other, and Cella sits between them. She leans over the edge and asks the water, what do you think? A big eye opens: the island is a giant turtle, and it says, I had an idea. Go on, please, says Cella. The turtle swims off towards the sunrise with Cella on its head and the two loud cats hanging on to the palm tree. Text: me asking the quiet one. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "ask-the-quiet-one",
+    "film": "ask-the-quiet-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "ask-the-quiet-one",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntarle su opinion a quien no ha hablado",
+  "blanco": "Cella y quien se queda callado en la mesa",
+  "destinatario": "turns to the quiet one and asks",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

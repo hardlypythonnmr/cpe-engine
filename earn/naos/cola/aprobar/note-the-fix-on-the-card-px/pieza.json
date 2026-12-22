@@ -1,0 +1,62 @@
+{
+  "slug": "note-the-fix-on-the-card-px",
+  "titulo": "A yellow note on the recipe card: pinch",
+  "clave": "2027-01-30|note-the-fix-on-the-card-px",
+  "sale_utc": "2027-01-30T21:35:00Z",
+  "caption": "A yellow note on the recipe card: pinch\n\nThe soup would not stay in the pot, so Cella pinched its cheek. Then she wrote it on the recipe card: pinch.\n\nA note on the card takes five seconds, and the next batch starts one step ahead of this one.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a laboratory at night an angry orange soup stands up in its pot. Cella the tabby cat slams the lid on and sits on it, but the soup rises again and wears the lid as a hat. She pinches its cheek like an aunt, the soup blushes and sits down, and she writes pinch on a yellow note and sticks it on the recipe card, which says Soup. Her aunt reads the card and pinches Cella's cheek, and so does the soup. The words say: me writing down the fix. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "note-the-fix-on-the-card",
+    "film": "note-the-fix-on-the-card",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "note-the-fix-on-the-card",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "anotar en la receta lo que hay que corregir mientras se acuerda",
+  "blanco": "Cella y quien cocina la misma receta con el mismo error",
+  "destinatario": "writes the fix on the recipe while it's fresh",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

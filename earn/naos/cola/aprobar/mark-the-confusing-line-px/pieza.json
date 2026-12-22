@@ -1,0 +1,62 @@
+{
+  "slug": "mark-the-confusing-line-px",
+  "titulo": "A circle on line four",
+  "clave": "2027-01-29|mark-the-confusing-line-px",
+  "sale_utc": "2027-01-29T15:35:00Z",
+  "caption": "A circle on line four\n\nNobody can read the third stone, so Cella draws a red ring round it. The stone has waited four thousand years for that ring.\n\nA mark on the confusing part lets you keep reading, and it shows you exactly where to come back.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night, by a big fire, Cella, a grey tabby, and a Siamese cat stand before a row of old standing stones. One has a cat cut into it, one a fish, and the one between them a crooked line with a ring round it that nobody understands. The Siamese says: I'll skip it. Cella runs round the stone, draws a red ring in the air with her painted tail, and says: mark it. The ring falls on the grass, and the stone begins to hula-hoop with it. The Siamese says: ...ok. I'll come back. Later all the stones and all the cats have a ring and dance round the fire. Words on screen: me marking the part I didn't get. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "mark-the-confusing-line",
+    "film": "mark-the-confusing-line",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "mark-the-confusing-line",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "marcar la linea que no se entendio y seguir leyendo en vez de saltarsela",
+  "blanco": "Cella y quien se salta lo que no entiende",
+  "destinatario": "marks the line they didn't get and keeps going",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

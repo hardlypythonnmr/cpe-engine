@@ -1,0 +1,62 @@
+{
+  "slug": "ask-before-moving-it-px",
+  "titulo": "Two seconds of asking before moving it",
+  "clave": "2027-01-31|ask-before-moving-it-px",
+  "sale_utc": "2027-01-31T15:35:00Z",
+  "caption": "Two seconds of asking before moving it\n\nCella asks if she can move something, and Brisa, thinking of the plant, says go ahead. It was the mountain, and now the sunbed gets the evening sun.\n\nAsking first turns a small move into a shared decision, and it only costs one sentence.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "On a roof above the city at sunset, a Siamese cat sits on a sunbed in the shade of a snowy mountain; Cella, on the railing, puts a paw on the mountain and asks, can I move this? The Siamese points at the drooping plant and says go ahead. Cella pushes the mountain along the horizon, the evening sun reaches the sunbed, the plant blooms and she says thanks. Then Cella sits down right in front of the sun, and the Siamese politely slides her aside. Text: me asking before I move your things. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "ask-before-moving-it",
+    "film": "ask-before-moving-it",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "ask-before-moving-it",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntar antes de mover la planta de otro",
+  "blanco": "Cella y quien mueve las cosas ajenas sin avisar",
+  "destinatario": "asks before moving someone else's things",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

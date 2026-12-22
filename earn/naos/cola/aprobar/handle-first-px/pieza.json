@@ -1,0 +1,62 @@
+{
+  "slug": "handle-first-px",
+  "titulo": "The fork passed handle first",
+  "clave": "2027-01-26|handle-first-px",
+  "sale_utc": "2027-01-26T17:05:00Z",
+  "caption": "The fork passed handle first\n\nCella took the ladle down from the night sky and passed it on handle first. Nona took it without opening her eyes, and there was milk for everybody.\n\nThe handle end toward them means they take it without thinking, and nobody grabs the wrong side.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Under the Milky Way, Cella stands on a tall ladder and reaches for the Big Dipper, while Arepa, Pepino and Nona wait below with empty bowls. She turns the ladle round and lets it down handle first, and Nona takes it with her eyes closed. Nona dips it into the Milky Way, which is real milk, and pours it from high up into the bowls on their heads. Then everybody hiccups stars that fly back up, and Cella hangs the ladle in the sky again. The words read: Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "handle-first",
+    "film": "handle-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "handle-first",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "pasar un objeto con el mango hacia el otro",
+  "blanco": "Cella y quien le pasa lo filoso por la punta",
+  "destinatario": "hands things over handle first",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}

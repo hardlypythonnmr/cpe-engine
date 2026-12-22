@@ -1,0 +1,62 @@
+{
+  "slug": "a-bigger-pot-px",
+  "titulo": "A bigger pot before it droops",
+  "clave": "2027-01-19|a-bigger-pot-px",
+  "sale_utc": "2027-01-19T22:20:00Z",
+  "caption": "A bigger pot before it droops\n\nEight socks in one small room. Cella brings a bigger pot, with a bath, a kitchen and a dance floor. The guest bed is hers.\n\nA plant tells you it needs room long before it complains, and a bigger pot is a small job.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A roof at sunset, a city full of lit windows behind it. The front of a small flower pot is cut open: the plant's roots live in there, eight legs in striped socks squeezed into one little room, and one foot pokes Cella the tabby in the cheek. Cella knocks, the plant runs off with its suitcase and jumps into a pot as big as a house, where the lights go on in a bath, a living room, a kitchen, a dance floor and a bedroom, and she says 'a bigger pot'. At night Cella lies in the guest bed in striped socks, the plant is in flower and the small cat Arepa has moved into the old pot. The words say 'me giving it room before it asks' and then 'Choose friction.'",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "a-bigger-pot",
+    "film": "a-bigger-pot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "a-bigger-pot",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "pasar la planta a una maceta mas grande antes de que se marchite",
+  "blanco": "Cella (y quien espera a que la planta pida auxilio)",
+  "destinatario": "gives the plant more room before it asks",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}
