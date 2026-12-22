@@ -67,9 +67,13 @@ def mostrar(texto):
 
 
 def linea_de_error(x):
-    """La primera línea de un error de Meta o de la API (nunca lleva texto de nadie)."""
-    s = str(getattr(x, "code", "") if isinstance(x, SystemExit) else getattr(x, "linea", lambda: type(x).__name__)())
-    return (s.splitlines() or ["?"])[0][:200]
+    """Lo que la bitácora pública puede decir de un error: la clase y los números de Meta, nunca su mensaje (puede citar ids o texto)."""
+    if isinstance(x, SystemExit):
+        s = str(getattr(x, "code", ""))
+        m = re.search(r"class (\w+)", s)
+        return f"Meta error: class {m.group(1)}" if m else type(x).__name__
+    datos = [f"{n} {getattr(x, n)}" for n in ("code", "http") if getattr(x, n, None) not in (None, "")]
+    return ", ".join([f"Meta error: class {getattr(x, 'clase', type(x).__name__)}"] + datos)
 
 
 def es_fatal(linea):
@@ -340,7 +344,10 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
         try:
             C.publicar_respuesta(api, c, texto)
         except (SystemExit, RuntimeError, OSError) as x:
-            linea = (str(x).splitlines() or [type(x).__name__])[0][:200]
+            linea = linea_de_error(x)
+            m = re.search(r"class (\w+)", str(getattr(x, "code", x)))   # publish errors arrive as text: keep only their class
+            if m:
+                linea = f"Meta error: class {m.group(1)}"
             res["errores"].append(f"publicar: {linea}")
             res["fatal"] = es_fatal(linea)
             return False
@@ -433,6 +440,9 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
             c["estado"] = "viejo"
         elif persona(c) in delicados or (persona(c) in quienes and not C.segunda_vuelta(c, e, reglas)):
             c["estado"] = "otro_dia"
+        elif B.callar(c["texto"]):
+            c["estado"] = "sin_linea"  # roof or leaving lines: silence, with or without a writer
+            n["sin_linea"] += 1
         elif banco and escribir is None and B.donde(banco, c["texto"], c["categoria"], not c["es_respuesta"],
                                                     pies_banco.get(c["objeto"], ""), c["objeto"]) is None:
             c["estado"] = "sin_linea"  # nada seguro que decir: silencio, sin anotar
@@ -696,6 +706,7 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None):
         elegidas = red_dm(elegidas)
         n["sin_linea"] += sum(B.colocar(x["texto"], x["categoria"]) is None for x in elegidas)
         elegidas = [x for x in elegidas if B.colocar(x["texto"], x["categoria"])]
+    elegidas = [x for x in elegidas if not B.callar(x["texto"])]
     elegidas = elegidas[:max(0, min(MAX_DM_RONDA, cfg["max_dm_por_dia"] - hoy))]
     n["por_contestar"] = len(elegidas)
     if not elegidas:

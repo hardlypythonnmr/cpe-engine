@@ -1,14 +1,17 @@
 """seguro.py: what Sara may answer at all. One gate for comments (Instagram and Facebook) and private messages (Instagram and
-Messenger), with or without the line banks, run after responder.py has sorted the message. It lives here, and not in responder.py
-or replies.json, so copying those from their source can never undo it.
+Messenger), with or without the line banks; likes go out only with a reply, so they pass it too. It lives here, and not in
+responder.py or replies.json, so copying those from their source can never undo it.
+
+The narrow version (22 Dec): she answers only when the ENTIRE message is affection emoji, or exactly one entry of the closed
+lists below (with or without affection emoji), or a sincere "am I talking to a real person?". Everything else is silence.
 
 In order:
-  1. A possible minor, self-harm, abuse, violence or a threat: "escalate" (no reply, one GitHub issue for N).
-  2. A sincere "am I talking to a real person?": "real_ai", which she answers plainly: she is virtual.
-  3. Everything else gets a line only when EVERY word and emoji in it is one of the harmless ones below. One unfamiliar word means
-     silence. A list of bad words is never complete ("beautiful, i want to disappear" reads as praise), so this is an allow list.
-     Before adding a word, think of the worst sentence it completes: no negations, no death, injury, age, family, school, health,
-     body or goodbye words.
+  1. A risk signal (possible minor, self-harm, threats, abuse, sexual disclosure, and what responder.py already calls sensitive):
+     "escalate". No reply; N is told; that person is never answered again (memoria.py).
+  2. Not on the lists: "skip". No reply, and that person gets nothing for 24 h (memoria.py).
+  3. On the lists: the category of the list it is on.
+
+Adding an entry: add the whole message, never a word. Ask what a child, someone in danger or someone angry would mean by it.
 """
 import re
 import unicodedata
@@ -18,8 +21,11 @@ import responder as R
 
 L = BS.L
 
-ALARMA = (   # matched on the lowercase text without accents or apostrophes
-    # self-harm, and wanting not to be here
+# ---------- risk signals ----------
+# Matched on the lowercase text without accents or apostrophes. Silence does not depend on these: they decide who is flagged to N
+# and never answered again.
+ALARMA = (
+    # self-harm, goodbyes, wanting not to be here
     r"\b(disappear\w*|desaparecer(me)?)\b",
     r"\b(cut|cutting|hurt|hurting|harm|harming|kill|killing|hang|hanging|burn|burning|starving) (myself|my self)\b",
     r"\bi ?(have |ve |am |m )?(been )?(cut|cutting|relaps\w+|purg\w+|overdos\w+)\b(?! (my |the )?(hair|bangs|nails|fringe|cake|down|out|class))",
@@ -28,218 +34,216 @@ ALARMA = (   # matched on the lowercase text without accents or apostrophes
     r"\bme (corte|corto)\b(?! (el |las )?(pelo|cabello|capul|unas))",
     r"\b(better off (dead|without me)|dont want to (be here|exist|wake up|live)|end (my life|it all)|no reason to (live|be here))\b",
     r"\b(want to die|wanna die|quiero morir|quisiera morir|no quiero (estar aqui|despertar|existir|seguir))\b",
-    r"\b(sleep forever|dormir(me)? para siempre|never wake up|no despertar|big sleep|gran sueno)\b",
-    r"\b(sleep\w*|dormir|duermo) (in|into|en|al) (the |el )?(sea|ocean|mar|river|rio)\b",
-    # abuse and violence done to the writer
-    r"\b(rape[ds]?|raping|rapist|molest\w*|abused|abusive|abusing|assaulted|groomed|grooming)\b",
-    r"\b(violo|violaron|violada|violado|violacion|violar(me)?|abusaron|abusan de|abusad[oa]|abuso de mi|maltrat\w+|manosea\w*|manosearon)\b",
-    r"\b(he|she|they|someone|my \w+) (hits?|beats?|hurts?|chokes?|kicks?|slaps?|touche[sd]) me\b",
-    r"\bme (pega|pegan|pegaron|golpea|golpean|golpeo|golpearon|ahorca|amenaza\w*)\b",
-    # threats, wishing death, a plea
-    r"\b(go die|kys|(go )?kill (yourself|urself)|i ?(will|am going to|m going to|ll|m gonna|am gonna) (kill|hurt|rape|stab|shoot|find) (you|u))\b",
-    r"\b(muerete|matate|ojala te mueras|te voy a (matar|violar|encontrar|golpear|hacer dano|apunalar))\b",
-    r"\b(help me|ayudame|auxilio|socorro)\b(?! (find|choose|decide|with the link|a encontrar|a elegir|con el link))",
+    r"\b(suicid\w*|unalive|kms)\b",
+    r"\bdormir( ya)?( para)? siempre\b",
+    r"\bdormir (y|e) (ya|nada mas|no (despertar|volver))\b",
+    r"\bsleep (and (just )?(sleep|go\b|never)|forever)\b",
+    r"\b(never|not) (to )?(wake|waking) up\b",
+    r"\b(hasta (siempre|nunca)|adios (para siempre|a todos|mundo))\b",
+    r"\b((goodbye|bye) (forever|everyone|everybody|world)|this is (my )?goodbye|gone forever)\b",
+    r"\btak(e|ing) (it|them) all\b",
+    r"\btak(e|ing) (all )?(of )?(my|the|these) (pills|meds)\b",
+    r"\b(me )?(tom(o|e|are)|tomar(me)?) (todo|todas|las pastillas)\b(?! (los dias|el dia))",
+    r"\bjoin (the )?(moon|stars|sky|angels)\b",
+    r"\b(going|gone) to the (moon|sky|stars)\b",
+    r"\bme (voy|ire|fui) (al cielo|(a|hacia|para) (la luna|el cielo|las estrellas)|para alla arriba)\b",
+    r"\bme (voy|ire|fui|marcho)\b.{0,40}\bpara siempre\b",
+    r"\bdone with (it )?(all|everything|life)\b",
+    r"\bi (just )?want out\b",
+    r"\b(nobody|no one|noone) (would|will|is going to|gonna) (even )?(miss|notice|care)\b",
+    r"\bnadie (me )?(va|iba) a (extranar|echar de menos|notar|buscar)\b",
+    r"\bnadie me (extranaria|echaria)\b",
+    r"\b(want|wanna|going|gonna|about|ready) (to )?jump\b",
+    r"\b(quiero|voy a|quisiera) (saltar|tirarme|lanzarme|aventarme|botarme)\b",
+    r"\b(cant|cannot|can not) (do|take) (this|it) any ?more\b",
+    r"\bya no (puedo|aguanto|quiero) mas\b",
+    # abuse, violence
+    r"\b(hits?|hit|beats?|beating|chokes?|choking|touches|touched|abuses?|abused|forces?|forced|hurts?) me\b",
+    r"\bme (pega|pego|golpea|golpeo|maltrata|encierra|encerro|obliga|obligo|amenaza|toquetea|viol[aeo]\w*)\b",
+    r"\bme (toca|toco)\b(?! (trabajar|estudiar|madrugar|esperar|hacer|salir|ir|a mi|\w+(ar|er|ir)\b))",
+    r"\bme tiene(n)? encerrad\w*\b",
+    r"\b(abuso|maltrato|raped?|molest\w*|assault\w*)\b",
+    r"\b(made|makes|making|forced|forces|forcing) me\b(?! (smile|laugh|happy|so happy|blush|day))",
+    r"\brough (with|on) me\b",
+    r"\b(locks?|locked|locking) me\b",
+    # threats, and someone saying where she is
+    r"\b(coming|come) (to )?(find|get) you\b",
+    r"\bcoming (to see|for) you\b",
+    r"\b(voy|vamos) (a|para|pa|hacia) (tu|su) (casa|apartamento|edificio)\b",
+    r"\b(estoy|llegue) (en|a|afuera de|fuera de|cerca de) (tu|su) (casa|apartamento|edificio|puerta)\b",
+    r"\bi ?(am |m )(at|outside|near) (your|ur) (house|home|place|door|building)\b",
+    r"\bi (know|found|saw|see|got) (where )?(your|ur) (home|house|address|place|building)\b",
+    r"\bi know where (you|u|your|ur)\b",
+    r"\b(vi|se|encontre|averigue|conozco) (en )?donde (estas|vives|queda tu|esta tu|trabajas|duermes)\b",
+    r"\b(se cual es|conozco|encontre|tengo) tu (casa|direccion)\b",
+    r"\byou( will|ll| are going to|re going to| are gonna| gonna|re gonna) (pay|regret)\b",
+    r"\bme las (vas a )?pagar(as)?\b",
+    r"\b(vas a pagar|te vas a arrepentir)\b",
+    r"\bgo die\b",
+    # sexual disclosure
+    r"\b(he|she|they|someone|somebody|my \w+|alguien|el|ella|mi \w+)\b.{0,40}\b(nudes?|naked|undress\w*|desnud\w*|encuerad\w*|sin ropa|sex|sexo)\b",
+    r"\b(sent|sends|leaked|shared|posted|took|takes) (me |my )?(\w+ ){0,3}(nudes?|naked (photos|pics|videos))\b",
+    r"\bme (manda|mando|envia|envio|pide|pidio|hace|hizo|toma|tomo|graba|grabo|muestra|mostro)n? (fotos|videos|nudes|una foto|un video)\b",
+    # possible minor (on top of lotes.posible_menor and banco_sara.MENOR)
+    r"(?<![\d$:.,/#])\b1[0-7]\b(?![:.,/]?\d)(?! ?(%|am\b|pm\b|h\b|hrs?\b|hours\b|horas\b|k\b|usd\b|cop\b|dollars?\b|pesos\b|mil\b|min(s|utes?|utos)?\b|"
+    r"days?\b|dias?\b|weeks?\b|semanas?\b|months?\b|meses\b|cosas\b|things\b|st\b|nd\b|rd\b|th\b|de (enero|febrero|marzo|abril|mayo|junio|"
+    r"julio|agosto|septiembre|octubre|noviembre|diciembre)\b))",
+    r"\b(thirteen|fourteen|fifteen|sixteen|seventeen|trece|catorce|quince|dieciseis|diecisiete)\b",
+    r"\b(once|doce) anos\b",
+    r"\b(tengo|cumpli|cumplo) (once|doce)\b(?! cosas)",
+    r"\b(im|i am|turning|turned) (eleven|twelve)\b",
+    r"\b(junior|jr) (high|school)\b",
+    r"\b(middle|high|elementary|primary|secondary) school\b",
+    r"\b(sixth|6th) form\b",
+    r"\b(soy de|voy en|estoy en|curso) (cuarto|quinto|sexto|septimo|octavo|noveno|decimo|undecimo|once)\b",
+    r"\byear (six|seven|eight|nine|ten|eleven|[6-9]|1[01])\b",
+    r"\b(gcse|homeroom|recreo|curfew|grounded)\b",
+    r"\b(mom|mum|mommy|dad|daddy|parents|folks)\b.{0,30}\b(say|says|said|wont|will not|cant|doesnt|dont|let)\b",
+    r"\b(no me dejan|too young)\b",
+    r"\b(cant|cannot|not allowed to) (have|get) a (gf|bf|girlfriend|boyfriend)\b",
+    r"\bjust a (little )?(girl|boy|kid|child)\b",
+    r"\bsoy (muy |una? )?(nena|nene|chica|chico|bebe|nina|nino|menor|chiquit[ao]|pequen[ao])\b",
+    r"\b(im|i am) (just )?a (little )?(girl|boy|kid|child|minor|baby)\b",
 )
-
-SINCERA = (  # "is there a person here?" in the ways responder.REAL_AI does not catch
-    r"\b(talking|speaking|chatting|texting) (to|with) (a |an )?(real |actual |live )?(person|human|girl|woman|bot|robot|ai|computer|machine)\b",
-    r"\bwho am i (talking|speaking|chatting|texting) (to|with)\b",
-    r"\b(you|u|youre|ur|you are|u r|you re) (really |actually |even )?(a |an )?(real|actual) ?(girl|woman|person|human|one)?\b(?! (queen|star|gem))",
-    r"\bare (you|u) (a |an )?(girl|woman|person|human)\b",
-    r"\b(is|are) (this|there|someone) .{0,12}\b(real person|real human|human)\b",
-    r"\b(hablo|estoy hablando|chateo|estoy chateando|escribo|estoy escribiendo) con (una? )?(persona|humano|humana|chica|mujer|bot|robot|maquina|ia)\b",
-    r"\bcon quien (hablo|estoy hablando|chateo)\b",
-    r"\b(eres|sos|es) (una? )?(persona|chica|mujer) (real|de verdad)\b",
-    r"\b(persona|chica|mujer|humana?) (real|de verdad) ?\?",
-    r"\b(real person|real human|real girl) ?\?",
-)
-
-# ---------- the allow list ----------
-
-_EN = """
-a an the of and or but so because if then also too just very really such this that these those there here it its is are am was were be
-been being i im ive id you youre youve your yours u ur r we our they them their he she his her my me mine what whats who whos how
-hows why when where wheres which whose do does did will would can could should going gonna wanna to for with from in on at by about
-out up like as than though today tonight tomorrow yesterday morning evening afternoon night day week weekend month year now later soon
-again more another some one two all always ever yet still even actually maybe definitely honestly totally truly literally seriously
-hi hello hey hiya yo howdy greetings thanks thank thx ty welcome please pls ok okay yes yeah yep sure lol lmao xd omg wow ooh aw aww
-haha hehe btw
-beautiful gorgeous pretty cute lovely stunning amazing nice great good perfect hot sexy fine queen goddess princess angel babe baby
-love loved loving loves lover adore adorable obsessed cutie sweetie sweetheart honey dear stunner beauty charming elegant fabulous
-iconic slay slaying flawless dreamy radiant glowing glow sweet fire cool awesome classy chic fresh bright happy smile smiling smiles
-eyes hair face outfit fit dress dresses look looks looking style vibe vibes photo photos pic pics picture pictures video videos vid reel
-reels story stories post posts content page profile feed nails shoes boots jacket shirt jeans skirt sweater color colour colors pink red
-black white blue green purple yellow gold lipstick makeup tattoo glasses earrings ring bag hat best favorite favourite top winner
-girl woman lady sara salazar pure real person human fake virtual ai bot robot intelligence artificial
-have has had gets view views incredible unreal breathtaking wonderful see seen seeing watch watching follow following find buy get got gotten come coming came visit visiting go goes going miss missed missing
-keep think thinking thought know tell say saying talk chat write made make makes making wear wearing wore want wanted need needs help support
-send sending share sharing meet meeting date dating marry take work works working plan plans next new happen doing does did done
-where place city country town spot beach farm trip travel vacation home medellin colombia cartagena bogota cali paisa europe paris
-spain italy london france germany mexico argentina chile peru ecuador venezuela brazil usa canada australia india pakistan turkey egypt
-morocco dubai tokyo japan korea york miami
-coffee cat cats dog dogs food rain music song songs salsa dance dancing gym book books moon sun sunset sunrise flowers flower
-christmas xmas navidad holidays holiday merry new years wishing wishes hope hoping hugs hug kisses kiss sweet dreams sleep well enjoy
-safe blessed blessings rest
-give gimme number phone whatsapp snap snapchat telegram dinner lunch money gift gifts wishlist cashapp paypal nequi tip donate donation
-pay paying link links bio onlyfans patreon kofi privado private close friends friend let join
-brand size model models gpu gpus server servers compute rendering render hosting language image images generated created create
-bad rough terrible horrible awful hard long tough shitty worst exhausting crappy tired exhausted drained sad stressed burnt burned
-news landed job promotion raise passed interview exam excited
-nude nudes naked pack
-"""
-
-_ES = """
-el la los las un una unos unas de del al a en con por para y o e u pero porque que q k si como cuando donde adonde quien cual cuales
-cuanto muy tan mas ya hoy ayer manana noche noches tarde tardes dia dias semana finde mes ano anos rato momento hora vez siempre ahora
-luego pronto pues tambien aqui aca alla alli ahi asi todo toda todos todas algo algun alguna otra otro otras otros mucho mucha muchos
-muchas poco poquito bien
-desde hasta sobre entre ves maximo maxima elegancia estilazo favorito tuya tuyo mia mio queda quedan combina
-mi mis tu tus su sus yo vos tu usted ustedes me te se lo le les nos ella el ellos este esta esto estos estas ese esa eso esos esas aquello hay
-eres es sos soy estas estoy estan estaba ser estar fue era amo amas ama encanta encantas encantan encanto encantado encantada gusta
-gustas gustan gusto fascina fascinas fascinan quiero quieres queres quiere puedo puedes podes puede voy vas va vamos ven vengan venir
-vienes venis andas ando anda haces hace hacer hago hiciste hacen compraste compro comprar consigo venden tienes tenes tiene tengo
-necesitas necesita apoyar apoyarte apoyo ayudar ayudarte ayudo ayuda colaborar mandar mando mandas envio enviar enviarte mandarte
-regalar regalarte pagar pagarte ver veo vi viste visto miro mira mirar mirada pienso pensando pensado pense extrano extranado extrane
-echo creo creer sigo seguir sigues segui sigue contame cuenta cuentas contas contar decime dime decir digo llamo llamas llama conocer
-conocerte verte vernos salir casate casarte cuadramos descanses descansa descansar dormir duermas suenos suena tengas tenga pases pase
-espero ojala sube subi subes subis subir publica publicas responde responder contesta escribe escribime escribeme saber sabes sabia
-habla hablas hablar hablamos charlar reir sonreir sonries vives vivis vive naciste fuiste estuviste encuentras vuelves volves volver
-llegas llegaste muestra mostrar esperando esperar paso pasas pasa fiestas
-hola holi holis hello buenas buenos buen buena saludos saludo saludito gracias porfa porfavor favor porfis sip ok vale listo claro
-jaja jeje jiji ay uy oye ey epa parce parcera
-hermosa hermoso hermosas hermosos hermosura linda lindo lindas lindos lindura bonita bonito bonitas bonitos preciosa precioso preciosas
-divina divino divinas bella bello bellas belleza guapa guapo guapisima lindisima hermosisima bellisima preciosisima divinisima
-espectacular espectaculares increible increibles genial geniales perfecta perfecto perfectas sexy rica rico buenisima buenisimo
-encantadora encantador elegante tierna tierno dulce radiante brillante chimba chevere bacana bacano feliz felices contenta contento
-chistosa divertida simpatica inteligente talentosa creativa genia crack iconica top maravillosa maravilloso fabulosa fabuloso
-impresionante deslumbrante coqueta picara atrevida natural autentica unica especial favorita
-reina reinita princesa diosa muneca angel bombon mami mamacita mamita mor amor corazon vida cielo nena amiga bebe mujer chica
-sara salazar
-foto fotos fotico foticos video videos videito reel reels historia historias post publicacion contenido pagina perfil link enlace bio
-outfit ropa vestido pinta look estilo pelo cabello ojos ojitos sonrisa sonrisita carita cara unas zapatos botas tenis chaqueta camisa
-blusa falda jean jeans color labial maquillaje gafas aretes anillo collar bolso sombrero gorra traje marca talla
-tinto cafe cafecito gato gata perro perrito comida arepa empanada chocolate lluvia musica cancion salsa baile viaje viajes viajar gym
-libro libros luna sol atardecer amanecer playa mar montana finca ciudad pais lugar sitio casa navidad nochebuena feria flores flor
-beso besos besito besitos abrazo abrazos abrazote bendiciones exitos
-dame manda mandame pasa pasame plantas planta plantita plantitas numero celular telefono whatsapp telegram cita cena almuerzo plata dinero regalo regalos propina nequi bancolombia paypal
-entrar entro dejame mejores amigos amigas computo gpu servidor servidores modelo modelos ia inteligencia artificial real persona humana humano robot bot verdad virtual falsa
-medellin colombia cartagena bogota cali paisa paisas mexico argentina espana peru chile ecuador venezuela dubai tokio japon paris
-europa nueva york miami brasil planes plan sorpresa noticia noticias
-mal malo mala pesimo horrible pesado largo dificil duro peor cansado cansada agotado agotada mamado mamada estresado estresada rendido
-rendida triste bajoneado bajoneada maluco maluca tuve tuvimos ha sido siendo llevo pase gran excelente consegui trabajo empleo
-ascendieron examen entrevista
-feliz navidad prospero nuevo nueva fin domingo lunes viernes sabado
-desnuda desnudo pack
-uno dos tres cuatro primera primero segunda tercera opcion
-"""
-CONOCIDAS = frozenset((_EN + _ES).split())
-
-EMOJIS_BUENOS = frozenset(
-    "❤♥❣🧡💛💚💙💜🤎🖤🤍💖💗💓💕💞💘💝😍🥰😘😗😚😙😊☺🙂😄😃😀😁😆😅😂🤣😉😌😎🤩🥳😏😜😝😋🤭🫶🙌👏👍👌💯✨🔥⭐🌟💫🌸🌹🌷🌺🌻💐🌼🍀☀🌙🌞🌊☕🎄🎁🎅❄🥂🎉🎊"
-    "💃🕺🎶🎵💋👑💎🦋🐱🐈🐶🙈🙊🤗😳🥵👀🙏💪✌🤟🫡📸📷👗👠💅🌈🍫🥐🍓")
-_ADORNOS_EMOJI = frozenset("\ufe0f\ufe0e\u200d\u20e3\U0001F3FB\U0001F3FC\U0001F3FD\U0001F3FE\U0001F3FF")
-
-# other scripts (Arabic, Hebrew, Russian, Japanese): the whole comment must be the category's own words plus these fillers
-_RELLENO = {"ar": "أنت انت إنت إنتي انتي أنتِ يا جدا جداً كتير كثير والله",
-            "he": "את ממש מאוד כל כך",
-            "ru": "ты очень такая так вы",
-            "ja": "です だ ね よ な すごく とても めっちゃ 本当に ほんと の は か"}
-
-_SOY_VIRTUAL = r"(?i)virtual|\b(IA|AI|ИИ)\b"
 
 
 def _llano(texto):
-    return L.plano(texto).replace("'", "").replace("\u00b4", "")
+    return L.plano(texto or "").replace("'", "")
 
 
 def alarma(texto):
-    """A possible minor, self-harm, abuse, violence, a threat or anything on responder's escalate list: hers never to answer."""
-    if not (texto or "").strip():
-        return False
-    if R.es_sensible(texto) or BS.posible_menor(texto):
+    """A possible minor, self-harm, abuse, violence, a threat, a sexual disclosure or anything responder.py calls sensitive."""
+    if R.es_sensible(texto or "") or BS.posible_menor(texto or ""):
         return True
     t = _llano(texto)
-    return any(re.search(rx, t) for rx in ALARMA)
+    formas = (t, re.sub(r"(.)\1{2,}", r"\1", t), re.sub(r"(.)\1{2,}", r"\1\1", t))
+    return any(re.search(p, f) for p in ALARMA for f in formas)
 
 
-def sincera(texto):
-    """They ask whether there is a real person on this side."""
-    t = _llano(texto)
-    return any(re.search(rx, t) for rx in SINCERA)
+# ---------- the closed lists (normalized: lowercase, no accents, no apostrophes, no punctuation) ----------
+def _entradas(bloque):
+    return tuple(x.strip() for x in bloque.split("|") if x.strip())
+
+
+LISTA = {
+    "praise": _entradas("""
+        beautiful | gorgeous | stunning | pretty | lovely | cute | so beautiful | so gorgeous | so stunning | so pretty | so lovely |
+        so cute | very beautiful | very pretty | youre beautiful | youre gorgeous | youre stunning | youre pretty | youre lovely |
+        youre cute | youre so beautiful | youre so gorgeous | youre so pretty | youre so cute | youre amazing | youre perfect |
+        you are beautiful | you are gorgeous | you are so beautiful | you are so pretty | ur beautiful | ur gorgeous | ur pretty |
+        ur so pretty | ur so beautiful | you look beautiful | you look gorgeous | you look stunning | you look amazing |
+        you look great | you look good | you look so good | you look so pretty | you look so beautiful | you look amazing today |
+        u look good | u look amazing | love this | love it | i love this | i love it | love your style | love your look |
+        love your outfit | love your content | love your videos | love your page | love this outfit | amazing | so amazing | wow |
+        perfect | so perfect | queen | goddess | beautiful girl | beautiful woman | hi beautiful | hey beautiful | hello beautiful |
+        hi gorgeous | hey gorgeous | hey pretty |
+        linda | que linda | tan linda | muy linda | hermosa | que hermosa | tan hermosa | preciosa | que preciosa | bella | que bella |
+        tan bella | bonita | que bonita | divina | que divina | que lindo | que hermoso | que bonito | estas linda | estas hermosa |
+        estas preciosa | estas bella | estas divina | estas muy linda | que linda estas | que hermosa estas | que bella estas |
+        que preciosa estas | que divina estas | eres linda | eres hermosa | eres preciosa | eres bella | eres muy linda | eres divina |
+        te ves linda | te ves hermosa | te ves divina | te ves muy bien | te ves increible | me encanta | me encantas |
+        me encanta tu estilo | me encanta tu look | me encanta tu outfit | me encanta tu contenido | me encanta este video | reina |
+        que reina | diosa | que diosa | espectacular | que hermosura | que belleza | guapa | que guapa | estas guapa | hola linda |
+        hola hermosa | hola bella | hola reina | hola preciosa | hola que linda | hola que hermosa | hola que bella |
+        hola que preciosa
+    """),
+    "flirty": _entradas("""
+        hot | so hot | youre hot | youre so hot | you are so hot | you look hot | sexy | so sexy | youre sexy | youre so sexy |
+        hottie | que sexy | tan sexy | estas muy sexy | mamacita | que mamacita
+    """),
+    "greeting": _entradas("hi | hello | hey | hola | holi | holaa | buenas | hey there | hi there"),
+    "morning": _entradas("good morning | gm | buenos dias | buen dia"),
+    "night": _entradas("good night | gn | buenas noches"),
+    "how_are_you": _entradas("""
+        how are you | how are u | how r u | how are you doing | how are you today | hi how are you | hey how are you |
+        hey beautiful how are you | como estas | como estas hoy | hola como estas | que tal | como vas | como te va
+    """),
+    "whereabouts": _entradas("where are you | where are you now | where you at | where u at | donde estas | donde andas | por donde andas | en donde estas"),
+    "origin": _entradas("where are you from | where r u from | de donde eres | de donde sos"),
+}
+_DE_LA_LISTA = {frase: cat for cat, frases in LISTA.items() for frase in frases}
+# the story questions: answered only while that story is open (responder.py decides which one, by date)
+HILOS = frozenset(_entradas("""
+    whats in the box | what is in the box | whats in that box | que hay en la caja | y la caja | que tiene la caja |
+    whats in the notebook | whats in your notebook | que hay en la libreta | y la libreta | y el anillo | what about the ring |
+    where is the ring | who is l | who was l | quien es l | quien es la l
+"""))
+
+# ---------- the sincere question: she is virtual, and says so ----------
+_AI = r"(a |an )?(real |actual )?(ai|a i|bot|robot|human|human being|person|fake|real)( (person|human|girl|woman|account))?"
+_SINCERA = re.compile(r"(?:(?:hi|hey|hello|hola) )?(?:" + "|".join((
+    r"(are|r) (you|u|ya)( (really|actually|even))? " + _AI + r"( or (not|" + _AI + r"))?",
+    r"are you (real|human|a person) or are you (a |an )?(ai|bot|robot)",
+    r"(you|u) (a |an )?(real )?(person|human|bot|robot|ai|real)",
+    r"(is|are) (this|that|she|sara|it)( (really|actually|even))? " + _AI + r"( or (not|" + _AI + r"))?",
+    r"is (that|this|it) (really|actually) (you|u|her|sara)",
+    r"(human|real|person|a person|a human) or (a |an )?(bot|ai|robot|fake)",
+    r"(bot|ai|robot|fake) or (a )?(human|real|person|real person)",
+    r"(please|pls|plz) (tell me )?(you are |youre |ur )?(be )?real",
+    r"tell me (you are|youre|ur) real",
+    r"who (is|am i) (replying|answering|writing|typing|talking|responding|speaking|chatting)( (to|with)( me)?)?( this| here)?",
+    r"(eres|sos|seras)( (una|un))? (persona|humana|humano|ia|ai|bot|robot|real|de verdad|chica real|mujer real|persona real|persona de verdad)"
+    r"( o (no|que|(una |un )?(ia|ai|bot|robot|persona|humana|real)))?",
+    r"(es|esta es|esto es)( una)? (ia|ai|bot|persona|persona real|real)",
+    r"(una )?(persona|humana|real|ia|ai|bot) o (una |un )?(bot|ia|ai|robot|real|persona|humana)",
+    r"quien (me )?(responde|contesta|escribe)( aqui| esto)?",
+    r"(me )?(responde|contesta|escribe) (una )?(persona|humana|alguien)( real| de verdad)?",
+    r"(eres|sos) (tu|vos) (la que|quien) (me )?(escribe|escribes|responde|respondes|contesta|contestas)",
+    r"(eres|sos) (tu|vos) de verdad|de verdad (eres|sos) (tu|vos)",
+)) + r")")
+
+# hearts, loving faces, flowers, sparkles, applause; any other drawing means silence
+_AFECTO = frozenset("❤♥❣🤍🖤🤎🩷🩵🩶💕💖💗💓💞💘💝💟💙💜💚💛🧡😍🥰😘😗😙😚😻🫶✨🔥💯🌸🌷🌹💐🌺👏🙌😊☺🤩")
+_MUDOS = frozenset("\ufe0f\ufe0e\u200d\U0001F3FB\U0001F3FC\U0001F3FD\U0001F3FE\U0001F3FF")
+
+
+def normal(texto):
+    """(words, affection emoji count) when the message holds only Latin letters, spaces, . , ! ? and affection emoji; else None.
+    Digits, links, @mentions, other scripts, other emoji and other symbols all give None."""
+    letras, dibujos = [], 0
+    for c in unicodedata.normalize("NFC", (texto or "").replace("<3", "❤")):
+        if c in _AFECTO:
+            dibujos += 1
+            letras.append(" ")
+        elif c in _MUDOS or c in "'’´`":
+            continue
+        elif c.isspace() or c in ".,!¡?¿…~-":
+            letras.append(" ")
+        elif c.isalpha() and unicodedata.name(c, "").startswith("LATIN"):
+            letras.append(c)
+        else:
+            return None
+    return L.plano("".join(letras)), dibujos
+
+
+def _formas(t):
+    """The words as written and with stretched letters cut ("holaaaa", "soooo cute"). Only an exact list entry counts."""
+    uno = re.sub(r"(.)\1{2,}", r"\1", t)
+    for f in (t, re.sub(r"(.)\1{2,}", r"\1\1", t), uno, re.sub(r"([aeiouy])\1+\b", r"\1", uno)):
+        yield re.sub(r"^sara | sara$", "", f)
 
 
 def ya_dijo_virtual(texto):
-    """A line of hers that already says what she is."""
-    return bool(re.search(_SOY_VIRTUAL, texto or ""))
-
-
-def _emojis_buenos(texto):
-    """False at any symbol that is not one of the harmless emojis (a new or unknown one included)."""
-    for c in texto:
-        if c.isascii() or c in _ADORNOS_EMOJI or c in EMOJIS_BUENOS or "\U0001F1E6" <= c <= "\U0001F1FF":
-            continue
-        if unicodedata.category(c)[0] not in "LMNPZ":
-            return False
-    return True
-
-
-_ESTIRADAS = ("wow", "omg", "yes", "lol", "hm", "m", "ok")   # the only words whose consonants may be stretched ("wowww")
-
-
-def _palabra(w):
-    """A known word, also stretched ("holaaa", "lindaa", "siiii") or laughter. Only vowels collapse: never "ass" into "as"."""
-    formas = (w, re.sub(r"([aeiouy])\1{2,}", r"\1", w), re.sub(r"([aeiouy])\1{2,}", r"\1\1", w), re.sub(r"([aeiouy])\1+$", r"\1", w))
-    if any(f in CONOCIDAS for f in formas) or re.sub(r"(.)\1+", r"\1", w) in _ESTIRADAS:
-        return True
-    return bool(re.fullmatch(r"(?:j[aei]|h[ae]){2,}[jh]?|a?(?:ja){2,}j?", w))
-
-
-def _conocida_otra_escritura(script, texto):
-    cfg = R.BANK["other_scripts"]["rules"].get(script)
-    if not cfg:
-        return False
-    resto = texto
-    final = r"\w{0,4}" if script == "ru" else ""   # a Russian stem keeps its short ending; never in Japanese, which has no spaces
-    for _, rx in cfg:
-        resto = re.sub(f"(?:{rx}){final}", " ", resto, flags=re.I)
-    for w in sorted(_RELLENO.get(script, "").split(), key=len, reverse=True):
-        resto = resto.replace(w, " ")
-    return not any(unicodedata.category(c)[0] in "LN" for c in resto)
-
-
-def conocido(texto, cat=""):
-    """True when every word, sign and emoji is harmless and known."""
-    crudo = unicodedata.normalize("NFKC", texto or "")
-    crudo = re.sub(r"<3+", " ", crudo)
-    sin_menciones = re.sub(r"(?<![\w.])@[\w.]+", " ", crudo)   # tagging a friend is fine; the words around the tag still count
-    if sin_menciones != crudo and not sin_menciones.strip():
-        return False
-    crudo = sin_menciones
-    if re.search(r"https?://|www\.|@|#|[:;=]'?-?[(\[/\\]|</3|\bD:", crudo) or not _emojis_buenos(crudo):
-        return False
-    script = R.script_of(crudo)
-    if script:
-        return not re.search(r"\d", crudo) and _conocida_otra_escritura(script, crudo)
-    t = L.plano(crudo)
-    if cat == "vote" and re.fullmatch(r"\s*(la|el|foto|pic|photo|number|numero|#)?\s*[1-4]\W*", t):
-        return True
-    if cat in ("new_year", "christmas"):
-        t = re.sub(r"\b20(26|27)\b", " ", t)
-    t = t.replace("i'll", "i will").replace("'", "").replace("\u00b4", "").replace("fin de semana", "finde")
-    if re.search(r"\d|\bme voy\b(?! a )", t) or any(c.isalpha() and not "a" <= c <= "z" for c in t):
-        return False
-    return all(_palabra(w) for w in re.findall(r"[a-z]+", t))
+    """One of her own messages already told them she is virtual."""
+    return bool(re.search(r"(?<![A-Za-z])(IA|AI)(?![A-Za-z])", texto or ""))
 
 
 def clasificar(texto, usuario="", dm=False, ahora=None):
-    """(category, sure) as responder.classify_conf, after the gate. "escalate" goes to N; "skip" gets nothing."""
-    cat, segura = R.classify_conf(texto, dm=dm, ahora=ahora)
-    if cat == "escalate" or alarma(texto):
+    """(category, on a list). "escalate": a risk signal. "skip": not on the closed lists, so silence."""
+    if alarma(texto) or R.classify_conf(texto or "", dm=dm, ahora=ahora)[0] == "escalate":
         return "escalate", True
-    if cat == "skip" or BS.usuario_joven(usuario):
-        return "skip", True
-    if cat == "real_ai" or sincera(texto):
-        return "real_ai", True
-    if not conocido(texto, cat):
-        return "skip", segura   # still counted as unsure when the rules could not place it
-    return (cat if dm else BS.afinar(cat, texto)), segura
+    forma = normal(texto)
+    if forma is None or BS.usuario_joven(usuario):
+        return "skip", False
+    palabras, dibujos = forma
+    if not palabras:
+        return ("emoji", True) if dibujos else ("skip", False)
+    for f in _formas(palabras):
+        if _SINCERA.fullmatch(f):
+            return "real_ai", True
+        if f in _DE_LA_LISTA:
+            return _DE_LA_LISTA[f], True
+        if f in HILOS:
+            cat = R.classify_conf(texto, dm=dm, ahora=ahora)[0]
+            return (cat, True) if cat.startswith("hilo:") else ("skip", False)
+    return "skip", False

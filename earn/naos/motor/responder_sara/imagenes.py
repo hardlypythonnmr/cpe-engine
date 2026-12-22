@@ -38,12 +38,13 @@ NOTA_IA = {"es": "(la foto es creada con IA, como yo 🤍)", "en": "(the photo i
 
 
 def leer_modo(arg=None, archivo=MODO_ARCHIVO):
-    modo = (arg or "").strip().lower()
-    if not modo:
-        try:
-            modo = open(archivo, encoding="utf-8").read().strip().lower()
-        except OSError:
-            modo = "apagado"
+    try:
+        with open(archivo, encoding="utf-8") as f:
+            en_archivo = f.read().strip().lower()
+    except OSError:
+        en_archivo = "apagado"
+    pedido = (arg or "").strip().lower()   # "apagado" in the file wins over whatever was typed
+    modo = "apagado" if en_archivo == "apagado" and pedido in ("", *MODOS) else (pedido or en_archivo)
     if modo not in MODOS:
         sys.exit(f"modo_imagen '{modo}' no vale: {', '.join(MODOS)}. No salió nada.")
     return modo

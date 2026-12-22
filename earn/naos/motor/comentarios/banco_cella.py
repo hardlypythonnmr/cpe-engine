@@ -187,7 +187,7 @@ def _suelto(texto, categoria):
         return None
     crudo = C.EMOJI.sub(" ", crudo).strip()
     t = L.plano(crudo)
-    if len(t) > MAX_SUELTO or len(t.split()) > MAX_SUELTO_PALABRAS or re.search(r"\d|@|https?|www\.|:\(|</3|\bme voy\b(?! a )", t):
+    if len(t) > MAX_SUELTO or len(t.split()) > MAX_SUELTO_PALABRAS or re.search(r"\d|@|https?|www\.|:\(|</3", t):
         return None
     lang = _idioma(crudo, t)
     if not lang:
@@ -198,8 +198,19 @@ def _suelto(texto, categoria):
     return ("ask" if pregunta else "open"), lang
 
 
+# roofs and leaving ("me voy a la luna"): nothing at all, whether a bank line or the writer would have answered (22 Dec review)
+_CALLAR = re.compile(r"\b(roofs?|rooftops?|ledge|techos?|azoteas?|terrazas?|tejados?|cornisa|balcon(es|y)?)\b|\bme voy\b|"
+                     r"\b(go|going|gone) to the (moon|sky|stars)\b")
+
+
+def callar(texto):
+    return bool(_CALLAR.search(L.plano(texto or "")))
+
+
 def colocar(texto, categoria="general", amplio=False):
     """(type, language), else None. amplio: a harmless comment no rule understands may be "open" or "ask" (comments only)."""
+    if callar(texto):
+        return None
     return _entero(texto, categoria) or (_suelto(texto, categoria) if amplio else None)
 
 
