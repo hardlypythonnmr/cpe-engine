@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e15-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:40:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The second agent",
+   "miniatura": "../portada.jpg",
+   "sha256": "a5127592793b24948a51c1a2da202364de1f5d694ebb652b318f1ca0472fd1e9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One agent trades, another attacks it",
+   "miniatura": "b.jpg",
+   "sha256": "838cc41a42c84baa753161ac9ff3e61d5c202403d2ed3af0671a4b6b44c3cde1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@9.62s",
+    "sha256_cuadro": "93c699475a99c75a00fd410b4616cc2bbd732857c3dec7b19adc0f0dc1a7ab91",
+    "detalle": 87.84,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who checks your work before the market does?",
+   "miniatura": "c.jpg",
+   "sha256": "9bcf0bd5f16204404ec3d3fd9bbe76b2df65d2b16721a5951c84dea271708796",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "who checks you?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "who checks you?"
+    ],
+    "caja": [
+     75,
+     268,
+     981,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@19.50s",
+    "sha256_cuadro": "0ea8eedbc73561844a65a84db50f6152fc467c1f61b0cca1de73b6eae4495e67",
+    "detalle": 87.81,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 18,
+  "a_c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "4a9f9f2824725bc3"
+}

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e19-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:40:42Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Thirty weak signals",
+   "miniatura": "../portada.jpg",
+   "sha256": "c1b6ce598e2def9b4be37b10bf5293b4b0abe2a9a809bce4f27aa889f241f00c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "30 weak clues and one night at -$321",
+   "miniatura": "b.jpg",
+   "sha256": "86f500ae4f94794a9716327adb97dfbdec14ed49e8d0d25c6466bb7b8708d49b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@9.13s",
+    "sha256_cuadro": "3a50f33c298beced8cf0e9d0ce63e5d3529c8fca270029fa194835c24803f19f",
+    "detalle": 87.5,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you short something tiny?",
+   "miniatura": "c.jpg",
+   "sha256": "533f06ac317067bfa3448bb2ce863b165fffe5fd8870bd7da7ac73b5b965055c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "coins jump",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "coins jump"
+    ],
+    "caja": [
+     75,
+     268,
+     648,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@32.56s",
+    "sha256_cuadro": "c3ede842fdc7e99811c4d34ffb84e2f086b1ad88e22b8af5b7a1ad2c8cbb8581",
+    "detalle": 85.82,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 20,
+  "a_b": 17,
+  "a_c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "91ddb838570cbe8d"
+}

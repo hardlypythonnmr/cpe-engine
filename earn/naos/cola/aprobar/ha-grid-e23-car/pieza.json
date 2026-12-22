@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e23-car",
+ "clave": "2027-01-12|ha-grid-e23-car",
+ "sale_utc": "2027-01-12T12:15:00Z",
+ "titulo": "The off switch",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T16:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-23.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-23.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-23, The Grid: PASS, 103 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The off switch\n\nOne file, and everything closes.\nWhat is your off switch? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "1 file. If it exists, our agent closes everything on the demo account.",
+  "2": "PARAR. Spanish for stop. That is the name of the file.",
+  "3": "What it does. Every waiting order is cancelled and every open trade is closed.",
+  "4": "After. Nothing new opens until the file is gone.",
+  "5": "Tried. On the demo exchange, 22 December, 16:52 UTC, with one trade.",
+  "6": "Your off switch?. Tell us in the comments."
+ }
+}

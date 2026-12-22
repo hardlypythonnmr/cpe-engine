@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e06-car",
+ "clave": "2027-01-07|ha-grid-e06-car",
+ "sale_utc": "2027-01-07T12:15:00Z",
+ "titulo": "The big order",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T12:10:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-06.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-06.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-06, The Grid: PASS, 111 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The big order\n\nA promise in public is still only a promise.\nSave it before you trust an order you can see.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "5 hours. A public order to buy SpaceX for about that long. We joined on paper. Would you?",
+  "2": "The order. $1.52 million of SpaceX, cut in slices, on a public exchange where anyone can see the plan.",
+  "3": "The idea. While they keep buying, the price can lean their way. Ride along, on paper.",
+  "4": "What happened. The order ended or was cancelled after about 59 minutes. The paper trade closed -$120.37.",
+  "5": "The other one. Same idea on ETH, the other way, same day: the paper trade closed +$82.02.",
+  "6": "A shown order is a promise. And promises can be taken back. Save this before you trust one."
+ }
+}

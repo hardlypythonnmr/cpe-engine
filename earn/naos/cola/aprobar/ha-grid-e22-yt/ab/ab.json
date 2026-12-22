@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e22-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:40:36Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The gap",
+   "miniatura": "../portada.jpg",
+   "sha256": "34f15219e562f756a16a17db0a455d6ee7ada36dfb04e8126d94f8cdc107c381"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two prices, one gap, and you pay it",
+   "miniatura": "b.jpg",
+   "sha256": "92a07586911a3f819b33f2e27d38d6d1c139e5d308d896a166c288138b69b3a7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@32.56s",
+    "sha256_cuadro": "03b2579fd9d0fa289efdc1c1e2d092be837b49d8234706d70a307acca9f20c38",
+    "detalle": 97.05,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you look at both prices first?",
+   "miniatura": "c.jpg",
+   "sha256": "673c3848b61b4416b35026fbfb28c1ba1a6ee23affd8d289583f31d8757a97e3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "the spread",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "the spread"
+    ],
+    "caja": [
+     75,
+     268,
+     639,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@27.87s",
+    "sha256_cuadro": "111ae4995011ebdd0c1718e5055041ee42d5a2e962286f26fb57c6f553c9b810",
+    "detalle": 83.12,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 16,
+  "a_c": 15
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9a229a50d30618dc"
+}

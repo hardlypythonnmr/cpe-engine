@@ -1,0 +1,50 @@
+{
+ "slug": "ha-grid-e15-car",
+ "clave": "2027-01-08|ha-grid-e15-car",
+ "sale_utc": "2027-01-08T12:10:00Z",
+ "titulo": "The second agent",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T12:40:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-15.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-15.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-15, The Grid: PASS, 104 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "The second agent\n\nThe one who trades doesn't get to grade itself.\nWho checks your work before the market does? Tell us in the comments.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "1 vs 1. One agent trades our demo account. Another one tries to prove it wrong.",
+  "2": "Its job. Read the rules, the code and the results, and attack every weak spot.",
+  "3": "One thing it found. A contract worth about $14.60 had an official price of $1,467,994 on the practice exchange.",
+  "4": "Another. The demo official price sometimes left the live one by 2% or more.",
+  "5": "What changed. Stops now follow a steadier price, so a false official one can't fire them.",
+  "6": "Who checks you?. Tell us in the comments who checks your work."
+ }
+}

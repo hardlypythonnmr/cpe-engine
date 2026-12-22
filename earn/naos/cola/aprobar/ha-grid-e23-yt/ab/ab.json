@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e23-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:40:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The off switch",
+   "miniatura": "../portada.jpg",
+   "sha256": "4eb790769635f3d65eb3ac3a520a59d13e92db064be3c533e24b2bec81508557"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One file closes every demo trade",
+   "miniatura": "b.jpg",
+   "sha256": "9951a3445d6f9096104fd47faf4e92edea397618decba53c8a3ef6b53c280e5e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@4.56s",
+    "sha256_cuadro": "3abf779fd7b31aa191705318616f66a26497915fadbb117fd06f5afcb8773d9f",
+    "detalle": 90.06,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What is your off switch?",
+   "miniatura": "c.jpg",
+   "sha256": "ed3132c95cb84e560dcfdff66adb88fc75b743f5e695d52eeef452f0be678d2e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "one file",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "one file"
+    ],
+    "caja": [
+     75,
+     268,
+     465,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@9.37s",
+    "sha256_cuadro": "7fad4bc15c72f31c698e29fab728745b4a88a2f6d89efadc5c0bca20cab493b1",
+    "detalle": 89.06,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 25,
+  "a_b": 11,
+  "a_c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "18e7c0626c12786d"
+}
