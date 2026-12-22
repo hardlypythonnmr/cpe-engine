@@ -292,7 +292,7 @@ class Flujos(unittest.TestCase):
             self.assertIn(f'cron: "{cron}"', textos[nombre])
             self.assertIn("cancel-in-progress: false", textos[nombre])
             self.assertIn(nombre, textos["latido.yml"])
-        self.assertIn("secrets.ANTHROPIC_API_KEY", textos["cella.yml"])
+        self.assertNotIn("secrets.ANTHROPIC_API_KEY", textos["cella.yml"])   # no billed key without N's yes
 
 if __name__ == "__main__":
     unittest.main()
