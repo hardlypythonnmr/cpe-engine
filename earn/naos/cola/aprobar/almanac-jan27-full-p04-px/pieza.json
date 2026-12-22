@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-full-p04-px",
+  "titulo": "Almanac January 2027 astrology layer, the complete film, part 4 of 6: our reading of Western astrology",
+  "clave": "2026-12-26|almanac-jan27-full-p04-px",
+  "sale_utc": "2026-12-26T16:06:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16, part 4 of 6 of the January 2027 reading, with Cella, a grey tabby cat. Mars turns retrograde, and so does she, walking backwards with a paper bag on her head: I meant to do that. She tries to fix everything at once in a room full of machines, then mends one thing properly by scratching the second arm of an armchair until it matches the first. Mercury enters Aquarius: in a meeting hall the cats admit that they lick walls, fear bags and ate the fern. She says her odd idea out loud, the moon has a switch, and turns it off. The Sun enters Aquarius as a patch of light in the living room that she and her friends share. Aries closes the part: the friend she thinks of first is the can opener.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-full-p04",
+    "film": "almanac-jan27-full-p04",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-full-p04",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "56.08 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

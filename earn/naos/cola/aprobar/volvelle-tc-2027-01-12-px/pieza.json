@@ -3,10 +3,10 @@
   "titulo": "Tuesday 12 Jan on the dial",
   "clave": "2027-01-12|volvelle-tc-2027-01-12-px",
   "sale_utc": "2027-01-12T16:20:00Z",
-  "caption": "Tuesday 12 Jan on the dial. Answer in the Story today.\n\nMore from NAOS: link in bio.",
+  "caption": "Tuesday 12 Jan on the dial: blank on our ring, Amazigh New Year in Algeria (Yennayer). Answer in the Story today.\n\nMore from NAOS: link in bio.",
   "descripcion": "",
   "sintetico": true,
-  "alt": "Pixel art. Night on a roof terrace. The Moon, a crescent on a dark ball, sits in a brass stand with a hoop of dates round it. Cella, a grey tabby cat, walks on top, then trots, then runs, and the whole month races past under her. She brakes with all her claws. The hoop stops at 12 again. She looks at it, and then at us.",
+  "alt": "Pixel art. Night on a roof terrace. The Moon, a crescent on a dark ball, sits in a brass stand with a hoop of dates round it. Cella, a grey tabby cat, walks on top, then trots, then runs, and the whole month races past under her. She brakes with all her claws. The hoop stops at 12 again. She looks at it, and then at us. A steaming bowl of couscous with vegetables stands on the wall.",
   "datos_utc": "",
   "sin_cifras": true,
   "canales": [
@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "volvelle-tc-2027-01-12",
+    "film": "volvelle-tc-2027-01-12",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {
@@ -32,7 +33,7 @@
     {
       "que": "Sound",
       "estado": "OK",
-      "nota": "-15.1 LUFS, true peak -1.9 dBFS; Night air, ring clicks and notes made in code; one meow: fam-question (Cella's own voice bank, one cat, CC0)."
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; Night air, ring clicks and notes made in code; her voice: fam-surprised, fam-question (Cella's own voice bank, one cat, CC0)."
     },
     {
       "que": "Text",

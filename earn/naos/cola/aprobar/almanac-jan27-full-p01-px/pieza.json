@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-full-p01-px",
+  "titulo": "Almanac January 2027 astrology layer, the complete film, part 1 of 6: our reading of Western astrology",
+  "clave": "2026-12-26|almanac-jan27-full-p01-px",
+  "sale_utc": "2026-12-26T16:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16, part 1 of 6 of the January 2027 reading, with Cella, a grey tabby cat. In a planetarium she sits in a dial of the twelve signs and bats the planets into place: Sun and Mercury in Capricorn, Venus in Scorpio, Mars in Virgo, Jupiter in Leo, Saturn and Neptune in Aries, Uranus in Gemini, Pluto in Aquarius. She gives a lecture on her three-year plan, which is a box, a bigger box and the biggest box, sits in a box from January to December, and measures herself on a wall chart that says 30 cm every year. Then she bats the new moon out like a lamp, sits in a flower pot as a plan that should grow, and sticks a note on the front door: Go outside. She opens the door, sees the snow, and the note now says tomorrow.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-full-p01",
+    "film": "almanac-jan27-full-p01",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-full-p01",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "57.71 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}
