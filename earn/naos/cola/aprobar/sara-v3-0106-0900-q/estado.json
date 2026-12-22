@@ -1,0 +1,31 @@
+{
+ "slug": "sara-v3-0106-0900-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-06T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "fe4df358a999005b2f60188ec1708618e476115cbd048d67990b1d7c829a7685",
+ "hashes": {
+  "historia": "d340d9b2fe11cf5cfa276a437ddd74e0276dd7b465b6f7392d5e5f1aa19240e7"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-15T23:20:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "I pre-approve everything to go out when it's scheduled to.",
+  "decidido_utc": "2026-12-15T23:20:00Z",
+  "version": 1,
+  "hash_contenido": "fe4df358a999005b2f60188ec1708618e476115cbd048d67990b1d7c829a7685",
+  "leyenda": "aprobado por N en la mesa, 2026-12-15T23:20:00Z: I pre-approve everything to go out when it's scheduled to.",
+  "registrado_utc": "2026-12-22T19:16:16Z"
+ }
+}
