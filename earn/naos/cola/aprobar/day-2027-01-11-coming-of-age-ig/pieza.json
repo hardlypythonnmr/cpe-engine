@@ -1,0 +1,54 @@
+{
+  "slug": "day-2027-01-11-coming-of-age-ig",
+  "titulo": "Coming of Age Day in Japan: adult at 18, party at 20",
+  "clave": "2027-01-11|day-2027-01-11-coming-of-age-ig",
+  "sale_utc": "2027-01-11T19:20:00Z",
+  "caption": "Coming of Age Day in Japan: adult at 18, party at 20\n\nIn Japan you are an adult at 18, but the party often comes at 20. Cella turned 18 this morning and has already signed for seven phones. In snowy Akita many towns wait until August, when nobody has to cross the snow in festive dress. When did you feel grown up? Sources: nippon.com, Akita Sakigake Shimpo, Cabinet Office of Japan, V&A.\n\nMore of this: link in bio.\n\n#naos #cella #comingofageday #comingofagedayjapan #seijinnohi",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel film. Cella, a grey tabby cat with the number 18 on a tag, stamps papers with a red paw and walks over seven phone contracts until all the phones ring. At the door of a party a black cat with a white moustache points at the number 20. In the snow of Akita she waits until August with a kitten marked 2 on her head, and eighteen plus two is let in. At the end the two of them swing on the long sleeves of a red kimono.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-11-coming-of-age",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-11-coming-of-age/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}
