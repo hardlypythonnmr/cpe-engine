@@ -1,0 +1,62 @@
+{
+  "slug": "slow-it-down-to-sixty-px",
+  "titulo": "Sixty instead of 120",
+  "clave": "2026-12-29|slow-it-down-to-sixty-px",
+  "sale_utc": "2026-12-29T11:35:00Z",
+  "caption": "Sixty instead of 120\n\nThe salmon jump and fall back, and so does Cella. Then she turns the page from 120 to 60, the water comes down drop by drop, and they all walk up. After that they can do it at 120 as well.\n\nSlow is how a hard passage gets learned, and the speed arrives on its own.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A waterfall pours from the gallery of a flooded ballroom while Frac, a tuxedo cat, conducts it at 120 bpm, and Cella, the grey tabby cat, and some salmon in bowler hats try to run up it and are washed down. She turns his page to 60 bpm, the water comes down as big slow drops, she sees herself upside down in one of them and climbs from drop to drop with the salmon walking behind her. Then the waterfall roars again and they all run up it. Words on screen: me: faster will fix it. slower first. then faster. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "slow-it-down-to-sixty",
+    "film": "slow-it-down-to-sixty",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "slow-it-down-to-sixty",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "bajar el tempo hasta que el pasaje sale limpio y recien despues subirlo",
+  "blanco": "Cella y quien toca mas rapido para tapar el error",
+  "destinatario": "slows the tempo down until it comes out clean",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

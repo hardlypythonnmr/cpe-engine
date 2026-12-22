@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-20-cancer-story-px",
+  "titulo": "Almanac Story JAN-20-room8: Cancer · late January 2027",
+  "clave": "2027-01-10|almanac-jan27-20-cancer-story-px",
+  "sale_utc": "2027-01-10T20:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. In an office at night Cella, a grey tabby cat, finds 4,812 photos of one wall on her computer. In a lecture hall she shows three cats the oldest file she has: My novel (2009), and the text is ghj7. On screen: Cancer in January 2027, your eighth house, Find the oldest file you have, Our reading of Western astrology, sun or rising. The voice says: \"For Cancer, the eighth: you may want to clear out. Find the oldest file on your computer.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-20-cancer-story",
+    "film": "almanac-jan27-20-cancer-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-20-cancer-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "7.96 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

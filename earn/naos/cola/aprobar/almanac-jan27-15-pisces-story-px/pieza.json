@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-15-pisces-story-px",
+  "titulo": "Almanac Story JAN-15-room11: Pisces · January 2027",
+  "clave": "2027-01-08|almanac-jan27-15-pisces-story-px",
+  "sale_utc": "2027-01-08T14:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. At a long dinner table by candlelight Cella, a grey tabby cat, waves at the guest beside her, a cactus, and a name card says Gary. Gary wears a party hat in January, sunglasses in June and a winter hat in December, and she laughs every time. On screen: Pisces in January 2027, your eleventh house, Begin a joke that lasts the year, Our reading of Western astrology, sun or rising. The voice says: \"Pisces, in your eleventh: you may want new friends. Begin a running joke that lasts the year.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-15-pisces-story",
+    "film": "almanac-jan27-15-pisces-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-15-pisces-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.33 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-07-cancer-story-px",
+  "titulo": "Almanac Story JAN-07-room7: Cancer · January 2027",
+  "clave": "2027-01-04|almanac-jan27-07-cancer-story-px",
+  "sale_utc": "2027-01-04T16:05:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. On a forest path Cella, a grey tabby cat, sits beside a pair of empty red and white sneakers and leans on them. She takes them for a walk on a lead and drops flat after a few steps under a wooden sign: Week 1: 4 metres. On screen: Cancer in January 2027, your seventh house, Propose a weekly walk, Our reading of Western astrology, sun or rising. The voice says: \"Cancer, the seventh: one person may matter more. Propose a weekly walk with one person.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-07-cancer-story",
+    "film": "almanac-jan27-07-cancer-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-07-cancer-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

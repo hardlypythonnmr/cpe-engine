@@ -1,0 +1,62 @@
+{
+  "slug": "the-letter-gets-opened-px",
+  "titulo": "The envelope on the table, four days",
+  "clave": "2027-01-05|the-letter-gets-opened-px",
+  "sale_utc": "2027-01-05T19:20:00Z",
+  "caption": "The envelope on the table, four days\n\nThe letter has been lying there for four days, and by now opening it takes a stage, a ribbon and very big scissors. Cella cuts with her eyes shut. Inside is one small sheet with a check mark on it.\n\nPutting it off usually costs more than the thing itself, and the weight lifts the moment it is open.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night in the dunes under a huge orange Moon. In front of it stands a sealed letter as big as a cathedral, on a stage with a red ribbon, and an audience of cats has come to watch. Cella the tabby holds golden scissors longer than she is, and they shake. She shuts her eyes and cuts. The flap flies up, confetti shoots out, she turns over in the air and drops into the letter. Then a paw comes up with what was in it: one sheet the size of a stamp with a green check mark. She opens one eye behind it, then both. At the end the letter glows like a paper lantern, everybody is dancing inside, and it lifts off the sand with Cella looking out of it. The words 'Choose friction.' appear.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "the-letter-gets-opened",
+    "film": "the-letter-gets-opened",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "the-letter-gets-opened",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "abrir el sobre que llevaba dias en la mesa",
+  "blanco": "Cella y quien deja el sobre sin abrir por miedo",
+  "destinatario": "finally opens the envelope",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}

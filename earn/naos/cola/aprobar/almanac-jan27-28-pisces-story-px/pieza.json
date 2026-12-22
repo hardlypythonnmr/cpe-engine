@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-28-pisces-story-px",
+  "titulo": "Almanac Story JAN-28-room12: Pisces · late January 2027",
+  "clave": "2027-01-14|almanac-jan27-28-pisces-story-px",
+  "sale_utc": "2027-01-14T20:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. A sign on the bathroom door says Occupied, and a grey paw reaches out under it. Then Cella, a grey tabby cat, waits in front of a closed shower curtain. A voice behind it asks: Is she still there? Yes, says Cella. On screen: Pisces in January 2027, your twelfth house, Notice what you think about in the shower, Our reading of Western astrology, sun or rising. The voice says: \"Pisces, Sun in your twelfth: you may want more time alone. Start with a sliver: notice what you think about in the shower.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-28-pisces-story",
+    "film": "almanac-jan27-28-pisces-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-28-pisces-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.25 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

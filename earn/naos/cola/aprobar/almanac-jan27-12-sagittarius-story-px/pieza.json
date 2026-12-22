@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-12-sagittarius-story-px",
+  "titulo": "Almanac Story JAN-12-room2: Sagittarius · January 2027",
+  "clave": "2027-01-06|almanac-jan27-12-sagittarius-story-px",
+  "sale_utc": "2027-01-06T20:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. In a pantry Cella, a grey tabby cat, sits between her toys and a jar of coins, and the label for what she values lands on her: Me. Then she is inside a big glass jar, filling it like a liquid, and gets a label: Cat (liquid). On screen: Sagittarius in January 2027, your second house, Label the jar with no label, Our reading of Western astrology, sun or rising. The voice says: \"Sagittarius, the second: you may see what you value. Label the jar that has no label.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-12-sagittarius-story",
+    "film": "almanac-jan27-12-sagittarius-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-12-sagittarius-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

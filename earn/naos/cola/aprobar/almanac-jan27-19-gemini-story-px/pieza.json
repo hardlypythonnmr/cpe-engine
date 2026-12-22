@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-19-gemini-story-px",
+  "titulo": "Almanac Story JAN-19-room9: Gemini · late January 2027",
+  "clave": "2027-01-10|almanac-jan27-19-gemini-story-px",
+  "sale_utc": "2027-01-10T14:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. In a round library with a great globe Cella, a grey tabby cat, looks through a magnifying glass and one huge green eye looks back. She finds a word she uses daily in the dictionary: meow, from Old Cat: now. On screen: Gemini in January 2027, your ninth house, Look up a word you use daily, Our reading of Western astrology, sun or rising. The voice says: \"Gemini, in your ninth: you may feel curious. Look up the history of one word you use daily.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-19-gemini-story",
+    "film": "almanac-jan27-19-gemini-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-19-gemini-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.08 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

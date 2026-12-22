@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-17-aries-story-px",
+  "titulo": "Almanac Story JAN-17-room11: Aries · late January 2027",
+  "clave": "2027-01-09|almanac-jan27-17-aries-story-px",
+  "sale_utc": "2027-01-09T14:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. On a red mountain top beside a bowl of fire Cella, a grey tabby cat, thinks of a friend. The thought cloud over her head fills with light: The can opener. On screen: Aries in January 2027, your eleventh house, Notice the friend you think of first, Our reading of Western astrology, sun or rising. The voice says: \"Aries, the eleventh: friends may be on your mind. Notice which friend you think of first.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-17-aries-story",
+    "film": "almanac-jan27-17-aries-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-17-aries-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

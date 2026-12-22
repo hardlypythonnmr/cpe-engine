@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-16-reading-story-px",
+  "titulo": "Almanac Story JAN-16-advice-say_it_plainly: January 2027 · our reading of Western astrology",
+  "clave": "2027-01-08|almanac-jan27-16-reading-story-px",
+  "sale_utc": "2027-01-08T20:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. Cella, a grey tabby cat, reads the news at a studio desk with a round moon on the screen behind her. She says her odd idea: The moon has a switch. She pulls a cord that hangs from the moon, and everything goes dark except her eyes. On screen: January 2027, Say the odd idea out loud, the one you keep to yourself, Our reading of Western astrology, sun or rising. The voice says: \"Lean into it: say out loud the odd idea you usually keep to yourself.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-16-reading-story",
+    "film": "almanac-jan27-16-reading-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-16-reading-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "6.96 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

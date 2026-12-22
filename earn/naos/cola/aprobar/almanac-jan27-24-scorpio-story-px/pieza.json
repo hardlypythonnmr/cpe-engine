@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-24-scorpio-story-px",
+  "titulo": "Almanac Story JAN-24-room4: Scorpio · late January 2027",
+  "clave": "2027-01-12|almanac-jan27-24-scorpio-story-px",
+  "sale_utc": "2027-01-12T20:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. Cella, a grey tabby cat, sits in the snow in front of a wooden hut, and home pulls her in backwards through the red door. In the warm kitchen a phone buzzes on the table; she sits down on it: What screen? On screen: Scorpio in January 2027, your fourth house, Cook one night with no screen, Our reading of Western astrology, sun or rising. The voice says: \"Scorpio, in your fourth: home may pull you in. Cook at home one night with no screen.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-24-scorpio-story",
+    "film": "almanac-jan27-24-scorpio-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-24-scorpio-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.46 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

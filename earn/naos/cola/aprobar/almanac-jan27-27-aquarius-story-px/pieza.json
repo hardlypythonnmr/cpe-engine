@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-27-aquarius-story-px",
+  "titulo": "Almanac Story JAN-27-room1: Aquarius · late January 2027",
+  "clave": "2027-01-14|almanac-jan27-27-aquarius-story-px",
+  "sale_utc": "2027-01-14T14:00:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. On a kitchen counter over a green valley Cella, a grey tabby cat, waves and looks at us, very pleased. Her alarm shows 5:02, and on Monday, Tuesday and Wednesday the first thing she does is run in and push a cup off the counter. On screen: Aquarius in January 2027, your season, your first house, Notice what you do first, each morning, three days running, Our reading of Western astrology, sun or rising. The voice says: \"Aquarius, it's your season, in your first house: you may feel more yourself. Give it a set time: notice what you do first each morning, three days running.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-27-aquarius-story",
+    "film": "almanac-jan27-27-aquarius-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-27-aquarius-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.08 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

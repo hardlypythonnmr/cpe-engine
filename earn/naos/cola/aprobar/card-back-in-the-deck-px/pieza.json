@@ -1,0 +1,62 @@
+{
+  "slug": "card-back-in-the-deck-px",
+  "titulo": "The missed card back in the deck",
+  "clave": "2027-01-12|card-back-in-the-deck-px",
+  "sale_utc": "2027-01-12T19:20:00Z",
+  "caption": "The missed card back in the deck\n\nThe card says gato, which is Spanish for cat, and Frac finds it too hard. So Cella puts it back in the deck and comes round with it herself.\n\nThe card you miss is the one the deck should keep showing you.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a ferry at night, whose paddle wheel is a deck of cards, Frac the tuxedo cat looks at the card that says gato and says that one's too hard. Cella the tabby cat says back in the deck, sits down on the card like its picture, goes round through the sea and comes up again with seaweed on her head. ...ok. it comes round, says Frac. The next time she brings him a mirror, and he sees a gato in it, and then he rides on the card himself. The words say: me putting it back in. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "card-back-in-the-deck",
+    "film": "card-back-in-the-deck",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "card-back-in-the-deck",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "devolver al mazo la tarjeta que se fallo en vez de descartarla",
+  "blanco": "Cella y quien aparta lo que le cuesta",
+  "destinatario": "puts the missed card back in the deck",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

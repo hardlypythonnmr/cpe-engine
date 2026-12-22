@@ -1,0 +1,62 @@
+{
+  "slug": "step-out-of-the-doorway-px",
+  "titulo": "One step to the side of the doorway",
+  "clave": "2027-01-04|step-out-of-the-doorway-px",
+  "sale_utc": "2027-01-04T18:35:00Z",
+  "caption": "One step to the side of the doorway\n\nCella has stopped in a doorway to look for something. Behind her a ship is waiting, and the sea it floats on. She hops aside, the ship folds its mast and they all get out.\n\nA doorway is a bad place to stop, and one step to the side lets everyone through.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A lagoon at sunset with a glass bottle as big as a house lying in the sand. Cella the tabby has stopped in its neck with her head in a paper bag and her tail up; a ball of yarn and a fish come flying out. Behind her in the bottle a sailing ship is waiting with Mango and Pepino on board, and the sea it floats on reaches over and taps her on the back. She looks up with the bag on her head, hops out and sits down on top of the neck like a doorman. The water runs out, the ship folds its mast, slides through under her and sails off, and little Arepa follows in a teacup. At the end Cella has moved into the empty bottle herself and the glass makes her face and her paw enormous. The words say 'me checking my bag in the doorway', then 'stepped aside. they got through.' and then 'Choose friction.'",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "step-out-of-the-doorway",
+    "film": "step-out-of-the-doorway",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "step-out-of-the-doorway",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hacerse a un lado de la puerta para revisar la bolsa",
+  "blanco": "Cella y quien se detiene justo donde otros tienen que pasar",
+  "destinatario": "steps out of the doorway to check their things",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

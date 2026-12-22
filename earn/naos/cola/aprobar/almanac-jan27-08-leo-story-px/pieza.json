@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-08-leo-story-px",
+  "titulo": "Almanac Story JAN-08-room6: Leo · January 2027",
+  "clave": "2027-01-04|almanac-jan27-08-leo-story-px",
+  "sale_utc": "2027-01-04T20:35:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. In a laundry room Cella, a grey tabby cat, watches a list of habits unroll far past her. She keeps one habit and seven boxes to tick: Yell at 3 a.m. All seven are ticked. The light goes out, and a voice in the dark says: MEOW. On screen: Leo in January 2027, your sixth house, Fix every habit at once?, Tick one daily habit, Our reading of Western astrology, sun or rising. The voice says: \"Leo, your sixth: you might want to fix every habit at once. Keep it tiny: pick one daily habit and tick it on paper.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-08-leo-story",
+    "film": "almanac-jan27-08-leo-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-08-leo-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

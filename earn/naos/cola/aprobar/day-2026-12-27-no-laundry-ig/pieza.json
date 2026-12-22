@@ -1,0 +1,54 @@
+{
+  "slug": "day-2026-12-27-no-laundry-ig",
+  "titulo": "Rauhnächte: why the Alps hung no washing after Christmas",
+  "clave": "2026-12-27|day-2026-12-27-no-laundry-ig",
+  "sale_utc": "2026-12-27T19:20:00Z",
+  "caption": "Rauhnächte: why the Alps hung no washing after Christmas\n\nAn old rule in the Alps: no washing outside for twelve nights, until 6 January. They say the Wild Hunt rides through the air and gets caught in washing lines, and white sheets are the first to go. Cella licked a paw, found the wind excellent and hung out everything she has.\n\nSources: Ökumenisches Heiligenlexikon, Tiroler Heimatblätter 1936 and Georg Graber 1938 (both in SAGEN.at), MeinBezirk, Weser-Kurier.\n\nMore of this: link in bio.\n\n#naos #cella #rauhnachte #raunachte #twelvenights",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, a snowy night in the Alps. Cella, a grey tabby cat with green eyes, stands on a wooden tub and pegs white and checked sheets on a washing line in front of a farmhouse, while her neighbours carry theirs home in baskets. The sheets turn into two galloping horses and a hound made of linen and tear off over the mountains, with Cella behind them in the washing basket and a peg on her ear. One white sheet comes back, grows brown patches, four legs and a tail, and is a cow. The cow licks Cella from chin to forehead and leaves her hair standing up.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-27-no-laundry",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-27-no-laundry/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

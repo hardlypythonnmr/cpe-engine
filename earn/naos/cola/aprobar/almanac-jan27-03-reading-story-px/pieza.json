@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-03-reading-story-px",
+  "titulo": "Almanac Story JAN-03-advice-new_door: January 2027 · our reading of Western astrology",
+  "clave": "2027-01-02|almanac-jan27-03-reading-story-px",
+  "sale_utc": "2027-01-02T14:35:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. Cella, a grey tabby cat, writes a yellow sticky note, Go outside, and jumps to stick it on the front door. The door opens on a snowstorm and closes again. The note now says: Go outside, tomorrow. On screen: January 2027, Write one beginning and put it on the door, Our reading of Western astrology, sun or rising. The voice says: \"Try it small: write one beginning on a sticky note and put it on the door.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-03-reading-story",
+    "film": "almanac-jan27-03-reading-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-03-reading-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "6.75 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

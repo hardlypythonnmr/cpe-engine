@@ -1,0 +1,55 @@
+{
+  "slug": "world-2027-01-ces-ig-px",
+  "titulo": "Cella's January",
+  "clave": "2027-01-06|world-2027-01-ces-ig-px",
+  "sale_utc": "2027-01-06T15:05:00Z",
+  "caption": "Cella's January\n\nCES, the show for consumer tech, runs in Las Vegas from 6 to 9 January 2027. Cella gets there at dawn, on a robot vacuum. Dates from the organiser, the Consumer Technology Association. Check its page before you travel.\n\nMore from NAOS: link in bio.",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat, crosses a dark tech hall on a white robot vacuum. A robot arm strokes her head, small drones and a robot dog join the parade behind her, and they all stop at a big window to watch the Sun come up over Las Vegas. Big words: CES, consumer tech, 6 to 9 January.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "world-almanac",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "world-2027-01-ces-ig",
+    "film": "world-2027-01-ces",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "world-2027-01-ces-ig",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.46 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -4.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}

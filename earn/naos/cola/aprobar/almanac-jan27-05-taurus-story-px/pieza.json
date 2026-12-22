@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-jan27-05-taurus-story-px",
+  "titulo": "Almanac Story JAN-05-room9: Taurus · January 2027",
+  "clave": "2027-01-03|almanac-jan27-05-taurus-story-px",
+  "sale_utc": "2027-01-03T14:35:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, 9:16. Cella, a grey tabby cat, looks through a telescope at a sea at sunset. She draws a map of places to see, and it has one place on it: The top of the fridge. She sits there beside a flag with a paw on it, on the wide white top of the fridge, with a sunset behind her. On screen: Taurus in January 2027, your ninth house, Start a map of places to see, Our reading of Western astrology, sun or rising. The voice says: \"Taurus, in your ninth: far places might pull at you. Start a map of places you'd like to see.\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "almanac",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "almanac-jan27-05-taurus-story",
+    "film": "almanac-jan27-05-taurus-story",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-jan27-05-taurus-story",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.54 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}
