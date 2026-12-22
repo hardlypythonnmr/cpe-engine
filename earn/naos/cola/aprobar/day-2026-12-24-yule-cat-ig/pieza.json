@@ -1,0 +1,54 @@
+{
+  "slug": "day-2026-12-24-yule-cat-ig",
+  "titulo": "The Yule Cat: Iceland's giant Christmas cat that checks your clothes",
+  "clave": "2026-12-24|day-2026-12-24-yule-cat-ig",
+  "sale_utc": "2026-12-24T19:20:00Z",
+  "caption": "The Yule Cat: Iceland's giant Christmas cat that checks your clothes\n\nIn Iceland they tell of the Yule Cat, an enormous cat who goes after anyone who got nothing new to wear for Christmas. In the north, people who got nothing new were said to be dressing the cat. Cella owns six coats, and they are all the same coat. Sources: Reykjavík City, Akureyri Museum, Jón Árnason's folk tales, the poem by Jóhannes úr Kötlum (1932).\n\nMore of this: link in bio.\n\n#naos #cella #yulecat #jolakotturinn #icelandchristmas",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art: on a snowy street in Iceland the dark mountain behind the houses opens two huge yellow eyes, because it is a giant cat. Cella, a small grey tabby, opens her wardrobe, finds six copies of her own fur and hides among them. She knits one tiny striped sock straight from a sheep and pulls it over the tip of the giant's tail. He purrs until the snow falls off the roofs and goes to sleep around the village, and the sheep goes home in one of her coats.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-24-yule-cat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "31.21 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.8 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-24-yule-cat/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

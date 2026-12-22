@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2026-12-24-yule-cat-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:23:46Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Yule Cat: Iceland's giant Christmas cat that checks your clothes",
+   "miniatura": "../portada.jpg",
+   "sha256": "904d1fc16ba6b01b8af8c1e8771a2d80a684b8d39a432a648b6efbb2f4ac4e3e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One new sock saves you from Iceland's Christmas cat",
+   "miniatura": "b.jpg",
+   "sha256": "0dba9f996ff951a0305fddee7dfbd728bcd6a0a5856ea791246063def5f578f1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2026-12-24-yule-cat.py@6.75s, no words",
+    "sha256_cuadro": "0dba9f996ff951a0305fddee7dfbd728bcd6a0a5856ea791246063def5f578f1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Are you wearing anything new tonight? The Yule Cat is checking",
+   "miniatura": "c.jpg",
+   "sha256": "c02bc4dee30405006da73aca132289fa71e1c45348392e7706896027a8c63c74",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Giant Christmas cat",
+   "fuente": {
+    "origen": "engine/films/day-2026-12-24-yule-cat.py@22.12s, label only",
+    "sha256_cuadro": "c02bc4dee30405006da73aca132289fa71e1c45348392e7706896027a8c63c74"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 24,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9272a11f36785521"
+}

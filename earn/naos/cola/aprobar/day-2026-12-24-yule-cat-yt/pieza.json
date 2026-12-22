@@ -1,0 +1,75 @@
+{
+  "slug": "day-2026-12-24-yule-cat-yt",
+  "titulo": "The Yule Cat: Iceland's giant Christmas cat that checks your clothes",
+  "clave": "2026-12-24|day-2026-12-24-yule-cat-yt",
+  "sale_utc": "2026-12-24T15:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (day-2026-12-24-yule-cat-ig).",
+  "descripcion": "In Icelandic folklore the Yule Cat (Jólakötturinn) goes after anyone who got no new piece of clothing before Christmas Eve. The story is in Jón Árnason's collection of folk tales from the 1860s, where people work hard to finish their tasks and earn something new to wear, and in the poem Jóhannes úr Kötlum published in 1932, where one little sock is enough. In the north of Iceland, whoever got nothing new was said to be “dressing the cat”.\n\nSources:\nReykjavík City, The Yule Cat: https://reykjavik.is/en/yule-cat\nJón Árnason, Íslenzkar þjóðsögur og æfintýri, Jólanóttin: https://is.wikisource.org/wiki/Íslenzkar_þjóðsögur_og_æfintýri/Kreddur/Jólanóttin\nAkureyri Museum, Jólakötturinn: https://www.minjasafnid.is/is/vidburdir/joladagatal-jolakotturinn\nJóhannes úr Kötlum, Jólakötturinn (from Jólin koma, 1932): https://johannes.is/jolakotturinn/\nBændablaðið, on finishing the wool before Christmas: https://www.bbl.is/skodun/a-faglegum-notum/vokustaurar-notadir-til-ad-halda-folki-ad-vinnu\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #YuleCat #Jolakotturinn #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art: on a snowy street in Iceland the dark mountain behind the houses opens two huge yellow eyes, because it is a giant cat. Cella, a small grey tabby, opens her wardrobe, finds six copies of her own fur and hides among them. She knits one tiny striped sock straight from a sheep and pulls it over the tip of the giant's tail. He purrs until the snow falls off the roofs and goes to sleep around the village, and the sheep goes home in one of her coats.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-24-yule-cat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "31.21 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.8 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-24-yule-cat/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "yule cat",
+    "jólakötturinn",
+    "iceland christmas",
+    "icelandic folklore",
+    "christmas eve",
+    "christmas cat",
+    "christmas traditions around the world",
+    "yule lads",
+    "winter folklore",
+    "pixel art",
+    "pixel art animation",
+    "cat animation"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "One new sock saves you from Iceland's Christmas cat",
+    "c": "Are you wearing anything new tonight? The Yule Cat is checking",
+    "rotulo": "Giant Christmas cat"
+  },
+  "comentario_fijado": "What is the one new thing you are wearing tonight? A sock counts."
+}
