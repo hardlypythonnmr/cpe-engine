@@ -439,5 +439,21 @@ class Flujos(unittest.TestCase):
         self.assertTrue(any("gh workflow run cella.yml" in p.get("run", "") for p in latido["jobs"]["latir"]["steps"]))
 
 
+class TestProbar(unittest.TestCase):
+    def test_sin_token_falla_sin_llamar(self):
+        with mock.patch.object(A.E, "disponible", return_value=False), mock.patch.object(A.E, "escribir") as esc, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(A.main(["--probar"]), 1)
+        esc.assert_not_called()
+
+    def test_ok_y_error(self):
+        ok = ({1: {"reply": "noted."}}, {})
+        with mock.patch.object(A.E, "disponible", return_value=True), contextlib.redirect_stdout(io.StringIO()):
+            with mock.patch.object(A.E, "escribir", return_value=ok):
+                self.assertEqual(A.main(["--probar"]), 0)
+            with mock.patch.object(A.E, "escribir", side_effect=A.E.ErrorEscritora("sin-sesion")):
+                self.assertEqual(A.main(["--probar"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

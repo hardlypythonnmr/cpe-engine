@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "apagado | simulacro | enviar (empty = what modo.txt says)"
+        description: "apagado | simulacro | enviar | probar (empty = what modo.txt says; probar tests the writer, posts nothing)"
         type: string
         default: ""
 
@@ -57,7 +57,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           MODO: ${{ inputs.modo }}
           PYTHONUNBUFFERED: "1"
-        run: python3 earn/naos/motor/comentarios/cella.py --modo "$MODO"
+        run: if [ "$MODO" = "probar" ]; then python3 earn/naos/motor/comentarios/cella.py --probar; else python3 earn/naos/motor/comentarios/cella.py --modo "$MODO"; fi
       - name: Save the ledger to main
         if: always()
         run: |

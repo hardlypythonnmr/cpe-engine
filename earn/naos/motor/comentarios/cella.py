@@ -647,13 +647,28 @@ def correr(a):
     return 1 if fatal else 0
 
 
+def probar():
+    """Una llamada de prueba a la escritora con un comentario inventado: dice si el token y el programa sirven. No publica nada."""
+    if not E.disponible():
+        print(f"::error::escritora: falta el secreto {E.TOKEN} o el programa claude")
+        return 1
+    try:
+        salida, _ = E.escribir([{"n": 1, "comment": "part 2?", "post": "", "note": ""}], [], C.cargar_reglas())
+    except E.ErrorEscritora as x:
+        print(f"::error::escritora: {x.clase}")
+        return 1
+    print(f"escritora: ok. A 'part 2?' (inventado) respondió: {(salida.get(1) or {}).get('reply')}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--modo", default="", help="apagado | simulacro | enviar (vacío: modo.txt)")
     ap.add_argument("--modo-dm", default="", help="ídem para los mensajes directos (vacío: modo_dm.txt)")
+    ap.add_argument("--probar", action="store_true", help="prueba la escritora con un comentario inventado; no publica")
     a = ap.parse_args(argv)
     try:
-        return correr(a)
+        return probar() if a.probar else correr(a)
     except Exception as x:  # noqa: BLE001  (sin el mensaje: podría traer texto de alguien y la bitácora es pública)
         donde = traceback.extract_tb(x.__traceback__)[-1]
         print(f"cella: error inesperado {type(x).__name__} en {os.path.basename(donde.filename)}:{donde.lineno}")
