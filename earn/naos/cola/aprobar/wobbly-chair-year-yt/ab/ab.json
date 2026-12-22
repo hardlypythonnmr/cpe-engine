@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "wobbly-chair-year-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:18:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Living with a wobbly chair for a year",
+   "miniatura": "../portada.jpg",
+   "sha256": "753e09931032aab7ca5629ecd0ba54f2c9a49515730006b19cacc6d7eb912975"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat fixes her wobbly chair, then bats the fix out again",
+   "miniatura": "b.jpg",
+   "sha256": "6076d608009d8340f58eb135af398953e5c04254706c6fb9fe9e6d100e609573",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/wobbly-chair-year.py@10.00s, no words",
+    "sha256_cuadro": "6076d608009d8340f58eb135af398953e5c04254706c6fb9fe9e6d100e609573"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Anything at your place still wobbling?",
+   "miniatura": "c.jpg",
+   "sha256": "216b19936a2bab5e24707b141dc2ab6ec6edf848f9de3429d642f16a2965a6e7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One year of this",
+   "fuente": {
+    "origen": "engine/films/wobbly-chair-year.py@5.85s, label only",
+    "sha256_cuadro": "216b19936a2bab5e24707b141dc2ab6ec6edf848f9de3429d642f16a2965a6e7"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 17,
+  "a-c": 28,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "53ab5a0271f72011"
+}

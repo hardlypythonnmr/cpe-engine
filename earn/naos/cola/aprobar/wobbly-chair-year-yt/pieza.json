@@ -1,0 +1,68 @@
+{
+  "slug": "wobbly-chair-year-yt",
+  "titulo": "Living with a wobbly chair for a year",
+  "clave": "2026-12-23|wobbly-chair-year-yt",
+  "sale_utc": "2026-12-23T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella spends a whole year on a chair that knocks from side to side. One folded paper under a leg fixes it, she rolls on her back to enjoy it, and then she bats the paper out again.\n\nFor the friend who still has a coaster under one table leg.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WobblyChair #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dining room at night with candles and bread. Cella, a grey tabby, sits on a wooden chair that knocks from side to side while a paper beside her goes from January to December. She looks at the camera, more and more annoyed. She slides a folded paper under one leg, and the chair is still, and she rolls belly up on it. Then she bats the paper out again. Words on screen: me and the wobbly chair, one year. Fix: one folded paper. Wobble: gone.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "wobbly-chair-year",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "wobbly chair",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "home fixes"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat fixes her wobbly chair, then bats the fix out again",
+    "c": "Anything at your place still wobbling?",
+    "rotulo": "One year of this"
+  },
+  "comentario_fijado": "What is your best quick fix at home?"
+}

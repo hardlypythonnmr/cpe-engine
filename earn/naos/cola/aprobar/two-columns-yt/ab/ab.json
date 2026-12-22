@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "two-columns-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:19:57Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me making a pros and cons list",
+   "miniatura": "../portada.jpg",
+   "sha256": "1d98dcd72ddcc53d926ab61eaae16bb4df6ccbb959eaf3b48caa1e4dcf452694"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat votes with inky paw prints, then stamps her friend too",
+   "miniatura": "b.jpg",
+   "sha256": "dc39e479587b76abd31b303a79a7ee1f203134ffa8ac672c8d992f59b4857a0e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/two-columns.py@7.00s, no words",
+    "sha256_cuadro": "dc39e479587b76abd31b303a79a7ee1f203134ffa8ac672c8d992f59b4857a0e"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What was your last big yes?",
+   "miniatura": "c.jpg",
+   "sha256": "e718a166af610cf37563992800059391bfc40a30626cef54ff444084cb749544",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Three paws say yes",
+   "fuente": {
+    "origen": "engine/films/two-columns.py@3.30s, label only",
+    "sha256_cuadro": "e718a166af610cf37563992800059391bfc40a30626cef54ff444084cb749544"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 16,
+  "a-c": 26,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f9ec64b6add6c9d6"
+}

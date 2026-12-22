@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-10-mars-walks-backwards-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:20:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Mars retrograde from 10 January: why Mars goes back",
+   "miniatura": "../portada.jpg",
+   "sha256": "b511237dc40ee1ce18ef50e31844131e050d5d6b701bac75a9a91c1249092e68"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Mars goes backwards until 1 April 2027, because we overtake it",
+   "miniatura": "b.jpg",
+   "sha256": "32ad8f40f67d719a73603b8a67b458df79df2e39c18ae3892ff27b8666312846",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-10-mars-walks-backwards.py@26.27s, no words",
+    "sha256_cuadro": "32ad8f40f67d719a73603b8a67b458df79df2e39c18ae3892ff27b8666312846"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which train moved, yours or the other one?",
+   "miniatura": "c.jpg",
+   "sha256": "36440012eff7a0fe2177173fc0de004a4016181b8dd1df8fe3143cf922fccc22",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Mars goes back",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-10-mars-walks-backwards.py@11.10s, label only",
+    "sha256_cuadro": "36440012eff7a0fe2177173fc0de004a4016181b8dd1df8fe3143cf922fccc22"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 32,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "cce11062ee1bf5e5"
+}

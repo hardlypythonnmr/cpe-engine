@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "three-checks-at-the-door-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:18:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Keys, lunch, phone. Three ticks at the door",
+   "miniatura": "../portada.jpg",
+   "sha256": "40ad49a1128e54ef3c6531d577ba0ed1b86ebcd9f64db85cf8d640d6dc202d0e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The lift doors squeeze a cat very long, and she keeps smiling",
+   "miniatura": "b.jpg",
+   "sha256": "9194f93247331d67d213a90a97c7b4788a91826229560510bee0c072140ec090",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/three-checks-at-the-door.py@8.50s, no words",
+    "sha256_cuadro": "9194f93247331d67d213a90a97c7b4788a91826229560510bee0c072140ec090"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which thing do you always leave at home?",
+   "miniatura": "c.jpg",
+   "sha256": "283d82cbf1e0095c64339ee37baa874094ee9fd011a5d8d8bb7ed6bc9fc6d3c2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Keys? Lunch? Phone?",
+   "fuente": {
+    "origen": "engine/films/three-checks-at-the-door.py@1.90s, label only",
+    "sha256_cuadro": "283d82cbf1e0095c64339ee37baa874094ee9fd011a5d8d8bb7ed6bc9fc6d3c2"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 38,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5d47afd27a15a11b"
+}

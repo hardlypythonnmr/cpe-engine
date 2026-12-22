@@ -1,0 +1,68 @@
+{
+  "slug": "three-checks-at-the-door-yt",
+  "titulo": "Keys, lunch, phone. Three ticks at the door",
+  "clave": "2026-12-23|three-checks-at-the-door-yt",
+  "sale_utc": "2026-12-23T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella shoves her keys, her lunch box and her phone into a blue bag and ticks off each one. Then she lies down in the lift doorway, the doors close on her, and she comes out very long and very pleased.\n\nFor whoever runs three checks at the door before leaving.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LeavingTheHouse #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A small pixel-art film, no voice, with music. Cella, a grey tabby cat, sits on a bench beside an old brass lift and shoves her keys, her lunch box and her phone off the edge into a blue bag, and a paper list headed bag gets a green tick for each one. The lift opens on Frac, a black and white cat, and she slides the bag in and then lies down right on the threshold, so the doors close on her and she turns out very long and thin, still smiling. The words on screen: me: keys, lunch, phone. then out. And at the end: Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "three-checks-at-the-door",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "leaving the house",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "checklist"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The lift doors squeeze a cat very long, and she keeps smiling",
+    "c": "Which thing do you always leave at home?",
+    "rotulo": "Keys? Lunch? Phone?"
+  },
+  "comentario_fijado": "What did you last have to go back for?"
+}

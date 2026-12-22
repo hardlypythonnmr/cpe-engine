@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "name-the-file-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:18:39Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Giving final_v7 a real file name",
+   "miniatura": "../portada.jpg",
+   "sha256": "514d1f399224bd31f950dc11ff65b63354f4f20466b760bcbbc4e22f1ed63558"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "To type one file name, a cat runs across a giant keyboard",
+   "miniatura": "b.jpg",
+   "sha256": "d12f9c641c12fe32db13151027a10c3214506ac04f9aaa0488092ef98af580ad",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/name-the-file.py@2.50s, no words",
+    "sha256_cuadro": "d12f9c641c12fe32db13151027a10c3214506ac04f9aaa0488092ef98af580ad"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What is your worst file name?",
+   "miniatura": "c.jpg",
+   "sha256": "68803034639ec6cdd68f01d217e423839825078bc5cd8e31074535105c920bef",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Which one is final?",
+   "fuente": {
+    "origen": "engine/films/name-the-file.py@1.80s, label only",
+    "sha256_cuadro": "68803034639ec6cdd68f01d217e423839825078bc5cd8e31074535105c920bef"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 27,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "03386587f411210a"
+}

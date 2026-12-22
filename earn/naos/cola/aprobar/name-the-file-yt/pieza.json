@@ -1,0 +1,68 @@
+{
+  "slug": "name-the-file-yt",
+  "titulo": "Giving final_v7 a real file name",
+  "clave": "2026-12-23|name-the-file-yt",
+  "sale_utc": "2026-12-23T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Seven little pages on the big screen and Cella cannot say which one is final. She runs over the keys until only dec-report is left, takes a bow and falls asleep on the keyboard.\n\nFor whoever names the file for what it is, not final_v7.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #FileNaming #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A theatre stage with red curtains. A big screen shows a file called final_v7 and seven little pages, and Cella, a grey tabby, shrugs on a giant keyboard on the floor: which one is final? She runs over the keys, the old pages fall off the screen, and the new name appears letter by letter: dec-report. The cats in the seats love it, she bows, and falls asleep on the keyboard while the screen types zzzz. The text says: me naming it for what it is. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "name-the-file",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "file naming",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "office humor"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "To type one file name, a cat runs across a giant keyboard",
+    "c": "What is your worst file name?",
+    "rotulo": "Which one is final?"
+  },
+  "comentario_fijado": "How many files on your computer say final?"
+}

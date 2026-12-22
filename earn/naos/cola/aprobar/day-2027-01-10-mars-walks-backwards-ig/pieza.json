@@ -1,0 +1,54 @@
+{
+  "slug": "day-2027-01-10-mars-walks-backwards-ig",
+  "titulo": "Mars retrograde from 10 January: why Mars goes back",
+  "clave": "2027-01-10|day-2027-01-10-mars-walks-backwards-ig",
+  "sale_utc": "2027-01-10T16:20:00Z",
+  "caption": "Mars retrograde from 10 January: why Mars goes back\n\nToday Mars stops and starts going backwards, until 1 April. It only seems to: we are on the inside track and we overtake it, about every 26 months. In astrology this is Mars retrograde. Cella is sure that he forgot his umbrella. Sources: NASA, EarthSky, the Association of Lunar and Planetary Observers.\n\nMore of this: link in bio.\n\n#naos #cella #marsretrograde #marsretrograde2027 #retrogrademotion",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel film. Cella, a grey tabby cat, watches the orange dot of Mars from a night train; it stops and moves back. Two trains run round a small Sun, the blue one of the Earth on the inner track and the orange one of Mars outside. She hands an umbrella over to the orange cat in the other train; twenty-six months later he gives it back, and red sand pours out of it until only her head looks out.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-10-mars-walks-backwards",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-10-mars-walks-backwards/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

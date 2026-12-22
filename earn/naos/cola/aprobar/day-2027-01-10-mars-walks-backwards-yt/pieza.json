@@ -1,0 +1,74 @@
+{
+  "slug": "day-2027-01-10-mars-walks-backwards-yt",
+  "titulo": "Mars retrograde from 10 January: why Mars goes back",
+  "clave": "2027-01-10|day-2027-01-10-mars-walks-backwards-yt",
+  "sale_utc": "2027-01-10T15:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (day-2027-01-10-mars-walks-backwards-ig).",
+  "descripcion": "On 10 January 2027 Mars stops against the stars and starts to move backwards, until 1 April. It only looks that way: the Earth runs on the inner track, it is faster, and about every 26 months it overtakes Mars. In astrology this is called Mars retrograde. Look east around midnight: Mars is the orange light, and the brighter one above it is Jupiter.\n\nSources:\nhttps://earthsky.org/astronomy-essentials/what-is-retrograde-motion/\nhttps://alpo-astronomy.org/jbeish/2027_MARS.htm\nhttps://science.nasa.gov/image-article/apod-2014-october-28-retrograde-mars/\nhttps://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html\nhttps://cafeastrology.com/marsretrograde.html\nhttps://earthsky.org/astronomy-essentials/why-is-mars-sometimes-bright-and-sometimes-faint/\nhttps://science.nasa.gov/mars/facts/\nhttps://en.wikipedia.org/wiki/Climate_of_Mars\nhttps://earthsky.org/astronomy-essentials/visible-planets-tonight-mars-jupiter-venus-saturn-mercury/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #MarsRetrograde #MarsRetrograde2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel film. Cella, a grey tabby cat, watches the orange dot of Mars from a night train; it stops and moves back. Two trains run round a small Sun, the blue one of the Earth on the inner track and the orange one of Mars outside. She hands an umbrella over to the orange cat in the other train; twenty-six months later he gives it back, and red sand pours out of it until only her head looks out.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-10-mars-walks-backwards",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-10-mars-walks-backwards/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "mars retrograde",
+    "mars retrograde 2027",
+    "retrograde motion",
+    "why do planets go backwards",
+    "mars tonight",
+    "january 2027 night sky",
+    "astronomy explained",
+    "mars opposition 2027",
+    "leo constellation",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Mars goes backwards until 1 April 2027, because we overtake it",
+    "c": "Which train moved, yours or the other one?",
+    "rotulo": "Mars goes back"
+  },
+  "comentario_fijado": "You sit in a train, the train beside you moves, and for a second you cannot tell which one it is. When did that last happen to you?"
+}

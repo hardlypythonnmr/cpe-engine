@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "read-the-steps-first-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:19:03Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me reading the instructions first",
+   "miniatura": "../portada.jpg",
+   "sha256": "130f7435299436ac92884f89befd8576e92d42f485c66d03a689aaa18c829d8a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat reads the manual and finds herself in step four",
+   "miniatura": "b.jpg",
+   "sha256": "97ca384c29c73f5a9055451122bba8e5ddd116196c1eff7e8dce922d7b8383d6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/read-the-steps-first.py@7.85s, no words",
+    "sha256_cuadro": "97ca384c29c73f5a9055451122bba8e5ddd116196c1eff7e8dce922d7b8383d6"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What did you build with parts left over?",
+   "miniatura": "c.jpg",
+   "sha256": "7ccf6172658ec23a108cae7259882defb7585f6f9fa960af38bd4bf36e72e1c0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "How hard can it be?",
+   "fuente": {
+    "origen": "engine/films/read-the-steps-first.py@10.60s, label only",
+    "sha256_cuadro": "7ccf6172658ec23a108cae7259882defb7585f6f9fa960af38bd4bf36e72e1c0"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 29,
+  "b-c": 42
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "35f4eec8199b7c9a"
+}

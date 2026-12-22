@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "cella-s1e01-the-list-is-ready-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:19:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Tomorrow I run 5K in my new scarf",
+   "miniatura": "../portada.jpg",
+   "sha256": "0184ed7f5328ec0435fa5309fbd48a53e4495416b4e7c709bc787bd0e6b1597e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat's to-do list goes to court, and she is the judge",
+   "miniatura": "b.jpg",
+   "sha256": "11e12bc9db8b880ae59de6060235198514ac7891d940d2a8c2e246ea0d033648",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/cella-s1e01-the-list-is-ready.py@14.70s, no words",
+    "sha256_cuadro": "11e12bc9db8b880ae59de6060235198514ac7891d940d2a8c2e246ea0d033648"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What are you starting tomorrow?",
+   "miniatura": "c.jpg",
+   "sha256": "1254c5c941052a759b77f91c000e6a79c92845cb4d520d22e540733576591e74",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Approved by me",
+   "fuente": {
+    "origen": "engine/films/cella-s1e01-the-list-is-ready.py@49.40s, label only",
+    "sha256_cuadro": "1254c5c941052a759b77f91c000e6a79c92845cb4d520d22e540733576591e74"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 31,
+  "b-c": 36
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0ab0c86d2974bbd3"
+}

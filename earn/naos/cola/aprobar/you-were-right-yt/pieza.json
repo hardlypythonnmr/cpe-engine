@@ -1,0 +1,68 @@
+{
+  "slug": "you-were-right-yt",
+  "titulo": "Me saying you were right",
+  "clave": "2026-12-23|you-were-right-yt",
+  "sale_utc": "2026-12-23T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Mango points left, Cella points right, and she fights the arrow. Hanging from it, she says you were right. They find the water, and the signpost comes along on her head.\n\nFor the friend who says I told you so with a smile.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #AdmittingYouWereWrong #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A red desert at sunset and a signpost with a drop of water on its arrow. Mango, an orange cat, points left; Cella, a grey tabby, points right. She bats the arrow until it points right, it creaks back to the left, and she jumps on it and stays hanging there. Hanging, she says: you were right. He laughs, told you!, and they find the water, she with the whole signpost on her head. The text says: me saying you were right. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "you-were-right",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "admitting you were wrong",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "friends"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat hangs from a signpost to say you were right",
+    "c": "Who always gets to say told you so?",
+    "rotulo": "Fine, you were right"
+  },
+  "comentario_fijado": "Who in your group always knows the way?"
+}

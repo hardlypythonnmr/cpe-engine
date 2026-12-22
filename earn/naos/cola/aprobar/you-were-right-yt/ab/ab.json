@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "you-were-right-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:18:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me saying you were right",
+   "miniatura": "../portada.jpg",
+   "sha256": "87282d3ade1ec202540d52473f6d589357911bc966bdb2dbe21e84ea9f16b656"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat hangs from a signpost to say you were right",
+   "miniatura": "b.jpg",
+   "sha256": "398e87e083f7983d7df8231d3ebbb50ce61da7fb1581c5fd26e25ad14cd7e33b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/you-were-right.py@6.50s, no words",
+    "sha256_cuadro": "398e87e083f7983d7df8231d3ebbb50ce61da7fb1581c5fd26e25ad14cd7e33b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who always gets to say told you so?",
+   "miniatura": "c.jpg",
+   "sha256": "009ac022d95105fbc1cb6ed3a0260204c7eff4a76e892f047d23643c7bf8a12c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Fine, you were right",
+   "fuente": {
+    "origen": "engine/films/you-were-right.py@5.65s, label only",
+    "sha256_cuadro": "009ac022d95105fbc1cb6ed3a0260204c7eff4a76e892f047d23643c7bf8a12c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 26,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "38114669de1a3cb5"
+}
