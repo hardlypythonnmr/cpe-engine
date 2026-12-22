@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "choose-a-seat-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:44:01Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me choosing a seat in an empty room",
+   "miniatura": "../portada.jpg",
+   "sha256": "61de736a81abd415d9a2e0a4b877d9bc3d373eaae42720ec4ba7caa0ba6ce139"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Every seat in the theatre ends up with the same cat",
+   "miniatura": "b.jpg",
+   "sha256": "490f71a3fa5a610908d4d009f7eb9dbc987fc7baf975c94f8be0b610fd935aeb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/choose-a-seat.py@10.40s, no words",
+    "sha256_cuadro": "490f71a3fa5a610908d4d009f7eb9dbc987fc7baf975c94f8be0b610fd935aeb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Front row or back row, where do you sit?",
+   "miniatura": "c.jpg",
+   "sha256": "dc71ea7b166c775e3d61057a1bf96cc2025bb33aa5b4c0bb4ab923b8d17fb6cd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Back to seat one",
+   "fuente": {
+    "origen": "engine/films/choose-a-seat.py@9.25s, label only",
+    "sha256_cuadro": "dc71ea7b166c775e3d61057a1bf96cc2025bb33aa5b4c0bb4ab923b8d17fb6cd"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 24,
+  "a-c": 24,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f742e44d557c2b47"
+}

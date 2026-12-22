@@ -1,0 +1,68 @@
+{
+  "slug": "until-the-door-closes-yt",
+  "titulo": "Waving goodbye until the train has gone",
+  "clave": "2026-12-26|until-the-door-closes-yt",
+  "sale_utc": "2026-12-26T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella tucks Bruno's tail into the train and waves until it is gone. She is still waving when it comes round again, and he hops out for one more goodbye.\n\nFor the friend who waves from the window until you turn the corner.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SayingGoodbye #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no words, with music. In a golden metro station Cella, a grey tabby, and Bruno, a huge brown cat, bump heads to say goodbye. He gets on the train, the door shuts on his fluffy tail, and she tucks it in after him. The train slides away while he runs from window to window to keep waving, and she goes on waving at the empty track with a sad face. Behind her the same train comes round again with Bruno at the window, and he hops out to say goodbye once more.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "until-the-door-closes",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "saying goodbye",
+    "cat animation",
+    "pixel art",
+    "metro station",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The train comes all the way round because a cat kept waving",
+    "c": "How long do your goodbyes take?",
+    "rotulo": "One more goodbye"
+  },
+  "comentario_fijado": "Who stays at the door the longest in your family?"
+}

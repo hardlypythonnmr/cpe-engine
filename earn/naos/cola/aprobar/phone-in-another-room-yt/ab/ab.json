@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "phone-in-another-room-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:43:42Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me putting my phone away to focus",
+   "miniatura": "../portada.jpg",
+   "sha256": "d63d5e5b5a4f81c021d4bbc6bafbce5064a976c80a9b57c60cb5bb0467636812"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The phone this cat sent away takes her sailing",
+   "miniatura": "b.jpg",
+   "sha256": "63c1f370c9da88f20c6f04e51b16106a78d1b41587ba50fc1bd13a6c073f9ccb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/phone-in-another-room.py@10.00s, no words",
+    "sha256_cuadro": "63c1f370c9da88f20c6f04e51b16106a78d1b41587ba50fc1bd13a6c073f9ccb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where does your phone sleep?",
+   "miniatura": "c.jpg",
+   "sha256": "7dd360003fd28b9677e4a87939312cc9728fc9bf5aae489f5949599b882ccc2c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It follows me everywhere",
+   "fuente": {
+    "origen": "engine/films/phone-in-another-room.py@4.70s, label only",
+    "sha256_cuadro": "7dd360003fd28b9677e4a87939312cc9728fc9bf5aae489f5949599b882ccc2c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 21,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ab6334dfd552cfc5"
+}

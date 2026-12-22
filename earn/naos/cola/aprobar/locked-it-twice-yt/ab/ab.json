@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "locked-it-twice-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:43:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Did I lock the door? Checking it again",
+   "miniatura": "../portada.jpg",
+   "sha256": "ded72b4ea2056070d212ebf460556b0e4b5708dd5874e8b01ed2521e308962ab"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "On the Moon, a cat checks a door that has no house",
+   "miniatura": "b.jpg",
+   "sha256": "d897e7ef5250f48dd33e7a89af3aab33e4044641fb9d1702600db3df2a040ac7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/locked-it-twice.py@2.20s, no words",
+    "sha256_cuadro": "d897e7ef5250f48dd33e7a89af3aab33e4044641fb9d1702600db3df2a040ac7"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you always check twice?",
+   "miniatura": "c.jpg",
+   "sha256": "d95467608b865979f8f373e933651b1cfc7d5e4253c4c5033186c2b297046a83",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "But did I?",
+   "fuente": {
+    "origen": "engine/films/locked-it-twice.py@5.20s, label only",
+    "sha256_cuadro": "d95467608b865979f8f373e933651b1cfc7d5e4253c4c5033186c2b297046a83"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 32,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b1c6336b04c417d9"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "until-the-door-closes-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:43:33Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Waving goodbye until the train has gone",
+   "miniatura": "../portada.jpg",
+   "sha256": "1c4ceaa437e38e340bebd1a6222da51533fc0a3e80655938c088eab057cbcbc9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The train comes all the way round because a cat kept waving",
+   "miniatura": "b.jpg",
+   "sha256": "b480b2565581e88bdbd9b86da8ae8b47ccba137e402b4cd93267f3d4e65fd2ca",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/until-the-door-closes.py@11.20s, no words",
+    "sha256_cuadro": "b480b2565581e88bdbd9b86da8ae8b47ccba137e402b4cd93267f3d4e65fd2ca"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How long do your goodbyes take?",
+   "miniatura": "c.jpg",
+   "sha256": "7de18fa4b326588df335b76968830f3997ea759e6204cda8dc4b0629c044b06e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One more goodbye",
+   "fuente": {
+    "origen": "engine/films/until-the-door-closes.py@9.90s, label only",
+    "sha256_cuadro": "7de18fa4b326588df335b76968830f3997ea759e6204cda8dc4b0629c044b06e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 29,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a0b6d7cb1a4b9b3a"
+}

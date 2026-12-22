@@ -1,0 +1,68 @@
+{
+  "slug": "joke-explained-yt",
+  "titulo": "Me explaining my own joke",
+  "clave": "2026-12-27|joke-explained-yt",
+  "sale_utc": "2026-12-27T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella tells a joke to the one listener in the lecture hall, Brisa, and laughs a lot. Brisa says mm. So Cella explains it with slide 1 of 47, until she sees the red dot of her own laser pointer.\n\nFor the friend who says get it after every joke.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ExplainingAJoke #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a big old lecture hall there is one listener, Brisa, a Siamese cat. Cella, a grey tabby, stands at the lectern under a slide of a cat plus a cucumber, says so I said, then boom, and laughs a lot. Brisa says mm. Cella pops up next to her, asks get it, Brisa says yeah with a very flat face, and Cella starts again with because and a slide full of arrows, number 1 of 47. Then she sees the red dot of her own laser pointer, leaps at the screen and slides down it on her claws. Words on screen: me explaining my own joke.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "joke-explained",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "explaining a joke",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "lecture"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Slide 1 of 47: the cat is already clawing down the screen",
+    "c": "Do you laugh at your own jokes?",
+    "rotulo": "Get it?"
+  },
+  "comentario_fijado": "What is the worst joke you know by heart?"
+}

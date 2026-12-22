@@ -1,0 +1,68 @@
+{
+  "slug": "one-more-photo-yt",
+  "titulo": "Me taking just one more photo",
+  "clave": "2026-12-28|one-more-photo-yt",
+  "sale_utc": "2026-12-28T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella photographs Brisa by a mountain lake, even from a branch and from inside the water. All five pictures turn out to be of her own face. Number six has them both, with Brisa asleep on her shoulder.\n\nFor the friend who says one more and means ten.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #OneMorePhoto #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, photographs her friend Brisa, a Siamese cat, by a mountain lake at sunset: sitting up, lying on her back, hanging from a branch with the phone on her tail, and from inside the water, while a counter goes from #1 to #5 and Brisa falls asleep sitting. Then she opens the pictures: the camera was turned the wrong way and all five are of her own face, very close. She takes one more, #6, of the two of them, with Brisa asleep on her shoulder. Words on screen: me taking just one more photo.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "one-more-photo",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "one more photo",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "selfie"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "All five photos of her friend turn out to be the cat's own face",
+    "c": "How many photos do you take to get one?",
+    "rotulo": "Just one more"
+  },
+  "comentario_fijado": "What is the funniest photo you took by mistake?"
+}

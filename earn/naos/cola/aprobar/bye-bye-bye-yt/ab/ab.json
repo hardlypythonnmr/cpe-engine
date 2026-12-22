@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "bye-bye-bye-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:44:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me and my friend ending the call",
+   "miniatura": "../portada.jpg",
+   "sha256": "b7b3cf5d9ddfa031f6f8caeeadac46ba15e8ea2238949914a37563593fe3b95c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She finds the cat she is calling under her own blanket",
+   "miniatura": "b.jpg",
+   "sha256": "035a1732706977c560504ed9f2efa3824c7881723d64cb946fbade144dcafc36",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/bye-bye-bye.py@9.15s, no words",
+    "sha256_cuadro": "035a1732706977c560504ed9f2efa3824c7881723d64cb946fbade144dcafc36"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who takes longest to hang up in your family?",
+   "miniatura": "c.jpg",
+   "sha256": "111e97c345bbf377e38f8398461335af26481f6478a5caf128c0f6ee0e3a7672",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Bye for real now",
+   "fuente": {
+    "origen": "engine/films/bye-bye-bye.py@8.45s, label only",
+    "sha256_cuadro": "111e97c345bbf377e38f8398461335af26481f6478a5caf128c0f6ee0e3a7672"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 15,
+  "a-c": 33,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "48a77ccbf4f0be97"
+}

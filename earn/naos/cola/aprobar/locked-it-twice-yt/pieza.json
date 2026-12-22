@@ -1,0 +1,68 @@
+{
+  "slug": "locked-it-twice-yt",
+  "titulo": "Did I lock the door? Checking it again",
+  "clave": "2026-12-26|locked-it-twice-yt",
+  "sale_utc": "2026-12-26T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella floats up to a green door on the Moon and finds it locked. Then she stops with wide eyes: did I? She goes round behind the door and rattles it from the inside.\n\nFor the friend who walks back to try the handle once more.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #DidILockTheDoor #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On the Moon, with the Earth in the sky, a green front door stands alone with a red doormat and no house round it. Cella, a grey tabby, floats over in slow hops, tries the handle and says: locked. She leaps back, stops with wide eyes and says: did I? This time she goes round behind the door, rattles it from the inside and says: locked! Words on screen: me checking the door again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "locked-it-twice",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "did i lock the door",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "moon"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "On the Moon, a cat checks a door that has no house",
+    "c": "What do you always check twice?",
+    "rotulo": "But did I?"
+  },
+  "comentario_fijado": "Have you ever gone all the way back to check a door?"
+}

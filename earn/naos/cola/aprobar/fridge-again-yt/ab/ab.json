@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "fridge-again-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:44:06Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me opening the fridge again like it restocked",
+   "miniatura": "../portada.jpg",
+   "sha256": "3a4da0e01e9bf0ca0798d762d7867d7e9366d8fb067e8dbd33cc97a2beef272d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The only new thing in this fridge is the cat",
+   "miniatura": "b.jpg",
+   "sha256": "152f4943d187771efcc316ad32af26d637f6413b46e350d0f29b604bb84bba07",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/fridge-again.py@9.20s, no words",
+    "sha256_cuadro": "152f4943d187771efcc316ad32af26d637f6413b46e350d0f29b604bb84bba07"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What are you really looking for in the fridge?",
+   "miniatura": "c.jpg",
+   "sha256": "93960bb7cdf059260bf219610a528308ec34e4d5724a3ba6c0086342dff9a626",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Still one jar",
+   "fuente": {
+    "origen": "engine/films/fridge-again.py@4.70s, label only",
+    "sha256_cuadro": "93960bb7cdf059260bf219610a528308ec34e4d5724a3ba6c0086342dff9a626"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 30,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "79f1fa37a54fca2a"
+}

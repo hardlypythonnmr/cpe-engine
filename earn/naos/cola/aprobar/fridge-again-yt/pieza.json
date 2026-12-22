@@ -1,0 +1,68 @@
+{
+  "slug": "fridge-again-yt",
+  "titulo": "Me opening the fridge again like it restocked",
+  "clave": "2026-12-27|fridge-again-yt",
+  "sale_utc": "2026-12-27T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella opens the fridge, finds one jar, comes back and finds the same jar. So she jumps in, and the door opens on her with the jar on her head.\n\nFor the friend who refreshes everything.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CheckingTheFridge #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dark kitchen at night with corn cakes left on the stove. Cella, a grey tabby, opens the fridge: one jar. She walks away, comes back, opens it again and stares in: the same jar. Then she ambushes it with a leap, throws out the shelves, jumps in and the door shuts with her tail outside. When it opens again she sits inside with the jar on her head. Words on screen: me opening the fridge again like it restocked.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "fridge-again",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "checking the fridge",
+    "funny cat animation",
+    "pixel art",
+    "midnight snack",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The only new thing in this fridge is the cat",
+    "c": "What are you really looking for in the fridge?",
+    "rotulo": "Still one jar"
+  },
+  "comentario_fijado": "What is always in your fridge, no matter what?"
+}

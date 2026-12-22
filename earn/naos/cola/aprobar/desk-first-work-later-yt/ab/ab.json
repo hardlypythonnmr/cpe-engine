@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "desk-first-work-later-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:43:37Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me clearing my desk to start working",
+   "miniatura": "../portada.jpg",
+   "sha256": "38601089c07f93f3f7f9879b53bef7f2772e6672930e9094f507103abbf4de8f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Even the desk lamp goes, and the cat shrugs in the dark",
+   "miniatura": "b.jpg",
+   "sha256": "f92d5410dc785b42be9f191d93912a064dd3f6882b6d6ea54b8822ae312a81fa",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/desk-first-work-later.py@10.40s, no words",
+    "sha256_cuadro": "f92d5410dc785b42be9f191d93912a064dd3f6882b6d6ea54b8822ae312a81fa"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which chore always comes before your real work?",
+   "miniatura": "c.jpg",
+   "sha256": "f3c1c90297b13d5cdcb5bce86c9698d9645a0eb08b32d9accb78a8fd709cbfdb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "First, the desk",
+   "fuente": {
+    "origen": "engine/films/desk-first-work-later.py@3.10s, label only",
+    "sha256_cuadro": "f3c1c90297b13d5cdcb5bce86c9698d9645a0eb08b32d9accb78a8fd709cbfdb"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 23,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3d9dd638136729d3"
+}

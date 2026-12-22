@@ -1,0 +1,68 @@
+{
+  "slug": "desk-first-work-later-yt",
+  "titulo": "Me clearing my desk to start working",
+  "clave": "2026-12-26|desk-first-work-later-yt",
+  "sale_utc": "2026-12-26T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella pushes the mug, the plant, the papers, the laptop and at last the lamp off her desk. What is left is a spotless desk, two green eyes in the dark and a shrug.\n\nFor the friend who has a spotless desk before every deadline.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CleaningMyDesk #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a dark office at night, with the city in the windows, Cella, a grey tabby, sits on a messy desk. She pushes everything over the edge: the mug with a paw, the plant with her nose, the papers by rolling over them, the laptop with her behind. Then she sits up very proud, looks at the lamp and pushes that off too, and all that is left is a spotless desk and two green eyes in the dark, and a shrug. Words on screen: me clearing my desk to start working, then: desk: spotless. work: not started.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "desk-first-work-later",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cleaning my desk",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "procrastination"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Even the desk lamp goes, and the cat shrugs in the dark",
+    "c": "Which chore always comes before your real work?",
+    "rotulo": "First, the desk"
+  },
+  "comentario_fijado": "What is on your desk right now?"
+}

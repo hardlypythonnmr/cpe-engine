@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "five-minutes-away-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:43:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me saying I'm five minutes away",
+   "miniatura": "../portada.jpg",
+   "sha256": "91ac5b790389d4f2605ef21b10f3563d90ffc2839db3ff67fcfc2d1f6f86f341"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Still floating in the bath, a cat says five minutes away",
+   "miniatura": "b.jpg",
+   "sha256": "944680479d77ad384a978588c135483ba3b7b55f2611e338544538faa71ee7fc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/five-minutes-away.py@4.60s, no words",
+    "sha256_cuadro": "944680479d77ad384a978588c135483ba3b7b55f2611e338544538faa71ee7fc"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Five minutes away: where are you really?",
+   "miniatura": "c.jpg",
+   "sha256": "98622a80604b2ce9d1b915e50d9977df863e1e6de4f116f99ccf3ef31441ac44",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Leaving right now",
+   "fuente": {
+    "origen": "engine/films/five-minutes-away.py@9.70s, label only",
+    "sha256_cuadro": "98622a80604b2ce9d1b915e50d9977df863e1e6de4f116f99ccf3ef31441ac44"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 16,
+  "a-c": 21,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b76b48d1d5d0f246"
+}

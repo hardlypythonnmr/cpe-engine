@@ -1,0 +1,68 @@
+{
+  "slug": "choose-a-seat-yt",
+  "titulo": "Me choosing a seat in an empty room",
+  "clave": "2026-12-27|choose-a-seat-yt",
+  "sale_utc": "2026-12-27T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella faces hundreds of empty red seats. She tries the front row, then the far dark end, then one that folds up with her inside. At last she is happy in the first seat, and then she is in every seat.\n\nFor the friend who circles the whole room before sitting down.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ChoosingASeat #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, stands with her back to us in front of hundreds of empty red theatre seats. She tries one in the first row, then pops up as two green eyes at the far dark end, then takes a seat that folds up with her inside and throws her back out. She lands in the first seat again, content, and suddenly she is in every seat of the theatre, all of her looking at us. Words on screen: me choosing a seat in an empty room.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "choose-a-seat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "choosing a seat",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "indecisive"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Every seat in the theatre ends up with the same cat",
+    "c": "Front row or back row, where do you sit?",
+    "rotulo": "Back to seat one"
+  },
+  "comentario_fijado": "Window, aisle or middle: what is your seat?"
+}

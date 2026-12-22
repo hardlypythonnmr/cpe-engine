@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "warm-up-forever-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:44:18Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me warming up before my run",
+   "miniatura": "../portada.jpg",
+   "sha256": "156d16b8b3266b4f1635ea9ac625367128bd948919363e0ac4519d514ddba24e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Baby sneakers hatch under a cat who was only warming up",
+   "miniatura": "b.jpg",
+   "sha256": "238923275e6bd0da7d37e902dbd2be76b4d0ca16e0bdf3fc9ff64fb9f9a0617d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/warm-up-forever.py@9.50s, no words",
+    "sha256_cuadro": "238923275e6bd0da7d37e902dbd2be76b4d0ca16e0bdf3fc9ff64fb9f9a0617d"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Are you still warming up for something?",
+   "miniatura": "c.jpg",
+   "sha256": "b08f3110c05873ca2772114f8be7eede608caa5d67148451e0b1875a632d0444",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Run: tomorrow",
+   "fuente": {
+    "origen": "engine/films/warm-up-forever.py@4.00s, label only",
+    "sha256_cuadro": "b08f3110c05873ca2772114f8be7eede608caa5d67148451e0b1875a632d0444"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 25,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "64c5106418ab81f2"
+}

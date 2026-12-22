@@ -1,0 +1,68 @@
+{
+  "slug": "warm-up-forever-yt",
+  "titulo": "Me warming up before my run",
+  "clave": "2026-12-27|warm-up-forever-yt",
+  "sale_utc": "2026-12-27T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella stretches, jumps and rolls beside her running shoes while the sun goes down. Then she sits on them like a hen on a nest, and under the moon two tiny sneakers hop out.\n\nFor the friend who stretches until it is too late to run.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #RunningWarmUp #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a sunny savanna Cella, a grey tabby, stretches next to a pair of running shoes and a starting post with a clock at 0:05. She jumps, rolls and waves her legs while the sun goes down, then has an idea and sits on the shoes like a hen on a nest, until the moon is up and the clock says 0:40. Something moves under her: two tiny sneakers hop out of the nest, and she curls up to sleep beside them. Words on screen: me warming up before my run, then: warm-up: 40 minutes. run: tomorrow.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "warm-up-forever",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "running warm up",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "running"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Baby sneakers hatch under a cat who was only warming up",
+    "c": "Are you still warming up for something?",
+    "rotulo": "Run: tomorrow"
+  },
+  "comentario_fijado": "What is your favorite way to put off exercise?"
+}

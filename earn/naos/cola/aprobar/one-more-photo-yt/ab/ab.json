@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "one-more-photo-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:44:26Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me taking just one more photo",
+   "miniatura": "../portada.jpg",
+   "sha256": "68c1363b486a6e323d135f997c0e9153865ea30488c3746e6c9538bbc842e7ce"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "All five photos of her friend turn out to be the cat's own face",
+   "miniatura": "b.jpg",
+   "sha256": "cd5cd666eaf91bf2c48e8f8df5b1bf215ac99b56945447a455029ad9d24c8605",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/one-more-photo.py@8.50s, no words",
+    "sha256_cuadro": "cd5cd666eaf91bf2c48e8f8df5b1bf215ac99b56945447a455029ad9d24c8605"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How many photos do you take to get one?",
+   "miniatura": "c.jpg",
+   "sha256": "8e4ab8285afed40c87af7446c245dfa343b0c2479ebf20893250d929459c7f43",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Just one more",
+   "fuente": {
+    "origen": "engine/films/one-more-photo.py@5.80s, label only",
+    "sha256_cuadro": "8e4ab8285afed40c87af7446c245dfa343b0c2479ebf20893250d929459c7f43"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 34,
+  "a-c": 19,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6040f4753cd31793"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "joke-explained-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:44:10Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me explaining my own joke",
+   "miniatura": "../portada.jpg",
+   "sha256": "30f6a74d608847eade765629f8e5a7dd0d03fd03591adfbb1883f5091f779416"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Slide 1 of 47: the cat is already clawing down the screen",
+   "miniatura": "b.jpg",
+   "sha256": "2ed3f6510c2c6acf0b56c6fcd461b1de8e3225661b5c5632a5e0794edca8ccad",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/joke-explained.py@10.90s, no words",
+    "sha256_cuadro": "2ed3f6510c2c6acf0b56c6fcd461b1de8e3225661b5c5632a5e0794edca8ccad"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you laugh at your own jokes?",
+   "miniatura": "c.jpg",
+   "sha256": "768e96d1a32c1bb9ede84dbd95b0e00e8751e4e6c6f17a51b8abf0ec1f309ee0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Get it?",
+   "fuente": {
+    "origen": "engine/films/joke-explained.py@3.40s, label only",
+    "sha256_cuadro": "768e96d1a32c1bb9ede84dbd95b0e00e8751e4e6c6f17a51b8abf0ec1f309ee0"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 18,
+  "a-c": 33,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d157c851af39af6c"
+}

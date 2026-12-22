@@ -1,0 +1,68 @@
+{
+  "slug": "bye-bye-bye-yt",
+  "titulo": "Me and my friend ending the call",
+  "clave": "2026-12-27|bye-bye-bye-yt",
+  "sale_utc": "2026-12-27T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella says bye, Arepa says bye, and it goes on until Cella falls asleep. Then her blanket lights up and says yep, bye, and there is Arepa under it.\n\nFor the friend who never hangs up first.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #EndingAPhoneCall #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, sits on her bed at night and waves at a phone with a small cream cat on the screen: bye! The cream cat, Arepa, answers from a dark blue cave with one more bye, and so it goes on, back and forth. Cella is already asleep when a heap of her own blanket lights up from inside and says yep, bye. She pulls the blanket down, there is Arepa with a phone, they look at each other, and then they go on saying bye through the phones. Words on screen: me and my friend ending the call.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "bye-bye-bye",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "ending a phone call",
+    "cat animation",
+    "pixel art",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She finds the cat she is calling under her own blanket",
+    "c": "Who takes longest to hang up in your family?",
+    "rotulo": "Bye for real now"
+  },
+  "comentario_fijado": "What is your last line before you hang up?"
+}

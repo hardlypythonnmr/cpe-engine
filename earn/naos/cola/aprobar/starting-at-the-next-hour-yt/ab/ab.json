@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "starting-at-the-next-hour-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:44:22Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me waiting for 10:00 to start writing",
+   "miniatura": "../portada.jpg",
+   "sha256": "6d340adb9cb2a540f1940bcf3d2f7d1aa87b6c94881ef7942ee56fece8b46dd3"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A typewriter types zzzz and tucks a sleeping cat in",
+   "miniatura": "b.jpg",
+   "sha256": "ffce3e4858dffe0507217439246a9d7e88ae694213a3afffebe4b47e0c487d70",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/starting-at-the-next-hour.py@10.20s, no words",
+    "sha256_cuadro": "ffce3e4858dffe0507217439246a9d7e88ae694213a3afffebe4b47e0c487d70"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What are you putting off until Monday?",
+   "miniatura": "c.jpg",
+   "sha256": "58784faaa9db6fb6a0f5c987983021ce90b82c409a4fb559e30a3f5de2f979d5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Next hour then",
+   "fuente": {
+    "origen": "engine/films/starting-at-the-next-hour.py@7.75s, label only",
+    "sha256_cuadro": "58784faaa9db6fb6a0f5c987983021ce90b82c409a4fb559e30a3f5de2f979d5"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 26,
+  "b-c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f7ce1c3ccd9fe1cc"
+}

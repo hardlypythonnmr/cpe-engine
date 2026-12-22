@@ -1,0 +1,68 @@
+{
+  "slug": "phone-in-another-room-yt",
+  "titulo": "Me putting my phone away to focus",
+  "clave": "2026-12-26|phone-in-another-room-yt",
+  "sale_utc": "2026-12-26T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella floats her phone away in a paper boat, but the string is tied to her tail. She sends it off again, hears it buzz, and in the end sails away with it.\n\nFor whoever keeps one ear on the phone.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #PhoneDistraction #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Under green northern lights Cella, a grey tabby, sits on a rock by a still lake and pushes her phone away in a little paper boat. It buzzes far out on the water, and when she turns round the red string on the boat is tied to her own tail, so the phone comes straight back. She sends it off again, sits down to focus, hears it buzz and leaps after it. In the end she floats across the lake in the paper boat, with the phone. Words on screen: me putting my phone away to focus.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "phone-in-another-room",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "phone distraction",
+    "funny cat animation",
+    "pixel art",
+    "staying focused",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The phone this cat sent away takes her sailing",
+    "c": "Where does your phone sleep?",
+    "rotulo": "It follows me everywhere"
+  },
+  "comentario_fijado": "Which buzz makes you jump every time?"
+}
