@@ -1,0 +1,61 @@
+{
+  "slug": "coaster-first-px",
+  "titulo": "The coaster goes under before the glass",
+  "clave": "2027-01-06|coaster-first-px",
+  "sale_utc": "2027-01-06T17:05:00Z",
+  "caption": "The coaster goes under before the glass\n\nCella takes a friend's table seriously: dark glasses, earpiece, coaster ready.\n\nA coaster under the glass takes two seconds, and the host never finds the ring afterwards.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a theatre stage, in the spotlight, a wooden table stands on a red carpet. A grey tabby called Cella guards it in dark glasses, a tie and an earpiece. Mango, an orange cat, holds a dripping glass over the table, and the table ducks. Cella flies across in slow motion and gets a coaster under the glass just in time. The table stands up again and trots off with her and the glass on its back, home to the savanna under a full moon, where a small table comes running. Words: me, protecting their table. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "coaster-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "coaster-first",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "poner un posavasos bajo el vaso en la mesa de madera de un amigo",
+  "blanco": "Cella y quien deja el vaso mojado directo sobre la madera",
+  "destinatario": "slides a coaster under the glass on a friend's table",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

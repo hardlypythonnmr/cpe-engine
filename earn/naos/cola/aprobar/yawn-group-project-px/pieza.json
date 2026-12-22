@@ -1,0 +1,60 @@
+{
+  "slug": "yawn-group-project-px",
+  "titulo": "Yawns are a group project",
+  "clave": "2027-01-02|yawn-group-project-px",
+  "sale_utc": "2027-01-02T14:05:00Z",
+  "caption": "Yawns are a group project\n\nYawns are a group project.\n\nOne person starts, everyone in the room finishes. Nobody signed up and nobody gets credit.\n\nSend it to the friend you just made yawn.\n\n#Cella #relatable\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. The words stay: yawns are a group project. On the first train home after a party, Cella, a grey tabby, yawns next to Mango, an orange cat in a party hat, who does his best not to. Her second yawn gets him, and as his mouth opens she puts her paw in it. The yawn crosses to two more cats and she does the same to each. With the whole carriage asleep, she looks at the camera and holds her paw up, ready for yours.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "yawn-group-project",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "yawn-group-project",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "contagio (el bostezo)",
+  "blanco": "Cella (la que bosteza) y quien lo resiste",
+  "destinatario": "the friend you just made yawn",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

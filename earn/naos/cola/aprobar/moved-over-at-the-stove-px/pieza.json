@@ -1,0 +1,59 @@
+{
+  "slug": "moved-over-at-the-stove-px",
+  "titulo": "Cooking alone, then you walked in. I moved over.",
+  "clave": "2026-12-25|moved-over-at-the-stove-px",
+  "sale_utc": "2026-12-25T17:05:00Z",
+  "caption": "Cooking alone, then you walked in. I moved over.\n\nCella was alone at the stove, which is a volcano. Then you walked in and she moved over. The Moon moved over too. Nobody asked them to.\n\nCloser to yourself.\n\nMore behaviors: link in bio.",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A giant Cella stirs a red pot on top of a smoking volcano, with the full Moon beside her: me, at the stove. A big brown cat walks in over the mountains. Cella hops round the pot to make room, and the Moon has to move over too: you walk in. I move over. At the end the Moon gets a spoonful.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "moved-over-at-the-stove",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "moved-over-at-the-stove",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hacerle sitio al lado",
+  "blanco": "quien cocina solo",
+  "destinatario": "the friend who cooks next to you",
+  "cara": "A",
+  "tipo": "CM"
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "inbox-twice-a-day-px",
+  "titulo": "The inbox at eleven and three",
+  "clave": "2026-12-28|inbox-twice-a-day-px",
+  "sale_utc": "2026-12-28T12:35:00Z",
+  "caption": "The inbox at eleven and three\n\nThe mail falls all morning. Cella goes up for it twice a day and spends the rest of it down where it is quiet.\n\nTwo set times take the inbox off your back for hours, and nothing that truly burns waits for a reply.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A small red submarine floats under a morning sky while letters fall on the sea like rain. Pepino, a pink cat, stands in the hatch and says: check it every minute. Cella, a grey tabby behind a round window, says: eleven and three, and the boat goes down, where it is quiet. When its clock turns from 9:00 to 11:00 her tail comes out of the water like a periscope, looks round and takes all the letters down at once. Inside, Pepino says: ...quiet morning. The words read: me opening it at eleven and three. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "inbox-twice-a-day",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "inbox-twice-a-day",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "abrir el correo a dos horas fijas en vez de cada minuto",
+  "blanco": "Cella y quien revisa la bandeja a cada rato",
+  "destinatario": "opens the inbox at set times, not every minute",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

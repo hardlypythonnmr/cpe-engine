@@ -1,0 +1,61 @@
+{
+  "slug": "answer-the-door-yourself-px",
+  "titulo": "Opening the door herself",
+  "clave": "2026-12-31|answer-the-door-yourself-px",
+  "sale_utc": "2026-12-31T14:05:00Z",
+  "caption": "Opening the door herself\n\nSomebody knocked at the bottom of the sea, and Cella went to the door herself.\n\nWalking over takes ten seconds, and the first thing the guest sees is a face. The rest of the ocean came in too.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Deep in an old brass submarine somebody knocks on the hatch. Frac, a black and white cat in a diving mask and snorkel, moves to answer it, but a grey tabby called Cella puts one paw out and goes herself. Behind the hatch stands the sea, upright like a visitor, with Marea, a white and orange cat, in the middle of it. Cella says: come on in! And in it comes. When the water has settled, Cella wears a fish on her head, and then she floats on her back with a mug of tea on her belly while the butler walks past along the bottom. Words: me opening the door myself. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "answer-the-door-yourself",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "answer-the-door-yourself",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "levantarse y abrir la puerta en vez de gritar que esta abierta",
+  "blanco": "Cella y quien le grita a la visita que pase",
+  "destinatario": "gets up and opens the door instead of shouting it's open",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

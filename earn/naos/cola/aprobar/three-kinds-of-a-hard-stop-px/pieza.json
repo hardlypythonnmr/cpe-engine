@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-a-hard-stop-px",
+  "titulo": "Three ways to say you leave at three",
+  "clave": "2027-01-01|three-kinds-of-a-hard-stop-px",
+  "sale_utc": "2027-01-01T21:35:00Z",
+  "caption": "Three ways to say you leave at three\n\nI used to check the time all through a chat. Then I started saying out at three.\n\nNaming a limit up front lets the other person plan the time, and lets you stop watching it.\n\nFor whoever names the time limit up front.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes where a big brown cat asks got a minute?. In a shop full of clocks a Siamese cat says sure. and keeps looking left and right at the time. The glancer. In a sunny street a pink cat without fur says sure. Gotta go! and is a small dot at the end of the street before the words are gone. The bolt. In front of a wooden hut in the snow, with a clock under its roof, Cella, a grey tabby, says sure. and out at three.; the clock strikes three, the door opens and Cella slides out on a board like the bird of a cuckoo clock. The heads-up. The text says: three kinds of a hard stop. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-a-hard-stop",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-a-hard-stop",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "poner un límite de tiempo",
+  "blanco": "Cella (y quien mira la hora sin decirlo)",
+  "destinatario": "names the time limit up front",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

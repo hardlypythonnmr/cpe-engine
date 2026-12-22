@@ -1,0 +1,61 @@
+{
+  "slug": "double-the-batch-px",
+  "titulo": "One pot, two dinners",
+  "clave": "2027-01-07|double-the-batch-px",
+  "sale_utc": "2027-01-07T15:35:00Z",
+  "caption": "One pot, two dinners\n\nCella cooks one pot and eats twice. The second bowl was her reflection's. Doubling the recipe adds five minutes tonight and takes a whole cooking night off the week.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A lake at night with a snowy mountain and its mirror image. Cella, a grey tabby, cooks one pot on a jetty, and her reflection does the same upside down in the water. A bowl of noodles appears, and a second one in the water. Cella says: two dinners. She empties hers, then pulls the bowl of her reflection out of the lake and eats that too. The reflection glares, gets up and walks away without her. Words on screen: me cooking once, eating twice. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "double-the-batch",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "double-the-batch",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -4.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hacer el doble de la receta y guardar la mitad",
+  "blanco": "Cella y quien cocina de cero cada noche",
+  "destinatario": "cooks once and eats twice",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

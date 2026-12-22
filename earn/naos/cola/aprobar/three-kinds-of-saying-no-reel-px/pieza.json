@@ -1,0 +1,61 @@
+{
+  "slug": "three-kinds-of-saying-no-reel-px",
+  "titulo": "Three ways to say no",
+  "clave": "2027-01-18|three-kinds-of-saying-no-reel-px",
+  "sale_utc": "2027-01-18T14:05:00Z",
+  "caption": "Three ways to say no\n\nI used to say yes to everything and resent it by Saturday. Then I started saying I can't this week.\n\nA clear no, said early, tends to cost the other person less than a yes that turns into a cancelled plan.\n\nFor whoever says a clear no and keeps it kind.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three small scenes where a Siamese cat says need you Saturday. In a mail room a black and white cat with a big stamp says sure, sure! and stamps YES on every letter and parcel of a moving belt, on Cella, a grey tabby who rides along, and on the forehead of the Siamese. The auto-yes. In a red armchair a black cat pulls the cord of the lamp; two yellow eyes close in the dark, and with the light on the place is empty. The ghost. On a kitchen counter Cella says can't this week. and shows a calendar where every day is a falling cup, then pushes one mug after the other over the edge and ticks them off. The clear no. The text says: three kinds of saying no. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "three-kinds-of-saying-no-reel",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "three-kinds-of-saying-no-reel",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "decir que no",
+  "blanco": "Cella (y quien dice que si y lo lamenta)",
+  "destinatario": "says a clear no and keeps it kind",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "tres-clases",
+  "modo": "Cella con música"
+}

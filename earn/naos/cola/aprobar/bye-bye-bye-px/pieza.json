@@ -1,0 +1,60 @@
+{
+  "slug": "bye-bye-bye-px",
+  "titulo": "Me and my friend ending the call",
+  "clave": "2026-12-27|bye-bye-bye-px",
+  "sale_utc": "2026-12-27T18:35:00Z",
+  "caption": "Me and my friend ending the call\n\nMe and my friend ending the call.\n\nGoodbyes drag because each side adds one more polite line. A clear last one, like talk tomorrow, ends it.\n\nSend it to the friend who never hangs up first.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, sits on her bed at night and waves at a phone with a small cream cat on the screen: bye! The cream cat, Arepa, answers from a dark blue cave with one more bye, and so it goes on, back and forth. Cella is already asleep when a heap of her own blanket lights up from inside and says yep, bye. She pulls the blanket down, there is Arepa with a phone, they look at each other, and then they go on saying bye through the phones. Words on screen: me and my friend ending the call.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "bye-bye-bye",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "bye-bye-bye",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "conversación (despedirse y no colgar)",
+  "blanco": "Cella y quien tampoco cuelga primero",
+  "destinatario": "the friend who never hangs up first",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

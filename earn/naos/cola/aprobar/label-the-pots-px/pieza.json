@@ -1,0 +1,61 @@
+{
+  "slug": "label-the-pots-px",
+  "titulo": "Three small notes on three green pots",
+  "clave": "2027-01-01|label-the-pots-px",
+  "sale_utc": "2027-01-01T12:35:00Z",
+  "caption": "Three small notes on three green pots\n\nCella gives every pot a name: mint, basil, dill. A label takes ten seconds, and it keeps you from knowing \"the leafy one\" for a year. The fourth pot is still waiting for its name.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A sunny patio with ferns and a fountain. Cella, a grey tabby, looks at three clay pots with the same green leaves. She puts a label on each: mint, basil, dill. Every time a pot gets its name, a cat with leaves on its head comes up out of it. At the end Cella jumps into a fourth pot, with an empty label, and looks at us. Words on screen: me naming each pot. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "label-the-pots",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "label-the-pots",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ponerle nombre a cada maceta",
+  "blanco": "Cella y quien tiene plantas y no sabe cual es cual",
+  "destinatario": "writes the name on each pot",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

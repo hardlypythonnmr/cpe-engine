@@ -1,0 +1,61 @@
+{
+  "slug": "bookmark-not-the-fold-px",
+  "titulo": "A bookmark instead of the folded corner",
+  "clave": "2027-01-01|bookmark-not-the-fold-px",
+  "sale_utc": "2027-01-01T17:05:00Z",
+  "caption": "A bookmark instead of the folded corner\n\nShe stops mid-fold, finds a bookmark in the drawer and uses it. The corner stays flat.\n\nA bookmark is ten seconds to find, and a folded page is permanent.\n\nFor whoever finds a bookmark instead of folding the corner.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On the railing of an endless round library stands an open book taller than a cat. Cella, a grey tabby, presses a corner of the page down so that it stays folded, and the paper springs back and throws her off, three times. The last time she drops between the pages and the book claps shut. Then her head and paws come out on top and her striped tail hangs out below, like a ribbon: she is the bookmark. Opened again, she lies flat on the page, and a cream kitten on a ladder folds down the corner of her ear. Words on screen: me: folding the corner is fine. Found a bookmark. Page is flat. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "bookmark-not-the-fold",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "bookmark-not-the-fold",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "buscar un marcador en vez de doblar la esquina de la pagina",
+  "blanco": "Cella y quien dobla las paginas de sus libros",
+  "destinatario": "finds a bookmark instead of folding the corner",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

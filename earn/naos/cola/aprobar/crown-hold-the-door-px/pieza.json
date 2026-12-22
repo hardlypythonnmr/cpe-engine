@@ -1,0 +1,54 @@
+{
+  "slug": "crown-hold-the-door-px",
+  "titulo": "Hold the door or let it close?",
+  "clave": "2027-01-02|crown-hold-the-door-px",
+  "sale_utc": "2027-01-02T15:35:00Z",
+  "caption": "Hold the door or let it close?\nCella held it twice. Then she lay down in it.\nHold it or not?\n\nCloser to yourself.\n\nMore of this: link in bio.\n\n#relatable #doors #cella",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. An old brass lift with a folding gate, and over it a dial that can point to HOLD IT or to LET IT CLOSE. Cella, a grey tabby, is alone inside and the gate is closing when Pepino, a pink hairless cat, comes running. She looks smug, then guilty, and throws out her paws to hold it. She holds it again for Bruno, a huge brown cat. The words say She held it twice, a crown lands on her head and Pepino says clap. Then she lies down on the sill, neither in nor out, the gate bumps into her over and over, and the words ask: Hold it or not?",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "crown-hold-the-door",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "crown-hold-the-door",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "C"
+}

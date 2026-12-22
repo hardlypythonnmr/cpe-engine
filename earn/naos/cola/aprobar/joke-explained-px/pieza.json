@@ -1,0 +1,60 @@
+{
+  "slug": "joke-explained-px",
+  "titulo": "Me explaining my own joke",
+  "clave": "2026-12-27|joke-explained-px",
+  "sale_utc": "2026-12-27T17:05:00Z",
+  "caption": "Me explaining my own joke\n\nMe explaining my own joke.\n\nExplaining a joke rarely makes it funnier. Say it once, enjoy your own smile, and move on.\n\nSend it to the friend who says get it after every joke.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a big old lecture hall there is one listener, Brisa, a Siamese cat. Cella, a grey tabby, stands at the lectern under a slide of a cat plus a cucumber, says so I said, then boom, and laughs a lot. Brisa says mm. Cella pops up next to her, asks get it, Brisa says yeah with a very flat face, and Cella starts again with because and a slide full of arrows, number 1 of 47. Then she sees the red dot of her own laser pointer, leaps at the screen and slides down it on her claws. Words on screen: me explaining my own joke.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "joke-explained",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "joke-explained",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "humor (explicar el chiste)",
+  "blanco": "Cella (la que explica) y quien responde con un mm",
+  "destinatario": "the friend who says get it after every joke",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

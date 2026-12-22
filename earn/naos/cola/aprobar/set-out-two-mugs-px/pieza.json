@@ -1,0 +1,61 @@
+{
+  "slug": "set-out-two-mugs-px",
+  "titulo": "A second mug for whoever comes in next",
+  "clave": "2026-12-25|set-out-two-mugs-px",
+  "sale_utc": "2026-12-25T21:35:00Z",
+  "caption": "A second mug for whoever comes in next\n\nCella has the museum to herself at night, almost. She set out a second mug for the only other one who was still up.\n\nA second mug takes five seconds to set out.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night in a museum, a grey tabby called Cella stands on a glass case under the skeleton of a whale, with a mug of tea of her own, and pushes a second mug along with her paw and her nose. She puts a very long striped straw into it, up to the whale's mouth. The tea climbs the straw, an eye opens in the skull, and the skeleton blows a fountain of tea that rains back into both mugs. At the end she is asleep inside the whale's open mouth. Words: me setting out one for them too. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "set-out-two-mugs",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "set-out-two-mugs",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejar una segunda taza servida para quien se levanta despues",
+  "blanco": "Cella y quien prepara solo la taza propia",
+  "destinatario": "sets out a second mug for whoever gets up next",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

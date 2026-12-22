@@ -1,0 +1,60 @@
+{
+  "slug": "lost-my-own-point-px",
+  "titulo": "Me losing the point of my own story",
+  "clave": "2026-12-31|lost-my-own-point-px",
+  "sale_utc": "2026-12-31T20:05:00Z",
+  "caption": "Me losing the point of my own story\n\nMe losing the point of my own story.\n\nIf you lose the thread, repeat your last sentence out loud: that is usually right where it is.\n\nSend it to the friend who stops mid-story and asks what they were saying.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. New Year's Eve on a rooftop, a city at dusk below. Cella, a grey tabby, tells a story to Mocho, a dark tabby, while she bats a ball of red yarn along the ledge: so anyway... mhm. and then... The ball rolls off the roof, a firework opens, and she says wait... what was I saying? She sniffs the ledge and climbs on his head to look for it. He has had a paw on the thread all along, hands it back and says the dog, and the ball flies up and lands on her head. The text stays: me losing the point of my own story.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "lost-my-own-point",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "lost-my-own-point",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "conversación (perder el hilo de mi propia historia)",
+  "blanco": "Cella (la que cuenta) y quien la escucha con paciencia",
+  "destinatario": "the friend who stops mid-story and asks what they were saying",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

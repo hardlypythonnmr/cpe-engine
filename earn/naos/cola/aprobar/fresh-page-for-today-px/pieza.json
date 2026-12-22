@@ -1,0 +1,61 @@
+{
+  "slug": "fresh-page-for-today-px",
+  "titulo": "A clean sheet for Tuesday",
+  "clave": "2027-01-05|fresh-page-for-today-px",
+  "sale_utc": "2027-01-05T12:35:00Z",
+  "caption": "A clean sheet for Tuesday\n\nMonday comes off like a calendar page, and the whole new day is already there behind it. Cella keeps the old one as a blanket.\n\nA new page takes two seconds, and yesterday's list stops following you around.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A savanna at night, with a full Moon, is a page of a wall calendar marked Mon, and its lower corner is loose. Cella, a grey tabby, sniffs at the corner and pulls, and the whole night comes off: behind it is a bright yellow day marked Tue. The night drops on her head, so she keeps it as a blanket, Moon and all, and sleeps in full sun until a small cream kitten crawls in too. The words read: me: today gets a fresh page. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "fresh-page-for-today",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "fresh-page-for-today",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "empezar el dia en una pagina limpia en vez de seguir la de ayer",
+  "blanco": "Cella y quien arrastra la lista de ayer a hoy",
+  "destinatario": "starts the day on a fresh page, not yesterday's",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

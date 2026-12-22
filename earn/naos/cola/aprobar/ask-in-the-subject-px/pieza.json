@@ -1,0 +1,61 @@
+{
+  "slug": "ask-in-the-subject-px",
+  "titulo": "The question in the subject line",
+  "clave": "2027-01-06|ask-in-the-subject-px",
+  "sale_utc": "2027-01-06T15:35:00Z",
+  "caption": "The question in the subject line\n\nCella read the news, and the news was hi. The studio fell asleep. So she put the question on the screens, with a day under it.\n\nA subject line with the ask in it takes ten seconds to write, and it gets opened first.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A television news studio. Cella, a grey tabby, sits at the desk, and the only news on every screen is: hi. The crew, a big brown cat and a kitten with headphones, falls asleep. Then the screens change to yes, or, no, and the desk says: by Thursday. Everybody wakes up, and Cella walks up to the camera and keeps her paw on the glass until we answer. The words read: me: hi is a fine subject. Then: yes or no. by Thursday. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "ask-in-the-subject",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "ask-in-the-subject",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "poner lo que se pide en el asunto del correo",
+  "blanco": "Cella y quien manda un asunto que no dice nada",
+  "destinatario": "puts the ask in the subject line",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "rehearsed-comeback-3am-px",
+  "titulo": "Me at 3 a.m. winning an argument from 2019",
+  "clave": "2027-01-07|rehearsed-comeback-3am-px",
+  "sale_utc": "2027-01-07T18:35:00Z",
+  "caption": "Me at 3 a.m. winning an argument from 2019\n\nMe at 3 a.m., winning an argument from 2019. Unbeaten. Nobody else in the room, unless you count the mirror.\n\nThe comeback is perfect. The other person went to sleep years ago.\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "At 3:12 a.m., by the light of a crescent moon, Cella, a grey tabby, argues with herself in a tall mirror, nose to nose. She wins: the cat in the mirror hangs its head and walks out of the picture, and Cella stares at an empty mirror. Then the other one leans back in from the side, eyes narrow, with one more thing to say. The words on screen: me at 3 a.m. winning an argument from 2019.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "rehearsed-comeback-3am",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "rehearsed-comeback-3am",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "C",
+  "tema": "rumiación",
+  "blanco": "Cella (y quien ensaya peleas viejas)",
+  "destinatario": "the friend who rehearses arguments at night",
+  "cara": "A",
+  "tipo": "CM"
+}

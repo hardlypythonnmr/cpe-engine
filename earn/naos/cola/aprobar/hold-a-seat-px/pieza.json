@@ -1,0 +1,61 @@
+{
+  "slug": "hold-a-seat-px",
+  "titulo": "A book on the seat until you arrive",
+  "clave": "2026-12-30|hold-a-seat-px",
+  "sale_utc": "2026-12-30T14:05:00Z",
+  "caption": "A book on the seat until you arrive\n\nA whole armchair, held up until you arrive\n\nA seat somebody is holding says you were expected, and that is often the warmest part of arriving.\n\nFor whoever keeps the next seat free.\n\nCloser to yourself.\n\nMore of this: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. By a big bonfire at night Cella, a grey tabby, stands on her hind legs and holds a whole red armchair over her head. Arepa, a small cream cat, jumps into it and is shaken off. Bruno, a huge brown long-haired cat, walks in; Cella says it's yours, Bruno sits down up there, she nearly folds and then pushes back up, and Bruno says you're the best. In the end Arepa sits on top of Bruno and Cella is still holding them all. Words on screen: me holding you a seat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "hold-a-seat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "hold-a-seat",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "guardar un lugar para quien llega (el libro en la silla)",
+  "blanco": "Cella (y quien guarda el asiento de al lado)",
+  "destinatario": "keeps the next seat free",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

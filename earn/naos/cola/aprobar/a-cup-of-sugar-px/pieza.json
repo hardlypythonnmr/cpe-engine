@@ -1,0 +1,61 @@
+{
+  "slug": "a-cup-of-sugar-px",
+  "titulo": "A cup of sugar, and the neighbor lights up",
+  "clave": "2026-12-28|a-cup-of-sugar-px",
+  "sale_utc": "2026-12-28T23:05:00Z",
+  "caption": "A cup of sugar, and the neighbor lights up\n\nCella needed a cup of sugar, and Nona took it out of her own wall. Now they both have a view.\n\nA small favor asked next door says I trust you, and most neighbors are glad to hear it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a mountain top at sunrise stands an igloo built of sugar cubes, with warm light inside. A grey tabby called Cella knocks, an empty mug beside her, and asks: a cup of sugar? Her neighbor Nona, a calico cat, says: oh, of course! She pulls one cube out of her own wall and drops it into the mug. Cella looks up, the house trembles and comes down in a white cloud. In the ruins Cella licks her sugar cube, and then both sit with their tea and watch the sunrise. Words: me asking the neighbor for one small thing. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "a-cup-of-sugar",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "a-cup-of-sugar",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "pedirle al vecino una sola cosa chica (una taza de azucar)",
+  "blanco": "Cella y quien no le pide nada al vecino",
+  "destinatario": "knocks to ask the neighbor for one small thing",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

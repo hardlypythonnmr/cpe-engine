@@ -1,0 +1,61 @@
+{
+  "slug": "wait-for-the-last-plate-px",
+  "titulo": "Fork down until the last plate lands",
+  "clave": "2027-01-01|wait-for-the-last-plate-px",
+  "sale_utc": "2027-01-01T18:35:00Z",
+  "caption": "Fork down until the last plate lands\n\nCella puts the taco back until the last plate has landed. Waiting costs a minute, and then everyone starts at the same moment instead of one by one. Nobody had said where to dig.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A picnic in a red desert at sunset. Cella, a grey tabby, is already eating her taco while Nona, a calico, is still handing out plates. The others look at her, and she puts it back, one bite short. When the last plate has landed she says: dig in! All four cats dive head first into the sand, and only their hind legs and tails stick out in front of the full plates. At the end a grey paw comes up and takes the taco down. Words on screen: me starting while they're still serving. Waited for the last plate. We started together. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "wait-for-the-last-plate",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "wait-for-the-last-plate",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "esperar a que todos tengan el plato para empezar a comer",
+  "blanco": "Cella y quien empieza a comer mientras sirven a los demas",
+  "destinatario": "waits until everyone is served",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "fridge-again-px",
+  "titulo": "Me opening the fridge again like it restocked",
+  "clave": "2026-12-27|fridge-again-px",
+  "sale_utc": "2026-12-27T15:35:00Z",
+  "caption": "Me opening the fridge again like it restocked\n\nMe opening the fridge again like it restocked.\n\nSame shelf, same jar, same light. You are not checking the fridge, you are checking if something changed.\n\nSend it to the friend who refreshes everything.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dark kitchen at night with corn cakes left on the stove. Cella, a grey tabby, opens the fridge: one jar. She walks away, comes back, opens it again and stares in: the same jar. Then she ambushes it with a leap, throws out the shelves, jumps in and the door shuts with her tail outside. When it opens again she sits inside with the jar on her head. Words on screen: me opening the fridge again like it restocked.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "fridge-again",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "fridge-again",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hábitos de casa (revisar lo que no cambia)",
+  "blanco": "Cella (y quien abre la nevera otra vez)",
+  "destinatario": "the friend who refreshes everything",
+  "cara": "A",
+  "tipo": "CM"
+}

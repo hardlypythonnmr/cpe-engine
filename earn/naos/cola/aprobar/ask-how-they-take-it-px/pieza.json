@@ -1,0 +1,61 @@
+{
+  "slug": "ask-how-they-take-it-px",
+  "titulo": "Asking how they take it first",
+  "clave": "2026-12-27|ask-how-they-take-it-px",
+  "sale_utc": "2026-12-27T22:20:00Z",
+  "caption": "Asking how they take it first\n\nCella takes her tea green, with bubbles and a fish. So that is how she served it, until she asked.\n\nOne question costs a second, and the cup is right the first time.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In an old laboratory full of glowing flasks, a grey tabby called Cella serves tea the way she drinks it: green, bubbling, with a fish tail sticking out. Her guest, a cream and brown cat called Brisa, stares at it. Cella asks: how do you take it? Brisa says: a little milk, please. Cella brings a pipette and lets one single drop fall; the tea turns creamy and Brisa is happy. Cella drinks her own, hiccups, and floats off turning slowly inside a green bubble. Words: me: they take it like me. asked. she takes it with milk. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "ask-how-they-take-it",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "ask-how-they-take-it",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntarle a la visita como toma el cafe antes de servirlo",
+  "blanco": "Cella y quien sirve la taza como le gusta a uno",
+  "destinatario": "asks how their guest takes it before pouring",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

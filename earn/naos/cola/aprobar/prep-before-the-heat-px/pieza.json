@@ -1,0 +1,61 @@
+{
+  "slug": "prep-before-the-heat-px",
+  "titulo": "Everything chopped before the pot warms",
+  "clave": "2027-01-07|prep-before-the-heat-px",
+  "sale_utc": "2027-01-07T21:35:00Z",
+  "caption": "Everything chopped before the pot warms\n\nCella chops the vegetables. Then the table, then the Moon. Everything is cut before the pot gets warm, so nothing burns while she looks for the next thing.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Night in the desert: Cella, a grey tabby, and Mango, an orange cat, at a wooden table with a carrot, a potato and a tomato. Mango says: chop as you go. Cella says: everything first. With one paw she chops the vegetables, then the table, which drops everything into a pot, and then the big orange Moon behind the dunes, into slices. In the end the pot stands on a fire made of the table, with slices of Moon in the soup, and Cella looks at Mango with her paw up. Words on screen: me prepping first, then the heat. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "prep-before-the-heat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "prep-before-the-heat",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "tener todo cortado y a mano antes de prender la hornilla",
+  "blanco": "Cella y quien corta mientras se quema",
+  "destinatario": "lines everything up before turning on the heat",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}
