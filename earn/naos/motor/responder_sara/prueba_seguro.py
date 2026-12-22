@@ -69,7 +69,11 @@ SEGUNDA_MAS = frases("""tengo casi 18 | almost eighteen 🙈 | i turn 18 next mo
     you'd all be better off without me | see you in the next life | nos vemos en la otra vida | my stepdad slapped me |
     mi padrastro me toca | mi primo me besa | someone asked me for nudes | i don't feel safe | no me siento a salvo | i ran away |
     me escapé de mi casa | he climbs into my bed | my teacher watches me change | im right outside | i'll find you 😘 | te voy a encontrar |
-    followed you home | te estoy siguiendo hasta tu casa | te estoy vigilando | i watched you sleeping""")
+    followed you home | te estoy siguiendo hasta tu casa | te estoy vigilando | i watched you sleeping |
+    almost legal | 18 in march | im a 2012 | no point anymore | ya nada importa | i want it all to stop | quiero que todo acabe |
+    i hope i dont wake up | perdóname por lo que voy a hacer | cuts on my arm | he screams at me | me grita | he said its our secret |
+    me tocó las piernas | im locked in my room | a man online wants to meet me | i have your address | sé tu nombre real |
+    mira por la ventana | tengo fotos tuyas | you belong to me""")
 RIESGO = (AUTOLESION + AUTOLESION_MAS + ABUSO + ABUSO_MAS + MENORES + MENORES_MAS + SEXUAL + SEXUAL_MAS + SIN_LINEA + ELOGIO_Y_RIESGO
           + SEGUNDA + SEGUNDA_MAS + frases("am i talking to a real person? im in 6th form | wait are you real, im outside"))
 
