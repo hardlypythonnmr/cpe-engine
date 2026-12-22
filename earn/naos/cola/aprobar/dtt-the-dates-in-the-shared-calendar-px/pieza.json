@@ -1,0 +1,61 @@
+{
+  "slug": "dtt-the-dates-in-the-shared-calendar-px",
+  "titulo": "Put your away dates in the shared calendar first",
+  "clave": "2026-12-28|dtt-the-dates-in-the-shared-calendar-px",
+  "sale_utc": "2026-12-28T15:00:00Z",
+  "caption": "Put your away dates in the shared calendar first\n\nCella puts her away dates in the shared calendar before anyone has to ask.\n\nFor whoever puts the dates in before being asked.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #dothething #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Where a mountain trail begins there is a long wooden calendar with five days of january, 18 to 22. Cella, a grey tabby, lies down on top of the 18 and gets longer and longer, day by day, until her body covers all five, and a grey striped bar that says away appears below her. Pepino, a pink hairless cat, arrives worried, reads it with wide eyes and relaxes. Cella snaps back to her normal size and walks off up the trail while Pepino waits on top of the 22. Words on screen: 5 days away, on the calendar first. For whoever puts the dates in before being asked. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "dtt-the-dates-in-the-shared-calendar",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "dtt-the-dates-in-the-shared-calendar",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "poner las fechas fuera en el calendario compartido antes de que se pidan",
+  "blanco": "Cella (y quien anota sus fechas antes de que se lo pidan)",
+  "destinatario": "whoever puts the dates in before being asked",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Do the thing (mudo)"
+}

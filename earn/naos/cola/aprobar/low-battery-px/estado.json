@@ -1,0 +1,31 @@
+{
+ "slug": "low-battery-px",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-04T14:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "de6f51fe7a842a939996765e02c2102cf10875c3e86f37ef46ec2ba4d5b16660",
+ "hashes": {
+  "reel": "ce5be3e36332d6c9c06da7e864603518778f1d8606c4efce6bb19eed68ee05ec"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T13:13:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
+  "decidido_utc": "2026-12-22T13:13:00Z",
+  "version": 1,
+  "hash_contenido": "de6f51fe7a842a939996765e02c2102cf10875c3e86f37ef46ec2ba4d5b16660",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T13:13:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
+  "registrado_utc": "2026-12-22T14:13:11Z"
+ }
+}

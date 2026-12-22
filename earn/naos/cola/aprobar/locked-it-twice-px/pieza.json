@@ -1,0 +1,60 @@
+{
+  "slug": "locked-it-twice-px",
+  "titulo": "Me checking the door again",
+  "clave": "2026-12-26|locked-it-twice-px",
+  "sale_utc": "2026-12-26T15:35:00Z",
+  "caption": "Me checking the door again\n\nMe checking the door again.\n\nSay \"locked\" out loud while you do it: a check you actually noticed is easier to remember later.\n\nSend it to the friend who walks back to try the handle once more.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On the Moon, with the Earth in the sky, a green front door stands alone with a red doormat and no house round it. Cella, a grey tabby, floats over in slow hops, tries the handle and says: locked. She leaps back, stops with wide eyes and says: did I? This time she goes round behind the door, rattles it from the inside and says: locked! Words on screen: me checking the door again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "locked-it-twice",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "locked-it-twice",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "salir de casa (comprobar la puerta otra vez)",
+  "blanco": "Cella (y quien vuelve a probar la manija)",
+  "destinatario": "the friend who walks back to try the handle once more",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base"
+}

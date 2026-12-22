@@ -1,0 +1,60 @@
+{
+  "slug": "why-did-i-come-here-px",
+  "titulo": "Me walking into the kitchen and forgetting why",
+  "clave": "2027-01-03|why-did-i-come-here-px",
+  "sale_utc": "2027-01-03T20:05:00Z",
+  "caption": "Me walking into the kitchen and forgetting why\n\nMe walking into the kitchen and forgetting why.\n\nThe errand did not leave. It is waiting back in the other room, where you had the idea.\n\nSend it to the friend who has done this twice today.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, comes through a door into a sunny kitchen with a milk bottle in the thought cloud over her head. The cloud does not fit through the door and stays behind, and she stops, puzzled. She goes back under the cloud, remembers, runs in again and loses it again. At the end she sits inside the open fridge, right next to the milk, staring at us, and the door closes. The words on screen: me walking into the kitchen and forgetting why.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "why-did-i-come-here",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "why-did-i-come-here",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "memoria (olvidar a qué fue)",
+  "blanco": "Cella (y quien entra a un cuarto y olvida por qué)",
+  "destinatario": "the friend who does this twice a day",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base"
+}

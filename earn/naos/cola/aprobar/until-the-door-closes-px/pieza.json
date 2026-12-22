@@ -1,0 +1,61 @@
+{
+  "slug": "until-the-door-closes-px",
+  "titulo": "Cella stays until the door closes",
+  "clave": "2026-12-26|until-the-door-closes-px",
+  "sale_utc": "2026-12-26T17:05:00Z",
+  "caption": "Cella stays until the door closes\n\nCella stayed on the platform until the train was gone. Then it came round again.\n\nPeople remember a visit mostly by how it ended, so the last few seconds count for more than their length suggests.\n\nSend it to the friend who waves from the window until you turn the corner.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no words, with music. In a golden metro station Cella, a grey tabby, and Bruno, a huge brown cat, bump heads to say goodbye. He gets on the train, the door shuts on his fluffy tail, and she tucks it in after him. The train slides away while he runs from window to window to keep waving, and she goes on waving at the empty track with a sad face. Behind her the same train comes round again with Bruno at the window, and he hops out to say goodbye once more.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "until-the-door-closes",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "until-the-door-closes",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "despedirse (quedarse hasta que la otra se va)",
+  "blanco": "Cella y quien se despide en la puerta",
+  "destinatario": "the friend who waves from the window until you turn the corner",
+  "cara": "A",
+  "tipo": "NW",
+  "variante": "no-words",
+  "modo": "No words"
+}
