@@ -14,8 +14,10 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 ## Voice, sorting and story (N, 21 Dec 2026)
 
 - **Line banks (N, 22 Dec 2026):** `banco_sara.py` composes each reply from `../lotes/sara/` (opener, middle about the post or
-  topic, closer, bio tag), personalised by code with no model call; `replies.json` is the fallback. In this mode a possible minor,
-  or something sensitive earlier in a message thread, gets no reply. A weekly session writes the lines: `../lotes/LEEME.md`.
+  topic, wink), short and flirty, personalised by code with no model call; `replies.json` is the fallback. Every reply ends with
+  a wink and about 3 in 5 name the bio (N: "shorter but also always the go to the link wink"), so in this mode the rule below that
+  every line names the bio does not hold; a bad day and a boundary get neither, link and content questions always name the bio. A
+  possible minor, or something sensitive earlier in a message thread, gets no reply. A weekly session writes the lines: `../lotes/LEEME.md`.
 - Lines: paisa Spanish (voseo) and English for every category; Arabic, Hebrew, Russian and Japanese only for greeting, praise, real_ai, whereabouts and ask_needs, and only for short messages with no negation. Anything else in those, and any other script, gets no reply. None of the four was checked by a native speaker.
 - Categories: praise, flirty, emoji, greeting, how_are_you, morning, night, wish, good_day, bad_day, miss_you, whereabouts, origin, plans, ask_needs, compute, outfit, link_ask, content_ask, christmas, new_year, vote, money_or_gifts, meet_or_contact, boundary (explicit asks), real_ai, the story threads, privado (DM only) and open (no rule placed it: a neutral question back).
 - Her link: every line names the bio except bad_day, boundary and open (`sin_bio`); the output control enforces both directions.

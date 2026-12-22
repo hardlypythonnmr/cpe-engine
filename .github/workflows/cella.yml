@@ -2,7 +2,7 @@
 # "creatively beautifully and on its own within limits"). Code, rules and limits: earn/naos/motor/comentarios/ (LEEME.md).
 # WORDS: with N's plan secret (CLAUDE_CODE_OAUTH_TOKEN) escritora.py writes each reply live: Claude Code with no tools, seeing no
 # other secret. Without it, or when that call fails, lines written ahead by a weekly session (motor/lotes/) are picked by fixed
-# rules: no model, and silence whenever unsure. No billed API key is passed in: that needs N's yes first.
+# rules: no model, and silence on anything delicate. No billed API key is passed in: that needs N's yes first.
 # POSTS:  cella.py, with INSTAGRAM_TOKEN (YouTube too once its secrets exist). It checks every line before it goes out.
 # Mode: comentarios/modo.txt and modo_dm.txt (apagado | simulacro | enviar), or the `modo` input by hand. enviar also needs
 # the repo variable PUBLICAR_NAOS = on; direct messages also need CELLA_DM = on (off until Meta approves messaging).

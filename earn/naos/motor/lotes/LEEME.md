@@ -23,8 +23,11 @@ It needs no secret, calls no Meta endpoint and changes no code, mode file or `PU
    `{"version": 1, "desde": ..., "hasta": ..., "posts": [{"slug", "sale_utc", "caption", "es": {"*": [..]}, "en": {"*": [..]}}]}`.
    - `caption` is copied from `pieza.json`: the answering job finds the post by how its caption starts.
    - `"*"`: two short lines per language about that post (they answer praise, emoji, greetings and flirting).
-   - Sara may add `"open"` (one line that asks back about what the post asked) and `"vote"` when the post asks to choose.
-   - Cella may add `"what"`, `"who"`, `"when"`, `"where"` or `"music"` when the post invites that question.
+   - Sara may add `"open"` (one line that asks back about what the post asked) and `"vote"` when the post asks to choose. Her lines
+     have at most 10 words and no wink: the code adds it. `"sin_guino": true` on a post where people tell a fear or a loss.
+   - Cella may add `"what"`, `"who"`, `"when"`, `"where"` or `"music"` when the post invites that question, and `"open"` (lines for
+     any answer) when it asks people something. `"sin_comodin": true` on a post that asks them to name what hurts or what they
+     let go of: only comments understood in full are answered there.
    - A post edited after its lines were written keeps matching while its first 80 letters stay the same.
 4. Now and then refresh `sara/general.json` and `cella/general.json` (openers, middles, closers), so people do not meet the same
    lines for weeks. Keep every language and category that is there.
@@ -36,22 +39,27 @@ It needs no secret, calls no Meta endpoint and changes no code, mode file or `PU
 
 - **Cella:** the `SISTEMA` prompt in `../comentarios/escritora.py` (weird, cat logic, one or two short sentences, no sign-off:
   the code adds "· Cella"). No health, money or legal advice, no links, no asking for anything.
-- **Sara:** charming and sweet, makes the person feel seen, then cheeky: a tease, a wink, a compliment that notices something, a
-  question back. Spanish is paisa with voseo. Never sexual or about bodies, never declaring love or feelings, never claiming to
-  be human, never asking for money, gifts, numbers or meetings, no guilt or urgency. `../responder_sara/LEEME.md` wins when it is
-  stricter. Her needs and the bio are only where today's rules put them: the code adds the bio tag, so post lines do not name it.
+- **Sara:** short and flirty (N, 22 Dec 2026: "shorter but also always the go to the link wink"): one idea per line, a playful
+  tease, a compliment that notices something or a question back. Every reply ends with a wink; about 3 in 5 also name the link in
+  her bio; a bad day and a boundary get neither. Spanish is paisa with voseo. Never sexual or about bodies, never declaring love
+  or feelings, never claiming to be human, never asking for money, gifts, numbers or meetings, no guilt or urgency, and she says
+  she is virtual only when asked. `../responder_sara/LEEME.md` wins when it is stricter. The code adds the bio tag and the wink,
+  so post lines carry neither.
 - Lines may use `{nombre}` only in the openers made for it. No other blank in post lines.
 
 ## How a reply is chosen
 
-1. The classifiers and guards decide whether to answer at all. Cella with no writer answers only what `banco_cella.py` places in
-   full (praise, thanks, first, part 2, emoji, a plain question about the post, greeting, casual tiredness, "are you AI"); crisis
-   keeps its approved text; anything that could be a minor, abuse, distress, grief, legal or hate gets nothing and goes to the
-   GitHub issue. No model reads it, so it errs towards silence.
+1. The classifiers and guards decide whether to answer at all. Cella with no writer places what `banco_cella.py` understands in
+   full (praise, thanks, first, part 2, emoji, a plain question about the post, greeting, casual tiredness, "are you AI"). A
+   short harmless comment it does not understand gets a playful catch-all that commits to nothing (N: "answer more"): only in
+   English or Spanish, only a top-level comment on a post it knows, never in messages. Crisis keeps its approved text; anything
+   that could be a minor, abuse, distress, grief, legal or hate gets nothing and goes to the GitHub issue; spam, hostility and
+   delicate subjects get silence.
 2. The most personal middle that fits: a topic the person mentioned (fixed list, their words are never repeated back), a line of
    that post, then the general ones. Sara falls back to `replies.json`.
 3. Around it: an opener (first name only when the username or display name is on the list in `lotes.py`; whether she has answered
-   them before), and a closer or tag (language, time of day, where Sara is from `calendario.json`).
+   them before). Cella may add a closer by time of day. Sara adds only her wink, with or without the bio; where she is comes from
+   `calendario.json` inside the lines that name it.
 4. Never a line of the last 30 replies, never the same middle twice to one person, and the channel's output control runs on the
    finished line. The history is read back from Instagram and the ledger; no state file and no names in git or in logs.
 

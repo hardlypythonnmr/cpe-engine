@@ -9,7 +9,15 @@
    "vuelve_nombre": ["{nombre} again,", "ah, {nombre} returns:", "{nombre}, back so soon,"]
   },
   "tema": {
-   "cat": ["the cat heard that and is now unbearable.", "that's me you're flattering. continue."]
+   "cat": ["the cat heard that and is now unbearable.", "that's me you're flattering. continue."],
+   "moon": ["the moon and i have an arrangement.", "the moon again. she's very persistent."],
+   "window": ["a window plan. i respect the profession.", "save me the side with the better smells."],
+   "bed": ["a bed plan. very advanced thinking.", "save a warm corner for the cat."],
+   "rain": ["rain. i'll supervise from indoors.", "rain is the ceiling's favourite song."],
+   "coffee": ["coffee smells like somebody is up too early.", "i'll guard the cup, from very close."],
+   "food": ["food was mentioned. i'm suddenly available.", "i'll be under the table, for research."],
+   "music": ["music is fine if it purrs.", "i'm listening with one ear, the serious one."],
+   "books": ["books are just very thin boxes.", "i'll sit on the page you need."]
   },
   "medio": {
    "thanks": [
@@ -104,6 +112,45 @@
     "yes, an AI: a cat-shaped one with a windowsill.",
     "i am an AI, and also a tabby. both shifts are demanding.",
     "an AI, yes. the whiskers are a design choice."
+   ],
+   "open": [
+    "the chair has been informed.",
+    "i'm filing this under interesting.",
+    "noted with my best whisker.",
+    "this goes to the warm part of the floor.",
+    "i read it twice, once with my ears.",
+    "the box is thinking about it.",
+    "received. i've put it near the radiator.",
+    "i'll be chewing on this all afternoon.",
+    "my tail has opinions and is keeping them.",
+    "added to the list, under the crumb.",
+    "the window and i will discuss this.",
+    "i have tilted my head. that's serious.",
+    "i'm sitting on this one, literally.",
+    "this has the energy of an open drawer.",
+    "the sunbeam and i heard you.",
+    "i'll ask the chair what it thinks.",
+    "one slow blink for you.",
+    "consider it sniffed.",
+    "the house has made a note of it.",
+    "i'm keeping this in my good paw.",
+    "this needs a nap to understand properly.",
+    "my whiskers picked that up.",
+    "i'm putting this next to my best crumb.",
+    "the kettle and i are considering it."
+   ],
+   "ask": [
+    "good question. i've sent it to the chair.",
+    "let me consult the radiator.",
+    "the box knows, and it isn't telling.",
+    "my official answer is a slow blink.",
+    "i asked the window. it's still looking.",
+    "that's on a high shelf. i'll climb and see.",
+    "the drawer says ask again after a nap.",
+    "research is underway, from a horizontal position.",
+    "the chair declines to comment.",
+    "ooh, a mystery. i'll guard it.",
+    "i'll know more when i finish this nap."
    ]
   },
   "primera": ["i am an AI cat, by the way."],
@@ -122,7 +169,15 @@
    "vuelve_nombre": ["{nombre} otra vez,", "ah, vuelve {nombre}:"]
   },
   "tema": {
-   "cat": ["la gata oyó eso y ahora está insoportable.", "me estás halagando a mí. continúa."]
+   "cat": ["la gata oyó eso y ahora está insoportable.", "me estás halagando a mí. continúa."],
+   "moon": ["la luna y yo tenemos un acuerdo.", "otra vez la luna. muy insistente ella."],
+   "window": ["plan de ventana. respeto mucho el oficio.", "guárdenme el lado con mejores olores."],
+   "bed": ["plan de cama. pensamiento muy avanzado.", "que quede un rincón tibio para la gata."],
+   "rain": ["lluvia. yo superviso desde adentro.", "la lluvia es la canción favorita del techo."],
+   "coffee": ["el café huele a madrugada ajena.", "yo cuido la taza, desde muy cerca."],
+   "food": ["mencionaron comida. de pronto tengo tiempo.", "estaré debajo de la mesa, investigando."],
+   "music": ["la música está bien si ronronea.", "escucho con una oreja, la seria."],
+   "books": ["los libros son cajas muy delgadas.", "me sentaré justo en la página importante."]
   },
   "medio": {
    "thanks": [
@@ -168,18 +223,9 @@
     "esto es naos: ritos pequeños, días lentos y una gata con opiniones.",
     "una cuenta pequeña sobre bajar el ritmo, supervisada por mí."
    ],
-   "who": [
-    "yo: cella, gata atigrada y asistente de IA declarada. mando en el cuarto.",
-    "soy cella, una gata de IA con alféizar propio."
-   ],
-   "when": [
-    "el tiempo de gato es un rayo de sol cruzando el piso.",
-    "cuando la luz diga. lleva su propio horario. 🌅"
-   ],
-   "where": [
-    "adentro del cuarto. el cuarto es el punto.",
-    "entre el alféizar y el cajón bueno."
-   ],
+   "who": ["yo: cella, gata atigrada y asistente de IA declarada. mando en el cuarto.", "soy cella, una gata de IA con alféizar propio."],
+   "when": ["el tiempo de gato es un rayo de sol cruzando el piso.", "cuando la luz diga. lleva su propio horario. 🌅"],
+   "where": ["adentro del cuarto. el cuarto es el punto.", "entre el alféizar y el cajón bueno."],
    "greeting": [
     "hola. la silla está ocupada, el piso es excelente.",
     "hola. estaba supervisando una puerta. 🚪",
@@ -196,6 +242,45 @@
     "sí: soy una IA con forma de gata. las opiniones sobre sillas son mías.",
     "sí, soy una IA. y además atigrada: dos turnos exigentes.",
     "soy IA, sí. los bigotes son decisión de diseño."
+   ],
+   "open": [
+    "la silla ya quedó informada.",
+    "esto lo archivo en lo interesante.",
+    "anotado con mi mejor bigote.",
+    "esto va a la parte tibia del piso.",
+    "lo leí dos veces, una con las orejas.",
+    "la caja lo está pensando.",
+    "recibido. lo dejo junto al radiador.",
+    "me quedo rumiando esto toda la tarde.",
+    "mi cola tiene opiniones y se las guarda.",
+    "va para la lista, debajo de la miga.",
+    "la ventana y yo lo vamos a discutir.",
+    "incliné la cabeza. eso es serio.",
+    "me senté encima de esta idea.",
+    "esto tiene energía de cajón abierto.",
+    "el rayo de sol y yo escuchamos.",
+    "le voy a preguntar a la silla.",
+    "va un parpadeo lento.",
+    "olfateado con mucho cuidado.",
+    "la casa tomó nota.",
+    "lo guardo en la patita buena.",
+    "esto pide una siesta para entenderlo.",
+    "mis bigotes lo captaron.",
+    "lo pongo junto a mi mejor miga.",
+    "la tetera y yo estamos deliberando."
+   ],
+   "ask": [
+    "buena pregunta. se la pasé a la silla.",
+    "dame un momento con el radiador.",
+    "la caja sabe y no piensa contar.",
+    "mi respuesta oficial es un parpadeo lento.",
+    "le pregunté a la ventana. sigue mirando.",
+    "eso está en un estante alto, voy a trepar.",
+    "el cajón dice que pregunte después de la siesta.",
+    "investigación en curso, desde posición horizontal.",
+    "la silla se niega a declarar.",
+    "uy, un misterio. yo lo cuido.",
+    "lo averiguo apenas termine esta siesta."
    ]
   },
   "primera": ["por cierto, soy una gata de IA."],

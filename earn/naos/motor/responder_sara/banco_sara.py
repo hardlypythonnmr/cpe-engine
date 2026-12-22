@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """banco_sara.py: Sara's replies composed from the batch banks (motor/lotes/, see its LEEME.md). No model.
 
-responder.py still decides whether she answers at all and what kind of message it is. This picks the words: an opener (by name,
-returning, playful), a middle (about a topic they named, else about the post, else general), a beat or a question (by hour and by
-where she is) and the bio tag where today's rules put it. When the bank has nothing fit, the line comes from replies.json as before.
-It is also stricter than responder.py about who may be a minor, because the composed lines tease more.
+responder.py still decides whether she answers at all and what kind of message it is. This picks the words, short and flirty (N,
+22-dec-2026: "shorter but also always the go to the link wink"): maybe an opener (by name, returning, playful), one middle (about a
+topic they named, else about the post, else general) and a wink. About 3 in 5 replies name the link in her bio inside that wink;
+the rest only wink. A bad day and a boundary get no wink and no link. When the bank has nothing fit, the line comes from
+replies.json as before. It is also stricter than responder.py about who may be a minor, because these lines tease more.
 """
 import os
 import re
@@ -18,7 +19,10 @@ import veto as V  # noqa: E402
 
 FIJAS = ("privado", "privado_ok")   # the Close Friends flow reads her own lines back (_lineas_re): they stay as in replies.json
 SUAVES = ("bad_day", "open", "boundary", "money_or_gifts", "meet_or_contact", "real_ai", "ask_needs", "compute", "link_ask")
-SIN_CIERRE = ("open", "boundary", "money_or_gifts", "meet_or_contact", "real_ai", "ask_needs", "compute", "link_ask")
+GUINO = "\U0001F609"                                 # every reply ends with it,
+SIN_GUINO = ("bad_day", "boundary")                  # except to someone having a bad day or past a limit
+BIO_SIEMPRE = ("link_ask", "ask_needs", "compute")   # the link is the answer there
+BIO_DE_CINCO = 3                                     # elsewhere: her bio in about 3 replies of every 5
 TODO_POST = ("praise", "flirty", "emoji", "greeting")                       # a post's "*" lines fit these
 DEL_POST = TODO_POST + ("vote", "outfit", "whereabouts", "content_ask", "open")   # and these may have lines of their own on a post
 CON_TEMA = ("praise", "flirty", "emoji", "greeting")   # elsewhere a topic line would replace the answer to what was said
@@ -28,6 +32,11 @@ USUARIO_JOVEN = r"(?<!\d)20(09|1[0-5])(?!\d)"   # a birth year in the username (
 
 def cargar(carpeta=None):
     return L.cargar("sara", carpeta)
+
+
+def toca_bio(historial):
+    """True when the next reply should name her bio: fewer than BIO_DE_CINCO of the last four did."""
+    return sum(bool(re.search(R.MENCION_BIO, t, re.I)) for t in historial.ultimas(4)) < BIO_DE_CINCO
 
 
 _CUMPLIDO = (r"(?:(?:pero|ay|uy|wow|que|q|muy|tan|so|very) )*(?:lind[oa]|bonit[oa]|hermos[oa]|precios[oa]|divin[oa]|bell[oa]|espectacular|nice|great|pretty)"
@@ -78,6 +87,9 @@ def _de_siempre(cat, lang, semilla, ahora, control, historial, cuenta):
             continue
         # the AI truth and the Close Friends steps go out even if the words repeat
         if cat == "real_ai" or cat in FIJAS or not historial.igual(linea, vistas):
+            guinada = f"{linea} {GUINO}"
+            if cat not in FIJAS + SIN_GUINO and not linea.endswith(GUINO) and control(guinada, cat):
+                linea = guinada
             return linea, linea, linea
     return None
 
@@ -125,7 +137,7 @@ def _componer(banco, cat, lang, texto, cuenta, historial, control, ahora, semill
 
     if cat.startswith("hilo:"):
         hilo = next(h for h in R.CAL["hilos"] if h["id"] == cat[5:])
-        niveles, cierres, colas = [hilo.get(lang, hilo["en"])], (lambda m: [""]), (lambda m: [""])
+        niveles, cierres, colas = [hilo.get(lang, hilo["en"])], (lambda m: [""]), (lambda m: [GUINO])
     else:
         niveles = []
         de_tema = []
@@ -138,7 +150,10 @@ def _componer(banco, cat, lang, texto, cuenta, historial, control, ahora, semill
             claves = []
         del_post = banco.lineas_post(entrada, lang, *claves) if claves else []
         niveles.append(del_post)
-        niveles.append(banco.parte(lang, "medio", cat))
+        generales = banco.parte(lang, "medio", cat)
+        if cat == "greeting":   # some hellos know what time it is where she writes from
+            generales += banco.parte(lang, "franja", L.franja(ahora, L.HUSOS.get(tramo["lugar"], R.CAL["zona_horas"])))
+        niveles.append(generales)
         niveles = [n for n in niveles if n]
         sobre_algo = del_post + de_tema
         if cat == "praise" and sobre_algo and not otra_escritura:   # a line about the post or a topic still has to answer the compliment
@@ -147,22 +162,19 @@ def _componer(banco, cat, lang, texto, cuenta, historial, control, ahora, semill
             aperturas = lambda m: gracias if m in sobre_algo and gracias else otras  # noqa: E731
 
         def cierres(m):
-            if cat in SIN_CIERRE or otra_escritura:
-                return [""]
-            if cat == "bad_day":
-                return banco.parte(lang, "pregunta", "bad_day")
-            preguntas = [] if "?" in m else (banco.parte(lang, "pregunta", cat) or banco.parte(lang, "pregunta", "*"))
-            if cat in ("morning", "night"):
-                return preguntas + [""]
-            ambiente = banco.parte(lang, "franja", L.franja(ahora, L.HUSOS.get(tramo["lugar"], R.CAL["zona_horas"])))
-            if "{donde}" not in m and "{plan}" not in m:
-                ambiente += banco.parte(lang, "lugar")
-            return preguntas * 2 + ambiente + [""]
+            return banco.parte(lang, "pregunta", "bad_day") if cat == "bad_day" else [""]
 
         def colas(m):
-            if cat in R.SIN_BIO or otra_escritura or re.search(R.MENCION_BIO, m, re.I):
+            if cat in SIN_GUINO or (cat == "open" and (entrada or {}).get("sin_guino")):
                 return [""]
-            return banco.parte(lang, "bio", cat) or banco.parte(lang, "bio", "*")
+            if otra_escritura:   # those lines name the bio and end with the wink as written
+                return [""]
+            solo = [GUINO] if cat in SUAVES else (banco.parte(lang, "guino", "*") or [GUINO])
+            if re.search(R.MENCION_BIO, m, re.I) or cat in R.SIN_BIO:
+                return solo
+            if cat in BIO_SIEMPRE or toca_bio(historial):
+                return banco.parte(lang, "bio", cat) or banco.parte(lang, "bio", "*")
+            return solo
 
     hecho = L.componer(niveles, aperturas, cierres, colas, llenar, valido, historial, cuenta, rnd) if niveles else None
     if hecho is None:

@@ -171,7 +171,7 @@ def control(texto, cat):
     con_bio = bool(re.search(R.MENCION_BIO, texto, re.I))
     if cat in R.SIN_BIO:   # a bad day, a boundary or a message she did not understand never points at her link
         return not con_bio
-    if not con_bio:
+    if not con_bio and (cat in BS.BIO_SIEMPRE or not texto.endswith(BS.GUINO)):   # without the link, only a banked line and its wink
         return False
     if cat == "real_ai" and not re.search(r"(?<![A-Za-z])(IA|AI)(?![A-Za-z])", texto):
         return False

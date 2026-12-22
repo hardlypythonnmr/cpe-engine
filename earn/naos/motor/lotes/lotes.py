@@ -141,7 +141,9 @@ TEMAS = (   # first match wins; the reply never repeats their words, only speaks
     ("gym", r"\b(gym|workout|gimnasio|gym|entreno|entrenar|running)\b"),
     ("books", r"\b(book|books|reading|libro|libros|leer|leyendo)\b"),
     ("moon", r"\b(moon|luna|stars|estrellas)\b"),
-    ("work", r"\b(work|job|office|trabajo|oficina|camello)\b"),
+    ("window", r"\b(window|ventana|balcony|balcon|rooftop|terraza|azotea)\b"),
+    ("bed", r"\b(bed|cama|pillow|almohada|blanket|cobija|couch|sofa|sillon|ceiling)\b"),
+    ("work", r"\b(at work|working|my job|office|oficina|camello|en el trabajo|trabajando)\b"),
     ("weekend", r"\b(weekend|friday|finde|fin de semana|viernes)\b"),
     ("colombia", r"\b(colombia|medellin|paisa|cartagena|bogota|cali)\b"),
 )
@@ -175,6 +177,7 @@ MENOR = (   # matched against plano(text)
     r"\b(my (mom|mum|dad|parents)|mi (mama|papa)|mis (papas|padres))\b.{0,30}\b(let|allow|grounded|deja|dejan|castig)",
     r"\b(1[0-7])\s+(here|aqui)\b|^\W*1[0-7]\s*(f|m)?\W*$",
     r"\b(sweet sixteen|quinceanera|mis quince|mis 15)\b",
+    r"\b((6|7|8|9|10|11|12)th grade|(sexto|septimo|octavo|noveno|decimo|once) grado|grado (sexto|septimo|octavo|noveno|decimo|once))\b",
 )
 
 
@@ -229,7 +232,13 @@ class Historial:
 # ---------- putting a reply together ----------
 
 def unir(*partes):
-    return " ".join(p.strip() for p in partes if p and p.strip())
+    """The parts of a reply in a row, with a full stop where one would otherwise run into the next."""
+    out = ""
+    for p in (p.strip() for p in partes if p and p.strip()):
+        if out and (out[-1].isalnum() or out[-1] == "}") and (p[0].isalpha() or p[0] in "¿¡("):
+            out += "."
+        out = f"{out} {p}" if out else p
+    return out
 
 
 def componer(niveles, aperturas, cierres, colas, rellenar, valido, historial, cuenta, rnd):

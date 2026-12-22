@@ -31,7 +31,8 @@ import responder_sara as S  # noqa: E402
 R = S.R
 IDIOMAS = {"sara": ("es", "en", "ar", "he", "ru", "ja"), "cella": ("es", "en")}
 HUECOS = {"sara": {"nombre", "e", "donde", "plan"}, "cella": {"nombre"}}
-CLAVES_POST = {"sara": set(BS.DEL_POST) | {"*"}, "cella": {"praise", "emoji", "greeting", "what", "who", "when", "where", "music", "*"}}
+CLAVES_POST = {"sara": set(BS.DEL_POST) | {"*"}, "cella": {"praise", "emoji", "greeting", "what", "who", "when", "where", "music", "open", "*"}}
+MAX_PALABRAS = 10   # Sara's Spanish and English lines stay short
 NOMBRE = "Maximiliano"
 CORTA = {"es": "la silla aprueba.", "en": "the chair approves."}   # a one-sentence middle, to try openers and closers with
 
@@ -81,6 +82,18 @@ def control_sara(plantilla, lang, cat, tag):
     return []
 
 
+def forma_sara(texto, grupo):
+    """[] or why a Spanish or English line is not in her short, flirty shape (the code adds the wink; tags carry their own)."""
+    mal = []
+    if grupo in ("bio", "guino"):
+        return [] if texto.endswith(BS.GUINO) else ["tiene que terminar en el guiño"]
+    if BS.GUINO in texto:
+        mal.append("el guiño lo pone el código, aquí no va")
+    if grupo in ("medio", "tema", "franja", "post") and len(re.findall(r"[\w']+", re.sub(r"\{\w+\}", "x", texto))) > MAX_PALABRAS:
+        mal.append(f"larga (más de {MAX_PALABRAS} palabras)")
+    return mal
+
+
 def control_cella(plantilla, categoria, reglas, ia=False):
     linea = plantilla.replace("{nombre}", NOMBRE)
     mal = A.fallas(A.firmar(linea, reglas["control_respuesta"]["firma"]), "", categoria, reglas, set(), ia)
@@ -126,11 +139,13 @@ def revisar_general(canal, general, errores):
                     mal += control_sara(texto, lang, "praise", tag)
                 elif grupo == "bio":
                     mal += control_sara(L.unir(primero, texto), lang, "praise", "")
-                elif grupo in ("apertura", "lugar", "franja", "pregunta"):
+                elif grupo in ("apertura", "franja", "pregunta", "guino"):
                     junto = L.unir(texto, primero) if grupo == "apertura" else L.unir(primero, texto)
                     mal += control_sara(junto, lang, "praise", tag)
                 else:
                     mal.append("grupo o categoría que nadie usa")
+                if lang in ("es", "en"):
+                    mal += forma_sara(texto, grupo)
             else:
                 if grupo == "medio":
                     mal += control_cella(texto, "ia" if cat == "ia" else "general", reglas, cat == "ia")
@@ -181,7 +196,7 @@ def revisar_posts(canal, ruta, general, errores, vistas):
                     if V.idioma_mal(texto, lang):
                         mal.append(V.idioma_mal(texto, lang))
                     if canal == "sara":
-                        mal += control_sara(texto, lang, "praise" if clave == "*" else clave, tag)
+                        mal += control_sara(texto, lang, "praise" if clave == "*" else clave, tag) + forma_sara(texto, "post")
                     else:
                         mal += control_cella(texto, "general", reglas)
                     errores.extend(f"{quien} {lang}/{clave}: {m} :: {texto}" for m in mal)

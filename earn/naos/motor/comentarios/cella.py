@@ -210,9 +210,9 @@ def historial_de(todos):
 
 
 def linea_del_banco(banco, original, categoria, usuario, cuenta, historial, reglas, ahora, semilla, caption="", media_id="",
-                    primera=False):
+                    primera=False, amplio=False):
     """(respuesta firmada, plantilla firmada) o None. Pasa por el mismo control que lo de la escritora."""
-    donde = B.colocar(original, categoria)
+    donde = B.donde(banco, original, categoria, amplio, caption, media_id)
     if donde is None:
         return None
     tipo, lang = donde
@@ -385,7 +385,7 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
         historial, pies = historial_de(todos), pies_de_post(api)
         for c in cs:
             hecho = linea_del_banco(banco, c["texto"], c["categoria"], c.get("autor", ""), claves(c), historial, reglas, ahora,
-                                    c["id"], pies.get(c["objeto"], ""), c["objeto"])
+                                    c["id"], pies.get(c["objeto"], ""), c["objeto"], amplio=not c["es_respuesta"])
             if not hecho:
                 n["sin_linea"] += 1
                 continue
@@ -425,6 +425,7 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
     delicados = {persona(c) for c in todos.values() if (c.get("tipo") in ("fijo", "escalar") or c.get("issue"))
                  and reciente(c["publicado"], ahora, dt.timedelta(days=7))} - {None}  # con esa persona no se juega esta semana
     delicados |= cuidados
+    pies_banco = pies_de_post(api) if banco and escribir is None else {}
     for c in todos.values():  # antes de los topes, para que lo que no se puede no ocupe cupo
         if c["propio"] or c["estado"] != "clasificado" or c.get("tipo") not in ("simple", "modelo"):
             continue
@@ -432,8 +433,9 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
             c["estado"] = "viejo"
         elif persona(c) in delicados or (persona(c) in quienes and not C.segunda_vuelta(c, e, reglas)):
             c["estado"] = "otro_dia"
-        elif banco and escribir is None and B.colocar(c["texto"], c["categoria"]) is None:
-            c["estado"] = "sin_linea"  # ninguna regla la entiende entera: silencio, sin anotar
+        elif banco and escribir is None and B.donde(banco, c["texto"], c["categoria"], not c["es_respuesta"],
+                                                    pies_banco.get(c["objeto"], ""), c["objeto"]) is None:
+            c["estado"] = "sin_linea"  # nada seguro que decir: silencio, sin anotar
             n["sin_linea"] += 1
     try:
         yt_escribe = "youtube" in plataformas and C.SCOPE_ESCRIBIR in api.yt_scopes()
@@ -778,7 +780,7 @@ def correr(a):
     if E.disponible() and not cerrada:
         escribir = lambda items, recientes, dm=False: E.escribir(items, recientes, reglas, dm=dm)  # noqa: E731
     elif banco is not None:
-        print("sin escritora en esta ronda: contesta el banco de líneas, solo lo que entiende entero")
+        print("sin escritora en esta ronda: contesta el banco de líneas, y calla lo delicado")
     fatal, esperan = False, 0
     if modo != "apagado":
         plataformas = ["instagram"] + (["youtube"] if all(os.environ.get(k) for k in YT_LLAVES) else [])

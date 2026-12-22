@@ -30,6 +30,7 @@ _SARA = (
 )
 _COMPUTO = r"\bgpus?\b|c[oó]mputo|\bcompute\b|\bhosting\b|\brender|\bservidor(es)?\b|\bservers?\b"
 CON_COMPUTO = ("compute", "ask_needs")
+SI_PREGUNTAN = ("real_ai", "compute")   # the only kinds of message where she says what she is made with
 
 _CELLA = (
     ("enlace o mención", r"https?://|www\.|[@#]"),
@@ -44,6 +45,8 @@ def vetado(linea, canal, categoria=""):
     for motivo, rx in (_SARA if canal == "sara" else _CELLA):
         if re.search(rx, low):
             return motivo
+    if canal == "sara" and categoria not in SI_PREGUNTAN and re.search(r"\bvirtual\b|\b(ia|ai)\b", low):
+        return "solo dice que es virtual cuando le preguntan"
     if canal == "sara" and categoria not in CON_COMPUTO and re.search(_COMPUTO, low):
         return "sus necesidades solo van en compute y ask_needs"
     return ""
