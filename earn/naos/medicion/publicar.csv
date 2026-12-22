@@ -2140,3 +2140,9 @@ utc,canal,slug,plataforma,modo,cuando,resultado,detalle
 2026-12-22T18:59:48Z,deedee,ha-ink-04-car,instagram,programar,2026-12-23T20:45:00Z,ok,
 2026-12-22T18:59:50Z,deedee,ha-ink-04-ig,valvula,programar,2026-12-23T23:10:00Z,on,PUBLICAR_DEEDEE=on read from run 51118641042 (2026-12-22T17:07:54Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51118641042
 2026-12-22T18:59:50Z,deedee,ha-ink-04-ig,instagram,programar,2026-12-23T23:10:00Z,ok,
+2026-12-22T19:03:09Z,naos,drink-too-hot-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
+2026-12-22T19:03:09Z,naos,drink-too-hot-yt,youtube,programar,now,fallo,upload private with publishAt 2027-01-02T18:30:00Z (exit 1)
+2026-12-22T19:03:17Z,naos,deep-breath-then-answer-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
+2026-12-22T19:03:17Z,naos,deep-breath-then-answer-yt,youtube,programar,now,fallo,upload private with publishAt 2027-01-02T20:00:00Z (exit 1)
+2026-12-22T19:03:27Z,naos,weather-small-talk-yt,valvula,programar,now,on,PUBLICAR_NAOS=on read from run 51111158799 (2026-12-22T16:34:33Z) https://github.com/hardlypythonnmr/cpe-engine/actions/runs/51111158799
+2026-12-22T19:03:27Z,naos,weather-small-talk-yt,youtube,programar,now,ok,
