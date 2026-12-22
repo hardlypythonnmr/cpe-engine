@@ -1,0 +1,61 @@
+{
+  "slug": "lend-the-good-one-px",
+  "titulo": "The good lantern for the guest",
+  "clave": "2027-01-23|lend-the-good-one-px",
+  "sale_utc": "2027-01-23T21:35:00Z",
+  "caption": "The good lantern for the guest\n\nThere are two lanterns by the path, and the kitten who has to walk home in the snow gets the good one. Cella keeps the one that flickers.\n\nWhat you lend says how much you wanted them to have it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "On a snowy path at night Cella sits beside a bright lantern, and inside the circle of its light it is summer, with grass and flowers; next to her a kitten with snow on its head gets an old lantern that hardly burns. Cella looks sad for a moment, then the lanterns change places, and the kitten walks home inside a round piece of July while other cold cats join in. Cella keeps the old one, taps it, and in its small light one daisy grows. Text: me: they can have the old one. they get the good one. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "lend-the-good-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "lend-the-good-one",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "prestar la taza buena y no la de repuesto",
+  "blanco": "Cella y quien presta lo que le sobra en vez de lo mejor",
+  "destinatario": "lends the good one, not the spare",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "dtt-the-pen-that-works-px",
+  "titulo": "Test the pen before you lend it",
+  "clave": "2027-01-03|dtt-the-pen-that-works-px",
+  "sale_utc": "2027-01-03T16:05:00Z",
+  "caption": "Test the pen before you lend it\n\nCella tries the pen on a sheet of paper first. Nothing, so she dips it in Tinta. Now it works, and it goes across to Nona.\n\nFor whoever checks the pen before lending it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #dothething #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At a post office counter Cella, a grey tabby, tries a yellow pen on a sheet of paper and it leaves nothing. She dips it in a big glass inkwell, and two yellow eyes open in the ink: it is Tinta, a black cat. Now the pen writes, and she says: it works. She throws it over to Nona, a calico cat, who addresses parcel after parcel, and with every dip Tinta gets emptier, down to clear glass, until Cella brings a mug of black coffee with a straw and the black rises again. Words on screen: 1 pen: test it before you lend it. For whoever checks the pen before lending it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "dtt-the-pen-that-works",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "dtt-the-pen-that-works",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "probar el boligrafo antes de prestarlo",
+  "blanco": "Cella (y quien prueba el boligrafo antes de prestarlo)",
+  "destinatario": "whoever checks the pen before lending it",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Do the thing (mudo)"
+}

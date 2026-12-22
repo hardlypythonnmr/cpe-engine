@@ -3537,3 +3537,7 @@ fecha_pacifico,hora_utc,consumidor,operacion,unidades
 2026-12-22,2026-12-22T13:37:42Z,margen,ab videos.update,50
 2026-12-22,2026-12-22T13:37:48Z,margen,ab thumbnails.set,50
 2026-12-22,2026-12-22T13:37:49Z,margen,ab videos.update,50
+2026-12-22,2026-12-22T16:27:26Z,shorts,channels.list,1
+2026-12-22,2026-12-22T16:27:29Z,shorts,videos.insert,1
+2026-12-22,2026-12-22T16:27:33Z,shorts,thumbnails.set,50
+2026-12-22,2026-12-22T16:27:33Z,shorts,videos.list,1
