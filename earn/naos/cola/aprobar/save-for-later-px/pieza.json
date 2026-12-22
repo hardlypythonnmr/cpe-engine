@@ -1,0 +1,60 @@
+{
+  "slug": "save-for-later-px",
+  "titulo": "Me saving articles to read later",
+  "clave": "2027-01-03|save-for-later-px",
+  "sale_utc": "2027-01-03T17:05:00Z",
+  "caption": "Me saving articles to read later\n\nMe saving articles to read later.\n\nSaving feels like doing: it rewards you before you have read a word. Open one now, or let the pile go.\n\nSend it to the friend with a hundred tabs saved for later.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A print shop at night, with pages drying on a line. Cella, a grey tabby, sits on a small pile of paper beside a counter that says 3 saved. The press throws out article after article; she says saved!, this too!, and this!, saved!, and the pile grows under her until the counter says 212 saved. The words change from me saving articles to read later, to saved: 212. read: 0. The tower falls and she comes up from the heap wearing one of the articles as a paper hat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "save-for-later",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "save-for-later",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hábitos digitales (guardar para leer después)",
+  "blanco": "Cella (y quien guarda más de lo que lee)",
+  "destinatario": "the friend with a hundred tabs saved for later",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}

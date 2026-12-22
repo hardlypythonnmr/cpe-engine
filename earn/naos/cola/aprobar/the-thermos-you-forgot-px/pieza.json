@@ -1,0 +1,61 @@
+{
+  "slug": "the-thermos-you-forgot-px",
+  "titulo": "The thing you forgot",
+  "clave": "2026-12-22|the-thermos-you-forgot-px",
+  "sale_utc": "2026-12-22T21:35:00Z",
+  "caption": "The thing you forgot\n\nCella rode the forgotten thermos all the way to the boulevard.\n\nPeople usually realize they forgot something within a few minutes of leaving, which is when a quick run still works.\n\nFor the friend who runs after you with your things.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A wooden hut in the snow. Pepino, a pink hairless cat, walks out and leaves his red thermos on the table. Cella, a grey tabby, sees it, knocks it off the table, jumps on it as if it were a sled, with its cup as a helmet, and rides after him down a street, past a castle at night and into a white boulevard. He turns, wide-eyed, then happy; in the end he wears the cup and she sleeps next to the warm thermos. The text says: the thermos you forgot.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "the-thermos-you-forgot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "the-thermos-you-forgot",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "llevar lo que se olvido",
+  "blanco": "Cella y quien deja la lonchera en la mesa",
+  "destinatario": "the friend who runs after you with your things",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}
