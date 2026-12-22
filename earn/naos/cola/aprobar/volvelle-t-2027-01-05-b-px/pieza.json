@@ -1,0 +1,53 @@
+{
+  "slug": "volvelle-t-2027-01-05-b-px",
+  "titulo": "Today on the Dial, 2027-01-05: What is a night you stay up for, every year?",
+  "clave": "2027-01-05|volvelle-t-2027-01-05-b-px",
+  "sale_utc": "2027-01-05T22:30:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. A street of small houses at night, seen through a big brass calendar ring. Cella, a grey tabby cat, asks in a speech bubble: What is a night you stay up for, every year? The lit windows go dark one after the other, her eyes close, she forces them open, and she falls asleep before the last window does.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "volvelle",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "volvelle-t-2027-01-05-b",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "volvelle-t-2027-01-05-b",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.4 LUFS, true peak -1.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": ""
+}

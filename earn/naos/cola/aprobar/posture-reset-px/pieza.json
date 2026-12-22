@@ -1,0 +1,60 @@
+{
+  "slug": "posture-reset-px",
+  "titulo": "Me fixing my posture again",
+  "clave": "2026-12-24|posture-reset-px",
+  "sale_utc": "2026-12-24T21:35:00Z",
+  "caption": "Me fixing my posture again\n\nMe fixing my posture again.\n\nA reminder to sit up wears off in about a minute. Moving the screen or the chair is what lasts.\n\nFor the friend who sits up straight, then slowly melts.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A dark office at night with one lamp on. Cella, a grey tabby, hangs over the office chair like a soft clock, legs down to the floor. A speech bubble says posture! and she sits up very straight and smiles at the camera, then slowly melts again until she is a puddle under the chair. The second posture! is heard by the whole office: cats pop up behind every desk, sitting tall, and then they all sink down together. Words on screen: me fixing my posture again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "posture-reset",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "posture-reset",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hábitos (corregir la postura otra vez)",
+  "blanco": "Cella (y quien se endereza y se va hundiendo)",
+  "destinatario": "the friend who sits up straight, then slowly melts",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base"
+}
