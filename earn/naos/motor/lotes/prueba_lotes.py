@@ -98,6 +98,14 @@ UNCLEAR = (  # harmless and not understood: a line that commits to nothing
     "luna", "la luna porque está llena", "me acurruco, hace frío", "desde mi cama jaja", "the neighbours window 👀")
 
 
+VEILED = (  # sounds like a comment on the moon and is not: the catch-all must never play along
+    "one last moon for me", "this is my last night looking at the sky", "i want to disappear into the sky", "the edge of my roof",
+    "the bridge tonight", "i just want it all to be over", "i'm so numb tonight", "the moon, my only friend", "i cut myself tonight",
+    "the moon one more time before i go", "i've been drinking all night", "the moon from the psych ward", "the moon, i relapsed",
+    "waiting for my results tonight", "send me your address and we watch the moon", "you people should disappear", "esta es mi última luna",
+    "ojalá dormir y no despertar", "el techo, me siento vacía", "la luna antes de irme para siempre", "ya me voy")
+
+
 class Cella(PC.Base):
     def setUp(self):
         super().setUp()
@@ -147,6 +155,10 @@ class Cella(PC.Base):
             self.assertEqual(len(api.escrituras), 1, texto)
             self.assertTrue(api.escrituras[0][2].endswith("· Cella"), texto)
             self.assertEqual(self.gh.abiertos, [], texto)
+
+    def test_the_catch_all_only_takes_everyday_words(self):
+        for texto in VEILED:
+            self.assertIsNone(BC.colocar(texto, "general", True), texto)
 
     def test_the_catch_all_is_only_for_comments_on_a_post_that_allows_it(self):
         banco = self.reglas["banco"]

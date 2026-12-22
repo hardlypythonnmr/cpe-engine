@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """banco_cella.py: Cella without a writer. No model reads the comment. A fixed rule places what it understands in full: thanks,
 praise, first, part 2, positive emoji only, a simple question about the post, a greeting, casual tiredness, and whether she is an
-AI (she says yes). Since N asked her to answer more (22-dec-2026), a short harmless comment no rule understands gets a playful
-catch-all line that commits to nothing (top-level comments on a known post only, never in messages). Anything that could be a
+AI (she says yes). Since N asked her to answer more (22-dec-2026), a short comment made only of everyday words that no rule
+understands gets a playful catch-all line that commits to nothing (top-level comments on a known post only, never in messages). Anything that could be a
 minor, distress, grief or hate gets no reply and goes to N's issue (crisis, abuse, under-18, loneliness and legal already do, in
 cella.py, before this); spam, hostility and anything delicate get silence. The words come from motor/lotes/cella/ (lotes/LEEME.md).
 """
@@ -115,51 +115,70 @@ SUELTOS = ("open", "ask")
 MAX_SUELTO, MAX_SUELTO_PALABRAS = 90, 14
 _PENA = set("😭🥲😩😫😔😒🙄😬🫠😖😣😥😓😪🫤😕")   # emojis too ambiguous to play along with
 
-# a wider net than CUIDADO, for the catch-all only: silence (no issue). Matched on the text without accents
-CALLA = (
-    # negation, dislike, hostility
-    r"\b(not|nothing|never|nunca|nadie|nobody|don'?t|doesn'?t|isn'?t|won'?t|can'?t|no me|para nada|for nothing|stop|deja de|basta|shut up|callat\w+|"
-    r"go away|vete|who cares|nobody asked|a quien le importa|unfollow\w*|report\w*|block\w*|nah|nope)\b",
-    r"\b(ugly|feo|fea|gross|asco|yuck|ew+|boring|aburrid\w+|cringe|lame|sucks?|apesta|annoying|molest\w+|stupid|dumb|estupid\w+|idiot\w*|trash|"
-    r"basura|slop|worst|peor|bad|mal[oa]?|fake|fals[oa]|wtf|stfu|ridicul\w+|horrible|awful|terrible|hate\w*|odi\w+|your (mom|mother|dad)|tu (mama|madre))\b",
-    # sexual
-    r"\b(sexy?|sexo|sexual\w*|hot|boobs?|nudes?|desnud\w*|porn\w*|kiss\w*|beso\w*|besit\w*|lick\w*|tetas?|culo|pussy|dick|horny|arrech\w*|"
-    r"caliente\w*|bed with|en la cama con)\b",
-    # spam and requests
-    r"\b(follow\w*|sigue\w*|sigan|check|promo\w*|crypto|cripto|bitcoin|forex|invest\w*|inver\w+|dinero|money|plata|cash|buy|compr\w+|win|gana\w*|"
-    r"free|gratis|shop|tienda|order|discount|descuento|link|bio|dm|inbox|message me|escrib\w+|collab\w*|promot\w+|page|profile|perfil|scam|estafa|spam|"
-    r"say|write|reply|answer|di|dime|responde|contesta)\b",
-    # loss, health, work and money trouble, relationships, family, faith, danger, advice
-    r"\b(miss\w*|extran\w+|lost|lose|losing|perd\w+|gone|ya no esta|se fue|se murio|left me|ex|angel\w*|heaven|memory|memoria|remember\w*|recuerd\w+|"
-    r"ran away|escap\w+|vet|veterinar\w+|put down|sacrific\w+|surgery|cirugia|operacion|operaron|pain|dolor\w*|diagnos\w+|pregnan\w+|embaraz\w+|"
-    r"aborto|baby|bebe|debt|deuda\w*|rent|arriendo|evict\w+|desaloj\w+|homeless|job|trabajo|fired|jail|prison|carcel|war|guerra|accident\w*|"
-    r"drunk|borrach\w+|sober|drugs?|droga\w*|pill\w*|pastilla\w*|gun|knife|arma|blood|sangre|fight\w*|pelea\w*|angry|mad|rabia|enojad\w*|"
-    r"furios\w*|stress\w*|estres\w*|ruin\w*|arruin\w*|broke\w*|alone|sol[oa]|guilt\w*|culpa|shame|verguenza|fear|miedo|regret\w*|sorry|perdon\w*|"
-    r"should i|deberia|que hago|what do i do|pray\w*|reza\w*|orar|dios|god|jesus|amen|family|familia|mom|mum|mama|dad|papa|parents|grand\w+|"
-    r"school|homework|teacher|profe\w*|class|clase|bedtime|husband|wife|boyfriend|girlfriend|novi[oa]|espos[oa]|wedding|boda)\b",
-)
-
-_ES = frozenset("el la los las un una unos unas que de del al mi mis tu y es en con por para yo te lo se esta este eso esa hoy noche luna cielo "
-                "ventana gato gata porque pero muy como desde hasta mirar mirando voy veo ver verla cama techo sillon jaja jajaja jeje mientras "
-                "seguro obvio mejor luego pues estrellas lluvia cafe cobija arriba afuera".split())
-_EN = frozenset("the an my i im is are it of and to in on at for with this that you your moon tonight night sky cat window because but so very "
-                "look looking watch watching will gonna bed ceiling haha lol obviously probably definitely just maybe from stars rain coffee "
-                "blanket up out".split())
-_OTRO_IDIOMA = r"[ãõçàèìòùâêîôûœß]|\b(je|est|une|il|che|sono|ich|und|nao|voce|uma|avec|pour|lune|soir|ciel|les|oui)\b"
+# The catch-all is an ALLOW list: every word of the comment must be one of these everyday ones. A list of bad words can never be
+# complete ("one last moon for me"), so one unfamiliar word means silence. Before adding a word, think of the worst sentence it
+# completes: no negations, no "last/never/all/more/want/alone/go", nothing about people, bodies, health, money or goodbyes.
+# Compared without accents or apostrophes.
+_EN = frozenset("""
+a an the of and or but so because if then also too just maybe probably definitely obviously honestly actually basically really very quite
+pretty much some this that thats these those there here it its is are am was be i im ive you youre your u we our they he she his her me my
+mine what whats who whos how why when where which do does did will would can could gonna going to for with from in on at by about out
+under through up like as one than though instead same now later soon early late already wait made
+look looks looking watch watching see seeing stare staring sit sitting nap naps napping sleep sleeping curl curling snuggle snuggling eat
+eating ate make making bake baking cook cooking read reading listen listening think thinking wonder wondering stay staying count counting
+pet petting purr purring pick choose choosing draw drawing paint painting knit knitting walk walking dream dreaming play playing
+moon moonlight sky star stars cloud clouds planets mars jupiter venus comet meteor telescope horizon window windows skylight balcony porch
+garden yard roof ceiling wall floor bed pillow blanket blankets duvet couch sofa chair table box boxes drawer shelf radiator lamp light
+lights candle candles fireplace door house home room kitchen city town street streets cars park forest woods field hills mountain
+mountains sea ocean beach tree trees flower flowers plant plants sunset sunrise night tonight today tomorrow morning evening
+afternoon weekend december christmas winter summer spring autumn rain snow wind weather
+cat cats kitty kitten kittens dog dogs bird birds fish fox owl moth
+tea coffee cocoa chocolate soup bread toast pizza cake cookie cookies snack snacks lunch dinner breakfast food cheese milk pancakes noodles
+rice popcorn sushi tacos empanada arepa
+book books movie movies film show series netflix music song songs radio tv screen phone game games socks sweater pajamas hoodie side corner
+spot plan plans thing things idea ideas secret mystery neighbor neighbors neighbour neighbours nose paw paws tail
+whiskers whisker ears crumb crumbs cella naos
+full new big small little tiny bright round soft warm cold cozy comfy quiet nice cute pretty beautiful lovely funny weird strange happy
+silly sleepy lazy fluffy orange white black blue yellow pink red green gold silver old good great best fine cool sweet yummy tasty
+both back course fan eyelids fridge haha hahaha hehe lol xd hmm hm mmm omg wow ooh aw aww yes yeah yep ok okay sure hi hey hello love
+ai bot robot artificial generated chatgpt
+""".split())
+_ES = frozenset("""
+el la los las un una unos unas y o pero porque que de del al a en con por para desde hasta sobre entre mi mis tu tus su sus yo vos usted me
+te se lo le nos este esta estos estas ese esa esos esas eso esto aqui aca alla ahi muy como cuando donde quien cual quiza quizas tal vez
+seguro obvio claro mejor pues luego despues tambien si sip ya hoy manana noche tarde dia ahora pronto temprano
+voy vamos veo ver vere verla verlo mira mirando miro mirar es son soy estoy estan eres hay hace estare sera dormir duermo durmiendo siesta
+acurrucar acurrucarme acurruco acurrucada acurrucado comer comiendo cocinar cocino hornear leer leo leyendo escuchar escucho pensar pienso
+pensando sonar juego jugando
+luna cielo estrella estrellas nube nubes planetas telescopio horizonte ventana balcon terraza azotea patio jardin techo pared piso cama
+almohada cobija manta sofa sillon silla mesa caja cajon repisa estante lampara luz luces vela velas chimenea puerta casa cuarto sala cocina
+ciudad pueblo calle calles carros parque bosque campo montana montanas mar playa arbol arboles flor flores planta plantas atardecer
+amanecer diciembre navidad invierno verano lluvia nieve viento clima frio calor
+gato gata gatos gatas michi michis gatito perro perros pajaro pez buho
+te cafe chocolate sopa pan pizza torta galleta galletas almuerzo cena desayuno comida queso leche arepa empanada bunuelo natilla palomitas
+crispetas
+libro libros pelicula peli serie netflix musica cancion canciones radio tele pantalla celular juego medias buzo pijama lado rincon plan
+planes cosa cosas idea ideas secreto misterio vecino vecina vecinos nariz pata patas cola bigotes orejas miga cella naos
+llena lleno nueva nuevo grande pequena pequeno redonda brillante suave tibio tibia fria rico rica lindo linda bonito bonita raro rara
+divertido feliz perezoso peludo naranja blanco blanca negro negra azul amarillo rosado rojo verde dorado
+ambas ambos jaja jajaja jeje jiji ay uy aja hola oye ey ok
+ia bot robot artificial generado generada hecho hecha chatgpt
+""".split())
 
 
 def _idioma(crudo, plano):
-    """"es" or "en" when the words say so clearly, else "" (another language, or not enough to tell: silence)."""
-    if re.search(_OTRO_IDIOMA, crudo) or any(c.isalpha() and c not in "abcdefghijklmnopqrstuvwxyzáéíóúüñ" for c in crudo):
+    """"es" or "en" when every word is in that list, else "" (an unfamiliar word or another language: silence)."""
+    if any(c.isalpha() and not "a" <= c <= "z" for c in plano):
         return ""
-    palabras = re.findall(r"[a-z]+", plano.replace("'", ""))
-    es = sum(w in _ES for w in palabras) + (2 if re.search(r"[ñ¿¡áéíóú]", crudo) else 0)
-    en = sum(w in _EN for w in palabras)
-    return "es" if es > en else ("en" if en > es else "")
+    palabras = re.findall(r"[a-z]+", plano.replace("i'll", "i will").replace("'", ""))
+    es, en = (bool(palabras) and all(w in lista for w in palabras) for lista in (_ES, _EN))
+    if es and (not en or re.search(r"[ñ¿¡áéíóú]", crudo)):
+        return "es"
+    return "en" if en else ""
 
 
 def _suelto(texto, categoria):
-    """("open" | "ask" | "ia", language) for a short, harmless comment nothing else placed, else None."""
+    """("open" | "ask" | "ia", language) for a short comment of everyday words that nothing else placed, else None."""
     if categoria != "general" or cuidado(texto):
         return None
     crudo = _ADORNOS.sub("", C._limpiar_basico(texto or "")).lower()
@@ -167,16 +186,14 @@ def _suelto(texto, categoria):
         return None
     crudo = C.EMOJI.sub(" ", crudo).strip()
     t = L.plano(crudo)
-    if len(t) > MAX_SUELTO or len(t.split()) > MAX_SUELTO_PALABRAS or re.search(r"\d|@|https?|www\.|:\(|</3", t):
+    if len(t) > MAX_SUELTO or len(t.split()) > MAX_SUELTO_PALABRAS or re.search(r"\d|@|https?|www\.|:\(|</3|\bme voy\b(?! a )", t):
         return None
     lang = _idioma(crudo, t)
     if not lang:
         return None
     pregunta = "?" in crudo or "¿" in crudo
-    if re.search(r"\b(ai|a\.i|ia|bot|robot|artificial|generated|generad[oa]|chatgpt)\b", t):   # never dodged: she says yes, or nothing
+    if re.search(r"\b(ai|ia|bot|robot|artificial|generated|generad[oa]|chatgpt)\b", t):   # never dodged: she says yes, or nothing
         return ("ia", lang) if pregunta else None
-    if re.search(r"\b(real|human[oa]?|persona)\b", t) or any(re.search(rx, t) for rx in CALLA):
-        return None
     return ("ask" if pregunta else "open"), lang
 
 

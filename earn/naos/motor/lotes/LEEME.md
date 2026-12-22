@@ -51,8 +51,9 @@ It needs no secret, calls no Meta endpoint and changes no code, mode file or `PU
 
 1. The classifiers and guards decide whether to answer at all. Cella with no writer places what `banco_cella.py` understands in
    full (praise, thanks, first, part 2, emoji, a plain question about the post, greeting, casual tiredness, "are you AI"). A
-   short harmless comment it does not understand gets a playful catch-all that commits to nothing (N: "answer more"): only in
-   English or Spanish, only a top-level comment on a post it knows, never in messages. Crisis keeps its approved text; anything
+   short comment it does not understand gets a playful catch-all that commits to nothing (N: "answer more"): only when EVERY word
+   is on the everyday list in `banco_cella.py` (English or Spanish), only a top-level comment on a post it knows, never in messages.
+   One unfamiliar word means silence, so a veiled "one last moon for me" gets nothing; add words there with care. Crisis keeps its approved text; anything
    that could be a minor, abuse, distress, grief, legal or hate gets nothing and goes to the GitHub issue; spam, hostility and
    delicate subjects get silence.
 2. The most personal middle that fits: a topic the person mentioned (fixed list, their words are never repeated back), a line of
