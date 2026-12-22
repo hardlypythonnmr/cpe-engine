@@ -1092,6 +1092,12 @@ def main():
     fb, fb_dm = correr_facebook(api, valvula, hasta, rd if isinstance(rd, dict) else None, modo_fb=modo_fb, modo_like=modo_like,
                                 lotes=lotes, historial=historial, memoria=memoria)
     mostrar(resumen_total(res, None if modo_dm == "apagado" else rd, fb, fb_dm))
+    if modo == "enviar":
+        try:   # anything first seen while answering (a channel that failed to load in the listening pass)
+            memoria.guardar(pedir)
+        except MEM.ListaError as e:
+            print(f"responder-sara: la lista de bloqueados {e}.")
+            return 1
     return 1 if res["fatal"] else 0
 
 

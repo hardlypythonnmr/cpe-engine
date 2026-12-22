@@ -407,6 +407,20 @@ class Corrida(unittest.TestCase):
             for donde, texto in (("log", out), ("issue", gh.cuerpos[0])):
                 self.assertNotRegex(texto, r"(?<![a-z])" + re.escape(prohibido) + ("(?![a-z])" if prohibido.isalpha() else ""), donde)
 
+    def test_un_riesgo_visto_solo_al_responder_tambien_queda_anotado(self):
+        class Falla(Cuenta):
+            fallo = True
+
+            def pg_get(self, ruta, params=None):
+                if ruta.endswith("/conversations") and params["platform"] == "instagram" and self.fallo:
+                    self.fallo = False
+                    raise OSError("una vez")
+                return super().pg_get(ruta, params)
+        gh = GitHub()
+        rc, out = self.correr(Falla(dms=[("70000001", "kiddo", "soy de sexto")]), gh)
+        self.assertEqual((rc, len(gh.cuerpos)), (0, 1), out)
+        self.assertIn("<!-- sara-no:", gh.cuerpos[0])
+
     def test_sin_lista_no_sale_nada(self):
         for gh in (GitHub(falla="GET"), GitHub(falla="POST"), None):
             cuenta = self.cuenta()
