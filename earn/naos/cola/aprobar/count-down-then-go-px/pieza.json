@@ -1,0 +1,61 @@
+{
+  "slug": "count-down-then-go-px",
+  "titulo": "Three, two, one, instead of when I'm ready",
+  "clave": "2027-01-12|count-down-then-go-px",
+  "sale_utc": "2027-01-12T15:35:00Z",
+  "caption": "Three, two, one, instead of when I'm ready\n\nCella keeps the countdown on a table and pushes it off, number by number. The rocket leaves before Marea feels ready. So do the cactuses.\n\nReady rarely arrives on its own, and a countdown gets you moving without waiting for it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A desert at night under a dark red Moon. Four toy blocks stand on a table: 3, 2, 1 and go. Beside them is a cardboard rocket with Marea, a white and orange cat, in the porthole; Marea says: when I'm ready. Cella, a grey tabby, says: three, two, one. One after another she pushes the blocks off the table while she looks at us. When go hits the ground, the rocket starts and Marea says: ...ok. starting. Then two cactuses take off with flames under them, the blocks fly away, and the table rises too, with Cella asleep on it. The words read: me: three, two, one, go. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "count-down-then-go",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "count-down-then-go",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "contar hasta tres para arrancar en vez de esperar a sentirse listo",
+  "blanco": "Cella y quien arranca cuando se sienta listo",
+  "destinatario": "counts down from three instead of waiting to feel ready",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

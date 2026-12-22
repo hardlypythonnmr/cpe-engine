@@ -1,0 +1,54 @@
+{
+  "slug": "not-avoidant-hard-to-reach-moving-px",
+  "titulo": "Not avoidant. Just very, very hard to reach.",
+  "clave": "2027-01-14|not-avoidant-hard-to-reach-moving-px",
+  "sale_utc": "2027-01-14T21:35:00Z",
+  "caption": "Not avoidant. Just very, very hard to reach.\n\nIn urgent cases Cella lets her tail down.\n\nCloser to yourself.\n\nMore of this: link in bio.\n\n#avoidant #attachmentstyles #relatable",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby with a small red crown, sits on top of a column so tall that clouds and a plane pass below her. Far down in the grass a cream kitten rings her on a cardboard phone. Three bubbles that say ring float up: one falls back on the kitten's head, one bursts in the clouds, one stops just below her paws and sinks. Then her tail unrolls down the whole column and pats the kitten on the head. The words on screen: Not avoidant. Just very, very hard to reach.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "not-avoidant-hard-to-reach-moving",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "not-avoidant-hard-to-reach-moving",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -5.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "C"
+}

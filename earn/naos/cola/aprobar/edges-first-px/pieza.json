@@ -1,0 +1,61 @@
+{
+  "slug": "edges-first-px",
+  "titulo": "Edges first, and the middle stops being a guess",
+  "clave": "2027-01-12|edges-first-px",
+  "sale_utc": "2027-01-12T18:35:00Z",
+  "caption": "Edges first, and the middle stops being a guess\n\nNine pieces, one board. The edge goes down first and the middle stops being a guess.\n\nThe border is the cheap part of a puzzle, and it is also what makes the rest fit.\n\nFor whoever builds the edge of the puzzle first.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A frozen river at night, striped domes behind a red wall, and a square hole of black water in the ice. Mango, an orange cat, stands on one loose piece in the middle and says start in the middle., and the piece sinks under him. Cella, a grey tabby, says edges first. and lays eight jigsaw pieces of ice round the hole, hopping from one to the next. A seal comes up in the gap that is left, she jumps on his head and presses him down flat, and he is the last piece. Mango says ...huh. it fits. Words on screen: me doing the edges first. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "edges-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "edges-first",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "armar primero el borde del rompecabezas",
+  "blanco": "Cella y quien empieza el rompecabezas por el medio",
+  "destinatario": "builds the edge of the puzzle first",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "take-the-whole-break-px",
+  "titulo": "All fifteen minutes of the break",
+  "clave": "2027-01-13|take-the-whole-break-px",
+  "sale_utc": "2027-01-13T21:35:00Z",
+  "caption": "All fifteen minutes of the break\n\nAfter five minutes Cella was still a blur. After fifteen she came back sharp, cut the loaf with one tap, and then the bakery.\n\nA short break is a short break only if it ends on its own.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A bakery on a snowy night. Cella, a grey tabby, is a blur of big pixels; her paw only flattens the loaf beside a timer that says 15:00. She lies down by the oven while the timer runs: at 10:00 she is still blurry, at 0:00 almost clear. Then her face comes into focus, crisp, with a glint on her whiskers. With one claw she taps the loaf and it falls into slices; a moment later the whole bakery is cut in two and snow drifts in. She folds her paws. The words read: me: five minutes is plenty. Then: took all fifteen. came back sharp. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "take-the-whole-break",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "take-the-whole-break",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "tomar el descanso completo y dejar la pantalla quieta",
+  "blanco": "Cella y quien corta el descanso a la mitad",
+  "destinatario": "takes the whole break and leaves the screen alone",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

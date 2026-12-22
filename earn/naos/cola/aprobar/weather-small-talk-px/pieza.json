@@ -1,0 +1,60 @@
+{
+  "slug": "weather-small-talk-px",
+  "titulo": "Me making small talk about the weather",
+  "clave": "2027-01-02|weather-small-talk-px",
+  "sale_utc": "2027-01-02T21:35:00Z",
+  "caption": "Me making small talk about the weather\n\nMe making small talk about the weather.\n\nIt is never about the weather. It is a tiny way of saying I am here and I am friendly. Awkward still counts.\n\nSend it to the friend who always opens with the weather.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night on a black dune in front of a volcano, with falling stars coming down: Cella, a grey tabby, sits next to a Siamese cat, says nice weather, and a fireball lands right behind them; the other cat says yeah. Cella squints at the sky and says might rain, and it starts to rain stars, so she opens an umbrella with her tail, holds it over them both and looks the other way, whistling. The other cat says mhm and shuffles in under it, and one last star lands on the tip of the umbrella and stays there. The words on screen: me making small talk about the weather.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "weather-small-talk",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "weather-small-talk",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -6.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "conversación (el clima como salvavidas)",
+  "blanco": "Cella (la que llena el silencio) y quien responde con una palabra",
+  "destinatario": "the friend who always opens with the weather",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

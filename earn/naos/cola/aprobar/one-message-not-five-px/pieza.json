@@ -1,0 +1,61 @@
+{
+  "slug": "one-message-not-five-px",
+  "titulo": "One text with all of it in there",
+  "clave": "2027-01-15|one-message-not-five-px",
+  "sale_utc": "2027-01-15T18:35:00Z",
+  "caption": "One text with all of it in there\n\nFive little messages wanted to go one by one. Cella put it all in one: Friday, six, and the house.\n\nOne complete message gets one answer, and it spares the other person five buzzes while they are in the middle of something.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Dusk over a valley of tiled roofs. Cella, a grey tabby, trembles beside her little house, which has a clock at six and a page that says Fri, while five tiny bubbles pop up: hey, so, also, wait, and. She calls them back in through the window, folds the whole house into a paper plane and rides it over the valley, ears blown back, saying: Friday, six, my place. On Mocho's roof the plane unfolds into the house again with her on top. Mocho, a dark tabby, walks in and looks out of the window. One more little bubble, and, comes out of the chimney; she lies down on it. The words read: me sending it all in one message. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "one-message-not-five",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "one-message-not-five",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "mandar un solo mensaje completo en vez de cinco sueltos",
+  "blanco": "Cella (y quien manda el mensaje en pedazos)",
+  "destinatario": "sends the whole thing in one message",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

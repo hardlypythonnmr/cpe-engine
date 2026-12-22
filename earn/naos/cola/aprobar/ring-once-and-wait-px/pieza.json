@@ -1,0 +1,61 @@
+{
+  "slug": "ring-once-and-wait-px",
+  "titulo": "Ring once and wait",
+  "clave": "2027-01-13|ring-once-and-wait-px",
+  "sale_utc": "2027-01-13T15:35:00Z",
+  "caption": "Ring once and wait\n\nCella rings once and sits down. Ringing again only makes the wait feel longer, and the door was already on its way. It just happens to live on a snail.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In a dark forest full of fireflies a doorbell stands on a wooden post, with no house anywhere. Cella, a grey tabby, rings it once and settles down like a loaf, while Mango, an orange cat, points and says: press it again. Then: ten whole seconds. Behind his back a tiny light grows into a giant snail with a front door, a window and a smoking chimney in its shell. Its eyes come up behind his head. Bruno opens the door, and they all ride off, Cella on the roof. Words on screen: me ringing once and waiting. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "ring-once-and-wait",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "ring-once-and-wait",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "tocar el timbre una sola vez y esperar a que abran",
+  "blanco": "Cella y quien toca el timbre cinco veces seguidas",
+  "destinatario": "rings once and lets the door take its time",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

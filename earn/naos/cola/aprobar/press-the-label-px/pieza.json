@@ -1,0 +1,61 @@
+{
+  "slug": "press-the-label-px",
+  "titulo": "Pressing the label flat",
+  "clave": "2027-01-14|press-the-label-px",
+  "sale_utc": "2027-01-14T15:35:00Z",
+  "caption": "Pressing the label flat\n\nCella presses the label with all of herself. Now it is flat, and so is she, and the corners have never been looked after so well. A curling label is one press away from staying, and one more week away from falling off.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A covered market with a jar of rice as big as a house, and its label is coming off at one corner. Tinta, a black cat: it'll peel anyway. Cella, a grey tabby: press it flat. She takes a leap and presses it with her whole body; from inside the jar we see her face flat on the glass. Then the label lies flat and Cella is the picture printed on it. Tinta: ...still stuck. When a corner comes up again, the printed Cella walks over and pats it down. The words on screen: me, pressing it flat. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "press-the-label",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "press-the-label",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "presionar la etiqueta que se despega antes de que se caiga",
+  "blanco": "Cella y quien deja la etiqueta despegandose",
+  "destinatario": "presses the curling label back down before it falls off",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

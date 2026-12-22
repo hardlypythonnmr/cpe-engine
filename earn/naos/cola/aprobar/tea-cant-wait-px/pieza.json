@@ -1,0 +1,61 @@
+{
+  "slug": "tea-cant-wait-px",
+  "titulo": "Her tea drunk hot, mine left steaming",
+  "clave": "2027-01-14|tea-cant-wait-px",
+  "sale_utc": "2027-01-14T18:35:00Z",
+  "caption": "Her tea drunk hot, mine left steaming\n\nCella drinks her tea hot, and keeps yours warm\n\nA hot drink is at its warmest in the first minutes, so she takes the first sip right then. After that she can heat the second mug herself.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A frozen lake under three towers of rock. Two steaming mugs stand on a table made of ice, with a goldfish frozen inside it. Cella, a grey tabby, says: tea's ready, and drinks hers at once. Ahh: fire comes out of her mouth and steam out of her ears. She keeps the other mug hot with small flames, the table melts and the goldfish gets out. Marea, a white and orange cat, slides in: sorry, late! Yours is hot, says Cella. Marea takes a sip and breathes fire too, and the two of them sit on the last piece of ice in a warm lake. Words on screen: me drinking my tea before you get here. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "tea-cant-wait",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "tea-cant-wait",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "esperar o no esperar para tomar el te",
+  "blanco": "Cella (y quien deja el te enfriarse por esperar a otra)",
+  "destinatario": "drinks the tea hot and still keeps one warm",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "una-variable",
+  "modo": "Cella con música"
+}

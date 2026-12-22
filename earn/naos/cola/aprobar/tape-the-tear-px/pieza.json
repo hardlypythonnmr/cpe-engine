@@ -1,0 +1,61 @@
+{
+  "slug": "tape-the-tear-px",
+  "titulo": "Tape on the tear before the line runs",
+  "clave": "2027-01-16|tape-the-tear-px",
+  "sale_utc": "2027-01-16T15:35:00Z",
+  "caption": "Tape on the tear before the line runs\n\nCella tapes the photo before the tear gets any longer. The pieces fit, the heads less so, and Pepino has a warm fur at last. A small tear gets longer every time the page is handled, and a strip of tape stops it in a second.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A holiday photo in an album, torn into three pieces: Mango, an orange cat, and Pepino, a bald pink one, sit in front of a volcano and a full moon. Mango: it's only a tear. The wind lifts the two upper pieces. Cella, a grey tabby, says: tape it first. She pulls both pieces down and tapes them, the wrong way round. Mango's head is on the pink body and Pepino's head on the orange one. Mango: ...good as new. The words on screen: me, taping the tear. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "tape-the-tear",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "tape-the-tear",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "pegar el rasgon con cinta antes de que crezca",
+  "blanco": "Cella y quien deja la hoja rota sin arreglar",
+  "destinatario": "tapes the small tear before it grows",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

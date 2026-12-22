@@ -1,0 +1,61 @@
+{
+  "slug": "note-for-monday-px",
+  "titulo": "A sticky note for Monday at 4:58",
+  "clave": "2027-01-15|note-for-monday-px",
+  "sale_utc": "2027-01-15T21:35:00Z",
+  "caption": "A sticky note for Monday at 4:58\n\nThe first step, left at 4:58\n\nOn Friday Cella put one step at the foot of the mountain and stuck a note on it. Then she went dancing. On Monday she sat down on it.\n\nThe note takes thirty seconds on Friday, and Monday skips the cold start.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A camp at night under a big white mountain. A clock says FRI 4:58. Cella, a grey tabby, pushes one single wooden step to the foot of the mountain, looks up at it, and sticks a yellow note with a paw print on the step. The weekend passes: two cat shadows dance in a lit tent. The clock says MON 9:00 and the sun comes up. Cella sits down on the step, and the step grows under her, up through the clouds to the top, while two friends stare. Up there she folds her paws, higher than the pile of stones on the summit. The words read: me leaving the first step for Monday. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "note-for-monday",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "note-for-monday",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejar en una nota el primer paso del lunes antes de irse del escritorio",
+  "blanco": "Cella y quien arranca el lunes en frio",
+  "destinatario": "leaves the first step on a note before leaving the desk",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

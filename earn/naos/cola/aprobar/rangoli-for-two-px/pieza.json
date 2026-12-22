@@ -1,0 +1,52 @@
+{
+  "slug": "rangoli-for-two-px",
+  "titulo": "Make light together",
+  "clave": "2027-01-15|rangoli-for-two-px",
+  "sale_utc": "2027-01-15T12:35:00Z",
+  "caption": "",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Before sunrise, in a farm yard with a clay pot over a fire. Cella, a grey tabby, and a calico cat make a rangoli on the ground, a flower of coloured powder. They step back in time with each other, and every paw print opens into a petal. When the flower is complete, small oil lamps light up around it, the sun comes up and the pot boils over. The words on screen: if someone sent you this, you are invited to make light together.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "historia"
+  ],
+  "seccion": "humanity",
+  "archivo": "historia.mp4",
+  "casa": {
+    "id": "rangoli-for-two",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "rangoli-for-two",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -5.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

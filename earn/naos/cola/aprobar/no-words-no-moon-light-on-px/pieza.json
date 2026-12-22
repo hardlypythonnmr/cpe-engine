@@ -1,0 +1,61 @@
+{
+  "slug": "no-words-no-moon-light-on-px",
+  "titulo": "No moon tonight: Cella leaves the porch light on",
+  "clave": "2027-01-07|no-words-no-moon-light-on-px",
+  "sale_utc": "2027-01-07T23:05:00Z",
+  "caption": "No moon tonight: Cella leaves the porch light on\n\nJan 7, new moon at 20:24 UTC: tonight the moon is 0.1% lit and the sky is dark. Cella sits in the porch lantern and keeps her eyes open.\n\nFor whoever is coming home after dark.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #nowords #newmoon",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A white house by the river on a night without a moon. Cella, a grey tabby, sits inside the big porch lantern. She opens her eyes wide and they light up the street, right on a white and ginger cat who is coming home late. Cella yawns and nods off, and everything goes dark; she jumps awake and lights the way to the door, which opens a crack. The two say hello with a slow blink, and the porch light blinks with them. Then her eyes find the next one out there, a kitten. The words on screen: jan 7: no moon tonight. the porch light stays on. For whoever is coming home after dark. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "no-words-no-moon-light-on",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "no-words-no-moon-light-on",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "luna nueva: dejar la luz del portal prendida y la puerta sin pestillo",
+  "blanco": "Cella (y quien llega a casa de noche)",
+  "destinatario": "whoever is coming home after dark",
+  "cara": "A",
+  "tipo": "LUNA",
+  "variante": "base",
+  "modo": "No words"
+}
