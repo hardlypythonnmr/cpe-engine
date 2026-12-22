@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-paper-in-the-printer-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:28:46Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Refill the printer before you leave it",
+   "miniatura": "../portada.jpg",
+   "sha256": "5858b9be81b58390a2bf3a9bf9f38e439556e540a3ada860b24867a50a2f9fbc"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A moth flies out of the empty printer tray",
+   "miniatura": "b.jpg",
+   "sha256": "6d93b121b967f0efbfd1bcb7e427895afdd8622e2352a52abb9fee6fe175ee88",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-paper-in-the-printer.py@7.44s, no words",
+    "sha256_cuadro": "6d93b121b967f0efbfd1bcb7e427895afdd8622e2352a52abb9fee6fe175ee88"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Are you the one who refills the paper?",
+   "miniatura": "c.jpg",
+   "sha256": "558687cb66907eb524ae0bf232b85e927cb203fcda96a22b28347e0a9dee1f7d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "No paper",
+   "fuente": {
+    "origen": "engine/films/dtt-the-paper-in-the-printer.py@3.60s, label only",
+    "sha256_cuadro": "558687cb66907eb524ae0bf232b85e927cb203fcda96a22b28347e0a9dee1f7d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 24,
+  "b-c": 35
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "60ca9bc878e25029"
+}

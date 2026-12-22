@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-charger-for-the-next-one-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:29:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Leave the charger where the next one can reach it",
+   "miniatura": "../portada.jpg",
+   "sha256": "7bda374aa2d30e0a56c1fa1363c206bf95fa72b3342029f34346ee45c9729975"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One cat at full battery, one kitten at one percent",
+   "miniatura": "b.jpg",
+   "sha256": "15b2156ffb72c44874bb726978bebcc921cf375dc2e05a42fd3c7c64cf6691eb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-charger-for-the-next-one.py@7.95s, no words",
+    "sha256_cuadro": "15b2156ffb72c44874bb726978bebcc921cf375dc2e05a42fd3c7c64cf6691eb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who plugs in after you?",
+   "miniatura": "c.jpg",
+   "sha256": "c4016a90e44e5e89087dace842b2586878769e0383a67717e4d01512a9165cc4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "For the next one",
+   "fuente": {
+    "origen": "engine/films/dtt-the-charger-for-the-next-one.py@3.20s, label only",
+    "sha256_cuadro": "c4016a90e44e5e89087dace842b2586878769e0383a67717e4d01512a9165cc4"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 25,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f45c492ebf4a4c9e"
+}

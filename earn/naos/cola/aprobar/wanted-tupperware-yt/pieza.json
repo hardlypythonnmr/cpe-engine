@@ -1,0 +1,67 @@
+{
+  "slug": "wanted-tupperware-yt",
+  "titulo": "Wanted: whoever still has my tupperware",
+  "clave": "2027-01-10|wanted-tupperware-yt",
+  "sale_utc": "2027-01-10T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "It has been gone since March. Cella and Nona meet on the main street at golden hour, and when the lid jumps off, the leftovers have built a town in there.\n\nFor whoever has one of yours.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Tupperware #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A dusty town at golden hour. Cella, a grey tabby, and Nona, a calico cat, face each other like in a western, with a wanted poster of a food box between them. A ball of yarn rolls past and Cella cannot help it. When the bell rings, Nona slides the box over. The lid jumps off: since March the leftovers have grown into a tiny town of mushroom houses with lit windows and waving cats. At night the two of them lie around it and watch its fireworks. The words on screen: wanted: whoever still has my tupperware since March.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "wanted-tupperware",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "tupperware",
+    "cat animation",
+    "western",
+    "pixel art"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Leftovers from March grew into a tiny town",
+    "c": "Whose tupperware do you still have?",
+    "rotulo": "Since March"
+  },
+  "comentario_fijado": "Whose tupperware is in your kitchen right now?"
+}

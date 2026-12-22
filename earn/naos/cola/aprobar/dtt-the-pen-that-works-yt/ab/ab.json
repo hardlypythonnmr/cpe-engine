@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-pen-that-works-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:29:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Test the pen before you lend it",
+   "miniatura": "../portada.jpg",
+   "sha256": "f808fcc81a835b3bec89ed5c3f15f75e783e27e086243b7fc237cc2d95177aab"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The ink in the jar opens its eyes, and it is a cat",
+   "miniatura": "b.jpg",
+   "sha256": "e294815292c8337aad27bac10a79acec1f962170dd0c8542db3075c884716715",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-pen-that-works.py@1.50s, no words",
+    "sha256_cuadro": "e294815292c8337aad27bac10a79acec1f962170dd0c8542db3075c884716715"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you check the pen before you hand it over?",
+   "miniatura": "c.jpg",
+   "sha256": "54efd7cf6b75550fbf5ca57fff494fee17d919bb5baab347796c698184fb87c5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Out of ink",
+   "fuente": {
+    "origen": "engine/films/dtt-the-pen-that-works.py@7.05s, label only",
+    "sha256_cuadro": "54efd7cf6b75550fbf5ca57fff494fee17d919bb5baab347796c698184fb87c5"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 31,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b31b87bce67cddbe"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "pass-the-pie-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:28:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Save them a seat and a slice",
+   "miniatura": "../portada.jpg",
+   "sha256": "be5837ea49e4e0ae88f5651b2746744cf6bb935572d99b39ca3cd8e4358ba1b3"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Cella saves a drowning chair, then a slice of pie",
+   "miniatura": "b.jpg",
+   "sha256": "7d0a2af65c87c4c77f4547517995fbe0b907fbff5ce1770ab3be6d541166f9ac",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/pass-the-pie.py@4.34s, no words",
+    "sha256_cuadro": "7d0a2af65c87c4c77f4547517995fbe0b907fbff5ce1770ab3be6d541166f9ac"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who are you saving a slice for tonight?",
+   "miniatura": "c.jpg",
+   "sha256": "0921c1bb61c2551fbb65ad29859bdd6f20d947f6b50f7a3068d5472d2f7d34b5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Save them a slice",
+   "fuente": {
+    "origen": "engine/films/pass-the-pie.py@2.10s, label only",
+    "sha256_cuadro": "0921c1bb61c2551fbb65ad29859bdd6f20d947f6b50f7a3068d5472d2f7d34b5"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 30,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9de9862cfa7f34be"
+}

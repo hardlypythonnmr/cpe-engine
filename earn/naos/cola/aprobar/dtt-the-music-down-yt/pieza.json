@@ -1,0 +1,67 @@
+{
+  "slug": "dtt-the-music-down-yt",
+  "titulo": "Turn the music down before they speak",
+  "clave": "2026-12-30|dtt-the-music-down-yt",
+  "sale_utc": "2026-12-30T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "One song, turned down before they speak. Pepino has something to say, and the speakers are bigger than the house.\n\nFor whoever turns the music down before the other one speaks.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Party #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At a street party under paper lanterns Cella, a grey tabby, dances in front of a huge painted sound system, and Pepino, a pink hairless cat, fills up with air like a balloon to shout over it. Cella grabs the giant volume knob and turns it all the way down, which leaves her hanging upside down; Pepino lets the air out and says got a sec?, and she listens like that until night, beside a bat. Words on screen: 1 song, turned down before they speak. Then: for whoever turns the music down before the other speaks. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-music-down",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "party",
+    "cat animation",
+    "pixel art",
+    "friends"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A pink cat fills up with air to shout over the party",
+    "c": "Who turns it down when you want to talk?",
+    "rotulo": "Got a sec?"
+  },
+  "comentario_fijado": "Which song would you never turn down?"
+}

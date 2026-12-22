@@ -1,0 +1,67 @@
+{
+  "slug": "dtt-the-paper-in-the-printer-yt",
+  "titulo": "Refill the printer before you leave it",
+  "clave": "2026-12-29|dtt-the-paper-in-the-printer-yt",
+  "sale_utc": "2026-12-29T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "One empty printer, refilled before leaving. Cella arrives with a whole ream on her head.\n\nFor whoever refills the paper before leaving.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #OfficeHumor #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. An office at night, one desk lamp still on. Cella, a grey tabby, looks at a copier with a red light and an empty tray; a moth flies out of it, and a bubble over the machine says no paper. Cella brings a ream on top of her head and tosses it into the tray, and the light turns green. She lies down on the warm glass, a bright light passes under her, and the page that comes out is her own surprised face; so she poses for two more. Then she walks off between the desks, tail up, and the copier keeps printing somebody's pages. Words on screen: 1 empty printer, refilled before leaving. For whoever refills the paper before leaving. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-paper-in-the-printer",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "office humor",
+    "cat animation",
+    "pixel art",
+    "work life"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A moth flies out of the empty printer tray",
+    "c": "Are you the one who refills the paper?",
+    "rotulo": "No paper"
+  },
+  "comentario_fijado": "Who refills the paper where you work?"
+}

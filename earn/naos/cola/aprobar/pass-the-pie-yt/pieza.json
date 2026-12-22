@@ -1,0 +1,67 @@
+{
+  "slug": "pass-the-pie-yt",
+  "titulo": "Save them a seat and a slice",
+  "clave": "2026-12-25|pass-the-pie-yt",
+  "sale_utc": "2026-12-25T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Somebody is always late to dinner. Cella is on lifeguard duty: first she swims back with the chair, then with the last slice of pie, and both wait for whoever is still on the way.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CuteCatAnimation #PixelArt #NAOS",
+  "sintetico": true,
+  "alt": "A stone pool in the daytime. A wooden chair is drowning in it. Cella, a grey tabby, sits on a stone post inside a red and white ring like a lifeguard, jumps in and swims back with the chair on her head. She pumps the water out of it until it stands up. Then she throws the ring to a slice of pie that is sinking. A friend, an orange cat, sits on the wet chair and eats the slice, and behind them a small table with a candle goes under. The words on screen: if someone sent you this, save them a seat, and a slice.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "pass-the-pie",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "7.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cute cat animation",
+    "pixel art",
+    "christmas dinner",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Cella saves a drowning chair, then a slice of pie",
+    "c": "Who are you saving a slice for tonight?",
+    "rotulo": "Save them a slice"
+  },
+  "comentario_fijado": "Who always gets the last slice at your table?"
+}

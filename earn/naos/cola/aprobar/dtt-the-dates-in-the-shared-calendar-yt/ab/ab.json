@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-dates-in-the-shared-calendar-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:28:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Put your days off in the calendar before anyone asks",
+   "miniatura": "../portada.jpg",
+   "sha256": "f01c73539da64c37f292d9c5246c27993137666436927be013ac9bff2d747e64"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat stretches over five days of the calendar",
+   "miniatura": "b.jpg",
+   "sha256": "9440e032c70482346a4b72f1368d247adbb9f934695efc668822cf895355c95a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-dates-in-the-shared-calendar.py@7.44s, no words",
+    "sha256_cuadro": "9440e032c70482346a4b72f1368d247adbb9f934695efc668822cf895355c95a"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Does your team know when you are away?",
+   "miniatura": "c.jpg",
+   "sha256": "477cc793e5b224d830571b9bb43c48c560a38f8abab17dab9a74595d6c2eaec0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Five days away",
+   "fuente": {
+    "origen": "engine/films/dtt-the-dates-in-the-shared-calendar.py@3.70s, label only",
+    "sha256_cuadro": "477cc793e5b224d830571b9bb43c48c560a38f8abab17dab9a74595d6c2eaec0"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 15,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7bf435603bda5129"
+}

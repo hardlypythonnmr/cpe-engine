@@ -1,0 +1,67 @@
+{
+  "slug": "dtt-the-pen-that-works-yt",
+  "titulo": "Test the pen before you lend it",
+  "clave": "2027-01-03|dtt-the-pen-that-works-yt",
+  "sale_utc": "2027-01-03T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "One pen, tested before it is lent. It writes nothing, so Cella dips it in the ink, and the ink is Tinta. Nona addresses every parcel in the post office, and with each dip there is a little less Tinta. A mug of black coffee fixes that.\n\nFor whoever checks the pen before lending it.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CatAnimation #PixelArt #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At a post office counter Cella, a grey tabby, tries a yellow pen on a sheet of paper and it leaves nothing. She dips it in a big glass inkwell, and two yellow eyes open in the ink: it is Tinta, a black cat. Now the pen writes, and she says: it works. She throws it over to Nona, a calico cat, who addresses parcel after parcel, and with every dip Tinta gets emptier, down to clear glass, until Cella brings a mug of black coffee with a straw and the black rises again. Words on screen: 1 pen: test it before you lend it. For whoever checks the pen before lending it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-pen-that-works",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cat animation",
+    "pixel art",
+    "kindness",
+    "cute cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The ink in the jar opens its eyes, and it is a cat",
+    "c": "Do you check the pen before you hand it over?",
+    "rotulo": "Out of ink"
+  },
+  "comentario_fijado": "Do you test the pen first, or hand it over and hope?"
+}

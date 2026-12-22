@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "no-hands-for-two-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:29:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "No hands, things come to me",
+   "miniatura": "../portada.jpg",
+   "sha256": "91edf1b21f0b969a86d6711d88abc0f8c59375b54e796cb3603239c217de23dd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat nods and a tangerine rolls over by itself",
+   "miniatura": "b.jpg",
+   "sha256": "a21a60f5a3deccd9b7d3ea72a3c3625a1c5645d981a933450a8fb892a2230e44",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/no-hands-for-two.py@4.80s, no words",
+    "sha256_cuadro": "a21a60f5a3deccd9b7d3ea72a3c3625a1c5645d981a933450a8fb892a2230e44"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who shares your kitchen?",
+   "miniatura": "c.jpg",
+   "sha256": "895b74b412008b27f63a3ce851af76c7b25045071de3905cbe217e4d7914ddc3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Kitchen's ours",
+   "fuente": {
+    "origen": "engine/films/no-hands-for-two.py@9.40s, label only",
+    "sha256_cuadro": "895b74b412008b27f63a3ce851af76c7b25045071de3905cbe217e4d7914ddc3"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 37,
+  "a-c": 36,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "82971642a3db716a"
+}

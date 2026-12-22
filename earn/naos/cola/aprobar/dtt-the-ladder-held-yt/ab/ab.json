@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-ladder-held-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:30:47Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Hold the ladder while they change the bulb",
+   "miniatura": "../portada.jpg",
+   "sha256": "2f19f31d60cb35503088c8c5507948954b2749f0e6cab540b1d3aefaae958505"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The sun is a light bulb and it has gone out",
+   "miniatura": "b.jpg",
+   "sha256": "4e0c53609baa5092e70e13908251b5d798f25c271112dbd8d0d6afdb5f77e2bb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-ladder-held.py@5.80s, no words",
+    "sha256_cuadro": "4e0c53609baa5092e70e13908251b5d798f25c271112dbd8d0d6afdb5f77e2bb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who holds the ladder for you?",
+   "miniatura": "c.jpg",
+   "sha256": "a9091bc4ed817e4439ce5cba94da6197440cc82fe692c8a48ce4b28d4b6df89e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Hold the ladder",
+   "fuente": {
+    "origen": "engine/films/dtt-the-ladder-held.py@8.00s, label only",
+    "sha256_cuadro": "a9091bc4ed817e4439ce5cba94da6197440cc82fe692c8a48ce4b28d4b6df89e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 34,
+  "a-c": 28,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a9978a3b48319ce2"
+}

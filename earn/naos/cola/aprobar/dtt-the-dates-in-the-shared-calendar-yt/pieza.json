@@ -1,0 +1,67 @@
+{
+  "slug": "dtt-the-dates-in-the-shared-calendar-yt",
+  "titulo": "Put your days off in the calendar before anyone asks",
+  "clave": "2026-12-28|dtt-the-dates-in-the-shared-calendar-yt",
+  "sale_utc": "2026-12-28T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Five days away, on the shared calendar first. Cella lies down on Monday and gets longer and longer until the whole week is covered.\n\nFor whoever puts the dates in before being asked.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WorkHumor #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Where a mountain trail begins there is a long wooden calendar with five days of january, 18 to 22. Cella, a grey tabby, lies down on top of the 18 and gets longer and longer, day by day, until her body covers all five, and a grey striped bar that says away appears below her. Pepino, a pink hairless cat, arrives worried, reads it with wide eyes and relaxes. Cella snaps back to her normal size and walks off up the trail while Pepino waits on top of the 22. Words on screen: 5 days away, on the calendar first. For whoever puts the dates in before being asked. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-dates-in-the-shared-calendar",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "work humor",
+    "cat animation",
+    "pixel art",
+    "office life"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat stretches over five days of the calendar",
+    "c": "Does your team know when you are away?",
+    "rotulo": "Five days away"
+  },
+  "comentario_fijado": "Do you put your dates in first, or does somebody have to ask?"
+}

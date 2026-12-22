@@ -1,0 +1,67 @@
+{
+  "slug": "no-hands-for-two-yt",
+  "titulo": "No hands, things come to me",
+  "clave": "2027-01-07|no-hands-for-two-yt",
+  "sale_utc": "2027-01-07T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "One nod for the tangerine, one for Bruno, one for the oven. Cella sits like a loaf on the baker's table and does not lift a paw. She still saves you half.\n\nFor whoever shares your kitchen.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CatLoaf #Bakery #NAOS",
+  "sintetico": true,
+  "alt": "A bakery at night, with snow outside. Cella, a grey tabby, sits on the baker's table like a loaf, all paws tucked in. She looks at a tangerine and nods, and it rolls to her by itself, with three sesame rings behind it. It opens in two in front of her nose. She nods again and her big friend Bruno slides in along the table and gets one half. Then the whole brick oven slides over to warm them, and at last the picture itself comes closer to her. The words on screen: No hands. Things come to me. I saved you half. Kitchen's ours.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "no-hands-for-two",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cat loaf",
+    "bakery",
+    "cat animation",
+    "pixel art"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat nods and a tangerine rolls over by itself",
+    "c": "Who shares your kitchen?",
+    "rotulo": "Kitchen's ours"
+  },
+  "comentario_fijado": "Who gets the other half in your kitchen?"
+}

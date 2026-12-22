@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "wanted-tupperware-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:30:03Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Wanted: whoever still has my tupperware",
+   "miniatura": "../portada.jpg",
+   "sha256": "ab0247630ea77cdfcdd3f39206b2bfa46e96bf07aeaef3c352e43f713493b26d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Leftovers from March grew into a tiny town",
+   "miniatura": "b.jpg",
+   "sha256": "995fae51584dc082dc9543c993e982e11c36fb155f33084c2015a251e7a4de43",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/wanted-tupperware.py@8.60s, no words",
+    "sha256_cuadro": "995fae51584dc082dc9543c993e982e11c36fb155f33084c2015a251e7a4de43"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Whose tupperware do you still have?",
+   "miniatura": "c.jpg",
+   "sha256": "c0d301809c5071eba71a3083468c9d3a2230677248741fe497ef3d8ed744d7d9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Since March",
+   "fuente": {
+    "origen": "engine/films/wanted-tupperware.py@3.60s, label only",
+    "sha256_cuadro": "c0d301809c5071eba71a3083468c9d3a2230677248741fe497ef3d8ed744d7d9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 28,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dc31bce1ebc73946"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-music-down-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T16:28:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Turn the music down before they speak",
+   "miniatura": "../portada.jpg",
+   "sha256": "bac5570034facd2424d199b1ab0c869c1e55d73b81cd5a9fdb3ebf607f73c4fc"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A pink cat fills up with air to shout over the party",
+   "miniatura": "b.jpg",
+   "sha256": "73ebacf9c47fbbfb34a5c64cdec7a45007ad08d1c8df8e4f685b874db5aa335d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-music-down.py@7.44s, no words",
+    "sha256_cuadro": "73ebacf9c47fbbfb34a5c64cdec7a45007ad08d1c8df8e4f685b874db5aa335d"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who turns it down when you want to talk?",
+   "miniatura": "c.jpg",
+   "sha256": "67ed6637b74ba119b669eb0f03e8b8fc914cffa0d88b9d72a113cf9ac2312d1d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Got a sec?",
+   "fuente": {
+    "origen": "engine/films/dtt-the-music-down.py@3.60s, label only",
+    "sha256_cuadro": "67ed6637b74ba119b669eb0f03e8b8fc914cffa0d88b9d72a113cf9ac2312d1d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 24,
+  "a-c": 13,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b518cd364de3804b"
+}

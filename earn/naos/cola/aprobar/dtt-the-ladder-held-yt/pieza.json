@@ -1,0 +1,67 @@
+{
+  "slug": "dtt-the-ladder-held-yt",
+  "titulo": "Hold the ladder while they change the bulb",
+  "clave": "2026-12-31|dtt-the-ladder-held-yt",
+  "sale_utc": "2026-12-31T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "One ladder, held the whole time. The bulb that has gone out is the sun, Mango climbs up to it, and Cella holds the ladder. She also turns it.\n\nFor whoever holds the ladder.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CatAnimation #PixelArt #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a city roof in the dark hangs the sun, and it is an enormous light bulb that is out. Mango, an orange cat, stands on a ladder with both arms round it and eyes closed, and Cella, a grey tabby, holds the ladder below. Then she walks round and round with it, faster and faster, turning ladder, Mango and bulb, until it clicks on and it is day. The sun goes up on its cable, Mango whirls away, still turning, and Cella leaves with the ladder balanced on the tip of her tail. Words on screen: 1 ladder, held the whole time. For whoever holds the ladder. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-ladder-held",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cat animation",
+    "pixel art",
+    "friendship",
+    "cute cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The sun is a light bulb and it has gone out",
+    "c": "Who holds the ladder for you?",
+    "rotulo": "Hold the ladder"
+  },
+  "comentario_fijado": "Who holds the ladder for you?"
+}
