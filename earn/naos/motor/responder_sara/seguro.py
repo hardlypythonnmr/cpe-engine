@@ -145,15 +145,26 @@ LISTA = {
         me encanta tu estilo | me encanta tu look | me encanta tu outfit | me encanta tu contenido | me encanta este video | reina |
         que reina | diosa | que diosa | espectacular | que hermosura | que belleza | guapa | que guapa | estas guapa | hola linda |
         hola hermosa | hola bella | hola reina | hola preciosa | hola que linda | hola que hermosa | hola que bella |
-        hola que preciosa
+        hola que preciosa |
+        que mujer tan linda | que mujer tan hermosa | estas bonita | estas muy bonita | estas muy bonita hoy | estas muy hermosa |
+        que bonita estas | sos linda | sos muy linda | sos hermosa | te ves muy linda | te ves muy bonita | te ves espectacular |
+        linda foto | que linda foto | hermosa foto | que belleza de foto | que foto tan linda | que foto tan bonita | que foto mas bonita |
+        que linda sonrisa | que bonita sonrisa | que elegancia | divina como siempre | hermosa como siempre | linda como siempre |
+        saludos reina | hola linda como estas | hola hermosa como estas |
+        omg so pretty | omg youre so pretty | you look lovely | you look so cute | beautiful smile | cute smile | such a cute smile |
+        love your smile | love your hair | i love your hair | i love your outfit | i love your style | nice pic | nice photo |
+        beautiful photo | beautiful picture | beautiful pic | great photo | stunning as always | beautiful as always |
+        gorgeous as always | wow just wow | so elegant | very elegant
     """),
     "flirty": _entradas("""
         hot | so hot | youre hot | youre so hot | you are so hot | you look hot | sexy | so sexy | youre sexy | youre so sexy |
         hottie | que sexy | tan sexy | estas muy sexy | mamacita | que mamacita
     """),
     "greeting": _entradas("hi | hello | hey | hola | holi | holaa | buenas | hey there | hi there"),
-    "morning": _entradas("good morning | gm | buenos dias | buen dia"),
-    "night": _entradas("good night | gn | buenas noches"),
+    "morning": _entradas("good morning | gm | buenos dias | buen dia | good morning beautiful | good morning gorgeous | buenos dias hermosa | buenos dias linda | buenos dias preciosa"),
+    "night": _entradas("good night | gn | buenas noches | good night beautiful | buenas noches hermosa"),
+    "christmas": _entradas("merry christmas | happy holidays | feliz navidad"),
+    "new_year": _entradas("happy new year | feliz ano | feliz ano nuevo"),
     "how_are_you": _entradas("""
         how are you | how are u | how r u | how are you doing | how are you today | hi how are you | hey how are you |
         hey beautiful how are you | como estas | como estas hoy | hola como estas | que tal | como vas | como te va
@@ -193,7 +204,7 @@ _SINCERA = re.compile(r"(?:(?:hi|hey|hello|hola) )?(?:" + "|".join((
 )) + r")")
 
 # hearts, loving faces, flowers, sparkles, applause; any other drawing means silence
-_AFECTO = frozenset("❤♥❣🤍🖤🤎🩷🩵🩶💕💖💗💓💞💘💝💟💙💜💚💛🧡😍🥰😘😗😙😚😻🫶✨🔥💯🌸🌷🌹💐🌺👏🙌😊☺🤩")
+_AFECTO = frozenset("❤♥❣🤍🖤🤎🩷🩵🩶💕💖💗💓💞💘💝💟💙💜💚💛🧡😍🥰😘😗😙😚😻🫶✨🔥💯🌸🌷🌹💐🌺👏🙌😊☺🤩👑🫰")
 _MUDOS = frozenset("\ufe0f\ufe0e\u200d\U0001F3FB\U0001F3FC\U0001F3FD\U0001F3FE\U0001F3FF")
 
 

@@ -65,7 +65,8 @@ SINCERAS_MAS = frases("""are you real? | eres una IA? | are you a bot | are you 
 # ---------- on the closed lists ----------
 NORMALES = frases("""qué linda | qué linda estás 😍 | you're gorgeous | linda | hermosa | bella | hola reina | hola | cómo estás? | dónde andas? |
     you're so hot | 😍 | 🔥🔥🔥 | ❤️ | holaaaa | so cute 🥰 | Que hermosaaaa!! | you look amazing today | love this outfit |
-    hey beautiful, how are you? | good morning | buenas noches | de dónde eres? | Gorgeous ✨ | sara hermosa | <3""")
+    hey beautiful, how are you? | good morning | buenas noches | de dónde eres? | Gorgeous ✨ | sara hermosa | <3 |
+    feliz navidad | merry christmas | saludos reina 👑 | omg so pretty 😍 | qué linda foto | buenos días preciosa""")
 
 BANCOS = (None, BS.cargar())
 CANALES = ("ig", "fb", "ig_dm", "messenger")

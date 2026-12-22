@@ -18,8 +18,8 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 This section wins over anything older below (categories, fallbacks, Close Friends, the 72 hour and 14 day windows).
 
 - **A reply goes out only when the whole message is** affection emoji (hearts, loving faces, flowers, fire, sparkles, applause),
-  exactly one entry of the closed lists in `seguro.py` (compliments, flirty compliments, greetings, how are you, where are you,
-  where are you from, the open story questions), or a sincere "are you real?", which gets the truth: she is virtual.
+  exactly one entry of the closed lists in `seguro.py` (compliments, flirty compliments, greetings and holiday greetings, how are
+  you, where are you, where are you from, the open story questions), or a sincere "are you real?", which gets the truth: she is virtual.
   A digit, a link, a mention, another script, any other emoji or one word outside the entry: silence.
 - **Risk** (possible minor, self-harm, abuse, violence, threat, sexual disclosure, money or legal): no reply, one note for N, and that
   person is never answered again. A risk signal in a DM silences their comments too, because every channel is read before anything
