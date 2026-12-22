@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-w01-ig",
+  "titulo": "This week's sky, January 1 to 10, 2027: Venus, meteors, new moon, Mars",
+  "clave": "2027-01-01|almanac-w01-ig",
+  "sale_utc": "2027-01-01T19:20:00Z",
+  "caption": "This week's sky, January 1 to 10, 2027: Venus, meteors, new moon, Mars\n\nTen Moons on a washing line, and Cella takes one down every night.\n\nVenus before dawn on Sunday 3 January. The Quadrantids on Monday, 4 to 5 AM. The most distant new moon of the year on Thursday 7, the same day many churches celebrate Christmas. On Sunday 10 Mars stops and turns back, and after sunset the Moon returns as a thin line.\n\nIn between: New Year's Day, Hatsumode in Japan, two days of paint in Pasto, Isra and Mi'raj, and one small thing to try for each sign. That part is our reading of Western astrology, sun or rising.\n\nHours are for Medellín (UTC-5).\nSources: IMO Meteor Shower Calendar 2027, US Naval Observatory, NASA JPL (DE440s), UNESCO, timeanddate.com, Al Jazeera.\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore of this: link in bio.\n\n#naos #cella #skythisweek #january2027 #quadrantids2027",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Ten woollen Moons hang on a washing line over a valley of red roofs, each thinner than the last. Cella, a grey tabby cat, jumps up, takes the first one down and carries it through ten days while its lit part shrinks. She sleeps in a rocking chair on New Year's Day under a party hat, sits by a wooden gate in front of Mount Fuji, shares confetti with four cats on a square in Pasto, measures 47 degrees from the Sun to Venus in paws, counts down to meteors that are not up yet, and waits under a thin Moon with red Antares. On a wall in Pasto black hands and white hands stand on both sides of an equals sign, with one paw print each. At the new moon the ball is dark and far away on a thread. The thread then runs through twelve rooms, one for each sign, with one small joke in each: a public notebook with one step in it, a box called maybe, a book club that reads slower, four identical striped coats, a poster for a film called Fish 2, a jar of sayings, a dog's name, a sock with a house, a turntable to sit on, ten minutes with a candle, and a parade that walks backwards. At the end she sits on a sea wall after sunset and the thread leads up to the thin new crescent.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "almanac-w01",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "169.67 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-16.6 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/almanac-w01/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}
