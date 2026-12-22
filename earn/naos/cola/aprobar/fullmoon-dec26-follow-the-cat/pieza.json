@@ -1,0 +1,51 @@
+{
+ "slug": "fullmoon-dec26-follow-the-cat",
+ "titulo": "Follow the cat who watches the sky",
+ "clave": "2026-12-22|fullmoon-dec26-follow-the-cat",
+ "caption": "Follow the cat who watches the sky\n\nCella keeps watch for full moons and meteor nights, and NAOS brings one small ritual a day. This Wednesday she has the last full moon of 2026.\n\nFollow for the next full moon.\n\nImages: stills made with Higgsfield, set in code. The Moon is built from NASA's CGI Moon Kit (public domain).\n\nMore from NAOS: link in bio.\n\n#fullmoon #ritual #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art: Cella, a grey tabby cat, sits on a chimney in front of a full moon over a hill town at night. Words: \"NAOS. Follow the cat who watches the sky. Full moons, meteor nights, and one small ritual a day.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "full moon Wed 23 Dec 20:28 Medellin / New York, Thu 24 Dec 01:28 UTC; last of 2026"
+  },
+  {
+   "que": "Credits",
+   "estado": "OK",
+   "nota": "Higgsfield stills (photogram P03-a, Cella sheets) set in code; NASA SVS CGI Moon Kit (public domain); Perran meow CC0; night air is brown noise made in code (ffmpeg), no ElevenLabs"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: code-drawn pixel art from Higgsfield stills (N 2-dec; D-636 label On)"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "card follow-next (library/writing/CTA.md); cta.py passes"
+  }
+ ],
+ "cta": {
+  "id": "follow-next",
+  "linea": 1,
+  "texto": "Follow for the next full moon.",
+  "caption": "Follow for the next full moon.",
+  "pantalla": "Follow for the next full moon."
+ },
+ "sale_utc": "2026-12-22T23:10:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "fuente": {
+  "nota": "naos-pixel round of 21-22 dec 2026, direction shown to N on 21 dec"
+ },
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

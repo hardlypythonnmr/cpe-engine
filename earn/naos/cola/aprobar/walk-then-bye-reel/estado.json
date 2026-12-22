@@ -1,0 +1,31 @@
+{
+ "slug": "walk-then-bye-reel",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-18T20:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "6cd7004b6b3fee40ab12018a216cf2df13ebcaf901410596ec6fb44400fceda3",
+ "hashes": {
+  "reel": "0a0ab8be683d87e228f5463d8d3e7cd35a554c63fa3254ee6436c6d8a3699286"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T01:34:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "decidido_utc": "2026-12-22T01:34:00Z",
+  "version": 1,
+  "hash_contenido": "6cd7004b6b3fee40ab12018a216cf2df13ebcaf901410596ec6fb44400fceda3",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T01:34:00Z: \"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "registrado_utc": "2026-12-22T02:08:59Z"
+ }
+}

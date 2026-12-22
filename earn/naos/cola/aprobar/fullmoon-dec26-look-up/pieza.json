@@ -1,0 +1,51 @@
+{
+ "slug": "fullmoon-dec26-look-up",
+ "titulo": "Wednesday night, look up",
+ "clave": "2026-12-22|fullmoon-dec26-look-up",
+ "caption": "Wednesday night, look up\n\nThe last full moon of 2026 arrives on Wednesday 23 December, full at 8:28 pm in Medellín and New York. Cella has already picked her chimney.\n\nFollow NAOS for the next full moon.\n\nImages: stills made with Higgsfield, animated in code. The Moon is built from NASA's CGI Moon Kit (public domain). Night air made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#fullmoon #coldmoon #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16 Reel, 11.5 s. Cella, a grey tabby cat, sits on a tiled chimney in front of a very large full moon over a hill town. She looks up, turns to us, meows and blinks slowly. Words: \"The last full moon of 2026. Wednesday night, look up.\" and then \"Follow NAOS for the next full moon.\" Soft night air and one meow.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "full moon Wed 23 Dec 20:28 Medellin / New York, Thu 24 Dec 01:28 UTC; last of 2026"
+  },
+  {
+   "que": "Credits",
+   "estado": "OK",
+   "nota": "Higgsfield stills (photogram P03-a, Cella sheets) set in code; NASA SVS CGI Moon Kit (public domain); Perran meow CC0; night air is brown noise made in code (ffmpeg), no ElevenLabs"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: code-drawn pixel art from Higgsfield stills (N 2-dec; D-636 label On)"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "card follow-next (library/writing/CTA.md); cta.py passes"
+  }
+ ],
+ "cta": {
+  "id": "follow-next",
+  "linea": 1,
+  "texto": "Follow NAOS for the next full moon.",
+  "caption": "Follow NAOS for the next full moon.",
+  "pantalla": "Follow NAOS for the next full moon."
+ },
+ "sale_utc": "2026-12-22T17:40:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "fuente": {
+  "nota": "naos-pixel round of 21-22 dec 2026, direction shown to N on 21 dec"
+ },
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

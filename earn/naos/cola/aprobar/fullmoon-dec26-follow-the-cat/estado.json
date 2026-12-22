@@ -1,0 +1,31 @@
+{
+ "slug": "fullmoon-dec26-follow-the-cat",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-22T23:10:00Z",
+ "datos_utc": "",
+ "hash_contenido": "4897aa24e7dda640e85fbc1aba3d888d47615cc2a99c2b2ac347d98efd8166eb",
+ "hashes": {
+  "imagen": "31c762a9c00e80b3e5b62192cdad33ec378e51d2c1e96f96d4d39d1acccc7a91"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T01:34:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"all\" (which of the pixel looks goes out before the full moon) · \"all\" (what goes out) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "decidido_utc": "2026-12-22T01:34:00Z",
+  "version": 1,
+  "hash_contenido": "4897aa24e7dda640e85fbc1aba3d888d47615cc2a99c2b2ac347d98efd8166eb",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T01:34:00Z: \"all\" (which of the pixel looks goes out before the full moon) · \"all\" (what goes out) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "registrado_utc": "2026-12-22T02:08:56Z"
+ }
+}

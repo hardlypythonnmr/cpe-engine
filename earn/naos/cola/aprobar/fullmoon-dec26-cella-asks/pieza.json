@@ -1,0 +1,51 @@
+{
+ "slug": "fullmoon-dec26-cella-asks",
+ "titulo": "What will you look at tonight?",
+ "clave": "2026-12-23|fullmoon-dec26-cella-asks",
+ "caption": "What will you look at tonight?\n\nTonight is the last full moon of 2026, full at 8:28 pm in Medellín and New York. Cella would like to know what you'll be looking at.\n\nTell Cella in the comments what you'll look at tonight, and why.\n\nImages: stills made with Higgsfield, animated in code. The Moon is built from NASA's CGI Moon Kit (public domain). Night air made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#fullmoon #ritual #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art, 9:16 Reel, 6 s. Cella, a grey tabby cat on a chimney in front of a full moon, meows. A speech bubble reads: \"What will you look at on Wednesday night? Tell me below. I answer every one.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "reel"
+ ],
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "full moon Wed 23 Dec 20:28 Medellin / New York, Thu 24 Dec 01:28 UTC; last of 2026"
+  },
+  {
+   "que": "Credits",
+   "estado": "OK",
+   "nota": "Higgsfield stills (photogram P03-a, Cella sheets) set in code; NASA SVS CGI Moon Kit (public domain); Perran meow CC0; night air is brown noise made in code (ffmpeg), no ElevenLabs"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: code-drawn pixel art from Higgsfield stills (N 2-dec; D-636 label On)"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "card comment (library/writing/CTA.md); cta.py passes"
+  }
+ ],
+ "cta": {
+  "id": "comment",
+  "linea": 1,
+  "texto": "Tell me below. I answer every one.",
+  "caption": "Tell Cella in the comments what you'll look at tonight, and why.",
+  "pantalla": "Tell me below. I answer every one."
+ },
+ "sale_utc": "2026-12-23T13:15:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "fuente": {
+  "nota": "naos-pixel round of 21-22 dec 2026, direction shown to N on 21 dec"
+ },
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

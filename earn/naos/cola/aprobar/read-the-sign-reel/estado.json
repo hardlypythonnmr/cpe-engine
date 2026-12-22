@@ -1,0 +1,31 @@
+{
+ "slug": "read-the-sign-reel",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-20T17:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "ab7ec387f8e7a2e72c6158072fda44b0ce1e3b3fea5227cebc64c5f4b210c7a3",
+ "hashes": {
+  "reel": "87571fd327f32d1653e5376218809ea71a2a2b1c41666e6049bd282e6c8df322"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T01:34:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "decidido_utc": "2026-12-22T01:34:00Z",
+  "version": 1,
+  "hash_contenido": "ab7ec387f8e7a2e72c6158072fda44b0ce1e3b3fea5227cebc64c5f4b210c7a3",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T01:34:00Z: \"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "registrado_utc": "2026-12-22T02:09:01Z"
+ }
+}

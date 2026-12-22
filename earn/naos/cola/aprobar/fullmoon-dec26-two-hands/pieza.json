@@ -1,0 +1,53 @@
+{
+ "slug": "fullmoon-dec26-two-hands",
+ "titulo": "Wednesday night, on paper and up close",
+ "clave": "2026-12-22|fullmoon-dec26-two-hands",
+ "caption": "Wednesday night, on paper and up close\n\nThe same roof drawn twice, first as a page of the NAOS almanac and then up close with Cella. The last full moon of 2026 is full at 8:28 pm on Wednesday 23 December in Medellín and New York.\n\nSend this to the person you'd look up with.\n\nImages: stills made with Higgsfield, set in code. The Moon is built from NASA's CGI Moon Kit (public domain).\n\nMore from NAOS: link in bio.\n\n#fullmoon #almanac #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Two pixel art pictures of Cella, a grey tabby cat, on a chimney in front of a full moon. First: a printed almanac page, \"NAOS Almanac, week 52\", with \"Wednesday night, look up. The last full moon of 2026.\" Second: a close view with Cella large against the Moon and \"Wednesday night, look up.\" in pixel letters.",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "carrusel"
+ ],
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "full moon Wed 23 Dec 20:28 Medellin / New York, Thu 24 Dec 01:28 UTC; last of 2026"
+  },
+  {
+   "que": "Credits",
+   "estado": "OK",
+   "nota": "Higgsfield stills (photogram P03-a, Cella sheets) set in code; NASA SVS CGI Moon Kit (public domain); Perran meow CC0; night air is brown noise made in code (ffmpeg), no ElevenLabs"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: code-drawn pixel art from Higgsfield stills (N 2-dec; D-636 label On)"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "card send (library/writing/CTA.md); cta.py passes"
+  }
+ ],
+ "cta": {
+  "id": "send",
+  "linea": 1,
+  "texto": "Send this to the person you'd look up with.",
+  "caption": "Send this to the person you'd look up with.",
+  "pantalla": "Send this to the person you'd look up with."
+ },
+ "sale_utc": "2026-12-22T20:35:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "fuente": {
+  "nota": "naos-pixel round of 21-22 dec 2026, direction shown to N on 21 dec"
+ },
+ "laminas": [
+  "1.jpg",
+  "2.jpg"
+ ]
+}

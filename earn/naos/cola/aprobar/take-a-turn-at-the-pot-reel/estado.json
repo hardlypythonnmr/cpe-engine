@@ -1,0 +1,31 @@
+{
+ "slug": "take-a-turn-at-the-pot-reel",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-20T20:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "f391dcba9528dc4c4b89272f624455a48c76de1e423c97a26ca90bfdce617a7c",
+ "hashes": {
+  "reel": "02f0228773ce3dcfe186406e90a10911a9cf321ca9f740babcf1d3ec3706df9d"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T01:34:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "decidido_utc": "2026-12-22T01:34:00Z",
+  "version": 1,
+  "hash_contenido": "f391dcba9528dc4c4b89272f624455a48c76de1e423c97a26ca90bfdce617a7c",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T01:34:00Z: \"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "registrado_utc": "2026-12-22T02:09:02Z"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "slug": "fullmoon-dec26-i-let-go-of",
+ "titulo": "Under this moon, I let go of ___",
+ "clave": "2026-12-24|fullmoon-dec26-i-let-go-of",
+ "caption": "Under this moon, I let go of ___\n\nThe last full moon of 2026 is full at 8:28 pm tonight in Medellín and New York. A full moon is a good moment to set one thing down, however small.\n\nFill in the blank in the comments with your own words.\n\nImages: stills made with Higgsfield, set in code. The Moon is built from NASA's CGI Moon Kit (public domain).\n\nMore from NAOS: link in bio.\n\n#fullmoon #ritual #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Pixel art: Cella, a grey tabby cat, looks up from a chimney in front of a full moon. Words: \"The last full moon of 2026. Under this moon, I let go of ____. Fill in the blank below. Cella reads every one.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "full moon Wed 23 Dec 20:28 Medellin / New York, Thu 24 Dec 01:28 UTC; last of 2026"
+  },
+  {
+   "que": "Credits",
+   "estado": "OK",
+   "nota": "Higgsfield stills (photogram P03-a, Cella sheets) set in code; NASA SVS CGI Moon Kit (public domain); Perran meow CC0; night air is brown noise made in code (ffmpeg), no ElevenLabs"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: code-drawn pixel art from Higgsfield stills (N 2-dec; D-636 label On)"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "card comment (library/writing/CTA.md); cta.py passes"
+  }
+ ],
+ "cta": {
+  "id": "comment",
+  "linea": 1,
+  "texto": "Fill in the blank below. Cella reads every one.",
+  "caption": "Fill in the blank in the comments with your own words.",
+  "pantalla": "Fill in the blank below. Cella reads every one."
+ },
+ "sale_utc": "2026-12-24T00:40:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "fuente": {
+  "nota": "naos-pixel round of 21-22 dec 2026, direction shown to N on 21 dec"
+ },
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

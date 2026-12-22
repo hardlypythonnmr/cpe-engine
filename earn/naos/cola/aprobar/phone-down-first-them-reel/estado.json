@@ -1,0 +1,31 @@
+{
+ "slug": "phone-down-first-them-reel",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-18T17:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "1287be80acd8faaca4c952739bfe015ba4ae81e4854903f8fe2d008dac6bea29",
+ "hashes": {
+  "reel": "26c7c30b0fe7b2021f84e4f9ffdcd20f7bdc3915e6f97b5b8500abaf284a0fe7"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T01:34:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "decidido_utc": "2026-12-22T01:34:00Z",
+  "version": 1,
+  "hash_contenido": "1287be80acd8faaca4c952739bfe015ba4ae81e4854903f8fe2d008dac6bea29",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T01:34:00Z: \"Post it anyway\" · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\"",
+  "registrado_utc": "2026-12-22T02:08:59Z"
+ }
+}

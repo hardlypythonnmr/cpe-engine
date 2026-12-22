@@ -1,0 +1,51 @@
+{
+ "slug": "fullmoon-dec26-look-up-or-curl-up",
+ "titulo": "Look up, or curl up?",
+ "clave": "2026-12-23|fullmoon-dec26-look-up-or-curl-up",
+ "caption": "Look up, or curl up?\n\nThe last full moon of 2026 is tonight. From her chimney Cella can see the case for both. Which will your night be, and why?\n\nTell Cella in the comments which one, and why.\n\nImages: stills made with Higgsfield, set in code. The Moon is built from NASA's CGI Moon Kit (public domain).\n\nMore from NAOS: link in bio.\n\n#fullmoon #ritual #pixelart",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "Two pixel art panels of Cella, a grey tabby cat, on a chimney against the Moon: in the first she looks up, in the second she sleeps curled. Words: \"Wednesday, the last full moon of 2026. Look up, or curl up? Which one, and why? Cella answers.\"",
+ "datos_utc": "",
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "seccion": "almanac",
+ "revisiones": [
+  {
+   "que": "Facts",
+   "estado": "OK",
+   "nota": "full moon Wed 23 Dec 20:28 Medellin / New York, Thu 24 Dec 01:28 UTC; last of 2026"
+  },
+  {
+   "que": "Credits",
+   "estado": "OK",
+   "nota": "Higgsfield stills (photogram P03-a, Cella sheets) set in code; NASA SVS CGI Moon Kit (public domain); Perran meow CC0; night air is brown noise made in code (ffmpeg), no ElevenLabs"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: code-drawn pixel art from Higgsfield stills (N 2-dec; D-636 label On)"
+  },
+  {
+   "que": "CTA",
+   "estado": "OK",
+   "nota": "card comment (library/writing/CTA.md); cta.py passes"
+  }
+ ],
+ "cta": {
+  "id": "comment",
+  "linea": 1,
+  "texto": "Which one, and why? Cella answers.",
+  "caption": "Tell Cella in the comments which one, and why.",
+  "pantalla": "Which one, and why? Cella answers."
+ },
+ "sale_utc": "2026-12-23T19:30:00Z",
+ "pie": "More from NAOS: link in bio.",
+ "fuente": {
+  "nota": "naos-pixel round of 21-22 dec 2026, direction shown to N on 21 dec"
+ },
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}
