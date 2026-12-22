@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "still-full-glass-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me drinking more water starting today",
+   "miniatura": "../portada.jpg",
+   "sha256": "0893246be78776fb91936af111feea5a4c2415a83b0689b0c9b5f096937536d6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A goldfish moves into the glass this cat meant to drink",
+   "miniatura": "b.jpg",
+   "sha256": "b8cbab8f1ae83cbb21bb5ddd14aad4832363e9c3131664086ea6ee5a6f4e11b3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/still-full-glass.py@6.80s, no words",
+    "sha256_cuadro": "b8cbab8f1ae83cbb21bb5ddd14aad4832363e9c3131664086ea6ee5a6f4e11b3"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Is that your glass from this morning?",
+   "miniatura": "c.jpg",
+   "sha256": "5097dca841409068d9073c48ca34382eb3be4dda04e58636eaeec927d3633dc6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Still full",
+   "fuente": {
+    "origen": "engine/films/still-full-glass.py@8.20s, label only",
+    "sha256_cuadro": "5097dca841409068d9073c48ca34382eb3be4dda04e58636eaeec927d3633dc6"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 17,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f2f92584d02753cc"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "stopped-when-you-walked-in-yt",
+  "titulo": "Very busy until you walked in",
+  "clave": "2026-12-28|stopped-when-you-walked-in-yt",
+  "sale_utc": "2026-12-28T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella is very busy running on a giant globe, with the sun and the moon racing past. Then you walk in, she stops the world and flips the sign to CLOSED.\n\nFor the friend you stop everything for.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #BeingBusy #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, runs on top of a big globe in an old study, and while the globe turns, the sun and the moon race past the window; a small sign on the globe says OPEN, and the text says: me, very busy. A door opens and the camera walks three steps in: she stops, the globe stops, and the sun and the moon are left waiting side by side; the text says: you walk in. not busy. She hangs head down, flips the sign to CLOSED and looks at you over the edge of the desk with a big smile.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "stopped-when-you-walked-in",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "being busy",
+    "cat animation",
+    "pixel art",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "This cat stops the world and flips the sign to closed",
+    "c": "Who do you drop everything for?",
+    "rotulo": "Not busy anymore"
+  },
+  "comentario_fijado": "What always makes you put your work down?"
+}

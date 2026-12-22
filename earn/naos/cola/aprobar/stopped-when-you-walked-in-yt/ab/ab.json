@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "stopped-when-you-walked-in-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:06Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Very busy until you walked in",
+   "miniatura": "../portada.jpg",
+   "sha256": "57062b771714dc11575764cf1b610ed804f35dd37c208b6b2729800e1b30b185"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "This cat stops the world and flips the sign to closed",
+   "miniatura": "b.jpg",
+   "sha256": "e309b10d75818c253903abdef5ee4556abc81c917032eeda857ed48232b85a0a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/stopped-when-you-walked-in.py@8.40s, no words",
+    "sha256_cuadro": "e309b10d75818c253903abdef5ee4556abc81c917032eeda857ed48232b85a0a"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who do you drop everything for?",
+   "miniatura": "c.jpg",
+   "sha256": "1d041fd7eb3354c74de0dac501c74ca05e1bf38c9f0fba08db9b008ffd13950d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Not busy anymore",
+   "fuente": {
+    "origen": "engine/films/stopped-when-you-walked-in.py@5.86s, label only",
+    "sha256_cuadro": "1d041fd7eb3354c74de0dac501c74ca05e1bf38c9f0fba08db9b008ffd13950d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 27,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "23f0dcb14cbd7345"
+}

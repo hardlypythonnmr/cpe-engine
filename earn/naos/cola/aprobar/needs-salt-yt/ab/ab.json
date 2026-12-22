@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "needs-salt-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me tasting the soup for the fourth time",
+   "miniatura": "../portada.jpg",
+   "sha256": "0e124aa7ac675c901c198dd661abe55bfbbae111e117d56d305bb6c85693fcbb"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Add enough salt and a whale moves into the cat's soup",
+   "miniatura": "b.jpg",
+   "sha256": "7283a073612eb2143bef83973116fc90f1645f1ab93b7c77a2d65ab572c5b821",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/needs-salt.py@10.20s, no words",
+    "sha256_cuadro": "7283a073612eb2143bef83973116fc90f1645f1ab93b7c77a2d65ab572c5b821"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who salts their food before tasting it?",
+   "miniatura": "c.jpg",
+   "sha256": "b742a17aa6957e38405b742a1abdadf712e4aabaec3fbeaff036b06bebf1bc41",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Needs more salt",
+   "fuente": {
+    "origen": "engine/films/needs-salt.py@7.35s, label only",
+    "sha256_cuadro": "b742a17aa6957e38405b742a1abdadf712e4aabaec3fbeaff036b06bebf1bc41"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 8,
+  "a-c": 28,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5a6ae367b6f49985"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "hold-a-seat-yt",
+  "titulo": "Me saving a seat for you",
+  "clave": "2026-12-30|hold-a-seat-yt",
+  "sale_utc": "2026-12-30T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella holds a whole armchair over her head by the bonfire. Bruno sits down in it, Arepa climbs on top of Bruno, and she does not put it down.\n\nFor whoever keeps the next seat free.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SavingASeat #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. By a big bonfire at night Cella, a grey tabby, stands on her hind legs and holds a whole red armchair over her head. Arepa, a small cream cat, jumps into it and is shaken off. Bruno, a huge brown long-haired cat, walks in; Cella says it's yours, Bruno sits down up there, she nearly folds and then pushes back up, and Bruno says you're the best. In the end Arepa sits on top of Bruno and Cella is still holding them all. Words on screen: me holding you a seat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "hold-a-seat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "saving a seat",
+    "cat animation",
+    "pixel art",
+    "bonfire",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "One small cat holds up a chair with two friends in it",
+    "c": "Which friend do you save the best seat for?",
+    "rotulo": "Arms getting tired"
+  },
+  "comentario_fijado": "Where is your favorite place to sit with friends?"
+}

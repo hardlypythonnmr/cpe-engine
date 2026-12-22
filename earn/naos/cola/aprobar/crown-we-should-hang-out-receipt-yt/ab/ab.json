@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "crown-we-should-hang-out-receipt-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:44Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Saying we should hang out and never picking a day",
+   "miniatura": "../portada.jpg",
+   "sha256": "31a4923581b8c90ffe789aa4adb24c30dbbe8ad3221e071d0b8315be00085018"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A receipt rolls out of a cat's mouth and boops her friend",
+   "miniatura": "b.jpg",
+   "sha256": "f26e154b4292e8c02b16e8bec5aa5bda3887d8f9f15f5e791f143c548262459b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/crown-we-should-hang-out-receipt.py@3.70s, no words",
+    "sha256_cuadro": "f26e154b4292e8c02b16e8bec5aa5bda3887d8f9f15f5e791f143c548262459b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you owe somebody a coffee?",
+   "miniatura": "c.jpg",
+   "sha256": "838a3e135afa9c04df376682618b378d2e7ddc5cd53ec39318e81a1891afde42",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Pick a day",
+   "fuente": {
+    "origen": "engine/films/crown-we-should-hang-out-receipt.py@8.70s, label only",
+    "sha256_cuadro": "838a3e135afa9c04df376682618b378d2e7ddc5cd53ec39318e81a1891afde42"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 7,
+  "a-c": 28,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0eef4cdd9feaf184"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "you-too-to-the-waiter-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:50:06Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me telling the waiter you too",
+   "miniatura": "../portada.jpg",
+   "sha256": "418e41351a4326c529824ed426477b08d948f38cba16d34fd59db97fd66f04e1"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat and a waiter end up under the same dinner lid",
+   "miniatura": "b.jpg",
+   "sha256": "bf666991de6cc8b1936e4cf6507dff4fb3992f14f819321e79fc24c4bac99397",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/you-too-to-the-waiter.py@9.20s, no words",
+    "sha256_cuadro": "bf666991de6cc8b1936e4cf6507dff4fb3992f14f819321e79fc24c4bac99397"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Have you ever answered happy birthday with \"you too\"?",
+   "miniatura": "c.jpg",
+   "sha256": "12477216c8a047ca953e6a80e015fe2b3af769cab2a11ffc68ad61e87a553da6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Enjoy! You too!",
+   "fuente": {
+    "origen": "engine/films/you-too-to-the-waiter.py@3.90s, label only",
+    "sha256_cuadro": "12477216c8a047ca953e6a80e015fe2b3af769cab2a11ffc68ad61e87a553da6"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 29,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c2c451bb6ccbe3d1"
+}

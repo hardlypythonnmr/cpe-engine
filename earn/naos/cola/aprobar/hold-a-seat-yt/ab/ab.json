@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "hold-a-seat-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:50:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me saving a seat for you",
+   "miniatura": "../portada.jpg",
+   "sha256": "3e590a327f9da33ad62d02e03aa7558274dae8cade92fa4354f440e130fc89ae"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One small cat holds up a chair with two friends in it",
+   "miniatura": "b.jpg",
+   "sha256": "a1ffd76acca996ee42e5a4f79fa97537d471005c445dc6000de81bf522a7c809",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/hold-a-seat.py@10.40s, no words",
+    "sha256_cuadro": "a1ffd76acca996ee42e5a4f79fa97537d471005c445dc6000de81bf522a7c809"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which friend do you save the best seat for?",
+   "miniatura": "c.jpg",
+   "sha256": "f1b74e4676da30086585b3fb34ebda1a8848edca26f5055249890cae02545c3d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Arms getting tired",
+   "fuente": {
+    "origen": "engine/films/hold-a-seat.py@6.30s, label only",
+    "sha256_cuadro": "f1b74e4676da30086585b3fb34ebda1a8848edca26f5055249890cae02545c3d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 18,
+  "a-c": 26,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dc6c3499dc541b09"
+}

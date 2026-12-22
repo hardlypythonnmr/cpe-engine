@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "straighten-the-chairs-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Straightening the crooked chairs",
+   "miniatura": "../portada.jpg",
+   "sha256": "07a4a606d224f58b03c78b0b97221dace7b05611419d3acd3844fafaa01759eb"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The Earth is crooked, so one cat floats up to fix it",
+   "miniatura": "b.jpg",
+   "sha256": "6199314e8113559bba21aaa2cf7764da8545ed1fe29433507d973db8c0b3b6a2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/straighten-the-chairs.py@7.50s, no words",
+    "sha256_cuadro": "6199314e8113559bba21aaa2cf7764da8545ed1fe29433507d973db8c0b3b6a2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What crooked thing do you always have to fix?",
+   "miniatura": "c.jpg",
+   "sha256": "7a6a5162b5697739561c179b0911ca0c0aa723c8d7d111b76ff2129812229500",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Something is crooked",
+   "fuente": {
+    "origen": "engine/films/straighten-the-chairs.py@6.55s, label only",
+    "sha256_cuadro": "7a6a5162b5697739561c179b0911ca0c0aa723c8d7d111b76ff2129812229500"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 11,
+  "a-c": 31,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "cdf278eb4c4605ee"
+}

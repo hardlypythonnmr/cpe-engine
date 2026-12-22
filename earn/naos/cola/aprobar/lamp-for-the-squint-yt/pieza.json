@@ -1,0 +1,68 @@
+{
+  "slug": "lamp-for-the-squint-yt",
+  "titulo": "Turning a light on for a friend who is reading",
+  "clave": "2026-12-28|lamp-for-the-squint-yt",
+  "sale_utc": "2026-12-28T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella sees Marea squinting at a book in the dark. She pulls a cord that hangs from the sky and the Moon comes on. When Marea dozes off, she pulls it again.\n\nFor the friend who notices before you ask.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ReadingAtNight #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no text, with music. In a dark desert at night Marea, a white cat, reads with her nose in a red book and her eyes half closed, and Cella, a grey tabby, notices. Cella jumps to a wooden handle that hangs on a cord from the sky and pulls it with her whole weight: the moon switches on like a lamp, the dunes turn orange, and Marea can read and smiles. When Marea falls asleep over the page, Cella pulls the cord again and the moon goes out.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "lamp-for-the-squint",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "reading at night",
+    "cat animation",
+    "pixel art",
+    "moon",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Reading is hard at night until a cat turns on the Moon",
+    "c": "Do you know someone who notices everything?",
+    "rotulo": "Now you can read"
+  },
+  "comentario_fijado": "What are you reading before bed these days?"
+}

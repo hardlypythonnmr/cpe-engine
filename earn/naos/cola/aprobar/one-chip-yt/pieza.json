@@ -1,0 +1,68 @@
+{
+  "slug": "one-chip-yt",
+  "titulo": "Me having just one cookie",
+  "clave": "2026-12-29|one-chip-yt",
+  "sale_utc": "2026-12-29T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella sits in court with a plate of four cookies in front of Judge Brisa. She eats one, raises a paw as if taking an oath, and eats the other three. Then she starts on the plate.\n\nFor the friend who opens the bag just to see.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #JustOneCookie #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In an old wooden courtroom Cella, a grey tabby, sits on the table next to a plate with four cookies, in front of a Siamese judge in a white wig and a small jury. She eats one, raises a paw as if taking an oath, then eats the second, the third and the fourth. When the cookies are gone she picks up the plate and eats that too, bite by bite, looking straight at us. Words on screen: me having just one (there were four).",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "one-chip",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "just one cookie",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "snacks"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The court case ends with a cat eating the plate",
+    "c": "Can you really stop after one?",
+    "rotulo": "I swear, just one"
+  },
+  "comentario_fijado": "Which snack disappears first at your place?"
+}

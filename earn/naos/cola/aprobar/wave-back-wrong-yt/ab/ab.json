@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "wave-back-wrong-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:16Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me waving back at someone who wasn't waving at me",
+   "miniatura": "../portada.jpg",
+   "sha256": "9368257230ca004751c7e421a91982c8d963c147ee6c20affbb13549058c4fd7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Her paw is stuck in the air, so the cat goes on sale for $5",
+   "miniatura": "b.jpg",
+   "sha256": "a1b60dcd9cea0f227206b55e65ed95383d32427980542783a2d806790b730e10",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/wave-back-wrong.py@10.40s, no words",
+    "sha256_cuadro": "a1b60dcd9cea0f227206b55e65ed95383d32427980542783a2d806790b730e10"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where does your hand go after a wrong wave?",
+   "miniatura": "c.jpg",
+   "sha256": "aacdca900e2fda7b593429c0e0bc7f7d79550adf81608209d9369644fc0c859c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Not my wave",
+   "fuente": {
+    "origen": "engine/films/wave-back-wrong.py@4.90s, label only",
+    "sha256_cuadro": "aacdca900e2fda7b593429c0e0bc7f7d79550adf81608209d9369644fc0c859c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 30,
+  "b-c": 38
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "edf59013f5b77e86"
+}

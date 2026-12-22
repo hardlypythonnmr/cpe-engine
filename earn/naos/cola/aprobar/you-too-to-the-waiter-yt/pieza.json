@@ -1,0 +1,68 @@
+{
+  "slug": "you-too-to-the-waiter-yt",
+  "titulo": "Me telling the waiter you too",
+  "clave": "2026-12-30|you-too-to-the-waiter-yt",
+  "sale_utc": "2026-12-30T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Frac lifts the silver dome off a fish and says enjoy! Cella says you too!, hears herself and dives under the dome. Then Frac says you too! as well, and a striped paw pulls Frac in.\n\nFor the friend who says you too to the wrong thing.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SayingYouToo #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a sunny village square Cella, a grey tabby with a checked napkin, sits at a red table. Frac, a black and white cat, brings a fish under a big silver dome, lifts it and says enjoy! Cella waves: you too! Then she hears herself, says wait... with her smile frozen, jumps onto the tray and pulls the dome over her. Frac says you too! as well, and a striped paw comes out and pulls Frac in. The dome shakes, ha ha, two tails stick out, and a clean fish bone flies out. Words on screen: me telling the waiter you too.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "you-too-to-the-waiter",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "saying you too",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "awkward moments"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat and a waiter end up under the same dinner lid",
+    "c": "Have you ever answered happy birthday with \"you too\"?",
+    "rotulo": "Enjoy! You too!"
+  },
+  "comentario_fijado": "How do you recover from a wrong \"you too\"?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "lamp-for-the-squint-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Turning a light on for a friend who is reading",
+   "miniatura": "../portada.jpg",
+   "sha256": "4840a9a276d4863584fdc27e1ea562207297325b13cf39cf40db0e923f80c82e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Reading is hard at night until a cat turns on the Moon",
+   "miniatura": "b.jpg",
+   "sha256": "2b382fd3a2ce8d2a5ffac08bd864ade6bf41810babbf7b36ecdd061d063c4630",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/lamp-for-the-squint.py@6.20s, no words",
+    "sha256_cuadro": "2b382fd3a2ce8d2a5ffac08bd864ade6bf41810babbf7b36ecdd061d063c4630"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you know someone who notices everything?",
+   "miniatura": "c.jpg",
+   "sha256": "610e1e29afa1c1031b18ac7502c6fc7932e89f4e85487c34afcb49317832fbf9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Now you can read",
+   "fuente": {
+    "origen": "engine/films/lamp-for-the-squint.py@9.80s, label only",
+    "sha256_cuadro": "610e1e29afa1c1031b18ac7502c6fc7932e89f4e85487c34afcb49317832fbf9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 32,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a354c5b461ba0907"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "mirror-last-look-yt",
+  "titulo": "Me taking one last look in the mirror",
+  "clave": "2026-12-30|mirror-last-look-yt",
+  "sale_utc": "2026-12-30T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella admires herself in the mirror and walks off to her suitcase. The mirror opens two big eyes and waddles after her, and plays furniture when she turns. They end up face to face on a train.\n\nFor the friend who does the last look three times.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LookingInTheMirror #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Rainy evening, a living room with an old armchair. Cella, the grey tabby cat, admires herself in a standing mirror under the words: me taking one last look in the mirror. Each time she walks off to her suitcase the mirror opens two big eyes and waddles after her on its wooden feet, and each time she turns round it is only a mirror again. In the end the two of them sit face to face on a train, and the mirror is wearing a hat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "mirror-last-look",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "looking in the mirror",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "getting ready"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The mirror puts on a hat and takes the train with the cat",
+    "c": "Just one last check, or three?",
+    "rotulo": "Just checking"
+  },
+  "comentario_fijado": "Which thing in your home would follow you?"
+}

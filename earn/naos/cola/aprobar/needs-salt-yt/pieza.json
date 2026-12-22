@@ -1,0 +1,68 @@
+{
+  "slug": "needs-salt-yt",
+  "titulo": "Me tasting the soup for the fourth time",
+  "clave": "2026-12-29|needs-salt-yt",
+  "sale_utc": "2026-12-29T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella's soup is a mountain lake. She adds salt, a bit more, then the whole shaker goes in, and the soup turns into the sea, whale and all.\n\nFor the friend who keeps tasting until it is perfect.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #TooMuchSalt #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. The words stay on screen: me tasting the soup for the fourth time. The soup is a whole mountain lake with carrots, a tomato and a potato floating in it and a wooden spoon as tall as a tree. Cella, a grey tabby, laps at the shore and says: more salt. She nudges a shaker as big as she is, tastes again and says: a bit more, and the entire shaker goes over. After one last suspicious taste the lake has become the sea, with waves, gulls, a cargo ship and a smiling whale. She says: perfect. The whale thanks her with a shower, and she looks at us, soaked.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "needs-salt",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "too much salt",
+    "funny cat animation",
+    "pixel art",
+    "cooking",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Add enough salt and a whale moves into the cat's soup",
+    "c": "Who salts their food before tasting it?",
+    "rotulo": "Needs more salt"
+  },
+  "comentario_fijado": "What soup do you make best?"
+}

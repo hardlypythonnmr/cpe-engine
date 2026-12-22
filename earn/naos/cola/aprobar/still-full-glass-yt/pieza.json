@@ -1,0 +1,68 @@
+{
+  "slug": "still-full-glass-yt",
+  "titulo": "Me drinking more water starting today",
+  "clave": "2026-12-29|still-full-glass-yt",
+  "sale_utc": "2026-12-29T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "At 9:00 Cella sits proudly beside a full glass of water. By 5:00 it has a lemon, a straw, a plant, a goldfish and a castle with its lights on, and all she has drunk is hot chocolate.\n\nFor the friend who still has a full glass at five.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #DrinkingMoreWater #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a cafe table, at 9:00, Cella, a grey tabby, sits proudly beside a full glass of water as tall as she is. By 11:00 it has a slice of lemon and a straw, by 1:00 a water plant, by 3:00 a goldfish and by 5:00 a little castle with its lights on, and all she has drunk is the hot chocolate on the next table. Then she sees it: she and the goldfish both look at us with narrow eyes. Words on screen: me drinking more water starting today. The glass: still full.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "still-full-glass",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "drinking more water",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "hydration"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A goldfish moves into the glass this cat meant to drink",
+    "c": "Is that your glass from this morning?",
+    "rotulo": "Still full"
+  },
+  "comentario_fijado": "What do you end up drinking instead of water?"
+}

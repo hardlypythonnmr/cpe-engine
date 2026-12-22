@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "one-chip-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T18:49:29Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me having just one cookie",
+   "miniatura": "../portada.jpg",
+   "sha256": "5c8650dbd6c8db37f256bab9ac3f37cd10364058e44238dc57a88de87272e0d0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The court case ends with a cat eating the plate",
+   "miniatura": "b.jpg",
+   "sha256": "31490b43682246a3f4da5049920d3a0800ff24fdb830f8d28682b6cac73ea4f2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/one-chip.py@7.20s, no words",
+    "sha256_cuadro": "31490b43682246a3f4da5049920d3a0800ff24fdb830f8d28682b6cac73ea4f2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can you really stop after one?",
+   "miniatura": "c.jpg",
+   "sha256": "befa62dcdd80467a29bc0208472fcc72385fd34cf888cc566bc2b68ab0e54955",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I swear, just one",
+   "fuente": {
+    "origen": "engine/films/one-chip.py@8.00s, label only",
+    "sha256_cuadro": "befa62dcdd80467a29bc0208472fcc72385fd34cf888cc566bc2b68ab0e54955"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 29,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "442b3d8ce8fbaa2b"
+}
