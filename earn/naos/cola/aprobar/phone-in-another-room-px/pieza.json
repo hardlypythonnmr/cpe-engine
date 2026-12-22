@@ -1,0 +1,60 @@
+{
+  "slug": "phone-in-another-room-px",
+  "titulo": "Me putting my phone away to focus",
+  "clave": "2026-12-26|phone-in-another-room-px",
+  "sale_utc": "2026-12-26T20:05:00Z",
+  "caption": "Me putting my phone away to focus.\n\nIt lasts until the first buzz. The phone is not the problem, the reaching is.\n\nNext time: put it in another room, not just across the lake.\n\n#Cella #focus\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Under green northern lights Cella, a grey tabby, sits on a rock by a still lake and pushes her phone away in a little paper boat. It buzzes far out on the water, and when she turns round the red string on the boat is tied to her own tail, so the phone comes straight back. She sends it off again, sits down to focus, hears it buzz and leaps after it. In the end she floats across the lake in the paper boat, with the phone. Words on screen: me putting my phone away to focus.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "phone-in-another-room",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "phone-in-another-room",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "atención (el teléfono a la mano)",
+  "blanco": "Cella (y quien guarda el teléfono para concentrarse)",
+  "destinatario": "the friend who says phone away and means across the table",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base"
+}

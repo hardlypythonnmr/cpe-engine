@@ -1,0 +1,61 @@
+{
+  "slug": "let-the-silence-sit-px",
+  "titulo": "Me letting the silence sit",
+  "clave": "2026-12-24|let-the-silence-sit-px",
+  "sale_utc": "2026-12-24T18:35:00Z",
+  "caption": "Me letting the silence sit\n\nAfter a question, a few more seconds of quiet often get a longer and more honest answer than the first thing said.\n\nFor the friend who finishes everyone's sentences.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #chooseFriction #habits",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A frozen lake in the snow. Cella, a grey tabby, asks a dark cat so, how was it? A speech bubble with three dots pops out over the dark cat, hops on the stool between them on two little legs and sits there. Day turns into night and the snow buries Cella up to the ears while she says take your time. The bubble jumps back and the dark cat says okay, so... Words on screen: me letting the silence sit.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "let-the-silence-sit",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "let-the-silence-sit",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "escuchar (esperar a que la otra responda)",
+  "blanco": "Cella y quien necesita un momento para contestar",
+  "destinatario": "the friend who finishes everyone's sentences",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "pie": "More of this: link in bio."
+}

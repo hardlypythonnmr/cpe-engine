@@ -1,0 +1,61 @@
+{
+  "slug": "name-the-file-px",
+  "titulo": "A file name that says what it is",
+  "clave": "2026-12-23|name-the-file-px",
+  "sale_utc": "2026-12-23T17:05:00Z",
+  "caption": "A file name that says what it is\n\nFour files called final, and nobody knows which one. This one got a name that says what it is.\n\nRenaming takes ten seconds, and it ends the hunt for the real one.\n\nFor whoever names the file for what it is, not final_v7.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A theatre stage with red curtains. A big screen shows a file called final_v7 and seven little pages, and Cella, a grey tabby, shrugs on a giant keyboard on the floor: which one is final? She runs over the keys, the old pages fall off the screen, and the new name appears letter by letter: dec-report. The cats in the seats love it, she bows, and falls asleep on the keyboard while the screen types zzzz. The text says: me naming it for what it is. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "name-the-file",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "name-the-file",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "ponerle al archivo un nombre que dice lo que es en vez de final_v7",
+  "blanco": "Cella y quien guarda todo como final",
+  "destinatario": "names the file for what it is, not final_v7",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "desk-first-work-later-px",
+  "titulo": "Me clearing my desk to start working",
+  "clave": "2026-12-26|desk-first-work-later-px",
+  "sale_utc": "2026-12-26T18:35:00Z",
+  "caption": "Me clearing my desk to start working\n\nMe clearing my desk to start working.\n\nTidying feels like progress, which is why it works so well as a stall. Do two minutes of the real task first.\n\nSend it to the friend whose desk is spotless before every deadline.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a dark office at night, with the city in the windows, Cella, a grey tabby, sits on a messy desk. She pushes everything over the edge: the mug with a paw, the plant with her nose, the papers by rolling over them, the laptop with her behind. Then she sits up very proud, looks at the lamp and pushes that off too, and all that is left is a spotless desk and two green eyes in the dark, and a shrug. Words on screen: me clearing my desk to start working, then: desk: spotless. work: not started.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "desk-first-work-later",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "desk-first-work-later",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "procrastinación (ordenar el escritorio antes de empezar)",
+  "blanco": "Cella (y quien ordena todo antes de trabajar)",
+  "destinatario": "the friend whose desk is spotless before every deadline",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}

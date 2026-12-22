@@ -1,0 +1,61 @@
+{
+  "slug": "you-were-right-px",
+  "titulo": "Me saying you were right",
+  "clave": "2026-12-23|you-were-right-px",
+  "sale_utc": "2026-12-23T15:35:00Z",
+  "caption": "Me saying you were right\n\nConceding a small point early usually makes people trust the rest of what you say more, not less.\n\nFor the friend who says I told you so with a smile.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #chooseFriction #habits",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A red desert at sunset and a signpost with a drop of water on its arrow. Mango, an orange cat, points left; Cella, a grey tabby, points right. She bats the arrow until it points right, it creaks back to the left, and she jumps on it and stays hanging there. Hanging, she says: you were right. He laughs, told you!, and they find the water, she with the whole signpost on her head. The text says: me saying you were right. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "you-were-right",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "you-were-right",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "conversación (admitir el punto del otro)",
+  "blanco": "Cella y quien ya lo había dicho",
+  "destinatario": "the friend who says I told you so with a smile",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "pie": "More of this: link in bio."
+}
