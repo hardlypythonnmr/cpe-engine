@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "who-gets-the-check-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:47Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me and my friend fighting over the check",
+   "miniatura": "../portada.jpg",
+   "sha256": "cb209ef89c3f3cdd12f492590b91144027a90e2338ee6405b55eace259a45248"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "To be the one who pays, the cat lies down on the bill",
+   "miniatura": "b.jpg",
+   "sha256": "ad2310b21a679950e0148ca1982082ca4c6e83ccb4b94396c326f91683042903",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/who-gets-the-check.py@5.00s, no words",
+    "sha256_cuadro": "ad2310b21a679950e0148ca1982082ca4c6e83ccb4b94396c326f91683042903"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "With your best friend, who pays?",
+   "miniatura": "c.jpg",
+   "sha256": "9b055db039dad26a03123d092494101d294a6f2261598722c649e8039ecf198b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "No, I got it",
+   "fuente": {
+    "origen": "engine/films/who-gets-the-check.py@7.35s, label only",
+    "sha256_cuadro": "9b055db039dad26a03123d092494101d294a6f2261598722c649e8039ecf198b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 37,
+  "a-c": 9,
+  "b-c": 38
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e770a0e310c72877"
+}

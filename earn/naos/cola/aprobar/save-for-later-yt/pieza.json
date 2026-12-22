@@ -1,0 +1,68 @@
+{
+  "slug": "save-for-later-yt",
+  "titulo": "Me saving articles to read later",
+  "clave": "2027-01-03|save-for-later-yt",
+  "sale_utc": "2027-01-03T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A press throws out article after article and Cella saves each one, until the counter says 212. Then the tower falls, and she comes up from the heap wearing an article folded into a hat.\n\nFor the friend with a hundred tabs saved for later.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SavedForLater #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A print shop at night, with pages drying on a line. Cella, a grey tabby, sits on a small pile of paper beside a counter that says 3 saved. The press throws out article after article; she says saved!, this too!, and this!, saved!, and the pile grows under her until the counter says 212 saved. The words change from me saving articles to read later, to saved: 212. read: 0. The tower falls and she comes up from the heap wearing one of the articles as a paper hat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "save-for-later",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "saved for later",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "reading list"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "212 saved articles, and the cat uses one of them as a hat",
+    "c": "How old is your oldest saved article?",
+    "rotulo": "Saved 212, read 0"
+  },
+  "comentario_fijado": "What did you save and actually read?"
+}

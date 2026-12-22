@@ -1,0 +1,68 @@
+{
+  "slug": "low-battery-yt",
+  "titulo": "Me ignoring the low battery warning",
+  "clave": "2027-01-04|low-battery-yt",
+  "sale_utc": "2027-01-04T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella says later, in a bit, almost, one sec, while the phone drops to 1% and she melts into the armchair. The charger is far up a stone stair. She lies on the first step and plugs in her tail.\n\nFor the friend who lives at 1 percent.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LowBattery #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, sits in an armchair on a rainy night next to a phone that shows 20%. She looks away and says later., in a bit., almost., one sec., and with every drop to 12, 7, 3 and 1% she melts further into the chair and the room gets darker. The words change from me ignoring the low battery warning to battery: 1%. charger: upstairs. The charger shines at the top of a hill of stone stairs. She lies down on the first step with her tail plugged into the phone, and it goes up to 3%.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "low-battery",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "low battery",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "phone charger"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "This cat's tail works as a phone charger",
+    "c": "Be honest, what percent are you on?",
+    "rotulo": "Charger's upstairs"
+  },
+  "comentario_fijado": "Where is your charger right now?"
+}

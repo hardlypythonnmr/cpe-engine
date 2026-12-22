@@ -1,0 +1,68 @@
+{
+  "slug": "who-gets-the-check-yt",
+  "titulo": "Me and my friend fighting over the check",
+  "clave": "2027-01-04|who-gets-the-check-yt",
+  "sale_utc": "2027-01-04T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella and Nona pull the check back and forth until Cella lies down on it. Nona pays with a stack of coins, Cella tips with her toy mouse, and Frac the waiter is deeply moved.\n\nFor the friend who grabs the check first.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SplittingTheBill #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "An old train dining car, snow outside. Cella, a grey tabby, and Nona, a calico, sit on stools at a table with the check between them, and Frac, a black and white waiter, watches from behind it. They pull the check back and forth: I got it!, no, I got it!, my treat!, and Cella lies down on it while the waiter's head follows it like tennis. Nona pays with a stack of coins and says you get next one, Cella says deal! and leaves her toy mouse as the tip, and the waiter's eyes go wide. The words on screen: me and my friend and the check.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "who-gets-the-check",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "splitting the bill",
+    "funny cat animation",
+    "pixel art",
+    "friends",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "To be the one who pays, the cat lies down on the bill",
+    "c": "With your best friend, who pays?",
+    "rotulo": "No, I got it"
+  },
+  "comentario_fijado": "What was the last meal a friend treated you to?"
+}

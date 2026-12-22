@@ -1,0 +1,68 @@
+{
+  "slug": "knowing-every-word-yt",
+  "titulo": "Me knowing every word of the song",
+  "clave": "2027-01-04|knowing-every-word-yt",
+  "sale_utc": "2027-01-04T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella sings la la la into the microphone while Arepa copies every move. Then comes the second verse. She hums, looks straight at us and slowly pushes the microphone off the stage.\n\nFor the friend who sings the chorus and hums the rest.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SingingAlong #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "A theatre with red curtains. Cella, a grey tabby, sings la la la, oh oh oh, yeah yeah into a microphone in the spotlight; Arepa, a small cream kitten, copies every move, and three cats in the front row sway. The words change from me knowing every word to the second verse: mm mm mm. Cella's eyes go wide, then she hums, looks straight at us and slowly pushes the microphone off the stage.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "knowing-every-word",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "singing along",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "song lyrics"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The cat skips verse two by pushing the microphone off stage",
+    "c": "What do you sing once the words run out?",
+    "rotulo": "Mm mm mm"
+  },
+  "comentario_fijado": "Which song do you always get wrong?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "save-for-later-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:42Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me saving articles to read later",
+   "miniatura": "../portada.jpg",
+   "sha256": "85d7a3b2a5095acbe4572c06a44c8749c70a0f1ee9dff499a323666e49ce2abd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "212 saved articles, and the cat uses one of them as a hat",
+   "miniatura": "b.jpg",
+   "sha256": "01d82468f1b76dc4f8614e4a5f396421242ffaccf389b599c75b46c3e56569f0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/save-for-later.py@10.40s, no words",
+    "sha256_cuadro": "01d82468f1b76dc4f8614e4a5f396421242ffaccf389b599c75b46c3e56569f0"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How old is your oldest saved article?",
+   "miniatura": "c.jpg",
+   "sha256": "2b91b66dcfa6fe7a5c538991ce89a2b36e947ade1e9af6d98414fd6f3b47a63e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Saved 212, read 0",
+   "fuente": {
+    "origen": "engine/films/save-for-later.py@7.70s, label only",
+    "sha256_cuadro": "2b91b66dcfa6fe7a5c538991ce89a2b36e947ade1e9af6d98414fd6f3b47a63e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 28,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f18346d5384e5845"
+}

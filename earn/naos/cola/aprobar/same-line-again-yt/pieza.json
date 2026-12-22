@@ -1,0 +1,68 @@
+{
+  "slug": "same-line-again-yt",
+  "titulo": "Me reading the same line for the fifth time",
+  "clave": "2027-01-04|same-line-again-yt",
+  "sale_utc": "2027-01-04T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella walks one line of her book again and again: running, backwards, asleep, and at last resting in it like a hammock. She wakes up with the line under her nose like a moustache.\n\nFor the friend who has been on page three all week.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ReadingTheSameLine #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, reads a book under a round attic window in the rain, beside a note that says x1. Inside the page she walks along one yellow line of text, reaches the end and is back at the start: x2 running, x3 backwards, x4 asleep and sliding, x5 the line hangs like a hammock and she sleeps in it. She wakes up in the attic with the line stuck under her nose like a moustache. The words on screen: me reading the same line for the fifth time.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "same-line-again",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "reading the same line",
+    "funny cat animation",
+    "pixel art",
+    "reading",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Read five times, the line ends up as the cat's moustache",
+    "c": "Where does your mind go while you read?",
+    "rotulo": "Read it again"
+  },
+  "comentario_fijado": "What was the last book you finished?"
+}

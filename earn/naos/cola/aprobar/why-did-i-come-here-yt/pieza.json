@@ -1,0 +1,68 @@
+{
+  "slug": "why-did-i-come-here-yt",
+  "titulo": "Me walking into the kitchen and forgetting why",
+  "clave": "2027-01-03|why-did-i-come-here-yt",
+  "sale_utc": "2027-01-03T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella walks into the kitchen with milk on her mind, but the thought does not fit through the door. She goes back, remembers, and loses it again. At last she sits in the fridge beside the milk, and the door closes.\n\nFor the friend who has done this twice today.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ForgettingWhyYouWalkedIn #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, comes through a door into a sunny kitchen with a milk bottle in the thought cloud over her head. The cloud does not fit through the door and stays behind, and she stops, puzzled. She goes back under the cloud, remembers, runs in again and loses it again. At the end she sits inside the open fridge, right next to the milk, staring at us, and the door closes. The words on screen: me walking into the kitchen and forgetting why.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "why-did-i-come-here",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "forgetting why you walked in",
+    "funny cat animation",
+    "pixel art",
+    "kitchen",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The cat finds her milk and gets shut in the fridge with it",
+    "c": "When did you last forget why you got up?",
+    "rotulo": "Something about milk"
+  },
+  "comentario_fijado": "What do you always forget to buy?"
+}

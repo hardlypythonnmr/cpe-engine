@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "same-line-again-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:51Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me reading the same line for the fifth time",
+   "miniatura": "../portada.jpg",
+   "sha256": "73845aafe59d997a2a9c3ca27b71a36c7ef9ddbf1fc71aa2bb6e26cbf7b2bed5"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Read five times, the line ends up as the cat's moustache",
+   "miniatura": "b.jpg",
+   "sha256": "3c463e9a1ce1f1cce5f99ef38117381b24945a8cfe39c8f43992fbddabf6f6a3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/same-line-again.py@9.70s, no words",
+    "sha256_cuadro": "3c463e9a1ce1f1cce5f99ef38117381b24945a8cfe39c8f43992fbddabf6f6a3"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where does your mind go while you read?",
+   "miniatura": "c.jpg",
+   "sha256": "d7f5230b878acb7b84b7344fd0e1b24fc1cb4905b3e9a5faceb9b834ea33c304",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Read it again",
+   "fuente": {
+    "origen": "engine/films/same-line-again.py@8.20s, label only",
+    "sha256_cuadro": "d7f5230b878acb7b84b7344fd0e1b24fc1cb4905b3e9a5faceb9b834ea33c304"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 22,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "36e558d6d906cc26"
+}

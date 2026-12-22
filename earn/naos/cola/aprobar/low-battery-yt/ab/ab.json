@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "low-battery-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:46Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me ignoring the low battery warning",
+   "miniatura": "../portada.jpg",
+   "sha256": "027bb5321a684aa0355e7230d1923035f3d09a1cca88d330d740525474bad262"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "This cat's tail works as a phone charger",
+   "miniatura": "b.jpg",
+   "sha256": "de8c5845374c881884782f000f6693946a453186aca13a7147746dd1535d64d2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/low-battery.py@10.40s, no words",
+    "sha256_cuadro": "de8c5845374c881884782f000f6693946a453186aca13a7147746dd1535d64d2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Be honest, what percent are you on?",
+   "miniatura": "c.jpg",
+   "sha256": "bc35391841ad4810cdb8854456127b69bdf421151c5773777021d35db48e0057",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Charger's upstairs",
+   "fuente": {
+    "origen": "engine/films/low-battery.py@8.75s, label only",
+    "sha256_cuadro": "bc35391841ad4810cdb8854456127b69bdf421151c5773777021d35db48e0057"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 35,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8e4b67807a216b47"
+}

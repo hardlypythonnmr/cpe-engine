@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "maha-mantra-in-the-airport-line-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Hare Krishna maha mantra in a line that never moves",
+   "miniatura": "../portada.jpg",
+   "sha256": "abcc1d0ec10454a452e9cfb1feec5b059d5cb83033c50da182573d6c574c4909"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The airport fades into a sunrise and one cat falls asleep",
+   "miniatura": "b.jpg",
+   "sha256": "d88c252067d432d4914ab98d45c7323a5e9b06168a1207311648cbd3ae7edd60",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/maha-mantra-in-the-airport-line.py@33.50s, no words",
+    "sha256_cuadro": "d88c252067d432d4914ab98d45c7323a5e9b06168a1207311648cbd3ae7edd60"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Flight delayed again. What do you do first?",
+   "miniatura": "c.jpg",
+   "sha256": "7a2dbded5b87e6d5a77d055da6156c3411f926aa6351c43bb8182a3fba5643b6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Sit down and listen",
+   "fuente": {
+    "origen": "engine/films/maha-mantra-in-the-airport-line.py@10.50s, label only",
+    "sha256_cuadro": "7a2dbded5b87e6d5a77d055da6156c3411f926aa6351c43bb8182a3fba5643b6"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 28,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a807dc8610eaa0d2"
+}

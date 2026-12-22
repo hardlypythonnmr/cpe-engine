@@ -1,0 +1,68 @@
+{
+  "slug": "weather-small-talk-yt",
+  "titulo": "Me making small talk about the weather",
+  "clave": "2027-01-02|weather-small-talk-yt",
+  "sale_utc": "2027-01-02T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella says nice weather to Brisa, and a fireball lands behind them. When stars start raining, she opens an umbrella with her tail, holds it over Brisa and looks the other way.\n\nFor the friend who always opens with the weather.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SmallTalk #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Night on a black dune in front of a volcano, with falling stars coming down: Cella, a grey tabby, sits next to a Siamese cat, says nice weather, and a fireball lands right behind them; the other cat says yeah. Cella squints at the sky and says might rain, and it starts to rain stars, so she opens an umbrella with her tail, holds it over them both and looks the other way, whistling. The other cat says mhm and shuffles in under it, and one last star lands on the tip of the umbrella and stays there. The words on screen: me making small talk about the weather.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "weather-small-talk",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -6.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "small talk",
+    "funny cat animation",
+    "pixel art",
+    "weather",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "It rains stars, so the cat opens an umbrella with her tail",
+    "c": "What do you say when it gets quiet?",
+    "rotulo": "So, nice weather"
+  },
+  "comentario_fijado": "What is the weather like where you are?"
+}

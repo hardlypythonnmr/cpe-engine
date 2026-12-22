@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "weather-small-talk-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:00Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me making small talk about the weather",
+   "miniatura": "../portada.jpg",
+   "sha256": "177ca64b8a95931f12e082db3dc8009e123ce4bd2ac6740615edc6988b347a57"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "It rains stars, so the cat opens an umbrella with her tail",
+   "miniatura": "b.jpg",
+   "sha256": "bc0357e93278be773080e92bf6c42fc4e86d90e2ce97310c5beaba8adeba09cb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/weather-small-talk.py@8.80s, no words",
+    "sha256_cuadro": "bc0357e93278be773080e92bf6c42fc4e86d90e2ce97310c5beaba8adeba09cb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you say when it gets quiet?",
+   "miniatura": "c.jpg",
+   "sha256": "4c6e4f00243ef933be35570ab3fcdd0f2bfbf6f558c7b4982d7e0905414314b9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "So, nice weather",
+   "fuente": {
+    "origen": "engine/films/weather-small-talk.py@5.35s, label only",
+    "sha256_cuadro": "4c6e4f00243ef933be35570ab3fcdd0f2bfbf6f558c7b4982d7e0905414314b9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 28,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e029ebbf2de45bbc"
+}

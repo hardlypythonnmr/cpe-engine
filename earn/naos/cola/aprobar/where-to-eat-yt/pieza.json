@@ -1,0 +1,68 @@
+{
+  "slug": "where-to-eat-yt",
+  "titulo": "Me and my friend picking where to eat",
+  "clave": "2027-01-04|where-to-eat-yt",
+  "sale_utc": "2027-01-04T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella sits on a pizza box while she and Marea pick a place, through summer, autumn, snow and spring. In summer again she asks: pizza? Marea says yes, and the box opens, still steaming.\n\nFor the friend who never has a preference.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WhereToEat #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Two cats sit in a village square: Cella, a grey tabby, on a flat pizza box, and Marea, a white cat with a ginger tail. While they dither a whole year passes behind them. Summer: where to eat? Autumn, with leaves on their heads: I don't mind. Winter, with a hat of snow on Marea and none near Cella's warm box: me neither. Spring, with a bird nesting on Marea's head: anything! In summer again Cella asks: pizza? Marea says: yes! and the box under Cella opens, the pizza still steaming. The words on screen: me and my friend picking where to eat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "where-to-eat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "where to eat",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "friends"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The pizza was under the cat for the whole year",
+    "c": "Your backup meal when nobody can choose?",
+    "rotulo": "I don't mind"
+  },
+  "comentario_fijado": "Who chooses the food in your friendship?"
+}

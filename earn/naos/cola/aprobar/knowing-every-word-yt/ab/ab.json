@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "knowing-every-word-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:49Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me knowing every word of the song",
+   "miniatura": "../portada.jpg",
+   "sha256": "b1e69410740f27a7d22b01a1b4ea7a7a4025341f6c6501aa8adc4fba2e0fc8aa"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The cat skips verse two by pushing the microphone off stage",
+   "miniatura": "b.jpg",
+   "sha256": "723ea25e135a7b775372382b9440ea7edafb5955c1c7970221aae390d188aae9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/knowing-every-word.py@9.90s, no words",
+    "sha256_cuadro": "723ea25e135a7b775372382b9440ea7edafb5955c1c7970221aae390d188aae9"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you sing once the words run out?",
+   "miniatura": "c.jpg",
+   "sha256": "27f8a1bdffff8e56d17e13c80e84c5df4b808b80eb15a49d374cf1b8c2ac0fa2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Mm mm mm",
+   "fuente": {
+    "origen": "engine/films/knowing-every-word.py@8.65s, label only",
+    "sha256_cuadro": "27f8a1bdffff8e56d17e13c80e84c5df4b808b80eb15a49d374cf1b8c2ac0fa2"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 20,
+  "a-c": 39,
+  "b-c": 35
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6115bfd70f2dd8f2"
+}

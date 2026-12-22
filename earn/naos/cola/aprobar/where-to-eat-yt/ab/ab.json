@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "where-to-eat-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:53Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me and my friend picking where to eat",
+   "miniatura": "../portada.jpg",
+   "sha256": "d5034c13fb946c87200099fa8808534d575d8755e08b720c05dd1fca8a703798"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The pizza was under the cat for the whole year",
+   "miniatura": "b.jpg",
+   "sha256": "8253e007a2b409a8bc5ec405eaf1559ebdee8531f9fa0ecfc41b1b602e13dc7e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/where-to-eat.py@9.10s, no words",
+    "sha256_cuadro": "8253e007a2b409a8bc5ec405eaf1559ebdee8531f9fa0ecfc41b1b602e13dc7e"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Your backup meal when nobody can choose?",
+   "miniatura": "c.jpg",
+   "sha256": "a0da0b29bed42c96cd14ec713a7eec5b4c2e1b3add791269fa8931b96619aa49",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I don't mind",
+   "fuente": {
+    "origen": "engine/films/where-to-eat.py@7.30s, label only",
+    "sha256_cuadro": "a0da0b29bed42c96cd14ec713a7eec5b4c2e1b3add791269fa8931b96619aa49"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 14,
+  "a-c": 32,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "35643ea52cf8dd75"
+}

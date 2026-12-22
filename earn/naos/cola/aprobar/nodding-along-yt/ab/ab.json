@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "nodding-along-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:01Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me nodding like I'm listening",
+   "miniatura": "../portada.jpg",
+   "sha256": "a0912e606253ddd26a34b7281770a43873ed194abcd57560e2761cb1bb757613"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The cat is still nodding as she plants a fish flag on the Moon",
+   "miniatura": "b.jpg",
+   "sha256": "3c56577d05a36526aff0a918092c77a661f73d33f65f0e06c61600f01dae4bd2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/nodding-along.py@5.80s, no words",
+    "sha256_cuadro": "3c56577d05a36526aff0a918092c77a661f73d33f65f0e06c61600f01dae4bd2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What did you say yes to without hearing?",
+   "miniatura": "c.jpg",
+   "sha256": "a08a573ab913f45e209cc39be807c20af581ee822d6d91fadbd4f5b0a6d28aa8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Yes, totally",
+   "fuente": {
+    "origen": "engine/films/nodding-along.py@8.85s, label only",
+    "sha256_cuadro": "a08a573ab913f45e209cc39be807c20af581ee822d6d91fadbd4f5b0a6d28aa8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 40,
+  "a-c": 36,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "715d05375d59f2eb"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "why-did-i-come-here-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:02:44Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me walking into the kitchen and forgetting why",
+   "miniatura": "../portada.jpg",
+   "sha256": "3e3baf045bc8bde614c18dba8a99e08a88185936528bf9cf12b9ba535ae548c2"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The cat finds her milk and gets shut in the fridge with it",
+   "miniatura": "b.jpg",
+   "sha256": "e96f8b452da2acb707b792b81642a2472c264ef678482d2b6339ea4e1d617ad1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/why-did-i-come-here.py@9.20s, no words",
+    "sha256_cuadro": "e96f8b452da2acb707b792b81642a2472c264ef678482d2b6339ea4e1d617ad1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When did you last forget why you got up?",
+   "miniatura": "c.jpg",
+   "sha256": "5b0683a8b1ceb36a0e0574e240c6d28ced5d2c5552b78dde3189129dbe53a84a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Something about milk",
+   "fuente": {
+    "origen": "engine/films/why-did-i-come-here.py@3.00s, label only",
+    "sha256_cuadro": "5b0683a8b1ceb36a0e0574e240c6d28ced5d2c5552b78dde3189129dbe53a84a"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 26,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8dc7bb7814133a82"
+}

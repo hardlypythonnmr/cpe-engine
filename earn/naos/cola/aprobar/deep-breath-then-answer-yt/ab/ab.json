@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "deep-breath-then-answer-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T19:01:58Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me taking a breath before I answer the call",
+   "miniatura": "../portada.jpg",
+   "sha256": "b0b5847b8839c995d0c37e75ef1ab02ce6c5501eb2cb3e6f98c71730a6e7bbaf"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One deep breath and the cat's paws leave the stage",
+   "miniatura": "b.jpg",
+   "sha256": "900a3b27808d4c87736ef4d29870fdda269f9702aa45c3f5f501aa897c5521ca",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/deep-breath-then-answer.py@2.10s, no words",
+    "sha256_cuadro": "900a3b27808d4c87736ef4d29870fdda269f9702aa45c3f5f501aa897c5521ca"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "One call you always take a breath for?",
+   "miniatura": "c.jpg",
+   "sha256": "817589898e503aff76eeb8e2d2b01f07f65002cf2b57ad37073afc9576f96a84",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One more ring",
+   "fuente": {
+    "origen": "engine/films/deep-breath-then-answer.py@8.20s, label only",
+    "sha256_cuadro": "817589898e503aff76eeb8e2d2b01f07f65002cf2b57ad37073afc9576f96a84"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 30,
+  "b-c": 38
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6145d42ae3360da8"
+}

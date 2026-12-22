@@ -1,0 +1,68 @@
+{
+  "slug": "drink-too-hot-yt",
+  "titulo": "Me waiting for my drink to cool",
+  "clave": "2027-01-02|drink-too-hot-yt",
+  "sale_utc": "2027-01-02T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella's drink is so hot that it melts through the ice. She fishes for it with her tail until night, and it comes up with a fish inside.\n\nFor the friend who always burns their tongue.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #HotDrink #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "On a frozen lake under pink mountain peaks, Cella, a grey tabby, tries a big steaming cup twice, hot, still hot, while the ice melts round it until it sinks straight through. She sits at the hole with her tail in the water like an ice fisher while sunset turns to dusk and to night, feels a tug, and the cup flies out. She takes a sip and says ahh, and a round-eyed fish comes up out of the cup and rests its fins on the rim while Cella looks at us. The words on screen: me waiting for my drink to cool.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "drink-too-hot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "hot drink",
+    "funny cat animation",
+    "pixel art",
+    "ice fishing",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat goes ice fishing for her drink, using her tail",
+    "c": "Tea, soup or pizza: what burns you first?",
+    "rotulo": "Too hot to drink"
+  },
+  "comentario_fijado": "What is your favorite drink on a cold day?"
+}
