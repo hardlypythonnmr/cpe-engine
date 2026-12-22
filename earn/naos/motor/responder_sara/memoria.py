@@ -82,7 +82,7 @@ class Memoria:
     def oir(self, claves, texto, cuando, mensaje, canal, usuario="", dm=False, ahora=None, enlace=""):
         """One message from somebody else, on any channel. Called for every message read, answered or not."""
         claves = [k for k in claves if k]
-        cat = SG.clasificar(texto, usuario, dm=dm, ahora=ahora)[0]
+        cat = SG.clasificar(texto, usuario, dm=dm, ahora=ahora, debate=not canal.endswith("message"))[0]
         if cat == "escalate":
             (self.nuevos if canal.endswith("message") else self.de_comentarios).update(claves)
             self.avisos.setdefault(str(mensaje), (canal, cuando, enlace))

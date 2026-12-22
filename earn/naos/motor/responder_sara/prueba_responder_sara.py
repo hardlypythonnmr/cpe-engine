@@ -711,7 +711,7 @@ def cfconv(cid, uid, msgs):
 @contextlib.contextmanager
 def con_close_friends():
     """The Close Friends path is off as shipped. This switches it on, with the gate it was written for, for the checks of its machinery."""
-    def abierta(texto, usuario="", dm=False, ahora=None):
+    def abierta(texto, usuario="", dm=False, ahora=None, debate=False):
         return ("escalate", True) if S.SG.alarma(texto) else S.R.classify_conf(texto or "", dm=dm, ahora=ahora)
 
     real, S.SG.clasificar, S.CLOSE_FRIENDS = S.SG.clasificar, abierta, True
@@ -840,7 +840,7 @@ def voz_tests():
     ok &= prueba("voice: every line, filled with every stretch of the calendar, passes the output control", not malas, str(malas[:2]))
     sin = [ln for c, l, ln in todas_las_lineas() if c in R.SIN_BIO and re.search(R.MENCION_BIO, ln)]
     ok &= prueba("voice: a bad day, a boundary and an unclear message never point at her link, and the control rejects it if they do",
-                 R.SIN_BIO == {"bad_day", "boundary", "open"} and not sin and not S.control("qué pesar, mirá mi bio", "bad_day")
+                 R.SIN_BIO == {"bad_day", "boundary", "open"} | set(S.DB.CATEGORIAS) and not sin and not S.control("qué pesar, mirá mi bio", "bad_day")
                  and S.control("qué pesar, descansá", "bad_day"), str(sin[:2]))
 
     # content rules on every line
@@ -1010,6 +1010,7 @@ def todos_tests():
 def main():
     for k, v in LEGADO.items():  # the suite below pins the earlier limits; todos_tests checks the current ones
         setattr(S, k, v)
+    S.DB.INVITA = ()  # this suite pins the link-in-bio replies; the private-message invite is checked in prueba_debate.py
     ok = True
     # 1. basic answer, language, link in bio, no URL
     api, r = correr([com(1, "qué linda estás 😍", "ana"), com(2, "you're gorgeous", "bob")])

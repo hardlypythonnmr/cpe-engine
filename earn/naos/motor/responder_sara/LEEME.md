@@ -7,6 +7,7 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
 | `seguro.py` | what she may answer at all, on every channel and with or without banks (the narrow gate, below). Tests: `prueba_seguro.py` |
 | `memoria.py` | who gets nothing (blocked for good, or held) and the notes for N |
+| `debate.py`, `debate.json`, `modo_debate.txt` | replies to comments on the debate posts and the private-message invite (below). Tests: `prueba_debate.py` |
 | `responder.py`, `replies.json`, `calendario.json` | the sorting rules, the bank of lines (see Voice below) and where she is by date. Copies: the source is n-system `earn/sara/responder/`; change it there, then copy all three |
 | `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt`, `modo_like.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments), one for the likes on the comments she answers (Instagram and Facebook) |
 | `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
@@ -67,6 +68,25 @@ This section wins over anything older below (categories, fallbacks, Close Friend
 - **Off:** the Close Friends replies (`CLOSE_FRIENDS`), the fallback line for unclear comments (`TODOS`), votes, thanks, music,
   whereabouts.
 - **Adding to a list:** add the whole message to `seguro.py`, never a word; run `prueba_seguro.py`.
+
+## Debate comments and the private-message invite (22 Dec 2026)
+
+Her posts carry takes about men and women. `debate.py` widens the narrow gate for **comments only** (Instagram and Facebook), never
+for private messages. Risk is still escalated first, and what matches nothing is still silence.
+
+- Kinds: agrees, disagrees ("not all men"), "women do it too", a light story of their own, asks her opinion. 8 lines each in
+  `debate.json`, Spanish and English, each ending in a question, never with the link in bio. Any other language: nothing.
+- Escalated on every channel, never answered: violence, abuse, harassment, assault, stalking, control, fear, deep distress
+  (patterns in `seguro.py`; they lean towards escalating). Signs of being under 18, insults, hate, manosphere talk, politics,
+  cheating and breakups, and long comments get nothing.
+- Her question invites a follow-up. Replies inside a thread she answered are not answered, and a follow-up off the lists holds that
+  person like any other unrecognised message. **N reads the follow-ups.**
+- The invite: about 1 in 4 replies to praise, greetings, "how are you" and debate "what do you think" is instead a line that says her
+  private messages are open. Once per account, never under a comment that is escalated or skipped, never where the name or the
+  text has a sign of being under 18. Age cannot be checked. What that person then writes in private goes through the narrow gate.
+- Switch: `modo_debate.txt`, `enviar` or `apagado`. `apagado` turns off both, leaving the narrow gate as it was.
+- These files and the additions to `seguro.py` live here first; n-system `earn/sara/responder/` holds a copy of `debate.py` and
+  `debate.json`.
 
 ## Voice, sorting and story (N, 21 Dec 2026)
 

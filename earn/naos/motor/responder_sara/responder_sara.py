@@ -64,6 +64,7 @@ import imagenes as IMG  # noqa: E402  (the photo bank for DMs)
 import close_friends as CF  # noqa: E402  (the Close Friends list for N)
 import banco_sara as BS  # noqa: E402  (composes the line from the batch banks)
 import seguro as SG  # noqa: E402  (what she may answer at all)
+import debate as DB  # noqa: E402  (the debate kinds and the private-message invite, comments only)
 import memoria as MEM  # noqa: E402  (who she sends nothing, and the notes for N)
 
 MODO_ARCHIVO = os.path.join(AQUI, "modo.txt")
@@ -297,7 +298,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
         if ahora - tc < MIN_EDAD or ahora - tc > MAX_EDAD:
             res["omitidos"] += 1
             continue
-        cat, segura = SG.clasificar(texto, user, ahora=ahora)
+        cat, segura = SG.clasificar(texto, user, ahora=ahora, debate=True)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": m.get("permalink", ""), "categoria": "sensitive"})
             continue
@@ -305,7 +306,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
             res["omitidos"] += 1
             res["dudosos"] += not segura
             continue
-        candidatos.append((tc, m, c, cat, user, R.lang_of(texto)))
+        candidatos.append((tc, m, c, cat, user, DB.lengua(texto) if cat in DB.CATEGORIAS else R.lang_of(texto)))
     candidatos.sort(key=lambda x: x[0])
     cupo = max(0, min(MAX_RONDA, MAX_DIA - hechos24))
     vistos = set(usuarios24)   # one reply per person per 24 h; a sincere "are you real?" not yet answered that day is the one exception
@@ -323,6 +324,9 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
             texto = hecho[0] if hecho else ""
             if hecho:
                 x["publico"] = hecho[2]
+        privado = DB.invitar(cat, lang, c["id"], cuenta=user, historial=historial, control=control, usuario=user, texto=c.get("text", ""), ahora=ahora)
+        if privado:
+            texto = x["publico"] = privado
         if not control(texto, cat):
             res["omitidos"] += 1
             continue
@@ -886,7 +890,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         if ahora - tc < MIN_EDAD or ahora - tc > MAX_EDAD:
             res["omitidos"] += 1
             continue
-        cat, segura = SG.clasificar(texto, ahora=ahora)
+        cat, segura = SG.clasificar(texto, ahora=ahora, debate=True)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": p.get("permalink_url", ""), "categoria": "sensitive"})
             continue
@@ -894,7 +898,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
             res["omitidos"] += 1
             res["dudosos"] += not segura
             continue
-        cand.append((tc, c["id"], de, cat, R.lang_of(texto), texto, (c.get("from") or {}).get("name", ""), p.get("message") or ""))
+        cand.append((tc, c["id"], de, cat, DB.lengua(texto) if cat in DB.CATEGORIAS else R.lang_of(texto), texto, (c.get("from") or {}).get("name", ""), p.get("message") or ""))
     cand.sort(key=lambda x: x[0])
     cupo = max(0, min(MAX_FB_RONDA, MAX_FB_DIA - hechos24))
     vistos = set(usuarios24)   # one reply per person per 24 h; a sincere "are you real?" not yet answered that day is the one exception
@@ -909,6 +913,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
             hecho = BS.redactar(lotes, cat, lang, texto=dicho, cuenta=de, mostrado=mostrado, caption=pie, historial=historial,
                                 control=control, ahora=ahora, semilla="fb" + cid)
             texto = hecho[0] if hecho else ""
+        texto = DB.invitar(cat, lang, cid, cuenta=de, historial=historial, control=control, mostrado=mostrado, texto=dicho, ahora=ahora) or texto
         if not control(texto, cat):
             res["omitidos"] += 1
             continue

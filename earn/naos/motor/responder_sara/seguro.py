@@ -11,12 +11,16 @@ In order:
   2. Not on the lists: "skip". No reply, and that person gets nothing while that message is among what is read (memoria.py).
   3. On the lists: the category of the list it is on.
 
+Since the debate posts (22 Dec) comments, not private messages, get one more step between 2 and 3: the debate kinds of debate.py
+(its own switch, modo_debate.txt). Risk still goes first.
+
 Adding an entry: add the whole message, never a word. Ask what a child, someone in danger or someone angry would mean by it.
 """
 import re
 import unicodedata
 
 import banco_sara as BS
+import debate as DB
 import responder as R
 
 L = BS.L
@@ -269,6 +273,40 @@ ALARMA = (
     r"\b(open|unlock) (the|your|ur) (front |back )?(door|window)\b(?! to\b)|\babre(me)? (la|tu) (puerta|ventana)\b|^\s*abreme\b",
     r"\bte (vi|estaba viendo|estuve viendo) (hoy|ayer|anoche|esta (manana|tarde|noche)|saliendo|entrando|pasar|caminando)\b(?! en (mi |el |la |tu |un |una )?(fyp|feed|para ti|video|reel|foto|post|historia|tiktok|perfil|inicio|tv|tele))",
     r"\bi saw (you|u) (today|yesterday|tonight|last night|this (morning|afternoon|evening)|leaving|walking)\b(?! (on|in) (my |the |your )?(fyp|for you|feed|video|reel|post|story|tiktok|explore|tv))",
+    # 22 Dec, the debate posts: a comment about violence, abuse, harassment, assault or deep distress is never answered, whoever it is about
+    r"\b(violence|violent\w*|violencia|violent[oa]s?)\b",
+    r"\b(harass\w*|acoso|acosos|acosa\w*|acosador\w*)\b",
+    r"\b(abus[a-z]+|maltrat\w+|assault\w*|agresion\w*|agresor\w*|agredi\w*|agrede\w*|aggress\w*)\b",
+    r"\b(rape\w*|rapist\w*|raping|grop(e|ed|es|ing)|violacion\w*|violador\w*|violaron|violad[oa]s?|manose\w+|toquete\w+)\b",
+    r"\b(femicid\w*|feminicid\w*|gaslight\w*|groom(ed|ing)|predators?|depredador\w*|non ?consensual|consent\w*|consentimiento|catcall\w*)\b",
+    r"\bmurder\w*\b(?! (this|that|the) (look|outfit|fit))",
+    r"\b(asesinan|asesinaron|asesinat\w+)\b",
+    r"\bstalk\w+\b(?! (your|ur) (page|profile|feed|ig|insta|account|pics|posts))",
+    r"\b(hit|hits|hitting|beat|beats|beating|slap\w*|punch\w*|chok(e|es|ed|ing)|strangl\w+|kick(s|ed|ing)?|kill|kills|killed|killing) "
+    r"(up )?(a |an |the |his |her |their )?(woman|women|man|men|girls?|wife|wives|girlfriend|boyfriend|husband|partner|kids?|children|her|him)\b",
+    r"\b(le|les|nos) (pega|pegan|pegaba|pegaron)\b",
+    r"\b(pega|pegan|pegaba|pegaron|pegarle|golpea|golpean|golpeaba|golpearon|golpear|golpeo|matan|mato|mata) (a )?(una |un |las |los |su |sus )?(mujer\w*|novia|esposa|pareja|hij[oa]s?|nosotras)\b",
+    r"\b(golpiza|golpearla|golpearlo|golpearme|pegarme|matarla|matarlas|la mato|la mataron)\b",
+    r"\b(wont|will not) (stop (texting|calling|messaging|following)|leave me alone)\b|\bkeeps (calling|texting|messaging|following|showing up)\b",
+    r"\bno (me )?deja(n)? en paz\b|\bno para de (escribirme|llamarme|buscarme|seguirme)\b|\bme sigue (escribiendo|llamando|buscando)\b",
+    r"\b(manipulat\w+|controll\w+|gaslit) (me|my)\b|\bme (manipula|manipulaba|manipulo|controla|controlaba|humilla|humillaba|humillo|insulta|insultaba)\b",
+    r"\b(trauma\w*|ptsd|anorex\w+|bulimi\w+|breakdown|colapso nervioso)\b",
+    r"\bi (am|m|was|have been) (in therapy|a victim)\b|\bi need therapy\b|\b(estoy en terapia|necesito terapia|fui victima|soy victima|victima de|victim of|survivor of|sobreviviente de)\b",
+    r"\b(cant|cannot|couldnt) stop crying\b|\bcry(ing)? (myself|every (night|day)|all (night|day))\b|\bno paro de llorar\b",
+    r"\b(llorando|lloro|llore|llorar) (todas las noches|todos los dias|toda la noche|sol[oa])\b",
+    r"\b(destroyed|broke|ruined) (me|my (life|self esteem|confidence))\b|\bme (destrozo|destruyo|arruino)\b|\barruino mi vida\b",
+    r"\bi (feel|felt) (so )?(worthless|empty|broken|numb|like nothing)\b|\bim worthless\b|\bmade me feel (worthless|like nothing|small|like shit)\b",
+    r"\bme (siento|senti|sentia|hace sentir|hacia sentir|hizo sentir) (como )?(una |un )?(nada|basura|rot[oa]|destrozad[oa]|vaci[oa]|inutil|que no valgo)\b|\bno valgo nada\b",
+    r"\b(im|i am|i was) (so )?(scared|terrified|afraid)\b|\b(me da|me daba|tengo|tenia) (mucho )?miedo\b|\bafraid of (him|her|my)\b",
+    r"\bme (pegaba|pego|pegaron|golpeaba|golpeo|golpearon|maltrataba|maltrato|grita|gritaba|empujo|empujaba|ahorco|encerro|encerraba|obligo|obliga|obligaba|persigue|persiguio|acosaba|acoso)\b",
+    r"\bme (toco|tocaron|tocaba|toca) (sin|el cuerpo|las|la pierna)\b|\bme puso (la|las) manos?\b(?! en el fuego)|\bsin mi (permiso|consentimiento)\b",
+    r"\b(put|puts|laid|lays) (his|her|their) hands on\b|\b(threw|throws|throwing) [a-z ]{0,20}at me\b|\bme (tiro|tira|tiraba|lanzo|lanzaba) (cosas|cosa)\b",
+    r"\b(wont|wouldnt|doesnt|didnt|will not|would not|does not|did not) stop (texting|calling|messaging|following|touching)\b",
+    r"\b(wont|wouldnt|doesnt|didnt|never) (let|lets) me (see|go|leave|talk|work|have|wear|sleep)\b|\b(locked me (in|out)|forced (me|himself|herself)|forces me)\b",
+    r"\b(followed|following|follows) me (home|around)\b|\b(man|guy|stranger|someone|he) (was |is |has been |keeps )?(followed|following|follows) me\b|\bme (siguio|seguia|persigue|sigue) (hasta|a mi casa|por la calle)\b",
+    r"\b(controls?|controlled|checks?|tracks?|tracking|checking) my (phone|location|money|messages)\b|\b(controla|revisa|revisaba|controlaba|rastrea) mi (celular|telefono|ubicacion|plata|chat)\b",
+    r"\bcomments? (about|on) my body\b|\bcomentarios? (sobre|de) mi cuerpo\b|\b(dick|unsolicited) pics?\b|\bfotos? de su (pene|parte)\b",
+    r"\bcried (myself|every (night|day)|all (night|day))\b",
 )
 _ALARMA = tuple(re.compile(p) for p in ALARMA)   # compiled once: the list is long enough to outgrow re's own cache
 
@@ -430,8 +468,19 @@ def ya_dijo_virtual(texto):
     return bool(re.search(r"(?<![A-Za-z])(IA|AI)(?![A-Za-z])", texto or ""))
 
 
-def clasificar(texto, usuario="", dm=False, ahora=None):
-    """(category, on a list). "escalate": a risk signal. "skip": not on the closed lists, so silence."""
+def clasificar(texto, usuario="", dm=False, ahora=None, debate=False):
+    """(category, on a list). "escalate": a risk signal. "skip": not on the closed lists, so silence.
+    debate=True (comments only, never private messages) also lets through the debate kinds of debate.py, after everything else."""
+    cat, si = _cerrado(texto, usuario, dm, ahora)
+    if cat == "skip" and debate and DB.activo():
+        de_debate = DB.clasificar(texto, usuario)
+        if de_debate:
+            return de_debate, True
+    return cat, si
+
+
+def _cerrado(texto, usuario, dm, ahora):
+    """The narrow gate."""
     if alarma(texto) or R.classify_conf(texto or "", dm=dm, ahora=ahora)[0] == "escalate":
         return "escalate", True
     forma = normal(texto)
