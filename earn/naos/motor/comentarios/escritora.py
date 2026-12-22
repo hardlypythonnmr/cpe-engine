@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """escritora.py: quien ESCRIBE lo que Cella dice. No publica nada: eso es cella.py.
 
-Cada tanda es una llamada a Claude Code sin pantalla (`claude -p`) con la suscripción de N (secreto CLAUDE_CODE_OAUTH_TOKEN,
-sale de `claude setup-token`). Los comentarios son texto de desconocidos, así que la llamada va encerrada: sin herramientas,
+Cada tanda es una llamada a Claude Code sin pantalla (`claude -p`), con una llave de API (secreto ANTHROPIC_API_KEY, se cobra por
+uso) o, si no hay, con la suscripción de N (secreto CLAUDE_CODE_OAUTH_TOKEN, sale de `claude setup-token`). Si están los dos, va la
+llave. Sin ninguno, o si la llamada falla, contesta el banco de líneas (banco_cella.py). Los comentarios son texto de desconocidos, así que la llamada va encerrada: sin herramientas,
 sin MCP, sin ajustes ni CLAUDE.md, en una carpeta vacía y con un entorno donde no están ni el token de Instagram ni el de
 GitHub. Lo más que puede lograr un comentario es que salga una mala respuesta, y esa la revisa cella.py antes de publicarla.
 """
 import json, os, secrets, shutil, subprocess, tempfile
 
+CLAVE = "ANTHROPIC_API_KEY"
 TOKEN = "CLAUDE_CODE_OAUTH_TOKEN"
 BANDERAS = ("crisis", "abuse", "minor", "distress", "legal", "other")  # "a una persona": Cella no responde
-PASA_AL_HIJO = ("PATH", TOKEN, "LANG", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "NODE_EXTRA_CA_CERTS")
+PASA_AL_HIJO = ("PATH", "LANG", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "NODE_EXTRA_CA_CERTS")
 
 ESQUEMA = {"type": "object", "required": ["items"], "properties": {"items": {"type": "array", "items": {
     "type": "object", "required": ["n", "reply", "flag", "confidence"],
@@ -62,13 +64,18 @@ class ErrorEscritora(Exception):
         super().__init__(clase)
 
 
+def credencial():
+    """El nombre de la variable con la que se escribe: la llave de API si está, si no el token; '' si no hay ninguna."""
+    return next((n for n in (CLAVE, TOKEN) if os.environ.get(n, "").strip()), "")
+
+
 def disponible():
-    return bool(os.environ.get(TOKEN, "").strip()) and bool(shutil.which("claude"))
+    return bool(credencial()) and bool(shutil.which("claude"))
 
 
 def entorno_limpio(casa):
-    """Lo único que ve el proceso que escribe: su token, el PATH y la red. Ningún otro secreto."""
-    env = {k: os.environ[k] for k in PASA_AL_HIJO if os.environ.get(k)}
+    """Lo único que ve el proceso que escribe: su llave o su token (uno solo), el PATH y la red. Ningún otro secreto."""
+    env = {k: os.environ[k] for k in PASA_AL_HIJO + ((credencial(),) if credencial() else ()) if os.environ.get(k)}
     env.update(HOME=casa, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
     return env
 

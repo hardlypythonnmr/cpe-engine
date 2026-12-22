@@ -8,7 +8,9 @@ What it does, in one pass (the workflow runs it every two hours):
      (flirty, generic endearments, always pointing to the link in the bio; "are you real / AI" always gets the truth),
   3. posts the reply under the comment (POST /{comment-id}/replies), or only prints it in simulacro mode.
 
-No model reads or writes anything here: every line comes from the bank N approved, so a comment cannot instruct it.
+No model reads or writes anything here: every line comes from text written ahead of time, so a comment cannot instruct it. The line is
+composed by banco_sara.py from the batch banks in motor/lotes/ (name, post, topic, hour, place, returning; no repeats), and falls back to
+replies.json when the bank has nothing fit or cannot be read.
 It never follows, never mentions anyone, never replies twice in a thread. It likes each comment it answers, right before the reply
 (N, 16 Dec 2026: "darle like a todos los comentarios que responde"; switch modo_like.txt, see dar_like). DMs: ronda_dm below (text, and one photo from
 imagenes.py when modo_imagen.txt allows it).
@@ -51,6 +53,7 @@ sys.path.insert(0, AQUI)
 import responder as R  # noqa: E402  (the bank and the sorting rules)
 import imagenes as IMG  # noqa: E402  (the photo bank for DMs)
 import close_friends as CF  # noqa: E402  (the Close Friends list for N)
+import banco_sara as BS  # noqa: E402  (composes the line from the batch banks)
 
 MODO_ARCHIVO = os.path.join(AQUI, "modo.txt")
 MODOS = ("apagado", "simulacro", "enviar")
@@ -175,15 +178,18 @@ def control(texto, cat):
     return True
 
 
-def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic, modo_like="apagado"):
-    """One pass. `api` has get(ruta, params) and post(ruta, params), and like_ig(comment_id) when modo_like is enviar. Returns the summary
+def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic, modo_like="apagado",
+          lotes=None, historial=None):
+    """lotes (banco_sara.cargar()): compose from the batch banks; None keeps replies.json. historial: what she already said this run.
+    One pass. `api` has get(ruta, params) and post(ruta, params), and like_ig(comment_id) when modo_like is enviar. Returns the summary
     dict; posts only when modo == "enviar". modo_like enviar: each comment it answers gets a like right before its reply (dar_like)."""
     rnd = rnd or random.Random()
     modo_like = modo_like_de(modo, modo_like)
     res = {"modo": modo, "posts": 0, "comentarios": 0, "para_responder": [], "enviados": 0, "escalar": [], "dudosos": 0, "omitidos": 0,
            "errores": [], "fatal": False, "hechos_24h": 0, "sin_tiempo": 0, "modo_like": modo_like, "likes": 0, "likes_fallidos": 0,
            "likes_parados": False}
-    medios = api.get("me/media", {"fields": "id,permalink,timestamp,comments_count", "limit": "40"}).get("data", [])
+    historial = historial if historial is not None else BS.L.Historial()
+    medios = api.get("me/media", {"fields": "id,permalink,timestamp,comments_count,caption", "limit": "40"}).get("data", [])
     hilos, hechos24, usuarios24 = [], 0, set()
     for m in medios:
         t = ts(m.get("timestamp"))
@@ -205,11 +211,14 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
                 if r.get("username") == yo:
                     propia = True
                     tr = ts(r.get("timestamp"))
+                    historial.anotar(r.get("text"), c.get("username"), tr)
                     if tr and ahora - tr <= dt.timedelta(hours=24):
                         hechos24 += 1
                         usuarios24.add(c.get("username"))
             hilos.append((m, c, propia))
     res["hechos_24h"] = hechos24
+    # with the banks: whoever wrote something she must not answer gets nothing from her under their other comments either
+    delicadas = {c.get("username") for _, c, _ in hilos if c.get("username") != yo and BS.sensible(c.get("text"))} if lotes else set()
     candidatos = []
     for m, c, propia in hilos:
         tc, texto, user = ts(c.get("timestamp")), (c.get("text") or "").strip(), c.get("username")
@@ -220,10 +229,12 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
             res["omitidos"] += 1
             continue
         cat, segura = R.classify_conf(texto, ahora=ahora)
+        if lotes:
+            cat = "escalate" if BS.posible_menor(texto) else BS.afinar(cat, texto)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": m.get("permalink", ""), "categoria": "sensitive"})
             continue
-        if cat == "skip":
+        if cat == "skip" or (lotes and (user in delicadas or BS.usuario_joven(user))):
             res["omitidos"] += 1
             continue
         if not segura:
@@ -240,12 +251,21 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
             break
         if user in vistos:
             continue
-        texto = R.pick(cat, lang, seed=c["id"], ahora=ahora)
+        x = {"id": c["id"], "categoria": cat, "idioma": lang}
+        if lotes is None:
+            texto = R.pick(cat, lang, seed=c["id"], ahora=ahora)
+        else:
+            hecho = BS.redactar(lotes, cat, lang, texto=c.get("text", ""), cuenta=user, usuario=user, caption=m.get("caption") or "",
+                                media_id=m["id"], historial=historial, control=control, ahora=ahora, semilla=c["id"])
+            texto = hecho[0] if hecho else ""
+            if hecho:
+                x["publico"] = hecho[2]
         if not control(texto, cat):
             res["omitidos"] += 1
             continue
         vistos.add(user)
-        res["para_responder"].append({"id": c["id"], "categoria": cat, "idioma": lang, "respuesta": texto})
+        historial.anotar(texto, user, ahora)
+        res["para_responder"].append(dict(x, respuesta=texto))
     if modo != "enviar":
         return res
     for i, x in enumerate(res["para_responder"]):
@@ -399,7 +419,7 @@ def _iso_t(d):
 
 
 def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, modo_img="apagado", banco=None, plataforma="instagram",
-             ya_dia=0, ya_ronda=0, hasta=None, reloj=time.monotonic, lista=None):
+             ya_dia=0, ya_ronda=0, hasta=None, reloj=time.monotonic, lista=None, lotes=None, historial=None):
     """Direct messages through the Page: plataforma "instagram" (her Instagram DMs, instagram_manage_messages) or "messenger" (her Facebook Page's
     Messenger, pages_messaging). One automated answer per conversation per 24 h, only when the person wrote last, 5 minutes to 24 h ago, with
     text; the same bank and sorting as the comments. Never prints what people wrote.
@@ -409,6 +429,8 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     afterwards by that person gets one short acknowledgement and is listed; both skip the "she already wrote in the last 24 h" rule (the screenshot
     arrives right after her reply) but keep the 24 h Meta window and MIN_EDAD_DM. Written to the list only in modo enviar."""
     rnd = rnd or random.Random()
+    historial = historial if historial is not None else BS.L.Historial()
+    quienes, delicadas = {}, set()   # per conversation, for the banks: who they are; whether they wrote something she must not answer
     cf = plataforma == "instagram"
     if cf and lista is None:
         lista = CF.Lista()
@@ -447,6 +469,16 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             res["conversaciones_suyas_24h"] += 1   # counts toward the photo cap as if each held a photo (no state file, so it over-counts)
         last = msgs[0]
         de = last.get("from") or {}
+        if lotes is not None:
+            otro = next((m.get("from") or {} for m in msgs if not suya(m) and m.get("from")), {})
+            cuenta = otro.get("username") or otro.get("id") or c["id"]
+            quienes[c["id"]] = {"cuenta": cuenta, "usuario": otro.get("username", ""), "mostrado": otro.get("name", ""),
+                                "texto": (last.get("message") or "").strip()}
+            for m in msgs:
+                if suya(m):
+                    historial.anotar(m.get("message"), cuenta, ts(m.get("created_time")))
+            if any(not suya(m) and BS.sensible(m.get("message")) for m in msgs) or BS.usuario_joven(otro.get("username")):
+                delicadas.add(c["id"])
         tl, texto = ts(last.get("created_time")), (last.get("message") or "").strip()
         motivos = res.setdefault("motivos", {})
         om = lambda k: motivos.__setitem__(k, motivos.get(k, 0) + 1)  # noqa: E731  (reason codes only, never message text)
@@ -508,6 +540,8 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
             om("ella_ya_en_hilo_24h")
             continue
         cat, segura = R.classify_conf(texto, dm=cf, ahora=ahora)
+        if lotes is not None and c["id"] in delicadas:   # possible minor or something sensitive in the thread: to N, even if unclear
+            cat = "skip" if BS.usuario_joven(quienes[c["id"]]["usuario"]) else "escalate"
         if cat == "privado":   # only reached when the thread is not eligible above (kept out of the generic path)
             res["omitidos"] += 1
             om("privado_ya_respondido")
@@ -528,11 +562,27 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     for tl, cid, uid, cat, lang, cf_ev in cand:
         if len(res["para_responder"]) >= MAX_DM_RONDA:
             break
-        texto = para_dm(R.pick(cat, lang, seed="dm" + cid, ahora=ahora))
+        x = {"id": cid, "uid": uid, "categoria": cat, "idioma": lang}
+        if lotes is None:
+            texto = para_dm(R.pick(cat, lang, seed="dm" + cid, ahora=ahora))
+        else:
+            yo_q = quienes[cid]
+            if cid in delicadas:
+                if not BS.usuario_joven(yo_q["usuario"]):
+                    res["escalar"].append({"id": cid, "post": "a Facebook Messenger conversation" if plataforma == "messenger"
+                                           else "an Instagram direct message", "categoria": "sensitive"})
+                res["omitidos"] += 1
+                continue
+            hecho = BS.redactar(lotes, cat, lang, texto=yo_q["texto"], cuenta=yo_q["cuenta"], usuario=yo_q["usuario"],
+                                mostrado=yo_q["mostrado"], historial=historial, control=control, ahora=ahora, semilla="dm" + cid)
+            texto = para_dm(hecho[0]) if hecho else ""
+            x["lote"] = True   # the public log never shows a composed private reply (name, topic)
         if not control(texto, cat):
             res["omitidos"] += 1
             continue
-        x = {"id": cid, "uid": uid, "categoria": cat, "idioma": lang, "respuesta": texto}
+        if lotes is not None:
+            historial.anotar(texto, yo_q["cuenta"], ahora)
+        x["respuesta"] = texto
         if cf_ev:
             x["cf"] = cf_ev
         res["para_responder"].append(x)
@@ -623,7 +673,8 @@ def resumen_dm(res, titulo="mensajes directos", con_texto=True):
         l.append(f"  fotos · modo {res['modo_imagen']} · con foto ahora: {len(fotos)}, enviadas: {res.get('imagenes_enviadas', 0)}, "
                  f"conversaciones con ella en 24 h: {res.get('conversaciones_suyas_24h', 0)} (tope {IMG.MAX_DIA})")
     for x in res["para_responder"]:
-        l.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}]" + (f" -> {x['respuesta']}" if con_texto else ""))
+        l.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}]"
+                 + ((" (del banco)" if x.get("lote") else f" -> {x['respuesta']}") if con_texto else ""))
         if x.get("imagen"):
             l.append(f"    + foto {x['imagen']['id']} {x['imagen']['url']}")
     for x in res["escalar"]:
@@ -639,8 +690,8 @@ MAX_FB_DIA = 100    # Facebook comment replies in 24 h, counted from the Page's 
 POSTS_FB = "30"
 # One read: her Page's own posts with their top-level comments and, under each, who replied (ids and times, no reply text).
 # Meta (Page Feed reference): user information comes back only with a Page access token, so this goes through pg_get.
-CAMPOS_FB = ("id,created_time,permalink_url,comments.filter(toplevel).limit(50){id,message,created_time,from,can_comment,comment_count,"
-             "comments.limit(25){id,from,created_time}}")
+CAMPOS_FB = ("id,created_time,permalink_url,message,comments.filter(toplevel).limit(50){id,message,created_time,from,can_comment,comment_count,"
+             "comments.limit(25){id,from,created_time,message}}")
 
 
 def leer_modo_fb(arg=None):
@@ -655,7 +706,8 @@ def leer_modo_fb(arg=None):
     return modo
 
 
-def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic, modo_like="apagado"):
+def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=None, reloj=time.monotonic, modo_like="apagado",
+             lotes=None, historial=None):
     """Top-level comments on her Facebook Page's posts, through the Page token (pg_get / pg_post). Same classifier, bank, age window, per-person
     rule and output control as Instagram; its own caps (MAX_FB_RONDA, MAX_FB_DIA). Replies with POST /{comment-id}/comments, text only.
     Left alone: comments by the Page, threads the Page already replied in, comments whose writer Meta does not show (no `from`, so the
@@ -678,6 +730,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
         res["fatal"] = clase in FATALES
         return res
     propios = {pagina}
+    historial = historial if historial is not None else BS.L.Historial()
     hilos, hechos24, usuarios24 = [], 0, set()
     for p in posts:
         t = ts(p.get("created_time"))
@@ -694,6 +747,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
                 if str((r.get("from") or {}).get("id") or "") in propios:
                     propia = True
                     tr = ts(r.get("created_time"))
+                    historial.anotar(r.get("message"), de, tr)
                     if tr and ahora - tr <= dt.timedelta(hours=24):
                         hechos24 += 1
                         if de:
@@ -701,6 +755,7 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
             incompleto = int(c.get("comment_count") or 0) > len(respuestas)
             hilos.append((p, c, de, propia or incompleto))
     res["hechos_24h"] = hechos24
+    delicadas = {de for _, c, de, _ in hilos if de and de not in propios and BS.sensible(c.get("message"))} if lotes else set()
     cand = []
     for p, c, de, cerrado in hilos:
         tc, texto = ts(c.get("created_time")), (c.get("message") or "").strip()
@@ -711,30 +766,38 @@ def ronda_fb(api, modo, ahora, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=N
             res["omitidos"] += 1
             continue
         cat, segura = R.classify_conf(texto, ahora=ahora)
+        if lotes:
+            cat = "escalate" if BS.posible_menor(texto) else BS.afinar(cat, texto)
         if cat == "escalate":
             res["escalar"].append({"id": c["id"], "post": p.get("permalink_url", ""), "categoria": "sensitive"})
             continue
-        if cat == "skip":
+        if cat == "skip" or (lotes and de in delicadas):
             res["omitidos"] += 1
             continue
         if not segura:
             res["dudosos"] += 1
             if not TODOS:
                 continue
-        cand.append((tc, c["id"], de, cat, R.lang_of(texto)))
+        cand.append((tc, c["id"], de, cat, R.lang_of(texto), texto, (c.get("from") or {}).get("name", ""), p.get("message") or ""))
     cand.sort(key=lambda x: x[0])
     cupo = max(0, min(MAX_FB_RONDA, MAX_FB_DIA - hechos24))
     vistos = set() if TODOS else set(usuarios24)
-    for tc, cid, de, cat, lang in cand:
+    for tc, cid, de, cat, lang, dicho, mostrado, pie in cand:
         if len(res["para_responder"]) >= cupo:
             break
         if de in vistos:
             continue
-        texto = R.pick(cat, lang, seed="fb" + cid, ahora=ahora)
+        if lotes is None:
+            texto = R.pick(cat, lang, seed="fb" + cid, ahora=ahora)
+        else:
+            hecho = BS.redactar(lotes, cat, lang, texto=dicho, cuenta=de, mostrado=mostrado, caption=pie, historial=historial,
+                                control=control, ahora=ahora, semilla="fb" + cid)
+            texto = hecho[0] if hecho else ""
         if not control(texto, cat):
             res["omitidos"] += 1
             continue
         vistos.add(de)
+        historial.anotar(texto, de, ahora)
         res["para_responder"].append({"id": cid, "categoria": cat, "idioma": lang, "respuesta": texto})
     if modo != "enviar":
         return res
@@ -894,7 +957,7 @@ def resumen(res):
     if res.get("sin_tiempo"):
         lineas.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     for x in res["para_responder"]:
-        lineas.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}] -> {x['respuesta']}")
+        lineas.append(f"  - {x['id']} [{x['idioma']}/{x['categoria']}] -> {x.get('publico', x['respuesta'])}")
     for x in res.get("dudosos_txt", []):
         lineas.append(f"  ? sin tocar (no está claro qué responder): {x['id']}: {x['texto']}")
     for x in res["escalar"]:
@@ -971,7 +1034,9 @@ def main():
     except SystemExit as e:   # a bad modo_like.txt switches likes off, never the replies
         print(f"likes: no corren ({e})")
         modo_like = "apagado"
-    res = ronda(api, modo, dt.datetime.now(dt.timezone.utc), yo, hasta=hasta, modo_like=modo_like)
+    lotes, historial = BS.cargar(), BS.L.Historial()
+    print(f"respuestas: banco de lotes ({len(lotes.posts)} publicaciones con líneas propias)" if lotes else "respuestas: replies.json (sin banco)")
+    res = ronda(api, modo, dt.datetime.now(dt.timezone.utc), yo, hasta=hasta, modo_like=modo_like, lotes=lotes, historial=historial)
     mostrar(resumen(res))
     if a.issue and modo == "enviar":
         abrir_issue(res["escalar"])
@@ -985,7 +1050,8 @@ def main():
             lista = CF.desde_entorno(escribir=a.issue and modo_dm == "enviar") if a.issue else None   # the GitHub issue list needs --issue, like the escalations
             if lista is not None and not lista.ok:
                 print(f"Close Friends: la lista no se pudo leer ({'; '.join(lista.errores)}): no se escribe en esta corrida")
-            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo, modo_img=modo_img, hasta=hasta, lista=lista)
+            rd = ronda_dm(api, modo_dm, dt.datetime.now(dt.timezone.utc), api.ig.CUENTA["user_id"], yo, modo_img=modo_img, hasta=hasta, lista=lista,
+                          lotes=lotes, historial=historial)
             mostrar(resumen_dm(rd))
             if a.issue and modo_dm == "enviar":
                 abrir_issue(rd["escalar"])
@@ -995,7 +1061,8 @@ def main():
         except Exception as e:  # noqa: BLE001  (a DM problem must not turn the comment run red)
             print(f"mensajes directos: error {getattr(e, 'clase', type(e).__name__)}: {getattr(e, 'linea', lambda: str(type(e).__name__))()}")
             rd = "error"
-    fb, fb_dm = correr_facebook(api, valvula, a.issue, hasta, rd if isinstance(rd, dict) else None, modo_like=modo_like)
+    fb, fb_dm = correr_facebook(api, valvula, a.issue, hasta, rd if isinstance(rd, dict) else None, modo_like=modo_like, lotes=lotes,
+                                historial=historial)
     mostrar(resumen_total(res, None if modo_dm == "apagado" else rd, fb, fb_dm))
     return 1 if res["fatal"] else 0
 
@@ -1016,7 +1083,7 @@ TIEMPO_MIN_FB = 90   # seconds a Facebook round needs to be worth starting
 
 
 def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic, ahora=None, dormir=time.sleep, banco=None, modo_fb=None,
-                    modo_like=None):
+                    modo_like=None, lotes=None, historial=None):
     """The two Facebook rounds, after Instagram: comments on her Page's posts, then Messenger. One switch, modo_fb.txt. Photos in Messenger
     share Instagram's caps: ig_dm (this run's Instagram DM result) gives the conversations and photos already counted. Never raises."""
     try:
@@ -1041,7 +1108,8 @@ def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic
             continue
         try:
             if nombre == "comentarios":
-                r = ronda_fb(api, modo_fb, ahora(), dormir=dormir, hasta=hasta, reloj=reloj, modo_like=modo_like)
+                r = ronda_fb(api, modo_fb, ahora(), dormir=dormir, hasta=hasta, reloj=reloj, modo_like=modo_like, lotes=lotes,
+                             historial=historial)
                 mostrar(resumen_fb(r))
                 if issue and modo_fb == "enviar":
                     abrir_issue(r["escalar"], donde="Facebook")
@@ -1051,7 +1119,8 @@ def correr_facebook(api, valvula, issue, hasta, ig_dm=None, reloj=time.monotonic
                     ya_ronda = ig_dm.get("imagenes_enviadas", 0) if ig_dm.get("modo") == "enviar" else sum(1 for x in ig_dm["para_responder"] if x.get("imagen"))
                     ya_dia = ig_dm.get("conversaciones_suyas_24h", 0) + ya_ronda
                 r = ronda_dm(api, modo_fb, ahora(), str(api.page_id), "", dormir=dormir, modo_img=efectivo(IMG.leer_modo(), valvula), banco=banco,
-                             plataforma="messenger", ya_dia=ya_dia, ya_ronda=ya_ronda, hasta=hasta, reloj=reloj)
+                             plataforma="messenger", ya_dia=ya_dia, ya_ronda=ya_ronda, hasta=hasta, reloj=reloj, lotes=lotes,
+                             historial=historial)
                 mostrar(resumen_dm(r, titulo="Facebook Messenger", con_texto=False))
                 if issue and modo_fb == "enviar":
                     abrir_issue(r["escalar"], donde="Facebook Messenger")

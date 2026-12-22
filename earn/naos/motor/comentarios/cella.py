@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """cella.py: la ronda de Cella, sola, en GitHub Actions (.github/workflows/cella.yml; latido.yml la despierta cada 30 min).
 
-  escritora.py  ESCRIBE (Claude, sin herramientas; solo ve su token).
+  escritora.py  ESCRIBE (Claude, sin herramientas; solo ve su llave o su token).
+  banco_cella.py  sin escritora (o si falla): solo lo que una regla fija entiende entero, con líneas escritas de antemano
+                (motor/lotes/; las escribe una sesión semanal). Ningún modelo lee el comentario; ante la duda, silencio.
   cella.py      lee, clasifica, revisa y PUBLICA (Instagram; YouTube si están sus llaves), avisa a N y anota el libro.
 
 Barandas: lo sensible (crisis, abuso, menores, soledad, legal, o lo que marque la escritora) va a una persona por un issue;
@@ -18,6 +20,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import comentarios as C  # noqa: E402  (deja en sys.path instagram/, investigacion/ y aprobar/)
 import escritora as E  # noqa: E402
+import banco_cella as B  # noqa: E402
 
 MODOS = ("apagado", "simulacro", "enviar")
 MODO_ARCHIVO = os.path.join(AQUI, "modo.txt")
@@ -175,6 +178,54 @@ def redactar(pendientes, escribir, reglas, dm=False):
     return listas, callar, a_persona, temas, uso
 
 
+# ---------- el banco de líneas (sin escritora) ----------
+
+def claves(c):
+    """Con qué se reconoce a quien ya recibió respuesta: su hash con sal (libro) y su usuario (hilos, solo en memoria)."""
+    return [x for x in (C.autor_de(c), "u:" + (c.get("autor") or "").lower() if c.get("autor") else "") if x]
+
+
+def fecha_de(s):
+    try:
+        return C.a_fecha(s)
+    except SystemExit:
+        return None
+
+
+def historial_de(todos):
+    """Lo que Cella ya dijo: el libro (guarda {nombre}, nunca el nombre) y sus respuestas en los hilos."""
+    h = B.L.Historial()
+    del_libro = []
+    for f in C.leer_registro():
+        if f.get("aprobo") == APROBO and f.get("texto_cella"):
+            h.anotar(f["texto_cella"], f.get("autor_hash", ""), fecha_de(f.get("fecha_utc", "")))
+            del_libro.append(f["texto_cella"])
+    arriba = {(c["plataforma"], c["hilo"]): c for c in todos.values() if not c["es_respuesta"]}
+    for c in todos.values():
+        if c["propio"] and c["es_respuesta"]:
+            top = arriba.get((c["plataforma"], c["hilo"]))
+            h.anotar(c["texto"], claves(top) if top and not top["propio"] else [], fecha_de(c["publicado"]),
+                     repetida=any(h.igual(p, [B.L.plano(c["texto"])]) for p in del_libro))
+    return h
+
+
+def linea_del_banco(banco, original, categoria, usuario, cuenta, historial, reglas, ahora, semilla, caption="", media_id="",
+                    primera=False):
+    """(respuesta firmada, plantilla firmada) o None. Pasa por el mismo control que lo de la escritora."""
+    donde = B.colocar(original, categoria)
+    if donde is None:
+        return None
+    tipo, lang = donde
+    firma = reglas["control_respuesta"]["firma"]
+
+    def valido(cuerpo):
+        return not fallas(firmar(cuerpo, firma), original, categoria, reglas, set(), tipo == "ia" or primera)
+
+    hecho = B.redactar(banco, tipo, lang, comentario=original, usuario=usuario, cuenta=cuenta, historial=historial, valido=valido,
+                       franja=B.L.franja(ahora), semilla=semilla, caption=caption, media_id=media_id, primera=primera)
+    return (firmar(hecho[0], firma), firmar(hecho[1], firma)) if hecho else None
+
+
 # ---------- avisar a N ----------
 
 def avisar(gh, que, marca, urgente, fecha, enlace="", extra=""):
@@ -281,7 +332,7 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
         res["errores"].append("issues: no se pudieron leer; en esta ronda no se abre ninguno")
     n["sospechosos"] = sum(c.get("categoria") == "sospechoso" for c in todos.values())
 
-    def publicar(c, texto, aprobo):
+    def publicar(c, texto, aprobo, libro=None):
         if not enviar or res["fatal"]:
             return False
         if n["publicadas"]:
@@ -293,7 +344,7 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
             res["errores"].append(f"publicar: {linea}")
             res["fatal"] = es_fatal(linea)
             return False
-        C.registrar(c["plataforma"], c["id"], c["categoria"], texto, aprobo, C.autor_de(c), c)
+        C.registrar(c["plataforma"], c["id"], c["categoria"], texto if libro is None else libro, aprobo, C.autor_de(c), c)
         c["contestado_ahora"] = True
         n["publicadas"] += 1
         return True
@@ -310,6 +361,44 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
     def callar(c):
         if enviar:
             C.registrar(c["plataforma"], c["id"], c["categoria"], "", C.SILENCIO, C.autor_de(c), c)
+
+    banco = reglas.get("banco")
+
+    def red(cs):
+        """Con el banco nadie lee el comentario: lo que podría ser un menor, angustia, duelo u odio no se contesta y va a N.
+        Devuelve a quiénes marcó."""
+        anotados = {f.get("comentario_hash") for f in C.leer_registro()}
+        marcados = set()
+        for c in cs:
+            if c["propio"] or c.get("tipo") not in ("simple", "modelo", "sospechoso") or c.get("issue") \
+                    or C.hash_id(c["plataforma"], c["id"]) in anotados or not reciente(c["publicado"], ahora, dt.timedelta(days=cfg["max_edad_dias"])) \
+                    or ya_contestado(todos, c) or not B.cuidado(c["texto"]):
+                continue
+            c["estado"] = "cuidado"
+            marcados.add(persona(c))
+            n["a_persona"] += 1
+            if abrir(c, False):
+                callar(c)
+        return marcados - {None}
+
+    def del_banco(cs):
+        historial, pies = historial_de(todos), pies_de_post(api)
+        for c in cs:
+            hecho = linea_del_banco(banco, c["texto"], c["categoria"], c.get("autor", ""), claves(c), historial, reglas, ahora,
+                                    c["id"], pies.get(c["objeto"], ""), c["objeto"])
+            if not hecho:
+                n["sin_linea"] += 1
+                continue
+            texto, plantilla = hecho
+            historial.anotar(texto, claves(c), ahora)
+            res["borradores"].append((c["clave"], texto))
+            if publicar(c, texto, APROBO, plantilla):
+                n["del_banco"] += 1
+
+    def cerrar_ronda(listadas):
+        if enviar and (n["publicadas"] or n["silencios"]):
+            C.anotar_ronda(secrets.token_hex(8), listadas=listadas, respondidas=n["publicadas"], silenciadas=n["silencios"],
+                           sospechosas=n["sospechosos"])
 
     # 1. crisis: el texto fijo que N aprobó (sin topes: es la línea de ayuda)
     textos, aprobo_fijo, defecto = C.respuesta_fija(reglas)
@@ -329,10 +418,13 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
         n["a_persona"] += 1
         abrir(c, bool(c.get("urgente")), "Cella posted the approved help text under it." if c.get("contestado_ahora") else "")
 
+    cuidados = red(todos.values()) if banco and escribir is None else set()
+
     # 3. lo que se puede contestar
     quienes, en_hilos = hablados_hoy(todos, ahora)
     delicados = {persona(c) for c in todos.values() if (c.get("tipo") in ("fijo", "escalar") or c.get("issue"))
                  and reciente(c["publicado"], ahora, dt.timedelta(days=7))} - {None}  # con esa persona no se juega esta semana
+    delicados |= cuidados
     for c in todos.values():  # antes de los topes, para que lo que no se puede no ocupe cupo
         if c["propio"] or c["estado"] != "clasificado" or c.get("tipo") not in ("simple", "modelo"):
             continue
@@ -340,6 +432,9 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
             c["estado"] = "viejo"
         elif persona(c) in delicados or (persona(c) in quienes and not C.segunda_vuelta(c, e, reglas)):
             c["estado"] = "otro_dia"
+        elif banco and escribir is None and B.colocar(c["texto"], c["categoria"]) is None:
+            c["estado"] = "sin_linea"  # ninguna regla la entiende entera: silencio, sin anotar
+            n["sin_linea"] += 1
     try:
         yt_escribe = "youtube" in plataformas and C.SCOPE_ESCRIBIR in api.yt_scopes()
     except (SystemExit, Exception):
@@ -361,7 +456,12 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
     if not elegidas:
         return res
     if escribir is None:
-        n["sin_escritora"] = len(elegidas)
+        if banco is None:
+            n["sin_escritora"] = len(elegidas)
+            return res
+        del_banco(elegidas)
+        n["redactadas"] = len(res["borradores"])
+        cerrar_ronda(len(elegidas))
         return res
 
     pies = pies_de_post(api)
@@ -378,6 +478,11 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
         listas, silencios, a_persona, temas, uso = redactar(pendientes, escribir, reglas)
     except E.ErrorEscritora as x:
         res["errores"].append(f"escritora: {x.clase}")
+        if banco is not None:  # el banco cubre la ronda; el error sigue quedando a la vista
+            marcados = red(elegidas)
+            del_banco([c for c in elegidas if c["estado"] != "cuidado" and persona(c) not in marcados])
+            n["redactadas"] = len(res["borradores"])
+            cerrar_ronda(len(elegidas))
         res["fatal"] = res["fatal"] or x.clase in ("sin-sesion", "sin-cli")
         return res
     n.update({"escritora_" + k: v for k, v in uso.items()})
@@ -404,9 +509,7 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
             except SystemExit:
                 pass  # un tema que copia el comentario o parece una instrucción no se anota
     n["redactadas"] = len(res["borradores"])
-    if enviar and (n["publicadas"] or n["silencios"]):
-        C.anotar_ronda(secrets.token_hex(8), listadas=len(elegidas), respondidas=n["publicadas"], silenciadas=n["silencios"],
-                       sospechosas=n["sospechosos"])
+    cerrar_ronda(len(elegidas))
     return res
 
 
@@ -485,6 +588,7 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None):
         return de.get("id") in mios or de.get("username") == usuario
 
     libro = leer_libro_dm()
+    banco, historial = reglas.get("banco"), B.L.Historial()
     hechos = {f["mensaje_hash"] for f in libro}
     hoy = sum(1 for f in libro if f["accion"] == "respondido" and reciente(f["fecha_utc"], ahora))
 
@@ -535,6 +639,8 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None):
             continue
         edad = ahora - C.a_fecha(ultimo.get("created_time"))
         mias = [m for m in msgs if es_mio(m)]
+        for m in mias:
+            historial.anotar(m.get("message"), de["id"], fecha_de(m.get("created_time")))
         h = C.hash_id("instagram-dm", ultimo["id"])
         if not dt.timedelta(minutes=5) <= edad <= DIA or h in hechos or any(reciente(m.get("created_time"), ahora) for m in mias):
             continue
@@ -556,14 +662,47 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None):
             anotar(h, "silencio")
         else:
             primera = not any(re.search(r"(?<!\w)(ai|ia)(?!\w)", m.get("message") or "", re.I) for m in mias)
-            elegidas.append({"h": h, "destino": de["id"], "texto": texto, "categoria": r["categoria"], "primera": primera, "fecha": fecha})
+            elegidas.append({"h": h, "destino": de["id"], "texto": texto, "categoria": r["categoria"], "primera": primera, "fecha": fecha,
+                             "usuario": de.get("username", ""),
+                             "antes": [m.get("message") or "" for m in msgs if not es_mio(m)]})
 
+    def red_dm(xs):
+        """Lo de cualquier mensaje suyo en el hilo: algo sensible o dudoso y la conversación va a N, sin respuesta."""
+        limpias = []
+        for x in xs:
+            if any(B.cuidado(t) or clasificar_uno(t, reglas)["tipo"] in ("fijo", "escalar") for t in x["antes"] if t.strip()):
+                n["a_persona"] += 1
+                if abrir(x["h"], False, x["fecha"]):
+                    anotar(x["h"], "escalado")
+            else:
+                limpias.append(x)
+        return limpias
+
+    def del_banco_dm(xs):
+        for x in xs:
+            hecho = linea_del_banco(banco, x["texto"], x["categoria"], x["usuario"], x["destino"], historial, reglas, ahora, x["h"],
+                                    primera=x["primera"])
+            if not hecho:
+                n["sin_linea"] += 1
+                continue
+            historial.anotar(hecho[0], x["destino"], ahora)
+            res["borradores"].append((x["h"], hecho[0]))
+            mandar(x["destino"], hecho[0], x["h"])
+        n["redactadas"] = len(res["borradores"])
+
+    if banco is not None and escribir is None:  # lo que el banco no entiende no ocupa cupo
+        elegidas = red_dm(elegidas)
+        n["sin_linea"] += sum(B.colocar(x["texto"], x["categoria"]) is None for x in elegidas)
+        elegidas = [x for x in elegidas if B.colocar(x["texto"], x["categoria"])]
     elegidas = elegidas[:max(0, min(MAX_DM_RONDA, cfg["max_dm_por_dia"] - hoy))]
     n["por_contestar"] = len(elegidas)
     if not elegidas:
         return res
     if escribir is None:
-        n["sin_escritora"] = len(elegidas)
+        if banco is None:
+            n["sin_escritora"] = len(elegidas)
+            return res
+        del_banco_dm(elegidas)
         return res
     pendientes = {}
     for i, x in enumerate(elegidas, 1):
@@ -576,6 +715,8 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None):
         listas, silencios, a_persona, _, uso = redactar(pendientes, escribir, reglas, dm=True)
     except E.ErrorEscritora as x:
         res["errores"].append(f"escritora: {x.clase}")
+        if banco is not None:
+            del_banco_dm(red_dm(elegidas))
         res["fatal"] = res["fatal"] or x.clase in ("sin-sesion", "sin-cli")
         return res
     n.update({"escritora_" + k: v for k, v in uso.items()})
@@ -602,7 +743,8 @@ def resumen(titulo, modo, res):
     n = res["cuentas"]
     nombres = [("leidos", "de terceros leídos"), ("por_contestar", "por contestar"), ("redactadas", "redactadas"),
                ("publicadas", "publicadas"), ("silencios", "silencios"), ("a_persona", "a una persona"), ("issues", "issues nuevos"),
-               ("crisis", "crisis"), ("sospechosos", "sospechosos"), ("sobre_el_tope", "sobre el tope"), ("sin_escritora", "sin escritora")]
+               ("crisis", "crisis"), ("sospechosos", "sospechosos"), ("sobre_el_tope", "sobre el tope"), ("sin_escritora", "sin escritora"),
+               ("del_banco", "del banco de líneas"), ("sin_linea", "sin línea segura (silencio)")]
     s = f"cella · {titulo} ({modo}): " + ", ".join(f"{n[k]} {nombre}" for k, nombre in nombres if n[k]) if any(n[k] for k, _ in nombres) \
         else f"cella · {titulo} ({modo}): nada nuevo"
     if n["escritora_llamadas"]:
@@ -629,9 +771,14 @@ def correr(a):
     except SystemExit:
         gh = None
         print("::warning::sin GitHub: no se puede avisar a N en esta ronda")
+    banco = B.cargar()
+    if banco is not None:
+        reglas = dict(reglas, banco=banco)
     escribir = None
     if E.disponible() and not cerrada:
         escribir = lambda items, recientes, dm=False: E.escribir(items, recientes, reglas, dm=dm)  # noqa: E731
+    elif banco is not None:
+        print("sin escritora en esta ronda: contesta el banco de líneas, solo lo que entiende entero")
     fatal, esperan = False, 0
     if modo != "apagado":
         plataformas = ["instagram"] + (["youtube"] if all(os.environ.get(k) for k in YT_LLAVES) else [])
@@ -643,17 +790,18 @@ def correr(a):
         mostrar(resumen("mensajes directos", modo_dm, res))
         fatal, esperan = fatal or res["fatal"], esperan + res["cuentas"]["sin_escritora"]
     if esperan and not cerrada:
-        print(f"::warning::{esperan} esperan respuesta y no hay escritora: falta el secreto {E.TOKEN} (sale de `claude setup-token`) o el programa claude.")
+        print(f"::warning::{esperan} esperan respuesta y no hay ni escritora ni banco de líneas: falta el secreto {E.CLAVE} o {E.TOKEN} "
+              "(o el programa claude), y motor/lotes/cella/ no se pudo leer.")
     return 1 if fatal else 0
 
 
 def probar():
-    """Una llamada de prueba a la escritora con un comentario inventado: dice si el token y el programa sirven. No publica nada."""
-    if not os.environ.get(E.TOKEN, "").strip():
-        print(f"::error::escritora: el secreto {E.TOKEN} está vacío en esta corrida (¿en Actions secrets del repo, con ese nombre?)")
+    """Una llamada de prueba a la escritora con un comentario inventado: dice si la llave o el token y el programa sirven. No publica nada."""
+    if not E.credencial():
+        print(f"::error::escritora: los secretos {E.CLAVE} y {E.TOKEN} están vacíos en esta corrida (¿en Actions secrets del repo, con ese nombre?)")
         return 1
     if not E.disponible():
-        print("::error::escritora: el token llegó; falta el programa claude (falló la instalación)")
+        print("::error::escritora: la credencial llegó; falta el programa claude (falló la instalación)")
         return 1
     try:
         salida, _ = E.escribir([{"n": 1, "comment": "part 2?", "post": "", "note": ""}], [], C.cargar_reglas())

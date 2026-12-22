@@ -9,10 +9,13 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 | `modo.txt`, `modo_dm.txt`, `modo_imagen.txt`, `modo_fb.txt`, `modo_like.txt` | `apagado`, `simulacro` or `enviar`: one switch for Instagram comments (and the master brake), one for Instagram direct messages, one for photos in direct messages (Instagram and Messenger), one for both Facebook rounds (the Action also takes a `modo` input for comments), one for the likes on the comments she answers (Instagram and Facebook) |
 | `imagenes.py`, `banco_imagenes.json` | the photo for a DM: 27 photos N passed, cut 4:5, served from the sara-site Pages host (`https://hardlypythonnmr.github.io/sara-site/assets/respuestas/`); the files are not in this repo. `python3 imagenes.py` checks the bank |
 | `prueba_responder_sara.py` | 167 checks with a simulated Instagram and Facebook Page: `python3 prueba_responder_sara.py` |
-| `.github/workflows/responder-sara.yml` | runs it every hour, all day (:23), and by hand |
+| `.github/workflows/responder-sara.yml` | runs it every 30 minutes, all day (:23 and :53; `latido.yml` starts it too), and by hand |
 
 ## Voice, sorting and story (N, 21 Dec 2026)
 
+- **Line banks (N, 22 Dec 2026):** `banco_sara.py` composes each reply from `../lotes/sara/` (opener, middle about the post or
+  topic, closer, bio tag), personalised by code with no model call; `replies.json` is the fallback. In this mode a possible minor,
+  or something sensitive earlier in a message thread, gets no reply. A weekly session writes the lines: `../lotes/LEEME.md`.
 - Lines: paisa Spanish (voseo) and English for every category; Arabic, Hebrew, Russian and Japanese only for greeting, praise, real_ai, whereabouts and ask_needs, and only for short messages with no negation. Anything else in those, and any other script, gets no reply. None of the four was checked by a native speaker.
 - Categories: praise, flirty, emoji, greeting, how_are_you, morning, night, wish, good_day, bad_day, miss_you, whereabouts, origin, plans, ask_needs, compute, outfit, link_ask, content_ask, christmas, new_year, vote, money_or_gifts, meet_or_contact, boundary (explicit asks), real_ai, the story threads, privado (DM only) and open (no rule placed it: a neutral question back).
 - Her link: every line names the bio except bad_day, boundary and open (`sin_bio`); the output control enforces both directions.
@@ -76,7 +79,7 @@ Documented by Meta, not yet tested live: both like endpoints above, their respon
 
 ## Time
 
-Every send loop stops before the run's budget, 12 minutes from the start by default (`SARA_PRESUPUESTO_MIN`, 1 to 120, overrides it), so the workflow's 15-minute timeout never cuts a reply in half. A Facebook round that would start with less than 90 seconds left is skipped. What was left shows as "sin tiempo" and waits for the next run (they run hourly). The rounds go in this order: Instagram comments, Instagram DMs, Facebook comments, Messenger. The run ends with one summary: one line for Instagram, one for Facebook.
+Every send loop stops before the run's budget, 12 minutes from the start by default (`SARA_PRESUPUESTO_MIN`, 1 to 120, overrides it), so the workflow's 15-minute timeout never cuts a reply in half. A Facebook round that would start with less than 90 seconds left is skipped. What was left shows as "sin tiempo" and waits for the next run (they run every 30 minutes). The rounds go in this order: Instagram comments, Instagram DMs, Facebook comments, Messenger. The run ends with one summary: one line for Instagram, one for Facebook.
 
 ## Switches
 
