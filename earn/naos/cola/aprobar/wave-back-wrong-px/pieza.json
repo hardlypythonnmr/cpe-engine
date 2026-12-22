@@ -1,0 +1,60 @@
+{
+  "slug": "wave-back-wrong-px",
+  "titulo": "Me waving back at someone who wasn't waving at me",
+  "clave": "2026-12-28|wave-back-wrong-px",
+  "sale_utc": "2026-12-28T20:05:00Z",
+  "caption": "Me waving back at someone who wasn't waving at me\n\nMe waving back at someone who wasn't waving at me.\n\nIt happens to everyone. The fastest recovery is to keep going: nobody remembers it as long as you do.\n\nSend it to the friend who has waved at a stranger by mistake.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In an evening market, Mango, an orange cat, waves and says hi, and Cella, a grey tabby, waves back with all her might: hi!! The wave was for Nona, who was right behind her. Cella cannot put the paw down any more, so she backs onto a stall and stands there as a waving ornament with a price tag, next to a golden one. Pepino, a pink cat, walks by, sees her wave, waves back, and ends up on the stall too. Then the golden ornament opens its eyes and says hi, and this time it is for her. Words on screen: me waving back at someone who wasn't waving at me.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "wave-back-wrong",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "wave-back-wrong",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "vergüenza menor (el saludo que no era para ti)",
+  "blanco": "Cella (la que devuelve el saludo) y quien saludaba a otra persona",
+  "destinatario": "the friend who has waved at a stranger by mistake",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas"
+}

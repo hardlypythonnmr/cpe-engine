@@ -1,0 +1,61 @@
+{
+  "slug": "advice-or-ears-px",
+  "titulo": "Advice, or just ears",
+  "clave": "2027-01-16|advice-or-ears-px",
+  "sale_utc": "2027-01-16T17:05:00Z",
+  "caption": "Advice, or just ears\n\n\"Rough day.\" \"Advice or just ears?\" \"Just ears.\" She asked first, so she gave the right kind of help.\n\nAsking what kind of help they want saves you from handing out the wrong kind.\n\nFor whoever asks whether you want advice or just ears.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pepino sits in a canoe in a harbour full of sailing boats, with a small cloud raining on him. Rough day, he says. Cella asks: advice or just ears? Just ears, he says, and her ears open like two huge sails. He talks, his breath fills them, and the canoe glides out to sea, without the cloud, until the Moon sits between her ears. Text: me asking what kind of help you want. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "advice-or-ears",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "advice-or-ears",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntar si quieren consejo o solo que los escuchen",
+  "blanco": "Cella y quien suelta consejos sin que se los pidan",
+  "destinatario": "asks whether you want advice or just ears",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

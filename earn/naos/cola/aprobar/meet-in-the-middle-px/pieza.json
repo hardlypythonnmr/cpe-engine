@@ -1,0 +1,61 @@
+{
+  "slug": "meet-in-the-middle-px",
+  "titulo": "Walking toward each other until they meet",
+  "clave": "2027-01-16|meet-in-the-middle-px",
+  "sale_utc": "2027-01-16T20:05:00Z",
+  "caption": "Walking toward each other until they meet\n\nNobody asked whose turn it was to travel. They walked toward each other until they met.\n\nMeeting halfway takes the same effort from both sides, and nobody has to keep count of who came last time.\n\nFor whoever meets them halfway.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A big long-haired cat and Cella stand at the two ends of a plank that lies across the Moon, high over the mountains. The plank only comes level when both of them walk, step by step, until their noses touch in the middle. Then a butterfly lands on one end, tips the whole plank, and they shuffle over to make it level again. Text: Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "meet-in-the-middle",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "meet-in-the-middle",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -5.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "encontrarse a mitad de camino en vez de que uno solo viaje",
+  "blanco": "Cella y quien siempre hace que el otro venga",
+  "destinatario": "meets them halfway",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}

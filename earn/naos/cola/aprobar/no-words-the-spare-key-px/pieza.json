@@ -1,0 +1,61 @@
+{
+  "slug": "no-words-the-spare-key-px",
+  "titulo": "A spare key on the hook, with a friend's initial",
+  "clave": "2027-01-16|no-words-the-spare-key-px",
+  "sale_utc": "2027-01-16T14:05:00Z",
+  "caption": "A spare key on the hook, with a friend's initial\n\nOne spare key goes up on the hook, and its tag has someone else's initial on it.\n\nFor whoever keeps a spare key for someone.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #nowords #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In a courtyard at night, with the first snow and red lanterns, Cella, a grey tabby, bats a golden key into the air three times until it catches on a hook by a closed door, and a paper tag with the letter P drops out next to it. Pepino, a pink hairless cat with snow on his head, turns round, sees his own initial and lights up. Then Cella jumps and hangs from the key by her teeth, and the door swings open on a warm room with a cushion ready for him. The words on screen: 1 spare key, and a friend's initial, and on the last card: for whoever keeps a spare key for someone, choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "no-words-the-spare-key",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "no-words-the-spare-key",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -6.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "una llave de repuesto con la inicial de otra persona",
+  "blanco": "Cella (y quien guarda una llave de repuesto para alguien)",
+  "destinatario": "whoever keeps a spare key for someone",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "No words"
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "tidy-for-guests-px",
+  "titulo": "Me tidying up before guests arrive",
+  "clave": "2026-12-30|tidy-for-guests-px",
+  "sale_utc": "2026-12-30T20:05:00Z",
+  "caption": "Me tidying up before guests arrive\n\nMe tidying up before guests arrive.\n\nFour things, one door, zero guests who will open it. It counts as clean until somebody needs a coat.\n\nSend it to the friend whose closet is a plot twist.\n\n#Cella #home\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night Cella, a grey tabby with a sock on her head, clears a messy living room into one green wardrobe: a tower of dishes, the floor lamp carried like a lance, the rug with everything on it, and even the window off the wall. The room is spotless, the door bulges, and the text changes from: me tidying up before guests arrive, to: don't open it. Inside, the living room has put itself back together and three friends in party hats are still dancing. A hat lands on Cella and the door shuts again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "tidy-for-guests",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "tidy-for-guests",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "hospitalidad (ordenar escondiendo)",
+  "blanco": "Cella (y quien ordena metiéndolo todo en un cuarto)",
+  "destinatario": "the friend whose closet is a plot twist",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate"
+}

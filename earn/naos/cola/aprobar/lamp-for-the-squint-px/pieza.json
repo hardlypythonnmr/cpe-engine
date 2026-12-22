@@ -1,0 +1,61 @@
+{
+  "slug": "lamp-for-the-squint-px",
+  "titulo": "Cella turns on the lamp",
+  "clave": "2026-12-28|lamp-for-the-squint-px",
+  "sale_utc": "2026-12-28T21:35:00Z",
+  "caption": "Cella turns on the lamp\n\nCella saw the squint and turned on the lamp.\n\nPeople rarely ask for the small thing. Doing it directly works better than \"need anything?\", which most of us wave away by reflex.\n\nSend it to the friend who notices before you ask.\n\n#Cella #habits\n\nCloser to yourself.\n\nMore behaviors: link in bio.\n\n#naos #behaviors",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no text, with music. In a dark desert at night Marea, a white cat, reads with her nose in a red book and her eyes half closed, and Cella, a grey tabby, notices. Cella jumps to a wooden handle that hangs on a cord from the sky and pulls it with her whole weight: the moon switches on like a lamp, the dunes turn orange, and Marea can read and smiles. When Marea falls asleep over the page, Cella pulls the cord again and the moon goes out.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "lamp-for-the-squint",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "lamp-for-the-squint",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "atención (ver que la otra entrecierra los ojos)",
+  "blanco": "Cella y quien lee con poca luz",
+  "destinatario": "the friend who notices before you ask",
+  "cara": "A",
+  "tipo": "NW",
+  "variante": "no-words",
+  "modo": "No words"
+}

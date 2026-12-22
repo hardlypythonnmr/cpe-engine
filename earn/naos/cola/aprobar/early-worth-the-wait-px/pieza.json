@@ -1,0 +1,61 @@
+{
+  "slug": "early-worth-the-wait-px",
+  "titulo": "Ten minutes early, and saying so",
+  "clave": "2027-01-17|early-worth-the-wait-px",
+  "sale_utc": "2027-01-17T14:05:00Z",
+  "caption": "Ten minutes early, and saying so\n\nMy friend is always ten minutes early and tells me so. Then I stopped being late.\n\nSaying how long you waited, kindly, tells people their time mattered to you.\n\nFor whoever says out loud that the wait was worth it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella is so early that the fair at dawn is still a blueprint, white lines on blue, and Frac walks past rolling the colours on while a clock says 4:50. She holds up a paw so that he leaves the place beside her blank, and what stays there is a hole in the world in the shape of a cat. At 5:00 Mango walks in, sits down in the hole and fits exactly, and the wheel lights up. Text: me ten minutes early and admitting it. hi! on time! worth the wait. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "early-worth-the-wait",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "early-worth-the-wait",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "la frase al llegar despues de esperar",
+  "blanco": "Cella (y quien llega diez minutos antes)",
+  "destinatario": "says out loud that the wait was worth it",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "una-variable",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "stopped-when-you-walked-in-px",
+  "titulo": "Very busy. Then you walked in.",
+  "clave": "2026-12-28|stopped-when-you-walked-in-px",
+  "sale_utc": "2026-12-28T18:35:00Z",
+  "caption": "Very busy. Then you walked in.\n\nI was busy keeping the world turning. You walked three steps in and I stopped and turned to you.\n\nNobody asked me to. That is the whole behavior.\n\nSend it to the friend you stop everything for.\n\n#Cella #relatable #friendship\n\nCloser to yourself.\n\nMore behaviors: link in bio.",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, runs on top of a big globe in an old study, and while the globe turns, the sun and the moon race past the window; a small sign on the globe says OPEN, and the text says: me, very busy. A door opens and the camera walks three steps in: she stops, the globe stops, and the sun and the moon are left waiting side by side; the text says: you walk in. not busy. She hangs head down, flips the sign to CLOSED and looks at you over the edge of the desk with a big smile.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "stopped-when-you-walked-in",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "stopped-when-you-walked-in",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejarlo todo cuando llega el otro",
+  "blanco": "quien siempre esta ocupado",
+  "destinatario": "the friend who stops everything for you",
+  "cara": "A",
+  "tipo": "CM"
+}

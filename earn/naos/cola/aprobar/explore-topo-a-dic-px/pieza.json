@@ -1,0 +1,54 @@
+{
+  "slug": "explore-topo-a-dic-px",
+  "titulo": "Topographic Map Animation: A Fall to the Horizon",
+  "clave": "2026-12-25|explore-topo-a-dic-px",
+  "sale_utc": "2026-12-25T18:05:00Z",
+  "caption": "Topographic Map Animation: A Fall to the Horizon\n\nOne camera move, from the map above to eye level, where the contour lines have become a mountain. Everybody takes the marked trail and Cella takes hers. See what it draws from above. The quotes are from \"The Decline of Deviance\" by Adam Mastroianni (Experimental History) and \"How I Learn Languages\" by Sofia Balderson (Sofia's Notes from the Margin). Both texts are linked on the NAOS page in our bio. \"Keep one thing you do your own way\" is our line, after Mastroianni. A NAOS exploration of contour lines and music.\n\nMusic made with ElevenLabs.\n\nMore strategies: link in bio.\n\n#topography #contourlines #generativeart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art film with orchestral music and no voice: Cella, a grey tabby cat, sits on a topographic map, admits to herself that her goal is a fish, and jumps in. The contour lines rise into a mountain of stacked card while she naps in mid air, and she lands on a trail full of hiking cats, then walks on alone, upside down, under it. Seen from above, her golden paw prints draw a fish whose eye is the red ring of the summit, and she slurps it up like a noodle. Words on screen: “Be brutally honest about your goal” (Sofia Balderson), “For the first time in history, weirdness is a choice” (Adam Mastroianni), and Keep one thing you do your own way (after Adam Mastroianni).",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "deviance",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "explore-topo-a-dic",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "explore-topo-a-dic",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "32.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; N's own ElevenLabs track from the old version, unchanged; no voice"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More strategies: link in bio."
+}
