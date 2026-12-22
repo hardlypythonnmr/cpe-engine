@@ -1,0 +1,39 @@
+{
+ "slug": "ha-ink-03-ig",
+ "clave": "2026-12-29|ha-ink-03-ig",
+ "sale_utc": "2026-12-29T14:35:00Z",
+ "titulo": "What people throw out",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/ink-03.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: ink-03.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: ink-03, One Bird: PASS, 120 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, What people throw out. Ink brush painting on warm paper with a grey heron and hand-painted words; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "caption": "What people throw out\n\nWhat the year threw out.\nFollow, and after 8 January we open the cases.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": []
+}

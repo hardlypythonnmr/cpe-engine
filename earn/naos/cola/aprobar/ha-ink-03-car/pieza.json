@@ -1,0 +1,50 @@
+{
+ "slug": "ha-ink-03-car",
+ "clave": "2026-12-28|ha-ink-03-car",
+ "sale_utc": "2026-12-28T23:40:00Z",
+ "titulo": "What people throw out",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/ink-03.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: ink-03.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: ink-03, One Bird: PASS, 120 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  }
+ ],
+ "caption": "What people throw out\n\nWhat the year threw out.\nFollow, and after 8 January we open the cases.\nMore explainers on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "canales": [
+  "carrusel"
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg"
+ ],
+ "alt": {
+  "1": "December. The year is ending, and our demo account is picking through the suitcases.",
+  "2": "Why they throw. Selling a loser before the year ends can lower a tax bill.",
+  "3": "What it picked up. On the demo: Oracle, Circle, ServiceNow and AST SpaceMobile.",
+  "4": "Down this year. -37%, -42%, -48% and -61% on 22 December.",
+  "5": "Then January. The bet is that the throwing stops when the year does. It's a bet.",
+  "6": "Come back. Follow, and after 8 January we show what was in the cases."
+ }
+}

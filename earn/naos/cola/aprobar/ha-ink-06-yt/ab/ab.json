@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-ink-06-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:46:18Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The first night",
+   "miniatura": "../portada.jpg",
+   "sha256": "41efcba42f68de761404833b84df4c5f88ff1826ca6fb9a63ca895eeeafc2ed3"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Twelve trades open after night one",
+   "miniatura": "b.jpg",
+   "sha256": "76e4fd90de9a16c73701b8aed440964bae652261fbe5bb4b25497e797c2a765b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@29.92s",
+    "sha256_cuadro": "aa5357cfe2c9b0357756efa67a8ca9584c03044d9726c727b3f3fda3ef0db087",
+    "detalle": 148.67,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you show your first night?",
+   "miniatura": "c.jpg",
+   "sha256": "ed4f1a3d8aad2515d68c58def0b3ad67dc1c67c71e8d27d791fab7c345d734c9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "night one",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "night one"
+    ],
+    "caja": [
+     75,
+     268,
+     572,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@25.61s",
+    "sha256_cuadro": "88879cab7ea0c05a987a2c25efe04ffe3c1caa154a4ed241b95c7a6415995c22",
+    "detalle": 130.15,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 18,
+  "a_b": 14,
+  "a_c": 18
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1a2b27a5ed3edb25"
+}
