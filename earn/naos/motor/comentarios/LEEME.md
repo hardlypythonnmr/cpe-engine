@@ -2,6 +2,19 @@
 
 Biblioteca estándar de Python 3, sin instalar nada. Lee de verdad. **Escribe solo con `--publicar`** (responder) o `--abrir` (issue de GitHub); sin esas banderas todo es simulacro. Lo que Cella dice y cómo lo dice está en `marca/v5-figura/voz-cella-comentarios.md`; las reglas de este script (`reglas.json`) siguen ese documento (§2 y §3).
 
+## cella.py: la ronda sola, en GitHub Actions (N, 22-dic-2026)
+
+Reemplaza la ronda horaria de `cola/cella-habla/ronda.md`, que no corre desde el 23-nov (no la vuelvas a encender al mismo tiempo).
+
+- **Corre:** `.github/workflows/cella.yml`; `latido.yml` la despierta cada 30 minutos.
+- **Escribe:** `escritora.py`, con `claude -p` (modelo en `reglas.json` → `cella.modelo`) sobre el plan de N (secreto `CLAUDE_CODE_OAUTH_TOKEN`). Sin herramientas, sin MCP, carpeta vacía y sin ningún otro secreto a la vista. Solo se llama cuando hay algo que contestar, una vez por tanda (dos si algo no pasa el control).
+- **Publica:** `cella.py`, con `INSTAGRAM_TOKEN` (y YouTube cuando existan `GOOGLE_OAUTH_*`). Revisa cada línea con `control_respuesta`, más idioma, largo y que no se repita.
+- **A una persona:** crisis (además sale el texto fijo), abuso, menores, soledad, legal y lo que la escritora marque: un issue asignado a N con el enlace de la publicación y la fecha, sin texto, usuario ni categoría.
+- **Topes:** `max_por_dia` 40, una por persona por día, 10 por ronda, 30 por hora, 10 por video; no contesta comentarios de más de `max_edad_dias` (14).
+- **Interruptores:** `modo.txt` (`enviar`) y la variable `PUBLICAR_NAOS=on`. Para frenarla: `modo.txt` en `apagado`.
+- **Mensajes directos:** construidos y apagados. Piden `modo_dm.txt=enviar` **y** la variable `CELLA_DM=on`, y antes: aprobación de Meta del permiso `instagram_business_manage_messages`, un token con ese permiso, "Permitir acceso a los mensajes" en la app de Instagram, y corregir el texto que hoy dice que NAOS no envía mensajes privados (`naos-site/privacidad.html` y la revisión de la app). La primera respuesta de un hilo dice que es una IA. Libro: `registro-dm.csv` (fecha, hash del mensaje, qué se hizo).
+- **Pruebas sin red:** `python3 prueba_cella.py`.
+
 ## Archivos
 
 | archivo | qué es |

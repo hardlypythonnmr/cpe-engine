@@ -1,0 +1,76 @@
+# cella: Cella, NAOS's tabby cat and declared AI assistant, answers the comments on NAOS's posts on her own (N, 22-dec-2026:
+# "creatively beautifully and on its own within limits"). Code, rules and limits: earn/naos/motor/comentarios/ (LEEME.md).
+# WRITES: escritora.py, Claude Code with no tools, on N's plan (secret CLAUDE_CODE_OAUTH_TOKEN). It sees no other secret.
+# POSTS:  cella.py, with INSTAGRAM_TOKEN (YouTube too once its secrets exist). It checks every line before it goes out.
+# Mode: comentarios/modo.txt and modo_dm.txt (apagado | simulacro | enviar), or the `modo` input by hand. enviar also needs
+# the repo variable PUBLICAR_NAOS = on; direct messages also need CELLA_DM = on (off until Meta approves messaging).
+# Brake: set modo.txt to apagado. Sensitive comments are not answered: one issue with the post link goes to N.
+# This repo is public: the log shows counts only, never what anyone wrote or their name.
+name: cella
+
+on:
+  schedule:
+    - cron: "43 * * * *"   # backup only: latido.yml starts it every 30 min (the scheduler stopped firing on 15-dec)
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "apagado | simulacro | enviar (empty = what modo.txt says)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # the ledger (registro*.csv, pedidos.csv): hashes and Cella's own lines, nothing people wrote
+  issues: write     # to tell N about a sensitive comment
+
+concurrency: { group: cella, cancel-in-progress: false }
+
+jobs:
+  cella:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /earn/naos/motor/
+      - name: Install the writer (Claude Code, pinned; no secret is set in this step)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.354
+      - name: Answer
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          NAOS_SAL_AUTOR: ${{ secrets.NAOS_SAL_AUTOR }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          PUBLICAR_NAOS: ${{ vars.PUBLICAR_NAOS }}
+          CELLA_DM: ${{ vars.CELLA_DM }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MODO: ${{ inputs.modo }}
+          PYTHONUNBUFFERED: "1"
+        run: python3 earn/naos/motor/comentarios/cella.py --modo "$MODO"
+      - name: Save the ledger to main
+        if: always()
+        run: |
+          git config user.name "cella"; git config user.email "cella@users.noreply.github.com"
+          d=earn/naos/motor/comentarios
+          for f in "$d/registro.csv" "$d/registro-rondas.csv" "$d/registro-dm.csv" "$d/pedidos.csv"; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
+          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+          git commit -q -m "cella: ledger of the round"
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort >/dev/null 2>&1 || true
+            sleep $((i * 10))
+          done
+          echo "::error::could not save the ledger"; exit 1

@@ -1126,6 +1126,23 @@
     "max_extra_por_hilo": 1,
     "descripcion": "D-323, casilla A (N, 3-nov: 'Solo con un acto o si preguntan si es IA'). Una sola respuesta extra de Cella por hilo, y solo cuando la MISMA persona que abrió el hilo vuelve, después de la respuesta de Cella, con una respuesta de categoría acto o ia. Pasa por las mismas 7 capas (filtro de entrada, cerco, control de salida, lista de la ronda, IA, árbol, auditoría) y los mismos topes por ronda, hora y video; solo se exime de 'una por persona por día' y de 'una por hilo' para ese turno. Menores, abuso, crisis, soledad y lo que escala no cambian: nunca entran aquí. Con activa=false, todo vuelve a un turno por hilo."
   },
+  "cella": {
+    "descripcion": "Ajustes de cella.py (la ronda sola en GitHub Actions). modelo: quién escribe. max_por_dia y max_dm_por_dia: respuestas en 24 h. max_edad_dias: un comentario más viejo ya no se responde (lo sensible y la crisis no tienen edad). legal: reclamos y amenazas legales van a una persona.",
+    "modelo": "claude-sonnet-5-6",
+    "max_por_dia": 40,
+    "max_dm_por_dia": 20,
+    "max_edad_dias": 14,
+    "legal": {
+      "palabras": ["lawsuit", "cease and desist", "copyright", "dmca", "infringement", "my lawyer", "attorney", "derechos de autor", "plagio", "plagiaste", "demandare", "mi abogado", "mi abogada"],
+      "patrones": [
+        "\\b(i'?ll|i will|gonna|going to|i'?m going to)\\s+sue\\b",
+        "\\bsuing (you|u|this)\\b",
+        "\\bte (voy a )?(demando|demandar|denuncio|denunciar)\\b",
+        "\\byou (stole|copied) (my|our)\\b",
+        "\\b(me|nos) (robaste|robaron|copiaste|copiaron)\\b"
+      ]
+    }
+  },
   "control_respuesta": {
     "descripcion": "Control después del modelo (voz-cella-comentarios.md §3): se aplica a las respuestas que Cella da sola, no a las que N aprueba o reescribe.",
     "firma": "· Cella",
