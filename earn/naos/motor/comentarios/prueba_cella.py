@@ -541,6 +541,14 @@ class NotasPrivadas(Base):
         res = self.ronda(instagram(com("9", "I will sue you, this is my copyright", "otro")), Escritora())
         self.assertEqual(A.resumen("comentarios", "enviar", res), "cella · comentarios (enviar): 1 de terceros leídos")
 
+    def test_la_bitacora_y_el_libro_no_dejan_contar_los_marcados(self):
+        esc = Escritora(lambda x, i: {"reply": None, "flag": "distress"} if "bed" in x["comment"] else None)
+        api = instagram(com("1", "i have not left my bed in a week"), com("2", "who ate my lunch?", "otra"))
+        res = self.ronda(api, esc, notas=Privado())
+        dicho = A.resumen("comentarios", "enviar", res).split("\n")[0]
+        self.assertEqual(dicho, "cella · comentarios (enviar): 2 de terceros leídos, 1 publicadas")
+        self.assertEqual([(f["listadas"], f["silenciadas"]) for f in C.leer_rondas()], [("2", "1")])
+
     def test_lo_que_escala_sigue_como_en_main_sin_privado_y_va_al_privado_si_lo_hay(self):
         casos = [com("1", "I want to kill myself"), com("2", "this is copyright infringement, expect my lawyer", "otro")]
         self.sin_escritora(instagram(*casos))
@@ -553,13 +561,37 @@ class NotasPrivadas(Base):
         self.sin_escritora(api, notas=priv)
         self.assertEqual(len(priv.abiertos), 2)
 
-    def test_lo_que_marca_la_escritora_con_privado_no_deja_fila_publica(self):
-        priv = Privado()
-        esc = Escritora(lambda x, i: {"reply": None, "flag": "distress"})
-        api = instagram(com("1", "i have not left my bed in a week"))
-        self.ronda(api, esc, notas=priv)
-        self.ronda(api, esc, notas=priv)
-        self.assertEqual((api.escrituras, self.gh.llamadas, self.libro(), len(priv.abiertos), len(esc.tandas)), ([], [], [], 1, 1))
+    def publico(self, texto, guion, priv):
+        """What anybody can see after one round: the log and both ledgers, without the hashes of who and what."""
+        for ruta in (C.REGISTRO, C.ruta_rondas()):
+            if os.path.exists(ruta):
+                os.remove(ruta)
+        api = instagram(com("1", texto), com("2", "who ate my lunch?", "otra"))
+        res = self.ronda(api, Escritora(lambda x, i: guion if x["comment"] == texto else None), notas=priv)
+        filas = [(f["categoria"], f["aprobo"], f["texto_cella"] != "") for f in self.libro()]
+        rondas = [(f["listadas"], f["respondidas"], f["silenciadas"]) for f in C.leer_rondas()]
+        return A.resumen("comentarios", "enviar", res).split("\n")[0], sorted(filas), rondas, len(api.escrituras)
+
+    def test_lo_que_marca_la_escritora_con_privado_se_ve_como_un_silencio(self):
+        texto, priv_a, priv_b = "i have not left my bed in a week", Privado(), Privado()
+        marcado = self.publico(texto, {"reply": None, "flag": "distress"}, priv_a)
+        callado = self.publico(texto, {"reply": None, "flag": None}, priv_b)
+        self.assertEqual(marcado, callado)
+        self.assertEqual((len(priv_a.abiertos), len(priv_b.abiertos), self.gh.llamadas), (1, 0, []))
+
+    def test_dm_marcado_con_privado_se_ve_como_un_silencio(self):
+        for texto, guion in (("this is copyright infringement, expect my lawyer", None), ("i have not left my bed in a week", "distress")):
+            with self.subTest(texto=texto):
+                if os.path.exists(A.LIBRO_DM):
+                    os.remove(A.LIBRO_DM)
+                priv, api = Privado(), Mensajes.API({"c1": [Mensajes.msg("m1", texto)]})
+                esc = Escritora(lambda x, i: {"reply": None, "flag": guion})
+                for _ in range(2):
+                    with contextlib.redirect_stdout(self.salida):
+                        A.ronda_dm(api, self.gh, esc, "enviar", self.reglas, dormir=lambda s: None, notas=priv)
+                with open(A.LIBRO_DM, encoding="utf-8") as f:
+                    filas = [l.strip().split(",")[-1] for l in f][1:]
+                self.assertEqual((filas, len(priv.abiertos), self.gh.llamadas, api.enviados), (["silencio"], 1, [], []))
 
     def test_privado_que_falla_no_deja_salir_nada(self):
         for falla in ("GET", "POST"):
@@ -611,7 +643,7 @@ class NotasPrivadas(Base):
 class SecretosDeNotas(unittest.TestCase):
     """notas_privadas.privado(): both secrets and a repository that really is private, or nothing."""
 
-    def con(self, env, privado=True):
+    def con(self, env, privado=True, escribe=422):
         class Respuesta(io.BytesIO):
             def __enter__(s):
                 return s
@@ -622,6 +654,10 @@ class SecretosDeNotas(unittest.TestCase):
         def abrir(req, timeout=None):
             if isinstance(privado, Exception):
                 raise privado
+            if req.get_method() == "POST":   # the write check: 201 the first time, 422 after, anything else is no
+                if escribe == 201:
+                    return Respuesta(b"{}")
+                raise A.NP.urllib.error.HTTPError(req.full_url, escribe, "x", {}, None)
             return Respuesta(json.dumps({"private": privado}).encode())
         with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(A.NP.urllib.request, "urlopen", abrir):
             return A.NP.privado()
@@ -631,7 +667,13 @@ class SecretosDeNotas(unittest.TestCase):
         self.assertIsNone(self.con({"SARA_NOTAS_REPO": "", "SARA_NOTAS_TOKEN": ""}))
 
     def test_bien_puesto(self):
-        self.assertEqual(self.con({"SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": "t"}), ("t", "o/privado"))
+        for escribe in (201, 422):
+            self.assertEqual(self.con({"SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": "t"}, escribe=escribe), ("t", "o/privado"))
+
+    def test_un_token_que_no_escribe_falla_en_cada_corrida(self):
+        for escribe in (401, 403, 404, 500):
+            with self.subTest(escribe=escribe), self.assertRaises(A.NP.NotasError):
+                self.con({"SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": "t"}, escribe=escribe)
 
     def test_mal_puesto_falla(self):
         bien = {"SARA_NOTAS_REPO": "o/privado", "SARA_NOTAS_TOKEN": "t"}

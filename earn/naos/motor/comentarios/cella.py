@@ -529,8 +529,10 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
         c = elegidas[i - 1]
         marcados.add(persona(c))
         n["a_persona"] += 1
-        if abrir(c, bandera == "crisis") and notas is None:   # with private notes, no public row says it was flagged
+        if abrir(c, bandera == "crisis"):
             callar(c)
+            if notas is not None:   # in public it must look exactly like a silence: the same row, the same count
+                n["silencios"] += 1
     for i in silencios:
         n["silencios"] += 1
         callar(elegidas[i - 1])
@@ -545,7 +547,7 @@ def ronda_comentarios(api, gh, escribir, modo, reglas, plataformas=("instagram",
             except SystemExit:
                 pass  # un tema que copia el comentario o parece una instrucción no se anota
     n["redactadas"] = len(res["borradores"])
-    cerrar_ronda(len(elegidas) - (len(a_persona) if notas is not None else 0))   # the public ledger does not count a flagged one
+    cerrar_ronda(len(elegidas))
     return res
 
 
@@ -615,10 +617,6 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
         return res
     mios = {str(yo[k]) for k in ("id", "user_id") if yo.get(k)}
     usuario = yo.get("username", "")
-    try:
-        con_nota = set(C.marcas_de_issues(notas)) if notas is not None else set()
-    except Exception:  # noqa: BLE001
-        raise NP.NotasError(NP.FALLA) from None
     if not usuario:
         res["errores"].append("mensajes: no se supo cuál es la cuenta; no sale nada")
         return res
@@ -691,8 +689,6 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
             continue
         n["leidos"] += 1
         r = clasificar_uno(texto, reglas)
-        if h in con_nota and r["tipo"] != "fijo":   # already with N in the private repository (there is no ledger row for it)
-            continue
         fecha = ultimo["created_time"][:10]
         if r["tipo"] == "fijo":
             n["crisis"] += 1
@@ -702,8 +698,8 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
                 mandar(de["id"], textos[C.detectar_idioma(texto, defecto)], h)
         elif r["tipo"] == "escalar":
             n["a_persona"] += 1
-            if abrir(h, r["urgente"], fecha) and notas is None:
-                anotar(h, "escalado")
+            if abrir(h, r["urgente"], fecha):   # with private notes the public ledger says only "silencio"
+                anotar(h, "escalado" if notas is None else "silencio")
         elif r["tipo"] == "sospechoso" or r["accion"] == "ignorar":
             n["silencios"] += 1
             anotar(h, "silencio")
@@ -770,8 +766,8 @@ def ronda_dm(api, gh, escribir, modo, reglas, dormir=time.sleep, rnd=None, notas
     for i, bandera in a_persona.items():
         x = elegidas[i - 1]
         n["a_persona"] += 1
-        if abrir(x["h"], bandera == "crisis", x["fecha"]) and notas is None:
-            anotar(x["h"], "escalado")
+        if abrir(x["h"], bandera == "crisis", x["fecha"]):
+            anotar(x["h"], "escalado" if notas is None else "silencio")
     for i in silencios:
         n["silencios"] += 1
         anotar(elegidas[i - 1]["h"], "silencio")
@@ -791,6 +787,8 @@ def resumen(titulo, modo, res):
     nombres = [("leidos", "de terceros leídos"), ("por_contestar", "por contestar"), ("redactadas", "redactadas"),
                ("publicadas", "publicadas"), ("sobre_el_tope", "sobre el tope"), ("sin_escritora", "sin escritora"),
                ("del_banco", "del banco de líneas")]
+    if modo == "enviar":   # beside the public ledger, what was drafted or waiting would show which one got no row: a flagged one
+        nombres = [x for x in nombres if x[0] not in ("por_contestar", "redactadas")]
     s = f"cella · {titulo} ({modo}): " + ", ".join(f"{n[k]} {nombre}" for k, nombre in nombres if n[k]) if any(n[k] for k, _ in nombres) \
         else f"cella · {titulo} ({modo}): nada nuevo"
     if n["escritora_llamadas"]:

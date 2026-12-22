@@ -6,6 +6,7 @@ there is none. Anything else that is not a working private repository raises Not
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
 # One line for every failure, a failed read and a failed write alike: the public log must not show that there was something to write.
@@ -45,13 +46,25 @@ def privado():
     if not token or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo) \
             or repo.lower() == os.environ.get("GITHUB_REPOSITORY", "").strip().lower():
         raise NotasError(FALLA)
-    req = urllib.request.Request(f"https://api.github.com/repos/{repo}",
-                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    cab = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"}
+    base = f"https://api.github.com/repos/{repo}"
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(urllib.request.Request(base, headers=cab), timeout=30) as r:
             es_privado = json.load(r).get("private") is True
     except Exception:  # noqa: BLE001  (an API error message may quote anything)
         raise NotasError(FALLA) from None
     if not es_privado:
         raise NotasError(FALLA)
+    # Writing must work too, and is tried on every run: a token that only reads would otherwise turn a run red only when there
+    # is something to write, which would show it. Adding a label that is there already changes nothing (422).
+    alta = urllib.request.Request(f"{base}/labels", method="POST", headers=cab,
+                                  data=json.dumps({"name": "sara-responder", "color": "b60205"}).encode())
+    try:
+        with urllib.request.urlopen(alta, timeout=30):
+            pass
+    except urllib.error.HTTPError as e:
+        if e.code != 422:
+            raise NotasError(FALLA) from None
+    except Exception:  # noqa: BLE001
+        raise NotasError(FALLA) from None
     return token, repo
