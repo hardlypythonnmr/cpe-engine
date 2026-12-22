@@ -1,6 +1,6 @@
 # One-off dispatch written by publicar.py on N's word (via Lauren). It fires once, dispatches publicar.yml and disables itself.
-# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron cella-s1e01-the-list-is-ready
-name: publicar una vez cella-s1e01-the-list-is-ready
+# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron cella-s1e01-the-list-is-ready-px
+name: publicar una vez cella-s1e01-the-list-is-ready-px
 on:
   schedule:
     - cron: "35 21 23 12 *"
@@ -22,9 +22,9 @@ jobs:
         if: steps.hoy.outputs.si == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=cella-s1e01-the-list-is-ready -f canal=naos -f donde=instagram -f cuando=2026-12-23T21:35:00Z -f modo=publicar -f seco=false
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=cella-s1e01-the-list-is-ready-px -f canal=naos -f donde=instagram -f cuando=2026-12-23T21:35:00Z -f modo=publicar -f seco=false
       - name: Disable this one-off workflow
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow disable publicar-una-vez-cella-s1e01-the-list-is-ready.yml -R "$GITHUB_REPOSITORY"
+        run: gh workflow disable publicar-una-vez-cella-s1e01-the-list-is-ready-px.yml -R "$GITHUB_REPOSITORY"

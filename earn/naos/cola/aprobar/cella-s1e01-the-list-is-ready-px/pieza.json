@@ -1,0 +1,54 @@
+{
+  "slug": "cella-s1e01-the-list-is-ready-px",
+  "titulo": "Tomorrow, 5K, new scarf",
+  "clave": "2026-12-23|cella-s1e01-the-list-is-ready-px",
+  "sale_utc": "2026-12-23T21:35:00Z",
+  "caption": "Tomorrow, 5K, new scarf\n\nMy plan was flawless and my door was just a door.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#procrastination #cella",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "At 11:00 at night Cella, a grey tabby, sits in a new coral scarf with the price tag still on, next to sneakers that jog on the spot by themselves, under the words \"Tomorrow I run 5K in my new scarf.\" She covers the window and the Moon with to-do slips (\"Nothing in here is late.\"), sticks a note that says \"Tomorrow.\" on the door, and has the list approved in court by a judge with a crown, who is also Cella (\"Reviewed and approved by me.\"). At six in the morning every new \"Tomorrow.\" makes the door grow into a giant, so she ties the scarf round her forehead, says \"Ready.\" and runs at it, and it is only a door, and it opens. She chases her sneakers past the signs 5K, 50K and 500K to the top of a mountain, where they go on jogging on her belly and one last \"Tomorrow.\" lands on her head, under the words \"Starting tomorrow?\"",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "cella-s1e01-the-list-is-ready",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "cella-s1e01-the-list-is-ready",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "52.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "medio"
+}
