@@ -1,0 +1,61 @@
+{
+  "slug": "frame-the-doodle-px",
+  "titulo": "The doodle, framed",
+  "clave": "2027-01-18|frame-the-doodle-px",
+  "sale_utc": "2027-01-18T23:05:00Z",
+  "caption": "The doodle, framed\n\nCella hid her crayon sun, until she framed it and hung it where everybody could see. Now it gives light. The frame is a three-minute chore, and it is the difference between hiding what you made and hanging it where you'll see it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night in a red desert under the Milky Way. Cella, a grey tabby, lies in front of her crayon drawing of a smiling sun and slides left and right so that the kitten Arepa cannot see it. Then she frames it and hangs it in the sky, and the whole desert turns to day, coloured in crayon. Cella and Arepa sunbathe under it in deckchairs, with sunglasses. The words on screen: me: it's just a doodle. Then: framed it. now it counts. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "frame-the-doodle",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "frame-the-doodle",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "enmarcar lo que uno hizo en vez de guardarlo",
+  "blanco": "Cella y quien esconde lo que hace",
+  "destinatario": "frames the thing they made",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

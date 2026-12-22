@@ -1,0 +1,61 @@
+{
+  "slug": "watch-the-seedling-c-px",
+  "titulo": "Watching the seedling",
+  "clave": "2027-01-18|watch-the-seedling-c-px",
+  "sale_utc": "2027-01-18T12:35:00Z",
+  "caption": "Watching the seedling\n\nWatching the seedling.\n\nA seed grows roots before anything shows above the soil, so a plant that looks the same each day is still working.\n\nFor whoever checks the seedling every day.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A planet hardly bigger than a cat, cut open so that you can see the soil. On top sits Cella, a grey tabby, beside a tiny seedling and a sign that counts the days. She says grown yet? then not yet. then now? then not yet. while the root under her goes deeper every day. On day ten there is one new leaf and she jumps for joy. Then we see the whole planet: on the far side the same plant is an enormous tree in blossom, with three cats and a small house in it. Words on screen: me checking the seedling every day. Day 10. one new leaf.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "watch-the-seedling-c",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "watch-the-seedling-c",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "mirar el brote todos los dias sin que se note",
+  "blanco": "Cella (y quien revisa la plantita cada dia)",
+  "destinatario": "whoever checks the seedling every day",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

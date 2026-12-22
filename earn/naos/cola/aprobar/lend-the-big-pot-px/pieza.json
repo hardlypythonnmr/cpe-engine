@@ -1,0 +1,61 @@
+{
+  "slug": "lend-the-big-pot-px",
+  "titulo": "Take mine. The bigger pot",
+  "clave": "2027-01-20|lend-the-big-pot-px",
+  "sale_utc": "2027-01-20T12:35:00Z",
+  "caption": "Take mine. The bigger pot\n\n\"I need a bigger pot.\" \"Take mine.\" It left the counter and was steaming at its new place before the sentence ended.\n\nA pot that sits in the cupboard all week is the one a neighbor needs on Saturday.\n\nFor whoever lends the big pot to whoever needs it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music and the words on screen: me lending the big pot. On a beach at sunset Cella, a grey tabby, wears a huge red pot with a small chimney like a hermit crab wears its shell. Nona, a calico cat, has a pot that is far too small for a fish, a corn cob and a carrot, and says: I need a bigger pot. Cella says: take mine. The two pots change places in the air. Nona says: perfect, thanks, and cooks for her guests, while Cella walks on in the small blue pot, with the chimney on it and three hermit crabs behind her.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "lend-the-big-pot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "lend-the-big-pot",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.1 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "prestar la olla grande a quien la necesita",
+  "blanco": "Cella y quien tiene la olla grande guardada y no la ofrece",
+  "destinatario": "lends the big pot to whoever needs it",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "take-a-turn-at-the-pot-reel-px",
+  "titulo": "Taking over the stirring",
+  "clave": "2027-01-20|take-a-turn-at-the-pot-reel-px",
+  "sale_utc": "2027-01-20T20:05:00Z",
+  "caption": "Taking over the stirring\n\nBruno stirs the pot, and the night goes round with it. When he nods off, Cella takes the spoon. Taking over a long, repetitive job for a few minutes is one of the easiest ways to give someone a real break.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no words, with music. A red desert at night. Bruno, a big brown cat, stirs a turquoise pot, and the whole galaxy above him turns with the spoon. He nods off, and the sky stands still. Cella, a grey tabby, takes the spoon in her mouth and walks round on the rim of the pot, then runs, while Bruno falls over and sleeps. The sky spins into morning, the sun pops up, and Bruno takes the spoon back while Cella sleeps on the rim.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "take-a-turn-at-the-pot-reel",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "take-a-turn-at-the-pot-reel",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "relevar a quien lleva rato (revolver la olla)",
+  "blanco": "Cella y quien relevó a otra en la olla",
+  "destinatario": "takes a turn at the pot",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}

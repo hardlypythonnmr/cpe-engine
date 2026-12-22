@@ -1,0 +1,61 @@
+{
+  "slug": "take-the-call-outside-px",
+  "titulo": "Taking the call out of the room",
+  "clave": "2027-01-18|take-the-call-outside-px",
+  "sale_utc": "2027-01-18T21:35:00Z",
+  "caption": "Cella taking the call out of the room.\n\nThe room is a train, so she takes it through the window and walks alongside. The table keeps its conversation.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Three cats sit round a small table in an old train compartment, with green hills and a low sun going by in the window. A phone rings. Cella, a grey tabby cat, takes it, opens the window and jumps out of the moving train. A moment later she comes walking along outside, as fast as the train, with the phone at her ear: one sec! She overtakes the engine, comes back with leaves in her fur, and three more cats stroll past the window with their own phones. The words say: me taking the call out of the room. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "take-the-call-outside",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "take-the-call-outside",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "sacar la llamada del cuarto en vez de contestar en la mesa",
+  "blanco": "Cella (y quien contesta la llamada en medio del almuerzo)",
+  "destinatario": "takes the call out of the room",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

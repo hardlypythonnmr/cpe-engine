@@ -1,0 +1,61 @@
+{
+  "slug": "big-ones-first-px",
+  "titulo": "Big boxes on the bottom",
+  "clave": "2027-01-17|big-ones-first-px",
+  "sale_utc": "2027-01-17T21:35:00Z",
+  "caption": "Big boxes on the bottom\n\nBig ones on the bottom\n\nCella is too short for the ride, so four cats stack up by size and put on a coat. Stacking by size is the cheapest kind of order, and it works with boxes, books, bowls and everything in a cupboard.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A fairground at dawn, with a sign that shows how tall you must be to ride. A very tall gentleman in a blue coat is let in; Cella, a grey tabby, is far too short. So four cats stack up by size: big Bruno at the bottom, then Mango, then Cella, then the kitten Arepa, and a long coat and a bowler hat drop over them. The new tall gentleman holds candy floss, and Cella eats it from between two buttons. Then we see the queue: every tall person in it has eyes between the buttons, and a cat's head comes out of each coat to look at the others. Words on screen: Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "big-ones-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "big-ones-first",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "apilar lo grande abajo y lo chico arriba",
+  "blanco": "Cella y quien apila lo que sea al azar",
+  "destinatario": "stacks the big one on the bottom",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}

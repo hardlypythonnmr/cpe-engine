@@ -1,0 +1,61 @@
+{
+  "slug": "back-for-the-gloves-px",
+  "titulo": "Going back for the gloves",
+  "clave": "2027-01-18|back-for-the-gloves-px",
+  "sale_utc": "2027-01-18T16:20:00Z",
+  "caption": "Cella going back for the gloves.\n\nIn the cold the body protects its core first and lets the hands cool, so hands are usually the first part to feel it. She has four of them.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby cat, sits at the door of a stone hut in the mountains, right under four red mittens on a string, says ready! and leaves without them. She crosses a frozen lake, reaches the summit under the northern lights and looks at her bare paw: gloves? She says it's fine while she turns white, then brr, and freezes into a block of ice. The block slides all the way back, bumps into the wall and the mittens land on it like four paws: gloves! The words stay: me going back for the gloves.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "back-for-the-gloves",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "back-for-the-gloves",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "volver por los guantes",
+  "blanco": "Cella (y quien vuelve por lo que olvido)",
+  "destinatario": "whoever turns around for the gloves",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

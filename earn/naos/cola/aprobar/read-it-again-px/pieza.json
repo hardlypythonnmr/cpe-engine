@@ -1,0 +1,61 @@
+{
+  "slug": "read-it-again-px",
+  "titulo": "The favorite book, read twice",
+  "clave": "2027-01-19|read-it-again-px",
+  "sale_utc": "2027-01-19T18:35:00Z",
+  "caption": "The favorite book, read twice\n\nA favorite book read twice is a different book. The second time through, the lines you skipped start to show.\n\nKnowing how it ends is the reason to go back, because the second pass is slower and the ending doesn't change.\n\nFor whoever opens the same book again.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A forest full of fireflies at night, and a pop-up book with a paper castle. Cella, a grey tabby, is the reader: her face is huge above the page. On the page a knight, a princess and a dragon, all cats, have just played the ending. The knight says you know the ending. Cella says again. and turns the page back, and they play it once more, and once more, each time more tired. The dragon goes home and the knight says ...I missed that line. So Cella puts on paper horns, plays the dragon and dies with her tongue out, and then opens one eye. Words on screen: me, reading it again. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "read-it-again",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "read-it-again",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "volver a leer el libro que ya se leyo",
+  "blanco": "Cella y quien cree que un libro ya no tiene mas",
+  "destinatario": "opens the same book again",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

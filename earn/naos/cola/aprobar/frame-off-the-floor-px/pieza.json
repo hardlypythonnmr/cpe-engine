@@ -1,0 +1,61 @@
+{
+  "slug": "frame-off-the-floor-px",
+  "titulo": "The frame, finally on the wall",
+  "clave": "2027-01-20|frame-off-the-floor-px",
+  "sale_utc": "2027-01-20T21:35:00Z",
+  "caption": "The frame, finally on the wall\n\nCella's frame was fine on the floor, right up to her ears. Then she hung it, and the whole flood went up into the picture, and so did she. A frame on the floor is a thing waiting to be kicked, and a frame on the wall is the reason you bought it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A flooded ballroom with water lilies. Cella, a grey tabby, lies on a big golden picture frame that floats like a raft, and stays quite calm while it sinks under her; a black and white waiter stands in the water up to his chest and holds her tea on a tray. She leaps out and hangs the frame on a column, and the whole flood goes up into it like a waterspout, and Cella with it. The floor is dry wood now, and in the frame there is a sea at dusk with Cella swimming in it. A paw comes out of the picture, takes the cup from the tray, and she drinks her tea in there. The words on screen: me: it's fine on the floor. Then: hung it. now it's a picture. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "frame-off-the-floor",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "frame-off-the-floor",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "colgar el cuadro que lleva meses apoyado en el piso",
+  "blanco": "Cella y quien deja el cuadro recostado en el suelo",
+  "destinatario": "hangs the frame that has been leaning on the floor since the move",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "remate",
+  "modo": "Cella con música"
+}

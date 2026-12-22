@@ -1,0 +1,61 @@
+{
+  "slug": "unjam-the-drawer-px",
+  "titulo": "One fork wedged the drawer",
+  "clave": "2027-01-17|unjam-the-drawer-px",
+  "sale_utc": "2027-01-17T20:05:00Z",
+  "caption": "One fork wedged the drawer\n\nThe hippo could not close its mouth, so Cella went in with a headlamp. It was the kitchen drawer. A drawer that sticks usually has one small thing in the way, and finding it takes ten seconds.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "At night, in a bay of glowing blue water, a hippo holds its mouth wide open and Cella, a tabby with a headlamp, stands on its tongue while a cream kitten brushes one of its teeth. She throws out a sneaker and an alarm clock, walks into the throat and comes out sitting in a kitchen drawer, which lands on the water, and the hippo can close its mouth and smiles. The two cats float past in the drawer, rowing with a spoon, until the hippo yawns: at the back of its mouth stands the rest of the chest of drawers. The words say: me, finding what's stuck. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "unjam-the-drawer",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "unjam-the-drawer",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "sacar lo que atasca el cajon en vez de forzarlo",
+  "blanco": "Cella y quien jala el cajon trabado sin mirar",
+  "destinatario": "takes out what is jamming the drawer instead of forcing it",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

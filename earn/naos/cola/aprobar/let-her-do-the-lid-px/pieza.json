@@ -1,0 +1,61 @@
+{
+  "slug": "let-her-do-the-lid-px",
+  "titulo": "Letting her do it",
+  "clave": "2027-01-19|let-her-do-the-lid-px",
+  "sale_utc": "2027-01-19T15:35:00Z",
+  "caption": "Letting her do it\n\nCella wanted to help with the lid, so she lay down on her own paws and waited. People learn a small task faster when they finish it themselves, even if it takes a little longer. This one was a volcano.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no words, with music. Dusk in the mountains, with a smoking volcano and a full Moon. Arepa, a small cream kitten, stands on an upturned pot and tries to put its lid on the volcano, but it keeps slipping. Cella, a grey tabby, reaches out a paw to help, stops, and lies down on her own paws. The lid clicks on, the smoke stops, and the volcano rattles like a pot. Then the kitten carries a bigger lid to the Moon and leaves only a crescent.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "let-her-do-the-lid",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "let-her-do-the-lid",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "dejar que otra termine sola (esperar sin ayudar)",
+  "blanco": "Cella y quien se muerde las ganas de ayudar",
+  "destinatario": "the friend who lets you do it yourself",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "no-words",
+  "modo": "No words"
+}
