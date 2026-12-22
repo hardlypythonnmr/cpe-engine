@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-clip-s07-t0-ig-px",
+  "titulo": "The year turns: plan big",
+  "clave": "2026-12-29|almanac-clip-s07-t0-ig-px",
+  "sale_utc": "2026-12-29T12:30:00Z",
+  "caption": "The year turns: plan big\n\nOur reading of Western astrology. The year turns with the Sun in Capricorn, and astrologers would say people plan big.\n\nOur reading of Western astrology, sun or rising. A clip from this week's NAOS almanac.\n\nFollow for next week's almanac.\n\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#capricorn #newyear #astrology #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art clip in vertical, about 11 seconds. Cella, a grey tabby cat, sits among clocks and turns once on the spot: The year turns. A Sun with the sign of Capricorn rises over a night sea: with the Sun in Capricorn. Then she draws three boxes in chalk on a green board, each one bigger, and a cat looks out of the last one: astrologers would say people plan big. A bigger box. Last, she reads on a moving train: Follow for next week's almanac.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "almanac",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "almanac-clip-s07-t0-ig",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-clip-s07-t0-ig",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.62 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.3 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}

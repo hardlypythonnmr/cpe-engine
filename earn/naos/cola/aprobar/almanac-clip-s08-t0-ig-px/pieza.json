@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-clip-s08-t0-ig-px",
+  "titulo": "Capricorn sun: the early hours are yours",
+  "clave": "2026-12-30|almanac-clip-s08-t0-ig-px",
+  "sale_utc": "2026-12-30T12:30:00Z",
+  "caption": "Capricorn sun: the early hours are yours\n\nOur reading of Western astrology, with the Sun in Capricorn: early hours are read as yours.\n\nOur reading of Western astrology, sun or rising. A clip from this week's NAOS almanac.\n\nFollow for next week's almanac.\n\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#capricorn #astrology #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art clip in vertical, about 10 seconds. Before dawn in a warm bakery, Cella, a grey tabby cat, is curled up among the breads and opens her eyes: Loaf. The early hours are yours. She walks through a sunny courtyard with an armillary sphere: the Sun in Capricorn. Then she rolls on her back in the middle of an empty street at night: early hours are yours. Last, she sits on the rail of an endless round library: Follow for next week's almanac.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "almanac",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "almanac-clip-s08-t0-ig",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-clip-s08-t0-ig",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.71 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.7 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}

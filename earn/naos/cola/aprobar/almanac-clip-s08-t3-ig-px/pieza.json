@@ -1,0 +1,54 @@
+{
+  "slug": "almanac-clip-s08-t3-ig-px",
+  "titulo": "Pisces: who do you feel lighter around?",
+  "clave": "2026-12-31|almanac-clip-s08-t3-ig-px",
+  "sale_utc": "2026-12-31T16:30:00Z",
+  "caption": "Pisces: who do you feel lighter around?\n\nPisces, friends: notice who you feel lighter around.\n\nOur reading of Western astrology, sun or rising. A clip from this week's NAOS almanac.\n\nSend this to the person you'd do this with.\n\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\nMore from NAOS: link in bio.\n\n#pisces #astrology #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art clip in vertical, about 8 seconds. Cella, a grey tabby cat, waves from a small boat on a lake with water lilies: Pisces, friends. Then she floats in slow jumps over the Moon, with the Earth above: notice who you feel lighter around. Last, two cushions side by side, Cella on one and a card that says \"you\" on the other, in a garden with fireflies: Send this to the person you'd do this with.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "almanac",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "almanac-clip-s08-t3-ig",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "almanac-clip-s08-t3-ig",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "7.71 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.4 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More from NAOS: link in bio."
+}
