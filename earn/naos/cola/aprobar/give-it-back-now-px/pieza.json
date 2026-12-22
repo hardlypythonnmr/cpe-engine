@@ -1,0 +1,61 @@
+{
+  "slug": "give-it-back-now-px",
+  "titulo": "Given back before he asks",
+  "clave": "2027-01-23|give-it-back-now-px",
+  "sale_utc": "2027-01-23T20:05:00Z",
+  "caption": "Given back before he asks\n\nPepino said there was no rush. Cella gave him his fur back all the same, and she was the one who got cold.\n\nNobody asks for a borrowed thing back, and returning it before they have to is the favor.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In a golden metro station Cella sits inside a huge pink fur coat with a zip, next to a bald pink cat who is shivering and says no rush, keep it. She looks at him, unzips it, says here, it's yours, and throws him the coat, which has his name, Pepino, sewn in; he turns into a big ball of fluff and says thank you. When the wind blows out of the tunnel he opens the coat, and at the end three heads look out of it: his, hers and a kitten's. Text: me giving it back now. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "give-it-back-now",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "give-it-back-now",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "devolver lo prestado ahora, sin esperar a que lo pidan",
+  "blanco": "Cella y quien se queda con lo prestado porque nadie lo reclama",
+  "destinatario": "gives back what they borrowed before anyone asks",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

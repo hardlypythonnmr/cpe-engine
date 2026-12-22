@@ -1,0 +1,61 @@
+{
+  "slug": "turn-it-to-face-them-px",
+  "titulo": "The page turned to face them",
+  "clave": "2027-01-23|turn-it-to-face-them-px",
+  "sale_utc": "2027-01-23T17:05:00Z",
+  "caption": "The page turned to face them\n\n\"I can't read it.\" \"Turn it around.\" The page spun to face them, and the plan finally had a right way up.\n\nA page shown upside down explains nothing, and turning it toward them takes a second.\n\nFor whoever turns the page around so they can read it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "By an open window Cella holds up a sheet that says plan, upside down, and Tinta, a thin black cat, tilts her head until she falls over: I can't read it. Cella says turn it around, and as she turns the page like a wheel the whole world turns outside the window, sunrise, moon and all, until a courtyard stops there with three friends and a cake, just as in the drawing. While they share the cake a kitten finds the page and turns it once more, and the friends whirl away. Text: me turning it to face them. I can't read it. turn it around. ...oh. now I see. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "turn-it-to-face-them",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "turn-it-to-face-them",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "girar la hoja hacia la otra persona para que la pueda leer",
+  "blanco": "Cella y quien explica con la hoja puesta al reves",
+  "destinatario": "turns the page around so they can read it",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

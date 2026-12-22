@@ -1,0 +1,61 @@
+{
+  "slug": "just-got-here-px",
+  "titulo": "I just got here, said after ten minutes",
+  "clave": "2027-01-23|just-got-here-px",
+  "sale_utc": "2027-01-23T12:35:00Z",
+  "caption": "I just got here, said after ten minutes\n\nMy friend is always ten minutes early and always says she just got here. Then I checked the clock.\n\nA small white lie like I just got here spares the other person any feeling that they kept you waiting.\n\nFor whoever arrives early and says they just got here.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Outside a lit greenhouse in the snow a clock says 4:50 and Cella is building a cat out of snow. By 5:00 there is a whole crowd of them, one as big as a shed, and then Bruno, a big long-haired cat, walks in. Cella looks at him and says I just got here., and behind his back the snow cats leave on tiptoe; the big one only gets as far as a thin lamp post and hides behind it. Text: me ten minutes early saying I just got here. hi! on time! I just got here. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "just-got-here",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "just-got-here",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "la frase al llegar despues de esperar",
+  "blanco": "Cella (y quien llega diez minutos antes)",
+  "destinatario": "arrives early and says they just got here",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "una-variable",
+  "modo": "Cella con música"
+}

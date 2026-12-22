@@ -1,0 +1,61 @@
+{
+  "slug": "ask-which-shelf-px",
+  "titulo": "The top shelf, asked first",
+  "clave": "2027-01-23|ask-which-shelf-px",
+  "sale_utc": "2027-01-23T14:05:00Z",
+  "caption": "The top shelf, asked first\n\n\"Which shelf?\" \"The top one.\" The container went up where it lived, and not one wrong guess.\n\nAsking where it goes takes three words, and the dish doesn't have to be moved twice.\n\nFor whoever asks where it goes instead of guessing.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In Nona's kitchen Cella looks up at a tall shelf, with a box of leftovers in front of her, and asks which one. The top one, says Nona, and the shelf goes on through the ceiling, over the roofs and past the clouds, so Cella climbs it with the box on her head up to the last board, among the stars. Three cats who asked before her are already having supper up there; they make room for her, and then a pink cat with a box comes up behind. Text: me asking where it goes. which shelf? the top one. ...top. got it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "ask-which-shelf",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "ask-which-shelf",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntar a que estante va en vez de adivinar",
+  "blanco": "Cella y quien guarda lo del otro donde le parece",
+  "destinatario": "asks where it goes instead of guessing",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}
