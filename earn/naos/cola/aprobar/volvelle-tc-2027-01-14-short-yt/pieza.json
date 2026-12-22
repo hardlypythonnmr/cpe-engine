@@ -1,0 +1,73 @@
+{
+  "slug": "volvelle-tc-2027-01-14-short-yt",
+  "titulo": "Makar Sankranti, Pongal, Guru Gobind Singh Jayanti: 15 January 2027",
+  "clave": "2027-01-14|volvelle-tc-2027-01-14-short-yt",
+  "sale_utc": "2027-01-14T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On Friday 15 January 2027 three festivals meet: Makar Sankranti, Pongal and Guru Gobind Singh Jayanti. Some keep Makar Sankranti on the 14th, the Guru's day on the 5th. On Thursday night over Medellín the Moon is 42% lit, and Cella looks into tomorrow from behind the date glass.\n\nSources:\nhttps://www.drikpanchang.com/sankranti/makar-sankranti-date-time.html?year=2027\nhttps://publicholidays.in/pongal/\nhttps://www.drikpanchang.com/calendars/indian/sikh-festivals/jayanti/guru-gobind-jayanti-date.html?lang=en&year=2027\nhttps://www.officeholidays.com/countries/india/2027\nhttps://www.theworldsikhnews.com/global-sikh-council-guru-gobind-singh-parkash-purab-5-jan/\nhttps://ssd.jpl.nasa.gov/horizons/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #MakarSankranti2027 #Pongal2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Dusk on a roof terrace. The Moon, not quite half lit, is a ball in a brass stand with a hoop of dates round it that clicks to 14. Cella, a grey tabby cat, walks on top, looks down and dives head first behind the round date glass. The glass fills with one huge green eye. It looks left, it looks right toward the 15, and small kites drift across it. She climbs back up, pleased, and waits, her tail swaying.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "volvelle-tc-2027-01-14-short",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; Night air, ring clicks and notes made in code; her voice: fam-question, fam-happy-chirp (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/volvelle-tc-2027-01-14-short/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Makar Sankranti 2027",
+    "Pongal 2027",
+    "Guru Gobind Singh Jayanti 2027",
+    "15 January 2027",
+    "Indian festivals January 2027",
+    "harvest festival",
+    "kites",
+    "crescent moon",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Three festivals of India meet on 15 January 2027",
+    "c": "What harvest do you give thanks for?",
+    "rotulo": "Tomorrow, three festivals"
+  },
+  "comentario_fijado": "What harvest do you give thanks for?"
+}

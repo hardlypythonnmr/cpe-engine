@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "volvelle-tc-2027-01-15-short-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:42:10Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Makar Sankranti and Pongal 2027: 15 January",
+   "miniatura": "../portada.jpg",
+   "sha256": "6d0baceb5adee4837db5ec0eb5fefece30d8019d3c9532a1ba7cb2b527ff0cd0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Makar Sankranti, Pongal and a half Moon share 15 January 2027",
+   "miniatura": "b.jpg",
+   "sha256": "1330e9749036886fcf8a89bd399847d9800ccd8fa24f7c09e71f282e3a52f58a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-15-short/clean-b.png",
+    "sha256_cuadro": "1330e9749036886fcf8a89bd399847d9800ccd8fa24f7c09e71f282e3a52f58a"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which dish comes once a year?",
+   "miniatura": "c.jpg",
+   "sha256": "d4d27879fb690b44a0a1f031d1464321d15f0dd1a67fcf334244680d3bceb39c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Makar Sankranti and Pongal",
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-15-short/clean-c.png",
+    "sha256_cuadro": "d4d27879fb690b44a0a1f031d1464321d15f0dd1a67fcf334244680d3bceb39c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 10,
+  "a-c": 20,
+  "b-c": 18
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "afc0bc95070d2176"
+}

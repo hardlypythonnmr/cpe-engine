@@ -1,0 +1,62 @@
+{
+  "slug": "half-the-blanket-px",
+  "titulo": "Half the blanket is yours",
+  "clave": "2027-01-26|half-the-blanket-px",
+  "sale_utc": "2027-01-26T20:05:00Z",
+  "caption": "Half the blanket is yours\n\nCella found the only patch of sun in the whole castle, and half of it went to Pepino, who was fine. Later she was fine too.\n\nHalf a blanket warms two, and nobody has to ask for it.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A cold stone hall in a castle, with snow and a low sun behind the window. Cella, a grey tabby cat, lies on her back on the floor, tucked into the sunlight as if it were a checked blanket. Next to her a pink hairless cat trembles in the shade and says I'm fine. With a very long arm Cella pulls the light over, says half is yours, and the sun outside moves along. The friend says ...warmer. thanks., falls asleep and rolls over with all of the light. Cella lies in the shade and says I'm fine. The words read: me sharing the blanket. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "half-the-blanket",
+    "film": "half-the-blanket",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "half-the-blanket",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.6 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "compartir la mitad de la cobija con quien tiene frio",
+  "blanco": "Cella y quien dice que esta bien y tiene frio",
+  "destinatario": "shares half the blanket with whoever is cold",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

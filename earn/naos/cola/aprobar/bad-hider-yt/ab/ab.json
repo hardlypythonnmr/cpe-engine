@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "bad-hider-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:46:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Hide and seek with a cat who hides badly",
+   "miniatura": "../portada.jpg",
+   "sha256": "22917b6cd8e748d7976506cff1b54a6aa63e973620fad60e59e939eb15641f70"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat becomes a fountain to win hide and seek",
+   "miniatura": "b.jpg",
+   "sha256": "18ffc118e6df15707ddc8c020dcb5f3c7ec9e4a377829577ead9bc30ec69b9d6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/bad-hider.py@7.80s, no words",
+    "sha256_cuadro": "18ffc118e6df15707ddc8c020dcb5f3c7ec9e4a377829577ead9bc30ec69b9d6"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who always found you first?",
+   "miniatura": "c.jpg",
+   "sha256": "87c459e4460599c0ef01fa9d62fcd650c2d2b1275175d2c667e5ffa6e4b0ce2b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Hiding badly",
+   "fuente": {
+    "origen": "engine/films/bad-hider.py@11.60s, label only",
+    "sha256_cuadro": "87c459e4460599c0ef01fa9d62fcd650c2d2b1275175d2c667e5ffa6e4b0ce2b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 26,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b2f8ef8976789347"
+}

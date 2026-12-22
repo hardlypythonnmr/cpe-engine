@@ -1,0 +1,73 @@
+{
+  "slug": "volvelle-tc-2027-01-11-short-yt",
+  "titulo": "Epiphany in Colombia 2027: why the holiday is Monday 11 January",
+  "clave": "2027-01-11|volvelle-tc-2027-01-11-short-yt",
+  "sale_utc": "2027-01-11T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Epiphany is on 6 January, and in Colombia a law of 1983 moves the day off to the Monday after it. In 2027 that is Monday 11 January. That night over Medellín the Moon is 15% lit, and Cella sleeps through a full turn round it.\n\nSources:\nhttps://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4954\nhttps://www.elpais.com.co/colombia/calendario-de-festivos-en-colombia-para-2027-estos-seran-los-puentes-que-permitiran-disfrutar-de-fines-de-semana-largos-0929.html\nhttps://ssd.jpl.nasa.gov/horizons/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #EpiphanyColombia #ReyesMagos2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Late evening on a roof terrace. The Moon, a thin bright crescent on a dark ball, sits in a brass stand with a hoop of dates round it. Cella, a grey tabby cat, sleeps on top of it with her paws hanging. The ball turns once, all the way round, and carries her under it and up again, asleep. The hoop clicks from 10 to 11.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "volvelle-tc-2027-01-11-short",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; Night air, ring clicks and notes made in code; her voice: purr-loop-01, sleepy-mew-01 (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/volvelle-tc-2027-01-11-short/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Epiphany Colombia",
+    "Reyes Magos 2027",
+    "festivos Colombia 2027",
+    "11 January 2027",
+    "Three Kings Day",
+    "Colombia holidays",
+    "Ley Emiliani",
+    "crescent moon",
+    "pixel art",
+    "sleeping cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "In Colombia, a law moves the 6 January holiday to a Monday",
+    "c": "Is today a holiday where you live?",
+    "rotulo": "Epiphany in Colombia"
+  },
+  "comentario_fijado": "Is today a holiday where you live?"
+}

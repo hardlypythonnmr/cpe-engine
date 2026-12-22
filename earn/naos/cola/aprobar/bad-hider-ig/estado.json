@@ -1,0 +1,31 @@
+{
+ "slug": "bad-hider-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-20T17:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "d6a9d8c5ccf8f5955288f8ec48a809196b0eab497f123de00c4096a1bf83d971",
+ "hashes": {
+  "reel": "823000966643a568b2c4918bcff9fcc14c5ea632120a9c49e8f725b9f90662d9"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T13:13:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
+  "decidido_utc": "2026-12-22T13:13:00Z",
+  "version": 1,
+  "hash_contenido": "d6a9d8c5ccf8f5955288f8ec48a809196b0eab497f123de00c4096a1bf83d971",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T13:13:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
+  "registrado_utc": "2026-12-22T17:46:48Z"
+ }
+}

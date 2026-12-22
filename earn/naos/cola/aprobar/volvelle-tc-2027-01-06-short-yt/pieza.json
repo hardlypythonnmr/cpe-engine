@@ -1,0 +1,73 @@
+{
+  "slug": "volvelle-tc-2027-01-06-short-yt",
+  "titulo": "First new moon of 2027: 7 January, date and time",
+  "clave": "2027-01-06|volvelle-tc-2027-01-06-short-yt",
+  "sale_utc": "2027-01-06T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The first new moon of 2027 is on Thursday 7 January, at 15:24 in Medellín (20:24 UTC). On the same day several Orthodox churches that keep the older calendar celebrate Christmas. Cella walks the last light off the Moon and finds out that the dark has eyes.\n\nSources:\nhttps://aa.usno.navy.mil/data/MoonPhases\nhttps://www.timeanddate.com/holidays/common/orthodox-christmas-day\nhttps://www.aljazeera.com/news/2026/1/7/why-do-250-million-christians-celebrate-christmas-on-january-7\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #NewMoonJanuary2027 #FirstNewMoon2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Night on a roof terrace. The Moon is a big ball in a brass stand with a hoop of dates round it. Cella, a grey tabby cat, walks on top of it, the hoop turns from 6 to 7 and the last thin light goes out. In the dark ball two large amber eyes open, then two ears and a tail: the new moon is a giant black cat. Cella jumps, stays very still, and they blink at each other slowly. It purrs so hard that she shakes.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "volvelle-tc-2027-01-06-short",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.21 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; Night air, ring clicks and notes made in code; her voice: fam-surprised, fam-trill, purr-loop-01 (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/volvelle-tc-2027-01-06-short/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "new moon January 2027",
+    "first new moon 2027",
+    "Orthodox Christmas 2027",
+    "Christmas on 7 January",
+    "Julian calendar",
+    "moon phases",
+    "astronomy",
+    "black cat",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "First new moon of 2027, and Christmas in many churches",
+    "c": "Which day do your gifts come?",
+    "rotulo": "First new moon"
+  },
+  "comentario_fijado": "Which day do your gifts come?"
+}

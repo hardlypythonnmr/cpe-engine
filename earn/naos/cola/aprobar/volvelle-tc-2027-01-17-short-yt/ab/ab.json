@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "volvelle-tc-2027-01-17-short-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:42:17Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Moon phase tonight, 17 January 2027: waxing gibbous, 74% lit",
+   "miniatura": "../portada.jpg",
+   "sha256": "e42b3a018bc631900ef1f8a827c8f8b7acfc9fba7eca55ba86150eedf8152739"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Tonight's Moon stays up over Medellín until 02:06",
+   "miniatura": "b.jpg",
+   "sha256": "35c6904d88735936550f2878dc166c5702262f41b06e4e6db3a3ccab806abcbb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-17-short/clean-b.png",
+    "sha256_cuadro": "35c6904d88735936550f2878dc166c5702262f41b06e4e6db3a3ccab806abcbb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How do you slow a Sunday morning?",
+   "miniatura": "c.jpg",
+   "sha256": "5bbbdfafa835ca1e5ea0b04d9e79e6ecf764f18dc4882f6f33be3f6517baf64d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "A slow Sunday",
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-17-short/clean-c.png",
+    "sha256_cuadro": "5bbbdfafa835ca1e5ea0b04d9e79e6ecf764f18dc4882f6f33be3f6517baf64d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 9,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "43cf6cba6c667df5"
+}

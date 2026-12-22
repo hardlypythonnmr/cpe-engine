@@ -1,0 +1,62 @@
+{
+  "slug": "no-words-half-the-bags-px",
+  "titulo": "Two heavy bags, and someone meets her halfway",
+  "clave": "2027-01-26|no-words-half-the-bags-px",
+  "sale_utc": "2027-01-26T23:05:00Z",
+  "caption": "Two heavy bags, and someone meets her halfway\n\nJan 15, first quarter at 20:34 UTC: tonight the Moon is 51% lit, half and half. Cella carries two bags up, and Brisa, who does not do stairs, brings the house halfway down.\n\nOne bag each, and the stairs are half as long.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #nowords #firstquarter",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A hillside city at dusk under a half Moon. Cella, a grey tabby, carries two full grocery bags up a very long outside staircase to a tiny lit house. Halfway up she has to sit down. Up at the door Brisa, a cream cat with a dark face, looks down and jumps on her own doorstep until the stairs fold up like an accordion and the whole house comes down beside Cella. Brisa takes one bag, Cella steps in, and the stairs spring back up with all of them. They share a mandarin, half each. The words on screen: 2 bags up the stairs, and someone halfway. For whoever meets you halfway on the stairs. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "no-words-half-the-bags",
+    "film": "no-words-half-the-bags",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "no-words-half-the-bags",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "cuarto creciente: alguien te encuentra a mitad de la escalera y carga una bolsa",
+  "blanco": "Cella (y quien te encuentra a mitad de camino)",
+  "destinatario": "whoever meets you halfway on the stairs",
+  "cara": "A",
+  "tipo": "LUNA",
+  "variante": "dos-cellas",
+  "modo": "No words"
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "explore-topo-c-dic-px",
+  "titulo": "Geological Time Lapse on a Contour Map, Set by Music",
+  "clave": "2026-12-27|explore-topo-c-dic-px",
+  "sale_utc": "2026-12-27T18:05:00Z",
+  "caption": "Geological Time Lapse on a Contour Map, Set by Music\n\nTime on this map runs at the speed of the music. Every night Cella pushes the moon off the edge, and the old moons pile up into land, one contour line at a time. The marimba runs the nights by, and a silence stops the clock for everyone except her. The quotes are from \"The Decline of Deviance\" by Adam Mastroianni (Experimental History) and \"How I Learn Languages\" by Sofia Balderson (Sofia's Notes from the Margin). Both texts are linked on the NAOS page in our bio. A NAOS exploration of contour lines and music.\n\nMusic made with ElevenLabs.\n\nMore strategies: link in bio.\n\n#timelapse #contourlines #generativeart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art film with marimba music and no voice: Cella, a grey tabby cat, pushes the full moon off a cliff of stacked contour sheets, and in the dark she has made she sees a friend adrift in a small boat with a lantern. She bats the moons over to the friend, one a night, and they pile up sheet by sheet into an island. When the music stops everything hangs still except her: she walks across on a month of moons, sits down to wash on the new moon that nobody can see, touches noses with the friend, and then pushes the boat off the edge too. Words on screen: “Creativity is just deviance put to good use” (Adam Mastroianni), “Consistency matters more than talent” and “Half an hour every day beats three hours on Sunday” (both Sofia Balderson).",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "deviance",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "explore-topo-c-dic",
+    "film": "explore-topo-c-dic",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "explore-topo-c-dic",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "36.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; N's own ElevenLabs track from the old version, unchanged; no voice"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "pie": "More strategies: link in bio."
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "bad-hider-ig",
+  "titulo": "Hide and seek with a cat who hides badly",
+  "clave": "2027-01-20|bad-hider-ig",
+  "sale_utc": "2027-01-20T17:05:00Z",
+  "caption": "Hide and seek with a cat who hides badly\n\nBruno counts to ten and Cella hides behind a sprout. Then she tries the fountain, as its stone figure, and he drinks from her until she runs dry.\n\nIt is good to have somebody who keeps looking.\n\nMore of this: link in bio.\n\n#naos #cella #hideandseek #funnycatanimation #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A sunny patio with a fountain. Bruno, a huge brown cat, counts with his face to a column while Cella, a grey tabby, hides behind a tiny sprout in a pot. He looks straight at her and does not see her. Then she becomes the stone figure on top of the fountain and spits water in an arc, and he drinks from it, until she runs dry. Both land in the basin and sit there like two stone figures. The words on screen: Hiding badly. Found you. Eventually.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "bad-hider",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

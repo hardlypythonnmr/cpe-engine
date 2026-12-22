@@ -1,0 +1,73 @@
+{
+  "slug": "volvelle-tc-2027-01-13-short-yt",
+  "titulo": "When is Lohri in 2027? 13 or 14 January, calendars differ",
+  "clave": "2027-01-13|volvelle-tc-2027-01-13-short-yt",
+  "sale_utc": "2027-01-13T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Lohri is a midwinter harvest festival of Punjab, kept around a bonfire. In 2027 some calendars give Wednesday 13 January, and calendars that count back from Makar Sankranti on the 15th give Thursday 14 January. That night over Medellín the Moon is 32% lit.\n\nSources:\nhttps://en.wikipedia.org/wiki/Lohri\nhttps://www.officeholidays.com/holidays/india/chandigarh/pongal\nhttps://astrotalk.com/festival/lohri\nhttps://ssd.jpl.nasa.gov/horizons/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Lohri #Lohri2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Night on a roof terrace with a small bonfire. The Moon, a crescent on a dark ball, sits in a brass stand with a hoop of dates round it that clicks to 13. Cella, a grey tabby cat, sits on top. One spark floats up to her nose and she swallows it. Her belly glows orange. She hiccups three times, and each time a spark flies out and becomes a star.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "volvelle-tc-2027-01-13-short",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.3 LUFS, true peak -1.9 dBFS; Night air, ring clicks and notes made in code; her voice: fam-short-mew, surprised-mew-01, purr-loop-01 (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/volvelle-tc-2027-01-13-short/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Lohri",
+    "Lohri 2027",
+    "when is Lohri",
+    "Lohri bonfire",
+    "Punjab festival",
+    "harvest festival",
+    "13 January 2027",
+    "crescent moon",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Lohri: a harvest festival of Punjab, kept around a bonfire",
+    "c": "What do you light on a cold night?",
+    "rotulo": "Lohri, bonfire night"
+  },
+  "comentario_fijado": "What do you light on a cold night?"
+}

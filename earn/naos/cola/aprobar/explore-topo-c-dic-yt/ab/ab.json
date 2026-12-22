@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "explore-topo-c-dic-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:45:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Moon phases in pixel art: a cat builds an island, one moon a night",
+   "miniatura": "../portada.jpg",
+   "sha256": "d691b23fd29af179d360a4e6e5611d25f7b54c076de8a8660c083cf5b45d63c4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat walks across the sea on a month of moons",
+   "miniatura": "b.jpg",
+   "sha256": "117fd13735c60b020dacf980f0e98688e64306cc052609127c889dd7f0a6fa17",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/explore-topo-c-dic/clean-b.png",
+    "sha256_cuadro": "117fd13735c60b020dacf980f0e98688e64306cc052609127c889dd7f0a6fa17"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What could you build with half an hour every night?",
+   "miniatura": "c.jpg",
+   "sha256": "4e46b77b34c48dfb9f8a5822fd7059c57f308d2d931bf60071f3bacc539d9af8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One moon a night",
+   "fuente": {
+    "origen": "out/explore-topo-c-dic/clean-c.png",
+    "sha256_cuadro": "4e46b77b34c48dfb9f8a5822fd7059c57f308d2d931bf60071f3bacc539d9af8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 24,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "db0effbcee17ba2e"
+}

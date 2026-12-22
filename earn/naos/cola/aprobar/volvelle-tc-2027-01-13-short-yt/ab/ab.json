@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "volvelle-tc-2027-01-13-short-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:41:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "When is Lohri in 2027? 13 or 14 January, calendars differ",
+   "miniatura": "../portada.jpg",
+   "sha256": "a9abd3520a6ae357f9b7965d020a357aa8f9716132067fad9711311af078266e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Lohri: a harvest festival of Punjab, kept around a bonfire",
+   "miniatura": "b.jpg",
+   "sha256": "6c6e26b4695f6b039118998578cca454ebde0b9aaaa4b330b0f92fad2e03eee2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-13-short/clean-b.png",
+    "sha256_cuadro": "6c6e26b4695f6b039118998578cca454ebde0b9aaaa4b330b0f92fad2e03eee2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you light on a cold night?",
+   "miniatura": "c.jpg",
+   "sha256": "0a60c20ae21e69a78b894108ed6014fa270926bf3f90bda7025e3547fc0f7c33",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Lohri, bonfire night",
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-13-short/clean-c.png",
+    "sha256_cuadro": "0a60c20ae21e69a78b894108ed6014fa270926bf3f90bda7025e3547fc0f7c33"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 6,
+  "a-c": 18,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b5455fad2e852cdd"
+}

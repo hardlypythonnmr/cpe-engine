@@ -17,6 +17,7 @@
   "portada": "portada.jpg",
   "casa": {
     "id": "volvelle-tc-2027-01-11",
+    "film": "volvelle-tc-2027-01-11",
     "motor": "n-system earn/design-lab/naos-pixel/engine"
   },
   "reemplaza": {
@@ -32,7 +33,7 @@
     {
       "que": "Sound",
       "estado": "OK",
-      "nota": "-15.0 LUFS, true peak -1.8 dBFS; Night air, ring clicks and notes made in code; one meow: sleepy-mew-01 (Cella's own voice bank, one cat, CC0)."
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; Night air, ring clicks and notes made in code; her voice: purr-loop-01, sleepy-mew-01 (Cella's own voice bank, one cat, CC0)."
     },
     {
       "que": "Text",

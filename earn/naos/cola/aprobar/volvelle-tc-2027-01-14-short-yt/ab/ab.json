@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "volvelle-tc-2027-01-14-short-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:42:04Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Makar Sankranti, Pongal, Guru Gobind Singh Jayanti: 15 January 2027",
+   "miniatura": "../portada.jpg",
+   "sha256": "320e4e5b2e4d6587477e35c257f3b4591f68423f70ecbea649ae6d7a5c8ffc8d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three festivals of India meet on 15 January 2027",
+   "miniatura": "b.jpg",
+   "sha256": "050ae96c7279aa64dfca78d5d97fc019fe461db69db9fe104b101f814bcde422",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-14-short/clean-b.png",
+    "sha256_cuadro": "050ae96c7279aa64dfca78d5d97fc019fe461db69db9fe104b101f814bcde422"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What harvest do you give thanks for?",
+   "miniatura": "c.jpg",
+   "sha256": "55c4dc00681ccf033ac72a38a1472cdef0bb59f19a076a9fb7a45625b8ea1890",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Tomorrow, three festivals",
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-14-short/clean-c.png",
+    "sha256_cuadro": "55c4dc00681ccf033ac72a38a1472cdef0bb59f19a076a9fb7a45625b8ea1890"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 11,
+  "b-c": 18
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "613ed2ecf720acf6"
+}

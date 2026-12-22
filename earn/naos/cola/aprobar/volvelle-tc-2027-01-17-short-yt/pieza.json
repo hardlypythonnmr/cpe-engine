@@ -1,0 +1,72 @@
+{
+  "slug": "volvelle-tc-2027-01-17-short-yt",
+  "titulo": "Moon phase tonight, 17 January 2027: waxing gibbous, 74% lit",
+  "clave": "2027-01-17|volvelle-tc-2027-01-17-short-yt",
+  "sale_utc": "2027-01-17T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On Sunday 17 January 2027 the Moon is waxing gibbous, 74% lit at nine in the evening in Medellín. It is up before the Sun sets and stays up until 02:06 on Monday. Cella kneads it like dough and sinks in for a nap.\n\nSources:\nhttps://ssd.jpl.nasa.gov/horizons/\nhttps://aa.usno.navy.mil/data/RS_OneDay\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #MoonPhaseTonight #Moon17January2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Dawn over an Andean town. The gibbous Moon is a ball in a brass stand with a hoop of dates round it. Cella, a grey tabby cat, kneads the top of it with both paws, slower and slower, and every push turns the hoop a little until it clicks to 17. The Moon wobbles like dough. She lies down on it and sinks, until only her back and her sleeping face are out. A paw comes up and pats the Moon twice.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "volvelle-tc-2027-01-17-short",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.2 LUFS, true peak -1.6 dBFS; Night air, ring clicks and notes made in code; her voice: purr-loop-01, fam-surprised, sleepy-mew-01 (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/volvelle-tc-2027-01-17-short/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "moon phase tonight",
+    "moon 17 January 2027",
+    "waxing gibbous moon",
+    "January 2027 moon",
+    "moonset Medellín",
+    "slow Sunday",
+    "cat kneading",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Tonight's Moon stays up over Medellín until 02:06",
+    "c": "How do you slow a Sunday morning?",
+    "rotulo": "A slow Sunday"
+  },
+  "comentario_fijado": "How do you slow a Sunday morning?"
+}

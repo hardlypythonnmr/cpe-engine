@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "volvelle-tc-2027-01-06-short-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:41:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "First new moon of 2027: 7 January, date and time",
+   "miniatura": "../portada.jpg",
+   "sha256": "7b4f833126013de349d95a4ee220d92960aa0c9ca0d4ddecf66260b6d6304228"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "First new moon of 2027, and Christmas in many churches",
+   "miniatura": "b.jpg",
+   "sha256": "8cc6dce198f3b0a71f58f0ae32340f5820a61dc78c06774b33cd5a6cb3eb45be",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-06-short/clean-b.png",
+    "sha256_cuadro": "8cc6dce198f3b0a71f58f0ae32340f5820a61dc78c06774b33cd5a6cb3eb45be"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which day do your gifts come?",
+   "miniatura": "c.jpg",
+   "sha256": "dfa42029a71dbe2e57e169f1f0ea34ddeac0526a7e5802986a9cf8bf47815355",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "First new moon",
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-06-short/clean-c.png",
+    "sha256_cuadro": "dfa42029a71dbe2e57e169f1f0ea34ddeac0526a7e5802986a9cf8bf47815355"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 13,
+  "a-c": 13,
+  "b-c": 16
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7c046e71c8466ef0"
+}

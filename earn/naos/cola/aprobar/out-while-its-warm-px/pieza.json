@@ -1,0 +1,62 @@
+{
+  "slug": "out-while-its-warm-px",
+  "titulo": "Out of the fridge while it's warm",
+  "clave": "2027-01-27|out-while-its-warm-px",
+  "sale_utc": "2027-01-27T18:35:00Z",
+  "caption": "Out of the fridge while it's warm\n\nCella takes the soufflé out while it's warm: a boat, a dance, dinner for two.\n\nA dish left in a cooling oven goes cold, and one pulled out warm gets to the table steaming.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night, by a river full of lanterns, a soufflé rises in a green stove, and Mocho, a dark tabby, says: it can sit in there. Cella, a grey tabby with a bow tie and a rose between her teeth, says: out while it's warm. She takes the soufflé out like a date: a boat, a dance on a terrace full of candles, dinner for two. Mocho tries a spoonful and says: ...still hot. nice. Cella gives Mocho a long look, and in the end all the cats on the quay dance with their supper. The words say: me, taking it out while it's warm. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "out-while-its-warm",
+    "film": "out-while-its-warm",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "out-while-its-warm",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "sacar el plato del horno mientras todavia esta tibio",
+  "blanco": "Cella y quien lo deja en el horno hasta que se enfria",
+  "destinatario": "takes the dish out while it is still warm",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}

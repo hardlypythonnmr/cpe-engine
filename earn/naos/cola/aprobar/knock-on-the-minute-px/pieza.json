@@ -1,0 +1,62 @@
+{
+  "slug": "knock-on-the-minute-px",
+  "titulo": "Knocking at two on the dot",
+  "clave": "2027-01-29|knock-on-the-minute-px",
+  "sale_utc": "2027-01-29T14:05:00Z",
+  "caption": "Knocking at two on the dot\n\nCella was eight minutes early, so she sat down and waited for two. Two came over the lake at two on the dot, and it knocked.\n\nShowing up when you said, and not ten minutes before, gives the host the time to get ready.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, stands at the door of a small red house by a mountain lake with her paw up, but the clock over the door says 1:52, so she sits down. In the window Nona, a calico cat, runs past with a towel on her head, a stack of plates and a cake. Then two o'clock comes swimming over the lake: a swan in the shape of a 2, two ducklings one on top of the other, and two swans curled up like zeros. The swan knocks, Nona opens, all neat, with the cake. Cella pokes the last zero, it stands up straight, and the clock says 2:01. The words read: me waiting for two to knock. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "knock-on-the-minute",
+    "film": "knock-on-the-minute",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "knock-on-the-minute",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "esperar a la hora acordada para tocar en vez de llegar antes de tiempo",
+  "blanco": "Cella y quien llega diez minutos antes y encuentra al anfitrion sin estar listo",
+  "destinatario": "knocks at the time they were told, not before",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

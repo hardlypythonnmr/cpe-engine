@@ -1,0 +1,62 @@
+{
+  "slug": "close-it-at-three-px",
+  "titulo": "The park closes at three",
+  "clave": "2027-01-27|close-it-at-three-px",
+  "sale_utc": "2027-01-27T15:35:00Z",
+  "caption": "The park closes at three\n\nAt three on the dot Cella closed the park. She folded up the trees and put them in the umbrella stand, and Brisa went on reading in one of them. Then it began to rain, and she opened that one again for the two of them.\n\nClosing at the time you said gives everyone their next hour back, and it makes the next yes easier.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A sunny park in autumn. Cella, a grey tabby, has her paw on a red button on the trunk of a yellow tree, but the clock on its post says 2:58, so she waits. Brisa, a Siamese cat, is reading a book under a red tree. At 3:00 Cella presses, and every tree folds up like an umbrella; three birds fly off with suitcases and Brisa goes on reading inside the folded tree. Cella puts the trees in an umbrella stand, it begins to rain, and she opens the red one again for the two of them. The words read: me closing it at three. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "close-it-at-three",
+    "film": "close-it-at-three",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "close-it-at-three",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "cerrar a la hora que se dijo en vez de pasarse",
+  "blanco": "Cella y quien se pasa de la hora acordada",
+  "destinatario": "ends when they said they'd end",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "base",
+  "modo": "Cella con música"
+}

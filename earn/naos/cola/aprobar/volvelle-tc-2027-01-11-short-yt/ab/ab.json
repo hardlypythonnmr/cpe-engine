@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "volvelle-tc-2027-01-11-short-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-22T17:41:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Epiphany in Colombia 2027: why the holiday is Monday 11 January",
+   "miniatura": "../portada.jpg",
+   "sha256": "3e089c013c05a067587660e51c5a57dbb4753acdc2cbd03a3f0acd64065c18a5"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "In Colombia, a law moves the 6 January holiday to a Monday",
+   "miniatura": "b.jpg",
+   "sha256": "07a66d060fba45e47eaecf4532844483e89d547520c8d5b27ff85785e3b22123",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-11-short/clean-b.png",
+    "sha256_cuadro": "07a66d060fba45e47eaecf4532844483e89d547520c8d5b27ff85785e3b22123"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Is today a holiday where you live?",
+   "miniatura": "c.jpg",
+   "sha256": "54bd7927637e284c0f4bf4fd407f5b919e6010d2654b85088d960e00aa19fd94",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Epiphany in Colombia",
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-11-short/clean-c.png",
+    "sha256_cuadro": "54bd7927637e284c0f4bf4fd407f5b919e6010d2654b85088d960e00aa19fd94"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 8,
+  "a-c": 6,
+  "b-c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bc3184f955248d0e"
+}

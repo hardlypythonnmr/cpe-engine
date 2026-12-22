@@ -1,0 +1,73 @@
+{
+  "slug": "volvelle-tc-2027-01-15-short-yt",
+  "titulo": "Makar Sankranti and Pongal 2027: 15 January",
+  "clave": "2027-01-15|volvelle-tc-2027-01-15-short-yt",
+  "sale_utc": "2027-01-15T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Makar Sankranti and Pongal fall on Friday 15 January 2027, and so does Guru Gobind Singh Jayanti, the birth of the tenth Sikh Guru, by the lunar calendar (some states keep Makar Sankranti on the 14th; the 2003 Nanakshahi calendar puts the Guru's day on 5 January). The Moon is at first quarter the same day, at 15:34 in Medellín (20:34 UTC). Cella follows the kites round it, and when the wind stops she goes on turning.\n\nSources:\nhttps://www.drikpanchang.com/sankranti/makar-sankranti-date-time.html?year=2027\nhttps://publicholidays.in/pongal/\nhttps://www.drikpanchang.com/calendars/indian/sikh-festivals/jayanti/guru-gobind-jayanti-date.html?lang=en&year=2027\nhttps://www.officeholidays.com/countries/india/2027\nhttps://www.theworldsikhnews.com/global-sikh-council-guru-gobind-singh-parkash-purab-5-jan/\nhttps://aa.usno.navy.mil/data/MoonPhases\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #MakarSankranti #MakarSankranti2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. A sunny terrace over an Andean town. The half Moon is a ball in a brass stand with a hoop of dates round it that clicks to 15. Five paper kites fly round it, behind and in front. Cella, a grey tabby cat, sits on top and turns with the red kite, faster and faster. The wind stops and she goes on spinning, then sways with swirls for eyes. She lies down, and the red kite lands on her head like a hat.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "volvelle-tc-2027-01-15-short",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.4 LUFS, true peak -1.7 dBFS; Night air, ring clicks and notes made in code; her voice: fam-surprised, fam-trill (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/volvelle-tc-2027-01-15-short/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Makar Sankranti",
+    "Makar Sankranti 2027",
+    "Pongal",
+    "Pongal 2027",
+    "Guru Gobind Singh Jayanti",
+    "15 January 2027",
+    "kite festival",
+    "first quarter moon",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Makar Sankranti, Pongal and a half Moon share 15 January 2027",
+    "c": "Which dish comes once a year?",
+    "rotulo": "Makar Sankranti and Pongal"
+  },
+  "comentario_fijado": "Which dish comes once a year?"
+}

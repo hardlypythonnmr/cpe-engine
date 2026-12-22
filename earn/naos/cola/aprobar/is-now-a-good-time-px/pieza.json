@@ -1,0 +1,62 @@
+{
+  "slug": "is-now-a-good-time-px",
+  "titulo": "Give me five, then I'll come back",
+  "clave": "2027-01-28|is-now-a-good-time-px",
+  "sale_utc": "2027-01-28T15:35:00Z",
+  "caption": "Give me five, then I'll come back\n\nFrac is holding up the last card of the house, and what he needs now is a five. Cella finds one, hands it up to him and says she will come back.\n\nAsking whether it is a good time takes ten seconds and protects the other person's focus.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#naos #cella #chooseFriction",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "On a frozen lake under green northern lights stands a palace of playing cards with cats for kings and queens; a black and white cat on a ladder holds up the last card, and Cella slides in on the ice and stops one whisker away. Good time to talk? she asks. Give me five, says the cat. Cella hands him a five, the card with five paw prints, passing it up through the whole house with her very long tail, says I'll come back, and slides off. Then the five turns round and it is Cella: the last two cards lean on each other and talk. Text: me checking it's a good time. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "seccion": "humanity",
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "casa": {
+    "id": "is-now-a-good-time",
+    "film": "is-now-a-good-time",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "reemplaza": {
+    "slug": "is-now-a-good-time",
+    "que": "the Instagram piece of the old look; its YouTube video is not touched"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music and taps, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "inside x 60 to 960, y 270 to 1440; nothing over words or faces (memes.py check)"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "filo": "V",
+  "tema": "preguntar si es buen momento antes de interrumpir",
+  "blanco": "Cella y quien interrumpe a quien esta concentrado",
+  "destinatario": "asks if it is a good time first",
+  "cara": "A",
+  "tipo": "CM",
+  "variante": "dos-cellas",
+  "modo": "Cella con música"
+}
