@@ -335,7 +335,9 @@ class Pagina(dp.Meta):
         add or remove a post's AI-generated self-disclosure ... while editing an existing Page post"; POST /{post-id} y POST
         /{page-post-id} "now accept the optional Boolean is_ai_generated parameter". Solo al editar: por eso va después de crear el post.
         Sin verificar en vivo: la primera corrida real de Sara debe mirar la etiqueta en el post."""
-        r = self._llamar("POST", post_id, {"is_ai_generated": "true"}, token=self.token_pagina(),
+        # Un Reel devuelve el id suelto y Meta lo rechaza ("singular statuses API is deprecated"): va como {page}_{post}.
+        ruta = post_id if "_" in str(post_id) else f"{self.pagina}_{post_id}"
+        r = self._llamar("POST", ruta, {"is_ai_generated": "true"}, token=self.token_pagina(),
                          graph="https://graph.facebook.com/" + VERSION_IA)
         if r.get("success") is not True and not r.get("id"):
             raise ErrorFb("Facebook no confirmó la etiqueta de IA: " + json.dumps(r)[:200])
