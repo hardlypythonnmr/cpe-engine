@@ -1,0 +1,31 @@
+{
+ "_": "Popular sounds for NAOS Reels (N, 23-dec-2026). Read from Instagram's own trending list (GET ig_audio with no search words) on the date below; searching by words only returns stock music. ambiente: risa = everyday jokes, cielo = sky, astrology and customs, anio = turn of the year, navidad = until 25 December only. Refresh weekly: sonidos_naos.py tendencia, edit this list, then sonidos_naos.py repartir --renovar.",
+ "leido_utc": "2026-12-23T15:41:00Z",
+ "sonidos": [
+  {"audio_id": "675991622951253", "de": "AC/DC", "titulo": "Back In Black", "s": 256, "ambiente": ["risa"]},
+  {"audio_id": "35471216759159857", "de": "ALTÉGO", "titulo": "Drop It Like It's Hot x Stayin' Alive", "s": 30, "ambiente": ["risa"]},
+  {"audio_id": "1124499445542298", "de": "Benedetta Caretta", "titulo": "Cheap Thrills", "s": 53, "ambiente": ["risa"]},
+  {"audio_id": "835938957875597", "de": "Shiloh Rodriguez", "titulo": "Still Dre (Shiloh's version)", "s": 54, "ambiente": ["risa"]},
+  {"audio_id": "3132622323696161", "de": "Madison Calley", "titulo": "I Know What You Want (harp)", "s": 57, "ambiente": ["risa"]},
+  {"audio_id": "1594925867830563", "de": "Rodolfo Aicardi", "titulo": "Cariñito", "s": 226, "ambiente": ["risa"]},
+  {"audio_id": "1258821776191042", "de": "Harry Styles", "titulo": "Coming Up Roses", "s": 248, "ambiente": ["risa"]},
+  {"audio_id": "2055125791482287", "de": "Carlos Vives", "titulo": "Ella Es Mi Fiesta", "s": 246, "ambiente": ["risa", "anio"]},
+  {"audio_id": "2115441332323070", "de": "Los Vaguens", "titulo": "California", "s": 180, "ambiente": ["risa"]},
+  {"audio_id": "342431379804230", "de": "Richie Ray", "titulo": "Soy Tan Feliz", "s": 221, "ambiente": ["risa", "anio"]},
+  {"audio_id": "1027188467068887", "de": "maianotmaya", "titulo": "Everything On Fire", "s": 228, "ambiente": ["risa"]},
+  {"audio_id": "8026510554048989", "de": "gravagerz", "titulo": "Billie Eilish, chihiro (remix)", "s": 20, "ambiente": ["risa", "cielo"]},
+  {"audio_id": "9441881775879214", "de": "Percy Faith", "titulo": "Summer Place", "s": 32, "ambiente": ["risa", "cielo"]},
+  {"audio_id": "3629624960687524", "de": "Andrea Vanzo", "titulo": "Soulmate x Amélie x Interstellar x Passacaglia", "s": 58, "ambiente": ["cielo"]},
+  {"audio_id": "1557001441730708", "de": "Alex Cisse", "titulo": "M83, Outro", "s": 24, "ambiente": ["cielo", "anio"]},
+  {"audio_id": "879178747518812", "de": "Evan Jacobson", "titulo": "Sparks", "s": 31, "ambiente": ["cielo"]},
+  {"audio_id": "295815947613147", "de": "Zoé", "titulo": "Luna (En Vivo)", "s": 280, "ambiente": ["cielo"]},
+  {"audio_id": "1504185981592554", "de": "Sienna Spiro", "titulo": "The End Of The World", "s": 171, "ambiente": ["cielo"]},
+  {"audio_id": "1157167213366996", "de": "peaceful reveries", "titulo": "December Lights", "s": 136, "ambiente": ["cielo"], "hasta": "2027-01-01"},
+  {"audio_id": "408954803191644", "de": "Alphaville", "titulo": "Forever Young", "s": 226, "ambiente": ["anio"]},
+  {"audio_id": "779220141805623", "de": "Mariah Carey", "titulo": "All I Want for Christmas Is You", "s": 241, "ambiente": ["navidad"], "hasta": "2026-12-25"},
+  {"audio_id": "2058998797514397", "de": "Wham!", "titulo": "Last Christmas", "s": 262, "ambiente": ["navidad"], "hasta": "2026-12-25"},
+  {"audio_id": "4222440554715903", "de": "Mandy Madison", "titulo": "Christmas Cheer", "s": 207, "ambiente": ["navidad"], "hasta": "2026-12-25"},
+  {"audio_id": "2029452337168654", "de": "Brenda Lee", "titulo": "Rockin' Around The Christmas Tree", "s": 126, "ambiente": ["navidad"], "hasta": "2026-12-25"},
+  {"audio_id": "775990388248999", "de": "City of Prague Philharmonic", "titulo": "Somewhere in My Memory", "s": 201, "ambiente": ["navidad"], "hasta": "2026-12-25"}
+ ]
+}
