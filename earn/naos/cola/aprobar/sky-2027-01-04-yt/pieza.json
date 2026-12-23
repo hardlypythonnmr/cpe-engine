@@ -1,0 +1,78 @@
+{
+  "slug": "sky-2027-01-04-yt",
+  "titulo": "Mars turns backwards on 10 January: the sky this week",
+  "clave": "2027-01-03|sky-2027-01-04-yt",
+  "sale_utc": "2027-01-03T21:00:00Z",
+  "caption": "YouTube only (a medio in 16:9).",
+  "descripcion": "Mars seems to turn back on Sunday 10 January 2027. Here is why, and the rest of the night sky from 4 to 10 January, one night at a time: meteors, two planets rising, Venus, a new Moon, Saturn and a thin young Moon.\nCella the cat copies Mars and walks a little more backwards every night. Then the days of the week around the world and our reading for the twelve signs.\n\nWhen does Mars go retrograde in 2027? On 10 January at 12:59 UT, 7:59 am in Medellín (Jet Propulsion Laboratory, Horizons). Mars does not turn round: Earth is on a faster orbit inside its orbit and is about to overtake it, so for a while Mars seems to move backwards against the stars, until 1 April.\n\nThe Quadrantid meteors: the International Meteor Organization gives about 80 an hour for a perfect dark sky. From Medellín expect far fewer. Best from 4 to 5 am on Monday 4 January, towards the north-east.\n\nHours are for Medellín, Colombia (UTC-5). Elsewhere they differ.\n\nThe pages on the signs are our reading of Western astrology, for your sun sign or your rising sign: a reading, never a promise. In the sky Mars is then among the stars of Leo; Western astrology counts it in the sign Virgo.\n\n0:00 Mars seems to turn back\n0:10 Why: we are overtaking Mars\n0:39 Monday 4: meteors before dawn\n0:55 Tuesday 5: Jupiter, then Mars\n1:09 Wednesday 6: Venus before dawn\n1:21 Thursday 7: new Moon\n1:34 Friday 8: Saturn in the west\n1:46 Saturday 9: Mars and Jupiter\n1:58 Sunday 10, 7:59 am: Mars stands still\n2:18 Sunday evening: a young Moon\n2:34 Days on Earth this week\n3:00 The week for the twelve signs (our reading)\n3:57 Coming: half a Moon, and we pass Mars\n4:12 Next Sunday: 11 to 17 January\n\nSources\n- Jet Propulsion Laboratory, Horizons system (positions, rise and set times, Mars at 7:59 am): https://ssd.jpl.nasa.gov/horizons/\n- US Naval Observatory, Astronomical Applications (Moon phases, moonrise and moonset): https://aa.usno.navy.mil/data/\n- EarthSky, What is retrograde motion: https://earthsky.org/astronomy-essentials/what-is-retrograde-motion/\n- NASA Science, What's Up: October 2022 (why Mars seems to go back): https://science.nasa.gov/resource/whats-up-october-2022/\n- Association of Lunar and Planetary Observers, The 2027 apparition of Mars: https://alpo-astronomy.org/jbeish/2027_MARS.htm\n- International Meteor Organization, 2027 Meteor Shower Calendar: https://www.imo.net/files/meteor-shower/cal2027.pdf\n- NASA Science, Quadrantids: https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/\n- CalendarDate, Isra and Miraj 2027: https://www.calendardate.com/isra_and_miraj_2027.htm\n- timeanddate.com, Isra and Mi'raj: https://www.timeanddate.com/holidays/muslim/isra-miraj\n- UNESCO, Carnaval de Negros y Blancos: https://ich.unesco.org/en/RL/carnaval-de-negros-y-blancos-00287\n- Al Jazeera, Why do 250 million Christians celebrate Christmas on January 7: https://www.aljazeera.com/news/2026/1/7/why-do-250-million-christians-celebrate-christmas-on-january-7\n- timeanddate.com, Orthodox Christmas Day: https://www.timeanddate.com/holidays/common/orthodox-christmas-day\n- AstroPixels (Fred Espenak), Moon at perigee and apogee 2001 to 2100: http://astropixels.com/ephemeris/moon/moonperap2001.html\n- Cafe Astrology, Astrology of 2027: https://cafeastrology.com/astrology-of-2027.html\n\nStar positions: d3-celestial, BSD-3-Clause, Copyright (c) 2015, Olaf Frohn; XHIP catalogue (Anderson and Francis 2012).\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0. Voices are synthetic (ElevenLabs).\n\n#NightSkyThisWeek #MarsRetrograde2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art film of Cella, a grey tabby cat with green eyes, under the night sky of Medellín. Mars seems to turn back among the stars; a drawing shows Earth, with Cella on top, overtaking Mars, and a strip shows Mars slipping back. All week Cella copies Mars and walks a little more backwards every night, in a desert, on a city roof, on a harbour pier, by a frozen lake and at a mountain camp. On Sunday morning, in a clock shop with a map of Leo on the wall, every clock, Mars and Cella stop at 7:59, then go on. After the week's days and the twelve signs, she walks backwards into her bed bowl and falls asleep.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "sky-2027-01-04",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "272.08 s, 1920x1080, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.7 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/sky-2027-01-04/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "night sky this week",
+    "mars retrograde 2027",
+    "mars retrograde explained",
+    "what is retrograde motion",
+    "sky events january 2027",
+    "planets visible tonight",
+    "quadrantids 2027",
+    "meteor shower january 2027",
+    "new moon january 2027",
+    "venus morning star",
+    "saturn tonight",
+    "weekly astrology all 12 signs",
+    "pixel art"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Night sky this week, Jan 4 to 10: Mars retrograde and meteors",
+    "c": "Why does Mars seem to go backwards? Sky of 4 to 10 January 2027",
+    "rotulo": "Mars turns back"
+  },
+  "comentario_fijado": "Which will you look for first: the meteors, Venus or the red planet?",
+  "formato": "medio",
+  "familia": "explicador"
+}

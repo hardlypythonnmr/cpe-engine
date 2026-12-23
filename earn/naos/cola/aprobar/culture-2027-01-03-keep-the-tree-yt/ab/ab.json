@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "culture-2027-01-03-keep-the-tree-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T14:53:12Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "When should you take down the Christmas tree? 7 reasons to wait",
+   "miniatura": "../portada.jpg",
+   "sha256": "d09fea04d57c61fcd2b720870cb92275bc781b151a277f2e794a1377d1fed86e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "When does Christmas end? It depends which country you ask",
+   "miniatura": "b.jpg",
+   "sha256": "f576590d89e977457a77f2cedf06c8fe4008c2efc9d28271d8e0e7610b1bdf69",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/culture-2027-01-03-keep-the-tree/clean-b.png",
+    "sha256_cuadro": "f576590d89e977457a77f2cedf06c8fe4008c2efc9d28271d8e0e7610b1bdf69"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What happens to old Christmas trees? Elephants, a beach and fish",
+   "miniatura": "c.jpg",
+   "sha256": "cc476f5dec7fd5461ce57e66bc83cf8c4f6cd68bbd297c30a0cf4b39dca40ee7",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Keep the tree",
+   "fuente": {
+    "origen": "out/culture-2027-01-03-keep-the-tree/clean-c.png",
+    "sha256_cuadro": "cc476f5dec7fd5461ce57e66bc83cf8c4f6cd68bbd297c30a0cf4b39dca40ee7"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 44,
+  "a-c": 36,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "65795425f5269009"
+}

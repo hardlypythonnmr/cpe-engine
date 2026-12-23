@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "sky-2027-01-04-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T14:53:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Mars turns backwards on 10 January: the sky this week",
+   "miniatura": "../portada.jpg",
+   "sha256": "a0391233aff8ce05c6f3f09ece6a4dc527ea96d30640ce66fd77ad1c959c472f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Night sky this week, Jan 4 to 10: Mars retrograde and meteors",
+   "miniatura": "b.jpg",
+   "sha256": "b81f2087dc22e04fc098b71a08e34a2beec38448bc3da4edca13a308509df487",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/sky-2027-01-04/clean-b.png",
+    "sha256_cuadro": "b81f2087dc22e04fc098b71a08e34a2beec38448bc3da4edca13a308509df487"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Why does Mars seem to go backwards? Sky of 4 to 10 January 2027",
+   "miniatura": "c.jpg",
+   "sha256": "86b00c71b06ee55e0e0c026c23195015cbee0cd341543093ddb7d2c6eb9312e5",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Mars turns back",
+   "fuente": {
+    "origen": "out/sky-2027-01-04/clean-c.png",
+    "sha256_cuadro": "86b00c71b06ee55e0e0c026c23195015cbee0cd341543093ddb7d2c6eb9312e5"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 24,
+  "a-c": 33,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "11edca47860f5321"
+}
