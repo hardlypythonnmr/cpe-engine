@@ -639,6 +639,9 @@ def pasos_comprobar(plan, d, ahora):
             return
         plan.paso("instagram", f"token health and account @{p['usuario']} ({p['user_id']})",
                   argv=[PY, SCRIPTS["ig"], "--marca", cfg["marca_motor"], "salud"], libro=False)
+        if cfg["marca_motor"] == "naos" and "NAOS_FB_TOKEN" in p.get("opcionales", []):  # the key for library sounds
+            plan.paso("instagram-audio", "token health of NAOS_FB_TOKEN, the key for Reels with a library sound",
+                      argv=[PY, SCRIPTS["ig"], "--marca", "naos-fb", "salud"], libro=False)
     elif d == "youtube":
         plan.paso("youtube", f"read the channel of the token; expected {p['canal_id']} {p.get('handle') or ''}".rstrip(),
                   argv=[PY, SCRIPTS["canal"], "--canal", p["canal_motor"], "estado"], libro=False)

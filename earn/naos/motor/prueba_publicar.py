@@ -339,7 +339,7 @@ class TestNaos(Linea):
         plan = self.plan(modo="comprobar", slug="", donde="", entorno={})
         self.assertEqual(plan.fallas, [])
         a = self.argvs(plan)
-        self.assertEqual([x[2:] for x in a], [["--canal", "naos", "estado"], ["--marca", "naos", "salud"]])
+        self.assertEqual([x[2:] for x in a], [["--canal", "naos", "estado"], ["--marca", "naos", "salud"], ["--marca", "naos-fb", "salud"]])
 
     def test_comentario_usa_fijar(self):
         plan = self.plan(modo="comentario", donde="youtube,instagram")

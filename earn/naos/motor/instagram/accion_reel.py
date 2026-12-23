@@ -921,10 +921,18 @@ def publicar(info, d, naos=None, ruta=None):
     os.environ.pop("NAOS_IG_VIA", None)
     if via == "facebook":
         os.environ["NAOS_IG_VIA"] = "facebook"  # preparar y publicar por la misma vía: el contenedor es de esa API
-    rc, out = correr([ig, "preparar", info["slug"], info["video_url"], "--caption", cap, "--archivo", info["video"], *servido, *con_ia(info["slug"]), *audio, *en_grid(info["slug"]),
-                      *comunes], log)
-    out_preparar = out  # 20-nov: la línea AUDIO sale en preparar; `out` se pisa abajo con la salida de publicar
+    def preparar(con_audio):
+        return correr([ig, "preparar", info["slug"], info["video_url"], "--caption", cap, "--archivo", info["video"], *servido, *con_ia(info["slug"]), *con_audio, *en_grid(info["slug"]),
+                       *comunes], log)
+    rc, out = preparar(audio)
     m = re.search(r"^(\d+): FINISHED", out, re.M)
+    if via == "facebook" and (rc or not m):  # the sound's own route failed (key, limit): nothing is out yet, so the Reel goes by its usual route with its own sound
+        print("AUDIO-FALLBACK-VIA: the Facebook Login route did not prepare the Reel; it goes out with its own sound")
+        os.environ.pop("NAOS_IG_VIA", None)
+        grupo = "propio-fallback-via"
+        rc, out = preparar([])
+        m = re.search(r"^(\d+): FINISHED", out, re.M)
+    out_preparar = out  # 20-nov: la línea AUDIO sale en preparar; `out` se pisa abajo con la salida de publicar
     if rc or not m:
         sys.exit(f"preparar no terminó en FINISHED (salida {rc}); no se publicó nada")
     contenedor = m.group(1)

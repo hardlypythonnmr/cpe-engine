@@ -30,7 +30,8 @@
      "usuario": "naos.v3",
      "api": "instagram",
      "secretos": ["INSTAGRAM_TOKEN"],
-     "opcionales": ["YOUTUBE_API_KEY"],
+     "opcionales": ["YOUTUBE_API_KEY", "NAOS_FB_TOKEN"],
+     "nota_audio": "NAOS_FB_TOKEN carries a Reel with a library sound (pieza.json audio_id) through Facebook Login, same account (accion_reel.via_audio). Without it, or if it fails, the Reel goes out with its own sound.",
      "nota": "Instagram Login token; it expires 2026-12-15 (ig.py refrescar, needs N's go)."
     },
     "facebook": {

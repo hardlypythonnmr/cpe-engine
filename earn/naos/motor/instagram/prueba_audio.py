@@ -351,6 +351,39 @@ class PublicarLeeAudioDePreparar(unittest.TestCase):
         self.assertEqual((res["audio_ab"], res["audio_ig"]["audio_id"], res["reel"]), ("tendencia", "9", "https://ig/r"))
 
 
+class SonidoNaosQueFalla(unittest.TestCase):
+    """23-dic: if the sound's route (Facebook Login) cannot prepare the Reel, it goes out by the usual route with its own sound."""
+
+    def correr(self, salidas):
+        d, vistas, it = tempfile.mkdtemp(), [], iter(salidas)
+        info = {"slug": "x-px", "titulo": "t", "short_url": "", "video_url": "https://x/v.mp4", "video": "v.mp4", "cita": "ok", "version": "1"}
+
+        def falso(args, log=None):
+            vistas.append((args[1], "--audio-id" in args, os.environ.get("NAOS_IG_VIA", "")))
+            return next(it)
+        fila = {"url_reel": "https://ig/r", "contenedor": "5", "media_id": "m", "publicado_utc": "2026-12-24T14:00:00Z"}
+        with mock.patch.object(accion_reel, "audio_para_publicar", lambda s: ("tendencia", ["--audio-id", "9"])), \
+                mock.patch.object(accion_reel, "via_audio", lambda s, a: "facebook"), mock.patch.dict(os.environ), \
+                mock.patch.object(accion_reel, "correr", falso), \
+                mock.patch.object(accion_reel.registro, "vigente", lambda *a, **k: fila), \
+                mock.patch.object(accion_reel.registro, "leer", lambda *a, **k: []), contextlib.redirect_stdout(io.StringIO()):
+            return accion_reel.publicar(info, d), vistas
+
+    def test_la_via_falla_y_sale_con_su_sonido(self):
+        res, vistas = self.correr([(1, "FAIL token"), (0, "5: FINISHED\n"), (0, "publicado")])
+        self.assertEqual(vistas, [("preparar", True, "facebook"), ("preparar", False, ""), ("publicar", False, "")])
+        self.assertEqual((res["audio_ab"], res["reel"]), ("propio-fallback-via", "https://ig/r"))
+
+    def test_la_via_sirve_y_publica_por_ella(self):
+        res, vistas = self.correr([(0, 'AUDIO {"audio_id": "9"}\n5: FINISHED\n'), (0, "publicado")])
+        self.assertEqual(vistas, [("preparar", True, "facebook"), ("publicar", False, "facebook")])
+        self.assertEqual(res["audio_ab"], "tendencia")
+
+    def test_las_dos_fallan_y_no_sale_nada(self):
+        with self.assertRaises(SystemExit):
+            self.correr([(1, "no"), (1, "no")])
+
+
 class NaosPorFacebook(unittest.TestCase):
     """21-nov (seco): NAOS solo entra al piloto con encendido true, y su Reel con sonido sale por Facebook Login (naos-fb)."""
 
