@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "almanac-jan27-long-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T13:36:33Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "January 2027 astrology for all 12 signs, in six minutes",
+   "miniatura": "../portada.jpg",
+   "sha256": "33ca7cf75da3dc4d5f5914414b0459a85d47bb3d88ec099f29c42e9ca36e6c92"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Mars retrograde, full moon in Leo: a cat acts out January 2027",
+   "miniatura": "b.jpg",
+   "sha256": "8961fc5c8155d1aec937ae308999fa1a7b6dd49e84b242ee465e24c2cf32a56c",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/almanac-jan27-long/clean-b.png",
+    "sha256_cuadro": "8961fc5c8155d1aec937ae308999fa1a7b6dd49e84b242ee465e24c2cf32a56c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What could you try in January 2027? Two ideas for every sign",
+   "miniatura": "c.jpg",
+   "sha256": "10e3bda8b6e9052b8523832a6e455561e1b2642793fcfa59ce6a41a4f62d56ff",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "What's your sign?",
+   "fuente": {
+    "origen": "out/almanac-jan27-long/clean-c.png",
+    "sha256_cuadro": "10e3bda8b6e9052b8523832a6e455561e1b2642793fcfa59ce6a41a4f62d56ff"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 27,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7dd1bbeb20fc88bb"
+}

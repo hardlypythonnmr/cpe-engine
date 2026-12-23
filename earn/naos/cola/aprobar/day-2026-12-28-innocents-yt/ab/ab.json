@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2026-12-28-innocents-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:38:39Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Paper dolls on backs: Spain’s joke for 28 December",
+   "miniatura": "../portada.jpg",
+   "sha256": "b8bfc69ad8695addad4533e60f821b8100e29a6bd9114738dc2d71ac4d03088a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Why you should lend nothing in Mexico on 28 December",
+   "miniatura": "b.jpg",
+   "sha256": "b314b15cd0d6044012a8de83f1ad964ed15d5321c2c57ce6783ed275b5cc261f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2026-12-28-innocents.py@14.40s, no words",
+    "sha256_cuadro": "b314b15cd0d6044012a8de83f1ad964ed15d5321c2c57ce6783ed275b5cc261f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Llufa: the paper doll Catalonia sticks on your back",
+   "miniatura": "c.jpg",
+   "sha256": "5dbd8c27ef7e649f2a3fffdaa42a205e25c4c06de9a0a9d803c3c10faa51dca9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Check your back",
+   "fuente": {
+    "origen": "engine/films/day-2026-12-28-innocents.py@26.40s, label only",
+    "sha256_cuadro": "5dbd8c27ef7e649f2a3fffdaa42a205e25c4c06de9a0a9d803c3c10faa51dca9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 23,
+  "b-c": 18
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1054e8fbe650ef9b"
+}

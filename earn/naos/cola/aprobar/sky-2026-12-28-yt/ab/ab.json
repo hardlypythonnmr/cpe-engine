@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "sky-2026-12-28-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T13:37:46Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Night sky this week, Dec 28 to Jan 3: Quadrantids, Venus, Sirius",
+   "miniatura": "../portada.jpg",
+   "sha256": "3943f84676cb629a994a76048d72899f6f42c82e0c6f426670deb075a61b0bec"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Quadrantid meteor shower 2027: the constellation left out in 1922",
+   "miniatura": "b.jpg",
+   "sha256": "9e65bd089035b7256ba1a50a8b74df48af468820d2247dc625f4f9da4c834c8f",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/sky-2026-12-28/clean-b.png",
+    "sha256_cuadro": "9e65bd089035b7256ba1a50a8b74df48af468820d2247dc625f4f9da4c834c8f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What's in the sky tonight? Night by night, Dec 28 to Jan 3",
+   "miniatura": "c.jpg",
+   "sha256": "156dbd25ba96909545b59df5937c366acd5cff31b517538affa1c027fbd4620b",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Seven nights, twelve signs",
+   "fuente": {
+    "origen": "out/sky-2026-12-28/clean-c.png",
+    "sha256_cuadro": "156dbd25ba96909545b59df5937c366acd5cff31b517538affa1c027fbd4620b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 32,
+  "b-c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "fb30fb914f043a2d"
+}

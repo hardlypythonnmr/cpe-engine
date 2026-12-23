@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "seven-things-voiced-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T13:38:31Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Seven things you let slide in the week that doesn't count",
+   "miniatura": "../portada.jpg",
+   "sha256": "4c29cc096685c476bc244f843c5640e67a09c62d6c99dda2b3c017ad57d977f9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The week between Christmas and New Year still counts",
+   "miniatura": "b.jpg",
+   "sha256": "90b14f0b3c311ae0c9652b9becbc7a7c3d90fe207e0bfadf5ab8e8dbadf40a6e",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/seven-things-voiced/clean-b.png",
+    "sha256_cuadro": "90b14f0b3c311ae0c9652b9becbc7a7c3d90fe207e0bfadf5ab8e8dbadf40a6e"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Seven things to finish before January, ten minutes each",
+   "miniatura": "c.jpg",
+   "sha256": "4c6156d62c001c57ee9eb00342ca445f87d658ed3728a44ec563261e2bec54d5",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Still waiting",
+   "fuente": {
+    "origen": "out/seven-things-voiced/clean-c.png",
+    "sha256_cuadro": "4c6156d62c001c57ee9eb00342ca445f87d658ed3728a44ec563261e2bec54d5"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 27,
+  "b-c": 37
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "976339ac6f3b8692"
+}

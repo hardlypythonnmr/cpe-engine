@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "almanac-s08-2026-12-27-short",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:37:55Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Venus before dawn and the first meteors of 2027, with Cella's alarm",
+   "miniatura": "../portada.jpg",
+   "sha256": "19fde98f68821a8b6af82c5289897d89f4e6e4f6e1b38ca18a8a869e3fbcca5d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A bright light in the east on Sunday 3 January: that is Venus",
+   "miniatura": "b.jpg",
+   "sha256": "5726ad30da390a28b85f12801576ed063f62b5e1cc10ef7292f063dea3d83657",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/almanac-s08-2026-12-27-ig/clean-b.png",
+    "sha256_cuadro": "5726ad30da390a28b85f12801576ed063f62b5e1cc10ef7292f063dea3d83657"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you get up at 4 am for the first meteors of 2027?",
+   "miniatura": "c.jpg",
+   "sha256": "25aae2e973491cf766e5321c0cb4b3153bee539768e30e97693d100f472a6399",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Worth the alarm?",
+   "fuente": {
+    "origen": "out/almanac-s08-2026-12-27-ig/clean-c.png",
+    "sha256_cuadro": "25aae2e973491cf766e5321c0cb4b3153bee539768e30e97693d100f472a6399"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 18,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c0b0cbcf65787983"
+}

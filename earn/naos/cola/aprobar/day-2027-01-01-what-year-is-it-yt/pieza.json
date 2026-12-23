@@ -1,0 +1,73 @@
+{
+  "slug": "day-2027-01-01-what-year-is-it-yt",
+  "titulo": "What year is it in Ethiopia, Thailand and Japan?",
+  "clave": "2027-01-01|day-2027-01-01-what-year-is-it-yt",
+  "sale_utc": "2027-01-01T15:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On Friday 1 January 2027 it is 2570 in Thailand, 2083 in Nepal, 2019 in Ethiopia, 1405 in Iran, 116 on official papers in Taiwan and Reiwa 9 in Japan. By the Moon, the Jewish calendar is in 5787 and the Islamic calendar in 1448. A grey cat takes every year for a birthday cake.\n\nSources:\nhttps://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/ThaiPDF/25690175.pdf\nhttps://en.wikisource.org/wiki/Translation:Announcement_Promulgating_the_Use_of_the_First_Day_of_January_as_the_New_Year%27s_Day\nhttps://my.nepalembassy.gov.np/pages/public-holidays--2083---2026-27-/\nhttps://www.officeholidays.com/holidays/nepal/nepali-new-year\nhttps://thehimalayantimes.com/ampArticle/1037913\nhttps://allafrica.com/stories/202609110064.html\nhttps://www.ena.et/en/?p=9598\nhttps://k24.digital/lifestyle/inside-ethiopias-13-month-calendar-as-the-country-prepares-to-usher-in-2019/amp\nhttps://www.servat.unibe.ch/icl/ir00000_.html\nhttps://trend.az/iran/4258744.html\nhttps://www.aljazeera.com/news/2026/3/20/iranians-celebrate-persian-new-year-in-first-wartime-nowruz-in-decades\nhttps://www.dgpa.gov.tw/information?pid=12983&uid=82\nhttps://www.epo.org/en/searching-for-patents/helpful-resources/patent-knowledge-news/calendar-systems-and-their-role-0\nhttps://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou271.html.en\nhttps://www.nta.go.jp/english/taxes/individual/pdf/incometax_2023/10.pdf\nhttps://www.hebcal.com/converter?gd=1&gm=1&gy=2027&g2h=1\nhttps://www.chabad.org/library/article_cdo/aid/5630451/jewish/Rosh-Hashanah-2026-FAQ.htm\nhttps://www.khaleejtimes.com/uae/muharram-2026-islamic-new-year-1448-ah-june-16-start\nhttps://api.aladhan.com/v1/gToH/01-01-2027\nhttps://aa.usno.navy.mil/faq/calendars\nhttps://groups.google.com/g/linux-ethiopia/c/vZrfq2qIeMs\nhttps://docs.rs/crate/ethiopic-numerals/latest/source/README.md\nhttps://thailandfoundation.or.th/nine-auspicious-thai-desserts/\nhttps://kathmandupost.com/food/2019/10/25/getting-to-know-selroti\nhttps://www.sbs.com.au/food/recipe/ethiopian-flatbread-himbasha/7yvnh9vo3\nhttps://www.iranicaonline.org/articles/baqlava-or-baqlava/baqlava-ii-the-sweet/\nhttps://www.taipeitimes.com/News/lang/archives/2024/06/17/2003819441\nhttps://www.sbs.com.au/food/article/move-over-fruitcake-heres-the-japanese-christmas-cake/hgsx0kjnt\nhttps://aa.usno.navy.mil/api/rstt/oneday?date=2027-01-02&coords=35.68,139.69&tz=9\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WhatYearIsIt #Calendars #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby cat, takes each year for a birthday with one candle for every year. She holds one breath from place to place and swells into a round balloon, then lets it all out over a town and sits on a roof under a crescent Moon. Words say what year it is on 1 January 2027 in different places and calendars.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-01-what-year-is-it",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.54 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-01-what-year-is-it/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "what year is it",
+    "calendars",
+    "new year 2027",
+    "Ethiopian calendar",
+    "Thai calendar",
+    "Nepali calendar",
+    "Reiwa 9",
+    "pixel art",
+    "cat animation",
+    "1 January 2027"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "On 1 January 2027 it is 2019 in Ethiopia and 2570 in Thailand",
+    "c": "What year is it where you live?",
+    "rotulo": "What year"
+  },
+  "comentario_fijado": "What year is it in the calendar you grew up with?"
+}

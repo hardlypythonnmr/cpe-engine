@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "almanac-s07-2026-12-25-short",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:36:09Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "108 bells, soba and a first shrine visit: Japan turns the year",
+   "miniatura": "../portada.jpg",
+   "sha256": "78939cba0ddde7c6270bae3d5df71de64213a2d4d30406c38f81cf12808095da"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "In Japan, temple bells ring 108 times on New Year's Eve",
+   "miniatura": "b.jpg",
+   "sha256": "84385347a712d934aebb77692e1f947a0ee53de5cb832f1f28c35bef43a05c3c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/almanac-s07-2026-12-25-ig/clean-b.png",
+    "sha256_cuadro": "84385347a712d934aebb77692e1f947a0ee53de5cb832f1f28c35bef43a05c3c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What will you eat on the last night of the year?",
+   "miniatura": "c.jpg",
+   "sha256": "3451c0010db3e284c1b6b0a2ca3d7d872046a430977e3a1cabe9be1dec6d7803",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Long noodles, long year?",
+   "fuente": {
+    "origen": "out/almanac-s07-2026-12-25-ig/clean-c.png",
+    "sha256_cuadro": "3451c0010db3e284c1b6b0a2ca3d7d872046a430977e3a1cabe9be1dec6d7803"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 30,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "532624a431e2d96d"
+}

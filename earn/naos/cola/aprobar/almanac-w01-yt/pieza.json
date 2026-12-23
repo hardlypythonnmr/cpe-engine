@@ -1,0 +1,79 @@
+{
+  "slug": "almanac-w01-yt",
+  "titulo": "Astrology and sky, January 1 to 10, 2027: all 12 signs",
+  "clave": "2027-01-01|almanac-w01-yt",
+  "sale_utc": "2027-01-01T23:00:00Z",
+  "caption": "YouTube only (a medio in 16:9).",
+  "descripcion": "January 2027 astrology and sky for the first ten days of the year, 1 to 10 January, all twelve signs, in under three minutes.\nCella, a grey tabby cat, takes the Moon off a washing line, finds out that it is a ball of yarn and follows the thread through the ten days.\n\nIn the sky: the Quadrantid meteors peak on Sunday 3 January at 10:25 pm in Medellín, when the shower is not up yet there. The best hour is Monday 4 January, 4 to 5 am, under a thin Moon. Thursday 7 January has the farthest new Moon of the year. On Sunday 10 January Mars seems to stop and turn back against the stars.\n\nIn the calendars of the world: Hatsumode in Japan, the first shrine visit of the year; the Carnaval de Negros y Blancos in Pasto, in south-western Colombia; Isra and Mi'raj, which many Muslims mark on Tuesday 5 January, give or take a day; and on Thursday 7 January Christmas for the Russian, Serbian, Georgian, Ethiopian and Coptic churches, among others.\n\nFor the signs, sun or rising, one small thing each: Gemini opens a box for maybes, Libra starts a jar of family sayings, Scorpio learns the name of a neighbour's dog.\n\nTimes are Medellín time (UTC-5).\n\n0:00 New Year's Day and Hatsumode\n0:16 Carnival in Pasto, Venus before dawn\n0:30 The Quadrantids, 4 to 5 AM on Monday 4 January\n1:04 Isra and Mi'raj, and two days of paint in Pasto\n1:20 New moon and Christmas, 7 January\n1:30 Mars stops and turns back, 10 January\n1:41 The twelve signs: one small thing each\n2:38 Sunday 10 January: the thin Moon is back\n\nThis is our reading of Western astrology, offered for reflection; nothing in it is advice on health, money or law.\n\nSky positions: our computation with Skyfield on NASA JPL's DE440s ephemeris, checked against NASA JPL Horizons and the US Naval Observatory.\nQuadrantids, peak and rate: International Meteor Organization, 2027 calendar, https://www.imo.net/files/meteor-shower/cal2027.pdf\nHatsumōde: Japan Tourism Agency, https://www.mlit.go.jp/tagengo-db/en/R3-00144.html\nIsra and Mi'raj, dates by country: https://www.timeanddate.com/holidays/muslim/isra-miraj\nCarnaval de Negros y Blancos: UNESCO, Intangible Cultural Heritage, https://ich.unesco.org/en/RL/carnaval-de-negros-y-blancos-00287\nChristmas on 7 January: Al Jazeera, https://www.aljazeera.com/news/2026/1/7/why-do-250-million-christians-celebrate-christmas-on-january-7\n\nImages: stills made with Higgsfield, animated in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#astrology #January2027 #NAOSAlmanac",
+  "sintetico": true,
+  "alt": "Pixel art. Ten woollen Moons hang on a washing line over a valley of red roofs, each thinner than the last. Cella, a grey tabby cat, jumps up, takes the first one down and carries it through ten days while its lit part shrinks. She sleeps in a rocking chair on New Year's Day under a party hat, sits by a wooden gate in front of Mount Fuji, shares confetti with four cats on a square in Pasto, measures 47 degrees from the Sun to Venus in paws, counts down to meteors that are not up yet, and waits under a thin Moon with red Antares. On a wall in Pasto black hands and white hands stand on both sides of an equals sign, with one paw print each. At the new moon the ball is dark and far away on a thread. The thread then runs through twelve rooms, one for each sign, with one small joke in each: a public notebook with one step in it, a box called maybe, a book club that reads slower, four identical striped coats, a poster for a film called Fish 2, a jar of sayings, a dog's name, a sock with a house, a turntable to sit on, ten minutes with a candle, and a parade that walks backwards. At the end she sits on a sea wall after sunset and the thread leads up to the thin new crescent.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "almanac-w01",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "169.67 s, 1920x1080, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-16.6 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/almanac-w01/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "january 2027 astrology",
+    "january 2027 horoscope",
+    "weekly astrology all signs",
+    "weekly horoscope",
+    "horoscope this week",
+    "all 12 zodiac signs",
+    "mars retrograde 2027",
+    "new moon in capricorn",
+    "quadrantids 2027",
+    "orthodox christmas",
+    "january 2027 holidays",
+    "night sky january 2027",
+    "pixel art",
+    "cat animation"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat in a party hat waits for a meteor shower that is not up yet",
+    "c": "Gemini opens a maybe box, Libra a jar of sayings. And your sign?",
+    "rotulo": "Twelve tiny plans"
+  },
+  "comentario_fijado": "Which saying would go first into your family's jar?",
+  "formato": "medio",
+  "familia": "explicador"
+}

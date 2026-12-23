@@ -1,0 +1,80 @@
+{
+  "slug": "almanac-jan27-long-yt",
+  "titulo": "January 2027 astrology for all 12 signs, in six minutes",
+  "clave": "2026-12-26|almanac-jan27-long-yt",
+  "sale_utc": "2026-12-26T16:00:00Z",
+  "caption": "YouTube only (a medio in 16:9).",
+  "descripcion": "January 2027 astrology for all twelve signs, acted out in six minutes by Cella, a grey tabby cat.\nNew moon in Capricorn on 7 January, Mars retrograde from 10 January, the Sun in Aquarius from 20 January, full moon in Leo on 22 January.\n\nLook for your sun sign or your rising sign. Every sign comes up twice, once after the new moon in Capricorn and once when Aquarius season begins, and each time there is one small thing to try. Virgo invents a rule for a board game. Sagittarius counts the cats on the block. Capricorn writes its name in a new way, and Cella's name tag says Kevin.\n\nIf you were looking for a January 2027 horoscope: this one reads where the planets stand and promises nothing.\n\n0:00 January 2027: the Sun and Mercury in Capricorn\n0:22 The other planets\n0:45 New moon in Capricorn, 7 January\n1:11 Aries and Taurus\n1:27 Gemini and Cancer\n1:42 Leo and Virgo\n2:00 Libra and Scorpio\n2:15 Sagittarius and Capricorn\n2:32 Aquarius and Pisces\n2:47 Venus in Sagittarius, 7 January\n3:02 Mars retrograde in Virgo, 10 January\n3:23 Mercury in Aquarius, 13 January\n3:38 The Sun in Aquarius, 20 January\n3:49 Aquarius season: Aries and Taurus\n4:04 Aquarius season: Gemini and Cancer\n4:19 Aquarius season: Leo and Virgo\n4:34 Aquarius season: Libra and Scorpio\n4:50 Aquarius season: Sagittarius and Capricorn\n5:04 Aquarius season: Aquarius and Pisces\n5:25 Full moon in Leo, 22 January\n5:41 Mercury in Pisces, 31 January\n\nThis is our reading of Western astrology, offered for reflection; nothing in it is advice on health, money or law.\n\nDates and hours are for UTC-5 (Medellín, New York). In some places a date falls one day earlier or later: in Europe Mercury enters Pisces on 1 February. Sky positions: our computation with Skyfield on NASA JPL's DE440s ephemeris, checked against NASA JPL Horizons and the US Naval Observatory.\nImages: stills made with Higgsfield, animated in code. Music made in code. Voices are synthetic (ElevenLabs). Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#astrology #January2027 #NAOSAlmanac",
+  "sintetico": true,
+  "alt": "Pixel art film, 16:9, six minutes, with Cella, a grey tabby cat. In a small planetarium she turns a dial of the twelve signs and bats the planets into their places for January 2027. Then every sign gets its own room and its own small joke, twice: after the new moon in Capricorn on 7 January and after the Sun enters Aquarius on 20 January. She gives herself a brass sign that says Senior Director of Windowsills, runs a free shelf and lies down on it, walks four metres of a weekly walk, names a cactus Gary, and turns the moon off and on with a cord. In between come Venus, Mars, Mercury and the full moon in Leo, for which she puts a hairball in a museum. The words on screen name the sign, its house and one thing to do. It ends in the planetarium: she pulls the cord, the light goes out, and many pairs of eyes blink in the dark.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "almanac-jan27-long",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "362.50 s, 1920x1080, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/almanac-jan27-long/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "january 2027 astrology",
+    "january 2027 horoscope",
+    "january horoscope 2027",
+    "horoscope all signs",
+    "all 12 zodiac signs",
+    "2027 astrology",
+    "mars retrograde 2027",
+    "mars retrograde in virgo",
+    "new moon january 2027",
+    "new moon in capricorn",
+    "full moon in leo",
+    "aquarius season 2027",
+    "western astrology",
+    "pixel art",
+    "cat animation"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Mars retrograde, full moon in Leo: a cat acts out January 2027",
+    "c": "What could you try in January 2027? Two ideas for every sign",
+    "rotulo": "What's your sign?"
+  },
+  "comentario_fijado": "For one week, Cella's name tag says Kevin. What would yours say?",
+  "formato": "medio",
+  "familia": "explicador"
+}

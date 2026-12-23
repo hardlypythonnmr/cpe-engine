@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2026-12-27-no-laundry-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:36:46Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Rauhnächte: why the Alps hung no washing after Christmas",
+   "miniatura": "../portada.jpg",
+   "sha256": "46fff07742185e7b65c89cd08c2fc9c399ad091b51d0acbba24e7a592afdbacd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Leave washing out at Christmas and next year it’s a cowhide",
+   "miniatura": "b.jpg",
+   "sha256": "22669b9627c524712fd9885c7abb99b5dadab16db0c1d323ec4b20de03df24ed",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2026-12-27-no-laundry.py@28.95s, no words",
+    "sha256_cuadro": "22669b9627c524712fd9885c7abb99b5dadab16db0c1d323ec4b20de03df24ed"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Is your washing in? The twelve nights have begun",
+   "miniatura": "c.jpg",
+   "sha256": "e921e35f2c202fc5f3990568daf09100ba72a62eff7abecf5f087d97ea199896",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "No washing tonight",
+   "fuente": {
+    "origen": "engine/films/day-2026-12-27-no-laundry.py@17.60s, label only",
+    "sha256_cuadro": "e921e35f2c202fc5f3990568daf09100ba72a62eff7abecf5f087d97ea199896"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 26,
+  "b-c": 37
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e5d428c7079e1f74"
+}

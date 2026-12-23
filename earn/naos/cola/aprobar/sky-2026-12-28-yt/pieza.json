@@ -1,0 +1,79 @@
+{
+  "slug": "sky-2026-12-28-yt",
+  "titulo": "Night sky this week, Dec 28 to Jan 3: Quadrantids, Venus, Sirius",
+  "clave": "2026-12-27|sky-2026-12-28-yt",
+  "sale_utc": "2026-12-27T21:00:00Z",
+  "caption": "YouTube only (a medio in 16:9).",
+  "descripcion": "The night sky this week, 28 December to 3 January, one night at a time: planets rising, half a Moon, Sirius at midnight and the Quadrantid meteors.\nCella the cat takes her food bowl out every night to catch a shooting star. The second half is January 2027 astrology for all twelve signs.\n\nWhen is the Quadrantid meteor shower in 2027? It peaks on 4 January at 03:25 UTC: the night of Sunday to Monday in the Americas, Europe and Africa. From Medellín the best hour is 4 to 5 am on Monday 4 January, under a thin Moon. About 80 an hour is the number for perfect dark skies; near a city expect far fewer. The meteors carry the name of a constellation drawn in 1795 and left off the list in 1922.\n\nHours are for Medellín, Colombia. Elsewhere, give or take two hours.\n\nThe pages on the signs are our reading of Western astrology: a reading, never a prediction.\n\n0:00 Shooting stars from a lost constellation\n0:12 Monday 28 December: Jupiter, Mars and the Moon rise\n0:23 Tuesday 29 December: Saturn after dark\n0:34 Wednesday 30 December: half a Moon\n0:45 New Year's Eve: Sirius at midnight\n0:56 New Year's Day: four lights before dawn\n1:07 Saturday 2 January: Earth nearest the Sun\n1:18 Sunday 3 January: the Quadrantid meteors\n1:33 The last days of the year\n2:26 The first weekend of 2027\n3:21 January 2027 for all twelve signs\n3:44 January: where the other planets are\n4:07 New moon in Capricorn, 7 January\n4:33 Aries and Taurus\n4:50 Gemini and Cancer\n5:04 Leo and Virgo\n5:22 Libra and Scorpio\n5:37 Sagittarius and Capricorn\n5:55 Aquarius and Pisces\n6:09 Venus enters Sagittarius, 7 January\n6:24 Mars turns retrograde, 10 January\n6:45 Mercury enters Aquarius, 13 January\n7:01 Next Sunday: Mars seems to turn back\n\nSources\n- Quadrantids and their lost constellation: NASA Science, https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/\n- Quadrantids, peak and rate: International Meteor Organization, 2027 calendar, https://www.imo.net/files/meteor-shower/cal2027.pdf\n- Quadrans Muralis, 1795 to 1922: https://www.constellation-guide.com/constellations/former-constellations/quadrans-muralis/\n- Planets and Venus's distance from the Sun: JPL Horizons, https://ssd.jpl.nasa.gov/horizons/\n- Moon phases, moonrise and Earth's nearest point: US Naval Observatory, https://aa.usno.navy.mil/data/\n- Sirius at midnight on New Year's Eve: EarthSky, https://earthsky.org/astronomy-essentials/star-sirius-torchbearer-of-the-new-year/\n- How the half Moon lies: https://www.timeanddate.com/astronomy/moon/third-quarter.html\n- Mars turning back: EarthSky, https://earthsky.org/astronomy-essentials/what-is-retrograde-motion/\n- Ōmisoka and the 108 bells: https://www.nippon.com/en/nipponblog/m00060/\n- Hatsumōde: Japan Tourism Agency, https://www.mlit.go.jp/tagengo-db/en/R3-00144.html\n- New Year's Day, a holiday in Colombia: Ley 51 de 1983, https://apps.procuraduria.gov.co/gd_1952/docs/l0051_83.htm\n- January's sky positions: computed with Skyfield on NASA JPL's DE440s ephemeris\n\nStar positions: d3-celestial, BSD-3-Clause, Copyright (c) 2015, Olaf Frohn; XHIP catalogue (Anderson and Francis 2012).\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0. Voices are synthetic (ElevenLabs).\n\n#NightSky #Quadrantids #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art film of Cella, a grey tabby cat with green eyes, and her blue food bowl. On a wall above a city at night a gold constellation goes out line by line while shooting stars fall from it; she runs after them until the bowl drops over her head. Then seven nights: Jupiter, Mars and the Moon rise behind a washing line and a sock falls into the bowl; Saturn is dinner; half a Moon hangs over a valley and she rocks in the bowl like a boat; fireworks at midnight under Sirius; her face comes in upside down under Venus, the Moon, Mars and Jupiter; she sunbathes in the dark while Earth passes closest to the Sun; the lost constellation is drawn once more and falls into her bowl as seven brass sticks. She runs round the Earth to Japan for the last days of the year, pushes an alarm clock off a shelf for the first weekend, and spins the bowl as a wheel of twelve signs for January. At the end she sleeps, and the shooting star comes in through the window and drops into the bowl by itself.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "sky-2026-12-28",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "441.83 s, 1920x1080, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/sky-2026-12-28/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "night sky this week",
+    "sky events this week",
+    "what's in the sky tonight",
+    "planets visible tonight",
+    "quadrantids",
+    "quadrantid meteor shower 2027",
+    "meteor shower january 2027",
+    "meteor shower tonight",
+    "venus january 2027",
+    "sirius new year's eve",
+    "night sky january 2027",
+    "january 2027 astrology",
+    "all 12 zodiac signs",
+    "pixel art"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Quadrantid meteor shower 2027: the constellation left out in 1922",
+    "c": "What's in the sky tonight? Night by night, Dec 28 to Jan 3",
+    "rotulo": "Seven nights, twelve signs"
+  },
+  "comentario_fijado": "Where are you looking up from this week, and what is the brightest thing you can see?",
+  "formato": "medio",
+  "familia": "explicador"
+}

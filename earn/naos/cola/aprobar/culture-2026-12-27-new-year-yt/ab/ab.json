@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "culture-2026-12-27-new-year-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T13:37:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "New Year traditions around the world, in order of midnight",
+   "miniatura": "../portada.jpg",
+   "sha256": "400427e21013df48166044dd358cfa16a8ce8eccefdb7ea653e5c4052d0d2289"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The island that skipped New Year's Eve 1994, and 10 more stops",
+   "miniatura": "b.jpg",
+   "sha256": "d1e42160b73e9007ac517aaf943f2e6b68d20934f10d95c06489ca984a4423b8",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/culture-2026-12-27-new-year/clean-b.png",
+    "sha256_cuadro": "d1e42160b73e9007ac517aaf943f2e6b68d20934f10d95c06489ca984a4423b8"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What country celebrates New Year first, and who is last?",
+   "miniatura": "c.jpg",
+   "sha256": "b0756925a6b429186ba46df7f0678a7b9bcfb61864c708b507924f677fdd02ee",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "25 hours apart",
+   "fuente": {
+    "origen": "out/culture-2026-12-27-new-year/clean-c.png",
+    "sha256_cuadro": "b0756925a6b429186ba46df7f0678a7b9bcfb61864c708b507924f677fdd02ee"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 26,
+  "b-c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6cdfb2bd2607e2e0"
+}

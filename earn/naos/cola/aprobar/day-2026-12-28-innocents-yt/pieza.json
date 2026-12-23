@@ -1,0 +1,75 @@
+{
+  "slug": "day-2026-12-28-innocents-yt",
+  "titulo": "Paper dolls on backs: Spain’s joke for 28 December",
+  "clave": "2026-12-28|day-2026-12-28-innocents-yt",
+  "sale_utc": "2026-12-28T15:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "28 December is the Day of the Holy Innocents, and in Spain and Mexico it is a day for jokes. In Spain one of the most common is to stick a small paper doll on somebody’s back without them noticing. In Catalonia the doll is called llufa, a word that also means wind passed without a sound. Some newspapers print a false story on purpose.\n\nIn Mexico the rule is to lend nothing: whoever does is told they will not get it back (in the older custom the things came home later, with sweets and tiny toys). And in Tremp, in Catalonia, a giant llufa hangs from the bell tower while the children sing it up and down.\n\nThe day also remembers the children of Bethlehem who, in the Gospel of Matthew (2:16), were killed by order of Herod.\n\nSources:\nRadio Televisión Canaria: https://rtvc.es/este-28-de-diciembre-se-celebra-el-dia-de-los-santos-inocentes/\nAjuntament de Barcelona: https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/sants-innocents\nGran Diccionari de la llengua catalana: https://www.diccionari.cat/GDLC/llufa\nDiccionari català-valencià-balear: https://dcvb.iec.cat/results.asp?word=llufa\nExpansión: https://expansion.mx/actualidad/2007/12/27/la-historia-del-dia-de-los-inocentes\nMéxico Desconocido: https://www.mexicodesconocido.com.mx/dia-de-los-inocentes-origen-como-se-celebra-y-que-significa.html\nN+: https://www.nmas.com.mx/cultura/dia-de-los-inocentes-por-que-se-celebra-esta-fecha/\nNació Digital: https://naciodigital.cat/lleida/societat/laixecada-del-ninot-de-tremp-activitat-estrella-dels-sants-innocents.html\nAra: https://en.ara.cat/special-content/time-with-diverse-traditions_1_5590111.html\nEscapada amb nens: https://www.escapadaambnens.com/festival/498/aixecada-del-ninot-a-tremp-una-festa-de-nadal-amb-una-llufa-gegant/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #28December #DayOfTheInnocents #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art at dusk. Cella, a grey tabby cat with green eyes, sticks paper dolls on the backs of three cats sitting on a wall, then sits with them, unaware of the doll on her own back, which waves. She reads a front page at a kiosk, lends a chair, a door, a house, the sky and the pavement in a Mexican street, conducts a choir under a giant paper doll hanging from a bell tower, and checks over both shoulders while the doll swings to the other side.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2026-12-28-innocents",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2026-12-28-innocents/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "28 December",
+    "Day of the Innocents",
+    "Día de los Inocentes",
+    "Santos Inocentes",
+    "llufa",
+    "Spain traditions",
+    "Mexico traditions",
+    "Catalonia",
+    "Tremp",
+    "paper doll",
+    "pixel art",
+    "cat animation"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Why you should lend nothing in Mexico on 28 December",
+    "c": "Llufa: the paper doll Catalonia sticks on your back",
+    "rotulo": "Check your back"
+  },
+  "comentario_fijado": "Has anyone ever stuck something on your back? How long did it take you to find it?"
+}

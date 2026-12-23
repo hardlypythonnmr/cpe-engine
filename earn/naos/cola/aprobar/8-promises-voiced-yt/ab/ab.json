@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "8-promises-voiced-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T13:39:42Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "8 New Year promises ranked by how long they last",
+   "miniatura": "../portada.jpg",
+   "sha256": "73b4db29021c642986e25358956828b87310687d3b3906d61d73b08cbfebfe42"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The New Year promise that is gone by 8 January",
+   "miniatura": "b.jpg",
+   "sha256": "aa746944bb6ee11dab91da1aae33022b3eb7c709493fb1dd05ff30ffd5804780",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/8-promises-voiced/clean-b.png",
+    "sha256_cuadro": "aa746944bb6ee11dab91da1aae33022b3eb7c709493fb1dd05ff30ffd5804780"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "The New Year promise that lasts takes two minutes",
+   "miniatura": "c.jpg",
+   "sha256": "a6f8b8a2a9fcefef2fd28612c1ef789b4b6189313d89f8f5bf12ec985fac2627",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Gone by 8 January",
+   "fuente": {
+    "origen": "out/8-promises-voiced/clean-c.png",
+    "sha256_cuadro": "a6f8b8a2a9fcefef2fd28612c1ef789b4b6189313d89f8f5bf12ec985fac2627"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 35,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5c1da6df9f987249"
+}

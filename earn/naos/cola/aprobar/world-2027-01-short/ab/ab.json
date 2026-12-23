@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "world-2027-01-short",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:39:12Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "January 2027's big fairs: CES, Berlin, Kolkata, Paris",
+   "miniatura": "../portada.jpg",
+   "sha256": "b262d3248da22bb19cbb830b6ead9a95af60bb24a3e0f6972d98d11c8ff616a4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "At the book fair, this cat naps all the way up to the Moon",
+   "miniatura": "b.jpg",
+   "sha256": "a6a91c38601040269ccd4886b9eda953cf908cdd532a1c81ae648c3025e8c3c2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/world-2027-01.py@37.00s, no words",
+    "sha256_cuadro": "a6a91c38601040269ccd4886b9eda953cf908cdd532a1c81ae648c3025e8c3c2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which of these four fairs would you visit?",
+   "miniatura": "c.jpg",
+   "sha256": "018cbcd3a73b77fe4ba52169df238100c43a1140da25132c7266884782415bd0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Tech, food, books, dresses",
+   "fuente": {
+    "origen": "engine/films/world-2027-01.py@16.20s, label only",
+    "sha256_cuadro": "018cbcd3a73b77fe4ba52169df238100c43a1140da25132c7266884782415bd0"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 30,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "de6ec2a04237a326"
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "8-promises-voiced-yt",
+  "titulo": "8 New Year promises ranked by how long they last",
+  "clave": "2026-12-31|8-promises-voiced-yt",
+  "sale_utc": "2026-12-31T14:00:00Z",
+  "caption": "YouTube only (a medio in 16:9).",
+  "descripcion": "Eight New Year promises, ranked by how long they last. A one is gone by 8 January. A ten is still here next December.\n\nCella, a grey tabby who has made most of them, goes from \"a completely different person, starting at midnight\" to one small step tied to something you already do every day. Every promise in the list was made sincerely.\n\nThe scores and the ranking are Cella's opinion, and nothing in it is a study. What the ones that last share, by her reading: they are small, specific, and have a paper or a person attached.\n\n0:00 The date and the rules\n0:38 #8 The New Person\n1:07 #7 Never Late Again\n1:36 #6 Reply to Everything\n2:06 #5 Stop Complaining\n2:36 #4 Call a Friend\n3:05 #3 Say No on Time\n3:38 #2 Finish One Thing\n4:10 #1 The Two-Minute Step\n4:46 #0 This ranking, and what lasts\n\n#NewYear #NewYearsResolutions #NAOS\n\nImages: stills made with Higgsfield, animated in code. Voice made with ElevenLabs, music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.",
+  "sintetico": true,
+  "alt": "A pixel-art film of 5 minutes 34 seconds over a recorded voice. Cella, a grey tabby cat, ranks eight New Year promises by how long they last, and the number and score of each stand large on the screen. Each promise is a short story told by what the cat does: she admires herself in a mirror, stretches all day beside her running shoes, pushes a door that says pull, sorts letters that keep arriving, rings a bell and waits for a friend who arrives by snail, hangs one star at a time, and builds one small step with a note on it. It ends with her list, approved in court, and a run to the top of a mountain.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "8-promises-voiced",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "333.92 s, 1920x1080, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.2 dBFS; Voice made with ElevenLabs, music made in code."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "no study and no figure is claimed: the ranking is said as Cella's opinion, in the voice and in the description; the words are the recorded voice of the version approved before, unchanged"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "new year resolutions",
+    "new year promises",
+    "new year resolutions ranked",
+    "why resolutions fail",
+    "how to keep new year resolutions",
+    "two minute rule",
+    "small habits",
+    "finish one thing",
+    "say no",
+    "new year 2027",
+    "pixel art",
+    "pixel art cat",
+    "cozy pixel art",
+    "Cella",
+    "NAOS"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The New Year promise that is gone by 8 January",
+    "c": "The New Year promise that lasts takes two minutes",
+    "rotulo": "Gone by 8 January"
+  },
+  "comentario_fijado": "What did you promise last year, and which week did it leave?",
+  "formato": "medio",
+  "familia": "recopilacion"
+}

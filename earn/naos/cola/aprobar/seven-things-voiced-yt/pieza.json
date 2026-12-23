@@ -1,0 +1,80 @@
+{
+  "slug": "seven-things-voiced-yt",
+  "titulo": "Seven things you let slide in the week that doesn't count",
+  "clave": "2026-12-28|seven-things-voiced-yt",
+  "sale_utc": "2026-12-28T14:00:00Z",
+  "caption": "YouTube only (a medio in 16:9).",
+  "descripcion": "The week between Christmas and New Year has no deadlines, so seven things slide: a message, a favor, a borrowed thing, a vague yes, a decision, a list item and a small apology.\n\nCella, a grey tabby with a crown that never sits straight, goes through all seven: what each one costs the person on the other end, and a fix that takes ten minutes. Where there is a study, it is named below. The rest is Cella's opinion.\n\nFor whoever is holding something for January.\n\n0:00 The week that does not count\n0:47 1 · The message\n1:40 2 · The favor\n2:26 3 · The borrowed thing\n3:12 4 · The vague yes\n3:58 5 · The decision\n4:41 6 · The list\n5:39 7 · The apology\n6:35 The drawer, checked\n\nThe study\nMasicampo EJ, Baumeister RF (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667-683: https://doi.org/10.1037/a0024192\nIn it, unfinished goals kept intruding on people's thoughts during other tasks, and writing a specific plan made those intrusions go away.\n\n#NewYear #Habits #NAOS\n\nImages: stills made with Higgsfield, animated in code. Voice made with ElevenLabs, music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.",
+  "sintetico": true,
+  "alt": "Pixel art over a spoken essay. Cella, a grey tabby, climbs out of a small black box that wears a golden crown on a moonlit stage, and puts the crown on crooked. Then short scenes follow the seven things she lets slide: a message, a favor, a borrowed thing, a vague yes, a decision, a list and an apology. At the end she gets back into the box, the crown hops back on top and two green eyes open in it.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "seven-things-voiced",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "500.00 s, 1920x1080, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.8 dBFS; Voice made with ElevenLabs, music made in code."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "the words are the recorded voice of the version approved before, unchanged; its one study (Masicampo and Baumeister 2011) is in the description; the rest is said as Cella's opinion"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "week between christmas and new year",
+    "things to do before new year",
+    "unfinished tasks",
+    "how to stop procrastinating",
+    "reply to messages late",
+    "how to apologize",
+    "end of year reset",
+    "new year",
+    "self awareness",
+    "habits",
+    "pixel art",
+    "pixel art cat",
+    "cozy pixel art",
+    "Cella",
+    "NAOS"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The week between Christmas and New Year still counts",
+    "c": "Seven things to finish before January, ten minutes each",
+    "rotulo": "Still waiting"
+  },
+  "comentario_fijado": "Which of the seven is yours? Cella's is the borrowed thing. It has been on the shelf since spring.",
+  "formato": "medio",
+  "familia": "explicador"
+}

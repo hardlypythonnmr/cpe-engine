@@ -1,0 +1,68 @@
+{
+  "slug": "world-2027-01-short",
+  "titulo": "January 2027's big fairs: CES, Berlin, Kolkata, Paris",
+  "clave": "2026-12-30|world-2027-01-short",
+  "sale_utc": "2026-12-30T16:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella visits CES in Las Vegas (6 to 9 January 2027), Grüne Woche in Berlin (15 to 24), the Kolkata Book Fair (22 January to 3 February) and Paris couture (25 to 28). Dates can change:\nhttps://www.ces.tech/\nhttps://www.gruenewoche.de/en\nhttps://www.kolkatabookfair.net/\nhttps://www.fhcm.paris/en/next-dates\n\nFor whoever likes a new city every week.\n\nImages: stills made with Higgsfield, animated in code. Voice made with ElevenLabs. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #January2027Events #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat, crosses a tech hall in Las Vegas on a robot vacuum, breaks through a wall of cheese in Berlin and hangs from a garland of sausages, sleeps on a growing tower of books in Kolkata until she reaches the full Moon, and rides the train of a dress in Paris while a front row of rats holds up scores. Big words give each fair and its dates: CES, 6 to 9 January; Grüne Woche, 15 to 24 January; Kolkata Book Fair, 22 January to 3 February; haute couture, 25 to 28 January.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "world-2027-01",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "59.96 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -2.6 dBFS; Voice made with ElevenLabs."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "the four dates and the fair's own description come from each organiser's page (links in the description), as in the version approved before; read again 22-dec-2026"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "january 2027 events",
+    "cat animation",
+    "pixel art",
+    "ces 2027",
+    "kolkata book fair"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "At the book fair, this cat naps all the way up to the Moon",
+    "c": "Which of these four fairs would you visit?",
+    "rotulo": "Tech, food, books, dresses"
+  },
+  "comentario_fijado": "Which city do you want to see in 2027?"
+}

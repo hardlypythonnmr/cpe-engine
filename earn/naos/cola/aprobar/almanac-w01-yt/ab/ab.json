@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "almanac-w01-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "largo",
+ "hecho_utc": "2026-12-23T13:40:11Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Astrology and sky, January 1 to 10, 2027: all 12 signs",
+   "miniatura": "../portada.jpg",
+   "sha256": "5e53922b036bbc895aa82c236bdf8dfc9ca993c705dd5bf54c59fa329f004fe5"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat in a party hat waits for a meteor shower that is not up yet",
+   "miniatura": "b.jpg",
+   "sha256": "83a2245ac6df439c3999dcda0157e4e140b7ac92e2f0d0c75a53ecaf8da1c9bf",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/almanac-w01/clean-b.png",
+    "sha256_cuadro": "83a2245ac6df439c3999dcda0157e4e140b7ac92e2f0d0c75a53ecaf8da1c9bf"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Gemini opens a maybe box, Libra a jar of sayings. And your sign?",
+   "miniatura": "c.jpg",
+   "sha256": "b7a11b79f8bf302cb71a3e9d7685dac7267f6da7cebe92ee031a3f428a05e0ea",
+   "tam": [
+    1280,
+    720
+   ],
+   "rotulo": "Twelve tiny plans",
+   "fuente": {
+    "origen": "out/almanac-w01/clean-c.png",
+    "sha256_cuadro": "b7a11b79f8bf302cb71a3e9d7685dac7267f6da7cebe92ee031a3f428a05e0ea"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 26,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8affa3695e251170"
+}
