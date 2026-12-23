@@ -1,0 +1,36 @@
+{
+ "slug": "sara-txt2-1228-1200-s-q",
+ "titulo": "vale me mandó una foto de la caja abierta.",
+ "clave": "2026-12-28|sara-txt2-1228-1200-s-q",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: vale me mandó una foto de la caja abierta. la llamé siete veces y no contesta. voy en un taxi, en ropa de entrenar, y ya le conté todo al conductor. él también está bravo con vale.",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "sale_utc": "2026-12-28T17:00:00Z",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}

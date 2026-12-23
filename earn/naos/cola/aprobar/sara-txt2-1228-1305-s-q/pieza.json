@@ -1,0 +1,36 @@
+{
+ "slug": "sara-txt2-1228-1305-s-q",
+ "titulo": "era una caja de zapatos.",
+ "clave": "2026-12-28|sara-txt2-1228-1305-s-q",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: era una caja de zapatos. vale la pintó, le puso candado y la envejeció con tinto durante dos días. me recibió con un letrero de «inocente» y una torta. la odio. repetí torta.",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "sale_utc": "2026-12-28T18:05:00Z",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}
