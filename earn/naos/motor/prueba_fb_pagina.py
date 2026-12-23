@@ -349,6 +349,16 @@ class Sara(Base):
                            base=base, salida=self.out, marca="sara")
 
     # ---- se niega
+    def test_etiqueta_ia_usa_pagina_y_post(self):
+        """Un Reel devuelve el id suelto: la etiqueta va a {page}_{post}. Un id que ya lo trae queda igual."""
+        rutas = []
+        m = fb.Pagina.__new__(fb.Pagina)
+        m.pagina, m.token_pagina = PAGINA_SARA, lambda: "t"
+        m._llamar = lambda metodo, ruta, params=None, token=None, graph=None: rutas.append(ruta) or {"success": True}
+        m.etiqueta_ia("555")
+        m.etiqueta_ia(f"{PAGINA_SARA}_7")
+        self.assertEqual(rutas, [f"{PAGINA_SARA}_555", f"{PAGINA_SARA}_7"])
+
     def test_se_niega_una_pieza_que_no_es_de_sara(self):
         for slug, marca in (("dd-cierre", "sara"), ("naos-x", "naos"), ("mercury-x", "mercury")):
             s = self.pieza_sara(slug=slug, marca=marca)
