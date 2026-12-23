@@ -947,8 +947,22 @@ def publicar(info, d, naos=None, ruta=None):
            "media_id": fila["media_id"], "publicado_utc": fila["publicado_utc"], "version": info["version"]}
     res.update(audio_de_salida(grupo, out_preparar))
     escribir_json(os.path.join(d, "resultado.json"), res)
+    anotar_audio(info, res)
     print(f"publicado: {res['reel']}")
     return res
+
+
+def anotar_audio(info, res):
+    """Which sound played goes into the piece's estado.json, which the Action saves to main (publicar.py never calls `aplicar`,
+    so until 23-dec-2026 it was lost). The Reel is already out here: a failure to note it only warns."""
+    ruta_e = os.path.join(os.path.dirname(info.get("video") or ""), "estado.json")
+    try:
+        e = leer_json(ruta_e) if res.get("audio_ab") else None
+        if e:
+            e.update({k: res[k] for k in ("audio_ab", "audio_ig", "audio_error") if res.get(k)})
+            escribir_json(ruta_e, e)
+    except (OSError, ValueError, TypeError) as x:
+        print(f"AVISO: could not note the sound of {info.get('slug')} in estado.json ({x})")
 
 
 def cerrar(info, d, naos=None):

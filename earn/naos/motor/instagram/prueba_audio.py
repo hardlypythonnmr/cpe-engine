@@ -379,6 +379,19 @@ class SonidoNaosQueFalla(unittest.TestCase):
         self.assertEqual(vistas, [("preparar", True, "facebook"), ("publicar", False, "facebook")])
         self.assertEqual(res["audio_ab"], "tendencia")
 
+    def test_el_sonido_queda_en_estado(self):
+        d = tempfile.mkdtemp()
+        ruta = os.path.join(d, "estado.json")
+        accion_reel.escribir_json(ruta, {"estado": "aprobado"})
+        info = {"slug": "x-px", "video": os.path.join(d, "video.mp4")}
+        accion_reel.anotar_audio(info, {"audio_ab": "tendencia", "audio_ig": {"audio_id": "9"}})
+        self.assertEqual(accion_reel.leer_json(ruta), {"estado": "aprobado", "audio_ab": "tendencia", "audio_ig": {"audio_id": "9"}})
+        accion_reel.anotar_audio(info, {"reel": "https://ig/r"})  # no sound group: nothing changes
+        self.assertEqual(accion_reel.leer_json(ruta)["audio_ab"], "tendencia")
+        os.remove(ruta)
+        accion_reel.anotar_audio(info, {"audio_ab": "tendencia"})  # no estado.json: no error, no new file
+        self.assertFalse(os.path.exists(ruta))
+
     def test_las_dos_fallan_y_no_sale_nada(self):
         with self.assertRaises(SystemExit):
             self.correr([(1, "no"), (1, "no")])
