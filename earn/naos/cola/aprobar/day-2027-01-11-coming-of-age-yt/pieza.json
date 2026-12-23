@@ -1,0 +1,74 @@
+{
+  "slug": "day-2027-01-11-coming-of-age-yt",
+  "titulo": "Coming of Age Day in Japan: adult at 18, party at 20",
+  "clave": "2027-01-11|day-2027-01-11-coming-of-age-yt",
+  "sale_utc": "2027-01-11T15:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Coming of Age Day is a public holiday in Japan, on the second Monday of January: in 2027 it is the 11th. Since April 2022 people there are adults at 18 and can sign their own phone contract, but the ceremony is often still for those who turn 20, because at 18 many are sitting their exams. In snowy Akita Prefecture it is hard to reach the hall in festive dress in January, and 14 cities, towns and villages held theirs on 15 August 2026. The kimono with the long sleeves is the furisode, by tradition for unmarried women.\n\nSources:\nhttps://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html\nhttps://www.nippon.com/en/japan-data/h01285/official-age-of-adulthood-in-japan-lowered-to-18.html\nhttps://houseikyoku.sangiin.go.jp/column/column049.htm\nhttps://www.nippon.com/ja/japan-glances/jg00064/\nhttps://www.sakigake.jp/news/article/20260815AK0041/\nhttps://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/\nhttps://web.mit.edu/jpnet/kimono/woman-sleeve.html\nhttps://collections.vam.ac.uk/item/O1371777/\nhttps://collections.vam.ac.uk/item/O19014/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ComingOfAgeDay #ComingOfAgeDayJapan #NAOS",
+  "sintetico": true,
+  "alt": "Pixel film. Cella, a grey tabby cat with the number 18 on a tag, stamps papers with a red paw and walks over seven phone contracts until all the phones ring. At the door of a party a black cat with a white moustache points at the number 20. In the snow of Akita she waits until August with a kitten marked 2 on her head, and eighteen plus two is let in. At the end the two of them swing on the long sleeves of a red kimono.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-11-coming-of-age",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-11-coming-of-age/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "coming of age day",
+    "coming of age day japan",
+    "seijin no hi",
+    "japan age of adulthood",
+    "furisode",
+    "kimono sleeves",
+    "akita japan",
+    "japanese holidays",
+    "11 january",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "In snowy Akita many towns hold the coming-of-age party in August",
+    "c": "When did you feel grown up?",
+    "rotulo": "Adult, no party"
+  },
+  "comentario_fijado": "When did you feel grown up: at 18, at 20, or are you still waiting?"
+}

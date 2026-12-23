@@ -1,0 +1,67 @@
+{
+  "slug": "did-you-see-it-yt",
+  "titulo": "Did you see the Moon smile?",
+  "clave": "2027-01-09|did-you-see-it-yt",
+  "sale_utc": "2027-01-09T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Two or three days after the new Moon a very thin Moon hangs low in the west after sunset, and in some places it lies on its back like a smile. Cella and a kitten try it too.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CrescentMoon #MoonTonight #NAOS",
+  "sintetico": true,
+  "alt": "Dusk over a valley town. A very thin young Moon lies on its back low over the hills, like a smile. Cella, a grey tabby, and a small cream kitten sit on the ridge of a roof and look at it. Then Cella lies on her back, bends into the same curve and rocks, and the kitten does it too. The words on screen: Did you see it? The moon was smiling.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "did-you-see-it",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "4.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/did-you-see-it/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "crescent moon",
+    "moon tonight",
+    "cat animation",
+    "pixel art"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A thin Moon on its back, and two cats copying it",
+    "c": "Look west after sunset: can you find the smile?",
+    "rotulo": "The Moon was smiling"
+  },
+  "comentario_fijado": "Did you see it from where you are?"
+}

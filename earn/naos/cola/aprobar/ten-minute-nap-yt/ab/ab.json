@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "ten-minute-nap-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me taking a ten minute nap",
+   "miniatura": "../portada.jpg",
+   "sha256": "7ebc9385b57135d028f8444ad668ac362535410e029d8c2784ad86bfbe53a1ff"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "By five o'clock the sleeping cat is folded like a shirt",
+   "miniatura": "b.jpg",
+   "sha256": "642a371fee227b9b2ea5ee887310df73882b28c7515c8f9dc934c4077f2b75e5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/ten-minute-nap.py@10.20s, no words",
+    "sha256_cuadro": "642a371fee227b9b2ea5ee887310df73882b28c7515c8f9dc934c4077f2b75e5"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What time did your last nap end?",
+   "miniatura": "c.jpg",
+   "sha256": "a1cef3aa6d611908d3e5c2eb4db00e9c38cc5c91f9468798e740e5251d2bf248",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Just ten minutes",
+   "fuente": {
+    "origen": "engine/films/ten-minute-nap.py@9.10s, label only",
+    "sha256_cuadro": "a1cef3aa6d611908d3e5c2eb4db00e9c38cc5c91f9468798e740e5251d2bf248"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 31,
+  "b-c": 38
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "768c493d1ed1151f"
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "one-more-kilo-yt",
+  "titulo": "Progressive overload explained by a cat and one kitten",
+  "clave": "2027-01-06|one-more-kilo-yt",
+  "sale_utc": "2027-01-06T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Progressive overload, explained on a rooftop. Same weight every week, and two neighbours noticed. Then the extra kilo turns up on its own feet and sits on the bar.\n\nWhat is progressive overload? Slowly asking a bit more of your muscles over time: more weight, more reps or more sets. There's no fixed schedule. A common approach is to add reps first and move up in weight once the top of your rep range feels solid. Small jumps count. One kilo counts.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ProgressiveOverload #StrengthTraining #NAOS",
+  "sintetico": true,
+  "alt": "A rooftop gym at sunset. Cella, a grey tabby, presses the same barbell while a pink sphynx and an orange cat watch and whisper that she knows they see her. A cream kitten hops onto the bar and gets a tag that says +1 kg. Cella presses the bar with the kitten on it.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "one-more-kilo",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "progressive overload",
+    "strength training",
+    "gym humor",
+    "cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Same weight every week, and the neighbours noticed",
+    "c": "When did you last add one kilo?",
+    "rotulo": "+1 kitten"
+  },
+  "comentario_fijado": "When did you last add weight to your main lift? Be honest."
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "bed-by-ten-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:48Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me going to bed early tonight",
+   "miniatura": "../portada.jpg",
+   "sha256": "33a12b91a824b486675c5912d27426c1a02cdd3e79ce40af9ec289e18d4966c9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The sheep give up waiting for the cat and go to bed early",
+   "miniatura": "b.jpg",
+   "sha256": "91fd7b838bd4165e4edca6dbfe96fe5dccb6855d1b72d334c9a82eb0cc0f64aa",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/bed-by-ten.py@7.60s, no words",
+    "sha256_cuadro": "91fd7b838bd4165e4edca6dbfe96fe5dccb6855d1b72d334c9a82eb0cc0f64aa"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How late is your early night?",
+   "miniatura": "c.jpg",
+   "sha256": "8340c352708531611467ec21682bd6b9a58536a0a730e6cd917efac36a35438b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's 1:07 AM",
+   "fuente": {
+    "origen": "engine/films/bed-by-ten.py@9.30s, label only",
+    "sha256_cuadro": "8340c352708531611467ec21682bd6b9a58536a0a730e6cd917efac36a35438b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 29,
+  "b-c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bf98f9ee7ea91acb"
+}

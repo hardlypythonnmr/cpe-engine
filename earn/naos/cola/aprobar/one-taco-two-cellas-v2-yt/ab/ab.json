@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "one-taco-two-cellas-v2-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:16Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Splitting one taco with a friend",
+   "miniatura": "../portada.jpg",
+   "sha256": "4f1a2a89d893d20d3fa13400542abfbd363807fea2c81dd6c36deeecff8b1901"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two cats are so polite that their taco ends up under a crown",
+   "miniatura": "b.jpg",
+   "sha256": "6c0c76522d04b9f88469f120ede4897e4e948ed35a5e48c9440f688c22bd6765",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/one-taco-two-cellas-v2.py@8.00s, no words",
+    "sha256_cuadro": "6c0c76522d04b9f88469f120ede4897e4e948ed35a5e48c9440f688c22bd6765"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who do you split your food with?",
+   "miniatura": "c.jpg",
+   "sha256": "061d03ab6c63724a830b56357fa59420a6b3f741144e71901f15a03b6db533c9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Half for you",
+   "fuente": {
+    "origen": "engine/films/one-taco-two-cellas-v2.py@13.00s, label only",
+    "sha256_cuadro": "061d03ab6c63724a830b56357fa59420a6b3f741144e71901f15a03b6db533c9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 31,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1ea92e8aef1ab1d8"
+}

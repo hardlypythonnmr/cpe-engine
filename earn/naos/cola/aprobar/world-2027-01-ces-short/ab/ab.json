@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "world-2027-01-ces-short",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:36Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "CES 2027 in Las Vegas: 6 to 9 January",
+   "miniatura": "../portada.jpg",
+   "sha256": "089bcc91a5d5b9e794ee33b6813f9e2db5c6b15500b22c017790896f6585c7c5"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Riding a robot vacuum, one cat leads a parade of tiny drones",
+   "miniatura": "b.jpg",
+   "sha256": "a9bfaf7350336f47b5fcba49b8d797e6af4a6178776056ba3a6c0964f2edef84",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/world-2027-01-ces.py@9.80s, no words",
+    "sha256_cuadro": "a9bfaf7350336f47b5fcba49b8d797e6af4a6178776056ba3a6c0964f2edef84"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What would you make a robot do first?",
+   "miniatura": "c.jpg",
+   "sha256": "2f30d5490214d1221e700b32089daefdeb46249d89eb8f1e4c508e20fb95f335",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "First one up",
+   "fuente": {
+    "origen": "engine/films/world-2027-01-ces.py@11.80s, label only",
+    "sha256_cuadro": "2f30d5490214d1221e700b32089daefdeb46249d89eb8f1e4c508e20fb95f335"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 20,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ce59947d00a66f6b"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "name-on-the-tip-yt",
+  "titulo": "Me trying to remember a name",
+  "clave": "2027-01-05|name-on-the-tip-yt",
+  "sale_utc": "2027-01-05T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "At a party Cella meets a cat whose sticker says Mark. She tries Mark, Matt and Mike while little letters fall out of her ear, gives up, and then sees the sticker.\n\nFor the friend who says it starts with an M.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ForgettingNames #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "At a party under a mirror ball, Cella, a grey tabby, meets a big brown cat who wears a sticker with his name: Mark. She thinks: Mark? Then she hops with her head to one side and small letters fall out of her ear: Matt? She shakes like a wet dog and more letters fly around: Mike? She lies down among them and says: forget it. Then she sees the sticker, her eyes go wide, and she says: Mark! They laugh together. The words on screen: me trying to remember a name.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "name-on-the-tip",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "forgetting names",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "party"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Letters fall out of a cat's ear while she hunts for a name",
+    "c": "Forgot their name: what do you call them?",
+    "rotulo": "Mark? Matt? Mike?"
+  },
+  "comentario_fijado": "Which name do you mix up the most?"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "ten-minute-nap-yt",
+  "titulo": "Me taking a ten minute nap",
+  "clave": "2027-01-05|ten-minute-nap-yt",
+  "sale_utc": "2027-01-05T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella lies down on warm laundry at 2:00 for a short nap. The clock jumps, the shirts get folded one by one, and at 5:00 Cella is folded on top of the pile too.\n\nFor the friend whose ten minute nap eats the afternoon.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #TenMinuteNap #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "In a laundromat, in daylight, Cella, a grey tabby, lies down on the warm laundry in her basket. The clock says 2:00. It jumps to 2:10, 2:50, 3:30, 4:10 and 5:00, and at every jump the window grows darker and one more shirt lies folded on the table while she sleeps on. At five the snoring comes from the pile: she has been folded too, and lies on top like a shirt. She opens her eyes. The words on screen go from: me taking a ten minute nap, to: ten minutes ago: three hours.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "ten-minute-nap",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "ten minute nap",
+    "funny cat animation",
+    "pixel art",
+    "nap",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "By five o'clock the sleeping cat is folded like a shirt",
+    "c": "What time did your last nap end?",
+    "rotulo": "Just ten minutes"
+  },
+  "comentario_fijado": "Can you nap anywhere, or only in bed?"
+}

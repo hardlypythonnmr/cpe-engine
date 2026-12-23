@@ -1,0 +1,68 @@
+{
+  "slug": "bed-by-ten-yt",
+  "titulo": "Me going to bed early tonight",
+  "clave": "2027-01-06|bed-by-ten-yt",
+  "sale_utc": "2027-01-06T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella means to sleep early but stays on her phone. The sheep give up waiting to be counted and fall asleep around her, and at 1:07 only Cella is awake.\n\nFor the friend who said goodnight hours ago.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #GoingToBedEarly #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, sits in bed with her phone under a clock that says 9:58 while a sheep jumps right over her head to be counted, and she does not look up. The clock goes to 10:01, 10:04 and 10:07, and the next sheep give up, put on nightcaps and fall asleep around her, one of them on her pillow. At 1:07 the bed is full of sleeping sheep and only Cella is awake. The words change from: me going to bed early tonight, to: it's 1:07 AM.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "bed-by-ten",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "going to bed early",
+    "funny cat animation",
+    "pixel art",
+    "counting sheep",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The sheep give up waiting for the cat and go to bed early",
+    "c": "How late is your early night?",
+    "rotulo": "It's 1:07 AM"
+  },
+  "comentario_fijado": "Do you count sheep, or something else?"
+}

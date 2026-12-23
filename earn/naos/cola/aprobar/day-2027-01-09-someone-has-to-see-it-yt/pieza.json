@@ -1,0 +1,75 @@
+{
+  "slug": "day-2027-01-09-someone-has-to-see-it-yt",
+  "titulo": "Crescent tonight: look west after sunset, 9 January 2027",
+  "clave": "2027-01-09|day-2027-01-09-someone-has-to-see-it-yt",
+  "sale_utc": "2027-01-09T15:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "For thousands of years a month began when somebody saw the thin new Moon. In Assyria the watchers wrote to the king when clouds hid it, and in ancient Jerusalem the witnesses who had seen it were given a feast. Many Muslims still begin a month with a sighting. Sha'ban starts on 9 or 10 January, by country. In Cape Town the maankykers look. On 9 January 2027 the Moon is about 3% lit and stands low in the west after sunset.\n\nSources:\nhttps://www.lmu.de/en/about-lmu/structure/central-university-administration/media-relations-and-communications/research-magazine/rhythm-01-2026/mesopotamia/\nhttps://en.wikipedia.org/wiki/Islamic_calendar\nLetter, tr. Morris Jastrow, 1915: https://archive.org/details/civilizationofba00jastuoft\nhttps://brunelleschi.imss.fi.it/galileopalazzostrozzi/object/TabletWithLetterToAssyrianKingEsarhaddon2.html\nhttps://www.jewishvirtuallibrary.org/tractate-rosh-hashana-chapter-2\nhttps://www.mishnah.org/?p=965\nhttps://www.aljazeera.com/features/longform/2023/4/12/south-africa-men-who-sight-the-moon\nhttps://www.vocfm.co.za/?p=46995\nhttps://www.moongiant.com/phase/1/9/2027/\nhttps://www.timeanddate.com/moon/phases/south-africa/cape-town?year=2027\nhttps://www.khaleejtimes.com/ramadan/ramadan-2027-qatar-reveals-likely-date-of-rajab\nhttps://jamiat.org.za/monthly-islamic-calendar/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #NewMoonJanuary2027 #CrescentMoon #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. On a snowy wall under a pink evening sky, a grey striped cat looks at a thin new Moon and a board on a post flips from December to January. Then she takes a giant croissant, a banana, a slice of melon and a prawn in the sky for the Moon; the board flips through a whole year and her pile of empty plates grows. The last Moon is a big brown cat asleep in a hammock. At the end a dark cat, who has been looking west all the time, gets a dinner on his head.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-09-someone-has-to-see-it",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "34.17 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-09-someone-has-to-see-it/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "new moon January 2027",
+    "crescent moon",
+    "moon tonight",
+    "moon sighting",
+    "maankykers",
+    "Cape Town",
+    "Assyria",
+    "Rosh Hashanah Mishnah",
+    "lunar calendar",
+    "astronomy",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Witnesses who saw the new Moon were given a feast in Jerusalem",
+    "c": "Who sees the new Moon first in your house?",
+    "rotulo": "Somebody saw it"
+  },
+  "comentario_fijado": "Who sees the new Moon first in your house?"
+}

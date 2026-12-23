@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "did-you-see-it-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:48:13Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Did you see the Moon smile?",
+   "miniatura": "../portada.jpg",
+   "sha256": "42bc91a550ad86f9030ff6c859ff229c22a2b39bc45fc3277872e741b583d2c2"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A thin Moon on its back, and two cats copying it",
+   "miniatura": "b.jpg",
+   "sha256": "3ad4b9a8a3e02ecac2320683f50db5427206ee4baba599f6905f86c537c3e5ba",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/did-you-see-it.py@3.40s, no words",
+    "sha256_cuadro": "3ad4b9a8a3e02ecac2320683f50db5427206ee4baba599f6905f86c537c3e5ba"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Look west after sunset: can you find the smile?",
+   "miniatura": "c.jpg",
+   "sha256": "fb5b21f6d9c2d22e7bd80f95c60cf8cbcddcbe4b8eb10fbe01e1a014c843d35c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "The Moon was smiling",
+   "fuente": {
+    "origen": "engine/films/did-you-see-it.py@1.85s, label only",
+    "sha256_cuadro": "fb5b21f6d9c2d22e7bd80f95c60cf8cbcddcbe4b8eb10fbe01e1a014c843d35c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 24,
+  "a-c": 34,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0f0da08fda35909d"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "volvelle-tc-2027-01-12-short-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:48:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Moon phase tonight, 12 January 2027: waxing crescent, 23% lit",
+   "miniatura": "../portada.jpg",
+   "sha256": "38ed551f00ba371480961f6aa51cfbc2c73d18a72d56be3a9e09d56a99b233c7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Our ring is blank today. In Algeria it is Amazigh New Year",
+   "miniatura": "b.jpg",
+   "sha256": "22b13b82ca9240af52298ee57f6b8769424807332d97d85856e83c4221dc0a03",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-12-short/clean-b.png",
+    "sha256_cuadro": "22b13b82ca9240af52298ee57f6b8769424807332d97d85856e83c4221dc0a03"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who taught you to make coffee?",
+   "miniatura": "c.jpg",
+   "sha256": "6d0da9ae316c8c653bbc79d7e0fcf1376dc47c62b3eeacf120751f02e2400fc9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "A blank day",
+   "fuente": {
+    "origen": "out/volvelle-tc-2027-01-12-short/clean-c.png",
+    "sha256_cuadro": "6d0da9ae316c8c653bbc79d7e0fcf1376dc47c62b3eeacf120751f02e2400fc9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 6,
+  "a-c": 10,
+  "b-c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3d2c16db84e5eb96"
+}

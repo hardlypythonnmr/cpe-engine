@@ -1,0 +1,75 @@
+{
+  "slug": "volvelle-tc-2027-01-12-short-yt",
+  "titulo": "Moon phase tonight, 12 January 2027: waxing crescent, 23% lit",
+  "clave": "2027-01-12|volvelle-tc-2027-01-12-short-yt",
+  "sale_utc": "2027-01-12T19:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "12 January 2027: blank on our ring, and Yennayer, the Amazigh New Year, in Algeria. The Moon is a waxing crescent, 23% lit at nine in the evening in Medellín. Cella runs through the whole month as fast as she can, and when it stops it is still the 12th.\n\nSources:\nhttps://www.officeholidays.com/countries/algeria/2027\nhttps://en.wikipedia.org/wiki/Yennayer\nhttps://ssd.jpl.nasa.gov/horizons/\nhttps://aa.usno.navy.mil/data/MoonPhases\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Yennayer #Yennayer2027 #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Night on a roof terrace. The Moon, a crescent on a dark ball, sits in a brass stand with a hoop of dates round it. Cella, a grey tabby cat, walks on top, then trots, then runs, and the whole month races past under her. She brakes with all her claws. The hoop stops at 12 again. She looks at it, and then at us. A steaming bowl of couscous with vegetables stands on the wall.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "volvelle-tc-2027-01-12-short",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; Night air, ring clicks and notes made in code; her voice: fam-surprised, fam-question (Cella's own voice bank, one cat, CC0)."
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/volvelle-tc-2027-01-12-short/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Yennayer",
+    "Yennayer 2027",
+    "Amazigh New Year",
+    "moon phase tonight",
+    "moon 12 January 2027",
+    "waxing crescent moon",
+    "January 2027 moon",
+    "astronomy",
+    "couscous",
+    "running cat",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Our ring is blank today. In Algeria it is Amazigh New Year",
+    "c": "Who taught you to make coffee?",
+    "rotulo": "A blank day"
+  },
+  "comentario_fijado": "Who taught you to make coffee?"
+}

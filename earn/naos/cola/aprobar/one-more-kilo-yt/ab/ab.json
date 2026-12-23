@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "one-more-kilo-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Progressive overload explained by a cat and one kitten",
+   "miniatura": "../portada.jpg",
+   "sha256": "9d20e2227ca18b16817d32c0ff5c36d557b6ab9f4fd8f38ab05d66437bc2d6a8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Same weight every week, and the neighbours noticed",
+   "miniatura": "b.jpg",
+   "sha256": "f8811feaacd2f16de4b71149e16401f899d185a98bedccd8f7f049096f593026",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/one-more-kilo.py@9.70s, no words",
+    "sha256_cuadro": "f8811feaacd2f16de4b71149e16401f899d185a98bedccd8f7f049096f593026"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When did you last add one kilo?",
+   "miniatura": "c.jpg",
+   "sha256": "5cc2cc15bd58dc8fef6f2a612c6aecaab5425ce5bffb70061a04ef8c2312ea68",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "+1 kitten",
+   "fuente": {
+    "origen": "engine/films/one-more-kilo.py@8.10s, label only",
+    "sha256_cuadro": "5cc2cc15bd58dc8fef6f2a612c6aecaab5425ce5bffb70061a04ef8c2312ea68"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 14,
+  "a-c": 29,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "476e78dab9b910a7"
+}

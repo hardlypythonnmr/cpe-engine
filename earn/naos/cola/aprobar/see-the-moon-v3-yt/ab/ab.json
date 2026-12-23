@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "see-the-moon-v3-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:08Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "If you're seeing this, go see the moon together",
+   "miniatura": "../portada.jpg",
+   "sha256": "ecb3c832df31f8a2e841ce852e2237b6a2b3d28ff093d984f341c4872083aee6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Tug by tug, the cat reels the Moon in for her friend",
+   "miniatura": "b.jpg",
+   "sha256": "fd86f6523bc86de6517a2c86367c61a6ed2f3a347551169a4b33cf7e26c5a9ea",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/see-the-moon-v3.py@4.40s, no words",
+    "sha256_cuadro": "fd86f6523bc86de6517a2c86367c61a6ed2f3a347551169a4b33cf7e26c5a9ea"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who would you bring to see a moon like this?",
+   "miniatura": "c.jpg",
+   "sha256": "c2a7f4071954a35bfac3b3360d956de09f1468eb978bdd1c38f7e67f3baedb26",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Bring someone you love",
+   "fuente": {
+    "origen": "engine/films/see-the-moon-v3.py@6.60s, label only",
+    "sha256_cuadro": "c2a7f4071954a35bfac3b3360d956de09f1468eb978bdd1c38f7e67f3baedb26"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 26,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "25d76064863fd2f6"
+}

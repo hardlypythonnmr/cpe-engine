@@ -1,0 +1,68 @@
+{
+  "slug": "see-the-moon-v3-yt",
+  "titulo": "If you're seeing this, go see the moon together",
+  "clave": "2027-01-05|see-the-moon-v3-yt",
+  "sale_utc": "2027-01-05T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella and Brisa sit on a red road between baobabs, under the Milky Way. Cella reels the full moon in on a thread of yarn until it hangs right in front of them, then lets it float back.\n\nFor whoever you thought of just now.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #FullMoon #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Two cats sit from behind on a red road between baobabs, under the Milky Way, and look at a full moon at the end of the road: Cella, a grey tabby, and a slim cream cat with dark ears. A thread of yarn runs from Cella's ball up to the moon. She pulls it in, tug by tug, until the moon hangs right in front of them. They lean together in its light. Then she lets it float back. The words on screen: if you're seeing this, go see the moon with someone you love.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "see-the-moon-v3",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.9 LUFS, true peak -3.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "full moon",
+    "cat animation",
+    "pixel art",
+    "moon",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Tug by tug, the cat reels the Moon in for her friend",
+    "c": "Who would you bring to see a moon like this?",
+    "rotulo": "Bring someone you love"
+  },
+  "comentario_fijado": "Did you see the moon this week?"
+}

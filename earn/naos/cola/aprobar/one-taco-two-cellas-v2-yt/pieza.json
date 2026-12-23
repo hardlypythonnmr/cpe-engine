@@ -1,0 +1,68 @@
+{
+  "slug": "one-taco-two-cellas-v2-yt",
+  "titulo": "Splitting one taco with a friend",
+  "clave": "2027-01-05|one-taco-two-cellas-v2-yt",
+  "sale_utc": "2027-01-05T20:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "At a night stall Cella and Pepino politely push one taco to each other, and every push stacks something new on it: a tomato, a potato, a sock, a crown. The tower falls and the taco is in two halves.\n\nFor whoever gets the other half.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SharingFood #CatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "At a night food stall, Cella, a grey tabby, and a pink hairless cat share a low table with one taco. They push the plate to each other, politely, faster and faster, and every push adds something on top: a tomato, a bun, a potato, a sock, a crown. The tower falls and the taco has split in two. They eat side by side, Cella with the crown on, her friend with the sock on the head. The words on screen: For whoever you'd split tacos with. The last line reads: Closer to yourself.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "one-taco-two-cellas-v2",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "15.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.9 LUFS, true peak -4.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "sharing food",
+    "cat animation",
+    "pixel art",
+    "cats",
+    "tacos"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Two cats are so polite that their taco ends up under a crown",
+    "c": "Who do you split your food with?",
+    "rotulo": "Half for you"
+  },
+  "comentario_fijado": "What food is hardest for you to share?"
+}

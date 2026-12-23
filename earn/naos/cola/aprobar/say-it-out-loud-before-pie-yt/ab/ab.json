@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "say-it-out-loud-before-pie-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:46:55Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Before dessert, say one thank-you out loud",
+   "miniatura": "../portada.jpg",
+   "sha256": "606af29c1c748cf22fd3e0572805fb094fd19dc19f07dd2471b34c7945f7f447"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "It takes a whole lighthouse for this cat to say thank you",
+   "miniatura": "b.jpg",
+   "sha256": "6d79007e18cf2d6838c4f5dd4318924d05150e85eca3c1c32813ea887d3a9af1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/say-it-out-loud-before-pie.py@4.30s, no words",
+    "sha256_cuadro": "6d79007e18cf2d6838c4f5dd4318924d05150e85eca3c1c32813ea887d3a9af1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who gets your thank-you today?",
+   "miniatura": "c.jpg",
+   "sha256": "f1fda1daa6122002fd6b8f1cfa3dd9e7bfda0baef8629bd48a2421ce40708e3d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Before the pie",
+   "fuente": {
+    "origen": "engine/films/say-it-out-loud-before-pie.py@9.60s, label only",
+    "sha256_cuadro": "f1fda1daa6122002fd6b8f1cfa3dd9e7bfda0baef8629bd48a2421ce40708e3d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 31,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "adb3eb1ebdb11dd8"
+}

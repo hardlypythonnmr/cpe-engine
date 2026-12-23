@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "name-on-the-tip-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:01Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Me trying to remember a name",
+   "miniatura": "../portada.jpg",
+   "sha256": "4338e68dd432a3fdbddebc17f53fd7866cf898f89c0411ce6fd73fce3229f6ea"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Letters fall out of a cat's ear while she hunts for a name",
+   "miniatura": "b.jpg",
+   "sha256": "383893274efdbec0713e7e7b4fb6b9a53d6ebbb0c80ff3995e72fe0c97f9c54f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/name-on-the-tip.py@4.70s, no words",
+    "sha256_cuadro": "383893274efdbec0713e7e7b4fb6b9a53d6ebbb0c80ff3995e72fe0c97f9c54f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Forgot their name: what do you call them?",
+   "miniatura": "c.jpg",
+   "sha256": "9cdf7f99eb50e8df7f87c68aa35f87a539f7b7974bb4c4e25f0c6fc69c8bf000",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Mark? Matt? Mike?",
+   "fuente": {
+    "origen": "engine/films/name-on-the-tip.py@3.60s, label only",
+    "sha256_cuadro": "9cdf7f99eb50e8df7f87c68aa35f87a539f7b7974bb4c4e25f0c6fc69c8bf000"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 9,
+  "a-c": 25,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d479f010220ac2a3"
+}

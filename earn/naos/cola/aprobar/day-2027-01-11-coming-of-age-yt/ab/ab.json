@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-11-coming-of-age-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:48:30Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Coming of Age Day in Japan: adult at 18, party at 20",
+   "miniatura": "../portada.jpg",
+   "sha256": "289a69bda5d18b40bf6927251f628bbeeda1dd3b82327e5ee18d34cba5a9fa72"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "In snowy Akita many towns hold the coming-of-age party in August",
+   "miniatura": "b.jpg",
+   "sha256": "a0cd765cc0c05fa4afe1e74947da86afa8b3cf7d7c81c086a4e27d3f5dfcf24c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-11-coming-of-age.py@19.55s, no words",
+    "sha256_cuadro": "a0cd765cc0c05fa4afe1e74947da86afa8b3cf7d7c81c086a4e27d3f5dfcf24c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When did you feel grown up?",
+   "miniatura": "c.jpg",
+   "sha256": "f57c542ef1b04fa412640dfa030cccb614f9c72527b9a913f09fa9a30f3de8b0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Adult, no party",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-11-coming-of-age.py@24.60s, label only",
+    "sha256_cuadro": "f57c542ef1b04fa412640dfa030cccb614f9c72527b9a913f09fa9a30f3de8b0"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 30,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f8bb16e6996e8c3d"
+}

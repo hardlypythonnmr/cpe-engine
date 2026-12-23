@@ -1,0 +1,69 @@
+{
+  "slug": "two-doors-vote-yt",
+  "titulo": "Pick a door: A or B? Cella won't peek",
+  "clave": "2027-01-06|two-doors-vote-yt",
+  "sale_utc": "2027-01-06T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Two shut doors stand on the Moon, rose and violet, and both are knocking from the inside. A fish slides out under one. A ball of yarn rolls out from the other. Cella lies down between them and refuses to look, mostly.\n\nComment A or B. At 10 votes, the winner opens in the next Short.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #PickADoor #WhichDoorWouldYouChoose #NAOS",
+  "sintetico": true,
+  "alt": "Two doors stand alone on the Moon, one rose with a sign A and one violet with a sign B, and somebody knocks on both from inside. Cella, a grey tabby, sits between them. A fish slides out under door A and a ball of yarn rolls out from door B. She lies down, shuts her eyes, and opens one.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "two-doors-vote",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "pick a door",
+    "which door would you choose",
+    "would you rather",
+    "cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Two doors on the Moon and something is knocking on both",
+    "c": "Which door would you choose, the fish or the yarn?",
+    "rotulo": "A or B"
+  },
+  "comentario_fijado": "One letter: A or B. At 10 votes, the winning door opens in the next Short. Under 10, both stay shut. She's fine with that."
+}

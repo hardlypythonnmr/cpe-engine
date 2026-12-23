@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-09-someone-has-to-see-it-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:48:05Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Crescent tonight: look west after sunset, 9 January 2027",
+   "miniatura": "../portada.jpg",
+   "sha256": "13eb026a0442ba71140a4c33b9d0fbff86f20ea9cce42e638e398f93358ef714"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Witnesses who saw the new Moon were given a feast in Jerusalem",
+   "miniatura": "b.jpg",
+   "sha256": "bab545faaf80bc9a2ac8b6f08a24cb6284b4508bee5e4a262884b263f3b97f8b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-09-someone-has-to-see-it.py@9.63s, no words",
+    "sha256_cuadro": "bab545faaf80bc9a2ac8b6f08a24cb6284b4508bee5e4a262884b263f3b97f8b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who sees the new Moon first in your house?",
+   "miniatura": "c.jpg",
+   "sha256": "03e7eff779082e58deb4ec2d882c7451b8d8f0af759b809b1443418ddbede12a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Somebody saw it",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-09-someone-has-to-see-it.py@33.18s, label only",
+    "sha256_cuadro": "03e7eff779082e58deb4ec2d882c7451b8d8f0af759b809b1443418ddbede12a"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 16,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a0c9281069bfbe02"
+}

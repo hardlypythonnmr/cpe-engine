@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "two-doors-vote-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-23T13:47:26Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Pick a door: A or B? Cella won't peek",
+   "miniatura": "../portada.jpg",
+   "sha256": "9bbcaa34640428e78f2bbdb0a365e3904dea57269f6c1d9ef2e1f138765a393d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two doors on the Moon and something is knocking on both",
+   "miniatura": "b.jpg",
+   "sha256": "dabbd6ff66b94585458b9ca30803c109a0b76316290d1fe213e0c1ab9861d901",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/two-doors-vote.py@6.40s, no words",
+    "sha256_cuadro": "dabbd6ff66b94585458b9ca30803c109a0b76316290d1fe213e0c1ab9861d901"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which door would you choose, the fish or the yarn?",
+   "miniatura": "c.jpg",
+   "sha256": "c7768bd33f5b99bfb1ebfcc062922a7ff61464e67284ffb1d2f5069926a8dc54",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "A or B",
+   "fuente": {
+    "origen": "engine/films/two-doors-vote.py@1.80s, label only",
+    "sha256_cuadro": "c7768bd33f5b99bfb1ebfcc062922a7ff61464e67284ffb1d2f5069926a8dc54"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 20,
+  "a-c": 23,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b2c686c3acc829b1"
+}
