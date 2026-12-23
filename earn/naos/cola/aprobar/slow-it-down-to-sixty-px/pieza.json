@@ -58,5 +58,11 @@
   "cara": "A",
   "tipo": "CM",
   "variante": "remate",
-  "modo": "Cella con música"
+  "modo": "Cella con música",
+  "audio_prueba": {
+    "ensayo": "mitad-y-mitad-2026-12",
+    "grupo": "propio",
+    "estrato": "meme/morning"
+  },
+  "audio_tendencia": false
 }

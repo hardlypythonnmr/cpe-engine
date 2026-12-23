@@ -50,5 +50,11 @@
       "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
     }
   ],
-  "destinatario": "quien te sienta a su mesa este jueves"
+  "destinatario": "quien te sienta a su mesa este jueves",
+  "audio_prueba": {
+    "ensayo": "mitad-y-mitad-2026-12",
+    "grupo": "propio",
+    "estrato": "other/evening"
+  },
+  "audio_tendencia": false
 }

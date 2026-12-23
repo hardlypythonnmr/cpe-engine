@@ -57,5 +57,11 @@
   "destinatario": "the friend who does the pocket check every time",
   "cara": "A",
   "tipo": "CM",
-  "variante": "base"
+  "variante": "base",
+  "audio_prueba": {
+    "ensayo": "mitad-y-mitad-2026-12",
+    "grupo": "propio",
+    "estrato": "meme/midday"
+  },
+  "audio_tendencia": false
 }
