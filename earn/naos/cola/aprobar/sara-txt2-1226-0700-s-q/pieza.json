@@ -1,0 +1,36 @@
+{
+ "slug": "sara-txt2-1226-0700-s-q",
+ "titulo": "mi horóscopo dice",
+ "clave": "2026-12-26|sara-txt2-1226-0700-s-q",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: mi horóscopo dice que hoy no haga preguntas. son las siete y ya hice cuatro: quién maneja, quién trajo pandebono, por qué vamos tan apretadas y qué pasa si el gato abre la caja. vale subió el volumen.",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "sale_utc": "2026-12-26T12:00:00Z",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}

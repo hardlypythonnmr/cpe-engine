@@ -1,0 +1,36 @@
+{
+ "slug": "sara-txt2-1226-1730-s-q",
+ "titulo": "a una sola persona",
+ "clave": "2026-12-26|sara-txt2-1226-1730-s-q",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: le conté lo de la caja a una sola persona: cami. cami le contó a una sola persona: maya. maya le contó a la mamá, que vive al otro lado del mundo y ya me mandó un consejo. el consejo fue «no le cuentes a nadie».",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "sale_utc": "2026-12-26T22:30:00Z",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}
