@@ -1,0 +1,36 @@
+{
+ "slug": "sara-txt2-1223-0730-s-q",
+ "titulo": "la primera página",
+ "clave": "2026-12-23|sara-txt2-1223-0730-s-q",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: hoy estrené la libreta roja. en la primera página escribí «portarme bien». son las siete y media y ya me comí el pandebono de vale y leí un mensaje que venía para ella. estaba buenísimo. el mensaje también. la página la arranqué y la tengo de portavasos.",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "sale_utc": "2026-12-23T12:30:00Z",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}
