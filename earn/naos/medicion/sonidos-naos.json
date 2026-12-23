@@ -2,30 +2,391 @@
  "_": "Popular sounds for NAOS Reels (N, 23-dec-2026). Read from Instagram's own trending list (GET ig_audio with no search words) on the date below; searching by words only returns stock music. ambiente: risa = everyday jokes, cielo = sky, astrology and customs, anio = turn of the year, navidad = until 25 December only. Refresh weekly: sonidos_naos.py tendencia, edit this list, then sonidos_naos.py repartir --renovar.",
  "leido_utc": "2026-12-23T15:41:00Z",
  "sonidos": [
-  {"audio_id": "675991622951253", "de": "AC/DC", "titulo": "Back In Black", "s": 256, "ambiente": ["risa"]},
-  {"audio_id": "35471216759159857", "de": "ALTÉGO", "titulo": "Drop It Like It's Hot x Stayin' Alive", "s": 30, "ambiente": ["risa"]},
-  {"audio_id": "1124499445542298", "de": "Benedetta Caretta", "titulo": "Cheap Thrills", "s": 53, "ambiente": ["risa"]},
-  {"audio_id": "835938957875597", "de": "Shiloh Rodriguez", "titulo": "Still Dre (Shiloh's version)", "s": 54, "ambiente": ["risa"]},
-  {"audio_id": "3132622323696161", "de": "Madison Calley", "titulo": "I Know What You Want (harp)", "s": 57, "ambiente": ["risa"]},
-  {"audio_id": "1594925867830563", "de": "Rodolfo Aicardi", "titulo": "Cariñito", "s": 226, "ambiente": ["risa"]},
-  {"audio_id": "1258821776191042", "de": "Harry Styles", "titulo": "Coming Up Roses", "s": 248, "ambiente": ["risa"]},
-  {"audio_id": "2055125791482287", "de": "Carlos Vives", "titulo": "Ella Es Mi Fiesta", "s": 246, "ambiente": ["risa", "anio"]},
-  {"audio_id": "2115441332323070", "de": "Los Vaguens", "titulo": "California", "s": 180, "ambiente": ["risa"]},
-  {"audio_id": "342431379804230", "de": "Richie Ray", "titulo": "Soy Tan Feliz", "s": 221, "ambiente": ["risa", "anio"]},
-  {"audio_id": "1027188467068887", "de": "maianotmaya", "titulo": "Everything On Fire", "s": 228, "ambiente": ["risa"]},
-  {"audio_id": "8026510554048989", "de": "gravagerz", "titulo": "Billie Eilish, chihiro (remix)", "s": 20, "ambiente": ["risa", "cielo"]},
-  {"audio_id": "9441881775879214", "de": "Percy Faith", "titulo": "Summer Place", "s": 32, "ambiente": ["risa", "cielo"]},
-  {"audio_id": "3629624960687524", "de": "Andrea Vanzo", "titulo": "Soulmate x Amélie x Interstellar x Passacaglia", "s": 58, "ambiente": ["cielo"]},
-  {"audio_id": "1557001441730708", "de": "Alex Cisse", "titulo": "M83, Outro", "s": 24, "ambiente": ["cielo", "anio"]},
-  {"audio_id": "879178747518812", "de": "Evan Jacobson", "titulo": "Sparks", "s": 31, "ambiente": ["cielo"]},
-  {"audio_id": "295815947613147", "de": "Zoé", "titulo": "Luna (En Vivo)", "s": 280, "ambiente": ["cielo"]},
-  {"audio_id": "1504185981592554", "de": "Sienna Spiro", "titulo": "The End Of The World", "s": 171, "ambiente": ["cielo"]},
-  {"audio_id": "1157167213366996", "de": "peaceful reveries", "titulo": "December Lights", "s": 136, "ambiente": ["cielo"], "hasta": "2027-01-01"},
-  {"audio_id": "408954803191644", "de": "Alphaville", "titulo": "Forever Young", "s": 226, "ambiente": ["anio"]},
-  {"audio_id": "779220141805623", "de": "Mariah Carey", "titulo": "All I Want for Christmas Is You", "s": 241, "ambiente": ["navidad"], "hasta": "2026-12-25"},
-  {"audio_id": "2058998797514397", "de": "Wham!", "titulo": "Last Christmas", "s": 262, "ambiente": ["navidad"], "hasta": "2026-12-25"},
-  {"audio_id": "4222440554715903", "de": "Mandy Madison", "titulo": "Christmas Cheer", "s": 207, "ambiente": ["navidad"], "hasta": "2026-12-25"},
-  {"audio_id": "2029452337168654", "de": "Brenda Lee", "titulo": "Rockin' Around The Christmas Tree", "s": 126, "ambiente": ["navidad"], "hasta": "2026-12-25"},
-  {"audio_id": "775990388248999", "de": "City of Prague Philharmonic", "titulo": "Somewhere in My Memory", "s": 201, "ambiente": ["navidad"], "hasta": "2026-12-25"}
- ]
+  {
+   "audio_id": "675991622951253",
+   "de": "AC/DC",
+   "titulo": "Back In Black",
+   "s": 256,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "35471216759159857",
+   "de": "ALTÉGO",
+   "titulo": "Drop It Like It's Hot x Stayin' Alive",
+   "s": 30,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "1124499445542298",
+   "de": "Benedetta Caretta",
+   "titulo": "Cheap Thrills",
+   "s": 53,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "835938957875597",
+   "de": "Shiloh Rodriguez",
+   "titulo": "Still Dre (Shiloh's version)",
+   "s": 54,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "3132622323696161",
+   "de": "Madison Calley",
+   "titulo": "I Know What You Want (harp)",
+   "s": 57,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "1594925867830563",
+   "de": "Rodolfo Aicardi",
+   "titulo": "Cariñito",
+   "s": 226,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "1258821776191042",
+   "de": "Harry Styles",
+   "titulo": "Coming Up Roses",
+   "s": 248,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "2055125791482287",
+   "de": "Carlos Vives",
+   "titulo": "Ella Es Mi Fiesta",
+   "s": 246,
+   "ambiente": [
+    "risa",
+    "anio"
+   ]
+  },
+  {
+   "audio_id": "2115441332323070",
+   "de": "Los Vaguens",
+   "titulo": "California",
+   "s": 180,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "342431379804230",
+   "de": "Richie Ray",
+   "titulo": "Soy Tan Feliz",
+   "s": 221,
+   "ambiente": [
+    "risa",
+    "anio"
+   ]
+  },
+  {
+   "audio_id": "1027188467068887",
+   "de": "maianotmaya",
+   "titulo": "Everything On Fire",
+   "s": 228,
+   "ambiente": [
+    "risa"
+   ]
+  },
+  {
+   "audio_id": "8026510554048989",
+   "de": "gravagerz",
+   "titulo": "Billie Eilish, chihiro (remix)",
+   "s": 20,
+   "ambiente": [
+    "risa",
+    "cielo"
+   ]
+  },
+  {
+   "audio_id": "9441881775879214",
+   "de": "Percy Faith",
+   "titulo": "Summer Place",
+   "s": 32,
+   "ambiente": [
+    "risa",
+    "cielo"
+   ]
+  },
+  {
+   "audio_id": "3629624960687524",
+   "de": "Andrea Vanzo",
+   "titulo": "Soulmate x Amélie x Interstellar x Passacaglia",
+   "s": 58,
+   "ambiente": [
+    "cielo"
+   ]
+  },
+  {
+   "audio_id": "1557001441730708",
+   "de": "Alex Cisse",
+   "titulo": "M83, Outro",
+   "s": 24,
+   "ambiente": [
+    "cielo",
+    "anio"
+   ]
+  },
+  {
+   "audio_id": "879178747518812",
+   "de": "Evan Jacobson",
+   "titulo": "Sparks",
+   "s": 31,
+   "ambiente": [
+    "cielo"
+   ]
+  },
+  {
+   "audio_id": "295815947613147",
+   "de": "Zoé",
+   "titulo": "Luna (En Vivo)",
+   "s": 280,
+   "ambiente": [
+    "cielo"
+   ]
+  },
+  {
+   "audio_id": "1504185981592554",
+   "de": "Sienna Spiro",
+   "titulo": "The End Of The World",
+   "s": 171,
+   "ambiente": [
+    "cielo"
+   ]
+  },
+  {
+   "audio_id": "1157167213366996",
+   "de": "peaceful reveries",
+   "titulo": "December Lights",
+   "s": 136,
+   "ambiente": [
+    "cielo"
+   ],
+   "hasta": "2027-01-01"
+  },
+  {
+   "audio_id": "408954803191644",
+   "de": "Alphaville",
+   "titulo": "Forever Young",
+   "s": 226,
+   "ambiente": [
+    "anio"
+   ]
+  },
+  {
+   "audio_id": "779220141805623",
+   "de": "Mariah Carey",
+   "titulo": "All I Want for Christmas Is You",
+   "s": 241,
+   "ambiente": [
+    "navidad"
+   ],
+   "hasta": "2026-12-25"
+  },
+  {
+   "audio_id": "2058998797514397",
+   "de": "Wham!",
+   "titulo": "Last Christmas",
+   "s": 262,
+   "ambiente": [
+    "navidad"
+   ],
+   "hasta": "2026-12-25"
+  },
+  {
+   "audio_id": "4222440554715903",
+   "de": "Mandy Madison",
+   "titulo": "Christmas Cheer",
+   "s": 207,
+   "ambiente": [
+    "navidad"
+   ],
+   "hasta": "2026-12-25"
+  },
+  {
+   "audio_id": "2029452337168654",
+   "de": "Brenda Lee",
+   "titulo": "Rockin' Around The Christmas Tree",
+   "s": 126,
+   "ambiente": [
+    "navidad"
+   ],
+   "hasta": "2026-12-25"
+  },
+  {
+   "audio_id": "775990388248999",
+   "de": "City of Prague Philharmonic",
+   "titulo": "Somewhere in My Memory",
+   "s": 201,
+   "ambiente": [
+    "navidad"
+   ],
+   "hasta": "2026-12-25"
+  }
+ ],
+ "voz": {
+  "phone-down-first-them": 0.001,
+  "walk-then-bye": 0.041,
+  "three-kinds-of-saying-no": 0.001,
+  "asked-twice-really": 0.001,
+  "three-kinds-of-congrats": 0.001,
+  "they-wipe-the-table": 0.001,
+  "three-kinds-of-forgetting-names": 0.0,
+  "take-a-turn-at-the-pot": 0.005,
+  "a-page-while-it-boils-px": 0.001,
+  "almanac-clip-s05-t1-ig-px": 0.713,
+  "meeting-ends-early-px": 0.002,
+  "book-the-slot-px": 0.0,
+  "fill-the-pitcher-px": 0.001,
+  "the-thermos-you-forgot-px": 0.0,
+  "almanac-clip-s06-t1-ig-px": 0.793,
+  "wobbly-chair-year-px": 0.0,
+  "you-were-right-px": 0.002,
+  "almanac-clip-s06-t2-ig-px": 0.702,
+  "name-the-file-px": 0.001,
+  "explore-topo-h-dic-px": 0.003,
+  "three-checks-at-the-door-px": 0.002,
+  "read-the-steps-first-px": 0.001,
+  "cella-s1e01-the-list-is-ready-px": 0.007,
+  "almanac-clip-s06-t0-ig-px": 0.833,
+  "two-columns-px": 0.0,
+  "blanket-for-the-napper-px": 0.001,
+  "almanac-clip-s06-t3-ig-px": 0.756,
+  "ask-for-the-way-px": 0.001,
+  "let-the-silence-sit-px": 0.0,
+  "day-2026-12-24-yule-cat-ig": 0.03,
+  "first-line-out-px": 0.001,
+  "posture-reset-px": 0.001,
+  "recalculating-px": 0.001,
+  "just-milk-px": 0.002,
+  "day-2026-12-25-christmas-spider-ig": 0.008,
+  "explore-topo-a-dic-px": 0.0,
+  "star-on-the-door-px": 0.002,
+  "three-kinds-of-accepting-an-offer-px": 0.001,
+  "talking-over-px": 0.003,
+  "set-out-two-mugs-px": 0.003,
+  "almanac-s07-2026-12-25-ig-px": 0.992,
+  "five-minutes-away-px": 0.001,
+  "locked-it-twice-px": 0.001,
+  "until-the-door-closes-px": 0.001,
+  "leftover-claim-px": 0.002,
+  "day-2026-12-26-junkanoo-ig": 0.047,
+  "snug-the-knob-px": 0.002,
+  "choose-a-seat-px": 0.001,
+  "fridge-again-px": 0.002,
+  "joke-explained-px": 0.0,
+  "explore-topo-c-dic-px": 0.01,
+  "bye-bye-bye-px": 0.004,
+  "day-2026-12-27-no-laundry-ig": 0.011,
+  "warm-up-forever-px": 0.005,
+  "room-for-you-px": 0.0,
+  "ask-how-they-take-it-px": 0.001,
+  "almanac-s08-2026-12-27-ig-px": 0.952,
+  "inbox-twice-a-day-px": 0.0,
+  "dtt-the-dates-in-the-shared-calendar-px": 0.001,
+  "starting-at-the-next-hour-px": 0.003,
+  "day-2026-12-28-innocents-ig": 0.016,
+  "one-more-photo-px": 0.001,
+  "stopped-when-you-walked-in-px": 0.0,
+  "three-kinds-of-telling-a-story-px": 0.002,
+  "wave-back-wrong-px": 0.001,
+  "lamp-for-the-squint-px": 0.001,
+  "a-cup-of-sugar-px": 0.001,
+  "slow-it-down-to-sixty-px": 0.004,
+  "almanac-clip-s07-t0-ig-px": 0.888,
+  "dtt-the-paper-in-the-printer-px": 0.001,
+  "one-chip-px": 0.001,
+  "almanac-clip-s07-t1-ig-px": 0.788,
+  "short-version-or-long-px": 0.002,
+  "crown-we-should-hang-out-receipt-px": 0.004,
+  "needs-salt-px": 0.001,
+  "almanac-clip-s07-t2-ig-px": 0.952,
+  "still-full-glass-px": 0.001,
+  "almanac-clip-s08-t0-ig-px": 0.834,
+  "hold-a-seat-px": 0.001,
+  "dtt-the-music-down-px": 0.001,
+  "you-too-to-the-waiter-px": 0.001,
+  "world-2027-01-ig-px": 0.922,
+  "almanac-clip-s08-t1-ig-px": 0.669,
+  "mirror-last-look-px": 0.002,
+  "stop-the-beep-px": 0.005,
+  "three-kinds-of-hearing-an-idea-px": 0.004,
+  "tidy-for-guests-px": 0.002,
+  "open-it-to-the-page-px": 0.001,
+  "almanac-clip-s08-t2-ig-px": 0.818,
+  "answer-the-door-yourself-px": 0.002,
+  "dtt-the-ladder-held-px": 0.001,
+  "packing-light-px": 0.001,
+  "almanac-clip-s08-t3-ig-px": 0.652,
+  "swap-the-time-slots-px": 0.0,
+  "list-instead-px": 0.0,
+  "lost-my-own-point-px": 0.0,
+  "the-table-fills-up-px": 0.005,
+  "three-kinds-of-goodbye-px": 0.001,
+  "label-the-pots-px": 0.001,
+  "no-words-the-first-line-is-theirs-px": 0.001,
+  "let-them-finish-px": 0.0,
+  "close-it-behind-you-px": 0.002,
+  "just-one-episode-px": 0.004,
+  "wait-for-the-last-plate-px": 0.001,
+  "almanac-w01-ig": 0.999,
+  "three-kinds-of-a-hard-stop-px": 0.001,
+  "yawn-group-project-px": 0.001,
+  "crown-hold-the-door-px": 0.001,
+  "phone-keys-wallet-px": 0.001,
+  "drink-too-hot-px": 0.0,
+  "the-spare-key-receipt-px": 0.001,
+  "deep-breath-then-answer-px": 0.003,
+  "weather-small-talk-px": 0.001,
+  "nodding-along-px": 0.0,
+  "maha-mantra-in-the-airport-line-px": 0.004,
+  "dtt-the-pen-that-works-px": 0.0,
+  "save-for-later-px": 0.0,
+  "fill-it-in-while-you-wait-px": 0.001,
+  "three-kinds-of-giving-feedback-px": 0.001,
+  "why-did-i-come-here-px": 0.001,
+  "three-kinds-of-how-are-you-px": 0.001,
+  "low-battery-px": 0.004,
+  "dtt-the-time-zone-in-the-invite-px": 0.001,
+  "who-gets-the-check-px": 0.001,
+  "step-out-of-the-doorway-px": 0.002,
+  "same-line-again-px": 0.001,
+  "where-to-eat-px": 0.0,
+  "fresh-page-for-today-px": 0.001,
+  "say-it-out-loud-before-pie-px": 0.713,
+  "dtt-the-cart-back-to-the-corral-px": 0.0,
+  "see-the-moon-v3-px": 0.001,
+  "the-letter-gets-opened-px": 0.001,
+  "one-taco-two-cellas-v2-px": 0.002,
+  "ten-minute-nap-px": 0.0,
+  "world-2027-01-ces-ig-px": 0.851,
+  "ask-in-the-subject-px": 0.001,
+  "last-piece-in-px": 0.001,
+  "volvelle-tc-2027-01-06-px": 0.024,
+  "bed-by-ten-px": 0.0,
+  "three-kinds-of-following-up-px": 0.001,
+  "cella-s1e03-takeout-px": 0.003,
+  "double-the-batch-px": 0.001,
+  "day-2027-01-07-christmas-again-ig": 0.02,
+  "plate-it-for-one-px": 0.004,
+  "rehearsed-comeback-3am-px": 0.0,
+  "compliment-ping-pong-px": 0.001,
+  "prep-before-the-heat-px": 0.002,
+  "no-words-no-moon-light-on-px": 0.006
+ }
 }
