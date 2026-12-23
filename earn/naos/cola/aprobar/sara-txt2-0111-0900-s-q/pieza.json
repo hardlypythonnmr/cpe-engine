@@ -1,0 +1,36 @@
+{
+ "slug": "sara-txt2-0111-0900-s-q",
+ "titulo": "i brought grandma flowers from the market.",
+ "clave": "2027-01-11|sara-txt2-0111-0900-s-q",
+ "descripcion": "",
+ "sintetico": true,
+ "alt": "A photo of Sara Salazar with words over it: i brought grandma flowers from the market. she smelled them and said one word: \"lemon.\" there was no lemon in there. i checked twice and put the kettle on.",
+ "sin_cifras": true,
+ "seccion": "sara",
+ "sale_utc": "2027-01-11T14:00:00Z",
+ "marca": "sara",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "Sara's own picture pool; house instrumental on the file"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true; the account is disclosed as an AI-generated virtual creator"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "See the mesa approval row for N's words of 22 Dec 2026"
+  }
+ ],
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "caption": "",
+ "pie": ""
+}
