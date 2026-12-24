@@ -1,0 +1,32 @@
+{
+ "slug": "ha-story-e01-1224",
+ "titulo": "Hallucinated Alpha Story: The agent that waits for people in a hurry",
+ "clave": "2026-12-24|ha-story-e01-1224",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": false,
+ "marca": "mercury",
+ "origen": "stories from finished Reels, one a day to 12 Jan (main session's order, 24 Dec; N's rule: the complete video)",
+ "alt": "Hallucinated Alpha, The agent that waits for people in a hurry. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "datos_utc": "2026-12-22T13:52:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-24T20:40:00Z",
+ "revisiones": [
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the finished Reel ha-grid-e01-ig, unchanged, complete"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer line present in the header on all 44 frames sampled once a second"
+  }
+ ]
+}

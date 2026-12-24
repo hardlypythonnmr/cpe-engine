@@ -1,0 +1,31 @@
+{
+ "slug": "ha-story-e06-0107",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-07T20:45:00Z",
+ "datos_utc": "2026-12-22T12:10:00Z",
+ "hash_contenido": "16e9a514ec74de7813a9320a4700d9db1b25d5b1e1a332cde8c075beca44f0d3",
+ "hashes": {
+  "historia": "6a8ee600fb05ec9a182424b5c42bbee58ee05f21edd0270b1601bf9bbd9c4892"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-24T15:41:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735)",
+  "decidido_utc": "2026-12-24T15:41:00Z",
+  "version": 1,
+  "hash_contenido": "16e9a514ec74de7813a9320a4700d9db1b25d5b1e1a332cde8c075beca44f0d3",
+  "leyenda": "aprobado por N en la mesa, 2026-12-24T15:41:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735)",
+  "registrado_utc": "2026-12-24T15:41:51Z"
+ }
+}

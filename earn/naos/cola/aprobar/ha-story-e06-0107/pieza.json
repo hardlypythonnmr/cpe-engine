@@ -1,0 +1,32 @@
+{
+ "slug": "ha-story-e06-0107",
+ "titulo": "Hallucinated Alpha Story: The big order",
+ "clave": "2027-01-07|ha-story-e06-0107",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": false,
+ "marca": "mercury",
+ "origen": "stories from finished Reels, one a day to 12 Jan (main session's order, 24 Dec; N's rule: the complete video)",
+ "alt": "Hallucinated Alpha, The big order. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "datos_utc": "2026-12-22T12:10:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2027-01-07T20:45:00Z",
+ "revisiones": [
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the finished Reel ha-grid-e06-ig, unchanged, complete"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer line present in the header on all 39 frames sampled once a second"
+  }
+ ]
+}

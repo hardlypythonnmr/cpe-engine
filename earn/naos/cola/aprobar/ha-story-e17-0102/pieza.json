@@ -1,0 +1,32 @@
+{
+ "slug": "ha-story-e17-0102",
+ "titulo": "Hallucinated Alpha Story: The headline",
+ "clave": "2027-01-02|ha-story-e17-0102",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": false,
+ "marca": "mercury",
+ "origen": "stories from finished Reels, one a day to 12 Jan (main session's order, 24 Dec; N's rule: the complete video)",
+ "alt": "Hallucinated Alpha, The headline. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "datos_utc": "2026-12-22T00:00:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2027-01-02T20:45:00Z",
+ "revisiones": [
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the finished Reel ha-grid-e17-ig, unchanged, complete"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer line present in the header on all 34 frames sampled once a second"
+  }
+ ]
+}

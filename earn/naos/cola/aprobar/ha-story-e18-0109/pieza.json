@@ -1,0 +1,32 @@
+{
+ "slug": "ha-story-e18-0109",
+ "titulo": "Hallucinated Alpha Story: When the exchange went quiet",
+ "clave": "2027-01-09|ha-story-e18-0109",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": false,
+ "marca": "mercury",
+ "origen": "stories from finished Reels, one a day to 12 Jan (main session's order, 24 Dec; N's rule: the complete video)",
+ "alt": "Hallucinated Alpha, When the exchange went quiet. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "datos_utc": "2026-12-22T11:52:00Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2027-01-09T20:45:00Z",
+ "revisiones": [
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "the finished Reel ha-grid-e18-ig, unchanged, complete"
+  },
+  {
+   "que": "Frames",
+   "estado": "OK",
+   "nota": "disclaimer line present in the header on all 37 frames sampled once a second"
+  }
+ ]
+}
