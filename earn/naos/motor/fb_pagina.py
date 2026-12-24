@@ -65,6 +65,7 @@ TOPE_API_24H = 30  # Meta: 30 posts por API cada 24 h por Página (guía de Reel
 MARCAS = ("dd", "naos", "sara")  # las de los Reels (publicar_reel); imagen y carrusel: MARCAS_POST
 MARCAS_POST = ("dd", "sara")
 VERSION_IA = "v27.0"  # la etiqueta de IA de un post de Página (is_ai_generated) existe desde v27.0, solo al editar
+SIN_PERMISO_EDITAR = "does not have the required permission"  # Meta (#100) on the confirm edit, POST /<post_id>
 CANALES = os.path.join(AQUI, "canales.json")
 SITIO_NAOS = "https://hardlypythonnmr.github.io/naos-site"  # si canales.json no se lee: el sitio de NAOS nunca aloja otra marca
 # Una fila por marca: su canal en canales.json, sus tokens (el primero que esté), su variable de Página y su id por defecto
@@ -692,6 +693,9 @@ def publicar_reel(slug, marca, url_video, descripcion, de_verdad=False, entorno=
                 meta.etiqueta_ia(post_id)
                 salida("  Etiqueta de IA: confirmada en el post (POST /<post_id> is_ai_generated=true)")
             except ErrorFb as ex:
+                if SIN_PERMISO_EDITAR in str(ex):  # the flag already went in FINISH; only this second edit is refused (N saw the label, 24-dec-2026)
+                    salida(f"::warning::ETIQUETA-IA Reel {post_id} ({enlace}): label sent in FINISH; Meta refused the confirm edit (app permission).")
+                    return 0
                 salida(f"  ERROR ETIQUETA-IA el Reel {post_id} ({enlace}) salió y está anotado, pero Meta no confirmó la etiqueta de IA "
                        f"al editar el post: {dp.limpiar(str(ex), token, meta._pt)}. Mirar el Reel en Meta Business Suite (Editar > AI info) "
                        "y ponerla a mano si falta.")

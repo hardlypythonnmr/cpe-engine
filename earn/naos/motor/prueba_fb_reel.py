@@ -212,6 +212,16 @@ class Sara(unittest.TestCase):
         with self.assertRaisesRegex(fb.ErrorFb, "ya está"):
             self.reel(verdad=True)
 
+    def test_si_meta_niega_solo_la_confirmacion_por_permiso_es_aviso_y_sale_0(self):
+        h = HttpSara(etiqueta_falla="(#100) This app does not have the required permission for this endpoint")
+        self.assertEqual(self.reel(verdad=True, http=h), 0)
+        fin = [l for l in h.llamadas if isinstance(l[2], dict) and l[2].get("upload_phase") == "FINISH"][0]
+        self.assertEqual(fin[2]["is_ai_generated"], "true")  # the label itself still travels in FINISH
+        self.assertTrue(any(l.startswith("::warning::ETIQUETA-IA") for l in self.out), self.out)
+        self.assertFalse(any("ERROR ETIQUETA-IA" in l for l in self.out), self.out)
+        self.assertEqual([r["slug"] for r in fb.leer_fb(self.fbcsv)], ["sara-r1"])
+        self.assertNotIn("EAAS-SARA-3", "\n".join(self.out))
+
     def test_finish_sin_post_id_avisa_y_no_adivina(self):
         h = HttpSara(post_id=False)
         self.assertEqual(self.reel(verdad=True, http=h), 0)
@@ -280,7 +290,8 @@ class HttpSara(Http):
         if "graph.facebook.com" in url and metodo == "POST" and url.rstrip("/").endswith("_55"):
             self.llamadas.append((metodo, url, datos, cab))
             if self.etiqueta_falla:
-                raise fb.ErrorFb("HTTP 400 en POST " + url + ": (#100) Invalid parameter access_token=" + datos["access_token"])
+                raise fb.ErrorFb("HTTP 400 en POST " + url + ": " + (self.etiqueta_falla if isinstance(self.etiqueta_falla, str) else "(#100) Invalid parameter")
+                                  + " access_token=" + datos["access_token"])
             return 200, {"success": True}
         if "graph.facebook.com" in url and metodo == "POST" and isinstance(datos, dict) and datos.get("upload_phase") == "FINISH":
             self.llamadas.append((metodo, url, datos, cab))
