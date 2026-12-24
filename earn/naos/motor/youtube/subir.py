@@ -188,6 +188,52 @@ def motivo_http(cuerpo):
     return ": ".join(t for t in (",".join(razones), texto) if t)
 
 
+def etiquetas_yt(pj, maximo=500):
+    """pieza.json "tags_youtube" -> snippet.tags, inside YouTube's 500 characters (a tag with a space counts its quotes, and
+    commas count). No < or >, which the API refuses, and no repeats."""
+    crudas = pj.get("tags_youtube") or []
+    out, largo = [], 0
+    for t in crudas.split(",") if isinstance(crudas, str) else crudas:
+        t = " ".join(str(t).replace("<", "").replace(">", "").split())
+        n = len(t) + (2 if " " in t else 0) + (1 if out else 0)
+        if t and t not in out and largo + n <= maximo:
+            out.append(t)
+            largo += n
+    return out
+
+
+def titulo_normal(t):
+    return " ".join(re.sub(r"[^\w\s]", " ", (t or "").casefold()).split())
+
+
+def titulo_repetido(titulo, subidas):
+    """'' or why `titulo` cannot go up again: a video of this channel already has it and is public or booked (one meme went
+    up 9 times, reach report of 24 Dec 2026). Private videos without a date (the replaced ones) do not count. Reads the
+    uploads playlist: 1 unit per 50 videos."""
+    quiero, pagina, iguales, unidades = titulo_normal(titulo), "", [], 0
+    if not quiero:
+        return ""
+    while True:
+        _, _, r = llamar("GET", f"{API}/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId={subidas}"
+                                + (f"&pageToken={pagina}" if pagina else ""))
+        unidades += 1
+        for x in r.get("items", []):
+            if titulo_normal(x["snippet"]["title"]) == quiero:
+                iguales.append((x["snippet"]["resourceId"]["videoId"], x["status"]["privacyStatus"]))
+        pagina = r.get("nextPageToken")
+        if not pagina:
+            break
+    gasto("playlistItems.list", unidades)
+    for vid, privacidad in iguales:
+        if privacidad == "public":
+            return f"ese título ya está público en el canal (youtu.be/{vid})"
+        _, _, r = llamar("GET", f"{API}/youtube/v3/videos?part=status&id={vid}")
+        gasto("videos.list", 1)
+        if any(x["status"].get("publishAt") for x in r.get("items", [])):
+            return f"ese título ya está programado en el canal (youtu.be/{vid})"
+    return ""
+
+
 def llamar(metodo, url, data=None, headers=None):
     h = {"Authorization": f"Bearer {yt.token() if CANAL == 'naos' else _cliente.token()}", **(headers or {})}
     req = urllib.request.Request(url, data=data, headers=h, method=metodo)
@@ -383,8 +429,14 @@ def main():
     if not o.publico:
         estado["publishAt"] = o.publicar_en
     desc = open(o.descripcion, encoding="utf-8").read() if o.descripcion else (desc_pieza or "")
-    meta = {"snippet": {"title": o.titulo[:100], "description": desc[:5000], "categoryId": categoria},
+    datos = pj or registro._pieza_json(o.slug) or {}
+    idioma = str(datos.get("idioma") or ytapi.config(CANAL).get("idioma") or "en")
+    meta = {"snippet": {"title": o.titulo[:100], "description": desc[:5000], "categoryId": categoria,
+                        "defaultLanguage": idioma, "defaultAudioLanguage": idioma},
             "status": estado}
+    etiquetas = etiquetas_yt(datos)
+    if etiquetas:
+        meta["snippet"]["tags"] = etiquetas
 
     falla_video = video_invalido(o.video, o.miniatura)
     if falla_video:
@@ -430,7 +482,7 @@ def main():
     fila = r
     c_canal = ytapi.config(CANAL)
     comprobar = CANAL != "naos" or bool((c_canal.get("handle") or "").strip() or (c_canal.get("canal_id") or "").strip())
-    costo = costo_estimado(o.miniatura, familia and lista) + comprobar  # +1: channels.list de la comprobación
+    costo = costo_estimado(o.miniatura, familia and lista) + comprobar * 15  # channels.list y el repaso de títulos
     if not cuota_yt.puede("shorts", costo):
         sys.exit(f"AVISO: sin cuota de YouTube hoy (esta subida cuesta {costo} u., quedan {cuota_yt.saldo()} del día Pacífico). "
                  f"No salió nada; la ronda siguiente lo reintenta.")
@@ -441,13 +493,21 @@ def main():
     # cuando canales.json trae su handle o su canal_id (hoy no los trae: ver LEEME de aprobar, "Agente aprobador")
     if comprobar:
         try:
-            _, _, mio = llamar("GET", f"{API}/youtube/v3/channels?part=id,snippet&mine=true")
+            _, _, mio = llamar("GET", f"{API}/youtube/v3/channels?part=id,snippet,contentDetails&mine=true")
         except Exception as e:  # noqa: BLE001
             sys.exit(f"NO SE SUBE: no pude comprobar de quién es el token de {CANAL} ({e}). No salió nada.")
         gasto("channels.list", 1)
         mal = canal_equivocado(CANAL, mio)
         if mal:
             sys.exit(f"NO SE SUBE: {mal}. No salió nada.")
+        subidas = (((mio.get("items") or [{}])[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
+        if subidas:
+            try:
+                mal = titulo_repetido(o.titulo[:100], subidas)
+            except Exception as e:  # noqa: BLE001
+                sys.exit(f"NO SE SUBE: no pude repasar los títulos del canal ({e}). No salió nada.")
+            if mal:
+                sys.exit(f"NO SE SUBE: {mal}; hace falta otro título. No salió nada.")
 
     tam = os.path.getsize(o.video)
     _, h, _ = llamar("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",

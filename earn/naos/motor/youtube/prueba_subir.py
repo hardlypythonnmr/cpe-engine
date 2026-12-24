@@ -397,5 +397,64 @@ class TestSubirPorPartesEnMain(TestSubirMedio):
         self.assertEqual(registro.leer(self.csv)[0]["url_short"], "")
 
 
+class TestEtiquetasIdiomaYTitulo(TestSubirMedio):
+    """Reach report of 24 Dec 2026: language and tags go up with the video, and a title already public or booked is refused."""
+
+    def llamar(self, metodo, url, data=None, headers=None):
+        if "channels" in url:
+            return 200, {}, {"items": [{"id": "UC7Lo3rK5sEOWuDYhAaQKtNw", "snippet": {"customUrl": "@naos-v3"},
+                                        "contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]}
+        if "playlistItems?part=snippet,status" in url:
+            return 200, {}, {"items": [{"snippet": {"title": t, "resourceId": {"videoId": v}}, "status": {"privacyStatus": p}}
+                                       for t, v, p in self.en_el_canal]}
+        if metodo == "GET" and "videos?part=status&id=booked" in url:
+            return 200, {}, {"items": [{"status": {"privacyStatus": "private", "publishAt": "2027-01-01T00:00:00Z"}}]}
+        return super().llamar(metodo, url, data, headers)
+
+    def setUp(self):
+        super().setUp()
+        self.en_el_canal = []
+        p = json.load(open(self.pieza))
+        p["tags_youtube"] = ["moon", "full moon", "moon", "a<b"]
+        json.dump(p, open(self.pieza, "w"))
+
+    def snippet(self):
+        return json.loads(next(c[2] for c in self.llamadas if "uploadType=resumable" in c[1]))["snippet"]
+
+    def test_anota_cada_llamada_en_el_libro_de_cuota(self):
+        ruta, env = self.libro()
+        with env:
+            self.correr()
+        self.assertEqual([l.split(",")[3] for l in open(ruta).read().splitlines()[1:]],
+                         ["channels.list", "playlistItems.list", "videos.insert", "playlistItems.insert", "thumbnails.set", "videos.list"])
+
+    def test_sube_con_idioma_y_etiquetas(self):
+        self.correr()
+        s = self.snippet()
+        self.assertEqual((s["defaultLanguage"], s["defaultAudioLanguage"], s["tags"]), ("en", "en", ["moon", "full moon", "ab"]))
+
+    def test_las_etiquetas_caben_en_500(self):
+        largas = subir.etiquetas_yt({"tags_youtube": [f"tag number {i:03d}" for i in range(60)]})
+        self.assertLessEqual(sum(len(t) + 2 for t in largas) + len(largas) - 1, 500)
+
+    def test_titulo_publico_no_sube(self):
+        self.en_el_canal = [("close BRIEF!", "old00000000", "public")]
+        with self.assertRaises(SystemExit) as cm:
+            self.correr()
+        self.assertIn("ya está público", str(cm.exception))
+        self.assertFalse(any("uploadType=resumable" in c[1] for c in self.llamadas))
+
+    def test_titulo_programado_no_sube(self):
+        self.en_el_canal = [("Close brief", "booked00000", "private")]
+        with self.assertRaises(SystemExit) as cm:
+            self.correr()
+        self.assertIn("ya está programado", str(cm.exception))
+
+    def test_titulo_retirado_no_estorba(self):
+        self.en_el_canal = [("Close brief", "gone0000000", "private")]
+        self.correr()
+        self.assertEqual(self.snippet()["title"], "Close brief")
+
+
 if __name__ == "__main__":
     unittest.main()
