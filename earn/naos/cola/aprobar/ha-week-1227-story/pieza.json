@@ -1,0 +1,39 @@
+{
+ "sale_utc": "2026-12-27T15:15:00Z",
+ "titulo": "Hallucinated Alpha Story: Thirty dollars short",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-24T20:45:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-month/scripts/week-2026-12-27-thirty-dollars-short.md, \"Where it comes from\"",
+ "origen": "N, 24-dec-2026, main session, to 'post the weekly film Thirty dollars short on Sunday 27 December at 10 am?': 'Post it, either ending'",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "caption from films/week-2026-12-27.json; legal line; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "films/week-2026-12-27.mp4 unchanged, 1080x1920, 57.6 s; frames checked by its maker against the voice"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: generated voices, SLATE.md says AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, Thirty dollars short. A painted magpie gives a party on a hill drawn from the price of bitcoin, with an empty chair under a $50,000 banner. A coin climbs toward the chair, stops one step short, and rolls off as a balloon bursts. The legal line is on screen at the end.",
+ "silencioso": false,
+ "slug": "ha-week-1227-story",
+ "clave": "2026-12-27|ha-week-1227-story",
+ "canales": [
+  "historia"
+ ],
+ "caption": "",
+ "descripcion": "",
+ "tags_youtube": [],
+ "archivo": "historia.mp4"
+}

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-week-1227-short",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T21:41:00Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Thirty dollars short",
+   "miniatura": "../portada.jpg",
+   "sha256": "7ec519b819b05d37f1e358d251297bce48f7d3adb1badf74d9a4274680f2a8e8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Bitcoin stopped 30 dollars short of 50,000",
+   "miniatura": "b.jpg",
+   "sha256": "e3272c07a848985ddfda969efd62d0d9c22293f72117b515017a42b6cf4ea377",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "coin.mp4@1.36s",
+    "sha256_cuadro": "f80ff4a896b00130ef86074cfe76e5a920d499f2599d9693026ce3319453fde6",
+    "detalle": 117.69,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who else was supposed to come?",
+   "miniatura": "c.jpg",
+   "sha256": "09b9c310ae6e7bd7fad125e561c24c83cda2600511e7abb5443b9ba98daa9f7d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "one step short",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "one step short"
+    ],
+    "caja": [
+     75,
+     268,
+     830,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "coin.mp4@0.66s",
+    "sha256_cuadro": "e78d4da978363c0b47a60e83b04aa09e8c87c9ccc5c0b39d370ff1f25cc26eb8",
+    "detalle": 117.65,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 11,
+  "a_b": 15,
+  "a_c": 12
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "841c3eb6e73a5a69"
+}

@@ -1,0 +1,32 @@
+{
+ "slug": "ha-week-1227-short",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-27T15:00:00Z",
+ "datos_utc": "2026-12-24T20:45:00Z",
+ "hash_contenido": "91a9454bd7f227beacba8de59e7af7c6a1ea7d8738f30a1b1e8f99b0fc626913",
+ "hashes": {
+  "short": "673a10284bfddc690249738f383d71ba8c2be12e0bb45019a558934de6143ca5"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "ab": "841c3eb6e73a5a69",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-24T21:41:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Post it, either ending · N, 24-dec-2026, main session, button answer to: HA weekly film 'Thirty dollars short', Sunday 27 December at 10 am",
+  "decidido_utc": "2026-12-24T21:41:00Z",
+  "version": 1,
+  "hash_contenido": "91a9454bd7f227beacba8de59e7af7c6a1ea7d8738f30a1b1e8f99b0fc626913",
+  "leyenda": "aprobado por N en la mesa, 2026-12-24T21:41:00Z: Post it, either ending · N, 24-dec-2026, main session, button answer to: HA weekly film 'Thirty dollars short', Sunday 27 December at 10 am",
+  "registrado_utc": "2026-12-24T21:41:01Z"
+ }
+}

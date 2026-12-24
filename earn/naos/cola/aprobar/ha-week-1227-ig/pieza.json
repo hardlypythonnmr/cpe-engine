@@ -1,0 +1,40 @@
+{
+ "sale_utc": "2026-12-27T15:00:00Z",
+ "titulo": "Thirty dollars short",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-24T20:45:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-month/scripts/week-2026-12-27-thirty-dollars-short.md, \"Where it comes from\"",
+ "origen": "N, 24-dec-2026, main session, to 'post the weekly film Thirty dollars short on Sunday 27 December at 10 am?': 'Post it, either ending'",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "caption from films/week-2026-12-27.json; legal line; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "films/week-2026-12-27.mp4 unchanged, 1080x1920, 57.6 s; frames checked by its maker against the voice"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true: generated voices, SLATE.md says AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, Thirty dollars short. A painted magpie gives a party on a hill drawn from the price of bitcoin, with an empty chair under a $50,000 banner. A coin climbs toward the chair, stops one step short, and rolls off as a balloon bursts. The legal line is on screen at the end.",
+ "silencioso": false,
+ "slug": "ha-week-1227-ig",
+ "clave": "2026-12-27|ha-week-1227-ig",
+ "canales": [
+  "reel"
+ ],
+ "caption": "Thirty dollars short\n\nThe week of 21 to 24 December in one minute.\n\nOil rose about 3% on Tuesday after attacks on tankers and gave it back on Wednesday, when US crude in storage grew against expectations. US prices without food and energy: up 3.4% in a year. The S&P 500 closed on Thursday at its highest since 13 November. Gold hardly moved. And on Christmas Eve bitcoin got to $49,970 on OKX, to within $83 of 50,000 on Coinbase, Kraken and Bitstamp, and turned round.\n\nNext: Fed minutes on Wednesday, New York shut on Friday.\n\nWho else was supposed to come?\n\nSources: BEA, EIA, Fed, NYSE, exchange prices.\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": [],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}
