@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e11-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:21:57Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Oracle was down $109. We count it twice.",
+   "miniatura": "../portada.jpg",
+   "sha256": "b48c27bd544d8bd3b63671586212c06acfa227dd56c50ca86bc94149b9e8eddd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The number a demo account flatters",
+   "miniatura": "b.jpg",
+   "sha256": "0a396f96666e80ca67723d902dbe90f74dd6a9341eefe5095f71549748d525d5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@27.87s",
+    "sha256_cuadro": "cda853e12ffccd7c0b263f78e574c470b1fc540554b19827a58ee4e36941b6d5",
+    "detalle": 102.68,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you check your demo twice?",
+   "miniatura": "c.jpg",
+   "sha256": "8a6de681e75c2715c8fa55966b9d53d952dbe076a46ff40b9c7938a129cb3f69",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "count twice",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "count twice"
+    ],
+    "caja": [
+     75,
+     268,
+     698,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@4.44s",
+    "sha256_cuadro": "f08bdef887aca690d5712d561df84779912dd04f786b4ceae2cc071b91c4b226",
+    "detalle": 92.82,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 18,
+  "a_b": 22,
+  "a_c": 16
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "56e47acf62b5f20a"
+}

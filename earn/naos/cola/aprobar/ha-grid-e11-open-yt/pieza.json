@@ -1,0 +1,48 @@
+{
+ "slug": "ha-grid-e11-open-yt",
+ "clave": "2026-12-28|ha-grid-e11-open-yt",
+ "sale_utc": "2026-12-28T20:45:00Z",
+ "titulo": "Oracle was down $109. We count it twice.",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-11.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-11.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-11: PASS, 102 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: flat shapes and type drawn by code, music synthesised by code, no voice and no generated image"
+  },
+  {
+   "que": "New opening (openings test)",
+   "estado": "OK",
+   "nota": "first 1.2 s redrawn with the name and one dated number from the same words file and the desk records; legal line, sound and length unchanged; frames at 0, 0.5 and 1 s looked at"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, Oracle was down $109. We count it twice.. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). Openings test, new side; replaces ha-grid-e11-yt.",
+ "descripcion": "The demo said one thing. The honest count said another.\nSave it for your next practice account.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "trading explained"
+ ]
+}

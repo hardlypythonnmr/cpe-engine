@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e05-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:22:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Oracle fell 37%. We bought with a sell date.",
+   "miniatura": "../portada.jpg",
+   "sha256": "ea5d071eff310d8153a227f69d822bd38e6fdafc60ef6b26fb7c52b486dd7e5e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A trade with its ending written on it",
+   "miniatura": "b.jpg",
+   "sha256": "3e78317ac60fb68324b9bd8df1ce6f77a65e14dc8f772516b2bc90bf0d1ad4a2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@30.13s",
+    "sha256_cuadro": "6591f5da77589aa5ee15cb8faa535bb0383ee818c98350637f0794da10d78f8b",
+    "detalle": 85.1,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you write your exit first?",
+   "miniatura": "c.jpg",
+   "sha256": "765e688d90d488d02ebdd326b61df3f1de26afad79e226781865285c6dfbc1de",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "sell date",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "sell date"
+    ],
+    "caja": [
+     75,
+     268,
+     520,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@25.07s",
+    "sha256_cuadro": "5f9325d7ce3d4fe952de9d1d12fac64304f1f48aac329449ad47f93ba2789f95",
+    "detalle": 83.75,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 25,
+  "a_b": 22,
+  "a_c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5daa5bbefb16056e"
+}

@@ -1,0 +1,48 @@
+{
+ "slug": "ha-grid-e12-open-yt",
+ "clave": "2027-01-01|ha-grid-e12-open-yt",
+ "sale_utc": "2027-01-01T20:45:00Z",
+ "titulo": "Micron +$30 on a short. Here is how.",
+ "sintetico": false,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T10:39:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-look/editorial/words/episode-12.md, section 3 (each number, its file, frozen on 22 Dec 2026)",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check_episode.py: episode-12.md: PASS, 0 to fix"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "check.mjs --files: episode-12, The Grid: PASS, 111 things checked"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico false: drawn by code, music and sounds synthesised by code, no voice and no generated image"
+  },
+  {
+   "que": "New opening (openings test)",
+   "estado": "OK",
+   "nota": "first 1.2 s redrawn with the name and one dated number from the same words file and the desk records; legal line, sound and length unchanged; frames at 0, 0.5 and 1 s looked at"
+  }
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg",
+ "alt": "Hallucinated Alpha, Micron +$30 on a short. Here is how.. Flat black shapes and large type on off-white with one red mark; the legal line is on screen.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short). Openings test, new side; replaces ha-grid-e12-yt.",
+ "descripcion": "Up is long, down is short, both with a stop.\nWhich one feels stranger to you? Tell us in the comments.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "trading explained"
+ ]
+}

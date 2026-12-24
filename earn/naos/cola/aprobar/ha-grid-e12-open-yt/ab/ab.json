@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e12-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:22:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Micron +$30 on a short. Here is how.",
+   "miniatura": "../portada.jpg",
+   "sha256": "3cb26a0b72fbf30038e7676fba5f87328a8928dad647001abbb3dfd197f63b4c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Long or short, in plain words",
+   "miniatura": "b.jpg",
+   "sha256": "c5cb6292dd0b51bbcaf2898b159eab03eacf569387553e531c0f51bdd126eac1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@15.31s",
+    "sha256_cuadro": "90fdb6de656e55818a71822a1b1723dad85843875d9ea88eaa3db6cbdb72b528",
+    "detalle": 105.43,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which way are you leaning?",
+   "miniatura": "c.jpg",
+   "sha256": "860dcd769642419293a36531328d83071c05fc909bb3cdcb91c3183d0dcbaca3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "short side",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "short side"
+    ],
+    "caja": [
+     75,
+     268,
+     601,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@25.69s",
+    "sha256_cuadro": "08760fdbbe58b781242a97d026af7bd01e8f2b6be3276b9853f5c5a86e3dc304",
+    "detalle": 92.69,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 29,
+  "a_b": 23,
+  "a_c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "183360d57e21906b"
+}

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e13-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:22:30Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Circle’s stop sits 12% under. Rules first.",
+   "miniatura": "../portada.jpg",
+   "sha256": "259e84ea6fe4b09f6d4dc4fbc75c336ffe6682eda12e2a837b6201b5c4dabf77"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The floor we set before order one",
+   "miniatura": "b.jpg",
+   "sha256": "6ead3e8230dba1fe2cc62a2490d36eb9ef4df416ff878dd6795e2b5c0cd9dffa",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@13.81s",
+    "sha256_cuadro": "66e328e5c9251d1e8524feea5ae2ec6ffc522a2d5a02c58a498a9af38ec612ba",
+    "detalle": 109.55,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where is your floor?",
+   "miniatura": "c.jpg",
+   "sha256": "c406e6443e85f912a140965372aca05c54d43723174280df1ae3b3b89bdc867b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "the floor",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "the floor"
+    ],
+    "caja": [
+     75,
+     268,
+     522,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@4.44s",
+    "sha256_cuadro": "c2c912ab7bad359ca03ad5dfd1c39e0e85fea148388d8f75d7d6289a16e65b70",
+    "detalle": 109.28,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 19,
+  "a_b": 21,
+  "a_c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1ed878e9c235b008"
+}

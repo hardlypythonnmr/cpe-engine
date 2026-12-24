@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e20-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:21:52Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Oracle: 3 days with New York shut",
+   "miniatura": "../portada.jpg",
+   "sha256": "d280bf13dc13625a38ba0e6cf331a15a7df3cbeb122f400657e5b9bca4a95a9d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A closed market with a moving price",
+   "miniatura": "b.jpg",
+   "sha256": "b880c83d65534c1f6b6662f25ff4da65ca1c80bb6cd1040539c4626b95ed7308",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@8.63s",
+    "sha256_cuadro": "a0f27cd2e042882c4aa969194649770d343ff25c5b4a693ae1eb9bda5a602d1c",
+    "detalle": 94.74,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you check prices on a holiday?",
+   "miniatura": "c.jpg",
+   "sha256": "320ed3b177f05899919f7f2c0fc44a530e9e3b5842751acd94dcbac779cf3eb3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "3 days shut",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "3 days shut"
+    ],
+    "caja": [
+     75,
+     268,
+     680,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@30.80s",
+    "sha256_cuadro": "a6f1a26ed4b35816235a8c45d991555cf7df67cce3a90d17187fce471baeef2f",
+    "detalle": 93.59,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 30,
+  "a_b": 22,
+  "a_c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dda39c1bbfc192b0"
+}

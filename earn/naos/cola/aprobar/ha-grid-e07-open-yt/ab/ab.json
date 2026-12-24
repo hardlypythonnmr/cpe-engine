@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e07-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:22:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "HOME: a 12% stop, a 17.6% loss, on paper",
+   "miniatura": "../portada.jpg",
+   "sha256": "8c80002364b2cecd213e30cb2c0faa1d1cf459c92990796795fb44dd7ba12d74"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The stop that did not hold",
+   "miniatura": "b.jpg",
+   "sha256": "46bb0aac6864e080ce70fae1aea073dda79f297b1504b560d55d2c3cf44e81f1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@18.50s",
+    "sha256_cuadro": "e4fcd16cb4928bbd3b1c6d872a5487967ef3193038bb40c414a0e7ac66935981",
+    "detalle": 103.38,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you trust your stop?",
+   "miniatura": "c.jpg",
+   "sha256": "f5484ae755d3e74e64821b548389d70cb8fda9c8cd141b7d291f499d95223669",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "stop 12%",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "stop 12%"
+    ],
+    "caja": [
+     75,
+     268,
+     559,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@13.81s",
+    "sha256_cuadro": "bb52b8468686ddc89cd413a36dc53bef2bf5590632debc464c6283a54893a65c",
+    "detalle": 99.66,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 24,
+  "a_c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b971ba23a51caf4e"
+}

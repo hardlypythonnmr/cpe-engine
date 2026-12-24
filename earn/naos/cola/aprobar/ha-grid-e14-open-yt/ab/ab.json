@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-grid-e14-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:22:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Oracle’s stop: $106.72. Three questions first.",
+   "miniatura": "../portada.jpg",
+   "sha256": "d7fe05984fb28a8a06dc365fb66d7da61270def459da0b54dcc8161cf32521b8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three questions before every order",
+   "miniatura": "b.jpg",
+   "sha256": "3bef818453aae78c4ebd0eeeabef1607f888aa3d6d088957e738d64273984655",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@36.96s",
+    "sha256_cuadro": "6cfdc5664326d0fb07f861638c8d6fd6524e6fe52d073fc2f89275c7dd3c4093",
+    "detalle": 105.13,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who pays you if this works?",
+   "miniatura": "c.jpg",
+   "sha256": "5eb63d7260da47d3777b9dd66e1695fb1c4be3faf455c1d10845992796f325ff",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "who pays?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "who pays?"
+    ],
+    "caja": [
+     75,
+     268,
+     643,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "video.mp4@10.36s",
+    "sha256_cuadro": "d320ec12889c3a3feba5d07b496af1af48594e959f7f6c602b627c3ecb3d84d5",
+    "detalle": 104.61,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 24,
+  "a_b": 21,
+  "a_c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b26a41eaf308e7fb"
+}
