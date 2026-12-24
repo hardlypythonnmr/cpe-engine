@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "fridge-again-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T15:05:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why is there still only one jar?",
+   "miniatura": "../portada.jpg",
+   "sha256": "72e1e8fd3640adaa4b01acc5c75b378938c4e123fda9be9ebeaddf9134b16fa7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Who keeps opening this fridge?",
+   "miniatura": "b.jpg",
+   "sha256": "0ae62f2d0c59b67f4b0ab250047c69922dfb236b60c70d89e329fcbf27fb701b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/fridge-again-open.py@9.20s, no words",
+    "sha256_cuadro": "0ae62f2d0c59b67f4b0ab250047c69922dfb236b60c70d89e329fcbf27fb701b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Still one jar: opening the fridge again",
+   "miniatura": "c.jpg",
+   "sha256": "b870c3f66ad28d35d9ea8b608b635878586c9561972ba1a05537759660601ca7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Still one jar",
+   "fuente": {
+    "origen": "engine/films/fridge-again-open.py@4.70s, label only",
+    "sha256_cuadro": "b870c3f66ad28d35d9ea8b608b635878586c9561972ba1a05537759660601ca7"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 37,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "99072ac4598c3401"
+}
