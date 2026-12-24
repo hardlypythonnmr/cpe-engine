@@ -362,6 +362,24 @@ class TestRotar(BaseRotar):
         self.assertFalse(ab.cabe(100, 0, 1901, RG))
         self.assertFalse(ab.cabe(100, 3901, 0, RG))
 
+    def test_primero_va_quien_mas_espera(self):
+        for i, utc in ((0, "2026-12-21T08:10:00Z"), (1, "2026-12-20T08:10:00Z")):
+            ab.anotar_libro({"utc": utc, "fecha_pacifico": utc[:10], "canal": "naos", "video": f"vid0000000{i}", "de": "a", "a": "a",
+                             "titulo_ok": "si", "miniatura_ok": "si", "resultado": "cambiado"}, self.libro)
+        api = ApiFalsa(self.videos)
+        self.rotar(api)
+        orden = [c[2]["videoId"] for c in api.escrituras() if c[0] == "POST"]
+        self.assertEqual(orden, ["vid00000002", "vid00000001", "vid00000000"])
+
+    def test_reiniciar_cuenta_desde_el_dia_nuevo_y_no_toca_titulos(self):
+        antes = [dict(e["titulos"]) for e in self.plan["videos"]]
+        self.plan["videos"][1]["fase"] = 1
+        ab.reiniciar(self.plan, dt.date(2027, 1, 4), RG, "prueba")
+        self.assertEqual([e["inicio"] for e in self.plan["videos"]], ["2027-01-04", "2027-01-05", "2027-01-04"])
+        self.assertEqual([e["titulos"] for e in self.plan["videos"]], antes)
+        self.assertTrue(self.plan["activo"])
+        self.assertEqual(self.plan["hash"], ab.hash_plan(self.plan))
+
     def test_miniatura_cambiada_desde_el_plan_no_sube(self):
         Image.new("RGB", (1080, 1920), "red").save(os.path.join(ab.REPO, self.plan["videos"][0]["miniaturas"]["b"]))
         api = ApiFalsa(self.videos)
@@ -401,6 +419,21 @@ class TestLectura(unittest.TestCase):
                  {"canal": "naos", "video": "v", "utc": "2026-12-05T12:00:00Z", "fecha_pacifico": "2026-12-05", "resultado": "cambiado", "a": "c"}]
         bd = ab.dias_por_brazo(libro, "naos", "v", {"inicio": "2026-12-01"}, RG, dt.date(2026, 12, 6))
         self.assertEqual(bd, {"2026-12-01": "a", "2026-12-02": "a", "2026-12-03": "b", "2026-12-04": "b", "2026-12-06": "c"})
+
+    def test_tras_un_reinicio_se_cuenta_el_brazo_que_estaba_puesto(self):
+        libro = [{"canal": "naos", "video": "v", "utc": "2026-12-03T08:05:00Z", "fecha_pacifico": "2026-12-03", "resultado": "cambiado", "a": "b"},
+                 {"canal": "naos", "video": "v", "utc": "2026-12-11T08:05:00Z", "fecha_pacifico": "2026-12-11", "resultado": "cambiado", "a": "a"}]
+        bd = ab.dias_por_brazo(libro, "naos", "v", {"inicio": "2026-12-10"}, RG, dt.date(2026, 12, 12))
+        self.assertEqual(bd, {"2026-12-10": "b", "2026-12-11": "a", "2026-12-12": "a"})
+
+    def test_latido_no_despacha_un_plan_que_corre_una_sesion(self):
+        sal = io.StringIO()
+        with mock.patch.object(ab, "hora_pacifica", return_value=0), mock.patch.object(ab.subprocess, "run") as corre, \
+                mock.patch.object(ab, "leer_plan", side_effect=lambda c: {"activo": True, "corre_en": "sesion"} if c == "naos" else {"activo": False}), \
+                contextlib.redirect_stdout(sal):
+            ab.cmd_latido(mock.Mock(de_verdad=True))
+        corre.assert_not_called()
+        self.assertIn("lo corre una sesión", sal.getvalue())
 
     def test_cmh(self):
         self.assertIsNone(ab.cmh([]))

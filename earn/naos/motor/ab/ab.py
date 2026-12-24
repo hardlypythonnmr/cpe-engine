@@ -786,6 +786,31 @@ def hacer_plan(canal, inventario, alcance, inicio, rg, slugs=None, cola=None, na
     return p
 
 
+def reiniciar(p, inicio, rg, nota=""):
+    """The same plan (videos, sets, titles) counted afresh from `inicio`: days before it are not read any more."""
+    for e in p["videos"]:
+        e["inicio"] = (inicio + dt.timedelta(days=e["fase"])).isoformat()
+        e["calendario"] = calendario(e, rg)
+    p["inicio"], p["reinicio"] = inicio.isoformat(), {"utc": iso(ahora()), "nota": nota}
+    p["hash"] = hash_plan(p)
+    return p
+
+
+def cmd_reiniciar(a):
+    p, rg = leer_plan(a.canal), regla()
+    inicio = dt.date.fromisoformat(a.inicio)
+    if inicio < fecha_pacifica():
+        sys.exit("el reinicio no puede ser en el pasado")
+    reiniciar(p, inicio, rg, a.nota)
+    if a.seco:
+        print(json.dumps({"inicio": p["inicio"], "hash": p["hash"], "videos": len(p["videos"])}))
+        return 0
+    json.dump(p, open(plan_ruta(a.canal), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(os.path.join(CARPETA_AB, f"PLAN-{a.canal}.md"), "w", encoding="utf-8").write(plan_md(p, rg))
+    print(f"plan {a.canal}: cuenta de nuevo desde {p['inicio']}, hash {p['hash']}")
+    return 0
+
+
 def calendario(e, rg):
     """[(first Pacific day, arm)] of the whole test, cycle by cycle."""
     inicio = dt.date.fromisoformat(e["inicio"])
@@ -861,6 +886,9 @@ def rotar(canal, plan, rg, api, hoy=None, de_verdad=False, libro=None, ruta_cuot
             continue
         if quiere != vivo:
             pendientes.append((e, vivo, quiere))
+    # The day's cap fits 19 swaps: whoever has waited longest goes first, or the end of the list never gets a turn.
+    ultimo = {f["video"]: f["utc"] for f in sorted(filas, key=lambda f: f["utc"]) if f["canal"] == canal and f["resultado"] == "cambiado"}
+    pendientes.sort(key=lambda x: ultimo.get(x[0]["video"], ""))
     resumen = {"dia": hoy.isoformat(), "pendientes": len(pendientes), "cambiados": 0, "unidades": 0, "saltados": []}
     if not pendientes:
         sal(f"{canal} {hoy}: nada que cambiar hoy")
@@ -999,6 +1027,8 @@ def dias_por_brazo(filas_libro, canal, video, plan_entrada, rg, hasta):
     por_dia = {}
     for r in cambios:
         por_dia.setdefault(r["fecha_pacifico"], []).append(r)
+        if r["fecha_pacifico"] < plan_entrada["inicio"] and r["resultado"] == "cambiado":
+            vivo = r["a"]  # a restarted plan begins with what was really live
     pausado = False
     while d <= hasta:
         del_dia = por_dia.get(d.isoformat(), [])
@@ -1329,6 +1359,9 @@ def cmd_latido(a):
         if not p or not p.get("activo"):
             print(f"ab latido {canal}: plan inactivo o ausente")
             continue
+        if p.get("corre_en") == "sesion":
+            print(f"ab latido {canal}: lo corre una sesión cada día, no GitHub")
+            continue
         r = subprocess.run(["gh", "api", f"repos/{repo}/actions/workflows/ab.yml/runs?per_page=20"], capture_output=True,
                            text=True, timeout=60)
         corridas = json.loads(r.stdout or "{}").get("workflow_runs", []) if r.returncode == 0 else []
@@ -1391,6 +1424,11 @@ def main(argv=None):
     pl.add_argument("--alcance", help="folder of reach report CSVs (outside git)")
     pl.add_argument("--inicio")
     pl.add_argument("--seco", action="store_true")
+    re_ = sub.add_parser("reiniciar", help="same plan, counted afresh from a day")
+    re_.add_argument("--canal", required=True, choices=sorted(CANALES))
+    re_.add_argument("--inicio", required=True)
+    re_.add_argument("--nota", default="")
+    re_.add_argument("--seco", action="store_true")
     r = sub.add_parser("rotar")
     r.add_argument("--canal", required=True, choices=sorted(CANALES))
     r.add_argument("--de-verdad", action="store_true")
@@ -1408,7 +1446,8 @@ def main(argv=None):
     if getattr(a, "cola", None) is None:
         a.cola = None
     orden = {"validar": cmd_validar, "hacer": cmd_hacer, "lote": cmd_lote, "inventario": cmd_inventario, "plan": cmd_plan,
-             "rotar": cmd_rotar, "leer": cmd_leer, "lista": cmd_lista, "latido": cmd_latido}[a.orden]
+             "rotar": cmd_rotar, "leer": cmd_leer, "lista": cmd_lista, "latido": cmd_latido,
+             "reiniciar": cmd_reiniciar}[a.orden]
     try:
         return orden(a) or 0
     except ErrorAB as e:
