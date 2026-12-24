@@ -1,0 +1,31 @@
+{
+ "slug": "ha-crossover-waterproof-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-24T22:35:00Z",
+ "datos_utc": "",
+ "hash_contenido": "6e06fdbdde00463592c86a2568740cc42a7dae9c145e701d2cc2df5903481a58",
+ "hashes": {
+  "reel": "22f09b2aae7c1df6a56c7748c96350f7ae5abf91b93d186116205960ee4cb3a4"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-24T16:55:05Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "N, main session, after 'Post the crossover on NAOS and Hallucinated Alpha?': you shiould post both tagging the other account",
+  "decidido_utc": "2026-12-24T16:55:05Z",
+  "version": 1,
+  "hash_contenido": "6e06fdbdde00463592c86a2568740cc42a7dae9c145e701d2cc2df5903481a58",
+  "leyenda": "aprobado por N en la mesa, 2026-12-24T16:55:05Z: N, main session, after 'Post the crossover on NAOS and Hallucinated Alpha?': you shiould post both tagging the other account",
+  "registrado_utc": "2026-12-24T16:59:06Z"
+ }
+}

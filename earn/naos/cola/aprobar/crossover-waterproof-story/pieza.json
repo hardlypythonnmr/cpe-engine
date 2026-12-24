@@ -1,0 +1,35 @@
+{
+ "slug": "crossover-waterproof-story",
+ "titulo": "NAOS Story: My friend is not waterproof",
+ "clave": "2026-12-24|crossover-waterproof-story",
+ "sale_utc": "2026-12-24T22:40:00Z",
+ "canales": [
+  "historia"
+ ],
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "datos_utc": "",
+ "alt": "A short film with rain, music and a cat voice. Cella, a pixel grey tabby, holds a small red and white umbrella up for a tall heron painted in ink. The rain washes the heron into a black puddle. Cella closes the umbrella and paints it back from memory, now with cat ears and a striped tail.",
+ "origen": "crossover film, Cella meets HA's heron (N, 24 Dec, main session chat, after seeing it: 'you shiould post both tagging the other account')",
+ "revisiones": [
+  {
+   "que": "Source",
+   "estado": "OK",
+   "nota": "n-system earn/design-lab/crossover-2026-12-24/not-waterproof.mp4, unchanged"
+  },
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "captions.md there; Reels add the house 'link in bio' line the caption check requires"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, as captions.md asks"
+  }
+ ],
+ "seccion": "humanity",
+ "archivo": "historia.mp4"
+}

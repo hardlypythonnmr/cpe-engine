@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "crossover-waterproof-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-24T16:58:55Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "My friend is not waterproof",
+   "miniatura": "../portada.jpg",
+   "sha256": "9f4a24d832c0d3aaa9b4e64549b044f6637e1c91090b0d7855be4dea024dc63f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "I only had one umbrella",
+   "miniatura": "b.jpg",
+   "sha256": "f95609bbe1f506974ba2a1d84891f8cc4646b2346b14b58eb4498986f46e83af",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "video.mp4@4.16s",
+    "sha256_cuadro": "1c01e321363c754dac039da3455a633584a60321f415775b02220e3dfae7f3c6",
+    "detalle": 91.0,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "I fixed him the way I remembered him",
+   "miniatura": "c.jpg",
+   "sha256": "2126d1d8de6f6b079dc16b6be87ec18264cbfb13a75aeebda0e0cab56f1f76e1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "not waterproof",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "not waterproof"
+    ],
+    "caja": [
+     75,
+     268,
+     859,
+     203
+    ],
+    "contraste": 17.8
+   },
+   "fuente": {
+    "origen": "video.mp4@12.69s",
+    "sha256_cuadro": "dc4081b5bcfbe635bdf686015e71fe54dd0ae24b029b110b24f9c629aef72d57",
+    "detalle": 85.0,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "a spare from the film's notes: the cat's side",
+  "c": "a spare from the film's notes: the repair"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 31,
+  "a_b": 37,
+  "a_c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "995c0bc8507cd71d"
+}
