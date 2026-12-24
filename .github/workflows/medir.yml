@@ -1,4 +1,5 @@
-# medir: the one daily read-only measurement of every channel (N, 25-nov-2026: "one daily read").
+# medir: the read-only measurement of every channel, four times a day (N, 24-dec-2026: the followers and views on the Channels
+# widget must update by themselves; until then once a day, N, 25-nov-2026).
 # It replaces dd-medir.yml (Dee Dee per-piece metrics) and naos-ig-salud.yml (Instagram token health), now in
 # archive/github-workflows/. It runs earn/naos/motor/medir_diario.py, which for every channel in canales.json runs
 #   medir.py --canal <engine name>       per-piece metrics and followers (YouTube, Instagram; Facebook for Dee Dee), GET only
@@ -7,12 +8,12 @@
 # It never posts, comments, opens an issue or changes an account: no write endpoint is called and the token has no
 # permission beyond contents. A failing read turns the run red (GitHub notifies the owner); nothing is commented.
 # It commits only measurement files under earn/naos/medicion/.
-# Minutes: one job, about 8 minutes a day (free: the repo is public). By hand: Actions > medir > Run workflow (seco by default: prints only).
+# Minutes: one job, about 2 to 3 minutes a run (free: the repo is public). By hand: Actions > medir > Run workflow (seco by default: prints only).
 name: medir
 
 on:
   schedule:
-    - cron: "47 18 * * *"   # 18:47 UTC once a day (outside 11:00-16:00 UTC, off the hour)
+    - cron: "47 4,10,17,21 * * *"   # four times a day (outside 11:00-16:00 UTC, off the hour); GitHub may start it some hours late
   workflow_dispatch:
     inputs:
       seco:
@@ -70,7 +71,7 @@ jobs:
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
           git diff --cached --quiet && { echo "nothing to save"; exit 0; }
-          git commit -q -m "medir: daily read of the channels $(date -u +%F)"
+          git commit -q -m "medir: read of the channels $(date -u +%FT%H:%MZ)"
           for i in 1 2 3 4; do
             git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0
             sleep $((i * 5))

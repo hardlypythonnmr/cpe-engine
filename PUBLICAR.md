@@ -18,7 +18,7 @@ other way. Lauren runs it only on N's word, one ask at a time.
 
 **Status on 25-nov-2026:** `publicar.yml` is on `main` (merged in #137), so it can be dispatched. N decided the same day
 (25-nov-2026): a piece goes out with ONE command from a session (section 1), Instagram at a time goes by the
-self-removing one-off cron (section 4), and both channels are measured with one daily read (`medir.yml`).
+self-removing one-off cron (section 4), and both channels are measured four times a day (`medir.yml`).
 
 The Action's last step saves to `main` the ledger, `publicados.csv`, `estado.json` and `contenedores.json`. Fixed 26-nov-2026: it
 used to leave `contenedores.json` unstaged, so `git pull --rebase` refused four times after the first live Reel; it now stages it and

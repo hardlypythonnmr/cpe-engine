@@ -85,14 +85,16 @@ class TestFlujo(unittest.TestCase):
         self.fuente = open(FLUJO, encoding="utf-8").read()
         self.wf = yaml.safe_load(self.fuente)
 
-    def test_un_cron_diario_fuera_de_las_horas_y_fuera_de_la_hora_en_punto(self):
+    def test_cuatro_lecturas_al_dia_fuera_de_las_horas_y_fuera_de_la_hora_en_punto(self):
         on = self.wf[True]
         self.assertEqual(set(on), {"schedule", "workflow_dispatch"})
         self.assertEqual(len(on["schedule"]), 1)
         minuto, hora, dia, mes, semana = on["schedule"][0]["cron"].split()
         self.assertEqual((dia, mes, semana), ("*", "*", "*"))
         self.assertTrue(minuto.isdigit() and int(minuto) not in (0, 30))
-        self.assertTrue(hora.isdigit() and not 11 <= int(hora) <= 16)
+        horas = [int(h) for h in hora.split(",")]  # four a day since 24 Dec 2026
+        self.assertEqual(len(horas), 4)
+        self.assertFalse([h for h in horas if 11 <= h <= 16])
         self.assertIs(on["workflow_dispatch"]["inputs"]["seco"]["default"], True)
 
     def test_un_trabajo_corto_que_solo_lee_y_solo_guarda_medicion(self):
