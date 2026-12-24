@@ -168,7 +168,7 @@ def leer_yt(yt_piezas, ahora, canal="naos"):
         subs = int(c["items"][0]["statistics"]["subscriberCount"])
         fin = ahora.date() - dt.timedelta(days=1)
         p = {"ids": "channel==MINE", "startDate": (fin - dt.timedelta(days=29)).isoformat(), "endDate": fin.isoformat(),
-             "metrics": "views,engagedViews,shares,averageViewPercentage,subscribersGained", "dimensions": "video",
+             "metrics": "views,engagedViews,shares,averageViewPercentage,averageViewDuration,subscribersGained", "dimensions": "video",
              "sort": "-views", "maxResults": 200}
         r = yt.pedir("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(p),
                      headers={"Authorization": "Bearer " + yt.token()})
@@ -324,7 +324,7 @@ def main():
                       "tipo": tp.get(p["slug"], ""), "publicado_utc": pub, "horas": horas(pub, ahora),
                       "alcance": "", "vistas": num(st.get("viewCount")), "envios": num(ex.get("shares")),
                       "guardados": "", "me_gusta": num(st.get("likeCount")), "comentarios": num(st.get("commentCount")),
-                      "tiempo_medio_s": "", "retencion_pct": num(ex.get("averageViewPercentage")),
+                      "tiempo_medio_s": num(ex.get("averageViewDuration")), "retencion_pct": num(ex.get("averageViewPercentage")),
                       "subs": num(ex.get("subscribersGained")),
                       "vistas_comprometidas": num(ex.get("engagedViews"))})
     for x in leer_fb(ahora, a.dias, a.canal, serie=lambda s: tp.get(s, "")):
