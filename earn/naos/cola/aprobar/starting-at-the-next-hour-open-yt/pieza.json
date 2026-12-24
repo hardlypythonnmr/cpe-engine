@@ -1,0 +1,68 @@
+{
+  "slug": "starting-at-the-next-hour-open-yt",
+  "titulo": "It's 9:56. This cat starts at 10:00",
+  "clave": "2026-12-28|starting-at-the-next-hour-open-yt",
+  "sale_utc": "2026-12-28T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella waits for 10:00 with a paw over the keys, washes that paw at 9:59 and misses it. So she lies down and sleeps on the typewriter.\n\nFor the friend who is waiting for a rounder number.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Procrastination #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Very close, Cella holds a trembling paw over the keys of a typewriter; the clock says 9:56, and she takes the paw back. Then: Pixel art, no voice, with music. Cella, a grey tabby, sits at a typewriter with a blank page, by a window on a forest, and looks at a clock that says 9:56. She keeps a paw ready over the keys, she stares at 9:58 from very close, and at 9:59 she starts washing that paw, so 10:00 passes behind her back. At 10:01 she is shocked, lies down on the typewriter and falls asleep; it types zzzz on its own and the long page folds over and tucks her in. Words on screen: me starting at 10:00, then: it's 10:01. next hour then.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "starting-at-the-next-hour-open",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "procrastination",
+    "funny cat animation",
+    "pixel art",
+    "starting work",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Why start at 9:56 when 10:00 is so close?",
+    "c": "Will this cat start at 10:00?",
+    "rotulo": "Next hour then"
+  },
+  "comentario_fijado": "What time do you always promise to start?"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "five-minutes-away-open-yt",
+  "titulo": "\"5 min away,\" says the cat in the bath",
+  "clave": "2026-12-26|five-minutes-away-open-yt",
+  "sale_utc": "2026-12-26T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella says 5 min away three times from a hot bath while Pepino waits in the snow. She walks in at 7:40, towel still on her head, and puts it on him.\n\nFor the friend who is always five minutes away.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #RunningLate #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Very close, Cella sits in a hot bath with a towel on her head, her phone buzzes on the edge, and she sinks deeper. Then: Pixel art, no voice, with music. Cella, a grey tabby, soaks in a hot bath with a folded towel on her head and tells her phone: 5 min away. In a dark snowy street Pepino, a hairless pink cat, waits under a clock that says 7:00, then 7:15. She says it again floating belly up, and again half asleep in a wooden tub, while the clock says 7:30 and the snow climbs up to his ears. At 7:40 she strolls in with the towel still on her head, he shakes off the snow and stares, and she puts the towel on him. Words on screen: me saying 5 min away for forty minutes.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "five-minutes-away-open",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "running late",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "friends"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Is this cat really five minutes away?",
+    "c": "5 min away, still in the bath",
+    "rotulo": "Leaving right now"
+  },
+  "comentario_fijado": "What is your best excuse for being late?"
+}
