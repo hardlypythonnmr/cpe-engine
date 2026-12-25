@@ -42,7 +42,7 @@ COLUMNAS = ["corte_utc", "slug", "plataforma", "canal", "tipo", "publicado_utc",
             "vistas_comprometidas", "idioma"]  # idioma (D-528): en o es, de pieza.json "idioma" o del slug <x>-es
 REEL = "reach,views,saved,shares,likes,comments,ig_reels_avg_watch_time"
 FEED = "reach,views,saved,shares,likes,comments"
-HIST = "reach,views,shares,replies"
+HIST = "reach,views,shares,replies,follows"  # follows: the follow side of HA's guess test (n-system PRUEBA-ADIVINA.md)
 
 
 def publicados():
@@ -309,7 +309,7 @@ def main():
                       "vistas": num(m.get("views")), "envios": num(m.get("shares")), "guardados": num(m.get("saved")),
                       "me_gusta": num(m.get("likes")), "comentarios": num(m.get("comments", m.get("replies"))),
                       "tiempo_medio_s": round(m["ig_reels_avg_watch_time"] / 1000, 1)
-                      if m.get("ig_reels_avg_watch_time") else "", "retencion_pct": "", "subs": "", "vistas_comprometidas": ""})
+                      if m.get("ig_reels_avg_watch_time") else "", "retencion_pct": "", "subs": num(m.get("follows")), "vistas_comprometidas": ""})
     if sin_youtube(a.canal):
         yt_p, stats, extra, seg_yt = {}, {}, {}, None
     else:

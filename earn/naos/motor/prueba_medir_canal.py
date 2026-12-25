@@ -275,6 +275,26 @@ class TestMedir(Base):
         self.assertEqual(self.yt.pedidos, [])  # she has no YouTube channel: nothing is asked of YouTube
         self.assertFalse(os.path.exists(self.ruta("medicion", "seguidores.csv")))
 
+    def test_una_historia_pide_y_guarda_los_follows(self):
+        os.makedirs(os.path.join(self.cola, "ha-historia-x"))
+        json.dump({"slug": "ha-historia-x", "marca": "mercury"}, open(os.path.join(self.cola, "ha-historia-x", "pieza.json"), "w"))
+        fila = {"slug": "ha-historia-x", "canal": "historia", "media_id": "IGHIST1", "publicado_utc": AYER, "url_short": "", "sale_utc": AYER}
+        pedidos = []
+
+        def meta(metodo, ruta, params=None, anotar=True, base=None):
+            if ruta == "me":
+                return {"followers_count": 3}
+            pedidos.append(params["metric"])
+            return {"data": [{"name": k, "values": [{"value": v}]} for k, v in (("reach", 7), ("replies", 2), ("follows", 1))]}
+        os.environ["MERCURY_INSTAGRAM_TOKEN"] = "IGAAtokenFALSOdeMERCURY0987654321"
+        os.environ["MERCURY_INSTAGRAM_USER_ID"] = "17841400000000999"
+        self.mercury()
+        with mock.patch.object(medir, "publicados", lambda: [fila]), mock.patch.object(ig, "llamar_crudo", meta):
+            self.medir("--canal", "mercury")
+        f = next(f for f in self.filas("mercury", "metricas-piezas.csv") if f["slug"] == "ha-historia-x")
+        self.assertIn("follows", pedidos[0])
+        self.assertEqual((f["alcance"], f["comentarios"], f["subs"]), ("7", "2", "1"))
+
     def test_seco_no_escribe(self):
         self.mercury()
         out, _ = self.medir("--canal", "mercury", "--seco")
