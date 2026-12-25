@@ -3649,6 +3649,21 @@ class TestPreparar(Base):
         filas = [r for r in registro.leer(self.csv) if r["slug"] == "cierre"]
         self.assertTrue(all(r["url_short"] for r in filas))
 
+    def test_version_sin_issue_anula_la_fila_vieja_y_no_comenta(self):
+        e = aprobar.preparar("cierre", self.cola)
+        aprobar.aprobar_mesa("cierre", "aprobar", e["hash_contenido"], "Sale", registro.a_utc(registro.ahora() - dt.timedelta(minutes=1)), 1, self.cola)
+        with self.assertRaises(SystemExit):
+            aprobar.version_sin_issue("cierre", self.cola)  # sin cambio no hay versión
+        d = os.path.join(self.cola, "cierre")
+        pz = json.load(open(os.path.join(d, "pieza.json")))
+        pz["caption"] += " One more line."
+        json.dump(pz, open(os.path.join(d, "pieza.json"), "w"))
+        e2 = aprobar.version_sin_issue("cierre", self.cola)
+        self.assertEqual((e2["version"], e2["estado"]), (2, "por-aprobar"))
+        ahora = registro.a_utc(registro.ahora())
+        self.assertFalse([r for r in registro.leer(self.csv) if r["slug"] == "cierre" and r["vence_utc"] > ahora])
+        self.assertEqual(self.gh.comentarios, [])
+
     def test_misma_huella_no_sube_version_y_cambio_si(self):
         aprobar.preparar("cierre", self.cola)
         self.assertEqual(aprobar.preparar("cierre", self.cola)["version"], 1)

@@ -819,6 +819,19 @@ def anular(e, motivo_estado, gh, texto, cola=None, por=None):
     poner_etiqueta(gh, e["issue"], motivo_estado if motivo_estado in ETIQUETAS else "caducado")
 
 
+def version_sin_issue(slug, cola=None, retirado=()):
+    """`version` for a piece made by `preparar` (no issue to comment on): void this version's rows and prepare the next one,
+    with no GitHub and no network. N's new word is then recorded with `mesa`."""
+    e, p = leer_estado(slug, cola), cargar(slug, cola)
+    if e.get("estado") not in ("aprobado", "por-aprobar"):
+        sys.exit(f"{slug} está {e.get('estado')}: `version` sin issue solo toma aprobado o por-aprobar")
+    if huellas(p, cola)["contenido"] == e["hash_contenido"]:
+        sys.exit("la pieza no cambió: no hay versión nueva")
+    exigir_short_retirado(shorts_subidos([slug]), {slug} if retirado else set(), f"version {slug}")
+    anular_pieza(e, "por-aprobar", cola)
+    return preparar(slug, cola)
+
+
 def nueva_version(slug, gh, cola=None, retirado=()):
     e, p, plt = leer_estado(slug, cola), cargar(slug, cola), plantilla()
     if not e:
@@ -3242,6 +3255,11 @@ def main():
     if a.orden == "preparar":  # sin GitHub ni git: Lauren hace commit y push de la carpeta (con su LFS) a mano
         preparar(a.slug, cola, a.seco, reabrir=a.reabrir, retirado=a.retirado, cita=a.cita)
         return
+    if a.orden == "version":
+        previo = leer_estado(a.slug, cola)
+        if previo and previo.get("issue") is None and not previo.get("tanda"):  # pieza de `preparar`: sin GitHub ni git
+            version_sin_issue(a.slug, cola, a.retirado)
+            return
     if a.orden == "mesa":  # sin GitHub: ni token ni comentarios; el libro de la compuerta es publicados.csv
         con_git_mesa = not (a.seco or cola or a.sin_git or os.environ.get("NAOS_SIN_GIT") == "1")
         if con_git_mesa:

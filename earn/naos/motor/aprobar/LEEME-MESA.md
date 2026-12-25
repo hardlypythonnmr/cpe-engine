@@ -8,6 +8,7 @@ Origen: N escogió la opción A de `empresa/mesa/ARTEFACTO-APROBACION.md` (24-no
 ## Antes: la pieza en `por-aprobar` (org v3, 25-nov-2026)
 
 `mesa` solo aprueba lo que está `por-aprobar`. Sin issue: `python3 earn/naos/motor/aprobar/aprobar.py preparar <slug> [--seco]`
+Cambiar una pieza sin issue ya aprobada (texto o video): edita la pieza, `aprobar.py version <slug>` (anula la fila vieja y prepara la versión siguiente) y `mesa` con las palabras nuevas de N.
 escribe `estado.json` (`por-aprobar`, versión, `hash_contenido`, huellas por canal) desde `pieza.json`. No abre issue ni
 toca git: Lauren hace commit de la carpeta y push del LFS. `abrir` (el issue) es el camino retirado. Ver `PUBLICAR.md` sección 2.
 
