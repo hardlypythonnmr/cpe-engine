@@ -1,13 +1,13 @@
 {
  "slug": "sara-txt2-1227-2100-q",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
  "sale_utc": "2026-12-28T02:25:00Z",
  "datos_utc": "",
- "hash_contenido": "94ec40c3a29043f0e2a17e4699a4abba8423b1ad121910635b565893e605840b",
+ "hash_contenido": "abdc57ae0a2f6976a973f2be1990cd75bfcb886314f3c9aab0bb49894fc8a185",
  "hashes": {
-  "reel": "e9d9bb601b95e3ce885223f3451568f02ce20958c702f84c2dc6519ef20d332c"
+  "reel": "01ad1be9edc90302b26c285afcfb792c13e3cc9ea886825565bcd16154007732"
  },
  "canales": [
   "reel"
@@ -18,14 +18,14 @@
  "datos_max_h": 12.0,
  "preparado": "sin-issue",
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-22T23:59:00Z",
+ "aprobado_evento_utc": "2026-12-25T23:39:00Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "We need to make a very quick adjustment to all of Sarah's posts. We need reels and we need posts with popular audios, popular original audios, or popular commercial audios, everything. They should have very, very trendy audios. [...] So we need to post reels and posts like this. So reels additionals to the ones like just image, text, and popular audio, and then to the planned images, audios, add audios, and make sure it is including all the copies in all of the languages we have defined previously. // 2026-12-22T23:59Z: dejemos este estilo de texto sobre cuerpo entero y foto entera para reels únicamente visibles en la página de reels y para stories // Also make some of those posts in other languages the same ones we do for copies and post several a day with the same in different languages",
-  "decidido_utc": "2026-12-22T23:59:00Z",
-  "version": 1,
-  "hash_contenido": "94ec40c3a29043f0e2a17e4699a4abba8423b1ad121910635b565893e605840b",
-  "leyenda": "aprobado por N en la mesa, 2026-12-22T23:59:00Z: We need to make a very quick adjustment to all of Sarah's posts. We need reels and we need posts with popular audios, popular original audios, or popular commercial audios, everything. They should have very, very trendy audios. [...] So we need to post reels and posts like this. So reels additionals to the ones like just image, text, and popular audio, and then to the planned images, audios, add audios, and make sure it is including all the copies in all of the languages we have defined previously. // 2026-12-22T23:59Z: dejemos este estilo de texto sobre cuerpo entero y foto entera para reels únicamente visibles en la página de reels y para stories // Also make some of those posts in other languages the same ones we do for copies and post several a day with the same in different languages",
-  "registrado_utc": "2026-12-23T01:30:36Z"
+  "cita": "Yes, add the 17 Close Friends teaser lines to Sara's evening Reels from 26 December to 11 January, as written in TEASER-CLOSE-FRIENDS.md. Keep the booked times.",
+  "decidido_utc": "2026-12-25T23:39:00Z",
+  "version": 2,
+  "hash_contenido": "abdc57ae0a2f6976a973f2be1990cd75bfcb886314f3c9aab0bb49894fc8a185",
+  "leyenda": "aprobado por N en la mesa, 2026-12-25T23:39:00Z: Yes, add the 17 Close Friends teaser lines to Sara's evening Reels from 26 December to 11 January, as written in TEASER-CLOSE-FRIENDS.md. Keep the booked times.",
+  "registrado_utc": "2026-12-25T23:44:16Z"
  }
 }
