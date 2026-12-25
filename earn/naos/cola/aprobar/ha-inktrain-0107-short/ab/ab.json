@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-inktrain-0107-short",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-25T00:12:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "We copied a very big buyer",
+   "miniatura": "../portada.jpg",
+   "sha256": "97d84894a46931e90c8d9fc53afbf6957fea7c6ad0a494ecff7cf2efa0537e16"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "We followed a $1.52 million order",
+   "miniatura": "b.jpg",
+   "sha256": "ba16d09c6d89e38e1b7c40166164f531218cd6ae85a1e6c1af40ed05ab1d39d9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-inktrain-0107-short-clip.mp4@0.14s",
+    "sha256_cuadro": "9e8a7c20b97aa11e19f195f7c66761265131100cc56fa2e4256e94f9d8dc08fc",
+    "detalle": 130.77,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you have jumped on?",
+   "miniatura": "c.jpg",
+   "sha256": "2d39e644cab688f6cf9acdf50b1c333a50aae3177db5eb3b3bc9ee14b488c650",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "the rope",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "the rope"
+    ],
+    "caja": [
+     75,
+     268,
+     518,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-inktrain-0107-short-clip.mp4@0.90s",
+    "sha256_cuadro": "1fd311ab5db38c66e6173acedffc26cfe49bccebaf5baca73f2bfceed37a99c7",
+    "detalle": 126.89,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 12,
+  "a_b": 23,
+  "a_c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "48b01c6ed7a7b3c8"
+}

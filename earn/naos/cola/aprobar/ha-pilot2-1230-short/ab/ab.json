@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-pilot2-1230-short",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-25T00:12:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Did it go through?",
+   "miniatura": "../portada.jpg",
+   "sha256": "113de0826903fcf08bfe8fd18fe59a121dcf6bddc109b29a7088ce18079dada8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Our magpie bought the same coin five times",
+   "miniatura": "b.jpg",
+   "sha256": "df50634e1ba34c08275becdb4d5872ddd7af3b56a7b37ee88f5b767c02ee8f8d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-pilot2-1230-short-clip.mp4@1.41s",
+    "sha256_cuadro": "27e658c6d58d617c7d2fd0120e8c99c51dd9f19ad2edba5d04965cecac07dd4a",
+    "detalle": 111.87,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Sixth time lucky?",
+   "miniatura": "c.jpg",
+   "sha256": "a3e8c8195e6b10fc641f55e8fa7a58590e6307bae43e15dd409458aebe8733ef",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "five times",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "five times"
+    ],
+    "caja": [
+     75,
+     268,
+     592,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-pilot2-1230-short-clip.mp4@1.21s",
+    "sha256_cuadro": "d8e61105ef63d60080e394fb4d96a8ccb4c63962ee72365b0634005baef6b8c4",
+    "detalle": 111.15,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 12,
+  "a_b": 15,
+  "a_c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "19251f98df3d6556"
+}

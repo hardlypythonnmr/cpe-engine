@@ -1,0 +1,49 @@
+{
+ "sale_utc": "2026-12-30T12:30:00Z",
+ "titulo": "I've got fifteen minutes",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-24T19:42:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-month/scripts/today-2026-12-30-fifteen-minutes.md: Federal Reserve calendar and statement",
+ "origen": "N, 25-dec-2026 UTC, HA channels chat, named this film",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "legal line; no banned words"
+  },
+  {
+   "que": "Numbers",
+   "estado": "OK",
+   "nota": "checked against the desk books or the Federal Reserve entry on 25 Dec"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "frame sheet looked at on 25 Dec"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, N: with the AI label on"
+  }
+ ],
+ "alt": "A painted magpie lies down on the hand of a huge clock. The hand rises, the hour strikes and a fish in a nightcap looks out of the little door.",
+ "silencioso": false,
+ "slug": "ha-today-1230-short",
+ "clave": "2026-12-30|ha-today-1230-short",
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short).",
+ "descripcion": "Today at 2 pm in New York (19:00 UTC) the Fed publishes the minutes of its meeting of 8 and 9 December, when it raised its rate to between 4 and 4.25%. The notes are three weeks old, and shares, gold and bitcoin will all be reading them. We don't know what they say, so we don't guess.\n\nWhat would you do with fifteen minutes on a clock hand?\n\nSources: Federal Reserve calendar and statement.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "magpie"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

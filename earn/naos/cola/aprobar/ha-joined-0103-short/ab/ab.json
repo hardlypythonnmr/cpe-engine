@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-joined-0103-short",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-25T00:13:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "This loss had to stop at $120",
+   "miniatura": "../portada.jpg",
+   "sha256": "17ae45eb821bc13c0df83b2f0ab6d404a6caadce83288a6429d439108d75d6c7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "We drew a line at $120. Watch it",
+   "miniatura": "b.jpg",
+   "sha256": "19437f6c8f6b61dd7d660d60116febc8b89a32dbd438afb13069cf4813e91f10",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-joined-0103-short-clip.mp4@0.35s",
+    "sha256_cuadro": "091e3d3d732caec4060553a742a82c1b417a12c06e5350567ec42fbd1f598c7e",
+    "detalle": 72.54,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where would you have drawn it?",
+   "miniatura": "c.jpg",
+   "sha256": "f6eb7d88231bfdbd187c8653182eecae876ef99909ae324eac133cbaabfd5766",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "past the line",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "past the line"
+    ],
+    "caja": [
+     75,
+     268,
+     717,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-joined-0103-short-clip.mp4@0.17s",
+    "sha256_cuadro": "61dad06152d63ffa55b9fb792c504201684ed34925b02164fb62aa295e010722",
+    "detalle": 72.06,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 17,
+  "a_b": 14,
+  "a_c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5624e48e53ae78fa"
+}

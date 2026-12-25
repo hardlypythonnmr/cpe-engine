@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-today-1230-short",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-25T00:12:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I've got fifteen minutes",
+   "miniatura": "../portada.jpg",
+   "sha256": "ad5b92163f10c40a1bf05ec271a117059e24d6d628090ee79bc949a285e5ee0a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "At 2 pm the Fed opens its notes",
+   "miniatura": "b.jpg",
+   "sha256": "8cd3fab2ecf51f97a5df99b5ce341dc92670bacbc88ff65de97d27878d1162bc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-today-1230-short-clip.mp4@0.22s",
+    "sha256_cuadro": "03d0be53ab7a832b85c3c530007828241407c3a9fcc966cf5df02cb037b54a3c",
+    "detalle": 120.91,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who reads the Fed on a clock hand?",
+   "miniatura": "c.jpg",
+   "sha256": "62cf10bbc66c0eb8c9dbad01847e35d69e65721dfcb0f7533558980574467801",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "fifteen minutes",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "fifteen minutes"
+    ],
+    "caja": [
+     75,
+     268,
+     865,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-today-1230-short-clip.mp4@1.36s",
+    "sha256_cuadro": "97f50dd83f452098e63e72ec066bf6295420b86234ce401186af43356866362e",
+    "detalle": 112.61,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 22,
+  "a_b": 24,
+  "a_c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a2f6871ffa252990"
+}
