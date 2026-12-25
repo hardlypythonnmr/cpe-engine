@@ -96,6 +96,24 @@ class T(unittest.TestCase):
         self.assertNotIn(TOKEN, "\n".join(self.out))
         self.assertNotIn(TP, "\n".join(self.out))
 
+    def test_reel_de_ha_sale_en_la_pagina_de_dd_con_etiqueta(self):
+        cola = os.path.join(self.t, "cola")
+        for slug, marca in (("ha-x", "mercury"), ("ha-naos", "naos")):
+            os.makedirs(os.path.join(cola, slug))
+            with open(os.path.join(cola, slug, "pieza.json"), "w") as f:
+                json.dump({"marca": marca, "canales": ["reel"]}, f)
+        video = VIDEO.replace("naos-x", "ha-x")
+        texto = "Hook.\nMore explainers on YouTube: link in bio.\nDemo account."
+        h = Http()
+        self.assertEqual(fb.publicar_reel("ha-x", "dd", video, texto, False, {}, h, self.fbcsv, salida=self.out.append, cola=cola), 0)
+        t = "\n".join(self.out)
+        self.assertIn("is_ai_generated=true", t)
+        self.assertNotIn("link in bio", t.lower())
+        self.assertEqual(h.llamadas, [])
+        for slug in ("ha-naos", "ha-nada", "naos-x"):
+            with self.assertRaises(fb.ErrorFb):
+                fb.publicar_reel(slug, "dd", video, texto, False, {}, h, self.fbcsv, salida=self.out.append, cola=cola)
+
     def test_no_dos_veces(self):
         self.reel(verdad=True)
         h = Http()

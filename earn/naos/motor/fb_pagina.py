@@ -133,6 +133,15 @@ def es_de_sara(slug, pieza):
             and not registro.marca_delatada(pieza, slug, registro.reglas_agente()))
 
 
+def es_de_ha(slug, cola=None):
+    """An HA piece by its own pieza.json: "marca": "mercury" (never a NAOS or Sara piece under an ha- name)."""
+    try:
+        with open(os.path.join(cola or registro.COLA_APROBAR, slug, "pieza.json"), encoding="utf-8") as f:
+            return json.load(f).get("marca") == "mercury"
+    except (OSError, ValueError):
+        return False
+
+
 def es_de_marca(marca, slug, pieza):
     return es_de_dd(slug, pieza) if marca == "dd" else es_de_sara(slug, pieza) if marca == "sara" else False
 
@@ -172,7 +181,7 @@ def tipo_de(pieza):
 
 def texto_facebook(caption):
     """El caption aprobado, sin la línea "Link in bio" (es de Instagram: en Facebook no hay bio con enlace). Lo demás no se toca."""
-    lineas = [l for l in (caption or "").strip().splitlines() if not re.fullmatch(r"\s*link in bio\.?\s*", l, re.I)]
+    lineas = [l for l in (caption or "").strip().splitlines() if not re.fullmatch(r"\s*(link in bio|more [a-z ]*on youtube: link in bio)\.?\s*", l, re.I)]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lineas)).strip()
 
 
@@ -630,15 +639,16 @@ def publicar_reel(slug, marca, url_video, descripcion, de_verdad=False, entorno=
     pagina = pagina_de(marca, entorno)
     if marca in ("naos", "sara") and slug.startswith("dd-"):
         raise ErrorFb(f"NO SE PUBLICA: {slug} es de DD y no sale en la Página de {PAGINAS[marca]['nombre']}")
-    if marca == "dd" and not slug.startswith("dd-"):
+    ha = marca == "dd" and slug.startswith("ha-")  # HA's Reels go to this Page too (N, 24-dec-2026: "Yes, same Reels")
+    if marca == "dd" and not slug.startswith("dd-") and not (ha and es_de_ha(slug, cola)):
         raise ErrorFb(f"NO SE PUBLICA: {slug} no es de DD y no sale en la Página de DD")
     if marca == "sara" and not slug.startswith("sara-"):
         raise ErrorFb(f"NO SE PUBLICA: {slug} no empieza con sara-; la Página de Sara Salazar toma solo sus Reels")
     if not (url_video or "").startswith("https://"):
         raise ErrorFb("NO SE PUBLICA: la URL del video no es https")
-    ia = PAGINAS[marca]["ia"]
+    ia = PAGINAS[marca]["ia"] or ha  # every HA Reel carries the AI label on Facebook (N: "Label on everything")
     avisos = []
-    if ia:
+    if PAGINAS[marca]["ia"]:
         compuerta_reel_ia(slug, marca, de_verdad, cola, publicados, avisos)
         raiz_propia(marca, base=url_video, de_verdad=de_verdad, entorno=entorno)  # el mp4 sale solo de su sitio
     if any(r["slug"] == slug for r in leer_fb(fb)):
