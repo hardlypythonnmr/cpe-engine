@@ -1,0 +1,31 @@
+{
+ "slug": "ha-today-1230-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-30T12:30:00Z",
+ "datos_utc": "2026-12-24T19:42:00Z",
+ "hash_contenido": "167a45af42f956579c8e0ff52d390054df0c27bce2d70f64badefc40c669e9a9",
+ "hashes": {
+  "reel": "3dd71451f97f685a383ea3ef7fc42c6369662f879bc0a18306c2fe18bdce0f3a"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-25T00:34:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Yes to all of it: upload the joined stop and the ink train to YouTube when there is room, and book \"What's coming today\", pilot 2, the joined stop and the ink train on Instagram too. · N, 25-dec-2026 UTC, HA channels chat",
+  "decidido_utc": "2026-12-25T00:34:00Z",
+  "version": 1,
+  "hash_contenido": "167a45af42f956579c8e0ff52d390054df0c27bce2d70f64badefc40c669e9a9",
+  "leyenda": "aprobado por N en la mesa, 2026-12-25T00:34:00Z: Yes to all of it: upload the joined stop and the ink train to YouTube when there is room, and book \"What's coming today\", pilot 2, the joined stop and the ink train on Instagram too. · N, 25-dec-2026 UTC, HA channels chat",
+  "registrado_utc": "2026-12-25T00:34:36Z"
+ }
+}

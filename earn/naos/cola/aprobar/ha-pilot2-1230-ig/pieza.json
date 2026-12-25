@@ -1,0 +1,45 @@
+{
+ "sale_utc": "2026-12-30T16:00:00Z",
+ "titulo": "Did it go through?",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-23T18:16:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-month/scripts/b-did-it-go-through.md: ate/libro/trades.csv, five CAP trades",
+ "origen": "N, 25-dec-2026 UTC, HA channels chat: this film on Instagram too",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "legal line; no banned words"
+  },
+  {
+   "que": "Numbers",
+   "estado": "OK",
+   "nota": "checked against the desk books or the Federal Reserve entry on 25 Dec"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "frame sheet looked at on 25 Dec"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, N: with the AI label on"
+  }
+ ],
+ "alt": "A painted magpie presses a red button again and again, buying the same coin, until the boards under the pile break.",
+ "silencioso": false,
+ "slug": "ha-pilot2-1230-ig",
+ "clave": "2026-12-30|ha-pilot2-1230-ig",
+ "canales": [
+  "reel"
+ ],
+ "caption": "Did it go through?\n\nOne coin was the plan. A fault of ours told the magpie that nobody had filled its order, so it ordered again every four hours. It had five of them, about $13,000 of practice money, when the price fell on 23 December, and all five were gone within 16 minutes: -$1,607. On the way down it bought a small sixth one, 7% cheaper.\n\nThe fault is mended. Nobody has told the magpie that this was not a race.\n\nWhat did you once buy twice?\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": [],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

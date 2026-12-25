@@ -1,0 +1,45 @@
+{
+ "sale_utc": "2027-01-07T20:45:00Z",
+ "titulo": "We copied a very big buyer",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-22T13:09:00Z",
+ "fuente_cifras": "ate/libro/trades.csv, p:T1:3202243",
+ "origen": "N, 25-dec-2026 UTC, HA channels chat: this film on Instagram too",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "legal line; no banned words"
+  },
+  {
+   "que": "Numbers",
+   "estado": "OK",
+   "nota": "checked against the desk books or the Federal Reserve entry on 25 Dec"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "frame sheet looked at on 25 Dec"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, N: with the AI label on"
+  }
+ ],
+ "alt": "A magpie on a little cart hangs by a rope behind a train full of rockets until the rope tears.",
+ "silencioso": false,
+ "slug": "ha-inktrain-0107-ig",
+ "clave": "2027-01-07|ha-inktrain-0107-ig",
+ "canales": [
+  "reel"
+ ],
+ "caption": "We copied a very big buyer\n\nOn 22 December somebody showed a whole exchange their order: buy $1.52 million of SpaceX, spread over almost five hours. Our practice account bought too, to ride along. After 59 minutes the order was gone. The price fell and we lost $120.37 of practice money.\n\nWould you have jumped on?\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": [],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}
