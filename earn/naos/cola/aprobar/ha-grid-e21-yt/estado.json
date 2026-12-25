@@ -1,9 +1,9 @@
 {
  "slug": "ha-grid-e21-yt",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
- "sale_utc": "2026-12-23T19:00:00Z",
+ "sale_utc": "2027-01-13T19:00:00Z",
  "datos_utc": "2026-12-22T10:39:00Z",
  "hash_contenido": "0c77fb001488352704e4c9309f8b20b3ca32a4cc9e1b8e7c2636dfe44de25d34",
  "hashes": {
@@ -18,15 +18,22 @@
  "datos_max_h": 0,
  "preparado": "sin-issue",
  "ab": "2110e4e794b2ded3",
+ "reabierto": {
+  "utc": "2026-12-25T23:48:06Z",
+  "de_version": 1,
+  "de_estado": "aprobado",
+  "de_hash": "0c77fb001488352704e4c9309f8b20b3ca32a4cc9e1b8e7c2636dfe44de25d34",
+  "retirado": false
+ },
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-22T18:59:00Z",
+ "aprobado_evento_utc": "2026-12-25T23:39:00Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735)",
-  "decidido_utc": "2026-12-22T18:59:00Z",
-  "version": 1,
+  "cita": "And post the short ha-grid-e21-yt on YouTube on 13 January 2027, at the hour it had.",
+  "decidido_utc": "2026-12-25T23:39:00Z",
+  "version": 2,
   "hash_contenido": "0c77fb001488352704e4c9309f8b20b3ca32a4cc9e1b8e7c2636dfe44de25d34",
-  "leyenda": "aprobado por N en la mesa, 2026-12-22T18:59:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735)",
-  "registrado_utc": "2026-12-22T18:59:21Z"
+  "leyenda": "aprobado por N en la mesa, 2026-12-25T23:39:00Z: And post the short ha-grid-e21-yt on YouTube on 13 January 2027, at the hour it had.",
+  "registrado_utc": "2026-12-25T23:48:07Z"
  }
 }
