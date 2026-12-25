@@ -10,7 +10,10 @@ import medir  # noqa: E402
 import fb_pagina as fb  # noqa: E402
 
 TOKEN, TP = "EAAB-SECRETO-1", "EAAP-PAGINA-2"
-AHORA = dt.datetime(2026, 11, 14, 16, 41, tzinfo=dt.timezone.utc)
+# main() reads the real clock, so every date here hangs from today (a fixed date leaves the 30-day window and the tests rot)
+AHORA = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+RECIENTE = (AHORA - dt.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+VIEJO = (AHORA - dt.timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
 REAL = [medir.METRICAS, medir.SEGUIDORES, medir.MED, Path(fb.FB_PUBLICADOS)]
 
 
@@ -39,8 +42,8 @@ class T(unittest.TestCase):
         self.t = Path(tempfile.mkdtemp())
         self.libro = self.t / "fb-publicados.csv"
         self.libro.write_text("slug,post_id,permalink,publicado_utc\n"
-                              "dd-2026-11-13-meta-lamina,1_2,https://x/1,2026-11-13T21:50:19Z\n"
-                              "dd-viejo,1_3,https://x/2,2026-01-01T00:00:00Z\n", encoding="utf-8")
+                              f"dd-2026-11-13-meta-lamina,1_2,https://x/1,{RECIENTE}\n"
+                              f"dd-viejo,1_3,https://x/2,{VIEJO}\n", encoding="utf-8")
         self.pub = [{"slug": "dd-2026-11-13-meta-lamina", "canal": "imagen"}, {"slug": "dd-2026-11-13-meta-lamina", "canal": "short"}]
         self._g = (fb.FB_PUBLICADOS, fb.dp.http_real, medir.MED, medir.publicados, medir.marca_de, medir.leer_ig, medir.leer_yt)
         fb.FB_PUBLICADOS = str(self.libro)
@@ -77,6 +80,23 @@ class T(unittest.TestCase):
         usadas = {u.split("metric=")[1].split("&")[0] for _, u in h.llamadas if "metric=" in u}
         self.assertEqual(usadas, {"post_total_media_view_unique", "post_media_view"})
 
+    def test_reel_de_ha_con_id_suelto(self):
+        """HA's Reels go to the Page from 4 January and a Reel is noted as a bare number, which Meta only reads as page_post
+        ("(#12) singular statuses API is deprecated" on every bare id in the run log of 1 December)."""
+        os.environ["DD_INSTAGRAM_TOKEN"] = TOKEN
+        with self.libro.open("a", encoding="utf-8") as f:
+            f.write(f"ha-ink-02-ig,122000,https://x/4,{RECIENTE}\n")
+        h = Http()
+        filas, _ = self.leer(h)
+        self.assertIn("ha-ink-02-ig", [f["slug"] for f in filas])
+        rutas = [u.split("?")[0].split("/", 4)[4] for _, u in h.llamadas]
+        suelto = f"{fb.dp.PAGINA_FB}_122000"
+        self.assertIn(f"{suelto}/insights", rutas)
+        self.assertIn(suelto, rutas)
+        self.assertNotIn("122000", rutas)
+        self.assertNotIn("122000/insights", rutas)
+        self.assertIn("1_2", rutas)  # an id that already has the prefix is left alone
+
     def test_sin_token_sin_filas(self):
         h = Http()
         filas, err = self.leer(h)
@@ -110,7 +130,7 @@ class T(unittest.TestCase):
     def test_demora_sin_filas_y_ig_sigue(self):
         os.environ["DD_INSTAGRAM_TOKEN"] = TOKEN
         medir.publicados = lambda: [{"slug": "dd-2026-11-13-meta-lamina", "canal": "imagen", "media_id": "9",
-                                     "publicado_utc": "2026-11-13T21:00:00Z"}]
+                                     "publicado_utc": RECIENTE}]
         _, err = self.main(["--canal", "mercury"], Http(demora=True))
         filas = list(csv.DictReader((medir.MED / "mercury" / "metricas-piezas.csv").open(encoding="utf-8")))
         self.assertEqual([f["plataforma"] for f in filas], ["IG"])
@@ -139,7 +159,7 @@ class T(unittest.TestCase):
     def test_main_con_fb_y_ig_yt(self):
         os.environ["DD_INSTAGRAM_TOKEN"] = TOKEN
         medir.publicados = lambda: [{"slug": "dd-2026-11-13-meta-lamina", "canal": "imagen", "media_id": "9",
-                                     "publicado_utc": "2026-11-13T21:00:00Z"}]
+                                     "publicado_utc": RECIENTE}]
         self.main(["--canal", "mercury"], Http())
         filas = list(csv.DictReader((medir.MED / "mercury" / "metricas-piezas.csv").open(encoding="utf-8")))
         self.assertEqual(sorted(f["plataforma"] for f in filas), ["FB", "IG"])
@@ -149,7 +169,7 @@ class T(unittest.TestCase):
     def test_main_api_caida_deja_ig(self):
         os.environ["DD_INSTAGRAM_TOKEN"] = TOKEN
         medir.publicados = lambda: [{"slug": "dd-2026-11-13-meta-lamina", "canal": "imagen", "media_id": "9",
-                                     "publicado_utc": "2026-11-13T21:00:00Z"}]
+                                     "publicado_utc": RECIENTE}]
         _, err = self.main(["--canal", "mercury"], Http(falla=True))
         filas = list(csv.DictReader((medir.MED / "mercury" / "metricas-piezas.csv").open(encoding="utf-8")))
         self.assertEqual([f["plataforma"] for f in filas], ["IG"])

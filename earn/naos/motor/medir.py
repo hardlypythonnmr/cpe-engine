@@ -197,7 +197,7 @@ FB_TOTAL_S = 60    # tope de todo el bloque de Facebook
 
 
 def leer_fb(ahora, dias, canal="mercury", libro=None, http=None, pub=None, tipo_cola=None, serie=None):
-    """Filas FB (plataforma, canal = imagen|carrusel|reel) de las piezas dd-* de fb-publicados.csv dentro de la ventana, solo GET y con
+    """Filas FB (plataforma, canal = imagen|carrusel|reel) de las piezas dd-* y ha-* (Reels de HA desde el 4-ene) de fb-publicados.csv dentro de la ventana, solo GET y con
     el cliente de fb_pagina.py. Alcance = post_total_media_view_unique, vistas = post_media_view (Graph v25, `post_impressions*` ya no
     existe), me_gusta = reacciones totales, comentarios y envios (compartidos) de los conteos del post; lo que la API no da queda vacío.
     Sin token o con la API caída: no devuelve filas y lo dice en una línea. Solo mercury; NAOS no tiene Página todavía."""
@@ -206,7 +206,7 @@ def leer_fb(ahora, dias, canal="mercury", libro=None, http=None, pub=None, tipo_
     sys.path.insert(0, str(MOTOR))
     import fb_pagina as fp  # noqa: E402
     corte = (ahora - dt.timedelta(days=dias)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    posts = [r for r in fp.leer_fb(libro) if r["slug"].startswith("dd-") and r["publicado_utc"] >= corte]
+    posts = [r for r in fp.leer_fb(libro) if r["slug"].startswith(("dd-", "ha-")) and r["publicado_utc"] >= corte]
     if not posts:
         return []
     token = fp.dp.env("DD_INSTAGRAM_TOKEN", "MERCURY_INSTAGRAM_TOKEN")

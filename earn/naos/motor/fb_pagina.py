@@ -346,11 +346,15 @@ class Pagina(dp.Meta):
         /{page-post-id} "now accept the optional Boolean is_ai_generated parameter". Solo al editar: por eso va después de crear el post.
         Sin verificar en vivo: la primera corrida real de Sara debe mirar la etiqueta en el post."""
         # Un Reel devuelve el id suelto y Meta lo rechaza ("singular statuses API is deprecated"): va como {page}_{post}.
-        ruta = post_id if "_" in str(post_id) else f"{self.pagina}_{post_id}"
+        ruta = self.ruta_post(post_id)
         r = self._llamar("POST", ruta, {"is_ai_generated": "true"}, token=self.token_pagina(),
                          graph="https://graph.facebook.com/" + VERSION_IA)
         if r.get("success") is not True and not r.get("id"):
             raise ErrorFb("Facebook no confirmó la etiqueta de IA: " + json.dumps(r)[:200])
+
+    def ruta_post(self, post_id):
+        """Meta reads a post as {page}_{post}; a bare number (how Reels and some photos are noted) answers "(#12) singular statuses API is deprecated"."""
+        return post_id if "_" in str(post_id) else f"{self.pagina}_{post_id}"
 
     def permalink(self, post_id):
         """GET /{post_id}?fields=permalink_url (campo documentado en Page Feed: "permalink_url ... The permanent static URL to the post")."""
@@ -367,7 +371,7 @@ class Pagina(dp.Meta):
         https://developers.facebook.com/docs/graph-api/reference/page/insights/). Una por llamada: si una métrica no existe, la API rechaza la
         petición entera. Devuelve ("ok", valor) o ("error", mensaje)."""
         try:
-            d = self._llamar("GET", f"{post_id}/insights", {"metric": nombre, "period": "lifetime"}, token=self.token_pagina())
+            d = self._llamar("GET", f"{self.ruta_post(post_id)}/insights", {"metric": nombre, "period": "lifetime"}, token=self.token_pagina())
         except ErrorFb as e:
             return "error", str(e)
         datos = d.get("data") or []
@@ -379,7 +383,7 @@ class Pagina(dp.Meta):
         """GET /{post_id}?fields=reactions.summary(true).limit(0),comments.summary(true).limit(0),shares (campos del nodo Post;
         `shares` figura en Page Feed: "The share count of this post"). Devuelve {nombre: ("ok", n) | ("error", mensaje)}."""
         try:
-            d = self._llamar("GET", post_id, {"fields": "reactions.summary(true).limit(0),comments.summary(true).limit(0),shares"},
+            d = self._llamar("GET", self.ruta_post(post_id), {"fields": "reactions.summary(true).limit(0),comments.summary(true).limit(0),shares"},
                              token=self.token_pagina())
         except ErrorFb as e:
             return {k: ("error", str(e)) for k in ("reacciones", "comentarios", "compartidos")}
