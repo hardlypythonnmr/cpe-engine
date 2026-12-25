@@ -80,11 +80,11 @@
      "nota": "Facebook Login (system user token, does not expire). The account id is the identity; the handle only warns if it changes."
     },
     "facebook": {
-     "activo": false,
+     "activo": true,
      "pagina_id": "1460531677137999",
      "pagina_variable": "DD_FB_PAGE_ID",
      "secretos": ["DD_INSTAGRAM_TOKEN"],
-     "nota": "Off (org v3: Facebook stays off as a platform). The Page works (last post 24-nov 04:53Z); turning it on is one line here, by PR, on N's word."
+     "nota": "On since 25-dic-2026 for HA's Reels from 4 January, with the AI label (N, 24-dec: \"Yes, same Reels\")."
     }
    }
   },

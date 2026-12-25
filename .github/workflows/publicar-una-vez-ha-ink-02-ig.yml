@@ -22,7 +22,7 @@ jobs:
         if: steps.hoy.outputs.si == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=ha-ink-02-ig -f canal=deedee -f donde=instagram -f cuando=2027-01-04T14:35:00Z -f modo=publicar -f seco=false
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=ha-ink-02-ig -f canal=deedee -f donde=instagram,facebook -f cuando=2027-01-04T14:35:00Z -f modo=publicar -f seco=false
       - name: Disable this one-off workflow
         if: always()
         env:
