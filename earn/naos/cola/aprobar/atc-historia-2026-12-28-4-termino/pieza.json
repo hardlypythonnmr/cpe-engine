@@ -1,0 +1,39 @@
+{
+ "slug": "atc-historia-2026-12-28-4-termino",
+ "titulo": "Hallucinated Alpha Story: Going short",
+ "clave": "2026-12-28|atc-historia-2026-12-28-4-termino",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_termino",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: Going short. Going short means selling first and buying back later. A short makes money when the price falls.",
+ "datos_utc": "2026-12-25T13:35:07Z",
+ "sin_cifras": true,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-28T18:25:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-28/atc-historia-2026-12-28-4-termino.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-28/atc-historia-2026-12-28-4-termino.mp4 sha256 c338f01c053a5e919267d36b320b2f3e397541ad7bcf732d8d011d8ee7dfbde6"
+  },
+  {
+   "que": "Fact gate (D-677)",
+   "estado": "OK",
+   "nota": "every fact matched its dated source at 2026-12-25T13:35:07Z; read by the channels session (Claude), 25-dic at 2026-12-25T13:35:30Z"
+  }
+ ],
+ "numeros": []
+}
