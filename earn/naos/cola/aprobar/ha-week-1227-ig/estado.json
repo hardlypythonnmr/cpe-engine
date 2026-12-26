@@ -1,13 +1,13 @@
 {
  "slug": "ha-week-1227-ig",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
  "sale_utc": "2026-12-27T15:00:00Z",
  "datos_utc": "2026-12-24T20:45:00Z",
- "hash_contenido": "34b8047bfa3b13b31eab73f75e714fb62107e13cf86c26cae4bdb497a70a0399",
+ "hash_contenido": "68d8f459a71ae15b2d6928b8a35d7c4834075dec0f23b1353d710dda25584a58",
  "hashes": {
-  "reel": "39f63f96bb6b856fa7319cbb77cec6016981fef7dbb8a5f1c19898d99bf258a2"
+  "reel": "5eb6ce3872ec189de64e0a496b51b688aac9fa281df358e684d9e92d7057fa96"
  },
  "canales": [
   "reel"
@@ -18,14 +18,14 @@
  "datos_max_h": 0,
  "preparado": "sin-issue",
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-24T21:39:00Z",
+ "aprobado_evento_utc": "2026-12-26T19:27:01Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "Post it, either ending · N, 24-dec-2026, main session, button answer to: HA weekly film 'Thirty dollars short', Sunday 27 December at 10 am",
-  "decidido_utc": "2026-12-24T21:39:00Z",
-  "version": 1,
-  "hash_contenido": "34b8047bfa3b13b31eab73f75e714fb62107e13cf86c26cae4bdb497a70a0399",
-  "leyenda": "aprobado por N en la mesa, 2026-12-24T21:39:00Z: Post it, either ending · N, 24-dec-2026, main session, button answer to: HA weekly film 'Thirty dollars short', Sunday 27 December at 10 am",
-  "registrado_utc": "2026-12-24T21:39:49Z"
+  "cita": "Post it, either ending · N 24-dec: book the weekly film on 27-dec (Reel, Story, Short). Text fix by N 26-dec: \"still sharing HA with insights but not mentioning the way we built this just what we do\" (exchange names removed; relayed and approved by the main session)",
+  "decidido_utc": "2026-12-26T19:27:01Z",
+  "version": 2,
+  "hash_contenido": "68d8f459a71ae15b2d6928b8a35d7c4834075dec0f23b1353d710dda25584a58",
+  "leyenda": "aprobado por N en la mesa, 2026-12-26T19:27:01Z: Post it, either ending · N 24-dec: book the weekly film on 27-dec (Reel, Story, Short). Text fix by N 26-dec: \"still sharing HA with insights but not mentioning the way we built this just what we do\" (exchange names removed; relayed and approved by the main session)",
+  "registrado_utc": "2026-12-26T19:27:01Z"
  }
 }
