@@ -1,13 +1,13 @@
 {
  "slug": "ha-week-1227-short",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
  "sale_utc": "2026-12-27T15:00:00Z",
  "datos_utc": "2026-12-24T20:45:00Z",
- "hash_contenido": "91a9454bd7f227beacba8de59e7af7c6a1ea7d8738f30a1b1e8f99b0fc626913",
+ "hash_contenido": "2f7718afdbaa6f18241d5b39696a21a19c4a15899a2fa2d6a1d2a4feee32e4ac",
  "hashes": {
-  "short": "673a10284bfddc690249738f383d71ba8c2be12e0bb45019a558934de6143ca5"
+  "short": "d39d08223cfa8afa946f8145ea36656121ff37439f6ef70a6ce82a2daf1d63e9"
  },
  "canales": [
   "short"
@@ -19,16 +19,14 @@
  "preparado": "sin-issue",
  "ab": "841c3eb6e73a5a69",
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-24T21:41:00Z",
+ "aprobado_evento_utc": "2026-12-26T19:57:19Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "Post it, either ending · N, 24-dec-2026, main session, button answer to: HA weekly film 'Thirty dollars short', Sunday 27 December at 10 am",
-  "decidido_utc": "2026-12-24T21:41:00Z",
-  "version": 1,
-  "hash_contenido": "91a9454bd7f227beacba8de59e7af7c6a1ea7d8738f30a1b1e8f99b0fc626913",
-  "leyenda": "aprobado por N en la mesa, 2026-12-24T21:41:00Z: Post it, either ending · N, 24-dec-2026, main session, button answer to: HA weekly film 'Thirty dollars short', Sunday 27 December at 10 am",
-  "registrado_utc": "2026-12-24T21:41:01Z"
- },
- "short_bajado_utc": "2026-12-26T19:55:30Z",
- "short_bajado": "privado y sin fecha"
+  "cita": "Post it, either ending · N 24-dec: book the weekly film on 27-dec (Reel, Story, Short). Text fix by N 26-dec: \"still sharing HA with insights but not mentioning the way we built this just what we do\" (exchange names removed; relayed and approved by the main session)",
+  "decidido_utc": "2026-12-26T19:57:19Z",
+  "version": 2,
+  "hash_contenido": "2f7718afdbaa6f18241d5b39696a21a19c4a15899a2fa2d6a1d2a4feee32e4ac",
+  "leyenda": "aprobado por N en la mesa, 2026-12-26T19:57:19Z: Post it, either ending · N 24-dec: book the weekly film on 27-dec (Reel, Story, Short). Text fix by N 26-dec: \"still sharing HA with insights but not mentioning the way we built this just what we do\" (exchange names removed; relayed and approved by the main session)",
+  "registrado_utc": "2026-12-26T19:57:20Z"
+ }
 }
