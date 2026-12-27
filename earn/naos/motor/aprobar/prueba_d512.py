@@ -374,6 +374,9 @@ class TestChoques(BaseD512):
         self.assertEqual(self.repro(["alfa"], seco=True)["hechas"][0][2], "2026-11-13T14:00:00Z")
 
     def test_dos_naos_si_se_estorban_y_las_filas_del_libro_cuentan(self):
+        fijo = mock.patch.object(aprobar.separacion_ig, "separacion_ig_min", return_value=60)  # separacion.json moves with the date (D-513)
+        fijo.start()
+        self.addCleanup(fijo.stop)
         self.pieza()
         self.ocupa("otra", "2026-11-13T14:00:00Z")
         self.assertEqual(self.repro(["alfa"], seco=True)["hechas"][0][2], "2026-11-13T15:00:00Z")

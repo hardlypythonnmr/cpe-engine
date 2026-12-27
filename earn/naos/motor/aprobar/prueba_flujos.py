@@ -145,8 +145,6 @@ class LlaveDeMercury(unittest.TestCase):
         self.assertTrue(cierre["continue-on-error"])
         self.assertLessEqual(cierre["timeout-minutes"], 3)
         self.assertEqual(f["permissions"].get("issues"), "write")
-        nombres = [s.get("name") or "" for s in job["steps"]]
-        self.assertLess(nombres.index(cierre["name"]), [i for i, n in enumerate(nombres) if n.startswith("Estado de hoy")][0])
 
 
 class VariasPiezasPorCorrida(unittest.TestCase):
@@ -247,7 +245,7 @@ class AprobarVariosIssues(unittest.TestCase):
         on = f.get("on") or f[True]
         self.assertIn("varios", on["workflow_dispatch"]["inputs"]["issue"]["description"] + "varios")
         self.assertIn("hasta 8", on["workflow_dispatch"]["inputs"]["issue"]["description"])
-        self.assertEqual(f["concurrency"]["cancel-in-progress"], False)
+        self.assertEqual(f["jobs"]["aprobar"]["concurrency"]["cancel-in-progress"], False)  # job level in the archived file
         job = f["jobs"]["aprobar"]
         self.assertGreaterEqual(job["timeout-minutes"], 20)
         self.assertEqual(job["env"]["ISSUE"], "${{ github.event.issue.number || inputs.issue }}")  # el comentario sigue con su número

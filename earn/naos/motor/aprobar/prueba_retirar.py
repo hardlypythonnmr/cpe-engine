@@ -330,8 +330,8 @@ class TestRetirarShorts(BaseRetirar):
         self.assertEqual([c[1]["status"]["privacyStatus"] for c in self.yt.escrituras()], ["private", "unlisted", "private"])
         self.assertEqual(self.yt.videos["vidBETA00001"]["status"].get("publishAt"), None)
         self.assertEqual(self.yt.videos["vidBETA00001"]["status"]["privacyStatus"], "private")
-        libro = open(self.libro, encoding="utf-8").read()  # 1 + (50 + 1) x 3 llamadas de lectura/escritura
-        self.assertEqual((libro.count("shorts,videos.list,1"), libro.count("shorts,videos.update,50")), (4, 3), libro)
+        libro = open(self.libro, encoding="utf-8").read()  # 1 + (50 + 1) x 3, plus 3 re-reads while the date is still there (quitar_fecha esperas)
+        self.assertEqual((libro.count("shorts,videos.list,1"), libro.count("shorts,videos.update,50")), (7, 3), libro)
 
     def test_la_linea_de_comandos_retira_baja_y_sale_con_1_si_algo_queda(self):
         fixture = os.path.join(self.tmp.name, "gh.json")
