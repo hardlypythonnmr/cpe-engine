@@ -842,7 +842,8 @@ def ya_en_meta(info, cola=COLA, ruta=None, lista=None):
     if lista is None:
         import ig
         ig.usar_marca(ig.marca_de_slug(info["slug"], cola))  # la cuenta de la marca de la pieza, nunca otra
-        lista = ig.llamar_crudo("GET", "me/stories" if historia else "me/media",
+        ig.respaldo_naos()  # NAOS con su llave principal invalidada: leer por la otra, para no publicar dos veces
+        lista =ig.llamar_crudo("GET", "me/stories" if historia else "me/media",
                                 {"fields": "id,caption,timestamp", "limit": 25}).get("data", [])
     conocidos = {r["media_id"] for r in registro.leer(ruta) if r.get("media_id")}
     desde = registro.de_utc(info["sale_utc"])

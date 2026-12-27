@@ -253,6 +253,27 @@ def comprobar_cuenta():
         sys.exit(f"NO SE PUBLICA: {CUENTAS[MARCA]['token']} es de @{yo.get('username')} ({yo.get('user_id')}), no de "
                  f"@{CUENTA['username']} (marca {MARCA}). No salió nada.")
     _cuenta_vista = True
+
+
+def respaldo_naos():
+    """27-dic: Meta invalidó INSTAGRAM_TOKEN (code 190). Para publicar, NAOS pasa a su otra llave de la misma cuenta
+    (naos-fb, Facebook Login; comprobar_cuenta exige que sea naos.v3 antes de escribir). Solo con code 190 y con NAOS_FB_TOKEN;
+    cualquier otra respuesta deja la vía de siempre. `salud` no pasa por aquí: la llave muerta se sigue viendo en rojo."""
+    if MARCA != "naos" or not os.environ.get("NAOS_FB_TOKEN", "").strip():
+        return False
+    try:
+        llamar_crudo("GET", "me", {"fields": "user_id"}, anotar=False)
+    except ErrorMeta as e:
+        if str(e.code) != "190":
+            return False
+        usar_marca("naos-fb")
+        print("RESPALDO: INSTAGRAM_TOKEN answers code 190; this NAOS post goes by NAOS_FB_TOKEN (same account).", file=sys.stderr)
+        return True
+    except (OSError, ValueError):
+        return False
+    return False
+
+
 VIDA = dt.timedelta(days=60)  # token de larga duración de Instagram Login
 COLUMNAS_ERR = ["utc", "metodo", "ruta", "http", "code", "error_subcode", "type", "clase", "is_transient", "fbtrace_id", "mensaje"]
 # Qué hacer por clase (inglés: es lo que N lee en el issue).
@@ -1284,6 +1305,8 @@ def main():
     usar_marca(marca)
     if MARCA == "naos" and os.environ.get("NAOS_IG_VIA", "").strip().lower() == "facebook":
         usar_marca("naos-fb")  # sonido en tendencia de NAOS: misma cuenta por Facebook Login (comprueba que el token sea de naos.v3)
+    elif a.orden.startswith(("preparar", "publicar")):
+        respaldo_naos()  # preparar y publicar preguntan igual, así el contenedor y su publicación van por la misma API
     if MARCA != "naos" and a.orden.startswith(("preparar", "publicar")):
         token()  # otra marca sin sus credenciales: se niega aquí, antes de tocar nada
 
