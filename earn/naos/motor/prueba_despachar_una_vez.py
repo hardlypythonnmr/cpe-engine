@@ -104,7 +104,7 @@ class Puntual(unittest.TestCase):
     def test_cada_una_a_su_minuto_y_nunca_antes(self):
         reloj = [dt.datetime(2026, 12, 18, 16, 10, tzinfo=UTC)]
         fin = dt.datetime(2026, 12, 18, 16, 37, tzinfo=UTC)
-        horas = {1: "25 16", 2: "15 16", 3: "37 16", 4: "5 16", 5: "20 16"}
+        horas = {1: "25 16", 2: "15 16", 3: "37 16", 4: "5 16", 5: "20 16", 6: "0 12"}  # 4 came due, 6 expired
         wfs = [dict(id=i, path=".github/workflows/publicar-una-vez-w%d.yml" % i, state="active") for i in horas]
         enviados = []
 
@@ -122,7 +122,7 @@ class Puntual(unittest.TestCase):
 
         n = d.puntuales("o/r", ".", fin, True, api, leer_archivo=lambda p: yml("%s 18 12 *" % horas[int(p.split("-w")[1].split(".")[0])]),
                         reloj=lambda: reloj[0], dormir=dormir)
-        self.assertEqual((n, enviados, reloj[0]), (2, [(2, "16:15"), (1, "16:25")], fin))
+        self.assertEqual((n, enviados, reloj[0]), (3, [(4, "16:10"), (2, "16:15"), (1, "16:25")], fin))
 
 
 if __name__ == "__main__":

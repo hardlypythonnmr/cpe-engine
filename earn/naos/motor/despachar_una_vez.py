@@ -108,10 +108,11 @@ def puntuales(repo, raiz, fin, de_verdad, api=gh, leer_archivo=None, reloj=None,
     pendientes = []
     for w in activos(repo, api):
         try:
-            hora, _ = leer(leer_archivo(w["path"]), reloj())
+            hora, hasta = leer(leer_archivo(w["path"]), reloj())
         except OSError:
             continue
-        if hora and reloj() < hora < fin:
+        # also the ones that came due while the beat's earlier steps ran (27-dec: a 16:40 slot fell in that gap)
+        if hora and hora < fin and reloj() < (hasta or hora + dt.timedelta(hours=3)):
             pendientes.append((hora, w["path"], w["id"]))
     n = 0
     for hora, ruta, ident in sorted(pendientes):
