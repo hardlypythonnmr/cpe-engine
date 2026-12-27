@@ -120,7 +120,7 @@ class Puntual(unittest.TestCase):
         def dormir(s):
             reloj[0] += dt.timedelta(seconds=s)
 
-        n = d.puntuales("o/r", ".", fin, True, api, leer_archivo=lambda p: yml("%s 18 12 *" % horas[int(p.split("-w")[1].split(".")[0])]),
+        n = d.puntuales("o/r", ".", fin, True, api, leer_archivo=lambda p: yml("%s 18 12 *" % horas[int(p.split("-w")[1].split(".")[0])], hasta=None if "-w6" in p else "2026-12-18T19:30:00Z"),
                         reloj=lambda: reloj[0], dormir=dormir)
         self.assertEqual((n, enviados, reloj[0]), (3, [(4, "16:10"), (2, "16:15"), (1, "16:25")], fin))
 
