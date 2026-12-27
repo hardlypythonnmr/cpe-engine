@@ -4,7 +4,7 @@ on 2026-12-15 after 14:26Z). Stdlib only, dry by default; --de-verdad dispatches
 <= now (no early start) and now < hasta (hasta from the file, else cron time + 3 h) and it has no run yet. At most 12 per run.
 Dispatching a one-off workflow only starts its own steps (wait, refuse after hasta, dispatch publicar.yml, disable itself);
 publicar.yml keeps its valve, approval, keys and claim."""
-import argparse, datetime as dt, json, os, re, subprocess, sys
+import argparse, datetime as dt, json, os, re, subprocess, sys, time
 
 UTC = dt.timezone.utc
 VENTANA = dt.timedelta(0)  # NAOS one-offs have no wait step: never fire before the cron time
@@ -100,13 +100,52 @@ def correr(repo, raiz, ahora, de_verdad, api=gh, maximo=MAX_POR_VUELTA, leer_arc
     return n
 
 
+def puntuales(repo, raiz, fin, de_verdad, api=gh, leer_archivo=None, reloj=None, dormir=time.sleep):
+    """Sleep until `fin`, dispatching each one-off whose cron time falls before it at its own minute, so that a post does not
+    wait for the next beat. Never early. A time at or after `fin` belongs to the next beat."""
+    leer_archivo = leer_archivo or (lambda p: open(os.path.join(raiz, p), encoding="utf-8").read())
+    reloj = reloj or (lambda: dt.datetime.now(UTC))
+    pendientes = []
+    for w in activos(repo, api):
+        try:
+            hora, _ = leer(leer_archivo(w["path"]), reloj())
+        except OSError:
+            continue
+        if hora and reloj() < hora < fin:
+            pendientes.append((hora, w["path"], w["id"]))
+    n = 0
+    for hora, ruta, ident in sorted(pendientes):
+        falta = (hora - reloj()).total_seconds()
+        if falta > 0:
+            dormir(falta)
+        nombre = os.path.basename(ruta)
+        try:
+            if api(["repos/%s/actions/workflows/%s/runs?per_page=1" % (repo, ident)]).get("total_count", 0) > 0:
+                print("%s: ya tiene un run" % nombre)
+                continue
+            if de_verdad:
+                api(["repos/%s/actions/workflows/%s/dispatches" % (repo, ident), "-f", "ref=main"], "POST")
+            n += 1
+            print("%s: a su hora -> %s" % (nombre, "DESPACHADO" if de_verdad else "seco, no se despacha"))
+        except RuntimeError as e:  # the next beat's correr() picks it up
+            print("%s: fallo (%s)" % (nombre, e))
+    resto = (fin - reloj()).total_seconds()
+    if resto > 0:
+        dormir(resto)
+    return n
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--de-verdad", action="store_true", help="dispatch for real (default: dry)")
+    p.add_argument("--puntual", type=int, metavar="EPOCH", help="sleep until EPOCH, dispatching each one-off at its minute")
     a = p.parse_args(argv)
     repo = os.environ.get("GITHUB_REPOSITORY", "hardlypythonnmr/cpe-engine")
     raiz = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or "."
-    correr(repo, raiz, dt.datetime.now(UTC), a.de_verdad)
+    if a.puntual:
+        puntuales(repo, raiz, dt.datetime.fromtimestamp(a.puntual, UTC), a.de_verdad)
+    else:
+        correr(repo, raiz, dt.datetime.now(UTC), a.de_verdad)
 
 
 if __name__ == "__main__":

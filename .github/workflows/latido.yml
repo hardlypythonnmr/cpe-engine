@@ -1,7 +1,7 @@
 # latido: a heartbeat run by GitHub itself, because the `schedule` trigger stopped firing for this repo after 2026-12-15T14:26Z.
 # Every run checks the one-off Instagram crons (revisar_crons.py), dispatches the one-off posting workflows whose cron time has come
-# (despachar_una_vez.py: due = cron time <= now + 40 min and before its own "hasta", no run yet, at most 12), sleeps until the next
-# :07 or :37 UTC (at most 35 min), then starts itself again. Every step of publicar.yml still runs (valve, approval, keys, claim).
+# (despachar_una_vez.py: due = cron time <= now and before its own "hasta", no run yet, at most 12), sleeps until the next
+# :07 or :37 UTC (at most 35 min), dispatching each one-off that falls inside that sleep at its own minute (27-dec), then starts itself again. Every step of publicar.yml still runs (valve, approval, keys, claim).
 # N approved it on 15-dic-2026 at about 22:52Z through AskUserQuestion, choosing "Approve the dispatcher (Recommended)":
 # "a small workflow on cpe-engine that runs every 30 min, fires any post whose time has come, then starts itself again.
 #  It runs until 20 Jan, or until a PARAR file exists; free on a public repo."
@@ -62,11 +62,13 @@ jobs:
       - name: Dispatch Cella every beat (NAOS comment replies, earn/naos/motor/comentarios/cella.py)
         continue-on-error: true
         run: gh workflow run cella.yml --ref main -R "$GITHUB_REPOSITORY"
-      - name: Sleep until the next :07 or :37 UTC
+      - name: Sleep until the next :07 or :37 UTC, dispatching each one-off at its own minute
         run: |
           ahora=$(date -u +%s); m=$(( (ahora / 60) % 30 )); falta=$(( ((7 - m + 30) % 30) * 60 - ahora % 60 ))
           [ "$falta" -le 0 ] && falta=$((falta + 1800)); [ "$falta" -gt 2100 ] && falta=2100
-          echo "sleeping $falta s"; sleep "$falta"
+          echo "sleeping $falta s"; fin=$((ahora + falta))
+          python3 earn/naos/motor/despachar_una_vez.py --puntual "$fin" --de-verdad || echo "::warning::on-time dispatch failed; the next beat picks them up"
+          resto=$((fin - $(date -u +%s))); [ "$resto" -le 0 ] || sleep "$resto"
       - name: Start the next beat
         run: |
           hoy=$(date -u +%Y-%m-%d)
