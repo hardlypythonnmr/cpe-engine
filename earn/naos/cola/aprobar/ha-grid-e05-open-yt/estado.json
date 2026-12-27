@@ -1,13 +1,13 @@
 {
  "slug": "ha-grid-e05-open-yt",
  "issue": null,
- "version": 1,
+ "version": 2,
  "estado": "aprobado",
  "sale_utc": "2026-12-29T20:55:00Z",
  "datos_utc": "2026-12-22T13:52:00Z",
- "hash_contenido": "fa767d3e1dc2e9671e2b6c1a3a1658edf3099397a9f141e44eada6f50aa76360",
+ "hash_contenido": "baaea7dd11e5aee10a2ab79b018155dc9715bdc6b848f7eba21d16c8d131ff0e",
  "hashes": {
-  "short": "357fa98a0c83d61e50ee33e0c025923aad14a47a4fed31c729c2407c808dec3e"
+  "short": "2684d5b8566138e942b711d326744406c6f5228335f3aa1c31aa37aad1603cbf"
  },
  "canales": [
   "short"
@@ -19,16 +19,14 @@
  "preparado": "sin-issue",
  "ab": "5daa5bbefb16056e",
  "aprobacion": "mesa",
- "aprobado_evento_utc": "2026-12-24T15:21:00Z",
+ "aprobado_evento_utc": "2026-12-27T19:53:54Z",
  "mesa": {
   "decision": "aprobar",
-  "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735). Start the test · N, 24-dec-2026 (openings test, as passed on by the main session)",
-  "decidido_utc": "2026-12-24T15:21:00Z",
-  "version": 1,
-  "hash_contenido": "fa767d3e1dc2e9671e2b6c1a3a1658edf3099397a9f141e44eada6f50aa76360",
-  "leyenda": "aprobado por N en la mesa, 2026-12-24T15:21:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735). Start the test · N, 24-dec-2026 (openings test, as passed on by the main session)",
-  "registrado_utc": "2026-12-24T15:22:03Z"
- },
- "short_bajado_utc": "2026-12-27T19:44:53Z",
- "short_bajado": "privado y sin fecha"
+  "cita": "aprobado por N en la mesa, 2026-12-24T15:21:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735). Start the test · N, 24-dec-2026 (openings test, as passed on by the main session)",
+  "decidido_utc": "2026-12-27T19:53:54Z",
+  "version": 2,
+  "hash_contenido": "baaea7dd11e5aee10a2ab79b018155dc9715bdc6b848f7eba21d16c8d131ff0e",
+  "leyenda": "aprobado por N en la mesa, 2026-12-27T19:53:54Z: aprobado por N en la mesa, 2026-12-24T15:21:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). ink and explainer a go, lets start making the ha content in those 4 formats · N, 22-dec-2026, who chose \"Post on their own\" (D-735). Start the test · N, 24-dec-2026 (openings test, as passed on by the main session)",
+  "registrado_utc": "2026-12-27T19:53:55Z"
+ }
 }
