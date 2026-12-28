@@ -1,0 +1,32 @@
+{
+ "slug": "hold-a-seat-open-yt",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-30T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5918a46f2a9a5fc3d6208a5f6e5a4758396306d154a6260fd431d2041206a0ce",
+ "hashes": {
+  "short": "94a9e7d717c69679f11250fea0ae916ca63bea759db2478836cf241aa319a13f"
+ },
+ "canales": [
+  "short"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "ab": "bb281469546460dd",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-22T13:13:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
+  "decidido_utc": "2026-12-22T13:13:00Z",
+  "version": 1,
+  "hash_contenido": "5918a46f2a9a5fc3d6208a5f6e5a4758396306d154a6260fd431d2041206a0ce",
+  "leyenda": "aprobado por N en la mesa, 2026-12-22T13:13:00Z: naos and ha and sara have my full permission to post everything nothing neeedss my appropval · N, 21-dec-2026 (D-684). for naos lets stay with the enriched pixel art style we saw yesterday, can we remake whatevers not ulloaded yet iun that form? · N, 22-dec-2026",
+  "registrado_utc": "2026-12-28T12:17:39Z"
+ }
+}

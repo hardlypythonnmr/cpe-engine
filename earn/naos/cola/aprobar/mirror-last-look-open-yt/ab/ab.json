@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "mirror-last-look-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:16:53Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "We're going to miss the train because of this mirror",
+   "miniatura": "../portada.jpg",
+   "sha256": "5b0b1b9d8ba631d5c8867ed5f0d5c74dc60926e63dde8302aad8ce9db950222b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "We're late. Wait, one more look",
+   "miniatura": "b.jpg",
+   "sha256": "86360fded914a3614ce3c4f0649a4617802c52f9053d9a3e438ba4045a0076da",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/mirror-last-look-open.py@10.00s, no words",
+    "sha256_cuadro": "86360fded914a3614ce3c4f0649a4617802c52f9053d9a3e438ba4045a0076da"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who in your house takes the longest?",
+   "miniatura": "c.jpg",
+   "sha256": "b72ee3f8d70d9391876edf5865fd6747fbdad59b26a6121798b9f2377080e13e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Just checking",
+   "fuente": {
+    "origen": "engine/films/mirror-last-look-open.py@9.00s, label only",
+    "sha256_cuadro": "b72ee3f8d70d9391876edf5865fd6747fbdad59b26a6121798b9f2377080e13e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 27,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "45ac0e0bb7865eb5"
+}

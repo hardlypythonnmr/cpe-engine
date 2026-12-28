@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "nodding-along-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:16:58Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "My friend asked me something and I wasn't listening",
+   "miniatura": "../portada.jpg",
+   "sha256": "b093632da42133e01b7a4505fd5563a96665fdc41ca45b9b514261eca69b9317"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Wait, what? I just said yes",
+   "miniatura": "b.jpg",
+   "sha256": "3c56577d05a36526aff0a918092c77a661f73d33f65f0e06c61600f01dae4bd2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/nodding-along-open.py@5.80s, no words",
+    "sha256_cuadro": "3c56577d05a36526aff0a918092c77a661f73d33f65f0e06c61600f01dae4bd2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "I nodded and now I'm on the Moon",
+   "miniatura": "c.jpg",
+   "sha256": "a08a573ab913f45e209cc39be807c20af581ee822d6d91fadbd4f5b0a6d28aa8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Yes, totally",
+   "fuente": {
+    "origen": "engine/films/nodding-along-open.py@8.85s, label only",
+    "sha256_cuadro": "a08a573ab913f45e209cc39be807c20af581ee822d6d91fadbd4f5b0a6d28aa8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 39,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "66466b32c2747bad"
+}

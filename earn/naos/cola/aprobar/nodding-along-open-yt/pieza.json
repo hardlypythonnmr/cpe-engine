@@ -1,0 +1,68 @@
+{
+  "slug": "nodding-along-open-yt",
+  "titulo": "My friend asked me something and I wasn't listening",
+  "clave": "2027-01-03|nodding-along-open-yt",
+  "sale_utc": "2027-01-03T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Mango talks and talks, and Cella nods all the way to the Moon, where she plants a flag with a fish on it. Back at the café table Mango has stopped and waits. The flag is there too.\n\nFor the friend who nods from very far away.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ZoningOut #FunnyCatAnimation #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Very close at a cafe table, Mango leans in with a paw out and asks: so? yes or no? Cella stares, frozen, with a drop of sweat. Then: Cella, a grey tabby, sits on a cafe table across from Mango, a big orange cat who talks and talks: his bubble is full of scribbles and keeps growing. She nods, and she is still nodding on the Moon, where her mind has gone, while his talk is a tiny bubble coming from the Earth; she plants a flag with a fish on it. Back at the table he has stopped and waits. Her eyes go wide, she nods again, and the flag stands on the table. The words stay: me nodding like i'm listening.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "nodding-along-open",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "zoning out",
+    "funny cat animation",
+    "pixel art",
+    "cats",
+    "listening"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Wait, what? I just said yes",
+    "c": "I nodded and now I'm on the Moon",
+    "rotulo": "Yes, totally"
+  },
+  "comentario_fijado": "Where does your mind go during a long story?"
+}

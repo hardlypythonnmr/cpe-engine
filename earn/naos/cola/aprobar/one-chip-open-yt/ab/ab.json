@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "one-chip-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:17:35Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I promised the judge I'd only have one",
+   "miniatura": "../portada.jpg",
+   "sha256": "f4ab36ea670e49cf948772c22a94c46d085578837b676ba35a115a29ea180ce2"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She said just one. This is the trial",
+   "miniatura": "b.jpg",
+   "sha256": "31490b43682246a3f4da5049920d3a0800ff24fdb830f8d28682b6cac73ea4f2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/one-chip-open.py@7.20s, no words",
+    "sha256_cuadro": "31490b43682246a3f4da5049920d3a0800ff24fdb830f8d28682b6cac73ea4f2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Guilty of one more",
+   "miniatura": "c.jpg",
+   "sha256": "befa62dcdd80467a29bc0208472fcc72385fd34cf888cc566bc2b68ab0e54955",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I swear, just one",
+   "fuente": {
+    "origen": "engine/films/one-chip-open.py@8.00s, label only",
+    "sha256_cuadro": "befa62dcdd80467a29bc0208472fcc72385fd34cf888cc566bc2b68ab0e54955"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 28,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6fb1854528e8855a"
+}

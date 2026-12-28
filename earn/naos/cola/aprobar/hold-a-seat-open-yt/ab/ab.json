@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "hold-a-seat-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:17:39Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Where are you? I can't hold this seat much longer",
+   "miniatura": "../portada.jpg",
+   "sha256": "317b08b1c10989170b5f76d6f36f484a973e9749ec907b7657e0a6bf32fa0e21"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Hurry, this seat is getting heavy",
+   "miniatura": "b.jpg",
+   "sha256": "a1ffd76acca996ee42e5a4f79fa97537d471005c445dc6000de81bf522a7c809",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/hold-a-seat-open.py@10.40s, no words",
+    "sha256_cuadro": "a1ffd76acca996ee42e5a4f79fa97537d471005c445dc6000de81bf522a7c809"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How long would you save a seat?",
+   "miniatura": "c.jpg",
+   "sha256": "f1b74e4676da30086585b3fb34ebda1a8848edca26f5055249890cae02545c3d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Arms getting tired",
+   "fuente": {
+    "origen": "engine/films/hold-a-seat-open.py@6.30s, label only",
+    "sha256_cuadro": "f1b74e4676da30086585b3fb34ebda1a8848edca26f5055249890cae02545c3d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 36,
+  "a-c": 30,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bb281469546460dd"
+}
