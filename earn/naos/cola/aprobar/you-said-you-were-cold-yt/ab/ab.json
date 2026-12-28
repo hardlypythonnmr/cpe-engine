@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "you-said-you-were-cold-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:16:10Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You said you were cold",
+   "miniatura": "../portada.jpg",
+   "sha256": "eee40b5d64e7657b4ab75913af8b4d0be65aebc3ba2a5f8d7c8b80ae6f5fb548"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Are you warm now?",
+   "miniatura": "b.jpg",
+   "sha256": "b9f44812aee582b1090d5963adf3ac85853b3b43bfd5251ed6cdaf215e27bba5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/you-said-you-were-cold.py@4.90s, no words",
+    "sha256_cuadro": "b9f44812aee582b1090d5963adf3ac85853b3b43bfd5251ed6cdaf215e27bba5"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "One more layer and then we can go",
+   "miniatura": "c.jpg",
+   "sha256": "f1b22cf20a3ac01d30af3f6f34407cf5ca27d6478369d089189d4886a7523cc8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Warm enough?",
+   "fuente": {
+    "origen": "engine/films/you-said-you-were-cold.py@5.80s, label only",
+    "sha256_cuadro": "f1b22cf20a3ac01d30af3f6f34407cf5ca27d6478369d089189d4886a7523cc8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 7,
+  "a-c": 33,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5e51d1f8c899d5fa"
+}

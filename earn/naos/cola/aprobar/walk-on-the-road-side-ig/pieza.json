@@ -1,0 +1,54 @@
+{
+  "slug": "walk-on-the-road-side-ig",
+  "titulo": "Walk on this side, I'll take the splashes",
+  "clave": "2027-01-12|walk-on-the-road-side-ig",
+  "sale_utc": "2027-01-12T22:30:00Z",
+  "caption": "Walk on this side, I'll take the splashes\n\nCella always walks on the road side. So far that has brought her two waves, one fish and one small ship.\n\nNona is completely dry. Nona has an umbrella.\n\nFor whoever quietly changes sides when a car comes.\n\nMore of this: link in bio.\n\n#naos #cella #rainyday #umbrella #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A street in the rain at night with a red train. Cella, a grey tabby, walks on the side of the road and takes every splash, first a wave, then a fish on her head, then a small sailing ship. Nona, a calico cat, walks dry beside her, notices, and holds a red umbrella over her. Then the next wave takes the umbrella.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "walk-on-the-road-side",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

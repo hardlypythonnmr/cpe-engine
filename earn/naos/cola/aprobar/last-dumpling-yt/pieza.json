@@ -1,0 +1,70 @@
+{
+  "slug": "last-dumpling-yt",
+  "titulo": "I saved you the last one",
+  "clave": "2027-01-10|last-dumpling-yt",
+  "sale_utc": "2027-01-10T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (last-dumpling-ig).",
+  "descripcion": "One dumpling. Glass, alarm, red laser beams, a guard with a cap.\n\nThen Arepa's belly rumbles.\n\nFor whoever says they are full so that you get the last one.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Dumplings #LastPiece #NAOS",
+  "sintetico": true,
+  "alt": "A dark museum at night. One dumpling lies on a red cushion under glass behind red laser beams, guarded by Cella, a grey tabby in a guard's cap. Arepa, a tiny cream cat, looks at it hungrily. Cella looks both ways, switches the beams off and lifts the glass. Arepa eats with round cheeks and hearts. Cella takes the next dumpling out from under her cap.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "last-dumpling",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "dumplings",
+    "last piece",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The guard saw nothing",
+    "c": "The best guarded dumpling in the world",
+    "rotulo": "The last one"
+  },
+  "comentario_fijado": "Who gets the last dumpling in your house?"
+}

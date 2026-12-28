@@ -1,0 +1,54 @@
+{
+  "slug": "home-yet-ig",
+  "titulo": "Text me when you get home",
+  "clave": "2027-01-13|home-yet-ig",
+  "sale_utc": "2027-01-13T22:30:00Z",
+  "caption": "Text me when you get home\n\nMarea walks home. On Cella's map one street is dark, so Cella holds her desk lamp over it.\n\nOutside, a lamp the size of a house comes on.\n\nFor whoever stays awake until your message arrives.\n\nMore of this: link in bio.\n\n#naos #cella #textmewhenyougethome #walkinghome #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night. Cella, a grey tabby, sits at a table with a map of the city and holds a small green desk lamp over a dark street. Outside the window a giant green lamp lights the way for Marea, a white and orange cat, who waves. At her door Marea says home, and Cella falls asleep at once, face down on the map. Then Marea goes out again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "home-yet",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.7 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

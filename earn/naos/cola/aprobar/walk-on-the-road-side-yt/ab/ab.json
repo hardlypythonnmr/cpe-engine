@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "walk-on-the-road-side-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:16:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Walk on this side, I'll take the splashes",
+   "miniatura": "../portada.jpg",
+   "sha256": "3e37301ae3c91af75d7ee002865b7928dd1608e2d1ab6988f08fce2d0ac4b9c6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Road side is mine",
+   "miniatura": "b.jpg",
+   "sha256": "3c516b5469536afaf2747e9d17f2eba077c1faff9edcfa064ce109c5083cb2b1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/walk-on-the-road-side.py@4.70s, no words",
+    "sha256_cuadro": "3c516b5469536afaf2747e9d17f2eba077c1faff9edcfa064ce109c5083cb2b1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "She got a fish, a ship and an umbrella",
+   "miniatura": "c.jpg",
+   "sha256": "db287eef3b810d8424b24d1727b75b91e17b9d199fee70b2bfcf87c03268989f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Road side",
+   "fuente": {
+    "origen": "engine/films/walk-on-the-road-side.py@5.60s, label only",
+    "sha256_cuadro": "db287eef3b810d8424b24d1727b75b91e17b9d199fee70b2bfcf87c03268989f"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 11,
+  "a-c": 19,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "51949bb938ed4f90"
+}

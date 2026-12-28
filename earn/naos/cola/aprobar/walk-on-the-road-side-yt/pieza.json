@@ -1,0 +1,70 @@
+{
+  "slug": "walk-on-the-road-side-yt",
+  "titulo": "Walk on this side, I'll take the splashes",
+  "clave": "2027-01-12|walk-on-the-road-side-yt",
+  "sale_utc": "2027-01-12T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (walk-on-the-road-side-ig).",
+  "descripcion": "Cella always walks on the road side. So far that has brought her two waves, one fish and one small ship.\n\nNona is completely dry. Nona has an umbrella.\n\nFor whoever quietly changes sides when a car comes.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #RainyDay #Umbrella #NAOS",
+  "sintetico": true,
+  "alt": "A street in the rain at night with a red train. Cella, a grey tabby, walks on the side of the road and takes every splash, first a wave, then a fish on her head, then a small sailing ship. Nona, a calico cat, walks dry beside her, notices, and holds a red umbrella over her. Then the next wave takes the umbrella.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "walk-on-the-road-side",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "rainy day",
+    "umbrella",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Road side is mine",
+    "c": "She got a fish, a ship and an umbrella",
+    "rotulo": "Road side"
+  },
+  "comentario_fijado": "Who in your life always walks on the road side?"
+}

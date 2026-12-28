@@ -1,0 +1,70 @@
+{
+  "slug": "home-yet-yt",
+  "titulo": "Text me when you get home",
+  "clave": "2027-01-13|home-yet-yt",
+  "sale_utc": "2027-01-13T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (home-yet-ig).",
+  "descripcion": "Marea walks home. On Cella's map one street is dark, so Cella holds her desk lamp over it.\n\nOutside, a lamp the size of a house comes on.\n\nFor whoever stays awake until your message arrives.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #TextMeWhenYouGetHome #WalkingHome #NAOS",
+  "sintetico": true,
+  "alt": "Night. Cella, a grey tabby, sits at a table with a map of the city and holds a small green desk lamp over a dark street. Outside the window a giant green lamp lights the way for Marea, a white and orange cat, who waves. At her door Marea says home, and Cella falls asleep at once, face down on the map. Then Marea goes out again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "home-yet",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.7 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "text me when you get home",
+    "walking home",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "I'll light the dark bits for you",
+    "c": "She said she would wait up for my text",
+    "rotulo": "Home yet?"
+  },
+  "comentario_fijado": "Who do you text when you get home?"
+}
