@@ -1,0 +1,69 @@
+{
+  "slug": "dj-p3-yt",
+  "titulo": "Why does everyone want to be the DJ?",
+  "clave": "2027-01-23|dj-p3-yt",
+  "sale_utc": "2027-01-23T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Why do so many people want to be the DJ? The songwriter Dani Offline asks it in her essay \"everyone wants to be a DJ, no one wants to dance\". Making, she writes, has come to count for more than taking part.\n\nIn our film every cat flies through a canyon on a DJ desk of its own, each one filmed by itself. Then the cable is too short, and down there is a fire, and people are dancing.\n\nTo us, taking part, sharing with others, is spiritual, because we are all connected. Try this: go where people dance, leave the phone in your pocket, and stay until you stop watching yourself.\n\nEssay: Dani Offline, \"everyone wants to be a DJ, no one wants to dance\", offline soul, 11 Sep 2025: https://danioffline.substack.com/p/everyone-wants-to-be-a-dj-no-one\nHer words are retold as hers. The sentences about taking part and parties, the \"try this\" and the closing question are ours: our words, our view. Dani Offline did not make or endorse this video.\n\nIf this touches something hard for you, free help is at findahelpline.com.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Dancefloor #Breakbeat #NAOS",
+  "sintetico": true,
+  "alt": "Night. Cella, a grey tabby with headphones, looks into a phone that another Cella holds, then flies a DJ desk low down a violet canyon of contour lines, with a like counter that climbs. More cats race past on desks, each filmed by a copy of themselves. She flies through rings marked post, drop, portfolio, reel and review. Coins rain, and big arrows point at her until she is hidden. Her plug comes out of the wall and everything goes dark and silent. She lands among cats who dance round a fire, under mountains that ripple with the beat, past drums and an old painted wall. She hides her phone in her fur and dances. The cats swap the headphones round the ring. Captions follow the voice, with a small \"our words, our view\" tag on our sentences, and \"Dani Offline\" under her line about being most happy beyond any fixed identity or role. End card: where could you go dancing this week? and the credit, while the empty desks hang at the mouth of the canyon.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dj-p3",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "61.75 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.1 LUFS, true peak -1.1 dBFS; N's own ElevenLabs track and voice from the old version, unchanged"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "same voice, words, quote and credits as the version approved before; only the picture is new"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "dancefloor",
+    "breakbeat",
+    "dj",
+    "cat animation",
+    "pixel art",
+    "cats dancing"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat flies a DJ desk until the cable is too short",
+    "c": "Where could you go dancing this week?",
+    "rotulo": "Be the DJ?"
+  },
+  "comentario_fijado": "Where could you go dancing this week? Dani Offline's essay: https://danioffline.substack.com/p/everyone-wants-to-be-a-dj-no-one"
+}

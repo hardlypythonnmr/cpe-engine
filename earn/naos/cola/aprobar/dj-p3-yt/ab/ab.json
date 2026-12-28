@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dj-p3-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:33:36Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why does everyone want to be the DJ?",
+   "miniatura": "../portada.jpg",
+   "sha256": "e5c23931df5c873e5305dc9700021af100c8cfafca9855699a4d1c7f5da1824c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat flies a DJ desk until the cable is too short",
+   "miniatura": "b.jpg",
+   "sha256": "5ac29e01981def766b745a9190a5777636d13d7b978a42e5d9ddeeb8e322488a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dj-p3.py@30.00s, no words",
+    "sha256_cuadro": "5ac29e01981def766b745a9190a5777636d13d7b978a42e5d9ddeeb8e322488a"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where could you go dancing this week?",
+   "miniatura": "c.jpg",
+   "sha256": "6edc74b24634c6d041662f34d0e328779152a2ba95222439ac54eb39a98acb6c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Be the DJ?",
+   "fuente": {
+    "origen": "engine/films/dj-p3.py@53.00s, label only",
+    "sha256_cuadro": "6edc74b24634c6d041662f34d0e328779152a2ba95222439ac54eb39a98acb6c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 29,
+  "b-c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f61b27cb46897dc8"
+}
