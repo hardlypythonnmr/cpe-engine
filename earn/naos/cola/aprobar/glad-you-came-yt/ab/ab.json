@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "glad-you-came-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:42:31Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Sorry I'm so late! Is everybody angry?",
+   "miniatura": "../portada.jpg",
+   "sha256": "d4560daf0ccbfa05eb8181fc5cab36ffeaa2a64bd168d27ec2b2c60c3bad7244"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The guests have cobwebs and she says \"glad you came\"",
+   "miniatura": "b.jpg",
+   "sha256": "9eaa5f2f4f607ca2240d2f114ba4a8560dafc63eb29bd3fcc21249e3df1a7077",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/glad-you-came.py@5.58s, no words",
+    "sha256_cuadro": "9eaa5f2f4f607ca2240d2f114ba4a8560dafc63eb29bd3fcc21249e3df1a7077"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you say to a friend who is very late?",
+   "miniatura": "c.jpg",
+   "sha256": "15f15d5c2dcaf5fc08c1bf312e00c4ec66e9a8999e87fe767675518cc8787ea6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Sorry I'm late!",
+   "fuente": {
+    "origen": "engine/films/glad-you-came.py@2.70s, label only",
+    "sha256_cuadro": "15f15d5c2dcaf5fc08c1bf312e00c4ec66e9a8999e87fe767675518cc8787ea6"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 34,
+  "a-c": 21,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "854c365386e35810"
+}

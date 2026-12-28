@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "no-words-the-note-in-the-middle-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:42:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I keep moving the hard one to the end of the list",
+   "miniatura": "../portada.jpg",
+   "sha256": "a77dc6576fcc6d5fafca2421d26773b8c5812c28467849decaaeb14beae57707"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The scary note calms down when two others hold its hands",
+   "miniatura": "b.jpg",
+   "sha256": "0245dd8d3c412cce5b96ab91af94d8c72bab46091fe8890033e1f1f3730e3d5c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/no-words-the-note-in-the-middle.py@7.44s, no words",
+    "sha256_cuadro": "0245dd8d3c412cce5b96ab91af94d8c72bab46091fe8890033e1f1f3730e3d5c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where do you put the hard thing on your list?",
+   "miniatura": "c.jpg",
+   "sha256": "b5737d3cbde2830c7a30b560caf4f7a7d2d27af231aa55c4b8d03f13a17f85ef",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "The hard one",
+   "fuente": {
+    "origen": "engine/films/no-words-the-note-in-the-middle.py@3.60s, label only",
+    "sha256_cuadro": "b5737d3cbde2830c7a30b560caf4f7a7d2d27af231aa55c4b8d03f13a17f85ef"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 16,
+  "a-c": 18,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c24903da7203c512"
+}

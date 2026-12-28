@@ -1,0 +1,68 @@
+{
+  "slug": "dtt-where-i-put-your-thing-yt",
+  "titulo": "Did you move my book? Where is it now?",
+  "clave": "2027-01-18|dtt-where-i-put-your-thing-yt",
+  "sale_utc": "2027-01-18T19:15:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (dtt-where-i-put-your-thing-ig).",
+  "descripcion": "Cella puts away Maya's book, which is bigger than she is, and leaves a note with an arrow on every step, on the lamp and on a sleeping cat. At the end is the book, with a very flat bookmark.\n\nFor whoever says where they put it.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LostThings #Book #NAOS",
+  "sintetico": true,
+  "alt": "In a deep round library a grey tabby drags a book far bigger than herself off a little table and up the stairs, sticking a note with an arrow on a sleeping cat, on every step and on the lamp. A black cat follows the arrows to shelf 2, where a tabby tail hangs out of the book. It falls open and there she is, pressed flat as a bookmark.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-where-i-put-your-thing",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "19.46 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "lost things",
+    "book",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Follow the notes to the cat pressed inside the book",
+    "c": "Do you say where you put somebody's things?",
+    "rotulo": "Where is my book?"
+  },
+  "comentario_fijado": "What did you put in a safe place and never find again?"
+}

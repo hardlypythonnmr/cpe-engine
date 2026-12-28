@@ -1,0 +1,68 @@
+{
+  "slug": "dtt-the-end-time-up-front-yt",
+  "titulo": "How long do you have? Twenty minutes, all yours",
+  "clave": "2027-01-13|dtt-the-end-time-up-front-yt",
+  "sale_utc": "2027-01-13T13:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (dtt-the-end-time-up-front-ig).",
+  "descripcion": "Nona wants to talk. Cella says twenty minutes, takes out an egg with a timer on it and sits down on it. Every clock in the shop turns its face to listen. When the time is up, something small hatches.\n\nFor whoever says how long they have before they start.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Boundaries #Time #NAOS",
+  "sintetico": true,
+  "alt": "In a clock shop full of ticking clocks, a calico cat tries to talk. A grey tabby rolls in a round egg-shaped timer, says 20 minutes and sits on it like a hen. Every clock turns into a face with eyes and listens. The timer cracks like an egg, a baby clock hatches, and the tabby washes it.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-end-time-up-front",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "20.17 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "boundaries",
+    "time",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat hatches a timer while her friend talks",
+    "c": "Do you say how long you have before you start?",
+    "rotulo": "20 minutes, all yours"
+  },
+  "comentario_fijado": "How long can you listen before you look at the clock?"
+}

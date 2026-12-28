@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-where-i-put-your-thing-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:42:55Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Did you move my book? Where is it now?",
+   "miniatura": "../portada.jpg",
+   "sha256": "6a113909da27e6c4e149e5dce56b17950683ebb2f5749864f77e6a7f67542771"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Follow the notes to the cat pressed inside the book",
+   "miniatura": "b.jpg",
+   "sha256": "7bd19d2f96edb2fe7a7b64ac27d00cd56c9606fc2b077617f69366ac74adaebb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-where-i-put-your-thing.py@12.06s, no words",
+    "sha256_cuadro": "7bd19d2f96edb2fe7a7b64ac27d00cd56c9606fc2b077617f69366ac74adaebb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you say where you put somebody's things?",
+   "miniatura": "c.jpg",
+   "sha256": "8e76d8668def7c341a8ad0d222cf78f41deccb07dd17852edba99f74ac140a73",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Where is my book?",
+   "fuente": {
+    "origen": "engine/films/dtt-where-i-put-your-thing.py@5.84s, label only",
+    "sha256_cuadro": "8e76d8668def7c341a8ad0d222cf78f41deccb07dd17852edba99f74ac140a73"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 18,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3930957997ea0559"
+}

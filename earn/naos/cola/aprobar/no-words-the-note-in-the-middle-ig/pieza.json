@@ -1,0 +1,54 @@
+{
+  "slug": "no-words-the-note-in-the-middle-ig",
+  "titulo": "I keep moving the hard one to the end of the list",
+  "clave": "2027-01-14|no-words-the-note-in-the-middle-ig",
+  "sale_utc": "2027-01-14T19:20:00Z",
+  "caption": "I keep moving the hard one to the end of the list\n\nA row of small friendly notes, and one big orange one that growls. Cella carries a green one round to its other side. Now it has a neighbour on each side, they take its hands, and it shrinks.\n\nFor whoever puts the hard one in the middle.\n\nMore of this: link in bio.\n\n#naos #cella #todolist #procrastination #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "On a bed, a row of small friendly notes with faces stands next to a big spiky orange note that growls. A grey tabby pushes the orange one to the middle with her head. The notes on each side take its hands; it shrinks, loses its spikes and purrs. The tabby falls asleep draped over the row, until something small and spiky arrives at the end.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "no-words-the-note-in-the-middle",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

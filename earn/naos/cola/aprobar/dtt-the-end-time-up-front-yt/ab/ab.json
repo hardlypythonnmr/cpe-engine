@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-end-time-up-front-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:42:11Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How long do you have? Twenty minutes, all yours",
+   "miniatura": "../portada.jpg",
+   "sha256": "b66d3245a9a1f84e4d1f2a2a5dfc7f719467977cb1f0d6ab61c530e191c78f0b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat hatches a timer while her friend talks",
+   "miniatura": "b.jpg",
+   "sha256": "68370a7acd88277fe1c3b39fb41a52e577cc1541b0181e65a621f07922b3c7e0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-end-time-up-front.py@12.50s, no words",
+    "sha256_cuadro": "68370a7acd88277fe1c3b39fb41a52e577cc1541b0181e65a621f07922b3c7e0"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you say how long you have before you start?",
+   "miniatura": "c.jpg",
+   "sha256": "13b161b1828e04437a085032428173f782f26c804bbbd31a75bdfc4e1f3049ea",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "20 minutes, all yours",
+   "fuente": {
+    "origen": "engine/films/dtt-the-end-time-up-front.py@6.05s, label only",
+    "sha256_cuadro": "13b161b1828e04437a085032428173f782f26c804bbbd31a75bdfc4e1f3049ea"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 39,
+  "a-c": 27,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e8776d3c5fcd54d9"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "glad-you-came-ig",
+  "titulo": "Sorry I'm so late! Is everybody angry?",
+  "clave": "2027-01-18|glad-you-came-ig",
+  "sale_utc": "2027-01-18T19:20:00Z",
+  "caption": "Sorry I'm so late! Is everybody angry?\n\nThe guests have waited so long that they have cobwebs. Marea bursts in: sorry I'm late! Cella blows the cobwebs off, sits down in front of the big clock and says glad you came. Then it rings.\n\nFor whoever says glad you came, not why so late.\n\nMore of this: link in bio.\n\n#naos #cella #late #friends #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A dinner table that has waited so long that the two guests behind it are asleep under cobwebs, a spider hangs from the lamp and a small tree has grown through the empty chair. A grey tabby waits beside a huge red alarm clock. The door bursts open and a white and orange cat says sorry I'm late! The tabby blows every cobweb off the room, jumps in front of the clock so it cannot be seen and says glad you came. The clock rings wildly behind her and she does not blink. Words on screen: me saying glad you came, not why so late. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "glad-you-came",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}
