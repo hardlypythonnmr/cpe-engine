@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "the-letter-gets-opened-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:14:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I've been scared to open this letter all week",
+   "miniatura": "../portada.jpg",
+   "sha256": "3061dcbfe66262afed67a70bdad7e0dfb93a059d20ec6d43e74b640b147df930"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A letter as big as a cathedral, and a very small answer",
+   "miniatura": "b.jpg",
+   "sha256": "0f23547504bf64a56375302dba25f74857103e9a925308cfe686b88f84c0813c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/the-letter-gets-opened.py@5.27s, no words",
+    "sha256_cuadro": "0f23547504bf64a56375302dba25f74857103e9a925308cfe686b88f84c0813c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What did you wait too long to open?",
+   "miniatura": "c.jpg",
+   "sha256": "0ccd4cd71e163f00e353fbd1e3564dcf6f4dd9a472ffc3dbdce7e82401d06858",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Open it?",
+   "fuente": {
+    "origen": "engine/films/the-letter-gets-opened.py@2.55s, label only",
+    "sha256_cuadro": "0ccd4cd71e163f00e353fbd1e3564dcf6f4dd9a472ffc3dbdce7e82401d06858"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 21,
+  "b-c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c162f9c3cc82a6ef"
+}

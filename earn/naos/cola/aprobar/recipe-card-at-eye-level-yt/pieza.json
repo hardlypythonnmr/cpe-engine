@@ -1,0 +1,68 @@
+{
+  "slug": "recipe-card-at-eye-level-yt",
+  "titulo": "I know this recipe by heart. Is that a shoe?",
+  "clave": "2027-01-29|recipe-card-at-eye-level-yt",
+  "sale_utc": "2027-01-29T22:45:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella cooks from memory with her eyes shut: a carrot, a potato, a sneaker. So a small Cella inside her eye pulls down two blinds with the recipe on them, and now every step is right.\n\nFor whoever cooks without looking and says it is fine.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CookingFail #Recipes #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Outside a mountain hut at dusk Cella, a grey tabby, cooks from memory with her eyes shut: a carrot, a potato and a sneaker go into the pot, and Mocho, a dark tabby, looks at the sneaker. We go into Cella's eye, where a small Cella lives. She pulls a cord, and the two eyelids come down like roller blinds with the recipe for soup printed on the inside. Now Cella cooks with her eyes shut and every step is right. In the end one window of the hut winks. The text changes from: me: I'll remember the steps, to: recipe up where I can see it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "recipe-card-at-eye-level",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cooking fail",
+    "recipes",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat prints the recipe inside her eyelids",
+    "c": "What went wrong when you cooked from memory?",
+    "rotulo": "I'll remember"
+  },
+  "comentario_fijado": "What did you put in by mistake?"
+}

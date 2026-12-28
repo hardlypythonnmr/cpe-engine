@@ -1,0 +1,68 @@
+{
+  "slug": "tell-them-its-done-yt",
+  "titulo": "I finished it and nobody noticed",
+  "clave": "2027-01-24|tell-them-its-done-yt",
+  "sale_utc": "2027-01-24T16:05:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella has built a cat tree as tall as the temples behind it, and Mango and Pepino sit with their backs to it, waiting by the phone. One small message, and they turn round.\n\nFor the one who finishes and forgets to say so.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Teamwork #WorkHumor #NAOS",
+  "sintetico": true,
+  "alt": "Sunset on a stone terrace among old temples. Behind it stands a cat tree as big as the temples, with rope posts, teal platforms and a little house with ears; from its long arm a string goes down to the setting sun. Cella, a grey tabby with a pencil in her mouth, points at it, but Mango and Pepino sit with their backs to it, wait beside a phone and admire a falling leaf. A small bubble with the word done hops from Cella to the phone, they turn round, and soon there is a tiny cat on every platform. At the top Cella taps the ball on the string, which is the sun, over to Pepino, who is always cold; he hugs it, closes his eyes, and the sky turns to night. The words read: me: it's done. they'll notice. Then: me: it's done. told them. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "tell-them-its-done",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "teamwork",
+    "work humor",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat finishes a cat tree as big as a temple",
+    "c": "Do you tell them it's done, or do you wait?",
+    "rotulo": "It's done!"
+  },
+  "comentario_fijado": "What did you finish that nobody noticed?"
+}

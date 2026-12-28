@@ -1,0 +1,68 @@
+{
+  "slug": "ask-the-quiet-one-yt",
+  "titulo": "Everyone is shouting. What do you think?",
+  "clave": "2027-02-02|ask-the-quiet-one-yt",
+  "sale_utc": "2027-02-02T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Mango says left, Nona says right, louder and louder. Cella leans over the edge and asks the water: what do you think? The island opens a big eye. It is a turtle, and it had an idea.\n\nFor the quiet one who had the answer all along.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Turtle #ShyPeople #NAOS",
+  "sintetico": true,
+  "alt": "On a tiny island with one palm tree, an orange cat points left and a calico cat points right, each louder than the other, and Cella sits between them. She leans over the edge and asks the water, what do you think? A big eye opens: the island is a giant turtle, and it says, I had an idea. Go on, please, says Cella. The turtle swims off towards the sunrise with Cella on its head and the two loud cats hanging on to the palm tree. Text: me asking the quiet one. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "ask-the-quiet-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "turtle",
+    "shy people",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The island opens one eye and says it had an idea",
+    "c": "Who is the quiet one at your table?",
+    "rotulo": "And you?"
+  },
+  "comentario_fijado": "What do you want to say when everybody talks?"
+}

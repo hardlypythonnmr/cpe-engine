@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "step-out-of-the-doorway-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:14:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Sorry, am I in the way?",
+   "miniatura": "../portada.jpg",
+   "sha256": "f427e6415bddcaee0ea00d1d51e52472bce14a28fc346d767c8a33d66de47e52"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat blocks the bottle and a whole ship has to wait",
+   "miniatura": "b.jpg",
+   "sha256": "2a35cd0d6c69c27df765a99161cdb654197c67bab3ce5754fb4102306a49dfdf",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/step-out-of-the-doorway.py@5.58s, no words",
+    "sha256_cuadro": "2a35cd0d6c69c27df765a99161cdb654197c67bab3ce5754fb4102306a49dfdf"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you stop in the doorway too?",
+   "miniatura": "c.jpg",
+   "sha256": "aeecb3cec0e8f83451f679de18e6cc4c966322ec2259bf9384ae739206131546",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Am I in the way?",
+   "fuente": {
+    "origen": "engine/films/step-out-of-the-doorway.py@2.70s, label only",
+    "sha256_cuadro": "aeecb3cec0e8f83451f679de18e6cc4c966322ec2259bf9384ae739206131546"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 26,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9c4d236a408f6fcf"
+}

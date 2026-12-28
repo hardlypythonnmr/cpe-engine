@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "no-words-half-the-bags-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:10:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "My friend met me halfway up the stairs",
+   "miniatura": "../portada.jpg",
+   "sha256": "c7b9ea93d60595a686afc9b93e4409f30f3bf73e0487eaeb13c9b67d9b7dbf84"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She brought the whole house down to help with the bags",
+   "miniatura": "b.jpg",
+   "sha256": "7bb3d6e72c8444090be37e6c5793c087203eafeaecf51c8d463e5c4c83fb933c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/no-words-half-the-bags.py@7.44s, no words",
+    "sha256_cuadro": "7bb3d6e72c8444090be37e6c5793c087203eafeaecf51c8d463e5c4c83fb933c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who meets you halfway on the stairs?",
+   "miniatura": "c.jpg",
+   "sha256": "a794a4f01fd413faf93ddfb8afca9062565458471488ff4b57cdd0c897cfa17c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Halfway up",
+   "fuente": {
+    "origen": "engine/films/no-words-half-the-bags.py@3.60s, label only",
+    "sha256_cuadro": "a794a4f01fd413faf93ddfb8afca9062565458471488ff4b57cdd0c897cfa17c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 20,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e6fea6b1f71ed8cb"
+}

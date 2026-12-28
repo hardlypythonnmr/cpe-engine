@@ -1,0 +1,68 @@
+{
+  "slug": "ask-which-shelf-yt",
+  "titulo": "Where does this go? I'm not guessing in your kitchen",
+  "clave": "2027-01-22|ask-which-shelf-yt",
+  "sale_utc": "2027-01-22T18:20:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella asks Nona where the leftovers go. The top one, says Nona, and the shelf goes on through the roof and past the clouds. Up there, three cats who also asked are already having supper.\n\nFor the guest who asks where it goes.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Kitchen #GoodGuest #NAOS",
+  "sintetico": true,
+  "alt": "In Nona's kitchen Cella looks up at a tall shelf, with a box of leftovers in front of her, and asks which one. The top one, says Nona, and the shelf goes on through the ceiling, over the roofs and past the clouds, so Cella climbs it with the box on her head up to the last board, among the stars. Three cats who asked before her are already having supper up there; they make room for her, and then a pink cat with a box comes up behind. Text: me asking where it goes. which shelf? the top one. ...top. got it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "ask-which-shelf",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "kitchen",
+    "good guest",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat climbs a kitchen shelf all the way to the stars",
+    "c": "Do you ask which shelf, or do you guess?",
+    "rotulo": "Which shelf?"
+  },
+  "comentario_fijado": "Where do you put things in a kitchen that isn't yours?"
+}

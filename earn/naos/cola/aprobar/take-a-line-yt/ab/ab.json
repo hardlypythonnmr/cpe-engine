@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "take-a-line-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:17Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Nobody signed up for the stairs, so I did",
+   "miniatura": "../portada.jpg",
+   "sha256": "4c060186dab6d17374e0fb9814f701e856c688977ad215c4d2119c0bd7511fcf"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat cleans a whole mountain of stairs like a spring toy",
+   "miniatura": "b.jpg",
+   "sha256": "86953fae41aa7d2d6ee09364155b06cbb3538a340f63d3741a577f087136007f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/take-a-line.py@5.58s, no words",
+    "sha256_cuadro": "86953fae41aa7d2d6ee09364155b06cbb3538a340f63d3741a577f087136007f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which chore does nobody pick at your place?",
+   "miniatura": "c.jpg",
+   "sha256": "29f2c8d504e3b85545d6221b2bf85144a412646fb6259aefce716b51a1040fa9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I'll take it",
+   "fuente": {
+    "origen": "engine/films/take-a-line.py@2.70s, label only",
+    "sha256_cuadro": "29f2c8d504e3b85545d6221b2bf85144a412646fb6259aefce716b51a1040fa9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 33,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8e70dbbb1f536ee3"
+}

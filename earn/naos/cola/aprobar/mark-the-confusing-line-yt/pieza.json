@@ -1,0 +1,68 @@
+{
+  "slug": "mark-the-confusing-line-yt",
+  "titulo": "I didn't understand this part either",
+  "clave": "2027-01-28|mark-the-confusing-line-yt",
+  "sale_utc": "2027-01-28T19:45:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Nobody understands the sign on the old stone. I'll skip it, says Brisa. Cella draws a red ring round it instead, and the stone begins to dance with it.\n\nFor whoever says \"I didn't get this part\" first.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Studying #Learning #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night, by a big fire, Cella, a grey tabby, and a Siamese cat stand before a row of old standing stones. One has a cat cut into it, one a fish, and the one between them a crooked line with a ring round it that nobody understands. The Siamese says: I'll skip it. Cella runs round the stone, draws a red ring in the air with her painted tail, and says: mark it. The ring falls on the grass, and the stone begins to hula-hoop with it. The Siamese says: ...ok. I'll come back. Later all the stones and all the cats have a ring and dance round the fire. Words on screen: me marking the part I didn't get. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "mark-the-confusing-line",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "studying",
+    "learning",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The standing stone that learned to hula hoop",
+    "c": "Do you skip it or do you mark it?",
+    "rotulo": "This part?"
+  },
+  "comentario_fijado": "What did you understand years later?"
+}

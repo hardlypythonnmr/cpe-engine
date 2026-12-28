@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "show-the-finished-one-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:44Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "They fell asleep while I was explaining",
+   "miniatura": "../portada.jpg",
+   "sha256": "f87abb32eadda5145ff10eda1e14e4f51bc232a88bb8f7f3f08315ae38cd053e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat grows butterfly wings to finish the lesson",
+   "miniatura": "b.jpg",
+   "sha256": "c93b46b9ff75ea93fecfdea10cbcc217fef6b443ee66f28d5b6c6b0202a055ae",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/show-the-finished-one.py@5.58s, no words",
+    "sha256_cuadro": "c93b46b9ff75ea93fecfdea10cbcc217fef6b443ee66f28d5b6c6b0202a055ae"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you start with the steps or with the ending?",
+   "miniatura": "c.jpg",
+   "sha256": "6ee680d25af50593db33206db1f0272572b6717947be61ba0a316cfaecd8a8f4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Here's the ending",
+   "fuente": {
+    "origen": "engine/films/show-the-finished-one.py@2.70s, label only",
+    "sha256_cuadro": "6ee680d25af50593db33206db1f0272572b6717947be61ba0a316cfaecd8a8f4"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 24,
+  "b-c": 39
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "4d22865bd4e8bfb1"
+}

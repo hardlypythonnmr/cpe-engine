@@ -1,0 +1,68 @@
+{
+  "slug": "draw-the-way-yt",
+  "titulo": "She was lost, so I drew her the way",
+  "clave": "2027-01-23|draw-the-way-yt",
+  "sale_utc": "2027-01-23T14:10:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Marea sits lost on her suitcase. Cella draws the way just as a cat goes: over a car, through a loop in the sky, round the sun. Marea rides it to the end and wants to go again.\n\nFor whoever draws you the map on a napkin.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Directions #Travel #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A sunny street with painted houses, two old jeeps and green mountains. Marea, a white cat, sits lost on her suitcase. Cella, a grey tabby with a pencil in her mouth, draws the way as a dashed red line, just as a cat goes: over a jeep, along a roof, through a loop in the sky, round the sun and twice round a gold star. Marea rides it on her suitcase like a roller coaster and lands one step from where she started. Cella joins the end to the beginning, and Marea goes again. Words on screen: me drawing the way, not describing it. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "draw-the-way",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "directions",
+    "travel",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A lost cat rides the map like a roller coaster",
+    "c": "Do you explain the way or draw it?",
+    "rotulo": "Follow the line"
+  },
+  "comentario_fijado": "What is the strangest way somebody explained a place to you?"
+}

@@ -1,6 +1,6 @@
 {
  "_": "Popular sounds for NAOS Reels (N, 23-dec-2026). Read from Instagram's own trending list (GET ig_audio with no search words) on the date below; searching by words only returns stock music. ambiente: risa = everyday jokes, cielo = sky, astrology and customs, anio = turn of the year, navidad = until 25 December only. Refresh weekly: sonidos_naos.py tendencia, edit this list, then sonidos_naos.py repartir --renovar.",
- "leido_utc": "2026-12-23T15:41:00Z",
+ "leido_utc": "2026-12-28T12:16:00Z",
  "sonidos": [
   {
    "audio_id": "675991622951253",
@@ -189,54 +189,24 @@
    ]
   },
   {
-   "audio_id": "779220141805623",
-   "de": "Mariah Carey",
-   "titulo": "All I Want for Christmas Is You",
-   "s": 241,
+   "audio_id": "1517361585792619",
+   "de": "Guayacán Orquesta",
+   "titulo": "Torero",
+   "s": 268,
    "ambiente": [
-    "navidad"
-   ],
-   "hasta": "2026-12-25"
+    "risa",
+    "anio"
+   ]
   },
   {
-   "audio_id": "2058998797514397",
-   "de": "Wham!",
-   "titulo": "Last Christmas",
-   "s": 262,
+   "audio_id": "643559357977930",
+   "de": "imatolosa",
+   "titulo": "La Travesía (Afro Remix)",
+   "s": 45,
    "ambiente": [
-    "navidad"
-   ],
-   "hasta": "2026-12-25"
-  },
-  {
-   "audio_id": "4222440554715903",
-   "de": "Mandy Madison",
-   "titulo": "Christmas Cheer",
-   "s": 207,
-   "ambiente": [
-    "navidad"
-   ],
-   "hasta": "2026-12-25"
-  },
-  {
-   "audio_id": "2029452337168654",
-   "de": "Brenda Lee",
-   "titulo": "Rockin' Around The Christmas Tree",
-   "s": 126,
-   "ambiente": [
-    "navidad"
-   ],
-   "hasta": "2026-12-25"
-  },
-  {
-   "audio_id": "775990388248999",
-   "de": "City of Prague Philharmonic",
-   "titulo": "Somewhere in My Memory",
-   "s": 201,
-   "ambiente": [
-    "navidad"
-   ],
-   "hasta": "2026-12-25"
+    "risa",
+    "cielo"
+   ]
   }
  ],
  "voz": {

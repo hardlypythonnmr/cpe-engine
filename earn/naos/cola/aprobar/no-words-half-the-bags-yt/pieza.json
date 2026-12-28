@@ -1,0 +1,68 @@
+{
+  "slug": "no-words-half-the-bags-yt",
+  "titulo": "My friend met me halfway up the stairs",
+  "clave": "2027-01-15|no-words-half-the-bags-yt",
+  "sale_utc": "2027-01-15T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella carries two full bags up a very long staircase and has to sit down. At the top Brisa jumps on her doorstep until the stairs fold up and the whole house comes down to her. One bag each, and a mandarin to share.\n\nFor whoever comes down to take one of the bags.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #KindFriends #HelpingAFriend #NAOS",
+  "sintetico": true,
+  "alt": "A hillside city at dusk under a half Moon. Cella, a grey tabby, carries two full grocery bags up a very long outside staircase to a tiny lit house. Halfway up she has to sit down. Up at the door Brisa, a cream cat with a dark face, looks down and jumps on her own doorstep until the stairs fold up like an accordion and the whole house comes down beside Cella. Brisa takes one bag, Cella steps in, and the stairs spring back up with all of them. They share a mandarin, half each. The words on screen: 2 bags up the stairs, and someone halfway. For whoever meets you halfway on the stairs. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "no-words-half-the-bags",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "kind friends",
+    "helping a friend",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She brought the whole house down to help with the bags",
+    "c": "Who meets you halfway on the stairs?",
+    "rotulo": "Halfway up"
+  },
+  "comentario_fijado": "Who last carried one of your bags?"
+}

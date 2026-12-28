@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "short-version-or-long-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:51Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How are you? Short version or long?",
+   "miniatura": "../portada.jpg",
+   "sha256": "c9bb975f27159102deadeae6a4aa25b3b06150abedf100c22193371232947410"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Her espresso has a story with an octopus in it",
+   "miniatura": "b.jpg",
+   "sha256": "2e9ae606a1cfd5c2db84e9f0b7d8eb9fd5f8101a5ec96d0d529c1d8bef64fa39",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/short-version-or-long.py@5.58s, no words",
+    "sha256_cuadro": "2e9ae606a1cfd5c2db84e9f0b7d8eb9fd5f8101a5ec96d0d529c1d8bef64fa39"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you want the short version or the long one?",
+   "miniatura": "c.jpg",
+   "sha256": "fb545730d6006510df8513643f542e9eb95e6af78ed464354962c38f4a29be38",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Short or long?",
+   "fuente": {
+    "origen": "engine/films/short-version-or-long.py@2.70s, label only",
+    "sha256_cuadro": "fb545730d6006510df8513643f542e9eb95e6af78ed464354962c38f4a29be38"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 22,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7e9a005fbdf35503"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "jacket-before-the-door-yt",
+  "titulo": "It's not that cold. I don't need a jacket",
+  "clave": "2027-02-06|jacket-before-the-door-yt",
+  "sale_utc": "2027-02-06T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella puts one paw out of the snow house and it turns to ice. So she goes back in and closes one wooden Cella over another. Outside, Mango and Pepino are blue with cold, and there is a layer for each.\n\nFor whoever tells you to take a jacket.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Winter #ColdWeather #NAOS",
+  "sintetico": true,
+  "alt": "A snow house on a frozen lake at night, with light in the doorway. Cella the tabby sits in the door and puts a paw out to test the air; the paw turns into a block of ice and a lump of snow lands on her head. Two cats outside, Mango and Pepino, are already blue with cold. Inside, a painted wooden doll of Cella closes over her, then a bigger one, then a bigger one, and she says 'cold out there.' The roof of the snow house lifts off like the lid of a doll and she hops out. On the ice she opens up, and Mango and Pepino each jump into a layer. At the end the mountain behind them lifts its top as well and two green eyes look out. The words say 'me deciding it's warm enough', then 'took one more layer. it was cold.' and then 'Choose friction.'",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "jacket-before-the-door",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "winter",
+    "cold weather",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat opens like a wooden doll, and there is a coat for everybody",
+    "c": "Who tells you to take a jacket?",
+    "rotulo": "It's warm enough"
+  },
+  "comentario_fijado": "Who always says: take a jacket?"
+}

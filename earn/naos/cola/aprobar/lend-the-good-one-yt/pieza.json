@@ -1,0 +1,68 @@
+{
+  "slug": "lend-the-good-one-yt",
+  "titulo": "I gave her the good one and kept the old one",
+  "clave": "2027-01-26|lend-the-good-one-yt",
+  "sale_utc": "2027-01-26T16:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Inside the light of Cella's lantern it is summer. Beside her a kitten with snow on its head holds an old one that hardly burns. Cella swaps them, and the kitten walks home inside a piece of July.\n\nFor whoever lends you the good umbrella.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Winter #Kindness #NAOS",
+  "sintetico": true,
+  "alt": "On a snowy path at night Cella sits beside a bright lantern, and inside the circle of its light it is summer, with grass and flowers; next to her a kitten with snow on its head gets an old lantern that hardly burns. Cella looks sad for a moment, then the lanterns change places, and the kitten walks home inside a round piece of July while other cold cats join in. Cella keeps the old one, taps it, and in its small light one daisy grows. Text: me: they can have the old one. they get the good one. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "lend-the-good-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "winter",
+    "kindness",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A lantern that keeps a round piece of summer around it",
+    "c": "Do you lend the good one or the old one?",
+    "rotulo": "Take the good one"
+  },
+  "comentario_fijado": "What is the good one you would never lend?"
+}

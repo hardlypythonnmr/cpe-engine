@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "heavy-box-label-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:34Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I wrote \"heavy\" on it so you don't hurt your back",
+   "miniatura": "../portada.jpg",
+   "sha256": "3d0b3c5ca3631be87de694ed68076cee292a9eb0a1dd3385720bc8a0c38a1632"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "This little box bends a whole street",
+   "miniatura": "b.jpg",
+   "sha256": "d0363a23f9ae7218c3a9c6006283d99bf6818d85711d3237a2187c232c85e5e5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/heavy-box-label.py@6.80s, no words",
+    "sha256_cuadro": "d0363a23f9ae7218c3a9c6006283d99bf6818d85711d3237a2187c232c85e5e5"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What box fooled your back?",
+   "miniatura": "c.jpg",
+   "sha256": "f4f189829fd3543588241a916913d53419c081fcc8b84a37bf3b94e5d2bd5c2e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Careful: heavy",
+   "fuente": {
+    "origen": "engine/films/heavy-box-label.py@2.70s, label only",
+    "sha256_cuadro": "f4f189829fd3543588241a916913d53419c081fcc8b84a37bf3b94e5d2bd5c2e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 18,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "23f27139ca6ebbaf"
+}

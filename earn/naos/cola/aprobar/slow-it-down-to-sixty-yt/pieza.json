@@ -1,0 +1,68 @@
+{
+  "slug": "slow-it-down-to-sixty-yt",
+  "titulo": "It's too fast. Can we do it slower?",
+  "clave": "2027-01-30|slow-it-down-to-sixty-yt",
+  "sale_utc": "2027-01-30T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The waterfall comes down at 120 and washes everybody away. Cella turns the page to 60, the water falls in big slow drops, and she climbs from one to the next with the salmon behind her.\n\nFor whoever asks to hear it once more, slowly.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Practice #Music #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A waterfall pours from the gallery of a flooded ballroom while Frac, a tuxedo cat, conducts it at 120 bpm, and Cella, the grey tabby cat, and some salmon in bowler hats try to run up it and are washed down. She turns his page to 60 bpm, the water comes down as big slow drops, she sees herself upside down in one of them and climbs from drop to drop with the salmon walking behind her. Then the waterfall roars again and they all run up it. Words on screen: me: faster will fix it. slower first. then faster. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "slow-it-down-to-sixty",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "practice",
+    "music",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat climbs a waterfall drop by drop",
+    "c": "What did you only learn when you slowed down?",
+    "rotulo": "Too fast"
+  },
+  "comentario_fijado": "What are you trying to do too fast?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "pin-where-you-are-first-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:58Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'm so lost. Where am I on this map?",
+   "miniatura": "../portada.jpg",
+   "sha256": "d6d70278092163c752da6be65c08bb6b76933621488961921271b979a8e6bf2b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat finds a tiny cat on the map and pets her",
+   "miniatura": "b.jpg",
+   "sha256": "c260ff2797145cdd9afc18365a132d04b3bcd07ad1a5743df1a766a523363717",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/pin-where-you-are-first.py@5.58s, no words",
+    "sha256_cuadro": "c260ff2797145cdd9afc18365a132d04b3bcd07ad1a5743df1a766a523363717"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you turn the map or turn yourself?",
+   "miniatura": "c.jpg",
+   "sha256": "47d0b1d84597c1ea143007d2494f6ca479c59335a616a2ddedc822b32d050a85",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You are here",
+   "fuente": {
+    "origen": "engine/films/pin-where-you-are-first.py@2.70s, label only",
+    "sha256_cuadro": "47d0b1d84597c1ea143007d2494f6ca479c59335a616a2ddedc822b32d050a85"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 18,
+  "a-c": 24,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "95e2efadee5435d3"
+}

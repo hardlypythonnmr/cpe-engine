@@ -1,0 +1,68 @@
+{
+  "slug": "lend-the-big-pot-yt",
+  "titulo": "Take my big pot, I'll live in the small one",
+  "clave": "2027-01-23|lend-the-big-pot-yt",
+  "sale_utc": "2027-01-23T21:45:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Nona has guests, a fish and a pot that is far too small. Cella lives in a huge red one, like a hermit crab. They swap in the air, and Cella walks home in the little blue pot.\n\nFor the neighbour who lends the good pot.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Cooking #Neighbours #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music and the words on screen: me lending the big pot. On a beach at sunset Cella, a grey tabby, wears a huge red pot with a small chimney like a hermit crab wears its shell. Nona, a calico cat, has a pot that is far too small for a fish, a corn cob and a carrot, and says: I need a bigger pot. Cella says: take mine. The two pots change places in the air. Nona says: perfect, thanks, and cooks for her guests, while Cella walks on in the small blue pot, with the chimney on it and three hermit crabs behind her.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "lend-the-big-pot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cooking",
+    "neighbours",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat wears a cooking pot the way a hermit crab wears its shell",
+    "c": "What did you lend and never miss?",
+    "rotulo": "Take mine"
+  },
+  "comentario_fijado": "What do your neighbours always borrow?"
+}

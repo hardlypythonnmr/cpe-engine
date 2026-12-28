@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "you-dropped-this-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:09Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Excuse me, you dropped your spots",
+   "miniatura": "../portada.jpg",
+   "sha256": "8a439d1403000f45040ff4f7c59a411f4f0d0d7de9ef732ec0595769b300993c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A calico cat drops her spots all the way down the street",
+   "miniatura": "b.jpg",
+   "sha256": "b628b7bfc9ebe079bcb5b561d245696d7a0aee451a1da54a5d46ef5f0108c60a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/you-dropped-this.py@5.58s, no words",
+    "sha256_cuadro": "b628b7bfc9ebe079bcb5b561d245696d7a0aee451a1da54a5d46ef5f0108c60a"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you run after a stranger who dropped something?",
+   "miniatura": "c.jpg",
+   "sha256": "dd2168978134faad133f922c4525ff8917fa8d3e7c9dc4bed4c47b28697e1769",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You dropped this!",
+   "fuente": {
+    "origen": "engine/films/you-dropped-this.py@2.70s, label only",
+    "sha256_cuadro": "dd2168978134faad133f922c4525ff8917fa8d3e7c9dc4bed4c47b28697e1769"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 9,
+  "a-c": 23,
+  "b-c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "cf60accd398bc752"
+}

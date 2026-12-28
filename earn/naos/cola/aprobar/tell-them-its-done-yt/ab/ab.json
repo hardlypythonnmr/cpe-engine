@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "tell-them-its-done-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:05Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I finished it and nobody noticed",
+   "miniatura": "../portada.jpg",
+   "sha256": "9bbafcda5561b2f71f5508a9643db63fb1e94514574e595bcc27435b5455835b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat finishes a cat tree as big as a temple",
+   "miniatura": "b.jpg",
+   "sha256": "034174a3495a81f7ca550de86eec95c5b3ab0370d1c5f26b07d488eef8259596",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/tell-them-its-done.py@5.58s, no words",
+    "sha256_cuadro": "034174a3495a81f7ca550de86eec95c5b3ab0370d1c5f26b07d488eef8259596"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you tell them it's done, or do you wait?",
+   "miniatura": "c.jpg",
+   "sha256": "f9002a32aabec6cbaca31cb1284a329736ab6a804490958080982d546e5dbe17",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's done!",
+   "fuente": {
+    "origen": "engine/films/tell-them-its-done.py@2.70s, label only",
+    "sha256_cuadro": "f9002a32aabec6cbaca31cb1284a329736ab6a804490958080982d546e5dbe17"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 14,
+  "b-c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c6f1c5544e033197"
+}

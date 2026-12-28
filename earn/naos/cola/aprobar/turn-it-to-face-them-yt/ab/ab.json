@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "turn-it-to-face-them-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:10:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Sorry, I had it upside down for you",
+   "miniatura": "../portada.jpg",
+   "sha256": "c02e571cb3da5d4f70154eaf1c7014442c520ce9401793477daec7cf0b79235b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat turns the page and the whole world turns with it",
+   "miniatura": "b.jpg",
+   "sha256": "9e9328238021d24d1e17f330200495d5b14a4ce6fc756c2f320b7e003b648093",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/turn-it-to-face-them.py@5.58s, no words",
+    "sha256_cuadro": "9e9328238021d24d1e17f330200495d5b14a4ce6fc756c2f320b7e003b648093"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you turn the page so they can read it?",
+   "miniatura": "c.jpg",
+   "sha256": "1c74e1eb1271a79d097253e909bf37171c36ea3284c50eb381e9252719806a78",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Better now?",
+   "fuente": {
+    "origen": "engine/films/turn-it-to-face-them.py@2.70s, label only",
+    "sha256_cuadro": "1c74e1eb1271a79d097253e909bf37171c36ea3284c50eb381e9252719806a78"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 19,
+  "b-c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dcca0afd21046a64"
+}

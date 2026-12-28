@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "is-now-a-good-time-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Good time to talk? You look busy",
+   "miniatura": "../portada.jpg",
+   "sha256": "0f56cbd99e3dd41de59965c4922a7564f376b9a9c782d356c51991f3db1c92cb"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat stops one whisker away from a house of cards",
+   "miniatura": "b.jpg",
+   "sha256": "262c77bc67f33d72b7857985230925dc4a2b529bf66cd435e2e7b82b11a73b12",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/is-now-a-good-time.py@7.60s, no words",
+    "sha256_cuadro": "262c77bc67f33d72b7857985230925dc4a2b529bf66cd435e2e7b82b11a73b12"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you ask first or do you just start talking?",
+   "miniatura": "c.jpg",
+   "sha256": "1bf1419d3da3672afc0d1b5e985eb1b015361a36cc557ddfc093e69ebbf208ea",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Good time?",
+   "fuente": {
+    "origen": "engine/films/is-now-a-good-time.py@2.70s, label only",
+    "sha256_cuadro": "1bf1419d3da3672afc0d1b5e985eb1b015361a36cc557ddfc093e69ebbf208ea"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 29,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c6b7dc0197741afc"
+}

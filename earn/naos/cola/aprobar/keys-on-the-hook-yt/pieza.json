@@ -1,0 +1,68 @@
+{
+  "slug": "keys-on-the-hook-yt",
+  "titulo": "Where are my keys?",
+  "clave": "2027-02-01|keys-on-the-hook-yt",
+  "sale_utc": "2027-02-01T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "At the bottom of a lake Cella comes home and hangs her keys on the hook. It is a real fishing hook, and up they go to a boat, where Brisa has everybody's keys and hands out tickets.\n\nFor whoever looks for the keys every single morning.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LostKeys #Fishing #NAOS",
+  "sintetico": true,
+  "alt": "At the bottom of a lake, Cella trots in through her front door with the keys in her mouth and hangs them on the hook in the hall, which is a real fishing hook on a long line. The hook pulls the keys up through the water to a rowing boat, where Brisa, in a red cap, keeps a coat stand full of keys and sends down a ticket with the number 41. Cella holds on to the hook herself and ends up on the coat stand with ticket 42, while Arepa arrives in a bucket. The words read: me hanging the keys the second I'm in. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "keys-on-the-hook",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "lost keys",
+    "fishing",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A fishing hook takes the cat's keys to a boat",
+    "c": "Where do your keys sleep?",
+    "rotulo": "Where are they?"
+  },
+  "comentario_fijado": "Where was the strangest place you found your keys?"
+}

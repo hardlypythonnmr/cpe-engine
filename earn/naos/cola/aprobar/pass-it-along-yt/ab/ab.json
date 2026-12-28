@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "pass-it-along-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:37Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "She loved your idea and never told you",
+   "miniatura": "../portada.jpg",
+   "sha256": "00a81601f21cdc41adea66b61f2eca8d9f5195457d0dc7c6129a492d738ff103"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat carries a compliment across a lake on her tail",
+   "miniatura": "b.jpg",
+   "sha256": "6becb69f197680bf22369f130904d070ceeb7933a3668de3d878832392116ef2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/pass-it-along.py@5.58s, no words",
+    "sha256_cuadro": "6becb69f197680bf22369f130904d070ceeb7933a3668de3d878832392116ef2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What nice thing did somebody say about them today?",
+   "miniatura": "c.jpg",
+   "sha256": "1015d8763ed3ff131a91642d2a6bef410ca3a24b3ca65c11d97b11b90b51923a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "She did?!",
+   "fuente": {
+    "origen": "engine/films/pass-it-along.py@2.70s, label only",
+    "sha256_cuadro": "1015d8763ed3ff131a91642d2a6bef410ca3a24b3ca65c11d97b11b90b51923a"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 34,
+  "a-c": 21,
+  "b-c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2a913c903f94f908"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "draw-the-way-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:10:45Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "She was lost, so I drew her the way",
+   "miniatura": "../portada.jpg",
+   "sha256": "b0c723f611f9cd6b8957eb46560428841b6ad5d6bc9e2370daafbbdcc9c64341"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A lost cat rides the map like a roller coaster",
+   "miniatura": "b.jpg",
+   "sha256": "d34db50b69073a067c718198ae3110c2898c47216264967e4c74cd647ef9f2b7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/draw-the-way.py@5.58s, no words",
+    "sha256_cuadro": "d34db50b69073a067c718198ae3110c2898c47216264967e4c74cd647ef9f2b7"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you explain the way or draw it?",
+   "miniatura": "c.jpg",
+   "sha256": "b7a37be2570289bee1f189ffd9725a8b0fc4af94d3d8f696c0a3b952790bc202",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Follow the line",
+   "fuente": {
+    "origen": "engine/films/draw-the-way.py@2.70s, label only",
+    "sha256_cuadro": "b7a37be2570289bee1f189ffd9725a8b0fc4af94d3d8f696c0a3b952790bc202"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 20,
+  "b-c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b7cab008d68ed6df"
+}

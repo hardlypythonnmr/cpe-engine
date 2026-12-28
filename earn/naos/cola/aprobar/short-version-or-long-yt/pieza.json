@@ -1,0 +1,68 @@
+{
+  "slug": "short-version-or-long-yt",
+  "titulo": "How are you? Short version or long?",
+  "clave": "2027-02-05|short-version-or-long-yt",
+  "sale_utc": "2027-02-05T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Mocho sees the plaster on the cup. Short version or long? asks Cella. For the long one the cup grows as big as the bar, with an octopus, a ship and a spoon. The short one! says Mocho.\n\nFor the friend who always asks for the long one.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Storytelling #Coffee #NAOS",
+  "sintetico": true,
+  "alt": "In an espresso bar at night Cella, a grey tabby, sits next to a small cup with a plaster on it, and Mocho, a dark tabby, comes for it. She asks: short version or long? For the long one the cup grows as big as the bar, and in its foam an octopus, a ship and a tiny Cella with a spoon act out the whole story. The short one! says Mocho, and it is a little cup again with a very small octopus in it. All fixed. At the end he sails along in the big cup. Text: me asking how much you want to hear. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "short-version-or-long",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "storytelling",
+    "coffee",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Her espresso has a story with an octopus in it",
+    "c": "Do you want the short version or the long one?",
+    "rotulo": "Short or long?"
+  },
+  "comentario_fijado": "What is your story in five words?"
+}

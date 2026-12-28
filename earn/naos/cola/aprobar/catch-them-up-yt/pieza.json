@@ -1,0 +1,68 @@
+{
+  "slug": "catch-them-up-yt",
+  "titulo": "You're late! Come in, we're on page three",
+  "clave": "2027-02-02|catch-them-up-yt",
+  "sale_utc": "2027-02-02T22:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The dragon has no tail, and Marea comes running in late. We're on page three, says Cella, and shows her the drawing: a dragon with that same orange tail. She creeps in, and it flies.\n\nFor whoever tells you what you missed.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #BeingLate #Dragon #NAOS",
+  "sintetico": true,
+  "alt": "In a courtyard with red lanterns, cats stand inside a long red paper dragon, with Cella's face in its open mouth; the dragon has no tail, and a white cat with an orange tail runs in late. Cella says, we're on page three, and holds up a crayon drawing: the dragon flying past the Moon with that same orange tail. Thanks, I'm in, says the white cat, and creeps under the cloth. The dragon opens its eyes and flies over the moor in front of the full Moon, and the cats inside put their happy faces out of its back. Text: me catching you up. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "catch-them-up",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -5.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "being late",
+    "dragon",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A paper dragon is missing its tail until she arrives",
+    "c": "Who whispers what you missed when you come in late?",
+    "rotulo": "Page three"
+  },
+  "comentario_fijado": "What were you late for and still made it?"
+}

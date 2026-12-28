@@ -1,0 +1,68 @@
+{
+  "slug": "number-the-steps-yt",
+  "titulo": "I only wrote 1, 2, 3 so she wouldn't get lost",
+  "clave": "2027-01-24|number-the-steps-yt",
+  "sale_utc": "2027-01-24T13:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella numbers the steps for a kitten on yellow notes. The last note goes flat on the big red button, and the water tower takes off with the kitten inside. One note is still stuck to Cella's back.\n\nFor whoever writes the steps down for the next person.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Instructions #Rocket #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A city roof at sunset with an old wooden water tower, a red wheel, a round hatch and a big red button. Cella, a grey tabby, numbers the steps for a cream kitten on yellow notes: 1 fill, 2 pod, 3 go. She pats the last note flat on the button, and the water tower takes off with the kitten in it. The water towers all over the city follow, then the tall red and white tower. One note is still stuck to Cella's back, and she takes off too. Words on screen: me numbering the steps. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "number-the-steps",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "instructions",
+    "rocket",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Step three launches every water tower in the city",
+    "c": "Do you read the steps or press the button?",
+    "rotulo": "1, 2, 3, go"
+  },
+  "comentario_fijado": "What would you never do without instructions?"
+}

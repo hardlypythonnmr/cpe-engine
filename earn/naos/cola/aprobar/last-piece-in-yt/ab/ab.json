@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "last-piece-in-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:27Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Does anybody want the last piece?",
+   "miniatura": "../portada.jpg",
+   "sha256": "b903d1ef0b9c92e20b24f45783f5591307695c9a8f32cd8dafdef9e8a1e18cc0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Seven cats break in for the same slice of cake",
+   "miniatura": "b.jpg",
+   "sha256": "959cf52fe033c716670f247f3282ae3eb8e095fe8110f25d8cca229e8b52006c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/last-piece-in.py@5.58s, no words",
+    "sha256_cuadro": "959cf52fe033c716670f247f3282ae3eb8e095fe8110f25d8cca229e8b52006c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who eats the last piece at your table?",
+   "miniatura": "c.jpg",
+   "sha256": "5b96ce90ddd1f2bd795e00121d064437a73336dc537f072cefe5e68e579d23d8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "The last slice",
+   "fuente": {
+    "origen": "engine/films/last-piece-in.py@2.70s, label only",
+    "sha256_cuadro": "5b96ce90ddd1f2bd795e00121d064437a73336dc537f072cefe5e68e579d23d8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 19,
+  "b-c": 11
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8e242c129a3a52b7"
+}

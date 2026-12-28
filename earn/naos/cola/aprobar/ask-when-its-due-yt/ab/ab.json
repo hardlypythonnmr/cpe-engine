@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "ask-when-its-due-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:14:16Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Is it due today? Please say no",
+   "miniatura": "../portada.jpg",
+   "sha256": "237611c243836f41694dc11775a7195c0b30ec4a3fe789a380f2aef1e39ce7d0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The deadline is a snail with a headlamp",
+   "miniatura": "b.jpg",
+   "sha256": "0a27cd8422faac1c30f82124ff0b9d92fde3df126901c44c8d1f53d189856575",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/ask-when-its-due.py@5.58s, no words",
+    "sha256_cuadro": "0a27cd8422faac1c30f82124ff0b9d92fde3df126901c44c8d1f53d189856575"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When did you panic about a date that was next week?",
+   "miniatura": "c.jpg",
+   "sha256": "49eac50f6960e8fc95a21ee4968c96264741280bd9f531d341a0423d67484559",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Due when?",
+   "fuente": {
+    "origen": "engine/films/ask-when-its-due.py@2.70s, label only",
+    "sha256_cuadro": "49eac50f6960e8fc95a21ee4968c96264741280bd9f531d341a0423d67484559"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 18,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0e8650a1fbb52dc3"
+}

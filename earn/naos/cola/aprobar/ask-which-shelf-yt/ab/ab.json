@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "ask-which-shelf-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:10:30Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Where does this go? I'm not guessing in your kitchen",
+   "miniatura": "../portada.jpg",
+   "sha256": "ab5290335b8a3e1f398ad5d3f4921cdd0023e8003a2223add03e24595997a4a4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat climbs a kitchen shelf all the way to the stars",
+   "miniatura": "b.jpg",
+   "sha256": "4013ad6795220931c746b2a28729d25896838f43ab3167c07d3a25acae9b885f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/ask-which-shelf.py@5.58s, no words",
+    "sha256_cuadro": "4013ad6795220931c746b2a28729d25896838f43ab3167c07d3a25acae9b885f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you ask which shelf, or do you guess?",
+   "miniatura": "c.jpg",
+   "sha256": "234bb13f7ae6ce7ac97230284029d5630043fa996e0b3df4279897691910bf1c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Which shelf?",
+   "fuente": {
+    "origen": "engine/films/ask-which-shelf.py@2.70s, label only",
+    "sha256_cuadro": "234bb13f7ae6ce7ac97230284029d5630043fa996e0b3df4279897691910bf1c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 42,
+  "a-c": 30,
+  "b-c": 36
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8f0a990a5ca1b109"
+}

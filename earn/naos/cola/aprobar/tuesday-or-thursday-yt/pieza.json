@@ -1,0 +1,68 @@
+{
+  "slug": "tuesday-or-thursday-yt",
+  "titulo": "Can you help me Tuesday or Thursday?",
+  "clave": "2027-01-25|tuesday-or-thursday-yt",
+  "sale_utc": "2027-01-25T18:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Can you help sometime? Cella hangs from the hand of the clock and falls asleep while Bruno looks through his calendar. Then she asks: Tuesday or Thursday? He comes out and sits on the other hand.\n\nFor the friend you keep saying \"sometime\" to.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #MakingPlans #Friends #NAOS",
+  "sintetico": true,
+  "alt": "A big lit clock on an iron arm, high above a valley full of city lights at night. Cella, a grey tabby, hangs by her front paws from the minute hand with a calm face. Bruno, a huge brown cat, looks out of a hatch in the clock and searches his calendar; pages fly away and behind them night turns into day and back again while she falls asleep on the hand. Then two calendar pages appear, Tue and Thu, and Tue hops. Bruno climbs out and sits down on the other hand, Cella flies up and lands on hers, he shuffles nearer until it balances, and the two of them stay sitting on a quarter past nine. The words read: me: can you help sometime? Then: me: can you help Tuesday or Thursday? Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "tuesday-or-thursday",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "making plans",
+    "friends",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat hangs from a clock while her friend checks the calendar",
+    "c": "Why does \"sometime\" never happen?",
+    "rotulo": "Tue or Thu?"
+  },
+  "comentario_fijado": "Who do you owe a \"sometime\"?"
+}

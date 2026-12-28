@@ -1,0 +1,68 @@
+{
+  "slug": "pin-where-you-are-first-yt",
+  "titulo": "I'm so lost. Where am I on this map?",
+  "clave": "2027-01-27|pin-where-you-are-first-yt",
+  "sale_utc": "2027-01-27T21:45:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella stands lost in a meadow with a big map. On it she finds a very small Cella and strokes her head. Then a huge paw comes out of the sky and strokes hers.\n\nFor whoever is lost and will not say it.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Lost #Map #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, stands lost in a meadow at sunset with a big map and points one way, then the other. On the map she finds a very small Cella and sticks a red pin next to her, and a red pin as tall as a tower lands in the meadow beside the real one. Then she strokes the small Cella on the map, and a huge grey paw comes out of the sky and strokes her. Her friends sit down next to her to be stroked too, and at night they all sleep under the paw. Words on screen: me: it's that way, somewhere. Then: start from where I am. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "pin-where-you-are-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "lost",
+    "map",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat finds a tiny cat on the map and pets her",
+    "c": "Do you turn the map or turn yourself?",
+    "rotulo": "You are here"
+  },
+  "comentario_fijado": "Where did you last get lost?"
+}

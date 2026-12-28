@@ -1,0 +1,68 @@
+{
+  "slug": "a-bigger-pot-yt",
+  "titulo": "My plant is kicking me. I think it needs more room",
+  "clave": "2027-02-03|a-bigger-pot-yt",
+  "sale_utc": "2027-02-03T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The front of the pot is open: eight legs in striped socks live in one little room, and one foot pokes Cella in the cheek. She knocks, and the plant moves into a pot as big as a house.\n\nFor whoever talks to the plants.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Plants #Houseplants #NAOS",
+  "sintetico": true,
+  "alt": "A roof at sunset, a city full of lit windows behind it. The front of a small flower pot is cut open: the plant's roots live in there, eight legs in striped socks squeezed into one little room, and one foot pokes Cella the tabby in the cheek. Cella knocks, the plant runs off with its suitcase and jumps into a pot as big as a house, where the lights go on in a bath, a living room, a kitchen, a dance floor and a bedroom, and she says 'a bigger pot'. At night Cella lies in the guest bed in striped socks, the plant is in flower and the small cat Arepa has moved into the old pot. The words say 'me giving it room before it asks' and then 'Choose friction.'",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "a-bigger-pot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "plants",
+    "houseplants",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A plant packs its suitcase and moves to a bigger pot",
+    "c": "When did you last give a plant more room?",
+    "rotulo": "Too small"
+  },
+  "comentario_fijado": "What is your plant called?"
+}

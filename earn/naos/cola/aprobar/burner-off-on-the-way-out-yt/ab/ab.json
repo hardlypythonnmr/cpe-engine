@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "burner-off-on-the-way-out-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:14:10Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Did I turn the stove off?",
+   "miniatura": "../portada.jpg",
+   "sha256": "ecb38ec7b267d30a535894c0c1b8e989ba170d1762ac5fcb201ead4436304547"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Three cats are the burners, and she puts each one to sleep",
+   "miniatura": "b.jpg",
+   "sha256": "9dec31a0908fffff8dacf9a015d79e26fd6ed11882f3f6af728a28ef64fc6b34",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/burner-off-on-the-way-out.py@5.27s, no words",
+    "sha256_cuadro": "9dec31a0908fffff8dacf9a015d79e26fd6ed11882f3f6af728a28ef64fc6b34"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you go back to check the stove?",
+   "miniatura": "c.jpg",
+   "sha256": "8e675ea931a51d88bfdaaaf3c7c7cd1d780e5f55341c48e68832faf40a94c6f6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Is it off?",
+   "fuente": {
+    "origen": "engine/films/burner-off-on-the-way-out.py@2.55s, label only",
+    "sha256_cuadro": "8e675ea931a51d88bfdaaaf3c7c7cd1d780e5f55341c48e68832faf40a94c6f6"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 24,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "3cf0674ed6549548"
+}

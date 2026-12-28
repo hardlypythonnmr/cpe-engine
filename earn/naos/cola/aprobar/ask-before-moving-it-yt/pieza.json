@@ -1,0 +1,68 @@
+{
+  "slug": "ask-before-moving-it-yt",
+  "titulo": "You're in my sun. Can I move this mountain?",
+  "clave": "2027-02-01|ask-before-moving-it-yt",
+  "sale_utc": "2027-02-01T22:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A mountain stands in Brisa's sun, and her plant hangs its head. Can I move this? asks Cella, and pushes it along the horizon. The plant blooms. Then Cella sits down right in front of the sun.\n\nFor whoever asks before touching your things.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Sunset #Roommates #NAOS",
+  "sintetico": true,
+  "alt": "On a roof above the city at sunset, a Siamese cat sits on a sunbed in the shade of a snowy mountain; Cella, on the railing, puts a paw on the mountain and asks, can I move this? The Siamese points at the drooping plant and says go ahead. Cella pushes the mountain along the horizon, the evening sun reaches the sunbed, the plant blooms and she says thanks. Then Cella sits down right in front of the sun, and the Siamese politely slides her aside. Text: me asking before I move your things. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "ask-before-moving-it",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "sunset",
+    "roommates",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat pushes a mountain out of the way for her friend",
+    "c": "Do you ask before you move someone's things?",
+    "rotulo": "Can I move this?"
+  },
+  "comentario_fijado": "What should nobody move at your place?"
+}

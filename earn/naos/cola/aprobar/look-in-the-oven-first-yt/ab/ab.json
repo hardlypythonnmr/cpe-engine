@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "look-in-the-oven-first-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:58Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I forgot what was in the oven",
+   "miniatura": "../portada.jpg",
+   "sha256": "877164ff62f7b3a350a596a6228535dae0eb2663c4a2081d0a6944936f3d9635"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A baking tray lives in the oven and reads the paper",
+   "miniatura": "b.jpg",
+   "sha256": "2d9e7b3c4bb702eb8b1a3838b4edc435e841b6709cd82197037a748c7d776f3d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/look-in-the-oven-first.py@5.58s, no words",
+    "sha256_cuadro": "2d9e7b3c4bb702eb8b1a3838b4edc435e841b6709cd82197037a748c7d776f3d"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you keep in your oven?",
+   "miniatura": "c.jpg",
+   "sha256": "ab33a830df03ed5ff369c35dc5021cebddb795962092c5b447fc498125c5e876",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Who's in there?",
+   "fuente": {
+    "origen": "engine/films/look-in-the-oven-first.py@2.70s, label only",
+    "sha256_cuadro": "ab33a830df03ed5ff369c35dc5021cebddb795962092c5b447fc498125c5e876"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 24,
+  "a-c": 27,
+  "b-c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e4a7c6f61b1f56ad"
+}

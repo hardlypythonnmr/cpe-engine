@@ -1,0 +1,68 @@
+{
+  "slug": "show-the-finished-one-yt",
+  "titulo": "They fell asleep while I was explaining",
+  "clave": "2027-01-26|show-the-finished-one-yt",
+  "sale_utc": "2027-01-26T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella explains to three caterpillars with arrows and more arrows. One falls asleep, one yawns, one eats its desk. So she throws the board away and shows them how it ends: with huge blue wings.\n\nFor whoever shows you the cake before the recipe.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Teacher #Butterflies #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A basket of fruit in a sunny yard by a wheat field is a classroom: three caterpillars sit in their apples like at desks. Cella, a grey tabby, points at a board with more and more arrows. One pupil falls asleep, one yawns, one eats its apple. She throws the board away, wraps herself up in silk and comes out with huge blue wings. The caterpillars do the same, and each one comes out as a tiny Cella with ears, stripes and wings, doing everything she does. Words on screen: me: let me explain the steps. Then: here's how it ends. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "show-the-finished-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "teacher",
+    "butterflies",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat grows butterfly wings to finish the lesson",
+    "c": "Do you start with the steps or with the ending?",
+    "rotulo": "Here's the ending"
+  },
+  "comentario_fijado": "Who explained something to you so well that you never forgot it?"
+}

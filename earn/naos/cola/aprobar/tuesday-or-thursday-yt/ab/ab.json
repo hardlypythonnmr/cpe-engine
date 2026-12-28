@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "tuesday-or-thursday-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:23Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Can you help me Tuesday or Thursday?",
+   "miniatura": "../portada.jpg",
+   "sha256": "cae38459e843b47e0b79e214882c686e05f983a324f484ebbb3292f52e771006"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat hangs from a clock while her friend checks the calendar",
+   "miniatura": "b.jpg",
+   "sha256": "198883b8c31e21d8bc43afbe104201159859efe283634294b2dfc841f7df108b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/tuesday-or-thursday.py@5.58s, no words",
+    "sha256_cuadro": "198883b8c31e21d8bc43afbe104201159859efe283634294b2dfc841f7df108b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Why does \"sometime\" never happen?",
+   "miniatura": "c.jpg",
+   "sha256": "f96fa91a03f08282665a7792901cb33f0a4775fc7f09d7acb5859e74aa2c2fc9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Tue or Thu?",
+   "fuente": {
+    "origen": "engine/films/tuesday-or-thursday.py@8.30s, label only",
+    "sha256_cuadro": "f96fa91a03f08282665a7792901cb33f0a4775fc7f09d7acb5859e74aa2c2fc9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 12,
+  "a-c": 25,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "120e29f49a33e080"
+}

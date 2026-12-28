@@ -1,0 +1,68 @@
+{
+  "slug": "take-a-line-yt",
+  "titulo": "Nobody signed up for the stairs, so I did",
+  "clave": "2027-01-25|take-a-line-yt",
+  "sale_utc": "2027-01-25T13:45:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On the shared list, one line is empty: stairs. The stairs go down the whole mountain. Cella puts her paw on the line and goes down them end over end, and every step behind her is clean.\n\nFor whoever takes the line nobody picked.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Chores #Roommates #NAOS",
+  "sintetico": true,
+  "alt": "Night over a valley full of city lights. At the top of a long stone stair stands the shared list: mop has an orange paw print, bins has a brown one, and the line next to stairs is empty. The stair goes down the whole mountain. Cella jumps up, puts her paw on the empty line and goes down the steps like a spring, end over end, looking straight at us, and every step behind her is clean. Arepa and Mango come after her the same way. Words: me taking the line nobody picked. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "take-a-line",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "chores",
+    "roommates",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat cleans a whole mountain of stairs like a spring toy",
+    "c": "Which chore does nobody pick at your place?",
+    "rotulo": "I'll take it"
+  },
+  "comentario_fijado": "Which chore would you do for ever if you never had to do the others?"
+}

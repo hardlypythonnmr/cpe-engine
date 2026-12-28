@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "cover-the-answer-first-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:45Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Wait, don't tell me. Let me guess",
+   "miniatura": "../portada.jpg",
+   "sha256": "54d4cb5893e73df6ded4ef52f4d822f0ae3872d50c5dd712495f9d54c8d0470c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The golden cat under the cloth is a very big dog",
+   "miniatura": "b.jpg",
+   "sha256": "b2de3b510397c656647c1888d9d4c5df934c13b818fa90423e1839f1f099be51",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/cover-the-answer-first.py@5.58s, no words",
+    "sha256_cuadro": "b2de3b510397c656647c1888d9d4c5df934c13b818fa90423e1839f1f099be51"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you guess first or look at the answer?",
+   "miniatura": "c.jpg",
+   "sha256": "c8f890e0c9c7e0c017179b619a5a383fa6c8f052a3d5ecc802fecd5f0aaacca7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Don't tell me",
+   "fuente": {
+    "origen": "engine/films/cover-the-answer-first.py@2.70s, label only",
+    "sha256_cuadro": "c8f890e0c9c7e0c017179b619a5a383fa6c8f052a3d5ecc802fecd5f0aaacca7"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 34,
+  "b-c": 36
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "14d1a7189ffe3c87"
+}

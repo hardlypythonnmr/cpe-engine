@@ -1,0 +1,68 @@
+{
+  "slug": "tune-first-yt",
+  "titulo": "Everybody is waiting and I'm still tuning",
+  "clave": "2027-01-27|tune-first-yt",
+  "sale_utc": "2027-01-27T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The traffic stands still on the red bridge while Cella tunes one of its cables. Then she slides down the big curve and every cable rings like a harp. The drivers slide down after her.\n\nFor whoever checks the tuning before the song.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Music #Harp #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A red bridge over a lake at dawn, and the traffic stands still: Mango, Bruno and Frac wait in their open cars while Cella, a grey tabby, plucks one of the cables of the bridge, turns its peg and listens. Then she plays: she slides down the big curved cable and every hanger rings and lights up like the string of a harp. The three drivers slide down after her. In the end she goes back and tunes it again. Words on screen: me tuning before I play. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "tune-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "music",
+    "harp",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat plays a whole bridge like a harp",
+    "c": "Do you tune first or just start?",
+    "rotulo": "One second"
+  },
+  "comentario_fijado": "What do you always do before you start?"
+}

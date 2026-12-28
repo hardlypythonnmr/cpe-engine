@@ -1,0 +1,68 @@
+{
+  "slug": "last-piece-in-yt",
+  "titulo": "Does anybody want the last piece?",
+  "clave": "2027-01-30|last-piece-in-yt",
+  "sale_utc": "2027-01-30T15:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The last slice of cake lies under laser beams, and Cella comes down to it on a rope. The light goes on: seven friends are hanging there for the same slice, all politely looking away.\n\nFor the table where nobody dares to take the last one.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CakeHeist #SharingFood #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a dark vault the last slice of cake stands under red laser beams and Cella, the grey tabby cat, comes down to it on a rope; then the light goes on and seven friends are hanging there for the same slice, and they all look politely the other way. She looks left, looks right and eats it whole, and the vault door opens for a cake of four tiers that everybody falls on, until one slice is left again. Words on screen: me finishing the last piece. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "last-piece-in",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cake heist",
+    "sharing food",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Seven cats break in for the same slice of cake",
+    "c": "Who eats the last piece at your table?",
+    "rotulo": "The last slice"
+  },
+  "comentario_fijado": "Who always takes the last slice?"
+}

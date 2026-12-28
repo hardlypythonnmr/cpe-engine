@@ -1,0 +1,68 @@
+{
+  "slug": "ask-when-its-due-yt",
+  "titulo": "Is it due today? Please say no",
+  "clave": "2027-02-08|ask-when-its-due-yt",
+  "sale_utc": "2027-02-08T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A light comes through the tunnel, closer and closer, and Cella trembles: when is it due? It is a huge snail with Brisa on its shell. Friday, she says. No rush.\n\nFor whoever panics first and asks later.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Deadline #WorkStress #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, sits on the rails of a dark tunnel while a light comes closer and closer. She trembles and asks: when is it due? The light goes down, and it is a huge snail with a headlamp and Brisa, a Siamese cat, sitting on its shell. Brisa says: Friday, no rush. Then the snail creeps through the stations Tuesday, Wednesday and Thursday. Cella walks past it, waits, washes, and at last lies down flat, rolls her tail up on her back like a shell and glides along at the same speed. In the golden station Friday the snail goes into its shell and Cella sleeps next to it, curled up just as round. The words read: me assuming it's due right now. Then: asked. it's Friday. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "ask-when-its-due",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "deadline",
+    "work stress",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The deadline is a snail with a headlamp",
+    "c": "When did you panic about a date that was next week?",
+    "rotulo": "Due when?"
+  },
+  "comentario_fijado": "What date are you afraid of right now?"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "give-it-back-now-yt",
+  "titulo": "I still have your coat. Here, it's yours",
+  "clave": "2027-01-25|give-it-back-now-yt",
+  "sale_utc": "2027-01-25T22:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Pepino shivers and says no rush, keep it. Cella looks at him, unzips the huge pink coat and throws it back, his name still sewn in. When the wind blows, he opens it, and there is room for three.\n\nFor whoever still has your jumper.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SphynxCat #Friends #NAOS",
+  "sintetico": true,
+  "alt": "In a golden metro station Cella sits inside a huge pink fur coat with a zip, next to a bald pink cat who is shivering and says no rush, keep it. She looks at him, unzips it, says here, it's yours, and throws him the coat, which has his name, Pepino, sewn in; he turns into a big ball of fluff and says thank you. When the wind blows out of the tunnel he opens the coat, and at the end three heads look out of it: his, hers and a kitten's. Text: me giving it back now. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "give-it-back-now",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "sphynx cat",
+    "friends",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The hairless cat gets his fluffy coat back",
+    "c": "What do you still have that isn't yours?",
+    "rotulo": "It's yours"
+  },
+  "comentario_fijado": "Whose thing is at your place right now?"
+}

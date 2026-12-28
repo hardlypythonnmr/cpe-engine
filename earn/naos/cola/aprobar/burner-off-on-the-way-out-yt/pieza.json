@@ -1,0 +1,68 @@
+{
+  "slug": "burner-off-on-the-way-out-yt",
+  "titulo": "Did I turn the stove off?",
+  "clave": "2027-02-07|burner-off-on-the-way-out-yt",
+  "sale_utc": "2027-02-07T22:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On her way out Cella turns back and switches off one burner after the other. They are cats, and each one falls asleep. Then something still whistles: it is her own kettle.\n\nFor whoever goes back to check the stove.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Cooking #Forgetful #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a courtyard with red lanterns stands a big stove, and its three burners are purring cats with pots on their heads: a rattling pot, a red stew and a pan with two fried eggs. Cella, a grey tabby with a kettle on her head, is on her way out, turns back and switches off one knob after the other, and each cat falls asleep; the two yolks land on the kitten's eyes. Then something whistles: it is Cella's own kettle. She turns the knob on her collar and falls asleep in front of the gate, and all the lanterns go out. At the end it says: Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "burner-off-on-the-way-out",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cooking",
+    "forgetful",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Three cats are the burners, and she puts each one to sleep",
+    "c": "Do you go back to check the stove?",
+    "rotulo": "Is it off?"
+  },
+  "comentario_fijado": "What do you go back for?"
+}

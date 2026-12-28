@@ -1,0 +1,68 @@
+{
+  "slug": "bag-out-before-it-spills-yt",
+  "titulo": "It's full, but I can press it down a bit more",
+  "clave": "2027-02-04|bag-out-before-it-spills-yt",
+  "sale_utc": "2027-02-04T22:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The bag is full to the top, and Cella hops on it to press it down. Then she pushes it out through the door and rides it down an ice tunnel, straight into two enormous furry arms.\n\nFor whoever says the bag will hold.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Chores #Yeti #NAOS",
+  "sintetico": true,
+  "alt": "Cella stands on a big bin bag that is full to the top with her friends and hops on their heads to press them down. She holds the real rubbish, one tiny bag, in her mouth. She pushes the big bag backwards through a door and says: taking it out. Behind the door is an ice tunnel. She rides the bag down it with the string as reins, everybody flies up at a bump, and two enormous furry arms catch them. In a lane at night a white yeti hugs the bag with all the cats while Cella drops the tiny one into the bin, and then the yeti sits in the bag too. The words read: me, the bag's full but it'll hold. Then: took it out. nothing spilled. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "bag-out-before-it-spills",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "chores",
+    "yeti",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A yeti hugs the bag with all the cats in it",
+    "c": "Who takes the bin out at your place?",
+    "rotulo": "One more fits"
+  },
+  "comentario_fijado": "How long can you ignore a full bin?"
+}

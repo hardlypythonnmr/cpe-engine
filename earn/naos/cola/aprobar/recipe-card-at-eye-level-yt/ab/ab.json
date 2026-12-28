@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "recipe-card-at-eye-level-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:22Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I know this recipe by heart. Is that a shoe?",
+   "miniatura": "../portada.jpg",
+   "sha256": "8dd585a238764f427da56c5f86980d9658ab094fec9614af1a73c4a9f639cc3b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat prints the recipe inside her eyelids",
+   "miniatura": "b.jpg",
+   "sha256": "609d805770086dbb8cb560bf6ad9618f622a597c3ef0bfd45f7b24a85d9a5ce8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/recipe-card-at-eye-level.py@5.58s, no words",
+    "sha256_cuadro": "609d805770086dbb8cb560bf6ad9618f622a597c3ef0bfd45f7b24a85d9a5ce8"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What went wrong when you cooked from memory?",
+   "miniatura": "c.jpg",
+   "sha256": "77b90bcb489718d3a4cdcfce7eadd2c7ebf48be7b2722db703124ae2c53e3ae8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I'll remember",
+   "fuente": {
+    "origen": "engine/films/recipe-card-at-eye-level.py@2.70s, label only",
+    "sha256_cuadro": "77b90bcb489718d3a4cdcfce7eadd2c7ebf48be7b2722db703124ae2c53e3ae8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 27,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "be926829244d913b"
+}

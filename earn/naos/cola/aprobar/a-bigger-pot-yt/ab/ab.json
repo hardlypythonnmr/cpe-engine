@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "a-bigger-pot-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:23Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "My plant is kicking me. I think it needs more room",
+   "miniatura": "../portada.jpg",
+   "sha256": "6dd4cdba00cbc7d50bbcb6386573b846c7836a6bbe120e5831ec6f5f6d6b5de9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A plant packs its suitcase and moves to a bigger pot",
+   "miniatura": "b.jpg",
+   "sha256": "9ca52f439bb4389d719514a5c361ee1027c1d5300cfcdc2eabb4c4ea34a45238",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/a-bigger-pot.py@5.58s, no words",
+    "sha256_cuadro": "9ca52f439bb4389d719514a5c361ee1027c1d5300cfcdc2eabb4c4ea34a45238"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When did you last give a plant more room?",
+   "miniatura": "c.jpg",
+   "sha256": "e96c310ff8a4fc1e2b515fd753375716a18ee9f1910b810e998403e42bad63b9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Too small",
+   "fuente": {
+    "origen": "engine/films/a-bigger-pot.py@2.70s, label only",
+    "sha256_cuadro": "e96c310ff8a4fc1e2b515fd753375716a18ee9f1910b810e998403e42bad63b9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 29,
+  "b-c": 37
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "84b8db845fc0962a"
+}

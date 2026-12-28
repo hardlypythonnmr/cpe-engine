@@ -1,0 +1,68 @@
+{
+  "slug": "the-letter-gets-opened-yt",
+  "titulo": "I've been scared to open this letter all week",
+  "clave": "2027-02-08|the-letter-gets-opened-yt",
+  "sale_utc": "2027-02-08T22:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A sealed letter as tall as a cathedral stands under the Moon, and an audience of cats has come to watch. Cella shuts her eyes and cuts. What was in it is as small as a stamp, with a green check mark.\n\nFor the letter on your table.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #OpeningMail #BadNews #NAOS",
+  "sintetico": true,
+  "alt": "Night in the dunes under a huge orange Moon. In front of it stands a sealed letter as big as a cathedral, on a stage with a red ribbon, and an audience of cats has come to watch. Cella the tabby holds golden scissors longer than she is, and they shake. She shuts her eyes and cuts. The flap flies up, confetti shoots out, she turns over in the air and drops into the letter. Then a paw comes up with what was in it: one sheet the size of a stamp with a green check mark. She opens one eye behind it, then both. At the end the letter glows like a paper lantern, everybody is dancing inside, and it lifts off the sand with Cella looking out of it. The words 'Choose friction.' appear.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "the-letter-gets-opened",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "8.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "opening mail",
+    "bad news",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A letter as big as a cathedral, and a very small answer",
+    "c": "What did you wait too long to open?",
+    "rotulo": "Open it?"
+  },
+  "comentario_fijado": "What are you not opening right now?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "ask-before-moving-it-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:55Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You're in my sun. Can I move this mountain?",
+   "miniatura": "../portada.jpg",
+   "sha256": "de3fb1681c73896838acb575016ffeb673e2dfdd826568d7bfd4b78a93c780cb"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat pushes a mountain out of the way for her friend",
+   "miniatura": "b.jpg",
+   "sha256": "4b9820b6f45628c93357795eebce5471aa9900393130fa7ce7c17cd0ec277d28",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/ask-before-moving-it.py@5.58s, no words",
+    "sha256_cuadro": "4b9820b6f45628c93357795eebce5471aa9900393130fa7ce7c17cd0ec277d28"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you ask before you move someone's things?",
+   "miniatura": "c.jpg",
+   "sha256": "aa55268aabcba0c981ca04cd4db222e5add9811a79d5875ee3269f26bd1919a2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Can I move this?",
+   "fuente": {
+    "origen": "engine/films/ask-before-moving-it.py@2.70s, label only",
+    "sha256_cuadro": "aa55268aabcba0c981ca04cd4db222e5add9811a79d5875ee3269f26bd1919a2"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 17,
+  "a-c": 27,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "85dbbf8f83bb96c8"
+}

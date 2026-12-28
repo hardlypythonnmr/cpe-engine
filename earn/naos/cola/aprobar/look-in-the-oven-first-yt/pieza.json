@@ -1,0 +1,68 @@
+{
+  "slug": "look-in-the-oven-first-yt",
+  "titulo": "I forgot what was in the oven",
+  "clave": "2027-02-05|look-in-the-oven-first-yt",
+  "sale_utc": "2027-02-05T22:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Brisa waits with the bread on her head. Cella opens the oven first, and inside a baking tray sits in an armchair with the newspaper. The tray moves out with a suitcase, and the bread goes in.\n\nFor whoever keeps the trays in the oven.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Baking #Oven #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a moor at night stands a kitchen oven with a smoking chimney, a doormat and a light behind the curtain. Cella, a grey tabby, wants to turn it on, and Brisa, a Siamese cat, waits with a loaf on her head. Cella opens the oven door: inside is a living room, where a baking tray sits in an armchair and reads the newspaper. Cella says: forgot the tray. The tray moves out with a suitcase, the bread goes in, and Cella lies down on the newspaper. The text changes from: me, the oven's obviously empty, to: looked first. the tray was in. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "look-in-the-oven-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "baking",
+    "oven",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A baking tray lives in the oven and reads the paper",
+    "c": "What do you keep in your oven?",
+    "rotulo": "Who's in there?"
+  },
+  "comentario_fijado": "What did you once forget in the oven?"
+}

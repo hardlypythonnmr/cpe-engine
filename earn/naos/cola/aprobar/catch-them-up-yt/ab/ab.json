@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "catch-them-up-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You're late! Come in, we're on page three",
+   "miniatura": "../portada.jpg",
+   "sha256": "3ce4e376202db7a9efb352e2f0434430ac4ec8ce839ae833f0ac687f877fe69d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A paper dragon is missing its tail until she arrives",
+   "miniatura": "b.jpg",
+   "sha256": "d7ffbdd7b6153f80c02673e0988ec9d416ec92d9b1f4a68740638a1db59ceeb0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/catch-them-up.py@5.58s, no words",
+    "sha256_cuadro": "d7ffbdd7b6153f80c02673e0988ec9d416ec92d9b1f4a68740638a1db59ceeb0"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who whispers what you missed when you come in late?",
+   "miniatura": "c.jpg",
+   "sha256": "308c91ec6fc15fc4c2ece9151399a6b9d86cde0ce876b74658bb8c8b7ee6f65c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Page three",
+   "fuente": {
+    "origen": "engine/films/catch-them-up.py@2.70s, label only",
+    "sha256_cuadro": "308c91ec6fc15fc4c2ece9151399a6b9d86cde0ce876b74658bb8c8b7ee6f65c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 27,
+  "b-c": 16
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "208af496141a9db1"
+}

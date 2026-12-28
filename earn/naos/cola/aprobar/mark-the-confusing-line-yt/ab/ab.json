@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "mark-the-confusing-line-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:03Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I didn't understand this part either",
+   "miniatura": "../portada.jpg",
+   "sha256": "a8541fb1dd6a7327fa7a9e4c737dc9a32d0aef98256e19d3f5045e6902eb18d7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The standing stone that learned to hula hoop",
+   "miniatura": "b.jpg",
+   "sha256": "27d850e313cb2559be0681add7039691b946dae74ee20764ceab72b3f4cd16a6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/mark-the-confusing-line.py@7.40s, no words",
+    "sha256_cuadro": "27d850e313cb2559be0681add7039691b946dae74ee20764ceab72b3f4cd16a6"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you skip it or do you mark it?",
+   "miniatura": "c.jpg",
+   "sha256": "6a9e97be99abc163c34d1248d61d16683c2db572434b58b2a25d253d49e29afe",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "This part?",
+   "fuente": {
+    "origen": "engine/films/mark-the-confusing-line.py@2.70s, label only",
+    "sha256_cuadro": "6a9e97be99abc163c34d1248d61d16683c2db572434b58b2a25d253d49e29afe"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 20,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d50c87aade93f2e5"
+}

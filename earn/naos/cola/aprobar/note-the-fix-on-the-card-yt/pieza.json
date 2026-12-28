@@ -1,0 +1,68 @@
+{
+  "slug": "note-the-fix-on-the-card-yt",
+  "titulo": "How did I fix this last time?",
+  "clave": "2027-01-29|note-the-fix-on-the-card-yt",
+  "sale_utc": "2027-01-29T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The orange soup stands up in its pot, and the lid does not help. Cella pinches its cheek like an aunt, it blushes and sits down, and she writes it on the recipe: pinch.\n\nFor whoever writes the trick in the margin.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Cooking #Recipes #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a laboratory at night an angry orange soup stands up in its pot. Cella the tabby cat slams the lid on and sits on it, but the soup rises again and wears the lid as a hat. She pinches its cheek like an aunt, the soup blushes and sits down, and she writes pinch on a yellow note and sticks it on the recipe card, which says Soup. Her aunt reads the card and pinches Cella's cheek, and so does the soup. The words say: me writing down the fix. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "note-the-fix-on-the-card",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cooking",
+    "recipes",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The soup is angry, so the cat pinches its cheek",
+    "c": "Do you write the trick down or trust yourself?",
+    "rotulo": "Pinch it"
+  },
+  "comentario_fijado": "What trick is written on one of your recipes?"
+}

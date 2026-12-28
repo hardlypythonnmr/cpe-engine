@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "jacket-before-the-door-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:14:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "It's not that cold. I don't need a jacket",
+   "miniatura": "../portada.jpg",
+   "sha256": "38ef30911c99572094f243f15c8d54402b9f491221d51cd5a13712a8a130ba9e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat opens like a wooden doll, and there is a coat for everybody",
+   "miniatura": "b.jpg",
+   "sha256": "492298e572c335a66b8bebe9dd01600abfbaeea9fbf721a7ed7f5889f6f54a47",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/jacket-before-the-door.py@5.58s, no words",
+    "sha256_cuadro": "492298e572c335a66b8bebe9dd01600abfbaeea9fbf721a7ed7f5889f6f54a47"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who tells you to take a jacket?",
+   "miniatura": "c.jpg",
+   "sha256": "bc7e6974a7e5bc39158af8ae3c415917f6960c368af6f7560adfc84f06769b69",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's warm enough",
+   "fuente": {
+    "origen": "engine/films/jacket-before-the-door.py@2.70s, label only",
+    "sha256_cuadro": "bc7e6974a7e5bc39158af8ae3c415917f6960c368af6f7560adfc84f06769b69"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 28,
+  "b-c": 37
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "d51becb416b95f24"
+}

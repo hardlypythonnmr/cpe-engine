@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "card-back-in-the-deck-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:16Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "This one is too hard. Put it back in",
+   "miniatura": "../portada.jpg",
+   "sha256": "28014a6f2e8071fbc89252caad77bc51013ada155ae7568e744aff6bee187b69"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A ferry that learns Spanish with one card: gato",
+   "miniatura": "b.jpg",
+   "sha256": "ed451ce982b5277218e49595272bc4ecc1015954dafcfc733714432c0e103e0b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/card-back-in-the-deck.py@5.58s, no words",
+    "sha256_cuadro": "ed451ce982b5277218e49595272bc4ecc1015954dafcfc733714432c0e103e0b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which word took you a hundred tries?",
+   "miniatura": "c.jpg",
+   "sha256": "f44b737e1ff270ee0f834c99728b1204b4c8b31719b775f5e8e4b2dd1b784162",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Too hard",
+   "fuente": {
+    "origen": "engine/films/card-back-in-the-deck.py@2.70s, label only",
+    "sha256_cuadro": "f44b737e1ff270ee0f834c99728b1204b4c8b31719b775f5e8e4b2dd1b784162"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 17,
+  "a-c": 23,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1575b93832bc860f"
+}

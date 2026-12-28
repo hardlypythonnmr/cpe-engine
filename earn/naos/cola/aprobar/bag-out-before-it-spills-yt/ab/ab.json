@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "bag-out-before-it-spills-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:43Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "It's full, but I can press it down a bit more",
+   "miniatura": "../portada.jpg",
+   "sha256": "ac58a0434726382cde4f30b2e58d47445f72d20d0a3a3850bda44e61214529b4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A yeti hugs the bag with all the cats in it",
+   "miniatura": "b.jpg",
+   "sha256": "fee91ba019dbf5a0711f42f7dcc31884db30ad45e1a6201a10cfe3a3826a8b99",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/bag-out-before-it-spills.py@5.58s, no words",
+    "sha256_cuadro": "fee91ba019dbf5a0711f42f7dcc31884db30ad45e1a6201a10cfe3a3826a8b99"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who takes the bin out at your place?",
+   "miniatura": "c.jpg",
+   "sha256": "cf50e36161ff2448403e828aca7dc99dc5ec7dca4831edd31840a83febee8f9c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One more fits",
+   "fuente": {
+    "origen": "engine/films/bag-out-before-it-spills.py@2.70s, label only",
+    "sha256_cuadro": "cf50e36161ff2448403e828aca7dc99dc5ec7dca4831edd31840a83febee8f9c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 28,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "82500066f878141b"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "lend-the-big-pot-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:10:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Take my big pot, I'll live in the small one",
+   "miniatura": "../portada.jpg",
+   "sha256": "c5e3d73c5bb9eee399c47076df90287a650787a64f6a05194d7f534f70aea50a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat wears a cooking pot the way a hermit crab wears its shell",
+   "miniatura": "b.jpg",
+   "sha256": "b237fbe7b730d8eb38216854421293dc192ce86ca707d53b86f44428719b339c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/lend-the-big-pot.py@5.58s, no words",
+    "sha256_cuadro": "b237fbe7b730d8eb38216854421293dc192ce86ca707d53b86f44428719b339c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What did you lend and never miss?",
+   "miniatura": "c.jpg",
+   "sha256": "1f12bb8a9b6156abcd6a3c772c6650deb36327639e093331b10a253909de0769",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Take mine",
+   "fuente": {
+    "origen": "engine/films/lend-the-big-pot.py@2.70s, label only",
+    "sha256_cuadro": "1f12bb8a9b6156abcd6a3c772c6650deb36327639e093331b10a253909de0769"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 25,
+  "b-c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "697cf57a9924485f"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "lend-the-good-one-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:40Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I gave her the good one and kept the old one",
+   "miniatura": "../portada.jpg",
+   "sha256": "3f86546dd412822ee50118c36a8104028995076c92b30acbf9a4be4a6f74c87a"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A lantern that keeps a round piece of summer around it",
+   "miniatura": "b.jpg",
+   "sha256": "a732e0355d027399601707ed7843f002708660fd19ee13a1bdbd3b3d8e94a141",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/lend-the-good-one.py@5.58s, no words",
+    "sha256_cuadro": "a732e0355d027399601707ed7843f002708660fd19ee13a1bdbd3b3d8e94a141"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you lend the good one or the old one?",
+   "miniatura": "c.jpg",
+   "sha256": "e76da6fc35bb53daec8214a505923360ded3bf86afa8733a52f936e4a3f35036",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Take the good one",
+   "fuente": {
+    "origen": "engine/films/lend-the-good-one.py@2.70s, label only",
+    "sha256_cuadro": "e76da6fc35bb53daec8214a505923360ded3bf86afa8733a52f936e4a3f35036"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 15,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "fb50878df9d83878"
+}

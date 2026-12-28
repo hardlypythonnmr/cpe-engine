@@ -1,0 +1,68 @@
+{
+  "slug": "turn-it-to-face-them-yt",
+  "titulo": "Sorry, I had it upside down for you",
+  "clave": "2027-01-23|turn-it-to-face-them-yt",
+  "sale_utc": "2027-01-23T01:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Tinta tilts her head until she falls over, because the plan is upside down for her. Cella turns the page like a wheel, and outside the window the whole world turns too, until a courtyard with friends and a cake stops there.\n\nFor whoever turns the page around for you.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Explaining #SmallKindness #NAOS",
+  "sintetico": true,
+  "alt": "By an open window Cella holds up a sheet that says plan, upside down, and Tinta, a thin black cat, tilts her head until she falls over: I can't read it. Cella says turn it around, and as she turns the page like a wheel the whole world turns outside the window, sunrise, moon and all, until a courtyard stops there with three friends and a cake, just as in the drawing. While they share the cake a kitten finds the page and turns it once more, and the friends whirl away. Text: me turning it to face them. I can't read it. turn it around. ...oh. now I see. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "turn-it-to-face-them",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "explaining",
+    "small kindness",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat turns the page and the whole world turns with it",
+    "c": "Do you turn the page so they can read it?",
+    "rotulo": "Better now?"
+  },
+  "comentario_fijado": "What do people always show you upside down?"
+}

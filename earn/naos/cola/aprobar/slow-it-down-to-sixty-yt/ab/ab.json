@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "slow-it-down-to-sixty-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:33Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "It's too fast. Can we do it slower?",
+   "miniatura": "../portada.jpg",
+   "sha256": "61134892e124f6bd37ff0f511b387616412a2a868d68632d9a6a1a7d84e7dead"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat climbs a waterfall drop by drop",
+   "miniatura": "b.jpg",
+   "sha256": "9236f888a2b54ced17f404a9fea52986f12c25626a3213123dcf480f40d0fe35",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/slow-it-down-to-sixty.py@5.58s, no words",
+    "sha256_cuadro": "9236f888a2b54ced17f404a9fea52986f12c25626a3213123dcf480f40d0fe35"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What did you only learn when you slowed down?",
+   "miniatura": "c.jpg",
+   "sha256": "af8a870d342a4f2a56485ababc68333dda96afafa7bfdc999118e8ca24453aba",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Too fast",
+   "fuente": {
+    "origen": "engine/films/slow-it-down-to-sixty.py@2.70s, label only",
+    "sha256_cuadro": "af8a870d342a4f2a56485ababc68333dda96afafa7bfdc999118e8ca24453aba"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 32,
+  "b-c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "52dae519fcfd312e"
+}

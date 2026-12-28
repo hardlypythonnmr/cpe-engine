@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "note-the-fix-on-the-card-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:08Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How did I fix this last time?",
+   "miniatura": "../portada.jpg",
+   "sha256": "7c0fb267db5b6497362161004bccef2e882b5e89a9dd65ed6272d0dd5eed1d75"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The soup is angry, so the cat pinches its cheek",
+   "miniatura": "b.jpg",
+   "sha256": "e3422cfef1898c9e387ce3287ce4798fd54a989912b0277164d8007a5fc56627",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/note-the-fix-on-the-card.py@5.58s, no words",
+    "sha256_cuadro": "e3422cfef1898c9e387ce3287ce4798fd54a989912b0277164d8007a5fc56627"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you write the trick down or trust yourself?",
+   "miniatura": "c.jpg",
+   "sha256": "8079eb47670a2ab414b1a5117ad14b4b385f547a3713fb605d33ca08d740028b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Pinch it",
+   "fuente": {
+    "origen": "engine/films/note-the-fix-on-the-card.py@2.70s, label only",
+    "sha256_cuadro": "8079eb47670a2ab414b1a5117ad14b4b385f547a3713fb605d33ca08d740028b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 27,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7f9493dea35dae4a"
+}

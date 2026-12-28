@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "give-it-back-now-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:29Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I still have your coat. Here, it's yours",
+   "miniatura": "../portada.jpg",
+   "sha256": "cb2d7574f5a7212ad6a0bc5e71e3a98823926b7ef9fd4a5955c4b6c6f465f737"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The hairless cat gets his fluffy coat back",
+   "miniatura": "b.jpg",
+   "sha256": "936992b0aa1dc1425e3488ec485e3acafb5dea2325de65ad4c8d5c04129076b3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/give-it-back-now.py@5.58s, no words",
+    "sha256_cuadro": "936992b0aa1dc1425e3488ec485e3acafb5dea2325de65ad4c8d5c04129076b3"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you still have that isn't yours?",
+   "miniatura": "c.jpg",
+   "sha256": "70a96a42d5512868dcd6d043d84c5af3ca5ec2a3d6bf750506c7261f20737c84",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's yours",
+   "fuente": {
+    "origen": "engine/films/give-it-back-now.py@2.70s, label only",
+    "sha256_cuadro": "70a96a42d5512868dcd6d043d84c5af3ca5ec2a3d6bf750506c7261f20737c84"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 21,
+  "b-c": 36
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2a371ff5777315b4"
+}

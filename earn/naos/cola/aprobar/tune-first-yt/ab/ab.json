@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "tune-first-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:11:51Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Everybody is waiting and I'm still tuning",
+   "miniatura": "../portada.jpg",
+   "sha256": "d9e45323d2a6d4a6e75fe90333ba83cf85b2686f7fc80fa59c18076e4d406733"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat plays a whole bridge like a harp",
+   "miniatura": "b.jpg",
+   "sha256": "a084e741e7bd679d90b0e6843cee6d5c8fc9ad816f3921d407e6af109f156d74",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/tune-first.py@5.58s, no words",
+    "sha256_cuadro": "a084e741e7bd679d90b0e6843cee6d5c8fc9ad816f3921d407e6af109f156d74"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you tune first or just start?",
+   "miniatura": "c.jpg",
+   "sha256": "b5eb44da062c2fd038f7c366504ccd4dee77d15d0ce3115b6ea477aaa7224183",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One second",
+   "fuente": {
+    "origen": "engine/films/tune-first.py@2.70s, label only",
+    "sha256_cuadro": "b5eb44da062c2fd038f7c366504ccd4dee77d15d0ce3115b6ea477aaa7224183"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 28,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bb8629973f860915"
+}

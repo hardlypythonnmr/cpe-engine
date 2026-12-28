@@ -1,0 +1,68 @@
+{
+  "slug": "is-now-a-good-time-yt",
+  "titulo": "Good time to talk? You look busy",
+  "clave": "2027-02-03|is-now-a-good-time-yt",
+  "sale_utc": "2027-02-03T22:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Frac holds the last card of a palace, and Cella slides in on the ice and stops just in time. Good time to talk? Give me five, he says. So she hands him a five.\n\nFor whoever asks before they start talking.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #HouseOfCards #PlayingCards #NAOS",
+  "sintetico": true,
+  "alt": "On a frozen lake under green northern lights stands a palace of playing cards with cats for kings and queens; a black and white cat on a ladder holds up the last card, and Cella slides in on the ice and stops one whisker away. Good time to talk? she asks. Give me five, says the cat. Cella hands him a five, the card with five paw prints, passing it up through the whole house with her very long tail, says I'll come back, and slides off. Then the five turns round and it is Cella: the last two cards lean on each other and talk. Text: me checking it's a good time. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "is-now-a-good-time",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "house of cards",
+    "playing cards",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat stops one whisker away from a house of cards",
+    "c": "Do you ask first or do you just start talking?",
+    "rotulo": "Good time?"
+  },
+  "comentario_fijado": "When is the worst time to talk to you?"
+}

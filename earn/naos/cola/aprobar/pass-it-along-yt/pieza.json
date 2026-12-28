@@ -1,0 +1,68 @@
+{
+  "slug": "pass-it-along-yt",
+  "titulo": "She loved your idea and never told you",
+  "clave": "2027-02-04|pass-it-along-yt",
+  "sale_utc": "2027-02-04T13:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Dana loved your idea. Cella carries the words on the tip of her tail, across a whole lake, to the cat by the fire. She did?! And then the answer has to swim back.\n\nFor whoever passes on the nice things.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Compliments #Kindness #NAOS",
+  "sintetico": true,
+  "alt": "At night Cella walks past lupins at a mountain lake with a big speech bubble balanced on the tip of her raised tail: Dana loved your idea. She swims across the lake with it, a goldfish reads along, and by a fire she says it to a Siamese cat. She did?! says the cat, and sits down on the kind words like on a throne. Cella takes the answer on her tail as well and swims back at sunrise to Dana, a small mouse on a rock, who hugs her wet head. Text: me passing along the nice thing. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "pass-it-along",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -5.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "compliments",
+    "kindness",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat carries a compliment across a lake on her tail",
+    "c": "What nice thing did somebody say about them today?",
+    "rotulo": "She did?!"
+  },
+  "comentario_fijado": "What is the nicest thing somebody passed on to you?"
+}

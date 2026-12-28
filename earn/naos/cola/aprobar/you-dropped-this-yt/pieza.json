@@ -1,0 +1,68 @@
+{
+  "slug": "you-dropped-this-yt",
+  "titulo": "Excuse me, you dropped your spots",
+  "clave": "2027-01-24|you-dropped-this-yt",
+  "sale_utc": "2027-01-24T21:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Nona walks down the street and leaves her orange and black spots behind her. Cella runs after her: you dropped this. The spots hop back on. Then Cella's own stripes slide off, and she does not notice.\n\nFor whoever runs after you with your glove.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CalicoCat #KindStrangers #NAOS",
+  "sintetico": true,
+  "alt": "A steep cobbled street with patches of orange and black fur lying all the way down it. Nona the calico walks on, half white already, and Cella holds a patch up: \"you dropped this!\". Nona turns round completely white, says \"oh! thanks.\", and all the patches hop back onto her. Then Cella walks off and her own stripes slide off without her noticing. Words: me calling out what they dropped. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "you-dropped-this",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "calico cat",
+    "kind strangers",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A calico cat drops her spots all the way down the street",
+    "c": "Would you run after a stranger who dropped something?",
+    "rotulo": "You dropped this!"
+  },
+  "comentario_fijado": "What do you drop everywhere?"
+}

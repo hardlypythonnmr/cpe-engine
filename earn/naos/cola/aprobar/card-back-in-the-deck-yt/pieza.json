@@ -1,0 +1,68 @@
+{
+  "slug": "card-back-in-the-deck-yt",
+  "titulo": "This one is too hard. Put it back in",
+  "clave": "2027-01-29|card-back-in-the-deck-yt",
+  "sale_utc": "2027-01-29T20:15:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Frac looks at the card that says gato and says it is too hard. Back in the deck, says Cella, and rides it round through the sea. The next time it comes up, she brings him a mirror.\n\nFor whoever tries the hard card once more.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LearnSpanish #Flashcards #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a ferry at night, whose paddle wheel is a deck of cards, Frac the tuxedo cat looks at the card that says gato and says that one's too hard. Cella the tabby cat says back in the deck, sits down on the card like its picture, goes round through the sea and comes up again with seaweed on her head. ...ok. it comes round, says Frac. The next time she brings him a mirror, and he sees a gato in it, and then he rides on the card himself. The words say: me putting it back in. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "card-back-in-the-deck",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "learn spanish",
+    "flashcards",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A ferry that learns Spanish with one card: gato",
+    "c": "Which word took you a hundred tries?",
+    "rotulo": "Too hard"
+  },
+  "comentario_fijado": "Which word do you always forget?"
+}

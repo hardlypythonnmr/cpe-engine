@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "ask-the-quiet-one-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:13:04Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Everyone is shouting. What do you think?",
+   "miniatura": "../portada.jpg",
+   "sha256": "bdfbaa63197e278a48b0480964a16e60a9283530162a1c664228989f5f5d8221"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The island opens one eye and says it had an idea",
+   "miniatura": "b.jpg",
+   "sha256": "4e4299139f65e515b97c293d097559f68ae52543efa67971b59024275ae858db",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/ask-the-quiet-one.py@5.58s, no words",
+    "sha256_cuadro": "4e4299139f65e515b97c293d097559f68ae52543efa67971b59024275ae858db"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who is the quiet one at your table?",
+   "miniatura": "c.jpg",
+   "sha256": "aef95303d014d429e724e8f4817cf70ffa348901d0266669fc6f1a7ff1039e77",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "And you?",
+   "fuente": {
+    "origen": "engine/films/ask-the-quiet-one.py@2.70s, label only",
+    "sha256_cuadro": "aef95303d014d429e724e8f4817cf70ffa348901d0266669fc6f1a7ff1039e77"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 31,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9f847f5e907b3f16"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "number-the-steps-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:10:58Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I only wrote 1, 2, 3 so she wouldn't get lost",
+   "miniatura": "../portada.jpg",
+   "sha256": "799df183165b30e8eafe55412f40df0addd1d6508f90b75ff9b1fefdeaa1bf4f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Step three launches every water tower in the city",
+   "miniatura": "b.jpg",
+   "sha256": "73ddb9ad4b4c7c0d98ea238821fc429dc4c0209ef4b501882436384d0f726545",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/number-the-steps.py@5.58s, no words",
+    "sha256_cuadro": "73ddb9ad4b4c7c0d98ea238821fc429dc4c0209ef4b501882436384d0f726545"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you read the steps or press the button?",
+   "miniatura": "c.jpg",
+   "sha256": "bc246982010a43759c60d1161641bb0a9a0cd11bba7c40dfd4fe953927e85054",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "1, 2, 3, go",
+   "fuente": {
+    "origen": "engine/films/number-the-steps.py@2.70s, label only",
+    "sha256_cuadro": "bc246982010a43759c60d1161641bb0a9a0cd11bba7c40dfd4fe953927e85054"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 26,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2256509d98101a13"
+}

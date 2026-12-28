@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "keys-on-the-hook-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:12:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Where are my keys?",
+   "miniatura": "../portada.jpg",
+   "sha256": "55d33d39073d208aeb0e46c3104caa0ddf33d168f503d00e9e94f82fb90bdf36"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A fishing hook takes the cat's keys to a boat",
+   "miniatura": "b.jpg",
+   "sha256": "caa8558e596f31d6feac51a8e11dcf78f8170bf6c84fc0f8bef9fcf2b76b11b2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/keys-on-the-hook.py@5.60s, no words",
+    "sha256_cuadro": "caa8558e596f31d6feac51a8e11dcf78f8170bf6c84fc0f8bef9fcf2b76b11b2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Where do your keys sleep?",
+   "miniatura": "c.jpg",
+   "sha256": "b63d56a1c3215b5d6ba424e948290394553d4f2c6602de23a5241909f82bf5e8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Where are they?",
+   "fuente": {
+    "origen": "engine/films/keys-on-the-hook.py@7.40s, label only",
+    "sha256_cuadro": "b63d56a1c3215b5d6ba424e948290394553d4f2c6602de23a5241909f82bf5e8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 16,
+  "a-c": 31,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "c73f1f905d651bab"
+}
