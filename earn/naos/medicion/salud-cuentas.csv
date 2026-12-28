@@ -85,3 +85,6 @@ utc,canal,plataforma,resultado,detalle
 2026-12-28T01:43:42Z,naos,instagram,FAIL,"FAIL: Meta error: HTTP 400, code 190, subcode 0, type OAuthException, class INVALIDADO: Error validating access token: The session has been invalidated because the user changed their password or Faceb"
 2026-12-28T01:43:42Z,deedee,instagram,OK,"OK: valid token, @hallucinatedalpha (business), quota 4/100 in 24 h, system user token (Facebook Login): it does not expire."
 2026-12-28T01:43:42Z,sara,instagram,OK,"OK: valid token, @sarasalazar.69 (business), quota 13/100 in 24 h, system user token (Facebook Login): it does not expire."
+2026-12-28T13:44:08Z,naos,instagram,FAIL,"FAIL: Meta error: HTTP 400, code 190, subcode 0, type OAuthException, class INVALIDADO: Error validating access token: The session has been invalidated because the user changed their password or Faceb"
+2026-12-28T13:44:08Z,deedee,instagram,OK,"OK: valid token, @hallucinatedalpha (business), quota 4/100 in 24 h, system user token (Facebook Login): it does not expire."
+2026-12-28T13:44:08Z,sara,instagram,OK,"OK: valid token, @sarasalazar.69 (business), quota 14/100 in 24 h, system user token (Facebook Login): it does not expire."
