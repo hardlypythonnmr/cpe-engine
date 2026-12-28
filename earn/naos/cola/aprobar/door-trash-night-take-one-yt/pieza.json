@@ -1,0 +1,68 @@
+{
+  "slug": "door-trash-night-take-one-yt",
+  "titulo": "Who takes out the trash? Everybody saw the bag",
+  "clave": "2027-01-17|door-trash-night-take-one-yt",
+  "sale_utc": "2027-01-17T17:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (door-trash-night-take-one-ig).",
+  "descripcion": "One full bag by the door. Every cat who walks past without a word makes it bigger, until it fills the stairs. Then Cella says I'll take it out, and it is the size of a puppy again.\n\nFor whoever says it first.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Roommates #Trash #NAOS",
+  "sintetico": true,
+  "alt": "At a door at the foot of a long stone stairway, a full black rubbish bag breathes. A ginger cat, a hairless cat and a grey tabby walk past looking at phones, and each time the bag grows until it fills the stairs with the hairless cat stuck on it. The tabby says I'll take it out, the bag shrinks to the size of a puppy, and she walks it on a red lead.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "door-trash-night-take-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "20.25 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "roommates",
+    "trash",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The trash bag grows until somebody says I'll do it",
+    "c": "Who takes the trash out in your house?",
+    "rotulo": "Whose turn is it?"
+  },
+  "comentario_fijado": "Who takes it out in your house, honestly?"
+}

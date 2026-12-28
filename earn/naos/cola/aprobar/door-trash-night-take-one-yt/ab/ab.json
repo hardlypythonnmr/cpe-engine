@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "door-trash-night-take-one-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:16:46Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Who takes out the trash? Everybody saw the bag",
+   "miniatura": "../portada.jpg",
+   "sha256": "3a04f105ee8d9cdfd1133ca731cbfc495c783aa89ee2a93712fef3e38a56a6c8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The trash bag grows until somebody says I'll do it",
+   "miniatura": "b.jpg",
+   "sha256": "ca11781ad201addcdd5930f118d712faad693b03460470ab5d768492b90ada78",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/door-trash-night-take-one.py@12.55s, no words",
+    "sha256_cuadro": "ca11781ad201addcdd5930f118d712faad693b03460470ab5d768492b90ada78"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who takes the trash out in your house?",
+   "miniatura": "c.jpg",
+   "sha256": "bc39c15bb80845edc962b652be9f25dca2aa32ae963f27ac61c6e8fa129ea782",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Whose turn is it?",
+   "fuente": {
+    "origen": "engine/films/door-trash-night-take-one.py@6.08s, label only",
+    "sha256_cuadro": "bc39c15bb80845edc962b652be9f25dca2aa32ae963f27ac61c6e8fa129ea782"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 14,
+  "a-c": 24,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "952ebe7b5a8f0c0a"
+}
