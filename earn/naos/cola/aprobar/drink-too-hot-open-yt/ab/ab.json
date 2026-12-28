@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "drink-too-hot-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:18:09Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why is it always too hot to drink?",
+   "miniatura": "../portada.jpg",
+   "sha256": "02180fd4fd1aae0e29e97663787ecc433f0d7706446e2f6909a9f8435a19fb3d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "I burned my tongue again",
+   "miniatura": "b.jpg",
+   "sha256": "98c67f7bb254c5c3e050eaeae3b3d4a4caa512e713b47cfdc5bee7949c1eada4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/drink-too-hot-open.py@6.45s, no words",
+    "sha256_cuadro": "98c67f7bb254c5c3e050eaeae3b3d4a4caa512e713b47cfdc5bee7949c1eada4"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How long do you wait for your tea?",
+   "miniatura": "c.jpg",
+   "sha256": "1f49474cdb0c6d9a1a85056fb9da9981581ca43092bef88f4159ccf7cd0e6a7a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Too hot to drink",
+   "fuente": {
+    "origen": "engine/films/drink-too-hot-open.py@2.15s, label only",
+    "sha256_cuadro": "1f49474cdb0c6d9a1a85056fb9da9981581ca43092bef88f4159ccf7cd0e6a7a"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 31,
+  "b-c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "29d34edd6237f8ff"
+}
