@@ -1,0 +1,54 @@
+{
+  "slug": "a-thousand-coins-ig",
+  "titulo": "A thousand coins, one genius",
+  "clave": "2027-01-09|a-thousand-coins-ig",
+  "sale_utc": "2027-01-09T17:45:00Z",
+  "caption": "A thousand coins, one genius\n\nA thousand people flip a coin ten times. About one of them lands ten heads in a row, and gets a laurel wreath.\n\nAsk how many people were flipping.\n\nSend this to the friend who follows a genius.\n\nMore of this: link in bio.\n\n#naos #cella #survivorshipbias #probability #randomwalk",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A roof at night above a small lit town. Cella, a grey tabby, watches a big gold coin turn in the air, walks along its zigzag path and lies under a thousand coins that fall through pins into eleven piles, the shape of a bell. The one gold coin that lands alone on the far right gets a column and a laurel wreath, the others fade. She pays it with a fish, it is flipped again, and she watches it as at the beginning.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "a-thousand-coins",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "25.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.6 LUFS, true peak -0.9 dBFS; the kept sound of the film (voice, notes, noises), unchanged"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "arithmetic only, worked out again by ../ha-chains/check_facts.py on 28 December: 1 in 1,024; the piles 1, 10, 44, 117, 205, 246, 205, 117, 44, 10, 1"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}
