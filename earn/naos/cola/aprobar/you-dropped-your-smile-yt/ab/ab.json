@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "you-dropped-your-smile-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:45:01Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You dropped your smile, I got it",
+   "miniatura": "../portada.jpg",
+   "sha256": "e1e2964de2da4f2c8cd9955f056cd0f9ab1f05310c659769d7e7448f70c23af9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Hold still, it was upside down",
+   "miniatura": "b.jpg",
+   "sha256": "2475f45f11a6733e5ff36713ccad675d9d6ccdfbf3e5d2396c700f9f82e6300c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/you-dropped-your-smile.py@7.40s, no words",
+    "sha256_cuadro": "2475f45f11a6733e5ff36713ccad675d9d6ccdfbf3e5d2396c700f9f82e6300c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "A duck tried your smile on",
+   "miniatura": "c.jpg",
+   "sha256": "878b3b102cb3f18439cb61769576f32c47eca23950a600825c104fb2e94fe791",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your smile",
+   "fuente": {
+    "origen": "engine/films/you-dropped-your-smile.py@8.30s, label only",
+    "sha256_cuadro": "878b3b102cb3f18439cb61769576f32c47eca23950a600825c104fb2e94fe791"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 28,
+  "b-c": 13
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a63adc00b2c2ad8b"
+}

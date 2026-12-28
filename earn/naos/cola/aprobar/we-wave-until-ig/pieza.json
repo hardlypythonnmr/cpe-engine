@@ -1,0 +1,54 @@
+{
+  "slug": "we-wave-until-ig",
+  "titulo": "I'm still waving, keep looking back",
+  "clave": "2027-01-15|we-wave-until-ig",
+  "sale_utc": "2027-01-15T22:30:00Z",
+  "caption": "I'm still waving, keep looking back\n\nFrac leaves on the train. Cella waves until it's gone.\n\nIt is a long train. There is a coach with a swimming pool. There is a cow. It is night now.\n\nFor whoever stays on the platform until the very end.\n\nMore of this: link in bio.\n\n#naos #cella #trainstation #goodbye #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A railway platform. Frac, a black cat with a white moustache, waves from a train window, and Cella, a grey tabby, waves back. The train is endless: a coach with a swimming pool, a cow on a wagon, night falls, and her other paw has to hold her arm up. The last coach passes, and Frac comes in again from the other side, still waving.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "we-wave-until",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

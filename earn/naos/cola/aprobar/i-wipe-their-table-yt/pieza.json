@@ -1,0 +1,70 @@
+{
+  "slug": "i-wipe-their-table-yt",
+  "titulo": "You cooked, so I wipe the table",
+  "clave": "2027-01-17|i-wipe-their-table-yt",
+  "sale_utc": "2027-01-17T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (i-wipe-their-table-ig).",
+  "descripcion": "Nona cooked. So Cella wipes the table. And the floor. And the wall. And the Moon, which was overdue.\n\nThen Nona pushes one crumb back.\n\nFor whoever gets up first when dinner is over.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ICookedYouClean #DinnerWithFriends #NAOS",
+  "sintetico": true,
+  "alt": "A kitchen at night after dinner. Cella, a grey tabby, slides on a checked cloth along the table, over the floor, up the wall and out to the Moon, which shines twice as bright. Nona, a calico cat, enjoys the light, then slowly pushes one crumb back onto the table, and Cella slides again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "i-wipe-their-table",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.9 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "i cooked you clean",
+    "dinner with friends",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Missed a spot? Never",
+    "c": "You cooked, I clean, the Moon too",
+    "rotulo": "I'll clean"
+  },
+  "comentario_fijado": "Who cooks and who cleans at your place?"
+}

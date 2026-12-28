@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "save-you-a-window-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:44:15Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You had the aisle, so I brought you the window",
+   "miniatura": "../portada.jpg",
+   "sha256": "beb753520f269f245deceecdeff0f99fa3fe4e67bac63a68d91b1bfb4bc97847"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Window seat, delivered",
+   "miniatura": "b.jpg",
+   "sha256": "59debe428a0a2973efcf85e664aeb4d83248e6e04d02af4fcb03db1f44c768e5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/save-you-a-window.py@8.20s, no words",
+    "sha256_cuadro": "59debe428a0a2973efcf85e664aeb4d83248e6e04d02af4fcb03db1f44c768e5"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "I saved you the window seat",
+   "miniatura": "c.jpg",
+   "sha256": "54bf9b76058b8219186f49f5520d9db21971749087ebddefec462f407c9d70d9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Window seat",
+   "fuente": {
+    "origen": "engine/films/save-you-a-window.py@4.40s, label only",
+    "sha256_cuadro": "54bf9b76058b8219186f49f5520d9db21971749087ebddefec462f407c9d70d9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 26,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7da8b03fc3467018"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "i-learned-your-song-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:45:14Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You mentioned one song, once, so I learned it",
+   "miniatura": "../portada.jpg",
+   "sha256": "42ad1d193e8f8bd98d9ba61b53cd5db09b1f95bd354a0f66fea1f4d4df8cbb5c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "All the instruments, one of me",
+   "miniatura": "b.jpg",
+   "sha256": "ae5d4846fbe905c694cdbd4e5e0f948a0e93a81afab2abd0de2f96c6b34f7411",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/i-learned-your-song.py@9.00s, no words",
+    "sha256_cuadro": "ae5d4846fbe905c694cdbd4e5e0f948a0e93a81afab2abd0de2f96c6b34f7411"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Can you be my fourth string?",
+   "miniatura": "c.jpg",
+   "sha256": "a122840218d488925179f6aa9e66056f5942de49e9db4b8083d307c5a189b1d2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your song",
+   "fuente": {
+    "origen": "engine/films/i-learned-your-song.py@6.40s, label only",
+    "sha256_cuadro": "a122840218d488925179f6aa9e66056f5942de49e9db4b8083d307c5a189b1d2"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 16,
+  "a-c": 37,
+  "b-c": 41
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "dfcbd5b4b177a7d2"
+}

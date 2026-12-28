@@ -1,0 +1,70 @@
+{
+  "slug": "save-you-a-window-yt",
+  "titulo": "You had the aisle, so I brought you the window",
+  "clave": "2027-01-16|save-you-a-window-yt",
+  "sale_utc": "2027-01-16T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (save-you-a-window-ig).",
+  "descripcion": "Brisa had the aisle seat and saw nothing of the Moon. So Cella took the window off the wall and hung it in front of her.\n\nIt's a little windy now where Cella sits.\n\nFor whoever gives you the window seat and says they prefer the aisle.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WindowSeat #NightTrain #NAOS",
+  "sintetico": true,
+  "alt": "A night train. Cella, a grey tabby, takes the whole window off the wall, with the full Moon and snowy trees still running past in it, and hangs it in front of Brisa, a Siamese cat in the aisle seat, whose eyes fill with moonlight. Where the window was there is a hole and the wind blows through Cella's fur. A conductor stamps the hole.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "save-you-a-window",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "window seat",
+    "night train",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Window seat, delivered",
+    "c": "I saved you the window seat",
+    "rotulo": "Window seat"
+  },
+  "comentario_fijado": "Window or aisle? And who gives you theirs?"
+}

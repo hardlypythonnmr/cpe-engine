@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "you-hate-the-crusts-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:45:20Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You get the middle, I get the crusts",
+   "miniatura": "../portada.jpg",
+   "sha256": "0a57c6a02d6e1aea92fa2c46e6911fbf992e3d4d2da3e33dd1657d7447537440"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "We order one pizza",
+   "miniatura": "b.jpg",
+   "sha256": "e1df020261e2712b871e3f0c7035dab09a4b5e63dbcaf589fcd4db537b078462",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/you-hate-the-crusts.py@3.60s, no words",
+    "sha256_cuadro": "e1df020261e2712b871e3f0c7035dab09a4b5e63dbcaf589fcd4db537b078462"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Nobody wants the olive",
+   "miniatura": "c.jpg",
+   "sha256": "ec24d94848b8d3530e48a553fb6310abe8e4b2f7dbf6349f2efd021371274c72",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One pizza",
+   "fuente": {
+    "origen": "engine/films/you-hate-the-crusts.py@6.00s, label only",
+    "sha256_cuadro": "ec24d94848b8d3530e48a553fb6310abe8e4b2f7dbf6349f2efd021371274c72"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 8,
+  "a-c": 25,
+  "b-c": 31
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "075811e9bb7ce2ce"
+}

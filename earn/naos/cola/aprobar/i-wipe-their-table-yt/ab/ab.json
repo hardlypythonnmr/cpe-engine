@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "i-wipe-their-table-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:45:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You cooked, so I wipe the table",
+   "miniatura": "../portada.jpg",
+   "sha256": "ced53eba80a2a7f3b06f022d8ac80a3e8c914d684e95203e2e94c6822381bffa"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Missed a spot? Never",
+   "miniatura": "b.jpg",
+   "sha256": "7ba83ff4a9ee770d92c1945e05388abb0d08bdbc13d11c3e0635bdb5b806d5ab",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/i-wipe-their-table.py@8.60s, no words",
+    "sha256_cuadro": "7ba83ff4a9ee770d92c1945e05388abb0d08bdbc13d11c3e0635bdb5b806d5ab"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "You cooked, I clean, the Moon too",
+   "miniatura": "c.jpg",
+   "sha256": "57734ba7046ce3de35185d3b7796473a51c7b43921516fafb6f49b81a622a005",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I'll clean",
+   "fuente": {
+    "origen": "engine/films/i-wipe-their-table.py@6.20s, label only",
+    "sha256_cuadro": "57734ba7046ce3de35185d3b7796473a51c7b43921516fafb6f49b81a622a005"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 30,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7775a99fa2d206ae"
+}

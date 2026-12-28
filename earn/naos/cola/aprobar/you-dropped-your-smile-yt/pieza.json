@@ -1,0 +1,70 @@
+{
+  "slug": "you-dropped-your-smile-yt",
+  "titulo": "You dropped your smile, I got it",
+  "clave": "2027-01-14|you-dropped-your-smile-yt",
+  "sale_utc": "2027-01-14T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (you-dropped-your-smile-ig).",
+  "descripcion": "Mocho lost his smile on the ice. He didn't notice. Cella did.\n\nThe duck looked good in it, to be fair.\n\nFor whoever brings your smile back before you know it's gone.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CheerUp #GrumpyCat #NAOS",
+  "sintetico": true,
+  "alt": "A frozen lake at sunrise. The smile of Mocho, a grumpy dark brown cat, has fallen off and slides over the ice. Cella, a grey tabby, runs after it; a duck tries it on. She brings it back and holds it up to him upside down. He turns it round himself and walks on smiling. Then it slips off again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "you-dropped-your-smile",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cheer up",
+    "grumpy cat",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Hold still, it was upside down",
+    "c": "A duck tried your smile on",
+    "rotulo": "Your smile"
+  },
+  "comentario_fijado": "Who can make you smile on a grumpy day?"
+}

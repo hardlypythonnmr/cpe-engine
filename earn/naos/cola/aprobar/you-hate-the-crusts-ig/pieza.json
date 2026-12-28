@@ -1,0 +1,54 @@
+{
+  "slug": "you-hate-the-crusts-ig",
+  "titulo": "You get the middle, I get the crusts",
+  "clave": "2027-01-22|you-hate-the-crusts-ig",
+  "sale_utc": "2027-01-22T22:20:00Z",
+  "caption": "You get the middle, I get the crusts\n\nMango eats only the middle. Cella eats only the crusts. One pizza, no discussion.\n\nThen comes the olive.\n\nFor the person you never have to share fairly with.\n\nMore of this: link in bio.\n\n#naos #cella #pizza #sharingfood #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A pizzeria. Cella, a grey tabby, and Mango, an orange cat, eat one endless pizza like two typewriters, he only the middle, she only the crusts. A single green olive with a face stops them. Each pushes it politely to the other, until the olive has had enough and rolls away, the bell rings, and the next line of pizza begins.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "you-hate-the-crusts",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.2 LUFS, true peak -1.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

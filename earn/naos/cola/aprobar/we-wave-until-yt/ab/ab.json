@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "we-wave-until-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:44:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'm still waving, keep looking back",
+   "miniatura": "../portada.jpg",
+   "sha256": "b93a3d4cd3e74444dd1f81768fb875b36c2669ae396215f1d3e713ae292f39f4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Me waving until the train is gone",
+   "miniatura": "b.jpg",
+   "sha256": "2e3cb7a35c7914129a8b12412ab7be62749614957e922f6b76f09d5538448c03",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/we-wave-until.py@4.20s, no words",
+    "sha256_cuadro": "2e3cb7a35c7914129a8b12412ab7be62749614957e922f6b76f09d5538448c03"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "The train was a circle",
+   "miniatura": "c.jpg",
+   "sha256": "58cd86c699ceba012f25401cca5b79fd417014d58dd664faa8398f36540aa116",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Still waving",
+   "fuente": {
+    "origen": "engine/films/we-wave-until.py@6.60s, label only",
+    "sha256_cuadro": "58cd86c699ceba012f25401cca5b79fd417014d58dd664faa8398f36540aa116"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 32,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b6abe1430c6bcfa4"
+}

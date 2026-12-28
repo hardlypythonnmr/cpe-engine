@@ -1,0 +1,54 @@
+{
+  "slug": "i-learned-your-song-ig",
+  "titulo": "You mentioned one song, once, so I learned it",
+  "clave": "2027-01-20|i-learned-your-song-ig",
+  "sale_utc": "2027-01-20T23:05:00Z",
+  "caption": "You mentioned one song, once, so I learned it\n\nTinta mentioned one song. Once. Cella learned it, on every instrument, at the same time.\n\nThen a string breaks, and somebody has a claw to spare.\n\nFor whoever remembers the song you said you liked.\n\nMore of this: link in bio.\n\n#naos #cella #onecatband #jazzclub #pixelart",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A tiny club on a rainy night. Cella, a grey tabby, plays double bass, trumpet, triangle, cymbals and drum all at once for Tinta, a black cat who shows nothing but one moving ear. A string flies off. Tinta hooks one claw into the bass and becomes the string.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "i-learned-your-song",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.8 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

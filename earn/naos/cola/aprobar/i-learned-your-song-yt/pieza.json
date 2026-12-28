@@ -1,0 +1,70 @@
+{
+  "slug": "i-learned-your-song-yt",
+  "titulo": "You mentioned one song, once, so I learned it",
+  "clave": "2027-01-18|i-learned-your-song-yt",
+  "sale_utc": "2027-01-18T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (i-learned-your-song-ig).",
+  "descripcion": "Tinta mentioned one song. Once. Cella learned it, on every instrument, at the same time.\n\nThen a string breaks, and somebody has a claw to spare.\n\nFor whoever remembers the song you said you liked.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #OneCatBand #JazzClub #NAOS",
+  "sintetico": true,
+  "alt": "A tiny club on a rainy night. Cella, a grey tabby, plays double bass, trumpet, triangle, cymbals and drum all at once for Tinta, a black cat who shows nothing but one moving ear. A string flies off. Tinta hooks one claw into the bass and becomes the string.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "i-learned-your-song",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.8 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "one cat band",
+    "jazz club",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "All the instruments, one of me",
+    "c": "Can you be my fourth string?",
+    "rotulo": "Your song"
+  },
+  "comentario_fijado": "Which song should someone learn for you?"
+}
