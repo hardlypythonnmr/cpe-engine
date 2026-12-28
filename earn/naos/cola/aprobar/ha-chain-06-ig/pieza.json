@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-06-ig",
+ "clave": "2027-01-01|ha-chain-06-ig",
+ "sale_utc": "2027-01-01T17:40:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/06-thousand.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, A thousand ideas. One red line of luck grows. Then a crowd of them, like ridges behind each other, and the red one far above the rest is the best of a thousand. A black line is bent until it fits every bump. The next years begin: the black line promises more of the same, the red one just walks on.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "titulo": "Why the best of a thousand backtests is often just luck",
+ "caption": "Why the best of a thousand backtests is often just luck\n\nEvery line here is pure luck. One of them had a wonderful decade.\n\nHow many did they try before they showed you this one?\n\n#investing #probability #math\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

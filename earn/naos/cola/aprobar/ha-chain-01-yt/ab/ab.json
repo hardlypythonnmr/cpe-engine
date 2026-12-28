@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-chain-01-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T15:21:58Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why somebody usually looks like a genius: survivorship bias",
+   "miniatura": "../portada.jpg",
+   "sha256": "fdce19d703a3a99d868edfb552b1cf1e3a323f5ec3962eaa5b2358beba7e163c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Ten heads in a row does not make a genius",
+   "miniatura": "b.jpg",
+   "sha256": "cc8db82532b9c4afab47953853d4471e43db6085ac5e98b12e8d6698e5d40862",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-chain-01-yt-clip.mp4@1.51s",
+    "sha256_cuadro": "9fbb7e31661ffc89c8c1d3f9d3abe54e7455f7530b93849f2710fd052c5231ae",
+    "detalle": 82.76,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How many people were flipping the coin?",
+   "miniatura": "c.jpg",
+   "sha256": "5cb05d3c279b0818ca56d1ab81be62442cc8a8284bdfd5bb212f0ed0ed533082",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "ten in a row",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "ten in a row"
+    ],
+    "caja": [
+     75,
+     268,
+     679,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-chain-01-yt-clip.mp4@0.75s",
+    "sha256_cuadro": "c3caf03b99f2b279ca117219d32f5e22ddad32efec2a5acb4b012cd26f7dc66b",
+    "detalle": 75.76,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 21,
+  "a_b": 31,
+  "a_c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "25f5033d0fc26dfb"
+}

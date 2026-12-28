@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-01-story",
+ "clave": "2026-12-31|ha-chain-01-story",
+ "sale_utc": "2026-12-31T20:45:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/01-coin.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, A thousand coins, one genius. The heron throws a red coin. The coin draws a path, 150 more paths open like a fan, a thousand coins fall through pins into a bell curve, the red one goes right ten times and is lifted onto a column. The others turn white as the paper. The heron throws the coin again.",
+ "silencioso": false,
+ "canales": [
+  "historia"
+ ],
+ "titulo": "Hallucinated Alpha Story: A thousand coins, one genius",
+ "caption": "",
+ "descripcion": "",
+ "archivo": "historia.mp4",
+ "seccion": "atc"
+}

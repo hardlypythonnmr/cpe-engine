@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-chain-06-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T15:22:09Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why the best of a thousand backtests is often just luck",
+   "miniatura": "../portada.jpg",
+   "sha256": "057f4a2deee4d11e4b55ef15c5decd9056689cba8a2f5867d507d95c85d47c21"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A thousand random ideas, one looks brilliant",
+   "miniatura": "b.jpg",
+   "sha256": "4bc5ea081d9f0d5bd36ec9496241783aec4151675ed72eaee6d36f07b4125460",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-chain-06-yt-clip.mp4@1.76s",
+    "sha256_cuadro": "79cd9ca54c05a3292f06bbf26df8a5c6be6c0f45b7708f7bbcbe5f0316a71832",
+    "detalle": 60.11,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How many did they try before this one?",
+   "miniatura": "c.jpg",
+   "sha256": "954231e22e78e7b6d538a362d9171281e7849e99b7edc0ae9289f6d762de0c37",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "pure luck",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "pure luck"
+    ],
+    "caja": [
+     75,
+     268,
+     565,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-chain-06-yt-clip.mp4@0.75s",
+    "sha256_cuadro": "3434b5ba4018b2a28e3fcb896e08418fd2fdd2224d46be5ea7fab044dfe3e40f",
+    "detalle": 52.18,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 10,
+  "a_b": 23,
+  "a_c": 21
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8e309c09358d6f44"
+}
