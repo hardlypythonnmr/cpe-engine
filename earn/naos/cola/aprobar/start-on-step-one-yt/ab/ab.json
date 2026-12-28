@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "start-on-step-one-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:34:08Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Wake up! No, not like that, start with the foot",
+   "miniatura": "../portada.jpg",
+   "sha256": "c3c2124672e34b7e73089a29e7f2fdd823e2a4e72e07ce044661eaff2adc65a6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat tickles the Sun awake",
+   "miniatura": "b.jpg",
+   "sha256": "48f6a1dfbd4f43e7721e38bfc3ea15e5cc6159e71f4bae6ac1c3e697d5292156",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/start-on-step-one.py@5.58s, no words",
+    "sha256_cuadro": "48f6a1dfbd4f43e7721e38bfc3ea15e5cc6159e71f4bae6ac1c3e697d5292156"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you start at the top or on step one?",
+   "miniatura": "c.jpg",
+   "sha256": "6894f7d013337769a9c14318f4df95600ba5ba242bce1e655a522add56d87abe",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Start at step one",
+   "fuente": {
+    "origen": "engine/films/start-on-step-one.py@2.70s, label only",
+    "sha256_cuadro": "6894f7d013337769a9c14318f4df95600ba5ba242bce1e655a522add56d87abe"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 9,
+  "b-c": 26
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9f5cb558d3319c75"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "start-on-step-one-ig",
+  "titulo": "Wake up! No, not like that, start with the foot",
+  "clave": "2027-01-31|start-on-step-one-ig",
+  "sale_utc": "2027-01-31T16:20:00Z",
+  "caption": "Wake up! No, not like that, start with the foot\n\nThe Sun sleeps on top of a temple, in pyjamas and a mask. Mango pulls from the top: start at the top. Cella sits on step one and tickles a foot. It takes one second, and then it is day, with a rainbow out of each eye.\n\nFor whoever starts on step one.\n\nMore of this: link in bio.\n\n#naos #cella #gettingstarted #sunrise #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Before sunrise the Sun sleeps sitting on top of a step temple, in striped pyjamas and a sleep mask, with two big feet at the bottom. Mango, an orange cat, pulls at the mask and says start at the top. Cella, a grey tabby, says start at step one and tickles a foot with her tail. The Sun wakes laughing, it is day, and two rainbows run out of its eyes. Then it yawns and falls asleep again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "start-on-step-one",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}
