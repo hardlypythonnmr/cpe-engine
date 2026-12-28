@@ -1,0 +1,54 @@
+{
+  "slug": "cella-the-reply-all-warning-label-ig",
+  "titulo": "Did I just reply to everybody?",
+  "clave": "2027-02-03|cella-the-reply-all-warning-label-ig",
+  "sale_utc": "2027-02-03T14:05:00Z",
+  "caption": "Did I just reply to everybody?\n\nA warning label for Cella, reply all: check the thread, answer the sender.\n\nFor whoever is about to hit reply all.\n\nChoose friction.\n\nMore of this: link in bio.\n\n#replyall #officehumor #pixelart #catsofinstagram #worklife",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel animation of a backyard with forty lit windows at night. A yellow warning label slaps onto Cella's back. She checks who is on the thread by walking along a red wool thread where cats sit like birds, sends one meow to Brisa's tin can, and plucks the thread like a bass, one, two, three. When she breathes in to answer all forty windows, the label peels off her back and lands on her mouth. The windows go dark and she sleeps in a letter box marked inbox.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "cella-the-reply-all-warning-label",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "15.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

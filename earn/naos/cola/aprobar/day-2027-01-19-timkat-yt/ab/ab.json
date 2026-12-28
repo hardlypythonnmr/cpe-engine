@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-19-timkat-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:37:13Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "What is Timkat? Ethiopia's Epiphany in Gondar, 19 January",
+   "miniatura": "../portada.jpg",
+   "sha256": "60f93c256ccdab67423f3eb8bde0f2b46c3a4ec435c9223f74830e03618a4b65"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "This pool in Gondar is dry until a river fills it for one feast",
+   "miniatura": "b.jpg",
+   "sha256": "8adbc8816d54182778947b81afdf6aacd0dc063f4baf08fb6b0d77817f8322de",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-19-timkat.py@29.20s, no words",
+    "sha256_cuadro": "8adbc8816d54182778947b81afdf6aacd0dc063f4baf08fb6b0d77817f8322de"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When does your whole town get wet on purpose?",
+   "miniatura": "c.jpg",
+   "sha256": "a29eb38fe8bde67f1a82c5706070dfe839f498d89d58fd652e151d61eeba8412",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "everyone gets wet",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-19-timkat.py@11.60s, label only",
+    "sha256_cuadro": "a29eb38fe8bde67f1a82c5706070dfe839f498d89d58fd652e151d61eeba8412"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 17,
+  "a-c": 15,
+  "b-c": 10
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5efa126ba7beb766"
+}

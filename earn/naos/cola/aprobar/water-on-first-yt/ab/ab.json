@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "water-on-first-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:36:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'll put the kettle on while you get here",
+   "miniatura": "../portada.jpg",
+   "sha256": "eb3f3cc40e96c24d198061443e9fef985566d871b908c19af81fd59ebdb67480"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One kettle, four billion years, everybody gets tea",
+   "miniatura": "b.jpg",
+   "sha256": "89be5088756e6a71b469d7d635e83fc0517452c280f3a61e182323ec064a38ed",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/water-on-first.py@5.58s, no words",
+    "sha256_cuadro": "89be5088756e6a71b469d7d635e83fc0517452c280f3a61e182323ec064a38ed"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who puts the kettle on at your place?",
+   "miniatura": "c.jpg",
+   "sha256": "130e067ae099b065238cce31f667a9431f050602a09bc7e00e709875dc92986e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Some tea?",
+   "fuente": {
+    "origen": "engine/films/water-on-first.py@2.70s, label only",
+    "sha256_cuadro": "130e067ae099b065238cce31f667a9431f050602a09bc7e00e709875dc92986e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 23,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b9822c3734cd57e4"
+}

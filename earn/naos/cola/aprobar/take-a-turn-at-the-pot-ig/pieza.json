@@ -1,0 +1,54 @@
+{
+  "slug": "take-a-turn-at-the-pot-ig",
+  "titulo": "You're falling asleep. Give me the spoon",
+  "clave": "2027-02-03|take-a-turn-at-the-pot-ig",
+  "sale_utc": "2027-02-03T20:05:00Z",
+  "caption": "You're falling asleep. Give me the spoon\n\nBruno stirs the pot, and the night goes round with it. When he nods off, Cella takes the spoon. Taking over a long, repetitive job for a few minutes is one of the easiest ways to give someone a real break.\n\nMore of this: link in bio.\n\n#naos #cella #cooking #galaxy #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no words, with music. A red desert at night. Bruno, a big brown cat, stirs a turquoise pot, and the whole galaxy above him turns with the spoon. He nods off, and the sky stands still. Cella, a grey tabby, takes the spoon in her mouth and walks round on the rim of the pot, then runs, while Bruno falls over and sleeps. The sky spins into morning, the sun pops up, and Bruno takes the spoon back while Cella sleeps on the rim.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "take-a-turn-at-the-pot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

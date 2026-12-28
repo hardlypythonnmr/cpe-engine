@@ -1,0 +1,68 @@
+{
+  "slug": "half-the-blanket-yt",
+  "titulo": "I'm fine. I'm not cold",
+  "clave": "2027-01-17|half-the-blanket-yt",
+  "sale_utc": "2027-01-17T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella is tucked into a square of sunlight on a cold stone floor. I'm fine, says Pepino, and trembles. She pulls half of the light over to him, he falls asleep, and he rolls over with all of it.\n\nFor whoever gives you half and ends up with none.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #SharingABlanket #SphynxCat #NAOS",
+  "sintetico": true,
+  "alt": "A cold stone hall in a castle, with snow and a low sun behind the window. Cella, a grey tabby cat, lies on her back on the floor, tucked into the sunlight as if it were a checked blanket. Next to her a pink hairless cat trembles in the shade and says I'm fine. With a very long arm Cella pulls the light over, says half is yours, and the sun outside moves along. The friend says ...warmer. thanks., falls asleep and rolls over with all of the light. Cella lies in the shade and says I'm fine. The words read: me sharing the blanket. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "half-the-blanket",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "sharing a blanket",
+    "sphynx cat",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat pulls the sunlight over like a blanket",
+    "c": "Who steals the blanket at night?",
+    "rotulo": "Half is yours"
+  },
+  "comentario_fijado": "Who takes the whole blanket at your place?"
+}

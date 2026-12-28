@@ -1,0 +1,68 @@
+{
+  "slug": "start-on-the-minute-yt",
+  "titulo": "It's two o'clock. Do we wait for her?",
+  "clave": "2027-01-13|start-on-the-minute-yt",
+  "sale_utc": "2027-01-13T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Wait for one more, says Nona, and looks across the empty square. The clock turns to two and the carousel starts, with Cella as the missing horse. Marea comes running and takes the next round.\n\nFor whoever starts on time and keeps a seat free.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Carousel #BeingLate #NAOS",
+  "sintetico": true,
+  "alt": "A red and white carousel stands in the middle of a big empty square. The clock says 1:59. Nona, a calico cat on a wooden fish, looks out for somebody and says: wait for one more. One wooden duck is still free and one pole has only a saddle. The clock turns to 2:00 and Cella, a grey tabby, says: it's two, we start. She jumps onto the empty pole and is the horse, with little Arepa on her back and a very serious face. While they go round, Marea, a white and orange cat, comes running, waits for the next round and gets on the duck. Nona says: ...ok. starting. At night all of them sleep on the carousel, the clock turns from 1:59 to 2:00, and it starts again. The words read: me starting on the minute. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "start-on-the-minute",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "carousel",
+    "being late",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat jumps on an empty pole and is the horse",
+    "c": "Do you start on time or wait for one more?",
+    "rotulo": "It's two"
+  },
+  "comentario_fijado": "Who are you always waiting for?"
+}

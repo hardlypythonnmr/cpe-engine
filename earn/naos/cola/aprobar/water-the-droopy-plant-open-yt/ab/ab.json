@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "water-the-droopy-plant-open-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:32:21Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Who was supposed to water the office plant?",
+   "miniatura": "../portada.jpg",
+   "sha256": "a94793d0875f9352cd3dfddf54d76193e44a9a9339834d7fa9278172ba1f75ca"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Nobody watered it for a week",
+   "miniatura": "b.jpg",
+   "sha256": "3fabeef6f1cc357ad75822b6a9330c9002b0a7fbf2d7325eee9f970f867bd840",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/water-the-droopy-plant-open.py@9.50s, no words",
+    "sha256_cuadro": "3fabeef6f1cc357ad75822b6a9330c9002b0a7fbf2d7325eee9f970f867bd840"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "The plant and the cat gave up together",
+   "miniatura": "c.jpg",
+   "sha256": "42b452114750f6daa6a6205e4d782e98941b04078212a3ca655d7ab0177c2a12",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Not my plant",
+   "fuente": {
+    "origen": "engine/films/water-the-droopy-plant-open.py@1.40s, label only",
+    "sha256_cuadro": "42b452114750f6daa6a6205e4d782e98941b04078212a3ca655d7ab0177c2a12"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 26,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "573e325a21ad231a"
+}

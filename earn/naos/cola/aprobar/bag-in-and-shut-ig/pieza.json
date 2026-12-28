@@ -1,0 +1,54 @@
+{
+  "slug": "bag-in-and-shut-ig",
+  "titulo": "Can you open the door? My hands are full",
+  "clave": "2027-02-04|bag-in-and-shut-ig",
+  "sale_utc": "2027-02-04T20:05:00Z",
+  "caption": "Can you open the door? My hands are full\n\nThe shopping comes in over the sea at dusk, on tomatoes, with two baguettes for wings. Cella brings it down with two carrots, has the wings folded because the door is narrow, and shuts it. The eggs are next.\n\nA bag brought in right away takes ten seconds, and the door is open for only two of them.\n\nMore of this: link in bio.\n\n#naos #cella #groceries #airplane #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "At dusk a paper grocery bag flies in over the sea like a small plane, with two baguettes for wings, leeks for a tail, tomatoes for wheels, bananas for a propeller and an orange in goggles as the pilot. On the sea wall Cella, in a safety vest and ear muffs, waves it in with two carrots, and little Arepa copies her. The bag lands and picks Arepa up on the way. Its wings are wider than the door, so Cella lifts her carrots, the wings fold up, the bag rolls in and the door shuts. Inside, the cats eat their carrots and Nona walks off with one of the wings. At night a box of eggs comes down on cushions under a checked towel, and the towel lands on Cella like a headscarf. The words read: me, bringing it in and shutting the door. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "bag-in-and-shut",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

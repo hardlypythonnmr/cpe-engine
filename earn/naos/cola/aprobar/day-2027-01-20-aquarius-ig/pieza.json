@@ -1,0 +1,54 @@
+{
+  "slug": "day-2027-01-20-aquarius-ig",
+  "titulo": "Aquarius season 2027, from 20 January: why it is an air sign",
+  "clave": "2027-01-20|day-2027-01-20-aquarius-ig",
+  "sale_utc": "2027-01-20T16:20:00Z",
+  "caption": "Aquarius season 2027, from 20 January: why it is an air sign\n\nThe Sun enters Aquarius today. Aquarius carries the water and is an air sign, because the elements take turns: fire, earth, air, water, and number eleven gets air. Among the real stars the Sun reaches Capricornus today. Our reading of Western astrology. Sources: NASA/JPL Horizons, EarthSky, Farmers' Almanac, Star Tales by Ian Ridpath.\n\nMore of this: link in bio.\n\n#naos #cella #aquarius #aquariusseason #aquariusseason2027",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. On a city roof at dawn a line of clay jugs waits under the tap of an old water tower, which gives them fire, earth, air and water in turn. Cella, a grey tabby cat, carries a blue jug on her head and gets air. The Sun falls into her jug and it is night until she pours it out beside a sad flower in an old tuna can. The flower stands up, turns like a small mill and flies away.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-20-aquarius",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "30.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-20-aquarius/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

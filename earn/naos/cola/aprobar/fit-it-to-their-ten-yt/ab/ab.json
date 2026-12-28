@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "fit-it-to-their-ten-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:40:01Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You have ten minutes? Then just one thing",
+   "miniatura": "../portada.jpg",
+   "sha256": "835590df5d3704c10fb0fc2a7a6e11fa330a971d81aa3b2762272f93701ee320"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She pushes the smallest one and the whole list falls",
+   "miniatura": "b.jpg",
+   "sha256": "a307c426e6296095d4f035e52b5409bf6aeb532fa09971b2052e082ac1e6360f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/fit-it-to-their-ten.py@5.58s, no words",
+    "sha256_cuadro": "a307c426e6296095d4f035e52b5409bf6aeb532fa09971b2052e082ac1e6360f"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What would you do with ten free minutes?",
+   "miniatura": "c.jpg",
+   "sha256": "e809b0427974f9788f4af5805ed9468d0f43fde832aa3658918d73063ad04a1c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Ten minutes",
+   "fuente": {
+    "origen": "engine/films/fit-it-to-their-ten.py@2.70s, label only",
+    "sha256_cuadro": "e809b0427974f9788f4af5805ed9468d0f43fde832aa3658918d73063ad04a1c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 17,
+  "a-c": 26,
+  "b-c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "2b3d4c7f128bc15b"
+}

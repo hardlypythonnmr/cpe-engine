@@ -1,0 +1,68 @@
+{
+  "slug": "bag-in-and-shut-yt",
+  "titulo": "Can you open the door? My hands are full",
+  "clave": "2027-01-22|bag-in-and-shut-yt",
+  "sale_utc": "2027-01-22T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A paper bag flies in over the sea with baguettes for wings and an orange as the pilot. Cella waves it in with two carrots. The wings are wider than the door, so she gives a sign, and they fold up.\n\nFor whoever carries all the bags in one go.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Groceries #Airplane #NAOS",
+  "sintetico": true,
+  "alt": "At dusk a paper grocery bag flies in over the sea like a small plane, with two baguettes for wings, leeks for a tail, tomatoes for wheels, bananas for a propeller and an orange in goggles as the pilot. On the sea wall Cella, in a safety vest and ear muffs, waves it in with two carrots, and little Arepa copies her. The bag lands and picks Arepa up on the way. Its wings are wider than the door, so Cella lifts her carrots, the wings fold up, the bag rolls in and the door shuts. Inside, the cats eat their carrots and Nona walks off with one of the wings. At night a box of eggs comes down on cushions under a checked towel, and the towel lands on Cella like a headscarf. The words read: me, bringing it in and shutting the door. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "bag-in-and-shut",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "groceries",
+    "airplane",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A bag of groceries lands like a plane",
+    "c": "Do you go twice or carry it all at once?",
+    "rotulo": "Hands full"
+  },
+  "comentario_fijado": "How many bags is your record?"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "towel-on-the-pot-yt",
+  "titulo": "Dinner's getting cold. Where are you?",
+  "clave": "2027-01-28|towel-on-the-pot-yt",
+  "sale_utc": "2027-01-28T23:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The soup pot sits in its corner with red gloves on. Cella keeps it warm under a towel and kneads its shoulders until the last guest rings the bell. Then it fills every bowl.\n\nFor whoever keeps a plate warm for you.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Soup #Boxing #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night, in a boxing ring on a roof, a green soup pot with red gloves and little boots sits on a stool in its corner, and Cella, a grey tabby, keeps it warm under a towel and kneads its shoulders. When Mango lifts the towel to look, she stares. The last guest sits down at the table and rings the bell, the towel comes off, and the steaming pot fills every bowl. In the end only the guests' paws stick up behind the table, and Cella lifts the glove of the champion. The words say: me, keeping it hot under a towel. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "towel-on-the-pot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "soup",
+    "boxing",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The soup is the champion and she is the coach",
+    "c": "How do you keep it warm for the last one?",
+    "rotulo": "Where are you?"
+  },
+  "comentario_fijado": "Who do you keep dinner warm for?"
+}

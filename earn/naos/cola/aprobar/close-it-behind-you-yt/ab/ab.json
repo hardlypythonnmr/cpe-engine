@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "close-it-behind-you-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:37:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Close the door! You're letting the cold in",
+   "miniatura": "../portada.jpg",
+   "sha256": "d1b6e2f6eb92405ce6fd50c61a1c2f3d802f9e08fb01c658d02b3a4ac9f9faeb"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She shuts the door of the Moon and it goes dark",
+   "miniatura": "b.jpg",
+   "sha256": "64d1bde4785d243e55135561c02f08d7cc0ae67bd256868c3bcd75010accc254",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/close-it-behind-you.py@5.58s, no words",
+    "sha256_cuadro": "64d1bde4785d243e55135561c02f08d7cc0ae67bd256868c3bcd75010accc254"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who never closes the door at your place?",
+   "miniatura": "c.jpg",
+   "sha256": "516a89f5872017509ba546e0a86aefa727a98c7a3a7610424f76bd9316f4fdeb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Close it!",
+   "fuente": {
+    "origen": "engine/films/close-it-behind-you.py@2.70s, label only",
+    "sha256_cuadro": "516a89f5872017509ba546e0a86aefa727a98c7a3a7610424f76bd9316f4fdeb"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 19,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "37df39f3e3938acd"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "knock-on-the-minute-yt",
+  "titulo": "I'm eight minutes early. Do I knock?",
+  "clave": "2027-01-15|knock-on-the-minute-yt",
+  "sale_utc": "2027-01-15T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella is at the door at 1:52, and in the window Nona runs past with a towel on her head and a cake. So she sits down and waits until two o'clock comes swimming: one swan, two ducklings and two round zeros.\n\nFor the guest who waits outside until it is time.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #BeingEarly #Swan #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, stands at the door of a small red house by a mountain lake with her paw up, but the clock over the door says 1:52, so she sits down. In the window Nona, a calico cat, runs past with a towel on her head, a stack of plates and a cake. Then two o'clock comes swimming over the lake: a swan in the shape of a 2, two ducklings one on top of the other, and two swans curled up like zeros. The swan knocks, Nona opens, all neat, with the cake. Cella pokes the last zero, it stands up straight, and the clock says 2:01. The words read: me waiting for two to knock. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "knock-on-the-minute",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "being early",
+    "swan",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Two o'clock comes swimming over the lake",
+    "c": "Do you ring the bell when you're early?",
+    "rotulo": "Too early?"
+  },
+  "comentario_fijado": "What do you do when you arrive too early?"
+}

@@ -1,0 +1,75 @@
+{
+  "slug": "day-2027-01-20-aquarius-yt",
+  "titulo": "Aquarius season 2027, from 20 January: why it is an air sign",
+  "clave": "2027-01-20|day-2027-01-20-aquarius-yt",
+  "sale_utc": "2027-01-20T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "On 20 January 2027, 07:30 UTC, the Sun enters Aquarius in Western astrology. Aquarius means water-bearer, and it is still an air sign: fire, earth, air and water take turns through the twelve signs, and number eleven gets air. Among the real stars the Sun reaches the constellation Capricornus on the same day. This is our reading of Western astrology, a reading and never a prediction. Cella waits for number eleven with a jug on her head.\n\nSources:\nhttps://www.farmersalmanac.com/aquarius-zodiac-sign\nhttps://en.wikipedia.org/wiki/Aquarius_(astrology)\nhttp://www.ianridpath.com/startales/aquarius.html\nhttps://en.wikipedia.org/wiki/Triplicity\nhttps://www.farmersalmanac.com/zodiac-elements-guide\nhttps://ssd.jpl.nasa.gov/horizons/\nhttps://en.wikipedia.org/wiki/Zodiac\nhttps://earthsky.org/astronomy-essentials/sun-in-zodiac-constellations/\nhttps://spaceplace.nasa.gov/constellations/en/\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Aquarius #AquariusSeason #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. On a city roof at dawn a line of clay jugs waits under the tap of an old water tower, which gives them fire, earth, air and water in turn. Cella, a grey tabby cat, carries a blue jug on her head and gets air. The Sun falls into her jug and it is night until she pours it out beside a sad flower in an old tuna can. The flower stands up, turns like a small mill and flies away.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-20-aquarius",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "30.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.6 LUFS, true peak -1.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-20-aquarius/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Aquarius",
+    "Aquarius season",
+    "Aquarius season 2027",
+    "air sign",
+    "why is Aquarius an air sign",
+    "zodiac elements",
+    "Sun in Aquarius",
+    "Capricornus",
+    "zodiac signs",
+    "astrology",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The Sun enters Aquarius and reaches Capricornus on the same day",
+    "c": "Who is the air sign in your house?",
+    "rotulo": "a jug of air"
+  },
+  "comentario_fijado": "Who is the air sign in your house, and how do you know?"
+}

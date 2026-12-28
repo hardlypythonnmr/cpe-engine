@@ -1,0 +1,54 @@
+{
+  "slug": "cover-the-answer-first-ig",
+  "titulo": "Wait, don't tell me. Let me guess",
+  "clave": "2027-02-01|cover-the-answer-first-ig",
+  "sale_utc": "2027-02-01T14:05:00Z",
+  "caption": "Wait, don't tell me. Let me guess\n\nThe sign says perro, and there are two pointed ears under the cloth, so Cella is sure that it is a monument to her. She pulls. It is a dog, as high as the houses, and he is very glad to be found. Then it is his turn to guess who sits under the cloth.\n\nA guess before the answer is where the memory gets made, even when the guess is wrong.\n\nMore of this: link in bio.\n\n#naos #cella #learnspanish #dogs #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In a bright street something as high as the houses stands under a blue cloth with a question mark; it has two pointed ears, and the sign says perro. Cella, the grey tabby cat, thinks of a golden statue of herself and pulls the cloth away. It is an enormous white dog with dog on his tag; the golden Cella runs out of her thought, and his tongue licks all her fur up into a wave. Then he drops the cloth over her, tilts his head, and the golden Cella comes running into his thought: he guesses right. Words on screen: me guessing before I flip. perro. dog. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "cover-the-answer-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

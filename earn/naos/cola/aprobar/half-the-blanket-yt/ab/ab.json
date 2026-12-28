@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "half-the-blanket-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:36:45Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'm fine. I'm not cold",
+   "miniatura": "../portada.jpg",
+   "sha256": "4b2e09499691002e12b554d5f0a2ca3a2473fb2a60d3f874b88f82c7b93afe8c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat pulls the sunlight over like a blanket",
+   "miniatura": "b.jpg",
+   "sha256": "544ac7ba65a9256289f6a8bc286881b54f1907681d608ee1f94921f246e0c0e1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/half-the-blanket.py@5.58s, no words",
+    "sha256_cuadro": "544ac7ba65a9256289f6a8bc286881b54f1907681d608ee1f94921f246e0c0e1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who steals the blanket at night?",
+   "miniatura": "c.jpg",
+   "sha256": "8ba7629d367d8460e3c36281dae32d2ab871c5da4f152e620a4ecbbb53b91de2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Half is yours",
+   "fuente": {
+    "origen": "engine/films/half-the-blanket.py@2.70s, label only",
+    "sha256_cuadro": "8ba7629d367d8460e3c36281dae32d2ab871c5da4f152e620a4ecbbb53b91de2"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 13,
+  "a-c": 17,
+  "b-c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1efe7b790d3f8ac2"
+}

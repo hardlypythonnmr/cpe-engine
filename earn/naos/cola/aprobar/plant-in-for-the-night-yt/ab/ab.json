@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "plant-in-for-the-night-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:40:05Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I left my plant outside. Is it okay?",
+   "miniatura": "../portada.jpg",
+   "sha256": "25dfe67adf8b811c632b9691608f8e744e6aaf37a3d56b281794aa346dffda7f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The plant hears \"frost\" and gallops home over the roofs",
+   "miniatura": "b.jpg",
+   "sha256": "e7b0c1b715c16788c95be90454fc5ed715ad29ab99bc7d973406100d419362d7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/plant-in-for-the-night.py@5.58s, no words",
+    "sha256_cuadro": "e7b0c1b715c16788c95be90454fc5ed715ad29ab99bc7d973406100d419362d7"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do your plants have names?",
+   "miniatura": "c.jpg",
+   "sha256": "f71e4257336dbfd7e340d7ae3f169f225c7716681d9deabc69adef02a91636c4",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Frost tonight",
+   "fuente": {
+    "origen": "engine/films/plant-in-for-the-night.py@2.70s, label only",
+    "sha256_cuadro": "f71e4257336dbfd7e340d7ae3f169f225c7716681d9deabc69adef02a91636c4"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 31,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9f0cdf37afbf1673"
+}

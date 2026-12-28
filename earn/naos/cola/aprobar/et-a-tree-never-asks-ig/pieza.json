@@ -1,0 +1,54 @@
+{
+  "slug": "et-a-tree-never-asks-ig",
+  "titulo": "I said hello wrong and I can't stop thinking about it",
+  "clave": "2027-02-05|et-a-tree-never-asks-ig",
+  "sale_utc": "2027-02-05T20:05:00Z",
+  "caption": "I said hello wrong and I can't stop thinking about it\n\nCella says hello to Brisa and it goes fine. Then she rewinds the whole evening and says it again: with a hat, on a skateboard, out of a cake. Everything runs back except the tree.\n\nMost of us have replayed one small hello in the shower for a week. The tree has been standing there the whole time and has not asked anybody how it looked.\n\nMore of this: link in bio.\n\n#naos #cella #overthinking #awkward #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A wide red road between baobabs at night. Cella, a grey tabby, waves at Brisa, a Siamese cat, who laughs and walks on. Cella's eyes turn into two rewind buttons and the whole evening runs back like a tape. She says hello again with a top hat, on a skateboard, out of a cake, as a hat on Brisa's head, and every time it all runs back, except the big tree and the owl in it. In the end she stands beside the tree with branches on her head, Brisa does the same, the owl lands on her, and then her eyes turn into rewind buttons again. On screen: This tree never asks how it came across. Look at it standing.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "et-a-tree-never-asks",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.9 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

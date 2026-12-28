@@ -1,0 +1,54 @@
+{
+  "slug": "three-kinds-of-congrats-ig",
+  "titulo": "I got the job! Why does he say \"me too\"?",
+  "clave": "2027-01-31|three-kinds-of-congrats-ig",
+  "sale_utc": "2027-01-31T14:05:00Z",
+  "caption": "I got the job! Why does he say \"me too\"?\n\n\"I got the job.\" Mango needs a higher column. Mocho says cool and slides past on the ice. And Cella fires herself into the sky.\n\nWhich one do you get when you tell good news?\n\nFor the one who cheers the loudest.\n\nMore of this: link in bio.\n\n#naos #cella #newjob #goodnews #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pepino, a pink hairless cat with a rosette, says three times: I got the job. The one-up: Mango, an orange cat, says me too! and stands on a column that keeps growing. The flat one: Mocho says cool and slides past like a curling stone. The cheer: Cella, a grey tabby, says so proud of you, flies up over the city like a firework in the shape of a smiling cat and floats down under an umbrella. Three kinds of congrats. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "three-kinds-of-congrats",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

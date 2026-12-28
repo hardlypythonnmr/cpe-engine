@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "out-while-its-warm-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:39:23Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Dinner's ready and nobody is coming",
+   "miniatura": "../portada.jpg",
+   "sha256": "44da9bd9b3975e69c699bcd308d341952e7d101c1f45880ad7912392de67abb6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She takes a soufflé out for a night on the town",
+   "miniatura": "b.jpg",
+   "sha256": "dfa8882849c9117db97128cb109bf44fdc1bc0e72ec90f2fba5021e4438f5510",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/out-while-its-warm.py@5.58s, no words",
+    "sha256_cuadro": "dfa8882849c9117db97128cb109bf44fdc1bc0e72ec90f2fba5021e4438f5510"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who comes to the table last?",
+   "miniatura": "c.jpg",
+   "sha256": "3fdfc993be70baa3b67d8ed7e90b073addd9a31a33b242cf691146967228a862",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's ready!",
+   "fuente": {
+    "origen": "engine/films/out-while-its-warm.py@2.70s, label only",
+    "sha256_cuadro": "3fdfc993be70baa3b67d8ed7e90b073addd9a31a33b242cf691146967228a862"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 39,
+  "b-c": 35
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "38fe09f9eeda7989"
+}

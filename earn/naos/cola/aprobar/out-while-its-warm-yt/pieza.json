@@ -1,0 +1,68 @@
+{
+  "slug": "out-while-its-warm-yt",
+  "titulo": "Dinner's ready and nobody is coming",
+  "clave": "2027-01-22|out-while-its-warm-yt",
+  "sale_utc": "2027-01-22T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "It can sit in there, says Mocho. Cella has a bow tie and a rose between her teeth, and takes the soufflé out while it is warm: a boat, a dance, a table for two. Then he tries a spoonful.\n\nFor the cook who calls three times.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Souffle #Dinner #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. At night, by a river full of lanterns, a soufflé rises in a green stove, and Mocho, a dark tabby, says: it can sit in there. Cella, a grey tabby with a bow tie and a rose between her teeth, says: out while it's warm. She takes the soufflé out like a date: a boat, a dance on a terrace full of candles, dinner for two. Mocho tries a spoonful and says: ...still hot. nice. Cella gives Mocho a long look, and in the end all the cats on the quay dance with their supper. The words say: me, taking it out while it's warm. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "out-while-its-warm",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "souffle",
+    "dinner",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She takes a soufflé out for a night on the town",
+    "c": "Who comes to the table last?",
+    "rotulo": "It's ready!"
+  },
+  "comentario_fijado": "What must be eaten the moment it is ready?"
+}

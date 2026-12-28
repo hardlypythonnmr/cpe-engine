@@ -1,0 +1,68 @@
+{
+  "slug": "water-on-first-yt",
+  "titulo": "I'll put the kettle on while you get here",
+  "clave": "2027-01-17|water-on-first-yt",
+  "sale_utc": "2027-01-17T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella puts a kettle on by a lake of lava and never looks up. Behind her come the first rain, the sea, the dinosaurs and the ice, and everybody who passes finds a cup of tea.\n\nFor whoever puts the water on before you ask.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #TeaTime #Dinosaurs #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. Cella, a grey tabby, puts a copper kettle on a crack in the rock beside a lake of lava. She never looks up while the world changes behind her: its steam turns into the first rain, then there is a sea, ferns, an ice age. A fish on legs, a long-necked dinosaur, a mammoth and at last two cats each find a cup of tea in front of them before they can ask. In the end they all have tea together at the lake under the Moon. The words say: me, water on before they ask. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "water-on-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "tea time",
+    "dinosaurs",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "One kettle, four billion years, everybody gets tea",
+    "c": "Who puts the kettle on at your place?",
+    "rotulo": "Some tea?"
+  },
+  "comentario_fijado": "Tea or coffee, and at what time?"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "blanket-on-the-seat-yt",
+  "titulo": "Are you cold? You can say so",
+  "clave": "2027-01-28|blanket-on-the-seat-yt",
+  "sale_utc": "2027-01-28T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A small passenger trembles on the night train, and one can see right through him. Cella finds a blanket, and now he is two eyes and a smile. After the tunnel the whole compartment is full of ghosts.\n\nFor whoever is cold and does not say it.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #CuteGhost #NightTrain #NAOS",
+  "sintetico": true,
+  "alt": "A night train in the snow: Cella, a grey tabby cat, sits on a red velvet seat beside a small cat one can see through, who trembles while ice flowers grow on the window; the words read: me: they'll ask if they're cold. Cella jumps up to the rack full of folded blankets and one falls over the ghost, who is now two ears, two eyes and a smile under a blanket; the words change to: blanket's out. ready for them. In a tunnel many eyes open in the dark, and when the light is back the compartment is full of ghosts in colourful blankets, with Cella in the middle. The conductor, a black and white cat, starts to shiver and gets Cella's own blanket. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "blanket-on-the-seat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cute ghost",
+    "night train",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A ghost was cold and nobody had asked",
+    "c": "Who never says that they are cold?",
+    "rotulo": "Are you cold?"
+  },
+  "comentario_fijado": "Who around you never asks for anything?"
+}

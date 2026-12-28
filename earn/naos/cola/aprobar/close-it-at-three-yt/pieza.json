@@ -1,0 +1,68 @@
+{
+  "slug": "close-it-at-three-yt",
+  "titulo": "Is it three yet? I want to go home",
+  "clave": "2027-01-15|close-it-at-three-yt",
+  "sale_utc": "2027-01-15T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella has her paw on the button, but it is 2:58, so she waits. At three every tree in the park folds up like an umbrella, and Brisa goes on reading inside one of them.\n\nFor whoever closes at the hour they said.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Autumn #EndOfTheWorkday #NAOS",
+  "sintetico": true,
+  "alt": "A sunny park in autumn. Cella, a grey tabby, has her paw on a red button on the trunk of a yellow tree, but the clock on its post says 2:58, so she waits. Brisa, a Siamese cat, is reading a book under a red tree. At 3:00 Cella presses, and every tree folds up like an umbrella; three birds fly off with suitcases and Brisa goes on reading inside the folded tree. Cella puts the trees in an umbrella stand, it begins to rain, and she opens the red one again for the two of them. The words read: me closing it at three. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "close-it-at-three",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "autumn",
+    "end of the workday",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat closes the whole park like an umbrella",
+    "c": "What time do you really stop working?",
+    "rotulo": "Closing time"
+  },
+  "comentario_fijado": "What do you never manage to close on time?"
+}

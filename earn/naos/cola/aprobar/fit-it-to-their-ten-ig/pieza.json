@@ -1,0 +1,54 @@
+{
+  "slug": "fit-it-to-their-ten-ig",
+  "titulo": "You have ten minutes? Then just one thing",
+  "clave": "2027-01-30|fit-it-to-their-ten-ig",
+  "sale_utc": "2027-01-30T18:35:00Z",
+  "caption": "You have ten minutes? Then just one thing\n\nFrac has ten minutes, and the plan is ten stones long. The last one is as high as a tower. Cella asks for just the first one, which is as small as her paw, and it takes all the others with it. The tenth had been standing in front of the sun.\n\nFit the ask to the minutes they have. The first thing gets done today, and it often moves the second.\n\nMore of this: link in bio.\n\n#naos #cella #domino #todolist #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Night on a red plain with baobab trees. Ten standing stones are numbered like a list, from a tiny one at the paws of Cella, a grey tabby, up to one as high as a tower. Frac, a black and white cat, points at an alarm clock and says: I have ten minutes. Cella puts her paw on the smallest stone and says: just the first one. It tips, and one stone after the other falls, until the last one goes down and the sun comes out behind it. Frac says: ...great. thanks! Then Cella tips over sideways, stiff as a stone, onto Frac, and Frac onto the clock. The words read: me fitting it to their ten. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "fit-it-to-their-ten",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

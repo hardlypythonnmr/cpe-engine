@@ -1,0 +1,69 @@
+{
+  "slug": "dj-p1-yt",
+  "titulo": "Everybody wants to be the DJ and nobody is dancing",
+  "clave": "2027-01-21|dj-p1-yt",
+  "sale_utc": "2027-01-21T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "\"everyone wants to be a DJ, no one wants to dance\" is an essay by the songwriter Dani Offline. She writes that when everyone is a DJ and nobody dances, the work has to get louder just to be seen.\n\nIn our film a cactus, a fish and the Moon are DJs too, and the dance floor stays empty until one cat sees from above what it really is.\n\nTo us, taking part, sharing with others, is spiritual, because we are all connected. So try this: go to the party, keep your phone in your pocket, and dance with the people there.\n\nEssay: Dani Offline, \"everyone wants to be a DJ, no one wants to dance\", offline soul, 11 Sep 2025: https://danioffline.substack.com/p/everyone-wants-to-be-a-dj-no-one\nHer quote in the video is in quotation marks. The sentences about taking part and parties, the \"try this\" and the closing question are ours: our words, our view. Dani Offline did not make or endorse this video.\n\nIf this touches something hard for you, free help is at findahelpline.com.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Dancefloor #DeepHouse #NAOS",
+  "sintetico": true,
+  "alt": "Night. Nine cats stand behind DJ desks with headphones on, around an empty dance floor. A ball of wool rolls across it and nobody looks up. A cactus, a fish in a bowl and the Moon are DJs too. Their desks rise on towers of loudspeakers until Cella, a grey tabby, is up among the stars where nobody can see her. In a short silence she looks down: the dance floor is a giant record. She jumps, lands on the beat, and the record begins to turn. One by one the others drop down to her, the Moon loses its headphones and becomes a mirror ball, and they all dance. Cella has no pocket, so her phone goes into Frac's dinner suit, and so do all the others. At dawn they walk home past a hopeful pillar box with nothing to post, and sleep in one bed under one blanket, their tails still swaying together at the foot of it. Captions follow the voice, with a small \"our words, our view\" tag on our sentences. Her quote, \"I am most happy when I feel myself exist beyond any fixed identity or role.\", appears with \"Dani Offline\" under it. End card: when did you last dance with people, phone away? and the credit, while a tail drums on a phone that lies face down.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dj-p1",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "57.29 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.1 LUFS, true peak -1.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "same voice, words, quote and credits as the version approved before (checked 26-nov-2026); only the picture is new"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "dancefloor",
+    "deep house",
+    "dj",
+    "cat animation",
+    "pixel art",
+    "cats dancing"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Nine cats, nine DJ desks, one empty dance floor",
+    "c": "When did you last dance with your phone away?",
+    "rotulo": "Nobody is dancing"
+  },
+  "comentario_fijado": "When did you last dance with people, phone away? Dani Offline's essay: https://danioffline.substack.com/p/everyone-wants-to-be-a-dj-no-one"
+}

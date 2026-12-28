@@ -1,0 +1,54 @@
+{
+  "slug": "they-wipe-the-table-ig",
+  "titulo": "They cooked for me and now they clean too",
+  "clave": "2027-01-28|they-wipe-the-table-ig",
+  "sale_utc": "2027-01-28T19:20:00Z",
+  "caption": "They cooked for me and now they clean too\n\nMocho cooks, and Mocho wipes the table too, before Cella can offer. She does what she can to help him with the last bit.\n\nClearing your own spot takes about ten seconds, and it is one of the things a host tends to notice.\n\nMore of this: link in bio.\n\n#naos #cella #dinnerguest #curling #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A very long table on the shore of a turquoise lake at night. Cella, a grey tabby, thanks Mocho, a dark tabby, for dinner, and he wipes the crumbs away. He wipes so well that she glides down the table on her belly like a curling stone, with her tail as the handle, and stops on a round mat. Then an orange stone, Mango, knocks her off the end, she glides away over the lake and comes back from the other side. Words on screen: them wiping the table after cooking for me. Thanks for dinner. Anytime. Got them. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "they-wipe-the-table",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

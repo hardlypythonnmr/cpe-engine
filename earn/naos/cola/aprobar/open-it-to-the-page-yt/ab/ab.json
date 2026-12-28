@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "open-it-to-the-page-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:35:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'm on page 42 and there's a ghost behind me",
+   "miniatura": "../portada.jpg",
+   "sha256": "eaf99e0f6320852558d95fb1547e6251be15c6f24fedf3d13c11c3aba5a10b0c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat falls through a book and brings everybody back",
+   "miniatura": "b.jpg",
+   "sha256": "6f61231e862f5cfe54f176cfd6d7f79e4b2b4f2dce2d152b2c4dbf28a79bceee",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/open-it-to-the-page.py@7.60s, no words",
+    "sha256_cuadro": "6f61231e862f5cfe54f176cfd6d7f79e4b2b4f2dce2d152b2c4dbf28a79bceee"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you use a bookmark?",
+   "miniatura": "c.jpg",
+   "sha256": "d0e630f9c7d8c00aa0967392acb8b78a557849462d2db2ce37cade87da22fa25",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Page 42",
+   "fuente": {
+    "origen": "engine/films/open-it-to-the-page.py@4.40s, label only",
+    "sha256_cuadro": "d0e630f9c7d8c00aa0967392acb8b78a557849462d2db2ce37cade87da22fa25"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 33,
+  "a-c": 32,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "444832bffe557e16"
+}

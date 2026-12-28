@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "close-it-at-three-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:36:00Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Is it three yet? I want to go home",
+   "miniatura": "../portada.jpg",
+   "sha256": "877aa30376725a0e427aa1efb72ecdad28c1b7672d3a9e035bd18c438a38c418"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat closes the whole park like an umbrella",
+   "miniatura": "b.jpg",
+   "sha256": "84a1e465c701a96c584de05ba3331139e139b32077c3e861d23aa6fd95fffddf",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/close-it-at-three.py@5.58s, no words",
+    "sha256_cuadro": "84a1e465c701a96c584de05ba3331139e139b32077c3e861d23aa6fd95fffddf"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What time do you really stop working?",
+   "miniatura": "c.jpg",
+   "sha256": "b874d6f3431d919f47727814fff191a4235fc3148e520a35fe44c9004569c352",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Closing time",
+   "fuente": {
+    "origen": "engine/films/close-it-at-three.py@2.70s, label only",
+    "sha256_cuadro": "b874d6f3431d919f47727814fff191a4235fc3148e520a35fe44c9004569c352"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 24,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1c14ad88be62b1d9"
+}

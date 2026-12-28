@@ -1,0 +1,68 @@
+{
+  "slug": "plant-in-for-the-night-yt",
+  "titulo": "I left my plant outside. Is it okay?",
+  "clave": "2027-01-31|plant-in-for-the-night-yt",
+  "sale_utc": "2027-01-31T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "It's fine out there, says Mango. Frost tonight, says Cella, and shakes the watering can. Her plant pricks up its leaves and gallops home over the chimneys. The others look in at the window.\n\nFor whoever goes back out for the plant.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Houseplants #ParisRoofs #NAOS",
+  "sintetico": true,
+  "alt": "Zinc roofs at night, with a small lit tower far away. Cella and Mango look out of an attic window, and on the ridge the houseplants sit like cats and sing. Mango says: it's fine out there. Cella shakes the watering can and says: frost tonight. Her plant, which has a collar with a bell, pricks up its leaves, gallops home over the chimneys and rubs its frosty leaves over her face. Then a thistle in a tin can stands on the window sill, and Mango says: ...ok. in it goes. At night Cella sleeps beside her plant, and Mango sits very still in the armchair with the thistle asleep on his lap, while the other plants look in at the frosty window. The words read: me, bringing it in for the night. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "plant-in-for-the-night",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "houseplants",
+    "paris roofs",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The plant hears \"frost\" and gallops home over the roofs",
+    "c": "Do your plants have names?",
+    "rotulo": "Frost tonight"
+  },
+  "comentario_fijado": "Which of your plants would come if you called it?"
+}

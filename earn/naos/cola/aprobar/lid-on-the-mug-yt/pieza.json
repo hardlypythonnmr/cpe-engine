@@ -1,0 +1,68 @@
+{
+  "slug": "lid-on-the-mug-yt",
+  "titulo": "My tea is always cold when I remember it",
+  "clave": "2027-01-20|lid-on-the-mug-yt",
+  "sale_utc": "2027-01-20T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella drinks a whole mug of hot tea, steam comes out of her ears, and she puts the lid on her own head. Twenty minutes later the teapot has icicles, so the waiter pours the tea from Cella.\n\nFor whoever finds the tea an hour later.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Tea #NightTrain #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. In the dining car of a night train, Cella, a grey tabby, drinks a whole mug of hot tea. Steam shoots out of both her ears until she puts the lid of the mug on her own head. Twenty minutes later the teapot next to her has icicles, so the waiter takes Cella by the tail and pours: hot tea comes out of her paw. At the end he has her in one paw and a cream kitten with a small lid, who gives the milk, in the other. The words say: me, keeping it hot. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "lid-on-the-mug",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "tea",
+    "night train",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Steam comes out of her ears, so she puts the lid on",
+    "c": "How many cold teas are standing around at your place?",
+    "rotulo": "Cold again"
+  },
+  "comentario_fijado": "Where did you find your last cold tea?"
+}

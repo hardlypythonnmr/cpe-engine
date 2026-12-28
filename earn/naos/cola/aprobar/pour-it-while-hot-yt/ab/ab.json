@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "pour-it-while-hot-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:39:17Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'll have my soup later",
+   "miniatura": "../portada.jpg",
+   "sha256": "65c73db518b3c14544cc4d7c21e7ce5563b8536dc206b649203659affa976f08"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "There's a penguin at the bottom of the cold soup",
+   "miniatura": "b.jpg",
+   "sha256": "cdfd1d65cf5ba049d8993ef114c56ed94fb06ec355a3c6bba0449fc63ffffc2c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/pour-it-while-hot.py@5.58s, no words",
+    "sha256_cuadro": "cdfd1d65cf5ba049d8993ef114c56ed94fb06ec355a3c6bba0449fc63ffffc2c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you eat it hot or do you forget it?",
+   "miniatura": "c.jpg",
+   "sha256": "3fe67f2973ffa4e1b3c5f3a7faf6fca50f690b5090f1500267173de1e1ea15bb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Maybe later",
+   "fuente": {
+    "origen": "engine/films/pour-it-while-hot.py@2.70s, label only",
+    "sha256_cuadro": "3fe67f2973ffa4e1b3c5f3a7faf6fca50f690b5090f1500267173de1e1ea15bb"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 28,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "cbfa45b26ec8f19e"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "fill-it-in-while-you-wait-yt",
+  "titulo": "The form has a box for your face",
+  "clave": "2027-01-13|fill-it-in-while-you-wait-yt",
+  "sale_utc": "2027-01-13T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The queue goes back to the horizon and the full Moon calls the numbers. Cella fills in form No. 7 with herself: face, chest, belly, feet. The clerk stamps her forehead and she leaves as four cubes on eight legs.\n\nFor whoever arrives with the form already filled in.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Paperwork #WaitingInLine #NAOS",
+  "sintetico": true,
+  "alt": "A savanna at night with a snow mountain and a big full Moon that says now: 5. A line of cats goes back to the horizon. In front stands a form as tall as a door, No. 7, with four empty boxes, and Cella the tabby has put her face in the first one. She runs down into the other boxes like something poured in, chest, belly, feet, and each box gets a green check mark while the Moon turns to 6 and to 7. The clerk stamps a red paw on her forehead, dead serious on both sides. He pulls the form off, she stands there as four cubes with a face on top, falls over in a row and walks away on eight short legs. The last picture is a caravan of square cats in front of the Moon. Words: 'me filling it in while I wait', then 'Choose friction.'",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "fill-it-in-while-you-wait",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "paperwork",
+    "waiting in line",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat pours herself into a form as tall as a door",
+    "c": "Do you fill it in while you wait?",
+    "rotulo": "Next, please"
+  },
+  "comentario_fijado": "What was the strangest question on a form?"
+}

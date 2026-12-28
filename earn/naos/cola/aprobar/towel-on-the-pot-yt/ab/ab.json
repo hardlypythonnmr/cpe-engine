@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "towel-on-the-pot-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:39:52Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Dinner's getting cold. Where are you?",
+   "miniatura": "../portada.jpg",
+   "sha256": "73ddbc50fd8352e2106e41c996aa5d681f8cc520840a0b62cd30ca900910033f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The soup is the champion and she is the coach",
+   "miniatura": "b.jpg",
+   "sha256": "11e89497e3653e6b93b47ed76ec15ee51a198ebfffc33d2ed9d4651ab2e6cb39",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/towel-on-the-pot.py@5.58s, no words",
+    "sha256_cuadro": "11e89497e3653e6b93b47ed76ec15ee51a198ebfffc33d2ed9d4651ab2e6cb39"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How do you keep it warm for the last one?",
+   "miniatura": "c.jpg",
+   "sha256": "d5b1333507f4bcb747855b76e33b895dc6f2ed837380e04c828cfa6cbed52c48",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Where are you?",
+   "fuente": {
+    "origen": "engine/films/towel-on-the-pot.py@2.70s, label only",
+    "sha256_cuadro": "d5b1333507f4bcb747855b76e33b895dc6f2ed837380e04c828cfa6cbed52c48"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 22,
+  "a-c": 17,
+  "b-c": 35
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f833a616683f3316"
+}

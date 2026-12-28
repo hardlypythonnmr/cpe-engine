@@ -1,0 +1,54 @@
+{
+  "slug": "day-2027-01-21-grandmothers-ig",
+  "titulo": "Grandmother's Day in Poland: why grandfather waits until tomorrow",
+  "clave": "2027-01-21|day-2027-01-21-grandmothers-ig",
+  "sale_utc": "2027-01-21T16:20:00Z",
+  "caption": "Grandmother's Day in Poland: why grandfather waits until tomorrow\n\nToday is Grandmother's Day in Poland. Grandfather's Day is tomorrow. In 1965 a reporter in Poznań gave a cake to an actress who was playing a grandmother and said it was her day, and in 1966 a Warsaw paper declared the date. The grandfather in this house is a clock, and he does not like to wait. Sources: Radio Kraków, TVP Info, Głos Wielkopolski, Interia.\n\nMore of this: link in bio.\n\n#naos #cella #grandmothersdaypoland #dzienbabci #dziendziadka",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. A long-case clock leans over a white cake with the words Dla Babci, and Cella, a grey tabby cat, guards it from the other side of the table. On a stage a calico cat in an armchair gets the same cake, and a newspaper prints the day. At home paper cards open and close as if they were reciting. The clock turns its own hands until it is the next day and eats half the cake, and Cella turns them back.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-21-grandmothers",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.33 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.8 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-21-grandmothers/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

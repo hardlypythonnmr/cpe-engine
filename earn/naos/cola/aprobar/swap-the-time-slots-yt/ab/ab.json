@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "swap-the-time-slots-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:36:13Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I can't do three in the morning",
+   "miniatura": "../portada.jpg",
+   "sha256": "060ec39418828d3fa55f4957d8c2053ad61c62a8d0b22413c440468cd7d84c4c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She trades him her morning, sun and all",
+   "miniatura": "b.jpg",
+   "sha256": "8d999a3b057fff5ea1cfcb3f0a0934d09cefbd03582d3b43c0b181b23d9a566b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/swap-the-time-slots.py@5.58s, no words",
+    "sha256_cuadro": "8d999a3b057fff5ea1cfcb3f0a0934d09cefbd03582d3b43c0b181b23d9a566b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who swapped a shift with you?",
+   "miniatura": "c.jpg",
+   "sha256": "8bb60718ae75259975251da7bc5b2c929b70b677ad5a66943c11fa01398cc66a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Take my nine",
+   "fuente": {
+    "origen": "engine/films/swap-the-time-slots.py@2.70s, label only",
+    "sha256_cuadro": "8bb60718ae75259975251da7bc5b2c929b70b677ad5a66943c11fa01398cc66a"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 12,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "74de65375fd07e18"
+}

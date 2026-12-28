@@ -1,0 +1,54 @@
+{
+  "slug": "three-kinds-of-listening-ig",
+  "titulo": "I had a rough day. Can I just talk?",
+  "clave": "2027-01-27|three-kinds-of-listening-ig",
+  "sale_utc": "2027-01-27T14:05:00Z",
+  "caption": "I had a rough day. Can I just talk?\n\n\"Rough day.\" Mocho says mm-hm to the phone. Mango has a solution with a spring in it. And Cella says go on, and grows until she is one of the mountains.\n\nWhich one do you need after a rough day?\n\nFor whoever stays until the end of the story.\n\nMore of this: link in bio.\n\n#naos #cella #listening #roughday #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Brisa, a Siamese cat, says three times: rough day. The nodder: Mocho rocks in a chair with a phone and says mm-hm. The fixer: Mango says just quit, and an ejector seat shoots her through the roof. The stayer: Cella, a grey tabby, says go on, and grows until she is as big as the snowy mountain behind her, with Brisa talking on her back under the Moon. Three kinds of listening. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "three-kinds-of-listening",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

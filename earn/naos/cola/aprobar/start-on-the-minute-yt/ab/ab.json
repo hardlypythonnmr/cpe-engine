@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "start-on-the-minute-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:35:17Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "It's two o'clock. Do we wait for her?",
+   "miniatura": "../portada.jpg",
+   "sha256": "8c6e1aaca910c5e6d7d6c1a69220461adf4d88ad10dc8aa4270208cd5ab895c6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat jumps on an empty pole and is the horse",
+   "miniatura": "b.jpg",
+   "sha256": "478e857f3c9cca7264c108b86f2feb1a15e985c7d66ea2f700d03b929021b1db",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/start-on-the-minute.py@5.58s, no words",
+    "sha256_cuadro": "478e857f3c9cca7264c108b86f2feb1a15e985c7d66ea2f700d03b929021b1db"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you start on time or wait for one more?",
+   "miniatura": "c.jpg",
+   "sha256": "5539fdbd7c3088e96ba7d133f45812562aa686a7253a88af599472463708899d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's two",
+   "fuente": {
+    "origen": "engine/films/start-on-the-minute.py@2.70s, label only",
+    "sha256_cuadro": "5539fdbd7c3088e96ba7d133f45812562aa686a7253a88af599472463708899d"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 17,
+  "a-c": 16,
+  "b-c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "43dda7f8735a58cd"
+}

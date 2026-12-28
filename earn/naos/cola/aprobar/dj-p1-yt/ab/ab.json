@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dj-p1-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:39:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Everybody wants to be the DJ and nobody is dancing",
+   "miniatura": "../portada.jpg",
+   "sha256": "c079b4ff2177a5e7b758a6e17c747573894366103e0edc645235572dec449da7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Nine cats, nine DJ desks, one empty dance floor",
+   "miniatura": "b.jpg",
+   "sha256": "ef14313ba795517d5a62258c12431e50b4bb2be13844c0f800dbf9f162020df6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dj-p1.py@30.00s, no words",
+    "sha256_cuadro": "ef14313ba795517d5a62258c12431e50b4bb2be13844c0f800dbf9f162020df6"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "When did you last dance with your phone away?",
+   "miniatura": "c.jpg",
+   "sha256": "e0cc998e3e08c360df8b8bbfda7cdc15a703544352456efc9ac801112b5a376b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Nobody is dancing",
+   "fuente": {
+    "origen": "engine/films/dj-p1.py@12.00s, label only",
+    "sha256_cuadro": "e0cc998e3e08c360df8b8bbfda7cdc15a703544352456efc9ac801112b5a376b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 27,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "22c06aa2219127df"
+}

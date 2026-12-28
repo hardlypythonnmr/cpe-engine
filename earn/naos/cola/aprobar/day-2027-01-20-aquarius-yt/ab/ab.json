@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-20-aquarius-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:37:30Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Aquarius season 2027, from 20 January: why it is an air sign",
+   "miniatura": "../portada.jpg",
+   "sha256": "f15522a53e69b25668971a8fa6133909fd124f789c17ed526633523360dfbed8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The Sun enters Aquarius and reaches Capricornus on the same day",
+   "miniatura": "b.jpg",
+   "sha256": "0b09795e24f877317a1d22bd54f0f0251898174ddf5778d6b015a0e4683e3e43",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-20-aquarius.py@24.90s, no words",
+    "sha256_cuadro": "0b09795e24f877317a1d22bd54f0f0251898174ddf5778d6b015a0e4683e3e43"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who is the air sign in your house?",
+   "miniatura": "c.jpg",
+   "sha256": "e1455600a1c39a135085c736822d282bf83b68115221161600d4a7448439ca60",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "a jug of air",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-20-aquarius.py@19.90s, label only",
+    "sha256_cuadro": "e1455600a1c39a135085c736822d282bf83b68115221161600d4a7448439ca60"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 30,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ceeef6b73c5e92f1"
+}

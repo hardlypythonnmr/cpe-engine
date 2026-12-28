@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "bag-in-and-shut-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:39:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Can you open the door? My hands are full",
+   "miniatura": "../portada.jpg",
+   "sha256": "8c6b26606ecfe00b3d48acd43093e5cdfec38ddf362aaced6c26dbae31dc4059"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A bag of groceries lands like a plane",
+   "miniatura": "b.jpg",
+   "sha256": "c2f967856c5c0ed5ddf6bb9acb3391bbf6e6244bf320b77e30e370f081297ab3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/bag-in-and-shut.py@5.58s, no words",
+    "sha256_cuadro": "c2f967856c5c0ed5ddf6bb9acb3391bbf6e6244bf320b77e30e370f081297ab3"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you go twice or carry it all at once?",
+   "miniatura": "c.jpg",
+   "sha256": "34ad94d9b7d944dff1943aa62f9929d0415d216cadc5965f591bfe9140ba4477",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Hands full",
+   "fuente": {
+    "origen": "engine/films/bag-in-and-shut.py@2.70s, label only",
+    "sha256_cuadro": "34ad94d9b7d944dff1943aa62f9929d0415d216cadc5965f591bfe9140ba4477"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 34,
+  "a-c": 36,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "72b7a856685bb590"
+}

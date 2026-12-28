@@ -1,0 +1,68 @@
+{
+  "slug": "wifi-on-a-card-yt",
+  "titulo": "What's the wifi password?",
+  "clave": "2027-01-16|wifi-on-a-card-yt",
+  "sale_utc": "2027-01-16T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella rolls down a hill of wheat like a ballpoint pen and writes oak42. A flying saucer comes down, and the visitor opens his mouth to ask. She only points at the hill, and he has full signal.\n\nFor the host who tells you before you ask.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WifiPassword #Ufo #NAOS",
+  "sintetico": true,
+  "alt": "Evening over a hill of ripe wheat that looks like a giant card with the word Wi-Fi pressed into it. Cella, a grey tabby cat with an ear of wheat behind her ear, rolls herself up into a ball and writes oak42 across the hill like a ballpoint pen. A flying saucer arrives with a pink hairless cat in it, who is about to ask, and Cella raises a paw to the hill. The visitor gets a full signal, comes down and dances with her, and the mountains dance too. The words read: me writing the wifi before they ask. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "wifi-on-a-card",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "wifi password",
+    "ufo",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat writes the password across a whole hill",
+    "c": "What do you ask first when you arrive?",
+    "rotulo": "The password?"
+  },
+  "comentario_fijado": "What is the silliest wifi name you have seen?"
+}

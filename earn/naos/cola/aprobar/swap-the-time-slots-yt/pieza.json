@@ -1,0 +1,68 @@
+{
+  "slug": "swap-the-time-slots-yt",
+  "titulo": "I can't do three in the morning",
+  "clave": "2027-01-16|swap-the-time-slots-yt",
+  "sale_utc": "2027-01-16T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Behind one door it is nine in the morning, behind the other three at night, with snow in the tub. Swap, says Cella, take my nine. The doors slide past each other and the sun goes over to Pepino.\n\nFor whoever takes your bad shift.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #ShiftWork #Friends #NAOS",
+  "sintetico": true,
+  "alt": "A bath house with two sliding doors side by side. Behind the left one it is nine in the morning and Cella, a grey tabby, sits in a steaming tub in the sun. Behind the right one it is three at night and Pepino, a pink hairless cat, sits in a frozen tub with snow on his head and says: I can't do three. Cella hops out and says: swap, take my nine. The doors slide past each other, and the morning goes over to him. He thaws and says: ...ok. thank you! Cella now has the night: in the dark half she gallops, and as soon as she steps over the line into the morning she strolls like a lady. The words read: me trading my time for theirs. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "swap-the-time-slots",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "shift work",
+    "friends",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She trades him her morning, sun and all",
+    "c": "Who swapped a shift with you?",
+    "rotulo": "Take my nine"
+  },
+  "comentario_fijado": "Which hour would you give away?"
+}

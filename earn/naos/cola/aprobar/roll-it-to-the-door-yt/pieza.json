@@ -1,0 +1,68 @@
+{
+  "slug": "roll-it-to-the-door-yt",
+  "titulo": "There's a draft. Can you feel it?",
+  "clave": "2027-01-18|roll-it-to-the-door-yt",
+  "sale_utc": "2027-01-18T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "The storm comes in under the door and Pepino hangs from the stove pipe like a flag. Cella pushes a rolled towel into the gap, and it is quiet. Then the towel fills with wind and goes out dancing through the roof.\n\nFor whoever finds the gap where the cold comes in.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #WinterStorm #Cozy #NAOS",
+  "sintetico": true,
+  "alt": "A mountain hut in a snowstorm at night, cut open so that one can see the room inside. The wind rushes in under the door and Pepino, a cat without fur, hangs from the stove pipe like a flag. Cella pushes a rolled towel against the wind until it sits in the gap, and the room is quiet and warm. Then the towel fills with wind and shoots up through the roof as a long dancing tube with a cat's face, with Cella lying on its head. Other huts on the mountain send up dancing tubes too, and at last a giant one rises behind them. The words read: me, rolling it against the draft. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "roll-it-to-the-door",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "winter storm",
+    "cozy",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A rolled towel gets up and dances over the roof",
+    "c": "How do you stop the draft at your place?",
+    "rotulo": "So cold"
+  },
+  "comentario_fijado": "Where does the cold come in at your place?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "cover-the-plant-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:37:19Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "It's only one cold night. The plant will be fine",
+   "miniatura": "../portada.jpg",
+   "sha256": "0b01dc10ac8d20c68bee1f043e91c7c8368921c7bbe04a4f6e8528034b77fbe7"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The frost comes in for a cup of tea",
+   "miniatura": "b.jpg",
+   "sha256": "abcc60b130109fa098d0b39026d127b40245555bd0c974d886a6a76165719b1e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/cover-the-plant.py@5.58s, no words",
+    "sha256_cuadro": "abcc60b130109fa098d0b39026d127b40245555bd0c974d886a6a76165719b1e"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which plant did you forget outside?",
+   "miniatura": "c.jpg",
+   "sha256": "d2d93dec95890b79b3aeec9faefad408c868275fe965193fe004c2afe143d93c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "One cold night",
+   "fuente": {
+    "origen": "engine/films/cover-the-plant.py@2.70s, label only",
+    "sha256_cuadro": "d2d93dec95890b79b3aeec9faefad408c868275fe965193fe004c2afe143d93c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 30,
+  "b-c": 35
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "881ed522f742a814"
+}

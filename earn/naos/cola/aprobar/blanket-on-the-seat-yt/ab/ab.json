@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "blanket-on-the-seat-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:39:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Are you cold? You can say so",
+   "miniatura": "../portada.jpg",
+   "sha256": "67e7f3ea9bd3c7d4895d0157a7fc2636f285ea926a02ecc804ffe6fba8ce0454"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A ghost was cold and nobody had asked",
+   "miniatura": "b.jpg",
+   "sha256": "ccff0f4c43692dcb1d9c8f862cb53d94056a54c54d989dd6a426c77c10ab1712",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/blanket-on-the-seat.py@6.60s, no words",
+    "sha256_cuadro": "ccff0f4c43692dcb1d9c8f862cb53d94056a54c54d989dd6a426c77c10ab1712"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who never says that they are cold?",
+   "miniatura": "c.jpg",
+   "sha256": "c7a73948d60c92cd3db66bbf01e51b50df19888cd01e1e58f1c742016ac3f1bc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Are you cold?",
+   "fuente": {
+    "origen": "engine/films/blanket-on-the-seat.py@3.90s, label only",
+    "sha256_cuadro": "c7a73948d60c92cd3db66bbf01e51b50df19888cd01e1e58f1c742016ac3f1bc"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 19,
+  "a-c": 35,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6a0e5f35718bda38"
+}

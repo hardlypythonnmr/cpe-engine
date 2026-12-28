@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "roll-it-to-the-door-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:37:04Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "There's a draft. Can you feel it?",
+   "miniatura": "../portada.jpg",
+   "sha256": "b127f41252887da13fc350eea7ab44d514c17b2bb2e0cfba8dc9a94f58c04a60"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A rolled towel gets up and dances over the roof",
+   "miniatura": "b.jpg",
+   "sha256": "40b96da4e46f1b2af3b96f5b7b6ecbf24d09302face241ffeda656a1c78b20e8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/roll-it-to-the-door.py@5.58s, no words",
+    "sha256_cuadro": "40b96da4e46f1b2af3b96f5b7b6ecbf24d09302face241ffeda656a1c78b20e8"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How do you stop the draft at your place?",
+   "miniatura": "c.jpg",
+   "sha256": "aa56f94c26ed99ac87aaaae21f515bde35e865d9a7ba2461964436e9a41b756c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "So cold",
+   "fuente": {
+    "origen": "engine/films/roll-it-to-the-door.py@2.70s, label only",
+    "sha256_cuadro": "aa56f94c26ed99ac87aaaae21f515bde35e865d9a7ba2461964436e9a41b756c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 20,
+  "a-c": 25,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "29068696d92e835b"
+}

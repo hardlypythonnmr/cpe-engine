@@ -1,0 +1,54 @@
+{
+  "slug": "walk-then-bye-ig",
+  "titulo": "Everybody is still talking. How do I leave now?",
+  "clave": "2027-01-31|walk-then-bye-ig",
+  "sale_utc": "2027-01-31T20:05:00Z",
+  "caption": "Everybody is still talking. How do I leave now?\n\nThe door was open. Cella walked past it, out of the picture, and said bye from the black between two frames.\n\nPeople tend to remember how a visit ended more than how the middle went. Nona, Frac and Arepa will remember this one.\n\nMore of this: link in bio.\n\n#naos #cella #sayinggoodbye #party #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, walks through a living room past her friends on the sofa. The front door swings open for her, but she walks past it, hops over the edge of the picture into the black and says bye from there. The view pulls back: it is a strip of film, and in every gap between two pictures a Cella is sitting. Then they all hop into the next picture, where the same friends are waiting.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "walk-then-bye",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -1.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

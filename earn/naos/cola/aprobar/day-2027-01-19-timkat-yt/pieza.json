@@ -1,0 +1,75 @@
+{
+  "slug": "day-2027-01-19-timkat-yt",
+  "titulo": "What is Timkat? Ethiopia's Epiphany in Gondar, 19 January",
+  "clave": "2027-01-19|day-2027-01-19-timkat-yt",
+  "sale_utc": "2027-01-19T15:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Timkat is the Epiphany of the Ethiopian Orthodox Church, on 19 January. It recalls the baptism of Jesus in the River Jordan. In Gondar a river fills the old bath of King Fasilides, the blessed water is sprinkled on the people, and then many jump in. In some places young men throw lemons at women they like. Cella heard that everyone gets wet and brought an umbrella.\n\nSources:\nhttps://www.timeanddate.com/holidays/ethiopia/2027\nhttps://time.et/holidays\nhttps://blogs.loc.gov/international-collections/2022/01/epiphany-and-timkat-in-ethiopia-the-city-of-gondar-hosts-annual-epiphany-celebrations/\nhttps://ich.unesco.org/en/RL/timkat-ethiopian-epiphany-01491\nhttps://worldweather.wmo.int/en/city.html?cityId=1921\nhttps://st-takla.org/Ethiopia/05-North-Ethiopia-June-2008/172-Gondar-Castles.html\nhttps://whc.unesco.org/en/list/19/\nhttps://de.wikipedia.org/wiki/Timkat\nhttps://www.voanews.com/a/africa_ethiopians-look-love-during-orthodox-epiphany-celebration/6182915.html\nhttps://www.ena.et/en/?p=5529\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Timkat #Timket #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat, sits beside a stone pool with a small castle in it and holds a coral umbrella with her tail under a blue sky. The pool is dry, then a river fills it and the umbrella floats her up like a boat. Splashes and a lemon reach her from every side except from above, until a wave from the pool soaks her while Mango, an orange cat, sits dry under her umbrella.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-19-timkat",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.7 LUFS, true peak -1.2 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-19-timkat/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Timkat",
+    "Timket",
+    "Ethiopian Epiphany",
+    "Gondar",
+    "Fasilides Bath",
+    "Ethiopia",
+    "Ethiopian Orthodox",
+    "19 January",
+    "holiday traditions",
+    "world traditions",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "This pool in Gondar is dry until a river fills it for one feast",
+    "c": "When does your whole town get wet on purpose?",
+    "rotulo": "everyone gets wet"
+  },
+  "comentario_fijado": "Is there a day when your whole town gets wet? Tell us where."
+}

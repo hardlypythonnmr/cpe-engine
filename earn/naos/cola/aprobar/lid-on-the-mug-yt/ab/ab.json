@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "lid-on-the-mug-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:37:35Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "My tea is always cold when I remember it",
+   "miniatura": "../portada.jpg",
+   "sha256": "f79a3d0f8c9ecd13fba73354e7a6ba2897a3a606f60836c295f94f46fc10d1e0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Steam comes out of her ears, so she puts the lid on",
+   "miniatura": "b.jpg",
+   "sha256": "0a40af6b4ea97bb12b69f41455725821c72c0b36e872746cad061360df933fcb",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/lid-on-the-mug.py@5.58s, no words",
+    "sha256_cuadro": "0a40af6b4ea97bb12b69f41455725821c72c0b36e872746cad061360df933fcb"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How many cold teas are standing around at your place?",
+   "miniatura": "c.jpg",
+   "sha256": "f79da5d5ce4e04e3d1abb4ef855448a6fc7e46daf1fdaf7659e0c78573c97e84",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Cold again",
+   "fuente": {
+    "origen": "engine/films/lid-on-the-mug.py@2.70s, label only",
+    "sha256_cuadro": "f79da5d5ce4e04e3d1abb4ef855448a6fc7e46daf1fdaf7659e0c78573c97e84"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 39,
+  "a-c": 34,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ace1e8273f86231c"
+}

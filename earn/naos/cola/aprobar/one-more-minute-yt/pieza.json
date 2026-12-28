@@ -1,0 +1,68 @@
+{
+  "slug": "one-more-minute-yt",
+  "titulo": "Lukewarm is fine. I don't want to bother you",
+  "clave": "2027-01-18|one-more-minute-yt",
+  "sale_utc": "2027-01-18T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Pepino shivers in a small tub and says that lukewarm is fine. One more minute, says Cella, and the hot spring boils. She comes out of the steam as a ball of fluff, with room for five.\n\nFor whoever warms it up one more minute.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #HotSpring #Winter #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. A hot spring in the snow at night. Cella, a grey tabby, sits in the hot water with a bowl of soup on her head. Pepino, a bald pink cat, shivers in a small tub beside her and says: lukewarm is fine. She answers: one more minute. The water boils, there is a cloud of steam, and she comes out of it as one enormous ball of fluff. Pepino jumps into the fluff and says: ...steaming. better. Then four more cats look out of it. The words say: me, one more minute on the heat. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "one-more-minute",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -3.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "hot spring",
+    "winter",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat comes out of the steam as one big ball of fluff",
+    "c": "Do you eat it lukewarm or warm it up again?",
+    "rotulo": "It's fine"
+  },
+  "comentario_fijado": "What do you eat cold because you are too lazy to wait?"
+}

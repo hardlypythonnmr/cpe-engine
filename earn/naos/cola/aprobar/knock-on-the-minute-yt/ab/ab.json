@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "knock-on-the-minute-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:36:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'm eight minutes early. Do I knock?",
+   "miniatura": "../portada.jpg",
+   "sha256": "6a058c1afdeb926f220d2ff0784ee634553d48d3df72406edff4bf86bec20ff3"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two o'clock comes swimming over the lake",
+   "miniatura": "b.jpg",
+   "sha256": "fdaad7d6bbc6c7cdf5680eb7e90aec7ead3ae36efa18ff95a4f00289221c4474",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/knock-on-the-minute.py@5.58s, no words",
+    "sha256_cuadro": "fdaad7d6bbc6c7cdf5680eb7e90aec7ead3ae36efa18ff95a4f00289221c4474"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you ring the bell when you're early?",
+   "miniatura": "c.jpg",
+   "sha256": "320e667212fe9196477d5968b4587a912f91d538195b2d5bbac1fa26bc025ce1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Too early?",
+   "fuente": {
+    "origen": "engine/films/knock-on-the-minute.py@2.70s, label only",
+    "sha256_cuadro": "320e667212fe9196477d5968b4587a912f91d538195b2d5bbac1fa26bc025ce1"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 20,
+  "a-c": 26,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8baa038a6417bcff"
+}

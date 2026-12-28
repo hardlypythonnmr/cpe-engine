@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "answer-on-top-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:35:25Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Just tell me: is it yes or no?",
+   "miniatura": "../portada.jpg",
+   "sha256": "5eef5a5edb7e26805b9c775b1cdaef5de25da64e37861bffaa1e0bfba3c36e15"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat turns a whole iceberg over to find the answer",
+   "miniatura": "b.jpg",
+   "sha256": "4c5675f74323c385d2c4008a4cad0575c539de39a632f5d89b58018754a9cc66",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/answer-on-top.py@5.58s, no words",
+    "sha256_cuadro": "4c5675f74323c385d2c4008a4cad0575c539de39a632f5d89b58018754a9cc66"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you say the answer first or last?",
+   "miniatura": "c.jpg",
+   "sha256": "e4e6464e715f765847127b68410c55f38c3276f826f4448f810e80dc43fab098",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Yes or no?",
+   "fuente": {
+    "origen": "engine/films/answer-on-top.py@2.70s, label only",
+    "sha256_cuadro": "e4e6464e715f765847127b68410c55f38c3276f826f4448f810e80dc43fab098"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 25,
+  "a-c": 17,
+  "b-c": 20
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5c46a162ea1f045b"
+}

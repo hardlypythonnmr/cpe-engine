@@ -1,0 +1,74 @@
+{
+  "slug": "day-2027-01-21-grandmothers-yt",
+  "titulo": "Grandmother's Day in Poland: why grandfather waits until tomorrow",
+  "clave": "2027-01-21|day-2027-01-21-grandmothers-yt",
+  "sale_utc": "2027-01-21T15:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "In Poland 21 January is Grandmother's Day, Dzień Babci, and Grandfather's Day follows on 22 January. A weekly magazine had asked for such a day in 1964. In 1965 a newspaper reporter in Poznań gave a cake to an actress who was playing a grandmother and told her it was Grandmother's Day; in 1966 a newspaper declared the date. Today children bring hand-made cards and recite poems. Cella guards the cake, and the grandfather in this house is a clock. On the same date Bulgaria has its Midwives' Day, which goes back to Babinden, the day of the baba: the word means both grandmother and midwife.\n\nSources:\nhttps://www.kalbi.pl/dzien-babci\nhttps://radiokrakow.pl/wiadomosci/dzis-dzien-babci-jutro-dzien-dziadka-najlepsze-zyczenia/16509\nhttps://www.kalbi.pl/dzien-dziadka\nhttps://www.tvp.info/91120692/dzien-babci-i-dzien-dziadka-2026-kiedy-obchodzimy-data-historia\nhttp://wiadomosci.wp.pl/dzien-babci-wymyslono-w-poznaniu-6037115476231297a\nhttps://wydarzenia.interia.pl/ciekawostki/news-swietujemy-juz-od-szesciu-dekad-kiedy-wypada-dzien-babci-202,nId,22509143\nhttps://pl.wikipedia.org/wiki/Dzie%C5%84_Babci\nhttps://samorzad.gov.pl/web/zs-kostomloty-drugie/dzien-babci-i-dziadka\nhttps://artykuly.poloniusz.pl/kiedy-obchodzimy-dzien-babci-i-dziadka-na-swiecie/\nhttps://nsi.bg/en/news/january-21-midwife-s-day-in-bulgaria-1076\nhttps://en.wikipedia.org/wiki/Babinden\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #GrandmothersDayPoland #DzienBabci #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. A long-case clock leans over a white cake with the words Dla Babci, and Cella, a grey tabby cat, guards it from the other side of the table. On a stage a calico cat in an armchair gets the same cake, and a newspaper prints the day. At home paper cards open and close as if they were reciting. The clock turns its own hands until it is the next day and eats half the cake, and Cella turns them back.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "day-2027-01-21-grandmothers",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "33.33 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.8 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/day-2027-01-21-grandmothers/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Grandmother's Day Poland",
+    "Dzień Babci",
+    "Dzień Dziadka",
+    "21 January",
+    "Polish traditions",
+    "Poznań",
+    "grandparents day",
+    "pixel art",
+    "Cella",
+    "Poland",
+    "grandfather clock"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Poland's Grandmother's Day and the cake on a stage in 1965",
+    "c": "Who gets the first slice of cake in your house?",
+    "rotulo": "grandfather waits"
+  },
+  "comentario_fijado": "Who gets the first slice of cake in your house?"
+}

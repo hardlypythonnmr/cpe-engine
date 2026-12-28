@@ -1,0 +1,68 @@
+{
+  "slug": "answer-on-top-yt",
+  "titulo": "Just tell me: is it yes or no?",
+  "clave": "2027-01-14|answer-on-top-yt",
+  "sale_utc": "2027-01-14T17:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Pepino waits in a small boat and slowly turns to ice while Cella explains. The yes is at the very bottom of the iceberg, upside down. So she turns the whole iceberg over until it stands on top.\n\nFor whoever says the answer first.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #LongEmails #Iceberg #NAOS",
+  "sintetico": true,
+  "alt": "A polar sea at sunset, seen above and below the water. Cella, a grey tabby, sits on the tip of an iceberg and explains; Pepino, a pink cat without fur, waits in a small boat with Tue? on its sail and slowly turns to ice. The ice under the water is full of lines, and at the very bottom, upside down, there is a golden yes. Cella looks down, jumps on the edge and turns the whole iceberg over, walking on it until the yes stands on top. Pepino thaws and sails off happily. Then Cella puts on a round glass bowl, dives and explains the lines to three small fish, and Pepino comes back with a bowl of his own to listen. The words read: me: let me explain first. answer first. then why. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "answer-on-top",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.4 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "long emails",
+    "iceberg",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat turns a whole iceberg over to find the answer",
+    "c": "Do you say the answer first or last?",
+    "rotulo": "Yes or no?"
+  },
+  "comentario_fijado": "Who needs an hour to say yes?"
+}

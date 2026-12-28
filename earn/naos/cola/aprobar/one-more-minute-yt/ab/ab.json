@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "one-more-minute-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:36:51Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Lukewarm is fine. I don't want to bother you",
+   "miniatura": "../portada.jpg",
+   "sha256": "c333d42ceff053c12bc1f581f8c889d3710812fd8f1efb3b1bbfe1c51de7755e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat comes out of the steam as one big ball of fluff",
+   "miniatura": "b.jpg",
+   "sha256": "228617de1d039428a9cad0cff5ed046c2e36e2b7478ede7cce130146b615e322",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/one-more-minute.py@5.58s, no words",
+    "sha256_cuadro": "228617de1d039428a9cad0cff5ed046c2e36e2b7478ede7cce130146b615e322"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you eat it lukewarm or warm it up again?",
+   "miniatura": "c.jpg",
+   "sha256": "ceaeaac9f30c015a656c26e4d5bd1020d6a3b5a74a8d95a449e12da8b808b7de",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "It's fine",
+   "fuente": {
+    "origen": "engine/films/one-more-minute.py@2.70s, label only",
+    "sha256_cuadro": "ceaeaac9f30c015a656c26e4d5bd1020d6a3b5a74a8d95a449e12da8b808b7de"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 38,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1e10cbad0e1f9d21"
+}

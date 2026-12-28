@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "wifi-on-a-card-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:36:23Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "What's the wifi password?",
+   "miniatura": "../portada.jpg",
+   "sha256": "99f58963ac4b2fb133fb2148f314e92fd0149c03ec5ee5f0787d4b3c8c0605c9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat writes the password across a whole hill",
+   "miniatura": "b.jpg",
+   "sha256": "b88259961e28f6b994af76d7961e228f0d71c579ba09be0be60df852e70f6fd2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/wifi-on-a-card.py@5.58s, no words",
+    "sha256_cuadro": "b88259961e28f6b994af76d7961e228f0d71c579ba09be0be60df852e70f6fd2"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do you ask first when you arrive?",
+   "miniatura": "c.jpg",
+   "sha256": "5c51dc6a15e5cf7b5d22dd8eec7d64e167c54c55d1c8d1a319fab8e0ba64c683",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "The password?",
+   "fuente": {
+    "origen": "engine/films/wifi-on-a-card.py@2.70s, label only",
+    "sha256_cuadro": "5c51dc6a15e5cf7b5d22dd8eec7d64e167c54c55d1c8d1a319fab8e0ba64c683"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 18,
+  "a-c": 18,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1b38a1e6acf61234"
+}

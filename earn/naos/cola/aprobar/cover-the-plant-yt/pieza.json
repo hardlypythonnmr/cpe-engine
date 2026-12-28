@@ -1,0 +1,68 @@
+{
+  "slug": "cover-the-plant-yt",
+  "titulo": "It's only one cold night. The plant will be fine",
+  "clave": "2027-01-19|cover-the-plant-yt",
+  "sale_utc": "2027-01-19T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A small figure with icicles for hair drags the whole night over the desert by its hem. Cella throws her picnic sheet over the cactus. Under the sheet it stays evening, and the frost comes in for tea.\n\nFor whoever goes out again to cover the plants.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Cactus #Houseplants #NAOS",
+  "sintetico": true,
+  "alt": "Cella sunbathes on a picnic sheet beside a cactus at a desert lagoon and shrugs. A small figure with icicles for hair walks over the water and drags the whole starry night behind him by its hem, and everything he passes freezes. The edge of the night slides over Cella's face and turns it blue. She leaps over the cactus with the sheet and covers it. Under the sheet the warm evening goes on, and she lets the little frost in for a cup of tea. Outside, the sheet glows in the frozen night and a pink flower opens on top. The words read: me: it's only one cold night. Then: covered it. frost tonight. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "cover-the-plant",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cactus",
+    "houseplants",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The frost comes in for a cup of tea",
+    "c": "Which plant did you forget outside?",
+    "rotulo": "One cold night"
+  },
+  "comentario_fijado": "Which plant do you worry about at night?"
+}

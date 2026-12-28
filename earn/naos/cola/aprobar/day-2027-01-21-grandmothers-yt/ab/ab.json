@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "day-2027-01-21-grandmothers-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:39:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Grandmother's Day in Poland: why grandfather waits until tomorrow",
+   "miniatura": "../portada.jpg",
+   "sha256": "63180d2e1a273de3a2299746684f476fe87e03d033700b85306a86796a98fdd6"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Poland's Grandmother's Day and the cake on a stage in 1965",
+   "miniatura": "b.jpg",
+   "sha256": "fe78e0aa9b8d3dc3c54b4f09a7b6d4d7aba3425de7b21034a80a988c52c63432",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/day-2027-01-21-grandmothers.py@25.68s, no words",
+    "sha256_cuadro": "fe78e0aa9b8d3dc3c54b4f09a7b6d4d7aba3425de7b21034a80a988c52c63432"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who gets the first slice of cake in your house?",
+   "miniatura": "c.jpg",
+   "sha256": "355b42146f2d968aabbd9b13b548385295fa1138baed2b47ad7f049b984d9596",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "grandfather waits",
+   "fuente": {
+    "origen": "engine/films/day-2027-01-21-grandmothers.py@0.60s, label only",
+    "sha256_cuadro": "355b42146f2d968aabbd9b13b548385295fa1138baed2b47ad7f049b984d9596"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 16,
+  "a-c": 11,
+  "b-c": 19
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "63c2cc0d912adc14"
+}

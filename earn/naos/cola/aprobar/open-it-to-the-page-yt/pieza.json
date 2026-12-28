@@ -1,0 +1,68 @@
+{
+  "slug": "open-it-to-the-page-yt",
+  "titulo": "I'm on page 42 and there's a ghost behind me",
+  "clave": "2027-01-14|open-it-to-the-page-yt",
+  "sale_utc": "2027-01-14T21:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "A kitten shows Cella a tab: page 42. She drops into the book, with a dinosaur after her on page 7 and a ghost on page 19. Then the book lies open at the right page, and they all sit down to listen.\n\nFor whoever finds the page for you.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #BedtimeStory #Books #NAOS",
+  "sintetico": true,
+  "alt": "Cella, a grey tabby, sits on a huge closed book in a red armchair, and a cream kitten shows her a gold tab that says p. 42. She takes the tab in her mouth and drops into the book: a dinosaur runs after her on page 7, a ghost joins in on page 19 and a robot on page 33. On page 42 her eyes light up. She jumps out, the tab stands on the open page and the kitten starts to read, while the dinosaur, the ghost and the robot, with Cella on its head, listen. Text: me opening it to their page. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "open-it-to-the-page",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "bedtime story",
+    "books",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat falls through a book and brings everybody back",
+    "c": "Do you use a bookmark?",
+    "rotulo": "Page 42"
+  },
+  "comentario_fijado": "Which page do you still remember?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "fill-it-in-while-you-wait-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:35:11Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The form has a box for your face",
+   "miniatura": "../portada.jpg",
+   "sha256": "e8acdcbab226e2345e61b8f2e01d70f9239df456f666d3ccf41fdee2ae67fd8d"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat pours herself into a form as tall as a door",
+   "miniatura": "b.jpg",
+   "sha256": "5a18cb2a78b12f2828d297c7d0039908452732829c2fce7268296d1d8c34be4d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/fill-it-in-while-you-wait.py@5.58s, no words",
+    "sha256_cuadro": "5a18cb2a78b12f2828d297c7d0039908452732829c2fce7268296d1d8c34be4d"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you fill it in while you wait?",
+   "miniatura": "c.jpg",
+   "sha256": "c6a19877f14314c65dbab97864b4851159023ae41ac5789e674efedc792c99d9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Next, please",
+   "fuente": {
+    "origen": "engine/films/fill-it-in-while-you-wait.py@2.70s, label only",
+    "sha256_cuadro": "c6a19877f14314c65dbab97864b4851159023ae41ac5789e674efedc792c99d9"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 39,
+  "a-c": 28,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "36b7e82ed0a98bf4"
+}
