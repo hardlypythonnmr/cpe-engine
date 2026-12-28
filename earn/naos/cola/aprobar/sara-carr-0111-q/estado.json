@@ -1,0 +1,31 @@
+{
+ "slug": "sara-carr-0111-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-11T15:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "c8422ed2e69efd4a5b87b0f0f61bf7740cc4b7f6ea6aa2a9c0112b76519b59ac",
+ "hashes": {
+  "carrusel": "adf319b2072fc85b9b0355066345768180f7a80ac55c673400b1bc520415db41"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-28T14:24:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "carousels on Sara's grid with 2 or 3 pictures, plain pictures one a day (N, 28-dic-2026, relayed by the main session) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" (N, 21-dic-2026)",
+  "decidido_utc": "2026-12-28T14:24:00Z",
+  "version": 1,
+  "hash_contenido": "c8422ed2e69efd4a5b87b0f0f61bf7740cc4b7f6ea6aa2a9c0112b76519b59ac",
+  "leyenda": "aprobado por N en la mesa, 2026-12-28T14:24:00Z: carousels on Sara's grid with 2 or 3 pictures, plain pictures one a day (N, 28-dic-2026, relayed by the main session) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" (N, 21-dic-2026)",
+  "registrado_utc": "2026-12-28T15:05:29Z"
+ }
+}
