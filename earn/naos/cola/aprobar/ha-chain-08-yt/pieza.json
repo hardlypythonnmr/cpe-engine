@@ -1,0 +1,44 @@
+{
+ "slug": "ha-chain-08-yt",
+ "clave": "2027-01-10|ha-chain-08-yt",
+ "sale_utc": "2027-01-10T20:55:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/08-together.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, The day they all fall. Ten lines go their own ways. On one day all of them fall, side by side, and stay together.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "titulo": "Why ten different things can all fall on the same day",
+ "caption": "YouTube only (Short).",
+ "descripcion": "Ten prices that share only a tenth of their moves can still fall together on the day everybody sells. Six steps on concentration, diversification and correlation.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "quant finance",
+  "explained"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

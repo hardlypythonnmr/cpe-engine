@@ -1,0 +1,44 @@
+{
+ "slug": "ha-chain-04-yt",
+ "clave": "2027-01-07|ha-chain-04-yt",
+ "sale_utc": "2027-01-07T20:45:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/04-half.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, Half is more than half. A block of 100 loses its red half at once: it tips over and lies there. What is left grows by half and stops short of the line, then it doubles and touches it. Nine blocks show what every loss has to win back, up to nine times as much. A small red slice of 10 is easy to win back. Then the red part grows down to the middle again.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "titulo": "Why losing 50% needs a gain of 100% to get back to even",
+ "caption": "YouTube only (Short).",
+ "descripcion": "Lose half of 100 and win back half of what is left, and you have 75. Six steps on drawdowns, volatility drag and what a limit does.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "quant finance",
+  "explained"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-09-story",
+ "clave": "2027-01-10|ha-chain-09-story",
+ "sale_utc": "2027-01-10T20:40:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/09-swings.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, What a swing costs. A red price runs across the page, and its swings die down. Then they grow wild. Next a sheet of prices: what the right to buy costs. When the swings grow, the red ball climbs the sheet. When time runs out, the sheet sinks into a sharp fold. Then the red price runs again and calms down.",
+ "silencioso": false,
+ "canales": [
+  "historia"
+ ],
+ "titulo": "Hallucinated Alpha Story: What a swing costs",
+ "caption": "",
+ "descripcion": "",
+ "archivo": "historia.mp4",
+ "seccion": "atc"
+}

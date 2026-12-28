@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-02-ig",
+ "clave": "2027-01-08|ha-chain-02-ig",
+ "sale_utc": "2027-01-08T17:45:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/02-gap.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, The gap that pays somebody. Two walls of orders slam together, black buyers and white sellers, and a red coin drops onto the cheapest seller. It hops to the best buyer, and the step it lost becomes a red bar. The heron waits in the gap as if it were a pond. The walls run apart and come back.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "titulo": "What the bid, the ask and the spread mean",
+ "caption": "What the bid, the ask and the spread mean\n\nNobody sends you a bill for the gap. You pay half of it on the way in and half on the way out.\n\nSave this for the next time a trade says it is free.\n\n#investing #probability #math\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

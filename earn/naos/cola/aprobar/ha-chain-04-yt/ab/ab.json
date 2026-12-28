@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-chain-04-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T17:14:50Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why losing 50% needs a gain of 100% to get back to even",
+   "miniatura": "../portada.jpg",
+   "sha256": "c2afee95fb0e547a6fae16f2bd5cd69abe9775dfcd547aaddad0cbb2de5819fd"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Minus fifty, plus fifty is not zero",
+   "miniatura": "b.jpg",
+   "sha256": "cef6c1cc036881fc39d766c7aa9c45bb8f18c8044f131071b46e3e7fba94da50",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-chain-04-yt-clip.mp4@20.24s",
+    "sha256_cuadro": "0d07e17945f658f5c259994ac2e4e373172004214d42ec032067f9de19a05b3d",
+    "detalle": 111.1,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Lose half, win half, and you have 75",
+   "miniatura": "c.jpg",
+   "sha256": "f26a1294093a759f7831d2293123c7109715f84080217cbb9da8598d8db12eca",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "-50 +50",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "-50 +50"
+    ],
+    "caja": [
+     75,
+     268,
+     515,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-chain-04-yt-clip.mp4@8.59s",
+    "sha256_cuadro": "0ff343367653d648a8ba962afef6b1c1310ca036faf4f74afcedededb2eb86fe",
+    "detalle": 91.41,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 13,
+  "a_b": 27,
+  "a_c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "afb88d47d8fe8525"
+}

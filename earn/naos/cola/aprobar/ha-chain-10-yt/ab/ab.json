@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-chain-10-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T17:15:32Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why the average can rise while most people lose",
+   "miniatura": "../portada.jpg",
+   "sha256": "41f62fe008c690740ca143837a4d2f7a8cab5d2792bd5a2b532c494dfdb7a671"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The average got rich, most people did not",
+   "miniatura": "b.jpg",
+   "sha256": "65b3e08c82c1d7f7f79c3098db180a7adb5247c187f913503e90d84a4e152071",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-chain-10-yt-clip.mp4@20.24s",
+    "sha256_cuadro": "37955c9637ffe9917e3704be01511469d2858f225485581566f3190447fbb09f",
+    "detalle": 79.19,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Five percent on average, 35 cents in the middle",
+   "miniatura": "c.jpg",
+   "sha256": "a43e6fb9fe5b1ac53fd859d8be51044a96400084b15282e7efea0e25ded292c3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "who is average?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "who is average?"
+    ],
+    "caja": [
+     75,
+     268,
+     919,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-chain-10-yt-clip.mp4@14.41s",
+    "sha256_cuadro": "b454dc90ca3ecdd667301a2ec391ac62fd7fe9916edeac5fe9cfce2ee3522cf1",
+    "detalle": 78.38,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 23,
+  "a_b": 16,
+  "a_c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "fb8fb55cfe713549"
+}

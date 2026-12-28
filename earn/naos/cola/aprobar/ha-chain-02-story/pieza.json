@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-02-story",
+ "clave": "2027-01-08|ha-chain-02-story",
+ "sale_utc": "2027-01-08T20:45:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/02-gap.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, The gap that pays somebody. Two walls of orders slam together, black buyers and white sellers, and a red coin drops onto the cheapest seller. It hops to the best buyer, and the step it lost becomes a red bar. The heron waits in the gap as if it were a pond. The walls run apart and come back.",
+ "silencioso": false,
+ "canales": [
+  "historia"
+ ],
+ "titulo": "Hallucinated Alpha Story: The gap that pays somebody",
+ "caption": "",
+ "descripcion": "",
+ "archivo": "historia.mp4",
+ "seccion": "atc"
+}

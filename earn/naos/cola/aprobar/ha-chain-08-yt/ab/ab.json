@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-chain-08-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T17:15:12Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Why ten different things can all fall on the same day",
+   "miniatura": "../portada.jpg",
+   "sha256": "ca95bcb8a7b702c7380ab0c22767dc6c556e14dccebb102226cd4cad306061ab"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Ten different things, one bad day",
+   "miniatura": "b.jpg",
+   "sha256": "991551bb3bc86059c06d44efa4e97d3c083dc326ffecf7a2059d33c440df3c05",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-chain-08-yt-clip.mp4@5.67s",
+    "sha256_cuadro": "5aac313988a9f1649701bb0853a5c6d48795a4c8a121ca2abce16b718111c1c0",
+    "detalle": 78.54,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "They were one thing all along",
+   "miniatura": "c.jpg",
+   "sha256": "01c84be6170d425d92c400780da49ad6b4e285f74d3ca2bb0a05d978d6612ef2",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "all at once",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "all at once"
+    ],
+    "caja": [
+     75,
+     268,
+     611,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-chain-08-yt-clip.mp4@14.41s",
+    "sha256_cuadro": "25df78ac76ca533e4449ceeb8a4924a1609654d20e3a5dae90fd656445991dd2",
+    "detalle": 76.25,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 20,
+  "a_b": 13,
+  "a_c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "51345daf43de1441"
+}

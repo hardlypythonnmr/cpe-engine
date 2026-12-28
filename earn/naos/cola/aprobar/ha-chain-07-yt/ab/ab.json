@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-chain-07-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T17:13:11Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The Kelly bet: how bet size decides what a good coin earns",
+   "miniatura": "../portada.jpg",
+   "sha256": "c07996f2a46a18034ee2d2f4601b50ddf4662166c310c065aa1b482c8184f6e8"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A good coin can still leave you with nothing",
+   "miniatura": "b.jpg",
+   "sha256": "a578758bb6b5c5acfce4e6a621e2c9403abb9705adde0ea7ae0e44219f3b1303",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-chain-07-yt-clip.mp4@0.49s",
+    "sha256_cuadro": "2e4874bbe83a1cab16d11e356d37c89781ebb9161794b9e32a9ff1db3e223d26",
+    "detalle": 103.03,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How much would you bet on a coin that favours you?",
+   "miniatura": "c.jpg",
+   "sha256": "201862b3e27665b0a18f38c904a74abca28378c00ed550ba8e48513e67bfc327",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "how much?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "how much?"
+    ],
+    "caja": [
+     75,
+     268,
+     687,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-chain-07-yt-clip.mp4@1.51s",
+    "sha256_cuadro": "59f739d749c3afc0bb558df8eb9af918ed30d4d092841756e07fd41af201b225",
+    "detalle": 95.69,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 10,
+  "a_b": 18,
+  "a_c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "62a6823e608e5b8f"
+}

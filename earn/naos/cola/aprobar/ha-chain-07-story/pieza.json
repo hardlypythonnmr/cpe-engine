@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-07-story",
+ "clave": "2027-01-06|ha-chain-07-story",
+ "sale_utc": "2027-01-06T20:45:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/07-size.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, How much on one flip. A hundred coins turn over in a wave: 40 tails, 40 heads, and 20 heads more, those are red. Then a hill made of blocks: how fast money grows for every size of the bet. The red ball rolls over the end and falls off, goes back to zero, finds the top at 20 percent and rolls down to where nothing grows. Then the hundred coins turn again.",
+ "silencioso": false,
+ "canales": [
+  "historia"
+ ],
+ "titulo": "Hallucinated Alpha Story: How much on one flip",
+ "caption": "",
+ "descripcion": "",
+ "archivo": "historia.mp4",
+ "seccion": "atc"
+}

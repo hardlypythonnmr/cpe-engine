@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-10-ig",
+ "clave": "2027-01-02|ha-chain-10-ig",
+ "sale_utc": "2027-01-02T17:45:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/10-average.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, The average that nobody gets. One dollar turns into 1.50 or 0.60, a red bar marks the average above it. Then four hundred columns, one for each person: after twenty flips a red one stands as high as a house and most of the others lie flat. Lined up by size, the one in the middle is a stub far below the average. One person alone, flip after flip, shrinks to nothing.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "titulo": "Why the average can rise while most people lose",
+ "caption": "Why the average can rise while most people lose\n\nThe average got rich. More than eight in ten stayed below it.\n\nAsk for the one in the middle.\n\n#investing #probability #math\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

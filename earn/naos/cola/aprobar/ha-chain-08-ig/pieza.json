@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-08-ig",
+ "clave": "2027-01-07|ha-chain-08-ig",
+ "sale_utc": "2027-01-07T17:45:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/08-together.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, The day they all fall. Ten lines go their own ways. On one day all of them fall, side by side, and stay together.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "titulo": "Why ten different things can all fall on the same day",
+ "caption": "Why ten different things can all fall on the same day\n\nTen different things, until the morning they were one thing.\n\nWhat do all of yours have in common?\n\n#investing #probability #math\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}
