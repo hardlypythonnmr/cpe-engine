@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "last-dumpling-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:16:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I saved you the last one",
+   "miniatura": "../portada.jpg",
+   "sha256": "1acde2fe5cc59de3e2b6a01139738ef286933d3a4d2c21c390f4e847081f1b00"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The guard saw nothing",
+   "miniatura": "b.jpg",
+   "sha256": "e9885b2e7003d2a1e7c2cdbb54c7bd56a44aab4ef04a9872a678dd36880531e5",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/last-dumpling.py@5.60s, no words",
+    "sha256_cuadro": "e9885b2e7003d2a1e7c2cdbb54c7bd56a44aab4ef04a9872a678dd36880531e5"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "The best guarded dumpling in the world",
+   "miniatura": "c.jpg",
+   "sha256": "07c1df7de3de44dee644111c5dfdc5416f311bd190538e255750486b7b7ec4bc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "The last one",
+   "fuente": {
+    "origen": "engine/films/last-dumpling.py@6.30s, label only",
+    "sha256_cuadro": "07c1df7de3de44dee644111c5dfdc5416f311bd190538e255750486b7b7ec4bc"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 31,
+  "a-c": 36,
+  "b-c": 17
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b8c72cb1cc98e3a1"
+}

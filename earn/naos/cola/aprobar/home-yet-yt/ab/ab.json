@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "home-yet-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:16:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Text me when you get home",
+   "miniatura": "../portada.jpg",
+   "sha256": "517fc66912f3e514ba4a80e4485b7a37279283ac727afd989f700936d4df4bce"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "I'll light the dark bits for you",
+   "miniatura": "b.jpg",
+   "sha256": "5d8f341975e9ee0c522fdf495750b5e55b6fd1eac6558b184552df8c7a262a15",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/home-yet.py@3.80s, no words",
+    "sha256_cuadro": "5d8f341975e9ee0c522fdf495750b5e55b6fd1eac6558b184552df8c7a262a15"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "She said she would wait up for my text",
+   "miniatura": "c.jpg",
+   "sha256": "da357d626506544cb9abd9845f341722725c8295a8f766d7a47ee2a7ce957a08",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Home yet?",
+   "fuente": {
+    "origen": "engine/films/home-yet.py@4.40s, label only",
+    "sha256_cuadro": "da357d626506544cb9abd9845f341722725c8295a8f766d7a47ee2a7ce957a08"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 18,
+  "b-c": 12
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "bb296e0e74d43785"
+}

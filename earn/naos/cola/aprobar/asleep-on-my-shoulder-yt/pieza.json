@@ -1,0 +1,69 @@
+{
+  "slug": "asleep-on-my-shoulder-yt",
+  "titulo": "I didn't want to wake you",
+  "clave": "2027-01-09|asleep-on-my-shoulder-yt",
+  "sale_utc": "2027-01-09T15:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (asleep-on-my-shoulder-ig).",
+  "descripcion": "Bruno fell asleep on her shoulder. In autumn. It is spring now, there is a nest on her head, and he wants to know how long he was out.\n\nTwo minutes.\n\nFor whoever can't move right now because someone is asleep on them.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #FellAsleepOnMyShoulder #PixelArt #NAOS",
+  "sintetico": true,
+  "alt": "Bruno, a huge brown long-haired cat, sleeps on a park bench by a mountain lake, leaning on Cella, a small grey tabby squashed flat under him. Leaves fall on them, then snow, then a bird builds a nest on her head and the eggs hatch. He wakes and asks how long he was out. Two minutes, she says. He yawns and falls asleep again.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "asleep-on-my-shoulder",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.42 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.7 LUFS, true peak -1.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "fell asleep on my shoulder",
+    "pixel art",
+    "cat animation",
+    "funny cats",
+    "friendship",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Me not moving since autumn",
+    "c": "You fell asleep, so I live here now",
+    "rotulo": "Two minutes?"
+  },
+  "comentario_fijado": "What is the longest you have not moved so that someone could sleep?"
+}

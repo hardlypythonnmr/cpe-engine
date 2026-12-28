@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "asleep-on-my-shoulder-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T14:17:16Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I didn't want to wake you",
+   "miniatura": "../portada.jpg",
+   "sha256": "84787c51c63c6872ed07f5768fe359f31c73535065dc7d38df73b7d965db2930"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Me not moving since autumn",
+   "miniatura": "b.jpg",
+   "sha256": "700948d62d60c5a220b8cdde117e43c32de9744b27a52942c0a9c1d85f2dba48",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/asleep-on-my-shoulder.py@3.50s, no words",
+    "sha256_cuadro": "700948d62d60c5a220b8cdde117e43c32de9744b27a52942c0a9c1d85f2dba48"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "You fell asleep, so I live here now",
+   "miniatura": "c.jpg",
+   "sha256": "d22233da2103aded9dcf87da701e146c04aab19fb640e6d213fdd263dd87f729",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Two minutes?",
+   "fuente": {
+    "origen": "engine/films/asleep-on-my-shoulder.py@8.60s, label only",
+    "sha256_cuadro": "d22233da2103aded9dcf87da701e146c04aab19fb640e6d213fdd263dd87f729"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 11,
+  "a-c": 33,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "60539276cd6e1af6"
+}
