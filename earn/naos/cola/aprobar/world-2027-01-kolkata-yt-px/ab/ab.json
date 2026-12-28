@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "world-2027-01-kolkata-yt-px",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:50:47Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Kolkata Book Fair 2027: 22 January to 3 February",
+   "miniatura": "../portada.jpg",
+   "sha256": "e00c69147701a76e529e1fcd9580af7b8cd95a4492e3ff54cce550e9bbc706c0"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The 50th Kolkata Book Fair opens under a full Moon",
+   "miniatura": "b.jpg",
+   "sha256": "f7f6ff30a38b13422c4084afd03cc88d60f85cfc30bdcdb12b30f8dd87aea2f3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/world-2027-01-kolkata.py@9.90s, no words",
+    "sha256_cuadro": "f7f6ff30a38b13422c4084afd03cc88d60f85cfc30bdcdb12b30f8dd87aea2f3"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How many books are by your bed right now?",
+   "miniatura": "c.jpg",
+   "sha256": "e99c3afb26f01880f46f91f5ed80d33a84dd8c0ba37d948bf94b6647a8228de8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Kolkata Book Fair",
+   "fuente": {
+    "origen": "engine/films/world-2027-01-kolkata.py@12.20s, label only",
+    "sha256_cuadro": "e99c3afb26f01880f46f91f5ed80d33a84dd8c0ba37d948bf94b6647a8228de8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 21,
+  "a-c": 23,
+  "b-c": 22
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "be811fb94165522b"
+}

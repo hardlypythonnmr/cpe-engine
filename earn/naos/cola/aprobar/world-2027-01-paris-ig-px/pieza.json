@@ -1,0 +1,54 @@
+{
+  "slug": "world-2027-01-paris-ig-px",
+  "titulo": "Haute couture week in Paris: 25 to 28 January 2027",
+  "clave": "2027-01-25|world-2027-01-paris-ig-px",
+  "sale_utc": "2027-01-25T19:20:00Z",
+  "caption": "Haute couture week in Paris: 25 to 28 January 2027\n\nThe haute couture shows for spring-summer 2027 run in Paris from 25 to 28 January 2027. Cella watches from the cutting table, with rats in the front row. Dates from the Fédération de la Haute Couture et de la Mode.\n\nMore of this: link in bio.\n\n#naos #cella #hautecoutureweek2027 #pariscoutureweek #hautecouture",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat, follows a dress full of city lights along a runway in Paris and disappears under it. Her head comes out of the hem, she poses for the cameras, watches a dress of cheese from the cutting table, and rides the train of a pink dress while a front row of rats holds up scores: a nine and tens. Big words: Haute couture, 25 to 28 January.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "world-2027-01-paris",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/world-2027-01-paris/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

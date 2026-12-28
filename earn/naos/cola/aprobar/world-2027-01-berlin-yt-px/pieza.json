@@ -1,0 +1,73 @@
+{
+  "slug": "world-2027-01-berlin-yt-px",
+  "titulo": "Grüne Woche 2027 in Berlin: 15 to 24 January",
+  "clave": "2027-01-15|world-2027-01-berlin-yt-px",
+  "sale_utc": "2027-01-15T12:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (world-2027-01-berlin-ig).",
+  "descripcion": "The Grüne Woche, ten days of food, farming and gardens, runs in Berlin from Friday 15 to Sunday 24 January 2027. Cella the cat goes straight for the sausages.\n\nThe dates come from the organiser's own page. Dates can change, so check it before you travel.\n\nSources:\nhttps://www.gruenewoche.de/en\nhttps://www.berlin.de/en/trade-fairs/2101366-7918797-international-green-week-berlin.en.html\n\nImages: stills made with Higgsfield, animated in code. Voice made with ElevenLabs. Music made in code.\n\n#Shorts #GruneWoche2027 #InternationalGreenWeek #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. In a snowy Berlin night Cella, a grey tabby cat, smells something and jumps off her robot vacuum. She breaks through a wall of cheese, a wall of hay and a hedge, a cow licks her fur up, and she hangs from a garland of sausages until it is in her mouth. Big words: Grüne Woche, ten days of food, farming and gardens, 15 to 24 January.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "world-2027-01-berlin",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.88 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/world-2027-01-berlin/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Grüne Woche 2027",
+    "International Green Week",
+    "Berlin",
+    "January 2027",
+    "Messe Berlin",
+    "food fair",
+    "farming",
+    "gardens",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Ten days of food, farming and gardens in Berlin",
+    "c": "What would you eat first at the Grüne Woche?",
+    "rotulo": "Grüne Woche, Berlin"
+  },
+  "comentario_fijado": "Cheese, hay or hedge: which wall would you walk through?"
+}

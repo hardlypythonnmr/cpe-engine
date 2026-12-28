@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "world-2027-01-paris-yt-px",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:50:55Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Haute couture week in Paris: 25 to 28 January 2027",
+   "miniatura": "../portada.jpg",
+   "sha256": "f6fa644509f09dc5d0de7227c3f434fc73af8218fe77ddd9339611de5764b4e9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Paris couture, with rats in the front row",
+   "miniatura": "b.jpg",
+   "sha256": "4e5f6e178ffb9f481b1a35dcac5faf80c756638442562a29d9a3ae6923b2a9de",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/world-2027-01-paris.py@11.30s, no words",
+    "sha256_cuadro": "4e5f6e178ffb9f481b1a35dcac5faf80c756638442562a29d9a3ae6923b2a9de"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which dress would you wear: cheese, hedge or pink?",
+   "miniatura": "c.jpg",
+   "sha256": "049bc1313e40d4e3593d3e6f15c535d6146c462e64e7d980ccc9a84a385caad6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Haute couture, Paris",
+   "fuente": {
+    "origen": "engine/films/world-2027-01-paris.py@4.00s, label only",
+    "sha256_cuadro": "049bc1313e40d4e3593d3e6f15c535d6146c462e64e7d980ccc9a84a385caad6"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 34,
+  "a-c": 23,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "593023b52e4c43bc"
+}

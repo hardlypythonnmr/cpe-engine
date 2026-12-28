@@ -1,0 +1,54 @@
+{
+  "slug": "world-2027-01-berlin-ig-px",
+  "titulo": "Grüne Woche 2027 in Berlin: 15 to 24 January",
+  "clave": "2027-01-23|world-2027-01-berlin-ig-px",
+  "sale_utc": "2027-01-23T18:35:00Z",
+  "caption": "Grüne Woche 2027 in Berlin: 15 to 24 January\n\nThe Grüne Woche, ten days of food, farming and gardens, runs in Berlin from 15 to 24 January 2027. Cella goes straight for the sausages. Dates from the organiser, Messe Berlin. Check its page before you travel.\n\nMore of this: link in bio.\n\n#naos #cella #grunewoche2027 #internationalgreenweek #berlin",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art. In a snowy Berlin night Cella, a grey tabby cat, smells something and jumps off her robot vacuum. She breaks through a wall of cheese, a wall of hay and a hedge, a cow licks her fur up, and she hangs from a garland of sausages until it is in her mouth. Big words: Grüne Woche, ten days of food, farming and gardens, 15 to 24 January.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "world-2027-01-berlin",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "10.88 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/world-2027-01-berlin/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

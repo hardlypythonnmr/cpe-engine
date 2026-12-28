@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "world-2027-01-berlin-yt-px",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:50:38Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Grüne Woche 2027 in Berlin: 15 to 24 January",
+   "miniatura": "../portada.jpg",
+   "sha256": "95f1ee3ba6e60e8531df9961ccb77f8d9edcba586449d94394d3977b1d7cd245"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Ten days of food, farming and gardens in Berlin",
+   "miniatura": "b.jpg",
+   "sha256": "3f7c95bcb3420343368baeb1b9c8c950904a1d92596044ec5ac9deeea994ab7d",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/world-2027-01-berlin.py@10.52s, no words",
+    "sha256_cuadro": "3f7c95bcb3420343368baeb1b9c8c950904a1d92596044ec5ac9deeea994ab7d"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What would you eat first at the Grüne Woche?",
+   "miniatura": "c.jpg",
+   "sha256": "535deeb21d1941bf3e8bbd0f37699f03007791c5193c31a8c432f41a32c6d48c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Grüne Woche, Berlin",
+   "fuente": {
+    "origen": "engine/films/world-2027-01-berlin.py@9.85s, label only",
+    "sha256_cuadro": "535deeb21d1941bf3e8bbd0f37699f03007791c5193c31a8c432f41a32c6d48c"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 20,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "4a2703ae4915163b"
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "world-2027-01-paris-yt-px",
+  "titulo": "Haute couture week in Paris: 25 to 28 January 2027",
+  "clave": "2027-01-25|world-2027-01-paris-yt-px",
+  "sale_utc": "2027-01-25T16:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (world-2027-01-paris-ig).",
+  "descripcion": "The haute couture shows for spring-summer 2027 run in Paris from Monday 25 to Thursday 28 January 2027. Cella the cat watches from the cutting table, with rats in the front row.\n\nThe dates come from the organiser's own page. Dates can change, so check it before you travel.\n\nSources:\nhttps://www.fhcm.paris/en/next-dates\nhttps://fashionunited.fr/actualite/mode/haute-couture-week-janvier-2027-un-modele-economique-face-aux-defis-du-pret-a-porter/2026121843899\n\nImages: stills made with Higgsfield, animated in code. Voice made with ElevenLabs. Music made in code.\n\n#Shorts #HauteCoutureWeek2027 #ParisCoutureWeek #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat, follows a dress full of city lights along a runway in Paris and disappears under it. Her head comes out of the hem, she poses for the cameras, watches a dress of cheese from the cutting table, and rides the train of a pink dress while a front row of rats holds up scores: a nine and tens. Big words: Haute couture, 25 to 28 January.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "world-2027-01-paris",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.58 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/world-2027-01-paris/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "haute couture week 2027",
+    "Paris couture week",
+    "haute couture",
+    "spring summer 2027",
+    "Paris",
+    "January 2027",
+    "fashion",
+    "couture",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Paris couture, with rats in the front row",
+    "c": "Which dress would you wear: cheese, hedge or pink?",
+    "rotulo": "Haute couture, Paris"
+  },
+  "comentario_fijado": "Cheese, hedge, pink or city lights: which dress is yours?"
+}

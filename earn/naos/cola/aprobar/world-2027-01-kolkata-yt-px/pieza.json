@@ -1,0 +1,73 @@
+{
+  "slug": "world-2027-01-kolkata-yt-px",
+  "titulo": "Kolkata Book Fair 2027: 22 January to 3 February",
+  "clave": "2027-01-22|world-2027-01-kolkata-yt-px",
+  "sale_utc": "2027-01-22T15:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (world-2027-01-kolkata-ig).",
+  "descripcion": "The 50th International Kolkata Book Fair opens on Friday 22 January 2027 and runs to 3 February. Its organisers call it one of Asia's largest literary events. Cella the cat naps on the books.\n\nThe dates come from the organisers' own page. Dates can change, so check it before you travel.\n\nSource:\nhttps://www.kolkatabookfair.net/\n\nImages: stills made with Higgsfield, animated in code. Voice and purr made with ElevenLabs. Music made in code. Meow: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #KolkataBookFair2027 #InternationalKolkataBookFair #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art. Cella, a grey tabby cat, falls asleep on three books in front of a stall in Kolkata. Books keep arriving under her, she goes up and up, past the roof and a crow, until she sleeps in front of the full Moon and an open book lands on her head. She yawns. Big words: 50th International Kolkata Book Fair, 22 January to 3 February.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "world-2027-01-kolkata",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.62 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.5 LUFS, true peak -3.1 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "n-system earn/design-lab/naos-pixel/out/world-2027-01-kolkata/facts.json, read by naos-verificador (check.md); corrections applied"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "Kolkata Book Fair 2027",
+    "International Kolkata Book Fair",
+    "Boi Mela",
+    "Kolkata",
+    "books",
+    "January 2027",
+    "book fair",
+    "reading",
+    "pixel art",
+    "cat"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The 50th Kolkata Book Fair opens under a full Moon",
+    "c": "How many books are by your bed right now?",
+    "rotulo": "Kolkata Book Fair"
+  },
+  "comentario_fijado": "How many books are in the pile next to your bed?"
+}
