@@ -1,0 +1,39 @@
+{
+ "slug": "atc-historia-2026-12-29-4-termino",
+ "titulo": "Hallucinated Alpha Story: Volatility",
+ "clave": "2026-12-29|atc-historia-2026-12-29-4-termino",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_termino",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: Volatility. Volatility is how much a price swings over a window of time. The desks size their trades with it.",
+ "datos_utc": "2026-12-28T21:12:48Z",
+ "sin_cifras": true,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-29T18:25:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-29/atc-historia-2026-12-29-4-termino.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-29/atc-historia-2026-12-29-4-termino.mp4 sha256 12e0797a41b53c892bb1be092851547e4acfc4bcd637030f037801f18000c579"
+  },
+  {
+   "que": "Fact gate (D-677)",
+   "estado": "OK",
+   "nota": "every fact matched its dated source at 2026-12-28T21:12:48Z; read by the channels session (Claude) at 2026-12-28T21:13:25Z"
+  }
+ ],
+ "numeros": []
+}
