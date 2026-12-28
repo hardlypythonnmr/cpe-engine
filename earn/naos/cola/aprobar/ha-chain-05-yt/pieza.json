@@ -1,0 +1,44 @@
+{
+ "slug": "ha-chain-05-yt",
+ "clave": "2027-01-08|ha-chain-05-yt",
+ "sale_utc": "2027-01-08T20:55:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/05-borrowed.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, Ten of yours, ninety of theirs. A tower: one red block of your own, and nine borrowed ones land on it. It tips, leans on the next, and the next. The heron sits on the last one.",
+ "silencioso": false,
+ "canales": [
+  "short"
+ ],
+ "titulo": "How borrowed money turns a fall of 10% into a total loss",
+ "caption": "YouTube only (Short).",
+ "descripcion": "With ten dollars of your own and ninety borrowed, a fall of ten percent takes everything you had. Six steps from leverage to forced sales, margin calls and a crash.\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "quant finance",
+  "explained"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

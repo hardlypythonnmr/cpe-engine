@@ -1,0 +1,31 @@
+{
+ "slug": "ha-chain-03-ig",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-05T17:40:00Z",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "hash_contenido": "f5abd3bec0da540a909c09177b424eef1253152bb18127742f9d88afcbb0abe3",
+ "hashes": {
+  "reel": "3bc5d5fd3314a047cfc5ebf911fa99e8109b612e143a4c9891d529047abd4443"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-28T15:56:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"We can create those this week and start posting them this week and all the way till January 10th\" and \"Yes, make all eleven\" · N, 28-dic-2026, relayed by the main session, which freed this film to book · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" · N, 21-dic-2026",
+  "decidido_utc": "2026-12-28T15:56:00Z",
+  "version": 1,
+  "hash_contenido": "f5abd3bec0da540a909c09177b424eef1253152bb18127742f9d88afcbb0abe3",
+  "leyenda": "aprobado por N en la mesa, 2026-12-28T15:56:00Z: \"We can create those this week and start posting them this week and all the way till January 10th\" and \"Yes, make all eleven\" · N, 28-dic-2026, relayed by the main session, which freed this film to book · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" · N, 21-dic-2026",
+  "registrado_utc": "2026-12-28T15:56:10Z"
+ }
+}

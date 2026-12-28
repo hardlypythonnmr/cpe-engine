@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-05-ig",
+ "clave": "2027-01-04|ha-chain-05-ig",
+ "sale_utc": "2027-01-04T17:50:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/05-borrowed.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, Ten of yours, ninety of theirs. A tower: one red block of your own, and nine borrowed ones land on it. It tips, leans on the next, and the next. The heron sits on the last one.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "titulo": "How borrowed money turns a fall of 10% into a total loss",
+ "caption": "How borrowed money turns a fall of 10% into a total loss\n\nIt takes ten percent. Some prices do that in a week.\n\nWho is standing next to you?\n\n#investing #probability #math\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}

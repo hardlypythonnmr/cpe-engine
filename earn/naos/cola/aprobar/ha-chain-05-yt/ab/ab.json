@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-chain-05-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T15:56:07Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How borrowed money turns a fall of 10% into a total loss",
+   "miniatura": "../portada.jpg",
+   "sha256": "af2aec94b2c1ae7605254e06387090f363f2082e9d0e2424c8a163be98d6bf0e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Ten percent down and all of it is gone",
+   "miniatura": "b.jpg",
+   "sha256": "1118a1c033eef517cadb343147dd50b894949bd1f76e8251ad809794ea7d6587",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "ha-chain-05-yt-clip.mp4@0.24s",
+    "sha256_cuadro": "bae1625d4b89fd49b40fc6ec3545e23219e47f1f9eb69c4acfbefda63d2bfe87",
+    "detalle": 97.69,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Ten dollars of your own, ninety borrowed",
+   "miniatura": "c.jpg",
+   "sha256": "2896a823e787fc8c15f994c72cae4f142d77d83bb96d35ad22b1c18fe628b87c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "90 borrowed",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "90 borrowed"
+    ],
+    "caja": [
+     75,
+     268,
+     751,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "ha-chain-05-yt-clip.mp4@1.76s",
+    "sha256_cuadro": "24c108f7c0a3cd60ec1756efeda72b7e38c27a686cf58e4eb0e6a4f13cd80e99",
+    "detalle": 95.38,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "lo concreto que se ve, sin texto",
+  "c": "le habla a quien mira, con un rótulo corto"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 28,
+  "a_b": 15,
+  "a_c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9f75c9152560fbb8"
+}

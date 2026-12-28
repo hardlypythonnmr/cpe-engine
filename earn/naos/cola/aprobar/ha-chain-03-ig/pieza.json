@@ -1,0 +1,39 @@
+{
+ "slug": "ha-chain-03-ig",
+ "clave": "2027-01-05|ha-chain-03-ig",
+ "sale_utc": "2027-01-05T17:40:00Z",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-28T15:00:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-chains/films/03-costs.json: the arithmetic of the explainer, no trading records",
+ "origen": "N, 28-dic-2026: the HA explainer chains, \"Yes, make all eleven\"",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "film check.json all true; legal line ends the caption; no banned words"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "looked at and freed by the main session, 28-dic"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, made voice: AI label on"
+  }
+ ],
+ "alt": "Hallucinated Alpha, Three cents. Two towers of coins, 51 won and 49 lost: two red ones stand above the line. Three red ones drop beside them. Three is more than two.",
+ "silencioso": false,
+ "canales": [
+  "reel"
+ ],
+ "titulo": "How small costs turn 51 wins out of 100 into a loss",
+ "caption": "How small costs turn 51 wins out of 100 into a loss\n\nTwo dollars won, three dollars paid. It was only three cents a bet.\n\nWhat does one of yours cost, all in?\n\n#investing #probability #math\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}
