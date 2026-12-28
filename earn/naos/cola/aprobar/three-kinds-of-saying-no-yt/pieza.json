@@ -1,0 +1,68 @@
+{
+  "slug": "three-kinds-of-saying-no-yt",
+  "titulo": "They need me on Saturday and I can't say no",
+  "clave": "2027-02-02|three-kinds-of-saying-no-yt",
+  "sale_utc": "2027-02-02T18:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "\"Need you Saturday.\" Frac stamps yes on everything that comes past. Tinta switches off the light. And Cella says it: can't this week. She has cups to push off the counter.\n\nFor whoever says no in one sentence.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Boundaries #SayingNo #NAOS",
+  "sintetico": true,
+  "alt": "Brisa, a Siamese cat, says three times: need you Saturday. The auto-yes: Frac says sure, sure! and stamps yes on every parcel on a conveyor belt, and on Cella. The ghost: Tinta, a black cat, switches off the light, and only two eyes are left. The clear no: Cella, a grey tabby, says can't this week, pushes a cup off the kitchen counter and ticks a day in her calendar. Three kinds of saying no. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "three-kinds-of-saying-no",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.9 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "boundaries",
+    "saying no",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat says no in three words and goes back to her cups",
+    "c": "How do you say no?",
+    "rotulo": "Can't this week"
+  },
+  "comentario_fijado": "What did you say yes to and regret?"
+}

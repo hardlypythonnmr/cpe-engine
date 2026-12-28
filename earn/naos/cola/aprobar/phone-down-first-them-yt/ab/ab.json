@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "phone-down-first-them-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:44:08Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "My friend puts the phone down first",
+   "miniatura": "../portada.jpg",
+   "sha256": "cf609726a1b621c69e60adfa79fcd912bd0c11bf7926f15afeef000b8c6d64be"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Two phones sleep in the bread basket until one goes ding",
+   "miniatura": "b.jpg",
+   "sha256": "4b140dcb13241492cd84e916ebefadcd8cf245ba56fd6e44543056a806fdfe52",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/phone-down-first-them.py@5.94s, no words",
+    "sha256_cuadro": "4b140dcb13241492cd84e916ebefadcd8cf245ba56fd6e44543056a806fdfe52"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who puts the phone down first at your table?",
+   "miniatura": "c.jpg",
+   "sha256": "3a627e0dfd91ac6e82604be43fed5676fadb0724055d995681db7d98df637f32",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Phone down",
+   "fuente": {
+    "origen": "engine/films/phone-down-first-them.py@2.87s, label only",
+    "sha256_cuadro": "3a627e0dfd91ac6e82604be43fed5676fadb0724055d995681db7d98df637f32"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 36,
+  "a-c": 13,
+  "b-c": 37
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "a85e4bded8d29a15"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "take-a-turn-at-the-pot-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:44:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You're falling asleep. Give me the spoon",
+   "miniatura": "../portada.jpg",
+   "sha256": "b87454ad5f717e2dfd52116f1feb1f9803c1a8cca130cb5632971d0fb8ee3d9b"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The whole galaxy turns with one spoon",
+   "miniatura": "b.jpg",
+   "sha256": "f49ef4bf656b5bb0e7b080b43a1afbd1f08e6ef1ca7b6b256cb9b926451b1d2c",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/take-a-turn-at-the-pot.py@6.82s, no words",
+    "sha256_cuadro": "f49ef4bf656b5bb0e7b080b43a1afbd1f08e6ef1ca7b6b256cb9b926451b1d2c"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who takes over when you can't any more?",
+   "miniatura": "c.jpg",
+   "sha256": "4bf52713284f07acc8e6aa0457e9a12005b9e763b48e11d155e7b6949fdaa3e8",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "My turn",
+   "fuente": {
+    "origen": "engine/films/take-a-turn-at-the-pot.py@3.30s, label only",
+    "sha256_cuadro": "4bf52713284f07acc8e6aa0457e9a12005b9e763b48e11d155e7b6949fdaa3e8"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 28,
+  "a-c": 36,
+  "b-c": 38
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "35d679f315ae6377"
+}

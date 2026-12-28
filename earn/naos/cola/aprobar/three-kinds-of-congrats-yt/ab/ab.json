@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "three-kinds-of-congrats-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:45:02Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I got the job! Why does he say \"me too\"?",
+   "miniatura": "../portada.jpg",
+   "sha256": "8260a22dd4fd76f5f9026974fb6702397e978111b03f94643d2e30c4210841a4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One cheer goes up like a firework",
+   "miniatura": "b.jpg",
+   "sha256": "f8feea946596aa704fa90ee3d6ad03e4947dbd3ebe6a227c0f96e1aacd2ad9df",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-congrats.py@6.82s, no words",
+    "sha256_cuadro": "f8feea946596aa704fa90ee3d6ad03e4947dbd3ebe6a227c0f96e1aacd2ad9df"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What do they say when you tell good news?",
+   "miniatura": "c.jpg",
+   "sha256": "36ca90a12415b0e8075ecd556bee90dd067adbab8bed09bf77ed02ed4fa0ddbd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I got the job",
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-congrats.py@3.30s, label only",
+    "sha256_cuadro": "36ca90a12415b0e8075ecd556bee90dd067adbab8bed09bf77ed02ed4fa0ddbd"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 29,
+  "a-c": 31,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "8173986e1eec00ff"
+}

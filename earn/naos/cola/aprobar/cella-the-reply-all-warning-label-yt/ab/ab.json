@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "cella-the-reply-all-warning-label-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:44:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Did I just reply to everybody?",
+   "miniatura": "../portada.jpg",
+   "sha256": "bccf6f044f245ef6b4600e73f9dec91c85e4caef413a2f86e9520e9459ab7e3c"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "One answer, forty windows awake",
+   "miniatura": "b.jpg",
+   "sha256": "d59e29988c655253f574a48f374169e34ebc0498b38a916b6e81cb6641969dd1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/cella-the-reply-all-warning-label.py@10.03s, no words",
+    "sha256_cuadro": "d59e29988c655253f574a48f374169e34ebc0498b38a916b6e81cb6641969dd1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Did you ever hit reply all by mistake?",
+   "miniatura": "c.jpg",
+   "sha256": "428fb7caf7125397b6bd70bc7bfc30d75dea20fe93ec99b7b26fc1ce2ffe4469",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Reply all?",
+   "fuente": {
+    "origen": "engine/films/cella-the-reply-all-warning-label.py@11.35s, label only",
+    "sha256_cuadro": "428fb7caf7125397b6bd70bc7bfc30d75dea20fe93ec99b7b26fc1ce2ffe4469"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 23,
+  "a-c": 33,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "aa094c8b1381a759"
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "oven-on-first-yt",
+  "titulo": "Is the oven on yet? I've already chopped everything",
+  "clave": "2027-01-15|oven-on-first-yt",
+  "sale_utc": "2027-01-15T23:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (oven-on-first-ig).",
+  "descripcion": "Cella turns the oven on, and its window comes up like the sun. One cat after another arrives with a towel and sunglasses and lies down in front of it. Now she has to ask the whole beach to move over.\n\nFor whoever turns the oven on before the onions.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Cooking #Oven #NAOS",
+  "sintetico": true,
+  "alt": "A winter bakery at night. Cella turns the oven on and its round window rises like a sun. Three cats arrive with towels and sunglasses and sunbathe in front of the oven, one with a tiny parasol. Cella, holding a tray of raw buns, has to ask them to move over.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "oven-on-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cooking",
+    "oven",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Cats sunbathe in front of a warm oven",
+    "c": "Do you turn the oven on first or last?",
+    "rotulo": "Is the oven on?"
+  },
+  "comentario_fijado": "What do you always forget to do first when you cook?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "oven-on-first-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:45:56Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Is the oven on yet? I've already chopped everything",
+   "miniatura": "../portada.jpg",
+   "sha256": "a707ca113f3de444bc2394e90892a1cbffc09cd980e0ea24095b7ab2df5bc126"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Cats sunbathe in front of a warm oven",
+   "miniatura": "b.jpg",
+   "sha256": "4f73049e847bc03c43bb9172b34ce3f70012c2f93982a97345974dd33b241373",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/oven-on-first.py@5.58s, no words",
+    "sha256_cuadro": "4f73049e847bc03c43bb9172b34ce3f70012c2f93982a97345974dd33b241373"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you turn the oven on first or last?",
+   "miniatura": "c.jpg",
+   "sha256": "7720b3874213629b4ce8bcba424c018b49a199303a26d2ad6c3065cec156a44f",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Is the oven on?",
+   "fuente": {
+    "origen": "engine/films/oven-on-first.py@2.70s, label only",
+    "sha256_cuadro": "7720b3874213629b4ce8bcba424c018b49a199303a26d2ad6c3065cec156a44f"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 24,
+  "a-c": 12,
+  "b-c": 24
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "9783b00e2830567f"
+}

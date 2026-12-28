@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "three-kinds-of-saying-no-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:44:13Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "They need me on Saturday and I can't say no",
+   "miniatura": "../portada.jpg",
+   "sha256": "350c97377dc4bfc9894b5a3ec2dfe5e277122e7a6cc93a3cd4bc826cf422f392"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat says no in three words and goes back to her cups",
+   "miniatura": "b.jpg",
+   "sha256": "c42f66e7d59e7198f33886d49eeac628a46e5ea6135471f97d6707c039ea12a1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-saying-no.py@6.82s, no words",
+    "sha256_cuadro": "c42f66e7d59e7198f33886d49eeac628a46e5ea6135471f97d6707c039ea12a1"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How do you say no?",
+   "miniatura": "c.jpg",
+   "sha256": "c3236430a43c05d7ab0f4dec1a36cbff42e2aca24afd7ddeadc901c0247b8f8e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Can't this week",
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-saying-no.py@3.30s, label only",
+    "sha256_cuadro": "c3236430a43c05d7ab0f4dec1a36cbff42e2aca24afd7ddeadc901c0247b8f8e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 32,
+  "a-c": 26,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "581a09d3654527fb"
+}

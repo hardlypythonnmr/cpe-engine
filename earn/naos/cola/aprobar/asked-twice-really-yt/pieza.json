@@ -1,0 +1,68 @@
+{
+  "slug": "asked-twice-really-yt",
+  "titulo": "How was the trip? No, really, how was it?",
+  "clave": "2027-02-07|asked-twice-really-yt",
+  "sale_utc": "2027-02-07T14:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "How was the trip? Fine, says Mocho, and sits down on the lid of the suitcase. Cella asks a second time, and the whole trip comes out: it is a balloon, and there is room for two.\n\nFor whoever asks again after \"fine\".\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Friends #Travel #NAOS",
+  "sintetico": true,
+  "alt": "Evening in an old street by a river. Cella, a grey tabby, asks: how was the trip? Mocho, a dark tabby, sits on a blue suitcase and says: fine. Something colourful peeps out under the lid. Cella asks: really? The lid opens, a huge striped balloon rises out of the suitcase and carries both of them over a sea of clouds, while Mocho says: so, listen. The words read: me asking again after fine. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "asked-twice-really",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "friends",
+    "travel",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A whole balloon comes out of the word \"fine\"",
+    "c": "Do you ask again after \"fine\"?",
+    "rotulo": "No, really?"
+  },
+  "comentario_fijado": "What came out when somebody asked you twice?"
+}

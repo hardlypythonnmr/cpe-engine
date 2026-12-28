@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "walk-then-bye-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:45:11Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Everybody is still talking. How do I leave now?",
+   "miniatura": "../portada.jpg",
+   "sha256": "69a04204cae93e36d1560221da12de659a6f8f86bef530447e7b0279d62d3254"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat walks out of the picture to say bye",
+   "miniatura": "b.jpg",
+   "sha256": "1e9083a313d438fbbfbbefb933f57662c17083d2c0f2f8cad33a5a4ba3b5c0d9",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/walk-then-bye.py@6.82s, no words",
+    "sha256_cuadro": "1e9083a313d438fbbfbbefb933f57662c17083d2c0f2f8cad33a5a4ba3b5c0d9"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How long does it take you to leave a party?",
+   "miniatura": "c.jpg",
+   "sha256": "41c0597a9bc9ff8ce856c1607cdf93e1a6c427e82568bb7fb98825128a034324",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Okay, bye",
+   "fuente": {
+    "origen": "engine/films/walk-then-bye.py@3.30s, label only",
+    "sha256_cuadro": "41c0597a9bc9ff8ce856c1607cdf93e1a6c427e82568bb7fb98825128a034324"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 6,
+  "a-c": 30,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ab3676d4241b7641"
+}

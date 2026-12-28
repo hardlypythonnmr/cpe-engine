@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "asked-twice-really-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:45:16Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "How was the trip? No, really, how was it?",
+   "miniatura": "../portada.jpg",
+   "sha256": "11108c65c9a924a23cf39e6b4eed47d90663f6a2b1bd7ea28f6cd393a4749316"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A whole balloon comes out of the word \"fine\"",
+   "miniatura": "b.jpg",
+   "sha256": "bb3b8f1cc938425ad9f5c106fe47c4a3a19aa48feec24626867f57be94ad10aa",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/asked-twice-really.py@6.82s, no words",
+    "sha256_cuadro": "bb3b8f1cc938425ad9f5c106fe47c4a3a19aa48feec24626867f57be94ad10aa"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you ask again after \"fine\"?",
+   "miniatura": "c.jpg",
+   "sha256": "b18d80143d9637b138ad9a08b9ab14aa120fba87feb584cc911faaf68a5bf93b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "No, really?",
+   "fuente": {
+    "origen": "engine/films/asked-twice-really.py@3.30s, label only",
+    "sha256_cuadro": "b18d80143d9637b138ad9a08b9ab14aa120fba87feb584cc911faaf68a5bf93b"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 10,
+  "b-c": 28
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "7080839f4ccd77ae"
+}

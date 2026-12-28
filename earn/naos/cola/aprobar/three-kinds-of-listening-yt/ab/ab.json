@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "three-kinds-of-listening-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:44:03Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I had a rough day. Can I just talk?",
+   "miniatura": "../portada.jpg",
+   "sha256": "cd2666597ad8adb65a0c4d4ac0493cc240613b3ca1d86e1be6e285027b2f4c1e"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She listens until she is as big as a mountain",
+   "miniatura": "b.jpg",
+   "sha256": "a90420acdb5915877c7349d4255c22a7c9143a2290a530f4787652ae00182f00",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-listening.py@6.82s, no words",
+    "sha256_cuadro": "a90420acdb5915877c7349d4255c22a7c9143a2290a530f4787652ae00182f00"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you need a nodder, a fixer or a stayer?",
+   "miniatura": "c.jpg",
+   "sha256": "3ba8f3cfa444bcd193de007e751de09b05cd667019c30dd42da997cc19dd5330",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Rough day",
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-listening.py@3.30s, label only",
+    "sha256_cuadro": "3ba8f3cfa444bcd193de007e751de09b05cd667019c30dd42da997cc19dd5330"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 30,
+  "a-c": 33,
+  "b-c": 35
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "57b2689cdf1e1683"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "three-kinds-of-forgetting-names-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:45:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "What was your name again?",
+   "miniatura": "../portada.jpg",
+   "sha256": "7b0888ea8f49d9deac9c52a5a1c0101b298fb41c8526ec91c37d0ac53eafb40f"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Her name is in lights and he still says \"hey, buddy\"",
+   "miniatura": "b.jpg",
+   "sha256": "ca1b082a8d17cd5f522d90ad63b7f37a70eab224663ac79eaaadcb8661f8f0e6",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-forgetting-names.py@6.82s, no words",
+    "sha256_cuadro": "ca1b082a8d17cd5f522d90ad63b7f37a70eab224663ac79eaaadcb8661f8f0e6"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you guess, bluff or ask again?",
+   "miniatura": "c.jpg",
+   "sha256": "5a7cd6f74ae9da4eca0d87732689bb0e387164e0fcccf69da7d1c347c032b2e1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Your name again?",
+   "fuente": {
+    "origen": "engine/films/three-kinds-of-forgetting-names.py@3.30s, label only",
+    "sha256_cuadro": "5a7cd6f74ae9da4eca0d87732689bb0e387164e0fcccf69da7d1c347c032b2e1"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 20,
+  "b-c": 23
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "904e636487e4afd1"
+}

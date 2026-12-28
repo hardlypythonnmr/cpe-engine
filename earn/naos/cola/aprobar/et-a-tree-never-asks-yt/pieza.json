@@ -1,0 +1,68 @@
+{
+  "slug": "et-a-tree-never-asks-yt",
+  "titulo": "I said hello wrong and I can't stop thinking about it",
+  "clave": "2027-02-09|et-a-tree-never-asks-yt",
+  "sale_utc": "2027-02-09T18:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Cella says hello to Brisa and it goes fine. Then she rewinds the evening and says it again, with a hat, on a skateboard, out of a cake. Everything runs back except the tree.\n\nFor whoever replays a small hello all week.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Overthinking #Awkward #NAOS",
+  "sintetico": true,
+  "alt": "A wide red road between baobabs at night. Cella, a grey tabby, waves at Brisa, a Siamese cat, who laughs and walks on. Cella's eyes turn into two rewind buttons and the whole evening runs back like a tape. She says hello again with a top hat, on a skateboard, out of a cake, as a hat on Brisa's head, and every time it all runs back, except the big tree and the owl in it. In the end she stands beside the tree with branches on her head, Brisa does the same, the owl lands on her, and then her eyes turn into rewind buttons again. On screen: This tree never asks how it came across. Look at it standing.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "et-a-tree-never-asks",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "13.50 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-14.9 LUFS, true peak -2.0 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "overthinking",
+    "awkward",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat rewinds the evening to say hello again",
+    "c": "Which small hello do you still replay?",
+    "rotulo": "Say it again?"
+  },
+  "comentario_fijado": "Which hello would you like to say again?"
+}

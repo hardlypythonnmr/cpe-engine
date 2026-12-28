@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "they-wipe-the-table-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:45:22Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "They cooked for me and now they clean too",
+   "miniatura": "../portada.jpg",
+   "sha256": "b95ad04f1894e437df1b6a146ce1b8b3f66f0631c275a3d5bf2dcc4699354890"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat helps with the table by sliding all the way down it",
+   "miniatura": "b.jpg",
+   "sha256": "035d520a30f04533d4be44dfb484dc00450fb72b6e19334c9d8ab10cecfb396b",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/they-wipe-the-table.py@6.51s, no words",
+    "sha256_cuadro": "035d520a30f04533d4be44dfb484dc00450fb72b6e19334c9d8ab10cecfb396b"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you let your host clear the table?",
+   "miniatura": "c.jpg",
+   "sha256": "49ad13576516f67c130e769d96db29324c4b984aa833c731c235c1d23f3db248",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Let me help",
+   "fuente": {
+    "origen": "engine/films/they-wipe-the-table.py@3.15s, label only",
+    "sha256_cuadro": "49ad13576516f67c130e769d96db29324c4b984aa833c731c235c1d23f3db248"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 29,
+  "b-c": 33
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "ac561c968857a310"
+}

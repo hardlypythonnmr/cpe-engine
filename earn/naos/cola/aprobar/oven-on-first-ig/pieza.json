@@ -1,0 +1,54 @@
+{
+  "slug": "oven-on-first-ig",
+  "titulo": "Is the oven on yet? I've already chopped everything",
+  "clave": "2027-01-15|oven-on-first-ig",
+  "sale_utc": "2027-01-15T19:20:00Z",
+  "caption": "Is the oven on yet? I've already chopped everything\n\nCella turns the oven on, and its window comes up like the sun. One cat after another arrives with a towel and sunglasses and lies down in front of it. Now she has to ask the whole beach to move over.\n\nFor whoever turns the oven on before the onions.\n\nMore of this: link in bio.\n\n#naos #cella #cooking #oven #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A winter bakery at night. Cella turns the oven on and its round window rises like a sun. Three cats arrive with towels and sunglasses and sunbathe in front of the oven, one with a tiny parasol. Cella, holding a tray of raw buns, has to ask them to move over.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "oven-on-first",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -4.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

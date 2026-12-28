@@ -1,0 +1,68 @@
+{
+  "slug": "three-kinds-of-listening-yt",
+  "titulo": "I had a rough day. Can I just talk?",
+  "clave": "2027-01-27|three-kinds-of-listening-yt",
+  "sale_utc": "2027-01-27T17:30:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "\"Rough day.\" Mocho says mm-hm to the phone. Mango has a solution with a spring in it. And Cella says go on, and grows until she is one of the mountains.\n\nFor whoever stays until the end of the story.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Listening #RoughDay #NAOS",
+  "sintetico": true,
+  "alt": "Brisa, a Siamese cat, says three times: rough day. The nodder: Mocho rocks in a chair with a phone and says mm-hm. The fixer: Mango says just quit, and an ejector seat shoots her through the roof. The stayer: Cella, a grey tabby, says go on, and grows until she is as big as the snowy mountain behind her, with Brisa talking on her back under the Moon. Three kinds of listening. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "three-kinds-of-listening",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "listening",
+    "rough day",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She listens until she is as big as a mountain",
+    "c": "Do you need a nodder, a fixer or a stayer?",
+    "rotulo": "Rough day"
+  },
+  "comentario_fijado": "Who do you call after a rough day?"
+}

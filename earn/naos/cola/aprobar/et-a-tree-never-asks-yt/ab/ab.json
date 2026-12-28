@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "et-a-tree-never-asks-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T12:45:37Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I said hello wrong and I can't stop thinking about it",
+   "miniatura": "../portada.jpg",
+   "sha256": "e4814ea8568cf0c9f9d160905156d2744d3851ca636c4984c3d7fe1af4c90342"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat rewinds the evening to say hello again",
+   "miniatura": "b.jpg",
+   "sha256": "6163d6fea6b02745e84cd6872d1580d5770cf805b426c934b2340128418fd4e7",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/et-a-tree-never-asks.py@2.30s, no words",
+    "sha256_cuadro": "6163d6fea6b02745e84cd6872d1580d5770cf805b426c934b2340128418fd4e7"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Which small hello do you still replay?",
+   "miniatura": "c.jpg",
+   "sha256": "551a90bb4483ecc4886da8ae15c39fdf4f8c909d102fd39b7ed42609f91e89bd",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Say it again?",
+   "fuente": {
+    "origen": "engine/films/et-a-tree-never-asks.py@6.50s, label only",
+    "sha256_cuadro": "551a90bb4483ecc4886da8ae15c39fdf4f8c909d102fd39b7ed42609f91e89bd"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 26,
+  "a-c": 28,
+  "b-c": 30
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "1029a87692c8666b"
+}

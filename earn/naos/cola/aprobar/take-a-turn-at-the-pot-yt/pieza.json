@@ -1,0 +1,68 @@
+{
+  "slug": "take-a-turn-at-the-pot-yt",
+  "titulo": "You're falling asleep. Give me the spoon",
+  "clave": "2027-02-04|take-a-turn-at-the-pot-yt",
+  "sale_utc": "2027-02-04T18:00:00Z",
+  "caption": "YouTube only (Short).",
+  "descripcion": "Bruno stirs a pot, and the whole galaxy turns with the spoon. He nods off, and the sky stands still. Cella takes the spoon and runs round the rim until it is morning.\n\nFor whoever takes the spoon for ten minutes.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Cooking #Galaxy #NAOS",
+  "sintetico": true,
+  "alt": "Pixel art, no voice and no words, with music. A red desert at night. Bruno, a big brown cat, stirs a turquoise pot, and the whole galaxy above him turns with the spoon. He nods off, and the sky stands still. Cella, a grey tabby, takes the spoon in her mouth and walks round on the rim of the pot, then runs, while Bruno falls over and sleeps. The sky spins into morning, the sun pops up, and Bruno takes the spoon back while Cella sleeps on the rim.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "take-a-turn-at-the-pot",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "11.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -3.8 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "cooking",
+    "galaxy",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "The whole galaxy turns with one spoon",
+    "c": "Who takes over when you can't any more?",
+    "rotulo": "My turn"
+  },
+  "comentario_fijado": "What do you cook that takes for ever?"
+}
