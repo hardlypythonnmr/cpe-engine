@@ -1,0 +1,54 @@
+{
+  "slug": "how-did-the-talk-go-ig",
+  "titulo": "You remembered my talk? Nobody else asked",
+  "clave": "2027-01-20|how-did-the-talk-go-ig",
+  "sale_utc": "2027-01-20T19:20:00Z",
+  "caption": "You remembered my talk? Nobody else asked\n\nCella has five knots in her tail, one for each thing to remember. Pepino comes home from the train and she asks how the talk went. The first knot opens. The second one, she has no idea.\n\nFor whoever asks how the thing they mentioned went.\n\nMore of this: link in bio.\n\n#naos #cella #friendship #remembering #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "Pixel art, no voice, with music. On a golden underground platform a grey tabby holds up one of five knots tied in her enormously long tail while a pink hairless cat steps off the train. A thought appears of him at a lectern. She asks how did the talk go? He says you remembered! and hugs her, and the knot pops open by itself. She lifts the next knot: her thought is an empty cloud and a tumbleweed rolls through it. Words on screen: me remembering to ask. Choose friction.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "how-did-the-talk-go",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.5 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

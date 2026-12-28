@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "no-words-paused-until-they-are-back-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:08:33Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Wait, don't watch it without me",
+   "miniatura": "../portada.jpg",
+   "sha256": "75d250ae10619e59e01ca9ae7b4900ab931ad7f2ff9752bcdcc2e59885f982e9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "She paused the film, and the whole room stopped",
+   "miniatura": "b.jpg",
+   "sha256": "65808094e9cfb290b4330be643b9d45d320450daaa0c84ca155adc8eb4570757",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/no-words-paused-until-they-are-back.py@7.44s, no words",
+    "sha256_cuadro": "65808094e9cfb290b4330be643b9d45d320450daaa0c84ca155adc8eb4570757"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you pause it when somebody leaves the room?",
+   "miniatura": "c.jpg",
+   "sha256": "ec73bfc36d54a18ef1e45c43bff4040ae84c76fb732049382476b222bb12217a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Don't watch without me",
+   "fuente": {
+    "origen": "engine/films/no-words-paused-until-they-are-back.py@3.60s, label only",
+    "sha256_cuadro": "ec73bfc36d54a18ef1e45c43bff4040ae84c76fb732049382476b222bb12217a"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 37,
+  "a-c": 12,
+  "b-c": 45
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "5f5138d8bca9af5a"
+}

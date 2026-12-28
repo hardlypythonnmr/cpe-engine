@@ -1,0 +1,54 @@
+{
+  "slug": "dtt-two-people-one-fact-ig",
+  "titulo": "I don't know anybody here. What do I say?",
+  "clave": "2027-01-19|dtt-two-people-one-fact-ig",
+  "sale_utc": "2027-01-19T19:20:00Z",
+  "caption": "I don't know anybody here. What do I say?\n\nTwo strangers at the two ends of a table as long as a train. Cella tells each one a fact about the other, and with every fact the table gets shorter, until they both talk at the same time.\n\nFor whoever gives each person one thing to start with.\n\nMore of this: link in bio.\n\n#naos #cella #introductions #smalltalk #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In a dining car a huge long haired cat and a pink hairless cat sit at the two ends of an endless table. A grey tabby trots along it, tells each one a fact, and the table snaps shorter with every fact until their noses nearly touch. Both talk at once and the tabby sits squeezed thin between them, delighted.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-two-people-one-fact",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "20.08 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

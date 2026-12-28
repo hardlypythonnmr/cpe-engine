@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "that-part-was-yours-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:08:24Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "They're clapping for me, but it was your idea",
+   "miniatura": "../portada.jpg",
+   "sha256": "f88ccd4f119e56ba5ff190dc47c6309363c436207d881ba1d298a754b68a4022"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat drags the spotlight over to her friend",
+   "miniatura": "b.jpg",
+   "sha256": "352feca23b59fbdcc944d2b3d7cd4263628859d2800c73c58d6171305a2a9932",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/that-part-was-yours.py@5.58s, no words",
+    "sha256_cuadro": "352feca23b59fbdcc944d2b3d7cd4263628859d2800c73c58d6171305a2a9932"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Would you give back applause that isn't yours?",
+   "miniatura": "c.jpg",
+   "sha256": "9a3e577dbc5adc607a42178af463d3e6c61d0813abe90b81378fb9bba2772ddc",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "That was your idea",
+   "fuente": {
+    "origen": "engine/films/that-part-was-yours.py@2.70s, label only",
+    "sha256_cuadro": "9a3e577dbc5adc607a42178af463d3e6c61d0813abe90b81378fb9bba2772ddc"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 27,
+  "b-c": 32
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "05a69450c23495fa"
+}

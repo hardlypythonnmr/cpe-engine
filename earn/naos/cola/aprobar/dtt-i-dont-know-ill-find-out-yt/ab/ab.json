@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-i-dont-know-ill-find-out-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:09:08Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "Is the room free? I don't know, but I'll find out",
+   "miniatura": "../portada.jpg",
+   "sha256": "bd758c33985a6f4aafa77ef3e6d222d00d14af96ddbb2136325f3c53b25d8679"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat crosses a desert and a sea to answer one small question",
+   "miniatura": "b.jpg",
+   "sha256": "74d17618126c7b791d771fcbc454e3ce474334fda807312fe6b316849563c9d0",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-i-dont-know-ill-find-out.py@14.31s, no words",
+    "sha256_cuadro": "74d17618126c7b791d771fcbc454e3ce474334fda807312fe6b316849563c9d0"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you say \"I don't know\" at work?",
+   "miniatura": "c.jpg",
+   "sha256": "14740132029f4595059409ef93276c4bcb2eadf6f7fc16b4892a39a154ad8f20",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "I'll find out",
+   "fuente": {
+    "origen": "engine/films/dtt-i-dont-know-ill-find-out.py@6.92s, label only",
+    "sha256_cuadro": "14740132029f4595059409ef93276c4bcb2eadf6f7fc16b4892a39a154ad8f20"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 7,
+  "a-c": 11,
+  "b-c": 8
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "6bfdef296f2adcfa"
+}

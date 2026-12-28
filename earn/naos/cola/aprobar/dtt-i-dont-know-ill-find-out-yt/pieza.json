@@ -1,0 +1,68 @@
+{
+  "slug": "dtt-i-dont-know-ill-find-out-yt",
+  "titulo": "Is the room free? I don't know, but I'll find out",
+  "clave": "2027-01-20|dtt-i-dont-know-ill-find-out-yt",
+  "sale_utc": "2027-01-20T19:30:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (dtt-i-dont-know-ill-find-out-ig).",
+  "descripcion": "Lena asks a simple question, and Cella says I don't know, I'll find out. She goes over a desert, under the sea and across a snowy peak, and comes back with ice in her beard. The tea is still warm.\n\nFor whoever says I don't know, I'll find out.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Work #Honesty #NAOS",
+  "sintetico": true,
+  "alt": "In an old hall a calico cat waits by a notice that reads room 4, until, question mark, her cup steaming beside her. A grey tabby says she does not know, straps on a backpack and crosses a desert, the sea and a snowy peak. She comes back with a beard of ice and sticks the answer on the notice. The calico has not moved, and passes her the hot tea.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-i-dont-know-ill-find-out",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "23.08 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "work",
+    "honesty",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat crosses a desert and a sea to answer one small question",
+    "c": "Do you say \"I don't know\" at work?",
+    "rotulo": "I'll find out"
+  },
+  "comentario_fijado": "What did you pretend to know last week?"
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-two-people-one-fact-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:08:47Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I don't know anybody here. What do I say?",
+   "miniatura": "../portada.jpg",
+   "sha256": "47aa72eb3e126ae895f7f90fcd62b443a2026875f904217bcef4b164fe4598e4"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The table gets shorter with every fact she tells",
+   "miniatura": "b.jpg",
+   "sha256": "3f14d7797a1504331d51d4a3ca06b48f980e1b0a9abf1d1e0cd6f8a2e473bd72",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-two-people-one-fact.py@12.45s, no words",
+    "sha256_cuadro": "3f14d7797a1504331d51d4a3ca06b48f980e1b0a9abf1d1e0cd6f8a2e473bd72"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How do you introduce two friends?",
+   "miniatura": "c.jpg",
+   "sha256": "1a52cef9f0b2d5a413bc6a912dd677cb702dab1751e7057084ab4895e6f1531e",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "What do I say?",
+   "fuente": {
+    "origen": "engine/films/dtt-two-people-one-fact.py@6.02s, label only",
+    "sha256_cuadro": "1a52cef9f0b2d5a413bc6a912dd677cb702dab1751e7057084ab4895e6f1531e"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 35,
+  "a-c": 23,
+  "b-c": 34
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e8cde455be141111"
+}

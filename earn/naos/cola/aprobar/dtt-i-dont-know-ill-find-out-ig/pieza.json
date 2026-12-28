@@ -1,0 +1,54 @@
+{
+  "slug": "dtt-i-dont-know-ill-find-out-ig",
+  "titulo": "Is the room free? I don't know, but I'll find out",
+  "clave": "2027-01-20|dtt-i-dont-know-ill-find-out-ig",
+  "sale_utc": "2027-01-20T22:20:00Z",
+  "caption": "Is the room free? I don't know, but I'll find out\n\nLena asks a simple question, and Cella says I don't know, I'll find out. She goes over a desert, under the sea and across a snowy peak, and comes back with ice in her beard. The tea is still warm.\n\nFor whoever says I don't know, I'll find out.\n\nMore of this: link in bio.\n\n#naos #cella #work #honesty #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "In an old hall a calico cat waits by a notice that reads room 4, until, question mark, her cup steaming beside her. A grey tabby says she does not know, straps on a backpack and crosses a desert, the sea and a snowy peak. She comes back with a beard of ice and sticks the answer on the notice. The calico has not moved, and passes her the hot tea.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-i-dont-know-ill-find-out",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "23.08 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

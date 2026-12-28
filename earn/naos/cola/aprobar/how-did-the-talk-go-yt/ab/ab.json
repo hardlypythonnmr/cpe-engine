@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "how-did-the-talk-go-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:08:57Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You remembered my talk? Nobody else asked",
+   "miniatura": "../portada.jpg",
+   "sha256": "0b5cb990e49edaffeb0f80f4c49e79f98c6293b47243cfd00269645a3b831ef9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "A cat ties knots in her tail to remember her friends",
+   "miniatura": "b.jpg",
+   "sha256": "3b2c792bf678daa0c38154ec6762fc6297857e9611ccc843b840e24a06c1e523",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/how-did-the-talk-go.py@5.58s, no words",
+    "sha256_cuadro": "3b2c792bf678daa0c38154ec6762fc6297857e9611ccc843b840e24a06c1e523"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "How do you remember what your friends told you?",
+   "miniatura": "c.jpg",
+   "sha256": "cd802ca5139525301785ec29c216eb7643ee8b7073d7ccd2fcae5e8f508691a3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You remembered!",
+   "fuente": {
+    "origen": "engine/films/how-did-the-talk-go.py@2.70s, label only",
+    "sha256_cuadro": "cd802ca5139525301785ec29c216eb7643ee8b7073d7ccd2fcae5e8f508691a3"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 16,
+  "a-c": 12,
+  "b-c": 12
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "021cddb353a399d6"
+}

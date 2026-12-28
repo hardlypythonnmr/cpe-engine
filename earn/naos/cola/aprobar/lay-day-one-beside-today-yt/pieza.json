@@ -1,0 +1,68 @@
+{
+  "slug": "lay-day-one-beside-today-yt",
+  "titulo": "I'm not getting any better at this",
+  "clave": "2027-01-31|lay-day-one-beside-today-yt",
+  "sale_utc": "2027-01-31T17:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (lay-day-one-beside-today-ig).",
+  "descripcion": "Cella looks at her drawing and sees only mistakes. Then day one slides out from under it, a blob with five legs and one eye. It looks at the portrait, looks at her and hugs her leg.\n\nFor whoever looks back at day one.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Progress #Drawing #NAOS",
+  "sintetico": true,
+  "alt": "At night in a study, a grey tabby trembles before a very good portrait of herself on an easel, marked today with four ticks, while red circles go round small mistakes. An older page marked day 1 with one tick slides out from under it. The crayon blob drawn there, with one eye and five legs, climbs out and hugs her leg. She smiles, and it walks beside her.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "lay-day-one-beside-today",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.1 LUFS, true peak -2.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "progress",
+    "drawing",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "Her first drawing climbs out and hugs her leg",
+    "c": "Do you keep the first thing you ever made?",
+    "rotulo": "Am I any better?"
+  },
+  "comentario_fijado": "What did your day one look like?"
+}

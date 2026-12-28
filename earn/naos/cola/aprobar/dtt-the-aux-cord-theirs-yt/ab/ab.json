@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "dtt-the-aux-cord-theirs-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:09:28Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "You pick the song. Don't make that face",
+   "miniatura": "../portada.jpg",
+   "sha256": "f8970cf6fc95e8012172cc7b5b425344ed2434f5d2a834814a9370bc78be94dc"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "The tough cat picks the softest song in the car",
+   "miniatura": "b.jpg",
+   "sha256": "452e6c2cb3c625315952e84fdb1e66921b4bcdcd2b1e629cc6197303f57b57ef",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/dtt-the-aux-cord-theirs.py@12.27s, no words",
+    "sha256_cuadro": "452e6c2cb3c625315952e84fdb1e66921b4bcdcd2b1e629cc6197303f57b57ef"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Who picks the music in your car?",
+   "miniatura": "c.jpg",
+   "sha256": "c991cc87206a3a120b12a59e36e3a36ca0d3daebab3a1e9423bad0e01f443ee3",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "You pick the song",
+   "fuente": {
+    "origen": "engine/films/dtt-the-aux-cord-theirs.py@5.94s, label only",
+    "sha256_cuadro": "c991cc87206a3a120b12a59e36e3a36ca0d3daebab3a1e9423bad0e01f443ee3"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 12,
+  "a-c": 31,
+  "b-c": 29
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "0a8c16eeba26c795"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "that-part-was-yours-ig",
+  "titulo": "They're clapping for me, but it was your idea",
+  "clave": "2027-01-15|that-part-was-yours-ig",
+  "sale_utc": "2027-01-15T23:05:00Z",
+  "caption": "They're clapping for me, but it was your idea\n\nRoses rain on Cella. Then she sees Tinta in the wings, takes the spotlight in her teeth and drags it over. The roses turn round in the air and follow it.\n\nFor whoever says whose idea it was.\n\nMore of this: link in bio.\n\n#naos #cella #credit #teamwork #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A grey tabby on a theatre stage takes the spotlight in her teeth and drags it to a black cat in the wings, who is soon buried to the ears in roses.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "that-part-was-yours",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -5.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

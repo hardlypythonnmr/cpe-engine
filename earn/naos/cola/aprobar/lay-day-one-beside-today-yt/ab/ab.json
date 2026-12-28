@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "lay-day-one-beside-today-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T13:09:36Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "I'm not getting any better at this",
+   "miniatura": "../portada.jpg",
+   "sha256": "988c628744696dd3434b7a0ff748cd5d9666b1370311d13a5ea68fa0e5a87c22"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Her first drawing climbs out and hugs her leg",
+   "miniatura": "b.jpg",
+   "sha256": "56a8215b2e29e01f590bcf8f6f127b67430caa1aaf0d2146f971d8afd5c094de",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/lay-day-one-beside-today.py@5.58s, no words",
+    "sha256_cuadro": "56a8215b2e29e01f590bcf8f6f127b67430caa1aaf0d2146f971d8afd5c094de"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "Do you keep the first thing you ever made?",
+   "miniatura": "c.jpg",
+   "sha256": "9b663c9ca6b2afd691be081c2d69a40cd8de319b501eb71f93a98eb18e3d4793",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "Am I any better?",
+   "fuente": {
+    "origen": "engine/films/lay-day-one-beside-today.py@2.70s, label only",
+    "sha256_cuadro": "9b663c9ca6b2afd691be081c2d69a40cd8de319b501eb71f93a98eb18e3d4793"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 27,
+  "a-c": 20,
+  "b-c": 25
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "b7d25497138cb1d4"
+}

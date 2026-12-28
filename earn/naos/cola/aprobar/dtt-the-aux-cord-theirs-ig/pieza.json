@@ -1,0 +1,54 @@
+{
+  "slug": "dtt-the-aux-cord-theirs-ig",
+  "titulo": "You pick the song. Don't make that face",
+  "clave": "2027-01-21|dtt-the-aux-cord-theirs-ig",
+  "sale_utc": "2027-01-21T19:20:00Z",
+  "caption": "You pick the song. Don't make that face\n\nCella drives and gives Mocho the cord. He pulls, and more cord comes, and at the other end sits a whole band. He picks something slow and sweet, and turns away so nobody sees his face.\n\nFor whoever lets the passenger pick.\n\nMore of this: link in bio.\n\n#naos #cella #roadtrip #music #funnycatanimation",
+  "descripcion": "",
+  "sintetico": true,
+  "alt": "A grey tabby drives an open jeep down a mountain town street beside a dark tabby with folded arms. She hands him the aux cord. He pulls and pulls until the cord covers the hood, and three cats with a tuba, maracas and a guitar pop up in the back seat. He turns away to the window, where we see him in happy tears.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "reel"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "dtt-the-aux-cord-theirs",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "19.79 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -1.7 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ]
+}

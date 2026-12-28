@@ -1,0 +1,68 @@
+{
+  "slug": "that-part-was-yours-yt",
+  "titulo": "They're clapping for me, but it was your idea",
+  "clave": "2027-01-16|that-part-was-yours-yt",
+  "sale_utc": "2027-01-16T17:00:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (that-part-was-yours-ig).",
+  "descripcion": "Roses rain on Cella. Then she sees Tinta in the wings, takes the spotlight in her teeth and drags it over. The roses turn round in the air and follow it.\n\nFor whoever says whose idea it was.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #Credit #Teamwork #NAOS",
+  "sintetico": true,
+  "alt": "A grey tabby on a theatre stage takes the spotlight in her teeth and drags it to a black cat in the wings, who is soon buried to the ears in roses.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "that-part-was-yours",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "9.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -5.3 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "credit",
+    "teamwork",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "A cat drags the spotlight over to her friend",
+    "c": "Would you give back applause that isn't yours?",
+    "rotulo": "That was your idea"
+  },
+  "comentario_fijado": "Whose idea did you get thanked for?"
+}

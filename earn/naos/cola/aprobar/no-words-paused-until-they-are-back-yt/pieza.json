@@ -1,0 +1,68 @@
+{
+  "slug": "no-words-paused-until-they-are-back-yt",
+  "titulo": "Wait, don't watch it without me",
+  "clave": "2027-01-16|no-words-paused-until-they-are-back-yt",
+  "sale_utc": "2027-01-16T19:15:00Z",
+  "caption": "YouTube only (Short). Instagram goes as its own piece (no-words-paused-until-they-are-back-ig).",
+  "descripcion": "Brisa leaves the room and Cella presses pause. Everything stops: the popcorn in the air, a cat in the middle of a yawn, the rain in the window. Brisa walks back through it and sits down. Go.\n\nFor whoever waits until the other one is back.\n\nImages: stills made with Higgsfield, animated in code. Music made in code. Cat sounds: Sadiquecat (Perran) on Freesound.org, CC0.\n\n#Shorts #MovieNight #Friends #NAOS",
+  "sintetico": true,
+  "alt": "Two cats watch a film; one slips out, the other presses pause and the popcorn, the rain and a yawning cat stop in mid air until she is back.",
+  "datos_utc": "",
+  "sin_cifras": true,
+  "canales": [
+    "short"
+  ],
+  "video": "video.mp4",
+  "portada": "portada.jpg",
+  "seccion": "humanity",
+  "casa": {
+    "id": "no-words-paused-until-they-are-back",
+    "motor": "n-system earn/design-lab/naos-pixel/engine"
+  },
+  "revisiones": [
+    {
+      "que": "Duration",
+      "estado": "OK",
+      "nota": "12.00 s, 1080x1920, 24 fps, H.264 + AAC stereo 48 kHz"
+    },
+    {
+      "que": "Sound",
+      "estado": "OK",
+      "nota": "-15.0 LUFS, true peak -2.6 dBFS; code-made music, Cella's meows are Sadiquecat (Perran), CC0"
+    },
+    {
+      "que": "Text",
+      "estado": "OK",
+      "nota": "words inside the safe area, nothing over words or faces (the engine's own check)"
+    },
+    {
+      "que": "Facts",
+      "estado": "OK",
+      "nota": "a joke, no claims in it"
+    },
+    {
+      "que": "Look",
+      "estado": "OK",
+      "nota": "pixel round, hand A Moonlight, with Cella (N, 22-dec-2026)"
+    },
+    {
+      "que": "AI label",
+      "estado": "OK",
+      "nota": "sintetico true: art made with Higgsfield, animated in code; D-636 label On"
+    }
+  ],
+  "tags_youtube": [
+    "movie night",
+    "friends",
+    "funny cat animation",
+    "pixel art",
+    "cats"
+  ],
+  "silencioso": false,
+  "ab_titulos": {
+    "b": "She paused the film, and the whole room stopped",
+    "c": "Do you pause it when somebody leaves the room?",
+    "rotulo": "Don't watch without me"
+  },
+  "comentario_fijado": "Which series would you never watch alone?"
+}
