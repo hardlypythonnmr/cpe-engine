@@ -1,0 +1,31 @@
+{
+ "slug": "sara-cuento-0107-1745-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-07T22:45:00Z",
+ "datos_utc": "",
+ "hash_contenido": "a500a1833029f302e114cd6e2e3138ccef3c2fe07742247adf3321c3a204d9de",
+ "hashes": {
+  "reel": "1aee51da506e58f32f54515788d49d6adc666374b2dfffd620ea9f2cb75cb4ba"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-28T13:17:06Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"we're not gonna stop the reels, and we should increase the reels in every capacity.\" (N, 28-dic-2026) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" (N, 21-dic-2026)",
+  "decidido_utc": "2026-12-28T13:17:06Z",
+  "version": 1,
+  "hash_contenido": "a500a1833029f302e114cd6e2e3138ccef3c2fe07742247adf3321c3a204d9de",
+  "leyenda": "aprobado por N en la mesa, 2026-12-28T13:17:06Z: \"we're not gonna stop the reels, and we should increase the reels in every capacity.\" (N, 28-dic-2026) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" (N, 21-dic-2026)",
+  "registrado_utc": "2026-12-28T13:35:03Z"
+ }
+}
