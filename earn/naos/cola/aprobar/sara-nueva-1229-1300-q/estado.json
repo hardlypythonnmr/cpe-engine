@@ -1,0 +1,31 @@
+{
+ "slug": "sara-nueva-1229-1300-q",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-29T18:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "2690e3b779d4edaf985973d297a3bf463f5917acbc5ed0cd806e75b93bc03c5a",
+ "hashes": {
+  "reel": "9b6678b4f9d662fd6703443a6db2f2c5b14220b063d84608c398bd3f6cc7dd86"
+ },
+ "canales": [
+  "reel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-28T13:27:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "\"Drop Hebrew and Russian\" (N, 28-dic-2026, answered in the main session, relayed here) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" (N, 21-dic-2026)",
+  "decidido_utc": "2026-12-28T13:27:00Z",
+  "version": 1,
+  "hash_contenido": "2690e3b779d4edaf985973d297a3bf463f5917acbc5ed0cd806e75b93bc03c5a",
+  "leyenda": "aprobado por N en la mesa, 2026-12-28T13:27:00Z: \"Drop Hebrew and Russian\" (N, 28-dic-2026, answered in the main session, relayed here) · D-684: \"naos and ha and sara have my full permission to post everything nothing neeedss my appropval\" (N, 21-dic-2026)",
+  "registrado_utc": "2026-12-28T14:31:54Z"
+ }
+}
