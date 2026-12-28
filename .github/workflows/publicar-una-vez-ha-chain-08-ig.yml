@@ -1,6 +1,6 @@
 # One-off dispatch written by publicar.py on N's word (via Lauren). It fires once, dispatches publicar.yml and disables itself.
-# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron ha-grid-e06-ig
-name: publicar una vez ha-grid-e06-ig
+# Lauren removes this file after it fired: python3 earn/naos/motor/publicar.py --quitar-cron ha-chain-08-ig
+name: publicar una vez ha-chain-08-ig
 on:
   schedule:
     - cron: "45 17 7 1 *"
@@ -22,9 +22,9 @@ jobs:
         if: steps.hoy.outputs.si == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=ha-grid-e06-ig -f canal=deedee -f donde=instagram,facebook -f cuando=2027-01-07T17:45:00Z -f modo=publicar -f seco=false
+        run: gh workflow run publicar.yml -R "$GITHUB_REPOSITORY" -f slug=ha-chain-08-ig -f canal=deedee -f donde=instagram -f cuando=2027-01-07T17:45:00Z -f modo=publicar -f seco=false
       - name: Disable this one-off workflow
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow disable publicar-una-vez-ha-grid-e06-ig.yml -R "$GITHUB_REPOSITORY"
+        run: gh workflow disable publicar-una-vez-ha-chain-08-ig.yml -R "$GITHUB_REPOSITORY"
