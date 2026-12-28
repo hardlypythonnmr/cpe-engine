@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "a-thousand-coins-yt",
+ "videos": [],
+ "canal": "naos",
+ "formato": "short",
+ "hecho_utc": "2026-12-28T15:04:05Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "A thousand coins, one genius",
+   "miniatura": "../portada.jpg",
+   "sha256": "d1f156004d0b112e8eaf936db062bce992192447caefc63fcb4e4f7a789fe9c9"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Ten heads in a row: a genius or just luck?",
+   "miniatura": "b.jpg",
+   "sha256": "6fa792e20f9d61e6e03a0421f7868684968002956f6691e71e7a121411136671",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "engine/films/a-thousand-coins.py@9.00s, no words",
+    "sha256_cuadro": "6fa792e20f9d61e6e03a0421f7868684968002956f6691e71e7a121411136671"
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What happens if you ask the genius to flip once more",
+   "miniatura": "c.jpg",
+   "sha256": "c10954e30cf33efc9b9dabf3cc43f7a25421cf8aad87ab5735bb7251a01f3cc1",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "A genius?",
+   "fuente": {
+    "origen": "engine/films/a-thousand-coins.py@21.90s, label only",
+    "sha256_cuadro": "c10954e30cf33efc9b9dabf3cc43f7a25421cf8aad87ab5735bb7251a01f3cc1"
+   }
+  }
+ },
+ "porque": {
+  "b": "the concrete thing you see, no text",
+  "c": "speaks to the person watching, with a short label"
+ },
+ "generador": "n-system naos-pixel/engine/fresh.py: the film's own frames drawn again; sin modelo de imagen",
+ "distancias": {
+  "a-b": 10,
+  "a-c": 27,
+  "b-c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "f0bf570acc2f6a9b"
+}
