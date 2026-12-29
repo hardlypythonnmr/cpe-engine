@@ -106,6 +106,16 @@ class Copias(unittest.TestCase):
         self.assertEqual(self.enviados(), ["sara-img", "sara-car", "sara-reel-x"])  # oldest Instagram post first
         self.assertEqual(set(fbc.TIPOS), set(publicar.FB_TIPOS["sara"]))
 
+    def test_a_carousel_with_video_slides_is_not_copied(self):
+        cola = os.path.join(os.path.dirname(self.csv), "cola")
+        for slug, laminas in (("sara-sound", ["1.mp4", "2.mp4"]), ("sara-still", ["1.jpg", "2.jpg"])):
+            os.makedirs(os.path.join(cola, slug))
+            with open(os.path.join(cola, slug, "pieza.json"), "w", encoding="utf-8") as f:
+                json.dump({"laminas": laminas}, f)
+        with mock.patch.object(registro, "COLA_APROBAR", cola):
+            self.correr([fila("sara-sound", canal="carrusel"), fila("sara-still", canal="carrusel")], "--apply")
+        self.assertEqual(self.enviados(), ["sara-still"])
+
     def test_a_newer_approved_version_not_yet_on_instagram_is_not_copied(self):
         self.correr([fila("sara-a"), fila("sara-a", version="2", url="", salio="")], "--apply")
         self.assertEqual(self.enviados(), [])

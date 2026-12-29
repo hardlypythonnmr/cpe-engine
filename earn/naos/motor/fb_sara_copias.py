@@ -3,7 +3,8 @@
 
 N, 22-dec-2026: "Same posts as Instagram, from Tue 22". The line does not schedule Facebook posts (publicar.py), so this pass fires
 publicar.yml with donde=facebook, one run at a time, for each Sara carousel, image or Reel with an Instagram link in publicados.csv,
-posted from DESDE on, with no row in fb-publicados.csv. Stories stay on Instagram. sara-facebook.yml runs it.
+posted from DESDE on, with no row in fb-publicados.csv. Stories stay on Instagram, and so do carousels with video slides (the Page
+refuses them as photos, run 52532336204). sara-facebook.yml runs it.
 
   python3 earn/naos/motor/fb_sara_copias.py            # dry: what it would fire and what it leaves (reads GitHub, writes nothing)
   python3 earn/naos/motor/fb_sara_copias.py --apply    # fires, at most 6
@@ -51,13 +52,22 @@ def copiados(gh, repo):
     return {r["slug"] for r in csv.DictReader(io.StringIO(texto))}
 
 
+def con_video(slug):
+    """A carousel with video slides (the ones with sound, 29-dic-2026): her Page takes only photos, so there is nothing to copy."""
+    try:
+        with open(os.path.join(registro.COLA_APROBAR, slug, "pieza.json"), encoding="utf-8") as f:
+            return any(str(n).lower().endswith(".mp4") for n in json.load(f).get("laminas") or [])
+    except (OSError, ValueError):
+        return False
+
+
 def piezas(filas):
     """The approval row of each of her feed pieces posted on Instagram from DESDE on, oldest post first."""
     out = []
     for slug, tipo in {(r["slug"], r["canal"]) for r in filas if r["slug"].startswith("sara-") and r["canal"] in TIPOS}:
         v = registro.vigente(slug, tipo, filas)
         salio = v and registro.de_utc(v.get("publicado_utc"))
-        if salio and salio >= registro.de_utc(DESDE) and "instagram.com" in (v.get("url_reel") or ""):
+        if salio and salio >= registro.de_utc(DESDE) and "instagram.com" in (v.get("url_reel") or "") and not con_video(slug):
             out.append(v)
     return sorted(out, key=lambda v: (v["publicado_utc"], v["slug"]))
 
