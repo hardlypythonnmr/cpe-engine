@@ -4,9 +4,10 @@
                     (close_friends.codigo). The repository is public: never an id, a handle or a word anyone wrote.
                     A flag from a comment writes NOTHING in it (a note would point at the comment). It goes to the private
                     repository (notas_privadas.py) or, without one, nowhere: the comment is read again on every run.
-  Held:             whoever has, anywhere in what was read, a message not on her lists. Comments are read back over
-                    every post of the last 90 days.
-                    Nothing is stored: it is read again from the platforms on every run.
+  Held:             whoever wrote about something heavy (a death, illness, violence, a breakup: amplio.duro) in the last
+                    HORAS_DELICADO hours, on any channel. Nothing is stored: it is read again on every run.
+                    A message that is merely not on her lists silences only itself (N, 29 Dec 2026).
+  Helped:           whoever got the fixed message with help lines (private messages only). Once per person, ever: a keyed code too.
 
 If the block list cannot be read or written, or the key behind the codes changed, nothing is sent.
 """
@@ -18,15 +19,16 @@ import re
 import sys
 import urllib.request
 
+import amplio as A
 import close_friends as CF
-import seguro as SG
 
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))   # at the end: motor/ has generic names
 import notas_privadas as NP  # noqa: E402
 
 ETIQUETA = "sara-responder"
 POR_NOTA = 100   # people and messages per issue (an issue body holds 65,536 characters)
-MARCA = re.compile(r"sara-(no|clave|esc):([0-9a-f]{16})")
+MARCA = re.compile(r"sara-(no|clave|esc|ayuda):([0-9a-f]{16})")
+HORAS_DELICADO = 72
 
 
 class ListaError(Exception):
@@ -77,24 +79,33 @@ class Memoria:
         self.nuevos = set()      # keys of people flagged in a private message in this run (in memory only)
         self.de_comentarios = set()   # keys of people flagged in a comment: written to the private repository or nowhere
         self.avisos = {}         # message key -> (channel, when, link of the post)
-        self.raro = set()        # keys of people with something not on her lists in what was read
+        self.delicado = set()    # keys of people who wrote about something heavy these days
+        self.ayudados = set()    # codes of people who got the help lines, in this run or before
+        self.ayudas = set()      # the ones of this run, still to be written down
 
-    def oir(self, claves, texto, cuando, mensaje, canal, usuario="", dm=False, ahora=None, enlace=""):
+    def oir(self, claves, texto, cuando, mensaje, canal, ahora=None, enlace=""):
         """One message from somebody else, on any channel. Called for every message read, answered or not."""
         claves = [k for k in claves if k]
-        cat = SG.clasificar(texto, usuario, dm=dm, ahora=ahora, debate=not canal.endswith("message"))[0]
-        if cat == "escalate":
+        if A.riesgo(texto):
             (self.nuevos if canal.endswith("message") else self.de_comentarios).update(claves)
             self.avisos.setdefault(str(mensaje), (canal, cuando, enlace))
-        elif cat == "skip":
-            self.raro.update(claves)
+        elif cuando is not None and ahora is not None and ahora - cuando <= dt.timedelta(hours=HORAS_DELICADO) and A.duro(texto):
+            self.delicado.update(claves)
 
     def bloqueada(self, claves):
         return any(k and (k in self.nuevos or k in self.de_comentarios or (self.codigo(k) or "") in self.guardados) for k in claves)
 
     def calla(self, claves):
-        """True when she sends this person nothing: blocked, or something unrecognised from them in what was read."""
-        return self.bloqueada(claves) or any(k in self.raro for k in claves)
+        """True when she sends this person nothing light: blocked, or something heavy from them in the last days."""
+        return self.bloqueada(claves) or any(k in self.delicado for k in claves)
+
+    def ayudada(self, claves):
+        return any(k and (self.codigo(k) or k) in self.ayudados for k in claves)
+
+    def anotar_ayuda(self, claves):
+        nuevas = {self.codigo(k) or k for k in claves if k} - self.ayudados
+        self.ayudas |= nuevas
+        self.ayudados |= nuevas
 
     def cargar(self, pedir, privado=None):
         """Reads every note to N, private ones too: the blocks, the messages already reported and the key's fingerprint."""
@@ -127,6 +138,7 @@ class Memoria:
                              "sin preguntarle al dueño: desbloquea a todos (LEEME.md)")
         self.guardados = {c for tipo, c in marcas if tipo == "no"}
         self.avisados = {c for tipo, c in marcas if tipo == "esc"}
+        self.ayudados = {c for tipo, c in marcas if tipo == "ayuda"}
 
     def guardar(self, pedir, privado=None):
         """With a private repository, everything new goes there. Without one, only what came from private messages is written, in the
@@ -136,13 +148,15 @@ class Memoria:
         avisos = [(self.codigo(m), v) for m, v in self.avisos.items()
                   if (privado is not None or v[0].endswith("message"))
                   and self.codigo(m) not in self.avisados and f"sara-esc:{m}" not in self.viejo]
-        if not personas and not avisos:
+        ayudas = sorted(self.ayudas)
+        if not personas and not avisos and not ayudas:
             return 0
-        for n in range(0, max(len(personas), len(avisos)), POR_NOTA):
-            self._nota(privado or pedir, personas[n:n + POR_NOTA], avisos[n:n + POR_NOTA], privado is not None)
+        for n in range(0, max(len(personas), len(avisos), len(ayudas)), POR_NOTA):
+            self._nota(privado or pedir, personas[n:n + POR_NOTA], avisos[n:n + POR_NOTA], privado is not None, ayudas[n:n + POR_NOTA])
+        self.ayudas = set()
         return len(avisos)
 
-    def _nota(self, pedir, personas, avisos, en_privado):
+    def _nota(self, pedir, personas, avisos, en_privado, ayudas=()):
         lineas = []
         for _, (canal, cuando, enlace) in avisos:
             linea = f"- {canal}"
@@ -151,12 +165,14 @@ class Memoria:
             lineas.append(linea + (f", post: {enlace}" if en_privado and enlace else ""))
         marcas = [f"<!-- sara-clave:{self.codigo('huella-de-la-llave')} -->"]
         marcas += [f"<!-- sara-no:{c} -->" for c in personas] + [f"<!-- sara-esc:{c} -->" for c, _ in avisos]
-        cuerpo = ("Sara did not answer these and will not answer these people again (possible minor, self-harm, abuse, a threat, "
-                  "a sexual disclosure, money or legal). Please read them and decide what to do. "
+        marcas += [f"<!-- sara-ayuda:{c} -->" for c in ayudas]
+        cuerpo = ("Sara's program keeps its codes here. Nothing to do.\n\n" + "\n".join(marcas) if not avisos and not personas else
+                  "Sara does not chat with these people any more (possible minor, self-harm, abuse, a threat, a sexual disclosure, money or legal). "
+                  "Please read their messages and decide what to do. "
                   + ("Nothing they wrote is copied here.\n\n" if en_privado else
                      "This repository is public, so nothing about them is written here.\n\n")
                   + "\n".join(lineas) + "\n\n" + "\n".join(marcas))
-        nota = {"title": f"Sara: {len(avisos)} message(s) for N", "body": cuerpo, "labels": [ETIQUETA]}
+        nota = {"title": f"Sara: {len(avisos)} message(s) for N" if avisos or personas else "Sara: codes", "body": cuerpo, "labels": [ETIQUETA]}
         dueno = os.environ.get("GITHUB_REPOSITORY", "").split("/")[0]
         if dueno:   # assigned to the repository's owner, as Cella's notes are, so that GitHub tells him
             nota["assignees"] = [dueno]

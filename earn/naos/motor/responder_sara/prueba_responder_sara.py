@@ -89,10 +89,13 @@ class FalsoDM:
         return {"message_id": "m" + uid}
 
 
-def conv(cid, uid, texto, minutos=60, sara_antes=None):
+def conv(cid, uid, texto, minutos=60, sara_antes=None, sara_dice="", foto=False):
     ms = [{"id": "m1" + cid, "message": texto, "from": {"id": uid, "username": "u" + uid}, "created_time": t(minutos)}]
     if sara_antes is not None:
-        ms.append({"id": "m0" + cid, "message": "hola", "from": {"id": YO_ID, "username": YO}, "created_time": t(sara_antes)})
+        ms.append({"id": "m0" + cid, "message": sara_dice or S.R.BANK["categories"]["greeting"]["es"][0].replace("{e}", "mor"), "from": {"id": YO_ID, "username": YO},
+                   "created_time": t(sara_antes)})
+        if foto:
+            ms.insert(1, {"id": "mf" + cid, "message": "", "from": {"id": YO_ID, "username": YO}, "created_time": t(sara_antes)})
     return {"id": cid, "messages": {"data": ms}}
 
 
@@ -112,18 +115,18 @@ def dm_tests():
     ok &= prueba("DM: simulacro sends nothing but plans it", not api.enviados and len(r["para_responder"]) == 1)
     api, r = dm([conv("c1", "999", "hola reina"), conv("c2", YO_ID, "hola reina")])
     ok &= prueba("DM: never answers a message that comes from her own ids (Page or Instagram account)", not api.enviados)
-    api, r = dm([conv("c1", "u1", "hola", minutos=2), conv("c2", "u2", "hola", minutos=25 * 60), conv("c3", "u3", "linda", sara_antes=30),
+    api, r = dm([conv("c1", "u1", "hola", minutos=2), conv("c2", "u2", "hola", minutos=25 * 60), conv("c3", "u3", "linda", sara_antes=30, sara_dice="ya te escribo yo misma"),
                  {"id": "c4", "messages": {"data": [{"id": "x", "message": "gracias", "from": {"id": YO_ID, "username": YO}, "created_time": t(60)}]}},
                  conv("c5", "u5", "")])
-    ok &= prueba("DM: skips too new, outside the 24 h window, threads she already joined, her own last message and empty text", not api.enviados)
+    ok &= prueba("DM: skips too new, outside the 24 h window, a thread somebody wrote in by hand, her own last message and empty text", not api.enviados)
     api, r = dm([conv("c1", "u1", "tengo 15 años"), conv("c2", "u2", "dame tu número"), conv("c3", "u3", "follow me https://bit.ly/x"), conv("c4", "u4", "por qué subes esto?")])
-    ok &= prueba("DM: a minor goes to N with no reply; spam, unsure and a number request get nothing",
-                 [x["id"] for x in r["escalar"]] == ["c1"] and not api.enviados and r["dudosos"] == 3)
+    ok &= prueba("DM: a minor goes to N with no reply; spam and unsure get nothing; a number request gets the kind no",
+                 [x["id"] for x in r["escalar"]] == ["c1"] and [u for u, _, _ in api.enviados] == ["u2"] and r["dudosos"] == 2)
     ok &= prueba("DM: 'the comments' becomes 'here' in private", all("comentarios" not in x and "in the comments" not in x for _, x, _ in api.enviados))
     api, r = dm([conv("c1", "u1", "are you real?")])
     ok &= prueba("DM: 'are you real' gets the AI truth", len(api.enviados) == 1 and ("AI" in api.enviados[0][1] or "IA" in api.enviados[0][1]))
     api, r = dm([conv("c%d" % i, "u%d" % i, "linda", minutos=60 + i) for i in range(20)])
-    ok &= prueba("DM: at most 8 per run", len(api.enviados) == S.MAX_DM_RONDA)
+    ok &= prueba("DM: at most 12 per run", len(api.enviados) == S.MAX_DM_RONDA == 12)
 
     class Fatal(Exception):
         clase = "PERMISO"
@@ -194,7 +197,7 @@ def foto_tests():
     ok = True
     IMG = S.IMG
     banco = IMG.cargar()
-    ok &= prueba("photos: the bank in the repo loads 27 photos, all https on the sara-site host, jpeg or png", len(banco) == 27
+    ok &= prueba("photos: the bank in the repo loads its photos, all https on the sara-site host, jpeg or png", len(banco) >= 27
                  and all(x["url"].startswith("https://hardlypythonnmr.github.io/sara-site/assets/respuestas/") and IMG.url_ok(x["url"]) for x in banco))
     ok &= prueba("photos: no bank photo is tagged for money, meeting, real_ai, vote or sensitive",
                  all(set(x["categorias"]) <= IMG.CATEGORIAS for x in banco) and not IMG.CATEGORIAS & {"money_or_gifts", "meet_or_contact", "real_ai", "vote", "escalate", "skip"})
@@ -239,14 +242,14 @@ def foto_tests():
     api2, _ = dmf([conv("c9", "u1", "qué linda estás 😍"), conv("c2", "u2", "hola")])
     ok &= prueba("photos: two runs on the same day pick the same photo for the same person", api1.fotos[0][1] == [f for f in api2.fotos if f[0] == "u1"][0][1])
     # one per conversation per day, daily cap
-    api, r = dmf([conv("c1", "u1", "linda", sara_antes=120)])
-    ok &= prueba("photos: a conversation she already wrote in within 24 h gets no text and no photo", not api.enviados and not api.fotos)
-    ya = [conv("y%d" % i, "v%d" % i, "linda", minutos=200, sara_antes=100) for i in range(28)]
+    api, r = dmf([conv("c1", "u1", "linda", sara_antes=120, foto=True), conv("c2", "u2", "linda", sara_antes=120)])
+    ok &= prueba("photos: one per person per day: who got one today gets text only, who got only text can get one", len(api.enviados) == 2 and [f[0] for f in api.fotos] == ["u2"])
+    ya = [conv("y%d" % i, "v%d" % i, "linda", minutos=200, sara_antes=100, foto=True) for i in range(28)]
     nuevos = [conv("n%d" % i, "w%d" % i, "linda", minutos=60 + i) for i in range(5)]
     api, r = dmf(ya + nuevos)
-    ok &= prueba("photos: daily cap of 30 counts conversations she wrote in within 24 h (28 -> 2 photos, texts still go)",
-                 len(api.fotos) == 2 and len(api.enviados) == 5 and r["conversaciones_suyas_24h"] == 28, f"({len(api.fotos)})")
-    ya = [conv("y%d" % i, "v%d" % i, "linda", minutos=200, sara_antes=100) for i in range(30)]
+    ok &= prueba("photos: daily cap of 30 counts conversations with a photo of hers in 24 h (28 -> 2 photos, texts still go)",
+                 len(api.fotos) == 2 and len(api.enviados) == 5 and r["conversaciones_con_foto_24h"] == 28, f"({len(api.fotos)})")
+    ya = [conv("y%d" % i, "v%d" % i, "linda", minutos=200, sara_antes=100, foto=True) for i in range(30)]
     api, r = dmf(ya + nuevos)
     ok &= prueba("photos: at 30 no photo goes out, and no text carries the AI note", not api.fotos and len(api.enviados) == 5
                  and not any(IMG.NOTA_IA["es"] in x for _, x, _ in api.enviados))
@@ -344,10 +347,10 @@ def fb(coms, modo="enviar", posts=None, **kw):
     return api, S.ronda_fb(api, modo, AHORA, dormir=lambda s: None)
 
 
-def mconv(cid, uid, texto, minutos=60, sara_antes=None):
+def mconv(cid, uid, texto, minutos=60, sara_antes=None, sara_dice="hola"):
     ms = [{"id": "m1" + cid, "message": texto, "from": {"id": uid, "name": "Nombre" + uid}, "created_time": t(minutos)}]
     if sara_antes is not None:
-        ms.append({"id": "m0" + cid, "message": "hola", "from": {"id": PAG, "name": "Sara Salazar"}, "created_time": t(sara_antes)})
+        ms.append({"id": "m0" + cid, "message": sara_dice, "from": {"id": PAG, "name": "Sara Salazar"}, "created_time": t(sara_antes)})
     return {"id": cid, "messages": {"data": ms}}
 
 
@@ -375,7 +378,7 @@ def fb_tests():
     ok &= prueba("FB comments: skips the Page's own, already answered, <10 min, >72 h, no writer shown, unread replies, can_comment false, empty",
                  [c for c, _, _ in api.respuestas] == ["f5"] and r["omitidos"] == 8, str([c for c, _, _ in api.respuestas]))
     api, r = fb([fbc(1, "linda", "ana"), fbc(2, "hermosa", "ana"), fbc(3, "bella", "zoe"), fbc(4, "hola", "zoe", minutos=300, respuestas=[(PAG, 120)])])
-    ok &= prueba("FB comments: one reply per person per run and none to someone the Page answered within 24 h", [c for c, _, _ in api.respuestas] == ["f1"])
+    ok &= prueba("FB comments: one reply per person per run; someone the Page answered once today can get another", sorted(c for c, _, _ in api.respuestas) == ["f1", "f3"])
     api, r = fb([fbc(1, "linda", "ana", minutos=200), fbc(2, "hola", "ana", minutos=3000, respuestas=[(PAG, 25 * 60)])])
     ok &= prueba("FB comments: a Page reply older than 24 h does not block the person", [c for c, _, _ in api.respuestas] == ["f1"])
     # caps
@@ -389,9 +392,9 @@ def fb_tests():
     ok &= prueba("FB comments: at 40 in 24 h she stops", not api.respuestas and S.MAX_FB_DIA == 40)
     # sensitive, spam, unsure
     api, r = fb([fbc(1, "tengo 15 años", "k"), fbc(2, "follow me https://bit.ly/x", "s"), fbc(3, "por qué subes esto?", "q"), fbc(4, "dame tu número", "n")])
-    ok &= prueba("FB comments: a minor goes to N with no reply; spam, unsure and a number request get nothing",
+    ok &= prueba("FB comments: a minor goes to N with no reply; spam and unsure get nothing; a number request gets the kind no",
                  r["escalar"] == [{"id": "f1", "post": "https://www.facebook.com/pp1", "categoria": "sensitive"}]
-                 and not api.respuestas and r["dudosos"] == 3 and "dudosos_txt" not in r)
+                 and [c for c, _, _ in api.respuestas] == ["f4"] and "dudosos_txt" not in r)
     api, r = fb([], posts=[fbpost("old", [fbc(1, "linda", "a")], dias=20)])
     ok &= prueba("FB comments: posts older than 14 days are not answered", not api.respuestas and r["posts"] == 0)
 
@@ -411,15 +414,15 @@ def fb_tests():
                  not api.respuestas and len(r["para_responder"]) == 1 and "- [es/praise]" in out and "a N" not in out and "omitidos" not in out and "f1" not in out and "f2" not in out
                  and "Nombre" not in out and "linda" not in out and "15 años" not in out and r["para_responder"][0]["respuesta"] not in out)
     # Messenger
-    api, r = ms([mconv("c1", "p1", "qué linda estás 😍"), mconv("c2", "p2", "te mando plata"), mconv("c3", "p3", "you're gorgeous", sara_antes=30),
+    api, r = ms([mconv("c1", "p1", "qué linda estás 😍"), mconv("c2", "p2", "te mando plata"), mconv("c3", "p3", "you're gorgeous", sara_antes=30, sara_dice="ya te escribo yo misma"),
                  mconv("c4", "p4", "linda", minutos=25 * 60), mconv("c5", PAG, "hola reina"), mconv("c6", "p6", "linda", minutos=2)])
     lect = [p for ruta, p in api.leidas if ruta == PAG + "/conversations"]
     ok &= prueba("Messenger: reads the Page's conversations with platform messenger", len(lect) == 1 and lect[0]["platform"] == "messenger")
-    ok &= prueba("Messenger: answers within the 24 h window as RESPONSE to the Page's messages edge; skips threads she joined, too old, too new, her own id",
-                 sorted(u for u, _, _, _ in api.textos) == ["p1"] and all(m == "RESPONSE" and ruta == PAG + "/messages" for _, _, m, ruta in api.textos))
+    ok &= prueba("Messenger: answers within the 24 h window as RESPONSE to the Page's messages edge; skips a thread somebody wrote in by hand, too old, too new, her own id",
+                 sorted(u for u, _, _, _ in api.textos) == ["p1", "p2"] and all(m == "RESPONSE" and ruta == PAG + "/messages" for _, _, m, ruta in api.textos))
     txt = {u: x for u, x, _, _ in api.textos}
-    ok &= prueba("Messenger: a kind message gets the text then one photo, money talk gets nothing",
-                 [u for u, _, _, _ in api.fotos] == ["p1"] and IMG.NOTA_IA["es"] not in txt["p1"] and "p2" not in txt
+    ok &= prueba("Messenger: a kind message gets the text then one photo, money talk gets the kind no and no photo",
+                 [u for u, _, _, _ in api.fotos] == ["p1"] and IMG.NOTA_IA["es"] not in txt["p1"] and {x["uid"]: x["categoria"] for x in r["para_responder"]}["p2"] == "money_or_gifts"
                  and api.fotos[0][1] == IMG.mensaje(api.fotos[0][1]["attachment"]["payload"]["url"]) and api.fotos[0][3] == PAG + "/messages")
     api, r = ms([mconv("c1", "p1", "tengo 15 años")])
     ok &= prueba("Messenger: a minor goes to N as a conversation id, no reply", not api.textos and r["escalar"][0]["id"] == "c1" and "Messenger" in r["escalar"][0]["post"])
@@ -428,7 +431,7 @@ def fb_tests():
     api, r = ms([mconv("c%d" % i, "p%d" % i, "linda", minutos=60 + i) for i in range(4)], ya_ronda=IMG.MAX_RONDA)
     ok &= prueba("Messenger: photos share Instagram's per-run cap (4 used -> none)", not api.fotos and len(api.textos) == 4)
     api, r = ms([mconv("c1", "p1", "qué linda estás 😍")], modo="simulacro")
-    out = S.resumen_dm(r, titulo="Facebook Messenger", con_texto=False)
+    out = S.resumen_dm(r, titulo="Facebook Messenger")
     ok &= prueba("Messenger: simulacro sends nothing and prints categories, the photo id and counts, never an id, a name or what people wrote",
                  not api.textos and not api.fotos and "- [es/praise]" in out and "c1" not in out and "+ foto " in out and "Nombre" not in out and "linda" not in out
                  and "bio" not in out)
@@ -573,15 +576,15 @@ def like_tests():
     api, r, out, _ = cl([com(i, "linda", "u%d" % i, minutos=60 + i) for i in range(1, 5)], like_err=ErrMeta("PERMISO", 200))
     notas = [x for x in out.splitlines() if "like en Instagram" in x]
     ok &= prueba("likes IG: a permission error is soft: every reply still goes, one like attempt only, the run is not red",
-                 len(api.enviados) == 4 and [o for o in api.orden if o[0] == "like"] == [("like", "4")] and not r["fatal"] and not r["errores"], str(api.orden))
+                 len(api.enviados) == 4 and [o for o in api.orden if o[0] == "like"] == [("like", "1")] and not r["fatal"] and not r["errores"], str(api.orden))
     ok &= prueba("likes IG: one note line with the missing permission and Meta's code, also in the summaries",
                  notas == ["  like en Instagram: falta instagram_manage_engagement en la llave (Meta PERMISO, code 200)"]
                  and "likes 0 de 4, fallidos 1 (falta instagram_manage_engagement en la llave (Meta PERMISO, code 200))" in S._parte(r)
                  and "falta instagram_manage_engagement" in S.resumen(r) and "token" not in out.lower(), str(notas))
     api, r, out, _ = cl([com(i, "linda", "u%d" % i, minutos=60 + i) for i in range(1, 7)],
-                        like_fallos={"6": ErrMeta("MEDIA", 100), "5": ErrMeta("OTRO", 100), "4": ErrMeta("OTRO", 100)})
+                        like_fallos={"1": ErrMeta("MEDIA", 100), "2": ErrMeta("OTRO", 100), "3": ErrMeta("OTRO", 100)})
     ok &= prueba("likes IG: other errors skip that like only, and after 3 failures likes stop for the run",
-                 len(api.enviados) == 6 and [o[1] for o in api.orden if o[0] == "like"] == ["6", "5", "4"] and r["likes_parados"]
+                 len(api.enviados) == 6 and [o[1] for o in api.orden if o[0] == "like"] == ["1", "2", "3"] and r["likes_parados"]
                  and out.count("like en Instagram") == 1, str(api.orden))
     api, r, out, _ = cl([com(1, "linda", "a"), com(2, "hermosa", "b")], like_fallos={"1": ErrMeta("MEDIA", 100)})
     ok &= prueba("likes IG: one failed like does not stop the next", api.likes == ["2"] and len(api.enviados) == 2 and r["likes_fallidos"] == 1 and not out.strip())
@@ -708,58 +711,31 @@ def cfconv(cid, uid, msgs):
     return {"id": cid, "messages": {"data": ms}}
 
 
-@contextlib.contextmanager
-def con_close_friends():
-    """The Close Friends path is off as shipped. This switches it on, with the gate it was written for, for the checks of its machinery."""
-    def abierta(texto, usuario="", dm=False, ahora=None, debate=False):
-        return ("escalate", True) if S.SG.alarma(texto) else S.R.classify_conf(texto or "", dm=dm, ahora=ahora)
-
-    real, S.SG.clasificar, S.CLOSE_FRIENDS = S.SG.clasificar, abierta, True
-    try:
-        yield
-    finally:
-        S.SG.clasificar, S.CLOSE_FRIENDS = real, False
-
-
 def cf_tests():
-    """The Close Friends path is off (CLOSE_FRIENDS False, and "privado" is not on the closed lists). First: silent as shipped.
-    Then its own machinery, with the path and the gate it was written for switched on for these checks only."""
-    calla = []
-    for msgs in ([("el", "privado porfa", 30, False)], [("el", "", 6, True), ("ella", S.R.BANK["categories"]["privado"]["es"][0], 20, False), ("el", "privado porfa", 30, False)]):
-        lista, api = S.CF.Lista(), FalsoDM([cfconv("c9", "99", msgs)])
-        S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
-        calla.append(not api.enviados and not lista.pidio("99"))
-    ok_apagado = prueba("CF: as shipped, a 'privado' ask and a screenshot get nothing and list nobody", S.CLOSE_FRIENDS is False and all(calla), str(calla))
-
-    with con_close_friends():
-        return ok_apagado & cf_maquinaria()
-
-
-def cf_maquinaria():
-    """Close Friends (N, 16 Dec 2026): 'private' DM -> bio-link reply; screenshot -> ack and the list for N; no duplicates; strangers' images ignored."""
+    """Close Friends (N, 29 Dec 2026): "privado" in an Instagram message -> one answer and a place on the coded list. No screenshot step."""
     ok = True
     lista = S.CF.Lista()
-    api = FalsoDM([cfconv("c1", "11", [("el", "quiero entrar a tu privado", 30, False)])])
-    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
-    ok &= prueba("CF: a 'privado' ask gets the bio-link reply", len(api.enviados) == 1 and "bio" in api.enviados[0][1] and lista.pidio("11"))
-    privado_txt = api.enviados[0][1] if api.enviados else "link en mi bio"
-    api = FalsoDM([cfconv("c1", "11", [("el", "", 10, True), ("ella", privado_txt, 25, False), ("el", "quiero entrar a tu privado", 30, False)])])
-    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
-    ok &= prueba("CF: the screenshot after her reply gets one ack and lands on the list", len(api.enviados) == 1 and lista.con_captura("11"))
-    api = FalsoDM([cfconv("c1", "11", [("el", "", 8, True), ("ella", "anotado", 9, False), ("el", "", 10, True),
-                                       ("ella", privado_txt, 25, False), ("el", "quiero entrar a tu privado", 30, False)])])
-    antes = lista.cuentas()
-    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
-    ok &= prueba("CF: a second screenshot is not listed twice", lista.cuentas() == antes and lista.cuentas()["capturas"] == 1)
-    api = FalsoDM([cfconv("c2", "22", [("el", "", 30, True)])])
-    r = S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
-    ok &= prueba("CF: a stranger's image with no 'privado' ask is not listed", not lista.pidio("22"))
-    ok &= prueba("CF: 'privado' is a DM-only category; the comment classifier is unchanged",
-                 S.R.classify_conf("quiero entrar a tu privado", dm=True)[0] == "privado" and S.R.classify_conf("quiero entrar a tu privado")[0] != "privado")
-    l2 = S.CF.Lista()
-    api = FalsoDM([cfconv("c3", "33", [("el", "privado porfa", 30, False)])])
-    S.ronda_dm(api, "simulacro", AHORA, YO_ID, YO, dormir=lambda s: None, lista=l2)
-    ok &= prueba("CF: simulacro sends nothing and lists nobody", not api.enviados and not l2.pidio("33"))
+
+    def ronda(msgs, uid="11", modo="enviar", lista=lista, **kw):
+        api = FalsoDM([cfconv("c" + uid, uid, msgs)])
+        r = S.ronda_dm(api, modo, AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista, **kw)
+        return api, r
+
+    api, r = ronda([("el", "quiero entrar a tu privado", 30, False)])
+    ok &= prueba("CF: a 'privado' ask gets one answer that names the date, and a place on the list",
+                 len(api.enviados) == 1 and "12 de enero" in api.enviados[0][1] and lista.pidio("11") and lista.dicho("11"))
+    dicho = api.enviados[0][1]
+    api, r = ronda([("el", "privado", 10, False), ("ella", dicho, 25, False), ("el", "quiero entrar a tu privado", 30, False)])
+    ok &= prueba("CF: asking again gets nothing and is not listed twice", not api.enviados and lista.cuentas()["pidieron"] == 1 and "privado_ya_respondido" in r["motivos"])
+    api, r = ronda([("el", "", 10, True), ("ella", dicho, 25, False), ("el", "privado", 30, False)])
+    ok &= prueba("CF: a picture after that is only a picture", not api.enviados and r["motivos"] == {"sin_texto": 1})
+    api, r = ronda([("el", "privado porfa", 30 * 60, False)], uid="22")
+    ok &= prueba("CF: an ask older than 24 h is listed, not answered", not api.enviados and lista.pidio("22") and not lista.dicho("22"))
+    api, r = ronda([("el", "privado, tengo 15", 30, False)], uid="33")
+    ok &= prueba("CF: a possible minor is neither answered nor listed", not api.enviados and not lista.pidio("33"))
+    api, r = ronda([("el", "privado porfa", 30, False)], uid="44", modo="simulacro")
+    ok &= prueba("CF: simulacro sends nothing and lists nobody", not api.enviados and not lista.pidio("44"))
+    ok &= prueba("CF: in a public comment the word gets nothing", not correr([com(1, "privado", "ana")])[0].enviados)
     ok &= privacidad_tests()
     return ok
 
@@ -787,14 +763,14 @@ def privacidad_tests():
         return {"number": 7, "id": 0}
 
     l = S.CF.ListaGitHub(pedir, clave=b"k" * 32)
-    l.anotar_pedido("17841400000000001", "maria.gomez", AHORA)
-    l.anotar_captura("17841400000000001", "maria.gomez", AHORA)
+    l.anotar("17841400000000001", AHORA)
+    l.anotar("17841400000000001", AHORA, dicho=True)
     todo = " ".join(b for _, b in guardado) + S.CF.texto_cabecera(l.cuentas())
-    ok &= prueba("CF public: no id and no username is written", "17841400000000001" not in todo and "maria" not in todo)
+    ok &= prueba("CF public: only a code and the time is written, never the id", "17841400000000001" not in todo and "2026-12-17 12:00 UTC, 2026-12-17 07:00 in Medellin" in todo)
     l3 = S.CF.ListaGitHub(pedir, clave=b"k" * 32)
-    ok &= prueba("CF public: a new run knows the same person by the code", l3.con_captura("17841400000000001") and not l3.anotar_pedido("17841400000000001", "x", AHORA))
+    ok &= prueba("CF public: a new run knows the same person by the code", l3.dicho("17841400000000001") and not l3.anotar("17841400000000001", AHORA))
     antes = list(guardado)
-    S.CF.ListaGitHub(pedir, clave=b"").anotar_pedido("555", "pepe", AHORA)
+    S.CF.ListaGitHub(pedir, clave=b"").anotar("555", AHORA)
     ok &= prueba("CF public: with no key nothing is written", guardado == antes)
 
     return ok
@@ -963,24 +939,18 @@ def voz_tests():
     ok &= prueba("photos: in Cartagena week no Medellín, Bogotá or New York photo goes out; in Medellín none from elsewhere",
                  all(lugares[i] in (None, "cartagena", "costa") for i in vistas) and all(lugares[i] in (None, "medellin") for i in med) and "dm-lugar-17" in vistas)
     api, r = dmf([conv("c1", "u1", "tuve un día horrible"), conv("c2", "u2", "qué necesitas?"), conv("c3", "u3", "cómo estás?"), conv("c4", "u4", "send nudes")])
-    ok &= prueba("photos: a bad day, the needs question and a request for nudes get nothing; 'how are you' may carry a photo",
-                 [u for u, _, _, _ in api.fotos] == ["u3"] and [u for u, _, _ in api.enviados] == ["u3"])
+    ok &= prueba("photos: a bad day, the needs question and a request for nudes are answered without one; 'how are you' may carry a photo",
+                 [u for u, _, _, _ in api.fotos] == ["u3"] and sorted(u for u, _, _ in api.enviados) == ["u1", "u2", "u3", "u4"])
 
     # a round end to end, and the earlier bank's lines
     api, r = correr([com(1, "tuve un día horrible", "a"), com(2, "qué necesitas?", "b"), com(3, "are you real?", "c"), com(4, "dónde andas?", "d")])
     txt = dict(api.enviados)
-    ok &= prueba("round: only the sincere question is answered; a bad day, the needs question and where she is get nothing",
-                 sorted(txt) == ["3"], str(txt))
-    vieja = R.BANK["antiguas"]["privado"]["es"][0].replace("{e}", "mor")
-    lista = S.CF.Lista()
-    api = FalsoDM([cfconv("c1", "77", [("el", "", 10, True), ("ella", vieja, 25, False), ("el", "privado porfa", 30, False)])])
-    with con_close_friends():
-        S.ronda_dm(api, "enviar", AHORA, YO_ID, YO, dormir=lambda s: None, lista=lista)
-    ok &= prueba("CF: a screenshot after a privado line of the earlier bank is still recognised", len(api.enviados) == 1 and lista.con_captura("77"))
+    ok &= prueba("round: a bad day, the needs question, the sincere question and where she is are answered",
+                 sorted(txt) == ["1", "2", "3", "4"] and "bio" not in txt["1"], str(txt))
     return ok
 
 
-LEGADO = dict(TODOS=False, MAX_EDAD=dt.timedelta(hours=72), DIAS_POSTS=14, MAX_RONDA=8, MAX_DIA=40, MAX_FB_RONDA=8, MAX_FB_DIA=40)
+LEGADO = dict(MAX_EDAD=dt.timedelta(hours=72), DIAS_POSTS=14, MAX_RONDA=8, MAX_DIA=40, MAX_FB_RONDA=8, MAX_FB_DIA=40)
 NUEVO = {k: getattr(S, k) for k in LEGADO}
 
 
@@ -990,16 +960,15 @@ def todos_tests():
         setattr(S, k, v)
     ok = True
     api, r = correr([com(1, "linda", "a", minutos=10 * 1440), com(2, "@juli mira esto", "b"), com(3, "por qué subes esto?", "c"),
-                     com(4, "linda", "d", minutos=61 * 1440)], posts=[post(dias=30)])
+                     com(4, "linda", "d", minutos=22 * 1440)], posts=[post(dias=30)])
     enviados = sorted(c for c, _ in api.enviados)
     ok &= prueba("every comment: a 10-day-old comment on a 30-day-old post is answered", "1" in enviados)
-    ok &= prueba("every comment: tags and open questions get no fallback reply (TODOS is retired)", "2" not in enviados and "3" not in enviados and r["dudosos"] == 2
-                 and not S.TODOS)
-    ok &= prueba("every comment: older than 60 days is left alone", "4" not in enviados)
+    ok &= prueba("every comment: a tag with words between friends and an open question get no reply", "2" not in enviados and "3" not in enviados )
+    ok &= prueba("every comment: older than 21 days is left alone", "4" not in enviados)
     api, r = correr([com(1, "linda", "ana"), com(2, "hermosa", "ana"), com(3, "linda", "zoe"), com(10, "x", "zoe", respuestas=[(YO, 120)])])
     enviados = sorted(c for c, _ in api.enviados)
-    ok &= prueba("every comment: one per person per 24 h, so someone answered today gets nothing more until tomorrow",
-                 ("1" in enviados) != ("2" in enviados) and "3" not in enviados)
+    ok &= prueba("every comment: one per person per run, and somebody answered once today can get another",
+                 ("1" in enviados) != ("2" in enviados) and "3" in enviados)
     api, r = correr([com(1, "tengo 15 años", "k"), com(2, "follow me https://bit.ly/x", "s"), com(3, "this is cringe", "h")])
     ok &= prueba("every comment: minors, spam and negativity are still never answered", not api.enviados)
     api, r = correr([com(i, "linda", "u%d" % i) for i in range(30)])
@@ -1010,6 +979,7 @@ def todos_tests():
 def main():
     for k, v in LEGADO.items():  # the suite below pins the earlier limits; todos_tests checks the current ones
         setattr(S, k, v)
+    S.V.UNA_SOLA, S.V.UNA_A_TODOS = 1, 0   # this suite looks at the bank's own lines; the questions are checked in prueba_dm_amplio.py
     S.DB.INVITA = ()  # this suite pins the link-in-bio replies; the private-message invite is checked in prueba_debate.py
     ok = True
     # 1. basic answer, language, link in bio, no URL
@@ -1032,15 +1002,15 @@ def main():
     users = {c: u for c, u in [("1", "ana"), ("2", "ana"), ("4", "zoe")]}
     enviados = [c for c, _ in api.enviados]
     ok &= prueba("one reply per person per run", sorted(enviados).count("1") + sorted(enviados).count("2") == 1)
-    ok &= prueba("nobody she already answered in the last 24 h gets a second one", "4" not in enviados)
+    ok &= prueba("somebody she answered once today can get another one (three a day)", "4" in enviados)
     # 5. sensitive goes to N, spam and negativity are left alone, unsure is left alone
     api, r = correr([com(1, "tengo 15 años", "k"), com(2, "follow me https://bit.ly/x", "s"), com(3, "this is cringe", "h"),
                      com(4, "@juli mira esto", "m"), com(5, "por qué subes esto?", "q"), com(6, "dame tu número", "n")])
     enviados = [c for c, _ in api.enviados]
     ok &= prueba("minor goes to N with no reply and no text", [x["id"] for x in r["escalar"]] == ["1"] and "1" not in enviados and "text" not in r["escalar"][0])
     ok &= prueba("spam and negativity get nothing", "2" not in enviados and "3" not in enviados)
-    ok &= prueba("tags and open questions are left alone", "4" not in enviados and "5" not in enviados and r["dudosos"] == 5, str(r["dudosos"]))
-    ok &= prueba("a request for her number is not on the lists: silence", not enviados)
+    ok &= prueba("tags and open questions are left alone", "4" not in enviados and "5" not in enviados)
+    ok &= prueba("a request for her number gets the kind no", enviados == ["6"] and r["para_responder"][0]["categoria"] == "meet_or_contact")
     # 6. truth about being AI
     api, r = correr([com(1, "are you real?", "q"), com(2, "eres una IA?", "w")])
     ok &= prueba("'are you real / eres IA' always gets the truth", len(api.enviados) == 2 and all(("AI" in m or "IA" in m) for _, m in api.enviados))
@@ -1084,7 +1054,7 @@ def main():
                       if S.re.search(r"te amo|i love you|te quiero|i miss you|te extra|send me|mándame|dame tu|pay me|págame|nos vemos|let's meet", ln.lower())])
     # 10b. votes for a picture and kind exclamations are answered, "I love you" is not treated as praise
     api, r = correr([com(1, "La 3", "a"), com(2, "Siiiiii plantitas! Amo! 😍😍😍", "b"), com(3, "number 2", "c")])
-    ok &= prueba("votes and unlisted exclamations are not on the lists: silence", not api.enviados and r["dudosos"] == 3)
+    ok &= prueba("votes are answered; an exclamation with words she does not know is not", sorted(c for c, _ in api.enviados) == ["1", "3"])
     ok &= prueba("'I love you' is sorted as flirty, not as praise", S.R.classify_conf("I love you")[0] == "flirty")
     # 11. direct messages
     ok &= dm_tests()

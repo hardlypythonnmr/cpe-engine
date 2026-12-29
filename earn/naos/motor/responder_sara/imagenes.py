@@ -2,12 +2,12 @@
 """imagenes.py: Sara answers a direct message with one photo from her bank, besides the kind text (N, 16 Dec 2026: "Sara should be posting
 as well as answering messages even answering messages with images we have created and passed this or are properly cut").
 
-The bank is banco_imagenes.json: 27 photos N already passed, cut 4:5, public on the sara-site Pages host (the files are not in this repo).
+The bank is banco_imagenes.json: photos kept for messages and never posted (N, 29 Dec 2026), cut 4:5, public on the sara-site Pages host (the files are not in this repo).
 No model chooses anything: the photo is picked by a hash of the person's id plus the UTC date among the photos tagged with the reply's
 category, so one person gets the same photo all day and a different one the next day.
 
-Only in DMs: a public comment reply cannot carry an image through the API. A photo in a DM has no platform AI label, so the text that goes
-with it says the photo is AI-made (NOTA_IA), in the language of the person.
+Only in DMs: a public comment reply cannot carry an image through the API. A photo in a DM has no platform AI label, so each one carries a
+small "made with AI" mark in the picture itself.
 
 Switch: modo_imagen.txt = apagado | simulacro | enviar (enviar also needs PUBLICAR_SARA = on and the DM round in enviar).
   python3 imagenes.py            # checks the bank and prints how many photos each category has
@@ -26,12 +26,13 @@ MODOS = ("apagado", "simulacro", "enviar")
 # categories of the text reply that may carry a photo; never money_or_gifts, meet_or_contact, real_ai, vote, unsure or sensitive
 CATEGORIAS = frozenset({"praise", "flirty", "greeting", "emoji", "link_ask", "outfit", "whereabouts", "content_ask"})
 # newer text categories borrow the photos of an older one; every other new category (bad day, needs, story, holidays...) goes without a photo
-ALIAS = {"how_are_you": "greeting", "morning": "greeting", "night": "greeting", "origin": "whereabouts", "plans": "whereabouts"}
+ALIAS = {"how_are_you": "greeting", "morning": "greeting", "night": "greeting", "origin": "whereabouts", "plans": "whereabouts",
+         "tema:viaje": "whereabouts", "tema:ropa": "outfit", "tema:fotos": "content_ask"}
 HOST = "hardlypythonnmr.github.io"
 RUTA = "/sara-site/assets/respuestas/"
 EXTENSIONES = (".jpg", ".jpeg", ".png")   # Meta: image attachments are png or jpeg, up to 8 MB
 MAX_DIA = 30          # photos in 24 h, all conversations
-MAX_RONDA = 4         # photos per run (the workflow has 15 minutes for comments and DMs together)
+MAX_RONDA = 4         # photos per run (comments and DMs share the run's minutes)
 PAUSA_FOTO = (3, 8)   # seconds between the text and its photo, like a person attaching it right after
 
 NOTA_IA = {"es": "(la foto es creada con IA, como yo 🤍)", "en": "(the photo is AI-made, just like me 🤍)"}

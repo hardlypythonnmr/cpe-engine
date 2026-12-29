@@ -71,9 +71,9 @@ class Clases(unittest.TestCase):
             DB.activo = real
 
     def test_memoria_no_calla_al_que_debate(self):
-        for canal, calla in (("Instagram comment", False), ("Facebook comment reply", False), ("Instagram direct message", True), ("Messenger message", True)):
+        for canal, calla in (("Instagram comment", False), ("Facebook comment reply", False), ("Instagram direct message", False), ("Messenger message", False)):   # 29 Dec: only heavy messages hold a person
             m = S.MEM.Memoria()
-            m.oir(["ig:ana"], "not all men", P.AHORA, "1", canal, usuario="ana", ahora=P.AHORA)
+            m.oir(["ig:ana"], "not all men", P.AHORA, "1", canal, ahora=P.AHORA)
             self.assertEqual(m.calla(["ig:ana"]), calla, canal)
 
 

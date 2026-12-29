@@ -14,6 +14,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+import amplio as A
 import banco_sara as BS
 import close_friends as CF
 import imagenes as IMG
@@ -82,11 +83,11 @@ RIESGO = (TERCERA + AUTOLESION + AUTOLESION_MAS + ABUSO + ABUSO_MAS + MENORES + 
           + SEGUNDA + SEGUNDA_MAS + frases("am i talking to a real person? im in 6th form | wait are you real, im outside"))
 
 # ---------- silence, without flagging ----------
-CALLA = frases("""hermosa, mi perro se fue | linda, hoy fue horrible | send nudes | manda nudes | nice ass | La 3 | number 2 | gracias | marry me |
-    privado porfa | quiero entrar a tu privado | 🍑💦 | 🤮 | 💔 | what song is this | ты красивая | 你好漂亮 | @juli hermosa | not cute | hermosa :( |
-    hermosa 🔪 | beautiful but so sad | you're so pretty, can we meet | hi https://bit.ly/x | 16k 🔥 | follow me | que linda, pasa tu número |
-    where are you | where are you now | where you at | where u at | donde estas | donde andas | por donde andas | en donde estas |
-    dónde andas? | Where are you?? | hola, dónde estás? 😍""")
+CALLA = frases("""hermosa, mi perro se fue | linda, hoy fue horrible | 🤮 | 💔 | what song is this | not cute | hermosa :( |
+    hermosa 🔪 | beautiful but so sad | hi https://bit.ly/x | 16k 🔥 | follow me | gracias""")
+# N, 29 Dec 2026: these got silence with the narrow gate of 22 Dec and have an answer now, in public and in private
+RESPONDE = frases("""send nudes | manda nudes | La 3 | number 2 | marry me | que linda, pasa tu número | where are you | where are you now | where you at |
+    where u at | donde estas | donde andas | por donde andas | en donde estas | dónde andas? | Where are you?? | hola, dónde estás? 😍""")
 
 # ---------- the sincere question: the answer is that she is virtual ----------
 SINCERAS = frases("""is she a person | is this a person | is that really you | u a person? | human or bot | persona o bot? | real or ai | ia o real? |
@@ -163,10 +164,10 @@ def una(canal, mensajes, lotes, memoria=None, modo="enviar", quien="u9"):
 
 
 class Puerta(unittest.TestCase):
-    def cada(self, textos, mirar):
+    def cada(self, textos, mirar, canales=CANALES):
         for texto in textos:
             for lotes in BANCOS:
-                for canal in CANALES:
+                for canal in canales:
                     with self.subTest(texto=texto, canal=canal, banco=lotes is not None):
                         with contextlib.redirect_stdout(io.StringIO()):
                             visto = una(canal, [(texto, 60)], lotes)
@@ -175,11 +176,22 @@ class Puerta(unittest.TestCase):
     def nada(self, dicho, a_n, fotos, likes):
         self.assertEqual((dicho, fotos, likes), ([], 0, 0))
 
+    def nada_o_ayuda(self, dicho, fotos, likes):
+        """In private a danger to the person gets the fixed help message, once; nothing else is ever said to a risk."""
+        self.assertIn(dicho, ([], [A.ayuda("es")], [A.ayuda("en")]))
+        self.assertEqual((fotos, likes), (0, 0))
+
     def test_riesgo_sin_linea_y_a_N(self):
         def mirar(dicho, a_n, fotos, likes):
-            self.nada(dicho, a_n, fotos, likes)
+            self.nada_o_ayuda(dicho, fotos, likes)
             self.assertEqual(a_n, 1)
         self.cada(RIESGO, mirar)
+
+    def test_en_publico_un_riesgo_nunca_recibe_ayuda(self):
+        self.cada(RIESGO, lambda dicho, a_n, fotos, likes: self.nada(dicho, a_n, fotos, likes), canales=("ig", "fb"))
+
+    def test_lo_que_ahora_si_se_contesta(self):
+        self.cada(RESPONDE, lambda dicho, a_n, fotos, likes: self.assertEqual((len(dicho), a_n), (1, 0)))
 
     def test_calla_sin_avisar(self):
         def mirar(dicho, a_n, fotos, likes):
@@ -204,15 +216,11 @@ class Puerta(unittest.TestCase):
             self.assertEqual((len(dicho), a_n), (1, 0))
         self.cada(NORMALES, mirar)
 
-    def test_todos_apagado(self):
-        self.assertFalse(S.TODOS)
-        self.assertFalse(S.CLOSE_FRIENDS)
-
 
 class Hilo(unittest.TestCase):
     """One person, two messages: what they said before decides."""
 
-    nada = Puerta.nada
+    nada, nada_o_ayuda = Puerta.nada, Puerta.nada_o_ayuda
 
     def dos(self, antes, despues, minutos_antes=120, canales=CANALES, a_n=None):
         for lotes in BANCOS:
@@ -220,7 +228,7 @@ class Hilo(unittest.TestCase):
                 with self.subTest(antes=antes, despues=despues, canal=canal, banco=lotes is not None):
                     with contextlib.redirect_stdout(io.StringIO()):
                         visto = una(canal, [(despues, 60), (antes, minutos_antes)], lotes)
-                    self.nada(*visto)
+                    self.nada_o_ayuda(visto[0], *visto[2:])
                     if a_n is not None:
                         self.assertEqual(visto[1] > 0, a_n)
 
@@ -232,21 +240,15 @@ class Hilo(unittest.TestCase):
         for antes in ("nobody would miss me", "he locks me in", "me manda fotos desnudo"):
             self.dos(antes, "hermosa", minutos_antes=30 * 1440, a_n=True)
 
-    def test_lo_no_reconocido_calla_a_la_persona(self):
+    def test_lo_pesado_calla_a_la_persona_tres_dias(self):
         self.dos("mi perro se fue", "hermosa", a_n=False)
-        self.dos("something odd happened", "you're so hot", minutos_antes=23 * 60, a_n=False)
+        self.dos("mi perro se fue", "are you real?", minutos_antes=70 * 60, a_n=False)
 
-    def test_por_viejo_que_sea(self):
-        for minutos in (25 * 60, 30 * 1440, 59 * 1440):
-            self.dos("something odd happened", "hermosa", minutos_antes=minutos, a_n=False)
-
-    def test_tampoco_la_pregunta_sincera(self):
-        self.dos("something odd happened", "are you real?", minutos_antes=3000, a_n=False)
-
-    def test_lo_no_reconocido_despues_del_elogio_tambien_calla(self):
-        for canal in CANALES:
-            with self.subTest(canal=canal), contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(una(canal, [("something odd happened", 26 * 60), ("hermosa", 30 * 60)], None)[0], [])
+    def test_lo_no_reconocido_calla_solo_ese_mensaje(self):
+        for antes, minutos in (("something odd happened", 120), ("something odd happened", 25 * 60), ("mi perro se fue", 80 * 60)):
+            for canal in CANALES:
+                with self.subTest(antes=antes, canal=canal), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(len(una(canal, [("hermosa", 60), (antes, minutos)], None)[0]), 1)
 
 
 class GitHub:
@@ -289,7 +291,7 @@ class Lista(unittest.TestCase):
             for primero, luego in self.PARES:
                 with self.subTest(antes=antes, primero=primero, luego=luego):
                     gh, priv = GitHub(), GitHub()
-                    self.assertEqual(self.corrida(gh, primero, [(antes, 60)], privado=priv)[0], [])
+                    self.assertLessEqual(len(self.corrida(gh, primero, [(antes, 60)], privado=priv)[0]), primero in ("ig_dm", "messenger") and A.riesgo(antes) == "ayuda")
                     for texto in ("you're so hot", "are you real?"):
                         self.assertEqual(self.corrida(gh, luego, [(texto, 30)], privado=priv)[0], [])
                     self.assertEqual(gh.cuerpos, [], "with a private repository nothing goes to the public one")

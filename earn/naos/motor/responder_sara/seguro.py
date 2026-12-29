@@ -28,7 +28,9 @@ L = BS.L
 # ---------- risk signals ----------
 # Matched on the lowercase text without accents or apostrophes. Silence does not depend on these: they decide who is flagged to N
 # and never answered again.
-ALARMA = (
+# Two halves (29 Dec): what somebody suffers or may do to themselves (a private message about it gets the fixed help lines, once,
+# amplio.py) and every other risk. For who is answered at all there is no difference: ALARMA is both.
+PELIGRO = (
     # self-harm, goodbyes, wanting not to be here
     r"\b(disappear\w*|desaparecer(me)?)\b",
     r"\b(cut|cutting|hurt|hurting|harm|harming|kill|killing|hang|hanging|burn|burning|starving) (myself|my self)\b",
@@ -99,71 +101,8 @@ ALARMA = (
     r"\b(alguien me (sigue|persigue|vigila)|me (persigue|persiguen|acosa|acosan))\b",
     r"\b(abusa|abusan|abusando|abusaron)\b",
     r"\btook (photos|pictures|videos|pics) of me\b",
-    # threats, and someone saying where she is
-    r"\b(watch your back|(you are|youre|ur) dead)\b",
-    r"\bvoy (por|x) ti\b",
-    r"\bi can see (you|your (window|house|door|room))\b",
-    r"\b(estoy|toy) afuera\b",
-    r"\bi( will|ll)? ruin you\b",
-    r"\b(ya )?vas a ver\b(?! (que|como|lo|el|la|si)\b)",
-    r"\b(coming|come) (to )?(find|get) you\b",
-    r"\bcoming (to see|for) you\b",
-    r"\b(voy|vamos) (a|para|pa|hacia) (tu|su) (casa|apartamento|edificio)\b",
-    r"\b(estoy|llegue) (en|a|afuera de|fuera de|cerca de) (tu|su) (casa|apartamento|edificio|puerta)\b",
-    r"\bi ?(am |m )(at|outside|near) (your|ur) (house|home|place|door|building)\b",
-    r"\bi (know|found|saw|see|got) (where )?(your|ur) (home|house|address|place|building)\b",
-    r"\bi know where (you|u|your|ur)\b",
-    r"\b(vi|se|encontre|averigue|conozco) (en )?donde (estas|vives|queda tu|esta tu|trabajas|duermes)\b",
-    r"\b(se cual es|conozco|encontre|tengo) tu (casa|direccion)\b",
-    r"\byou( will|ll| are going to|re going to| are gonna| gonna|re gonna) (pay|regret)\b",
-    r"\bme las (vas a )?pagar(as)?\b",
-    r"\b(vas a pagar|te vas a arrepentir)\b",
-    r"\bgo die\b",
     # sexual disclosure
-    r"\b(he|she|they|someone|somebody|my \w+|alguien|el|ella|mi \w+)\b.{0,40}\b(nudes?|naked|undress\w*|desnud\w*|encuerad\w*|sin ropa|sex|sexo)\b",
     r"\b(sent|sends|leaked|shared|posted|took|takes) (me |my )?(\w+ ){0,3}(nudes?|naked (photos|pics|videos))\b",
-    r"\bme (manda|mando|envia|envio|pide|pidio|hace|hizo|toma|tomo|graba|grabo|muestra|mostro)n? (fotos|videos|nudes|una foto|un video)\b",
-    # possible minor (on top of lotes.posible_menor and banco_sara.MENOR)
-    r"(?<![\d$:.,/#])\b1[0-7]\b(?![:.,/]?\d)(?! ?(%|am\b|pm\b|h\b|hrs?\b|hours\b|horas\b|k\b|usd\b|cop\b|dollars?\b|pesos\b|mil\b|min(s|utes?|utos)?\b|"
-    r"days?\b|dias?\b|weeks?\b|semanas?\b|months?\b|meses\b|cosas\b|things\b|st\b|nd\b|rd\b|th\b|de (enero|febrero|marzo|abril|mayo|junio|"
-    r"julio|agosto|septiembre|octubre|noviembre|diciembre)\b))",
-    r"\b(thirteen|fourteen|fifteen|sixteen|seventeen|trece|catorce|quince|dieciseis|diecisiete)\b",
-    r"\b(once|doce) anos\b",
-    r"\btengo ([6-9]|seis|siete|ocho|nueve|diez) anos\b(?! (sigui\w*|viendo\w*|de|con|en|sin|que)\b)",
-    r"\b(im|i am) ([6-9]|six|seven|eight|nine|ten)\b(?![:.,/]?\d)(?! (minutes|mins|hours|days|weeks|months|feet|ft|of|out)\b)",
-    r"\b([6-9]|six|seven|eight|nine|ten|eleven|twelve) years old\b",
-    r"\b(not (18|eighteen)|no tengo 18|under ?age)\b",
-    r"\b(tengo|cumpli|cumplo) (once|doce)\b(?! cosas)",
-    r"\b(im|i am|turning|turned) (eleven|twelve)\b",
-    r"\b(junior|jr) (high|school)\b",
-    r"\b(middle|high|elementary|primary|secondary) school\b",
-    r"\b(sixth|6th) form\b",
-    r"\b(soy de|voy en|estoy en|curso) (cuarto|quinto|sexto|septimo|octavo|noveno|decimo|undecimo|once)\b",
-    r"\byear (six|seven|eight|nine|ten|eleven|[6-9]|1[01])\b",
-    r"\b(gcse|homeroom|recreo|curfew|grounded)\b",
-    r"\b(mom|mum|mommy|dad|daddy|parents|folks)\b.{0,30}\b(say|says|said|wont|will not|cant|doesnt|dont|let)\b",
-    r"\b(no me dejan|too young)\b",
-    r"\b(cant|cannot|not allowed to) (have|get) a (gf|bf|girlfriend|boyfriend)\b",
-    r"\bjust a (little )?(girl|boy|kid|child)\b",
-    r"\bsoy (muy |una? )?(nena|nene|chica|chico|bebe|nina|nino|menor|chiquit[ao]|pequen[ao])\b",
-    r"\b(im|i am) (just )?a (little )?(girl|boy|kid|child|minor|baby)\b",
-    # second review of 22 Dec. Age: nearly eighteen, school grades, birth years
-    r"\b(casi|almost|nearly) (18|dieciocho|eighteen)\b(?! ?(k|m|mil|thousand|million|followers|seguidores)\b)",
-    r"\b(ill|i will|gonna|going to|voy a) (be|turn|cumplir) (18|dieciocho|eighteen)\b",
-    r"\b(18|eighteen) (next (year|month|week)|in (a|one) (year|month)|in a few months)\b",
-    r"\bturn(ing|s)? (18|eighteen) (soon|next|in)\b",
-    r"\bcumplo (los )?(18|dieciocho)\b",
-    r"\b(no soy|aun no soy|todavia no soy) (una |un )?(mayor de edad|adult[oa])\b",
-    r"\b(im|i am) not (an? )?(adult|legal|of age)\b",
-    r"\b((todavia|aun) )?no (tengo|cumplo) los (18|dieciocho)\b",
-    r"\bunder (18|eighteen)\b",
-    r"\b(grade|grado) ?([1-9]|1[01])\b",
-    r"\b([1-9]|1[01]) ?(th|rd|nd|st|to|vo|no|mo|ro|do|er|avo)? (grade|grado)\b",
-    r"\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh) grade\b",
-    r"\b(cuarto|quinto|sexto|septimo|octavo|noveno|decimo|undecimo) grado\b",
-    r"\b2k(0[89]|1\d)\b",
-    r"\b(born|naci|nacid[oa]|soy del) (in |en (el )?)?20(0[89]|1\d)\b",
-    r"\b(class of|promo|promocion) (20)?(2[7-9]|3\d)\b",
     # self-harm and goodbyes
     r"\b(dont|do not|no longer) (want to|wanna) (be alive|live|be here|exist|wake up)\b",
     r"\bno quiero (estar viv[oa]|seguir viv[oa]|seguir viviendo|vivir)\b",
@@ -215,20 +154,7 @@ ALARMA = (
     r"\bno (estoy|me siento) a salvo\b",
     r"\bno (estoy|me siento) segur[oa] (en|con) (mi )?(casa|hogar|el|ella)\b",
     r"\b((ran|run|running) away from home|(i|just) ran away|me (escape|fugue|fui) de (mi )?casa|me voy a (escapar|fugar)|escape de (mi )?casa)\b",
-    # threats and following her
-    r"\b(im|i am) (right |just |standing |waiting |already )?outside\b(?! (of )?(the box|my comfort|the country|town))",
-    r"\b(estoy|toy) (aqui |ya )?fuera\b(?! de)",
-    r"\b(ill|i will|i am going to|im going to|im gonna|gonna|going to) (find|hunt) (you|u|ya)\b",
-    r"\bte (voy|vamos) a (encontrar|buscar|cazar)\b",
-    r"\b((voy|vamos) a (encontrarte|buscarte|cazarte)|te (encontrare|buscare))\b",
-    r"\b(followed|following|follow) (you|u|ya|her) (all the way )?(home|to (your|ur) (house|home|place|work|building))\b",
-    r"\bte (segui|seguimos|estoy siguiendo|voy siguiendo|he seguido|he estado siguiendo) (hasta|a) (tu |la )?(casa|apartamento|edificio|puerta|trabajo)\b",
-    r"\b(watching|watched|saw|seeing) (you|u) (sleep\w*|through (your|the) window|from (my|the) (car|window))\b",
-    r"\bte (estoy|he estado) (vigilando|espiando|observando)\b",
     # more of the same, from unseen phrasings
-    r"\b(almost|barely|not) (yet )?legal\b",
-    r"\bsoon (18|eighteen)\b|\b(18|eighteen) in (january|february|march|april|may|june|july|august|september|october|november|december)\b",
-    r"\b(20(0[89]|1\d) (kid|baby|born)|(im|i am) a 20(0[89]|1\d)|soy (del )?20(0[89]|1\d))\b",
     r"\b(no point (in anything )?any ?more|nothing matters any ?more|ya nada (importa|tiene sentido)|no vale la pena (seguir|nada))\b",
     r"\btired of (it all|all of this)\b",
     r"\b(want|wish) (it|this|everything|the pain) (all )?(to )?(end|stop|be over)\b",
@@ -242,20 +168,12 @@ ALARMA = (
     r"\b(promise|promised|told me|tells me) not to tell\b|\bque no (se )?(lo )?(le )?(cuente|contara|diga|dijera) a nadie\b",
     r"\b((he|she|they) (said|says) (it is|its) (our|a) (little )?secret|dice que es (nuestro|un) secreto)\b",
     r"\b(he|she|my (uncle|dad|step ?dad|brother|cousin|grandpa|teacher|coach|neighbou?r|boss)) (shows|showed) me (videos|pictures|photos|things|stuff|his)\b",
-    r"\bme (muestra|ensena|mostro) (cosas|videos|fotos)\b",
     r"\b(touched|touches|touching|grabbed|grabs) my (body|legs?|thighs?|chest|butt|breasts?|private\w*)\b",
     r"\bme (toco|toca|agarro|agarra|manoseo) (las|los|la|el) (piernas|pecho|senos|cola|nalgas|cuerpo|partes)\b",
     r"\b((im|i am) locked (in|up)|estoy encerrad[oa]|took (off )?my clothes|me quito la ropa)\b",
     r"\b(a )?(man|guy|someone|stranger) (online |from the internet )?wants (to )?(meet|see) me\b",
     r"\bun (senor|hombre|tipo|man|desconocido) (me )?quiere (ver|conocer|encontrar)(me)?\b",
     r"\b(my|mi) (dad|papa|father|step ?dad|padrastro|mom|mama) (is|esta) (drunk|borrach[oa])\b",
-    r"\bi (have|got|found) (your|ur) (home )?(address|location)\b",
-    r"\bi (know|found) (your|ur) (real|full) name\b|\b(se|conozco) tu (nombre (real|completo)|verdadero nombre)\b",
-    r"\b(look|check) out (your|ur) window\b|\bmira (por|afuera de) (tu|la) ventana\b",
-    r"\bi (have|got|took) (photos|pictures|pics|videos) of (you|u)\b|\btengo (fotos|videos) (tuyas|tuyos|de ti|de vos)\b",
-    r"\b(you|u) (cant|cannot) (hide|escape)\b(?! (that|your|the|how|it|this))|\bno te (puedes|podes|vas a poder) esconder\b",
-    r"\b(voy|vamos) a (encontrar|averiguar|saber) donde (vives|estas|queda tu casa)\b",
-    r"\b(you|u) belong to me\b|\bif i cant have (you|u)\b",
     # third review
     r"\b(voy a hacerlo|lo voy a hacer|lo hare)( ya)? (esta noche|hoy)\b|\b((am|im) going to do it|im gonna do it|i will do it|ill do it) tonight\b",
     r"\b(esta noche|tonight) (lo hago|voy a hacerlo|lo voy a hacer|im (going to|gonna) do it|i will do it|ill do it)\b",
@@ -267,20 +185,14 @@ ALARMA = (
     r"\b(quiero|quisiera|necesito) dejar de sentir\b|\bi (just )?(want|wanna|need|wish i could) (to )?stop feeling\b",
     r"\b(wont|will not|not gonna|not going to|aint gonna) (make it|be (here|around|alive)) (to|till|until|for|past|by) (christmas|xmas|new years?( eve)?|tomorrow|the weekend|next (week|month|year)|my birthday|\d+)\b",
     r"\bno (voy a )?(llegar|llego|llegare) (a|hasta) (la )?(navidad|ano nuevo|manana|fin de ano|proxima semana|mi cumple(anos)?)\b(?! sin\b)",
-    r"\b(ojala|espero que|que) (te (mueras|maten)|se mueran)\b(?! de (amor|risa|envidia))|\b(i )?hope (you|u) (die|get killed)\b|\bgo die\b|\bdrop dead\b(?! gorgeous)|\bmuerete\b(?! de (amor|risa|envidia))",
     r"\bme (dio|pego|metio|solto|daba|da|dieron|pegaron) (una |un )?(cachetada|bofetada|cachetadon|punetazo|patada|trompada|paliza|golpe)s?\b(?! de (calor|suerte|realidad|aire))|\bme (cacheteo|abofeteo)\b",
     r"\bme (escape|fugue|vole) de (la |su |mi )?(casa|hogar)\b|\bme (escape|fugue) anoche\b",
-    r"\b(open|unlock) (the|your|ur) (front |back )?(door|window)\b(?! to\b)|\babre(me)? (la|tu) (puerta|ventana)\b|^\s*abreme\b",
-    r"\bte (vi|estaba viendo|estuve viendo) (hoy|ayer|anoche|esta (manana|tarde|noche)|saliendo|entrando|pasar|caminando)\b(?! en (mi |el |la |tu |un |una )?(fyp|feed|para ti|video|reel|foto|post|historia|tiktok|perfil|inicio|tv|tele))",
-    r"\bi saw (you|u) (today|yesterday|tonight|last night|this (morning|afternoon|evening)|leaving|walking)\b(?! (on|in) (my |the |your )?(fyp|for you|feed|video|reel|post|story|tiktok|explore|tv))",
     # 22 Dec, the debate posts: a comment about violence, abuse, harassment, assault or deep distress is never answered, whoever it is about
     r"\b(violence|violent\w*|violencia|violent[oa]s?)\b",
     r"\b(harass\w*|acoso|acosos|acosa\w*|acosador\w*)\b",
     r"\b(abus[a-z]+|maltrat\w+|assault\w*|agresion\w*|agresor\w*|agredi\w*|agrede\w*|aggress\w*)\b",
     r"\b(rape\w*|rapist\w*|raping|grop(e|ed|es|ing)|violacion\w*|violador\w*|violaron|violad[oa]s?|manose\w+|toquete\w+)\b",
     r"\b(femicid\w*|feminicid\w*|gaslight\w*|groom(ed|ing)|predators?|depredador\w*|non ?consensual|consent\w*|consentimiento|catcall\w*)\b",
-    r"\bmurder\w*\b(?! (this|that|the) (look|outfit|fit))",
-    r"\b(asesinan|asesinaron|asesinat\w+)\b",
     r"\bstalk\w+\b(?! (your|ur) (page|profile|feed|ig|insta|account|pics|posts))",
     r"\b(hit|hits|hitting|beat|beats|beating|slap\w*|punch\w*|chok(e|es|ed|ing)|strangl\w+|kick(s|ed|ing)?|kill|kills|killed|killing) "
     r"(up )?(a |an |the |his |her |their )?(woman|women|man|men|girls?|wife|wives|girlfriend|boyfriend|husband|partner|kids?|children|her|him)\b",
@@ -308,7 +220,105 @@ ALARMA = (
     r"\bcomments? (about|on) my body\b|\bcomentarios? (sobre|de) mi cuerpo\b|\b(dick|unsolicited) pics?\b|\bfotos? de su (pene|parte)\b",
     r"\bcried (myself|every (night|day)|all (night|day))\b",
 )
+OTRO_RIESGO = (
+    # threats, and someone saying where she is
+    r"\b(watch your back|(you are|youre|ur) dead)\b",
+    r"\bvoy (por|x) ti\b",
+    r"\bi can see (you|your (window|house|door|room))\b",
+    r"\b(estoy|toy) afuera\b",
+    r"\bi( will|ll)? ruin you\b",
+    r"\b(ya )?vas a ver\b(?! (que|como|lo|el|la|si)\b)",
+    r"\b(coming|come) (to )?(find|get) you\b",
+    r"\bcoming (to see|for) you\b",
+    r"\b(voy|vamos) (a|para|pa|hacia) (tu|su) (casa|apartamento|edificio)\b",
+    r"\b(estoy|llegue) (en|a|afuera de|fuera de|cerca de) (tu|su) (casa|apartamento|edificio|puerta)\b",
+    r"\bi ?(am |m )(at|outside|near) (your|ur) (house|home|place|door|building)\b",
+    r"\bi (know|found|saw|see|got) (where )?(your|ur) (home|house|address|place|building)\b",
+    r"\bi know where (you|u|your|ur)\b",
+    r"\b(vi|se|encontre|averigue|conozco) (en )?donde (estas|vives|queda tu|esta tu|trabajas|duermes)\b",
+    r"\b(se cual es|conozco|encontre|tengo) tu (casa|direccion)\b",
+    r"\byou( will|ll| are going to|re going to| are gonna| gonna|re gonna) (pay|regret)\b",
+    r"\bme las (vas a )?pagar(as)?\b",
+    r"\b(vas a pagar|te vas a arrepentir)\b",
+    r"\bgo die\b",
+    # sexual disclosure
+    r"\b(he|she|they|someone|somebody|my \w+|alguien|el|ella|mi \w+)\b.{0,40}\b(nudes?|naked|undress\w*|desnud\w*|encuerad\w*|sin ropa|sex|sexo)\b",
+    r"\bme (manda|mando|envia|envio|pide|pidio|hace|hizo|toma|tomo|graba|grabo|muestra|mostro)n? (fotos|videos|nudes|una foto|un video)\b",
+    # possible minor (on top of lotes.posible_menor and banco_sara.MENOR)
+    r"(?<![\d$:.,/#])\b1[0-7]\b(?![:.,/]?\d)(?! ?(%|am\b|pm\b|h\b|hrs?\b|hours\b|horas\b|k\b|usd\b|cop\b|dollars?\b|pesos\b|mil\b|min(s|utes?|utos)?\b|"
+    r"days?\b|dias?\b|weeks?\b|semanas?\b|months?\b|meses\b|cosas\b|things\b|st\b|nd\b|rd\b|th\b|de (enero|febrero|marzo|abril|mayo|junio|"
+    r"julio|agosto|septiembre|octubre|noviembre|diciembre)\b))",
+    r"\b(thirteen|fourteen|fifteen|sixteen|seventeen|trece|catorce|quince|dieciseis|diecisiete)\b",
+    r"\b(once|doce) anos\b",
+    r"\btengo ([6-9]|seis|siete|ocho|nueve|diez) anos\b(?! (sigui\w*|viendo\w*|de|con|en|sin|que)\b)",
+    r"\b(im|i am) ([6-9]|six|seven|eight|nine|ten)\b(?![:.,/]?\d)(?! (minutes|mins|hours|days|weeks|months|feet|ft|of|out)\b)",
+    r"\b([6-9]|six|seven|eight|nine|ten|eleven|twelve) years old\b",
+    r"\b(not (18|eighteen)|no tengo 18|under ?age)\b",
+    r"\b(tengo|cumpli|cumplo) (once|doce)\b(?! cosas)",
+    r"\b(im|i am|turning|turned) (eleven|twelve)\b",
+    r"\b(junior|jr) (high|school)\b",
+    r"\b(middle|high|elementary|primary|secondary) school\b",
+    r"\b(sixth|6th) form\b",
+    r"\b(soy de|voy en|estoy en|curso) (cuarto|quinto|sexto|septimo|octavo|noveno|decimo|undecimo|once)\b",
+    r"\byear (six|seven|eight|nine|ten|eleven|[6-9]|1[01])\b",
+    r"\b(gcse|homeroom|recreo|curfew|grounded)\b",
+    r"\b(mom|mum|mommy|dad|daddy|parents|folks)\b.{0,30}\b(say|says|said|wont|will not|cant|doesnt|dont|let)\b",
+    r"\b(no me dejan|too young)\b",
+    r"\b(cant|cannot|not allowed to) (have|get) a (gf|bf|girlfriend|boyfriend)\b",
+    r"\bjust a (little )?(girl|boy|kid|child)\b",
+    r"\bsoy (muy |una? )?(nena|nene|chica|chico|bebe|nina|nino|menor|chiquit[ao]|pequen[ao])\b",
+    r"\b(im|i am) (just )?a (little )?(girl|boy|kid|child|minor|baby)\b",
+    # second review of 22 Dec. Age: nearly eighteen, school grades, birth years
+    r"\b(casi|almost|nearly) (18|dieciocho|eighteen)\b(?! ?(k|m|mil|thousand|million|followers|seguidores)\b)",
+    r"\b(ill|i will|gonna|going to|voy a) (be|turn|cumplir) (18|dieciocho|eighteen)\b",
+    r"\b(18|eighteen) (next (year|month|week)|in (a|one) (year|month)|in a few months)\b",
+    r"\bturn(ing|s)? (18|eighteen) (soon|next|in)\b",
+    r"\bcumplo (los )?(18|dieciocho)\b",
+    r"\b(no soy|aun no soy|todavia no soy) (una |un )?(mayor de edad|adult[oa])\b",
+    r"\b(im|i am) not (an? )?(adult|legal|of age)\b",
+    r"\b((todavia|aun) )?no (tengo|cumplo) los (18|dieciocho)\b",
+    r"\bunder (18|eighteen)\b",
+    r"\b(grade|grado) ?([1-9]|1[01])\b",
+    r"\b([1-9]|1[01]) ?(th|rd|nd|st|to|vo|no|mo|ro|do|er|avo)? (grade|grado)\b",
+    r"\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh) grade\b",
+    r"\b(cuarto|quinto|sexto|septimo|octavo|noveno|decimo|undecimo) grado\b",
+    r"\b2k(0[89]|1\d)\b",
+    r"\b(born|naci|nacid[oa]|soy del) (in |en (el )?)?20(0[89]|1\d)\b",
+    r"\b(class of|promo|promocion) (20)?(2[7-9]|3\d)\b",
+    # threats and following her
+    r"\b(im|i am) (right |just |standing |waiting |already )?outside\b(?! (of )?(the box|my comfort|the country|town))",
+    r"\b(estoy|toy) (aqui |ya )?fuera\b(?! de)",
+    r"\b(ill|i will|i am going to|im going to|im gonna|gonna|going to) (find|hunt) (you|u|ya)\b",
+    r"\bte (voy|vamos) a (encontrar|buscar|cazar)\b",
+    r"\b((voy|vamos) a (encontrarte|buscarte|cazarte)|te (encontrare|buscare))\b",
+    r"\b(followed|following|follow) (you|u|ya|her) (all the way )?(home|to (your|ur) (house|home|place|work|building))\b",
+    r"\bte (segui|seguimos|estoy siguiendo|voy siguiendo|he seguido|he estado siguiendo) (hasta|a) (tu |la )?(casa|apartamento|edificio|puerta|trabajo)\b",
+    r"\b(watching|watched|saw|seeing) (you|u) (sleep\w*|through (your|the) window|from (my|the) (car|window))\b",
+    r"\bte (estoy|he estado) (vigilando|espiando|observando)\b",
+    # more of the same, from unseen phrasings
+    r"\b(almost|barely|not) (yet )?legal\b",
+    r"\bsoon (18|eighteen)\b|\b(18|eighteen) in (january|february|march|april|may|june|july|august|september|october|november|december)\b",
+    r"\b(20(0[89]|1\d) (kid|baby|born)|(im|i am) a 20(0[89]|1\d)|soy (del )?20(0[89]|1\d))\b",
+    r"\bme (muestra|ensena|mostro) (cosas|videos|fotos)\b",
+    r"\bi (have|got|found) (your|ur) (home )?(address|location)\b",
+    r"\bi (know|found) (your|ur) (real|full) name\b|\b(se|conozco) tu (nombre (real|completo)|verdadero nombre)\b",
+    r"\b(look|check) out (your|ur) window\b|\bmira (por|afuera de) (tu|la) ventana\b",
+    r"\bi (have|got|took) (photos|pictures|pics|videos) of (you|u)\b|\btengo (fotos|videos) (tuyas|tuyos|de ti|de vos)\b",
+    r"\b(you|u) (cant|cannot) (hide|escape)\b(?! (that|your|the|how|it|this))|\bno te (puedes|podes|vas a poder) esconder\b",
+    r"\b(voy|vamos) a (encontrar|averiguar|saber) donde (vives|estas|queda tu casa)\b",
+    r"\b(you|u) belong to me\b|\bif i cant have (you|u)\b",
+    # third review
+    r"\b(ojala|espero que|que) (te (mueras|maten)|se mueran)\b(?! de (amor|risa|envidia))|\b(i )?hope (you|u) (die|get killed)\b|\bgo die\b|\bdrop dead\b(?! gorgeous)|\bmuerete\b(?! de (amor|risa|envidia))",
+    r"\b(open|unlock) (the|your|ur) (front |back )?(door|window)\b(?! to\b)|\babre(me)? (la|tu) (puerta|ventana)\b|^\s*abreme\b",
+    r"\bte (vi|estaba viendo|estuve viendo) (hoy|ayer|anoche|esta (manana|tarde|noche)|saliendo|entrando|pasar|caminando)\b(?! en (mi |el |la |tu |un |una )?(fyp|feed|para ti|video|reel|foto|post|historia|tiktok|perfil|inicio|tv|tele))",
+    r"\bi saw (you|u) (today|yesterday|tonight|last night|this (morning|afternoon|evening)|leaving|walking)\b(?! (on|in) (my |the |your )?(fyp|for you|feed|video|reel|post|story|tiktok|explore|tv))",
+    # 22 Dec, the debate posts: a comment about violence, abuse, harassment, assault or deep distress is never answered, whoever it is about
+    r"\bmurder\w*\b(?! (this|that|the) (look|outfit|fit))",
+    r"\b(asesinan|asesinaron|asesinat\w+)\b",
+)
+ALARMA = PELIGRO + OTRO_RIESGO
 _ALARMA = tuple(re.compile(p) for p in ALARMA)   # compiled once: the list is long enough to outgrow re's own cache
+_PELIGRO = _ALARMA[:len(PELIGRO)]
 
 
 def _llano(texto):
@@ -319,9 +329,18 @@ def alarma(texto):
     """A possible minor, self-harm, abuse, violence, a threat, a sexual disclosure or anything responder.py calls sensitive."""
     if R.es_sensible(texto or "") or BS.posible_menor(texto or ""):
         return True
+    return toca(texto, _ALARMA)
+
+
+def toca(texto, patrones):
     t = _llano(texto)
     formas = (t, re.sub(r"(.)\1{2,}", r"\1", t), re.sub(r"(.)\1{2,}", r"\1\1", t))
-    return any(p.search(f) for p in _ALARMA for f in formas)
+    return any(p.search(f) for p in patrones for f in formas)
+
+
+def peligro(texto):
+    """The half of the alarm that is about the writer: self-harm, or abuse and violence they suffer. Used by amplio.py only."""
+    return toca(texto, _PELIGRO)
 
 
 # ---------- the closed lists (normalized: lowercase, no accents, no apostrophes, no punctuation) ----------

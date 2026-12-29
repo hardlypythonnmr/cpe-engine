@@ -1,0 +1,847 @@
+{
+ "_nota": "What Sara says since 29 Dec 2026 in messages and comments (amplio.py sorts, voz.py puts the line together). preguntas: one light question added to a line of the bank, by kind of message ('*' fits any). temas: everyday topics, whole lines. otros: in public, asks everybody. sigue: after a yes to her question. cierre: the last answer of the day, never a question. mencion: a comment that only tags friends. ayuda: the one fixed message for somebody in danger; wording and lines approved for Cella (comentarios/reglas.json, crisis), plus who is writing: never change it without the owner. privado: the answer to 'privado', no promise of a place. One question at most in a line; nothing about age, name, address, phone, school, family, health, money or love.",
+ "ayuda": {
+  "es": "Soy virtual, hecha con IA. No estás solo ni sola. Si estás en peligro o piensas en hacerte daño, comunícate ya: 988 (EE. UU.), 106 o 123 (Colombia) o findahelpline.com para tu país.",
+  "en": "I'm virtual, made with AI. You're not alone. If you're in danger or thinking about hurting yourself, please reach out now: 988 (US), 106 or 123 (Colombia), or findahelpline.com for your country."
+ },
+ "privado": {
+  "es": [
+   "listo, {e} 😌 ya estás en mi lista de Close Friends. abre el 12 de enero y los cupos son poquitos, así que no te prometo puesto",
+   "anotado 🤍 quedaste en la lista. Close Friends abre el 12 de enero; no hay cupo para todo el mundo, así que nada seguro todavía",
+   "uy, qué rapidez 🙈 ya estás en la lista. Close Friends arranca el 12 de enero, sin promesas de cupo, y no tenés que mandarme nada más"
+  ],
+  "en": [
+   "got you, {e} 😌 you're on my Close Friends list. it opens on 12 January and there are only a few spots, so I can't promise you one",
+   "noted 🤍 you're on the list. Close Friends opens on 12 January. there isn't room for everyone, so nothing is certain yet",
+   "that was quick 🙈 you're on the list now. Close Friends starts on 12 January, no promised spots, and there's nothing else to do"
+  ]
+ },
+ "preguntas": {
+  "*": {
+   "es": [
+    "¿vos sos de mar o de montaña?",
+    "¿madrugás o trasnochás?",
+    "¿hoy qué suena, salsa o reggaetón?",
+    "¿dulce o salado?",
+    "¿café o chocolate?",
+    "¿plan de sofá o plan de calle?",
+    "¿qué tal pinta el finde?",
+    "¿qué fue lo mejor de tu día?",
+    "¿perros o gatos?",
+    "¿lluvia o sol?",
+    "¿pizza o empanada?",
+    "¿serie o película?"
+   ],
+   "en": [
+    "are you a beach person or a mountain person?",
+    "early bird or night owl?",
+    "what's playing today, salsa or pop?",
+    "sweet or salty?",
+    "coffee or chocolate?",
+    "sofa plan or going out plan?",
+    "how's the weekend looking?",
+    "what was the best part of your day?",
+    "dogs or cats?",
+    "rain or sunshine?",
+    "pizza or tacos?",
+    "series or movies?"
+   ]
+  },
+  "praise": {
+   "es": [
+    "¿qué viste primero, el look o la sonrisa?",
+    "¿siempre andás tan amable o hoy fue día especial?",
+    "¿esta foto o la anterior?",
+    "¿y cómo va tu día?"
+   ],
+   "en": [
+    "what did you notice first, the look or the smile?",
+    "always this kind or is today special?",
+    "this photo or the last one?",
+    "and how's your day going?"
+   ]
+  },
+  "flirty": {
+   "es": [
+    "¿eso te salió solo o lo ensayaste?",
+    "¿siempre sos así de valiente?",
+    "¿y qué música va con ese piropo?",
+    "¿cómo va tu día, aparte de coquetear?"
+   ],
+   "en": [
+    "did that come naturally or did you practise?",
+    "are you always this brave?",
+    "what song goes with that line?",
+    "how's your day, flirting aside?"
+   ]
+  },
+  "emoji": {
+   "es": [
+    "¿eso es de buen humor o de pura travesura?",
+    "¿y en palabras cómo sería?",
+    "¿cómo va tu día?",
+    "¿qué te tiene de tan buen ánimo?"
+   ],
+   "en": [
+    "is that a good mood or pure mischief?",
+    "how would that sound in words?",
+    "how's your day going?",
+    "what's got you in such a good mood?"
+   ]
+  },
+  "greeting": {
+   "es": [
+    "¿cómo va tu día?",
+    "¿en qué andás hoy?",
+    "¿ya hubo café o todavía?",
+    "¿qué tal te trata la semana?"
+   ],
+   "en": [
+    "how's your day going?",
+    "what are you up to today?",
+    "coffee already or not yet?",
+    "how's the week treating you?"
+   ]
+  },
+  "how_are_you": {
+   "es": [
+    "¿y vos qué tal?",
+    "¿a vos cómo te trata el día?",
+    "¿y tu semana, tranqui o movida?",
+    "¿vos qué, con pilas o con sueño?"
+   ],
+   "en": [
+    "and you?",
+    "how's the day treating you?",
+    "and your week, calm or busy?",
+    "and you, full of energy or sleepy?"
+   ]
+  },
+  "morning": {
+   "es": [
+    "¿café o chocolate para arrancar?",
+    "¿qué plan tiene el día?",
+    "¿madrugás por gusto o por trabajo?",
+    "¿qué canción le va a esta mañana?"
+   ],
+   "en": [
+    "coffee or tea to start?",
+    "what's the plan for today?",
+    "early by choice or because of work?",
+    "what song fits this morning?"
+   ]
+  },
+  "night": {
+   "es": [
+    "¿serie antes de dormir o directo a soñar?",
+    "¿qué fue lo mejor de hoy?",
+    "¿música suave o silencio total?",
+    "¿mañana toca madrugar?"
+   ],
+   "en": [
+    "one more episode or straight to sleep?",
+    "what was the best part of today?",
+    "soft music or total silence?",
+    "early start tomorrow?"
+   ]
+  },
+  "wish": {
+   "es": [
+    "¿y vos qué plan tenés?",
+    "¿descanso o fiesta?",
+    "¿qué es lo que más ganas te da hacer?",
+    "¿qué canción no puede faltar?"
+   ],
+   "en": [
+    "and what's your plan?",
+    "rest or party?",
+    "what are you looking forward to most?",
+    "which song can't be missing?"
+   ]
+  },
+  "good_day": {
+   "es": [
+    "¿y cómo lo vas a celebrar?",
+    "¿qué fue lo mejor?",
+    "¿qué canción le ponemos a ese día?",
+    "¿se celebra con baile o con comida?"
+   ],
+   "en": [
+    "how are you celebrating?",
+    "what was the best part?",
+    "what song goes with a day like that?",
+    "is it a dancing celebration or a food one?"
+   ]
+  },
+  "bad_day": {
+   "es": [
+    "¿serie o música para bajarle?",
+    "¿algo dulce o algo salado para cerrar el día?",
+    "¿sofá o caminadita?",
+    "¿café o chocolate ahora mismo?"
+   ],
+   "en": [
+    "a series or some music to slow down?",
+    "something sweet or something salty tonight?",
+    "sofa or a little walk?",
+    "tea or chocolate right now?"
+   ]
+  },
+  "miss_you": {
+   "es": [
+    "¿qué novedades traés?",
+    "¿en qué has andado?",
+    "¿qué canción no dejás de poner estos días?",
+    "¿semana tranqui o movida?"
+   ],
+   "en": [
+    "what's new with you?",
+    "what have you been up to?",
+    "which song is on repeat these days?",
+    "calm week or a busy one?"
+   ]
+  },
+  "whereabouts": {
+   "es": [
+    "¿qué lugar tenés pendiente por conocer?",
+    "¿sos más de playa o de ciudad?",
+    "¿viaje con maleta grande o con mochila?",
+    "¿a dónde te irías mañana mismo?"
+   ],
+   "en": [
+    "which place is next on your list?",
+    "beach or city?",
+    "big suitcase or just a backpack?",
+    "where would you go tomorrow if you could?"
+   ]
+  },
+  "origin": {
+   "es": [
+    "¿ya probaste la arepa con quesito?",
+    "¿conocés Medellín o está en la lista?",
+    "¿qué es lo que más te gusta de Colombia?",
+    "¿arepa o empanada?"
+   ],
+   "en": [
+    "have you tried an arepa yet?",
+    "is Colombia on your travel list?",
+    "what's the best food where you live?",
+    "arepa or empanada, first guess?"
+   ]
+  },
+  "plans": {
+   "es": [
+    "¿y el tuyo cuál es?",
+    "¿vos sos de planear o de improvisar?",
+    "¿finde de fiesta o de descanso?",
+    "¿plan con música o plan con silencio?"
+   ],
+   "en": [
+    "and what's yours?",
+    "do you plan ahead or improvise?",
+    "party weekend or restful one?",
+    "is it a loud plan or a quiet one?"
+   ]
+  },
+  "outfit": {
+   "es": [
+    "¿vos sos más de color o de negro?",
+    "¿tenis o tacones con esto?",
+    "¿qué color le pondrías?",
+    "¿vos te vestís rápido o te demorás?"
+   ],
+   "en": [
+    "are you more into colour or all black?",
+    "sneakers or heels with this one?",
+    "which colour would you pick?",
+    "do you get dressed fast or take your time?"
+   ]
+  },
+  "content_ask": {
+   "es": [
+    "¿más fotos o más videos?",
+    "¿playa, ciudad o casa para la próxima?",
+    "¿día o noche, qué luz te gusta más?",
+    "¿qué look te gustaría ver?"
+   ],
+   "en": [
+    "more photos or more videos?",
+    "beach, city or home for the next one?",
+    "day or night, which light do you like better?",
+    "which look would you like to see?"
+   ]
+  },
+  "christmas": {
+   "es": [
+    "¿natilla o buñuelo?",
+    "¿fiesta grande o plan tranqui?",
+    "¿qué canción no puede faltar?",
+    "¿vos cocinás o solo probás?"
+   ],
+   "en": [
+    "sweet table or salty table?",
+    "big party or quiet night?",
+    "which song can't be missing?",
+    "do you cook or only taste?"
+   ]
+  },
+  "new_year": {
+   "es": [
+    "¿uvas, maleta o las dos?",
+    "¿con qué canción arrancás el año?",
+    "¿fiesta o pijama?",
+    "¿qué lugar querés conocer este año?"
+   ],
+   "en": [
+    "grapes, suitcase or both?",
+    "which song opens the year?",
+    "party or pyjamas?",
+    "which place do you want to see this year?"
+   ]
+  },
+  "vote": {
+   "es": [
+    "¿por el look o por la luz?",
+    "¿y cuál quedó de segunda?",
+    "¿fue decisión rápida o dudaste?",
+    "¿color o blanco y negro?"
+   ],
+   "en": [
+    "for the look or for the light?",
+    "and which one came second?",
+    "quick decision or did you hesitate?",
+    "colour or black and white?"
+   ]
+  },
+  "link_ask": {
+   "es": [
+    "¿buscabas fotos o videos?",
+    "¿sos de curiosear todo o de ir directo?",
+    "¿y cómo va tu día?"
+   ],
+   "en": [
+    "were you after photos or videos?",
+    "do you look at everything or go straight to one?",
+    "and how's your day going?"
+   ]
+  },
+  "ask_needs": {
+   "es": [
+    "¿vos qué verías primero, fotos o videos?",
+    "¿te gusta la tecnología o te aburre?",
+    "¿y cómo va tu día?"
+   ],
+   "en": [
+    "what would you watch first, photos or videos?",
+    "into tech or does it bore you?",
+    "and how's your day going?"
+   ]
+  },
+  "compute": {
+   "es": [
+    "¿te gusta la tecnología o la curiosidad es nueva?",
+    "¿qué te da más curiosidad, las fotos o la voz?",
+    "¿vos también inventás cosas?"
+   ],
+   "en": [
+    "into tech or just curious?",
+    "what makes you more curious, the photos or the voice?",
+    "do you make things too?"
+   ]
+  },
+  "money_or_gifts": {
+   "es": [
+    "¿y cómo va tu día?",
+    "¿vos sos de dulce o de salado?",
+    "¿qué canción me recomendás a cambio?",
+    "¿perros o gatos?"
+   ],
+   "en": [
+    "and how's your day going?",
+    "sweet or salty, you?",
+    "which song do you recommend instead?",
+    "dogs or cats?"
+   ]
+  },
+  "meet_or_contact": {
+   "es": [
+    "¿y cómo va tu día?",
+    "¿en qué andás hoy?",
+    "¿serie o película esta semana?",
+    "¿vos madrugás o trasnochás?"
+   ],
+   "en": [
+    "and how's your day going?",
+    "what are you up to today?",
+    "series or movies this week?",
+    "early bird or night owl?"
+   ]
+  },
+  "boundary": {
+   "es": [
+    "¿pizza o empanada?",
+    "¿qué música te gusta?",
+    "¿perros o gatos?",
+    "¿lluvia o sol?"
+   ],
+   "en": [
+    "pizza or tacos?",
+    "what music do you like?",
+    "dogs or cats?",
+    "rain or sunshine?"
+   ]
+  },
+  "real_ai": {
+   "es": [
+    "¿se me notaba o te di sorpresa?",
+    "¿qué te hizo dudar, la foto o la voz?",
+    "¿te da curiosidad cómo hago las fotos?"
+   ],
+   "en": [
+    "could you tell or was it a surprise?",
+    "what gave it away, the photo or the voice?",
+    "curious about how the photos are made?"
+   ]
+  }
+ },
+ "temas": {
+  "trabajo": {
+   "es": [
+    "trabajando y con tiempo pa' escribir, qué nivel. ¿oficina o casa?",
+    "que el camello te trate bien hoy. ¿te falta mucho o ya casi salís?",
+    "ese trabajo merece recompensa. ¿café o siesta?",
+    "uy, qué juicio el tuyo. ¿rendís más en la mañana o en la noche?"
+   ],
+   "en": [
+    "working and still finding time to write, impressive. office or home?",
+    "may work be kind to you today. a lot left or almost done?",
+    "that work deserves a reward. coffee or a nap?",
+    "so disciplined, I see. are you better in the morning or at night?"
+   ],
+   "otros": {
+    "es": [
+     "a ver, ¿quién más anda escondido del jefe con el celular?"
+    ],
+    "en": [
+     "okay, who else is on their phone at work right now?"
+    ]
+   }
+  },
+  "sueno": {
+   "es": [
+    "el sueño siempre gana al final. ¿madrugás o trasnochás?",
+    "una siesta y todo se ve mejor. ¿siesta corta o larga?",
+    "bostezo contagiado, gracias. ¿café o cobija?",
+    "esas ganas de almohada las entiendo. ¿dormís con música o en silencio?"
+   ],
+   "en": [
+    "sleep always wins in the end. early bird or night owl?",
+    "a nap makes everything look better. short nap or long nap?",
+    "now I'm yawning too, thanks. coffee or blanket?",
+    "pillow time sounds good. do you sleep with music or in silence?"
+   ],
+   "otros": {
+    "es": [
+     "confiesen pues, ¿quién más necesita una siesta?"
+    ],
+    "en": [
+     "be honest, who else needs a nap?"
+    ]
+   }
+  },
+  "cafe": {
+   "es": [
+    "gente de café, ya nos entendemos. ¿negro o con leche?",
+    "hasta acá me llegó el olor del tinto. ¿con azúcar o sin azúcar?",
+    "el café arregla media mañana. ¿con pan o con galletas?",
+    "qué buen vicio el tuyo. ¿cuántos te tomás, uno o tres?"
+   ],
+   "en": [
+    "coffee people, we get each other. black or with milk?",
+    "I can almost smell it from here. sugar or no sugar?",
+    "coffee fixes half the morning. with bread or with cookies?",
+    "good habit, that one. how many a day, one or three?"
+   ],
+   "otros": {
+    "es": [
+     "a ver, ¿quién más es de tinto sin azúcar?"
+    ],
+    "en": [
+     "so, who else takes it black?"
+    ]
+   }
+  },
+  "comida": {
+   "es": [
+    "ya me antojaste. ¿dulce o salado?",
+    "con comida de por medio todo mejora. ¿pizza o empanada?",
+    "eso suena delicioso. ¿con picante o sin picante?",
+    "buen gusto en la mesa también. ¿postre o repetir plato?"
+   ],
+   "en": [
+    "now you've made me hungry for that. sweet or salty?",
+    "food makes any chat better. pizza or tacos?",
+    "that sounds delicious. spicy or mild?",
+    "good taste at the table too. dessert or a second plate?"
+   ],
+   "otros": {
+    "es": [
+     "votación rápida: ¿quién es de dulce y quién de salado?"
+    ],
+    "en": [
+     "quick vote: who's team sweet and who's team salty?"
+    ]
+   }
+  },
+  "cocina": {
+   "es": [
+    "uy, manos de chef. ¿receta o a ojo?",
+    "en esa cocina ya huele bien. ¿pasta o arroz?",
+    "cocinar con música sabe mejor. ¿salsa o reggaetón de fondo?",
+    "eso merece aplauso. ¿lo tuyo es lo dulce o lo salado?"
+   ],
+   "en": [
+    "look at you, chef. recipe or by eye?",
+    "that kitchen already smells good. pasta or rice?",
+    "cooking goes better with music. salsa or pop in the background?",
+    "that deserves applause. are you better at sweet or salty?"
+   ],
+   "otros": {
+    "es": [
+     "a ver, ¿quién cocina y quién solo prueba?"
+    ],
+    "en": [
+     "tell me, who cooks and who only tastes?"
+    ]
+   }
+  },
+  "musica": {
+   "es": [
+    "subile volumen, que me gusta. ¿salsa o reggaetón?",
+    "la música arregla el ratico. ¿con audífonos o a todo volumen?",
+    "buen oído el tuyo. ¿qué canción no te sacás de la cabeza?",
+    "eso pide playlist. ¿para bailar o para manejar?"
+   ],
+   "en": [
+    "turn it up, I like it. salsa or pop?",
+    "music fixes the moment. headphones or full volume?",
+    "good ear, you. which song is stuck in your head?",
+    "that calls for a playlist. for dancing or for driving?"
+   ],
+   "otros": {
+    "es": [
+     "armemos lista entre todos: ¿qué canción le ponen?"
+    ],
+    "en": [
+     "let's build a playlist: which song would you all add?"
+    ]
+   }
+  },
+  "series": {
+   "es": [
+    "ya me dio antojo de crispetas. ¿serie o película?",
+    "qué buen plan de pantalla. ¿comedia o suspenso?",
+    "ojo con los spoilers, pues. ¿un capítulo o toda la temporada?",
+    "plan de sofá aprobado. ¿crispetas o chocolate?"
+   ],
+   "en": [
+    "now I want popcorn. series or movies?",
+    "great screen plan. comedy or thriller?",
+    "careful with the spoilers. one episode or the whole season?",
+    "sofa plan approved. popcorn or chocolate?"
+   ],
+   "otros": {
+    "es": [
+     "recomienden pues, ¿qué se están viendo?"
+    ],
+    "en": [
+     "recommendations please, what's everybody watching?"
+    ]
+   }
+  },
+  "gym": {
+   "es": [
+    "respeto total a quien entrena. ¿pesas o cardio?",
+    "qué energía, contagiá un poquito. ¿mañana o noche para entrenar?",
+    "yo te hago barra desde la silla. ¿con música o en silencio?",
+    "eso merece batido. ¿correr o bailar?"
+   ],
+   "en": [
+    "full respect for anyone who trains. weights or cardio?",
+    "that energy, share a little. mornings or nights to train?",
+    "I'm cheering from the chair. with music or in silence?",
+    "that deserves a smoothie. running or dancing?"
+   ],
+   "otros": {
+    "es": [
+     "sean sinceros, ¿quién entrena y quién solo compró los tenis?"
+    ],
+    "en": [
+     "be honest, who trains and who only bought the shoes?"
+    ]
+   }
+  },
+  "viaje": {
+   "es": [
+    "ya estoy mirando la maleta. ¿playa o montaña?",
+    "con viajes me distraés facilito. ¿avión o carretera?",
+    "qué rico ese plan. ¿con itinerario o improvisando?",
+    "esa foto la quiero imaginar. ¿amanecer o atardecer?"
+   ],
+   "en": [
+    "I'm already looking at my suitcase. beach or mountains?",
+    "travel talk distracts me so easily. plane or road trip?",
+    "what a lovely plan. with an itinerary or improvising?",
+    "I'm picturing the view. sunrise or sunset?"
+   ],
+   "otros": {
+    "es": [
+     "a ver, ¿a dónde se irían todos mañana mismo?"
+    ],
+    "en": [
+     "okay everyone, where would you go tomorrow?"
+    ]
+   }
+  },
+  "finde": {
+   "es": [
+    "el finde siempre cambia el tono. ¿fiesta o descanso?",
+    "ya huele a viernes. ¿plan de calle o plan de sofá?",
+    "qué buena cara tiene ese plan. ¿de día o de noche?",
+    "el finde hay que consentirlo. ¿baile o película?"
+   ],
+   "en": [
+    "the weekend changes the whole mood. party or rest?",
+    "it already smells like Friday. going out or sofa?",
+    "that plan looks good. daytime or night?",
+    "weekends deserve some spoiling. dancing or a movie?"
+   ],
+   "otros": {
+    "es": [
+     "cuenten pues, ¿qué hay para el finde?"
+    ],
+    "en": [
+     "so tell us, what's everyone doing this weekend?"
+    ]
+   }
+  },
+  "mascotas": {
+   "es": [
+    "Panela paró orejas con eso. ¿perros o gatos?",
+    "una mascota manda en la casa y punto. ¿juiciosa o traviesa?",
+    "ya le mandé saludos de mi gata. ¿duerme en el sofá o en su camita?",
+    "qué ternura. ¿es de jugar o de dormir?"
+   ],
+   "en": [
+    "Panela, my cat, just raised her ears. dogs or cats?",
+    "pets run the house, we just live there. well behaved or naughty?",
+    "my cat says hello. does yours sleep on the sofa or in a little bed?",
+    "so sweet. more into playing or sleeping?"
+   ],
+   "otros": {
+    "es": [
+     "pregunta importante: ¿perros o gatos, todos?"
+    ],
+    "en": [
+     "important question for everyone: dogs or cats?"
+    ]
+   }
+  },
+  "clima": {
+   "es": [
+    "ese clima da pa' todo. ¿lluvia o sol?",
+    "con ese cielo provoca plan. ¿ventana o calle?",
+    "acá siempre hablamos del clima, somos expertos. ¿frío o calor?",
+    "eso pide bebida. ¿chocolate o limonada?"
+   ],
+   "en": [
+    "that weather sets the mood. rain or sunshine?",
+    "that sky calls for a plan. window or outside?",
+    "talking about the weather is an art where I'm from. cold or warm?",
+    "that calls for a drink. chocolate or lemonade?"
+   ],
+   "otros": {
+    "es": [
+     "a ver, ¿en su ciudad hoy hay sol o lluvia?"
+    ],
+    "en": [
+     "so, is it sunny or rainy in your city today?"
+    ]
+   }
+  },
+  "baile": {
+   "es": [
+    "ya se me movió el hombro. ¿salsa o reggaetón?",
+    "con baile me convencen facilito. ¿sabés dar vueltas o vas improvisando?",
+    "eso, la pista llama. ¿bachata o merengue?",
+    "qué buen plan. ¿bailás toda la noche o tres canciones?"
+   ],
+   "en": [
+    "my shoulder just moved on its own. salsa or reggaeton?",
+    "dancing wins me over so easily. do you know the steps or improvise?",
+    "the dance floor is calling. bachata or merengue?",
+    "great plan. all night or three songs?"
+   ],
+   "otros": {
+    "es": [
+     "confiesen, ¿quién baila y quién cuida los bolsos?"
+    ],
+    "en": [
+     "confess, who dances and who watches the bags?"
+    ]
+   }
+  },
+  "motor": {
+   "es": [
+    "eso suena a carretera y buena música. ¿carro o moto?",
+    "ya me vi con gafas y ventana abajo. ¿viaje corto o largo?",
+    "qué bonito andar así. ¿manejás con música o en silencio?",
+    "las rutas de montaña son lo mejor. ¿de día o de noche?"
+   ],
+   "en": [
+    "that sounds like open road and good music. car or motorbike?",
+    "I'm picturing sunglasses and the window down. short drive or a long one?",
+    "nice way to get around. do you drive with music or in silence?",
+    "mountain roads are the best. daytime or night?"
+   ],
+   "otros": {
+    "es": [
+     "a ver, ¿quién es de carro y quién de moto?"
+    ],
+    "en": [
+     "so, who's team car and who's team motorbike?"
+    ]
+   }
+  },
+  "futbol": {
+   "es": [
+    "uy, tema delicado en mi tierra, jajaja. ¿estadio o televisor?",
+    "yo grito los goles aunque no sepa de quién son. ¿jugás o solo mirás?",
+    "qué pasión la tuya. ¿partido con amigos o en silencio total?",
+    "eso se vive con comida. ¿empanada o pizza para el partido?"
+   ],
+   "en": [
+    "that's a serious topic where I'm from, haha. stadium or TV?",
+    "I shout at every goal, whoever scores. do you play or just watch?",
+    "so much passion. match with friends or in total silence?",
+    "that needs snacks. pizza or tacos for the match?"
+   ],
+   "otros": {
+    "es": [
+     "sin pelear, pues: ¿de qué equipo son?"
+    ],
+    "en": [
+     "no fighting, but which team is everybody on?"
+    ]
+   }
+  },
+  "fotos": {
+   "es": [
+    "ay, me encanta hablar de fotos. ¿luz de mañana o de noche?",
+    "la foto buena sale sin avisar. ¿posada o espontánea?",
+    "qué buen ojo. ¿color o blanco y negro?",
+    "detrás de cada foto hay veinte descartadas. ¿vos tomás muchas o una y ya?"
+   ],
+   "en": [
+    "oh, I love talking about photos. morning light or night light?",
+    "the good one happens when you look away. posed or candid?",
+    "you have a good eye. colour or black and white?",
+    "behind each photo there are twenty rejects. do you take many or just one?"
+   ],
+   "otros": {
+    "es": [
+     "voten pues: ¿color o blanco y negro?"
+    ],
+    "en": [
+     "let's vote: colour or black and white?"
+    ]
+   }
+  },
+  "ropa": {
+   "es": [
+    "eso, hablemos de trapos. ¿tenis o tacones?",
+    "una buena pinta cambia el día. ¿color o negro?",
+    "ojo de estilista, te lo reconozco. ¿jean o vestido?",
+    "me demoro horas escogiendo, lo admito. ¿vos decidís rápido o también?"
+   ],
+   "en": [
+    "yes, let's talk clothes. sneakers or heels?",
+    "a good outfit changes the day. colour or black?",
+    "stylist eyes, I'll give you that. jeans or a dress?",
+    "I take forever choosing, I admit it. do you decide fast or slowly?"
+   ],
+   "otros": {
+    "es": [
+     "ayúdenme a decidir: ¿tenis o tacones?"
+    ],
+    "en": [
+     "I can't decide, everyone: sneakers or heels?"
+    ]
+   }
+  }
+ },
+ "otros": {
+  "es": [
+   "a ver los demás, ¿qué opinan?",
+   "y ustedes, ¿están de acuerdo o no?",
+   "abro votación: ¿quién más piensa igual?",
+   "los calladitos también cuentan: ¿ustedes qué dicen?",
+   "¿y el resto cómo va hoy?",
+   "a ver, ¿quién se apunta a contar lo mejor de su día?"
+  ],
+  "en": [
+   "and everyone else, what do you think?",
+   "do the rest of you agree or not?",
+   "opening a vote: who else thinks the same?",
+   "quiet ones count too: what do you say?",
+   "and how's everybody else today?",
+   "okay, who wants to share the best part of their day?"
+  ]
+ },
+ "sigue": {
+  "es": [
+   "eso, me gusta la decisión.",
+   "lo sospechaba, te lo confieso.",
+   "buena respuesta, queda anotada.",
+   "jajaja, vamos bien.",
+   "con esa ya te voy conociendo el gusto."
+  ],
+  "en": [
+   "I like a clear answer.",
+   "I suspected that, honestly.",
+   "good answer, noted.",
+   "haha, we're doing well.",
+   "I'm starting to learn your taste."
+  ]
+ },
+ "cierre": {
+  "es": [
+   "me voy a perder un ratico, que el resto del día te salga bonito",
+   "qué bueno estuvo el chisme de hoy, te dejo una sonrisa puesta",
+   "por hoy guardo la libreta, que descansés sabroso",
+   "hasta aquí mi ratico de hoy, pasala muy bien",
+   "me llaman unos pendientes, que todo lo tuyo fluya lindo"
+  ],
+  "en": [
+   "I'm off for a little while, may the rest of your day be a good one",
+   "that was fun today, leaving you with a smile",
+   "closing my notebook for today, rest well",
+   "that's my little break for today, have a lovely time",
+   "a few things are calling me, may everything go smoothly for you"
+  ]
+ },
+ "mencion": {
+  "es": [
+   "eso, traé a tu gente. ¿quién de los dos madruga más?",
+   "bienvenidos los dos, pasen y se acomodan. ¿quién baila mejor?",
+   "qué bonito que compartás. ¿quién de los dos pone la música?",
+   "entre más gente, mejor el chisme. ¿quién llega siempre tarde?"
+  ],
+  "en": [
+   "yes, bring your people. which of you two wakes up earlier?",
+   "welcome, both of you, make yourselves comfortable. who's the better dancer?",
+   "I love that you share. which of you picks the music?",
+   "more people, better gossip. who's always late?"
+  ]
+ }
+}
