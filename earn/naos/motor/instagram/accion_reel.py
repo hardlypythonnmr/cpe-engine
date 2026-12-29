@@ -922,11 +922,20 @@ def publicar(info, d, naos=None, ruta=None):
     os.environ.pop("NAOS_IG_VIA", None)
     if via == "facebook":
         os.environ["NAOS_IG_VIA"] = "facebook"  # preparar y publicar por la misma vía: el contenedor es de esa API
-    def preparar(con_audio):
+    import portadas
+    cara = portadas.para(info["slug"], os.path.dirname(info["video"]))  # the approved cover's address, or "" (then the first frame, as always)
+    def preparar(con_audio, cara=""):
         return correr([ig, "preparar", info["slug"], info["video_url"], "--caption", cap, "--archivo", info["video"], *servido, *con_ia(info["slug"]), *con_audio, *en_grid(info["slug"]),
-                       *comunes], log)
-    rc, out = preparar(audio)
+                       *(["--portada-url", cara] if cara else []), *comunes], log)
+    rc, out = preparar(audio, cara)
     m = re.search(r"^(\d+): FINISHED", out, re.M)
+    if cara and (rc or not m):  # nothing is out yet: a cover that Meta refuses never stops a Reel
+        print("PORTADA-FALLBACK: Meta did not take the Reel with its cover; it goes out without one")
+        cara = ""
+        rc, out = preparar(audio)
+        m = re.search(r"^(\d+): FINISHED", out, re.M)
+    elif cara:
+        print("PORTADA the Reel carries its approved cover")
     if via == "facebook" and (rc or not m):  # the sound's own route failed (key, limit): nothing is out yet, so the Reel goes by its usual route with its own sound
         print("AUDIO-FALLBACK-VIA: the Facebook Login route did not prepare the Reel; it goes out with its own sound")
         os.environ.pop("NAOS_IG_VIA", None)

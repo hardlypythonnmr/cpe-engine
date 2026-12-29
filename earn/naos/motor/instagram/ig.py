@@ -1321,9 +1321,12 @@ def main():
         print("\n".join(f"- {f}" for f in fallas) if fallas else "ok: lista para preparar")
         sys.exit(1 if fallas else 0)
     elif a.orden == "preparar":
-        if a.portada_url or a.portada_ms is not None or a.prueba:
+        if a.portada_ms is not None or a.prueba:
             sys.exit("NO SE PREPARA: la portada y las opciones de prueba del Reel no entran en la huella que aprobó N; "
-                     "sin --portada-url, --portada-ms ni --prueba (F3, C-05)")
+                     "sin --portada-ms ni --prueba (F3, C-05)")
+        if a.portada_url:  # 29-dic-2026: solo la imagen exacta aprobada en portadas.json
+            import portadas
+            portadas.exigir(a.slug, a.portada_url)
         if a.con_feed and a.sin_feed:
             sys.exit("--con-feed y --sin-feed se contradicen")
         caption = leer_caption(a.caption)

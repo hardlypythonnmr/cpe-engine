@@ -272,3 +272,11 @@ publicación propia) la hace N cuando quiera, porque escribe en la cuenta.
 
 Pruebas con Meta de mentira (sin red): `python3 ../aprobar/prueba_aprobar.py` y `python3 prueba_ig.py` (token, errores, salud,
 refrescar y los pasos de `accion_reel.py`).
+
+## Covers of Reels (29-dec-2026)
+
+`portadas.json` holds the sha256 of each approved cover with N's words; the picture is `portada-ig.jpg` in the piece's folder (JPEG, 1080 x 1920).
+`accion_reel.py publicar` sends it as `cover_url` (its address in this public repo at the commit of the run) only when the file and what the address
+serves are exactly the approved picture; `ig.py preparar` checks it again. If Meta refuses it, the Reel goes out without a cover, with its first
+frame, as before. The fingerprint of the video and the caption (`publicados.csv`) does not change, so no Reel has to be approved again.
+New covers: put the file, then `python3 portadas.py aprobar <slug> --cita "<N's words>"`, commit both. Tests: `prueba_portadas.py`.
