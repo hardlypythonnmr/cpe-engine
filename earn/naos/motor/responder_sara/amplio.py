@@ -445,7 +445,8 @@ def _topico(palabras, pregunto=False):
         return None
     sueltas = [x for x in fichas if x not in _RELLENO and x not in ("con", "de", "el", "la", "los", "las", "team", "the", "a", "en", "un", "una", "por", "all", "in", "and", "y")]
     if len(sueltas) <= 2 and sueltas and all(x in _FLOJAS for x in sueltas):   # an answer to a question of hers, or nothing
-        return ("sigue", _FLOJAS[sueltas[0]]) if pregunto else None
+        nombra = next((e["tema"] for x in sueltas for e in LINEAS["eco"] if x in e["palabras"]), "")   # "pesas" after "¿pesas o cardio?": there is more to ask
+        return ("tema:" + nombra if nombra else "sigue", _FLOJAS[sueltas[0]]) if pregunto else None
     hallado = []
     for i, base in enumerate((COMUN_ES | _COSA_ES | _TRATO, COMUN_EN | _COSA_EN | _TRATO)):
         if not all(x in base or x in _UNION[i] or x in _FLOJAS for x in fichas):
@@ -482,13 +483,53 @@ SIGUE = {x: lang for lang, bloque in (("es", """si | sii | siii | si claro | cla
         que rico | rico | que rica | que delicia | uy que rico | ciudad | la ciudad | de ciudad | una caminadita | caminadita | con pilas | me demoro | me demoro mucho | en silencio | silencio total | musica suave | directo a sonar | todavia no | todavia | ya casi | ya casi salgo | me falta mucho |
         en el sofa | en su camita | en su cama | solo miro | mirar | decido rapido | fue rapido | decision rapida | dude | dude un poco | me aburre | si me gusta | me gusta | me encanta | la voz | las fotos | la foto | los videos | se notaba |
         se te notaba | fue sorpresa | me sorprendio | sorpresa | buen humor | de buen humor | travesura | pura travesura | las dos cosas | movidita | repetir | repetir plato | una y ya | planeo todo | me gusta planear |
-        fiesta grande | plan tranqui | tranqui la semana | me salio solo | salio solo | lo ensaye | siempre | siempre asi | hoy es especial | el look | la sonrisa | la actitud | tu actitud | por la luz | por el look | por gusto | por trabajo"""),
+        fiesta grande | plan tranqui | tranqui la semana | me salio solo | salio solo | lo ensaye | siempre | siempre asi | hoy es especial | el look | la sonrisa | la actitud | tu actitud | por la luz | por el look | por gusto | por trabajo |
+        a la primera | cuarenta intentos | le atinaste | me atinaste | atinaste | si le atinaste | adivinaste | exacto | tal cual | correcto | asi es | totalmente | toda la razon | tenes razon | tienes razon | me descubriste | culpable |
+        observar | observar primero | observo primero | hablar mucho | hablo mucho | con lista | improvisar | sonriendo | disimulando | comer | la misma de siempre | comparto | repito | repito plato | de los primeros | de los ultimos |
+        de los ultimos en irme | de los primeros en llegar | adelante | atras | en el centro | en la esquina | en calma | le grito al televisor | manda la mascota | mando yo | cara de inocente | cara de culpa | duro | pasito | me las invento |
+        me se las letras | las invento | de oido | con partitura | comodidad | con comodidad | con subtitulos | doblado | doblada | los grandotes | los chiquitos | grandotes | chiquitos | mimosos | con historia | derecho al agua |
+        al agua | al sol | las vueltas | con todas las vueltas | cuido la mesa | negocio con la alarma | con cuidado | mucho picante | con pina | sin pina | perdi la cuenta | ya perdi la cuenta | una vez | uno al dia | de los buenos | de los peligrosos |
+        de palabras | de dibujitos | corriendo | tranqui | la comida | la gente | la musica | la musica y la comida | me tomo mi tiempo | paisajes | los paisajes | por los paisajes | por la comida | valiente"""),
     ("en", """yes | yep | yeah | yup | sure | of course | definitely | absolutely | haha | hahaha | lol | okie | thanks | thank you | ty | both | the first | the first one | the second | the second one | i like the first one | i like the second one | the first one for sure | the second one for sure | both of them | all of them | maybe | it depends | depends |
         a little | a bit | kinda | sort of | fast | slow | calm | busy | a bit of everything | me too | same | same here | obviously | for sure |
         city | the city | city person | at night | in the morning | going out | in silence | silence | total silence | soft music | full volume | by eye | i take my time | take my time | not yet | almost done | a lot left | i just watch | just watch |
         i play | just one | many | full of energy | mischief | pure mischief | good mood | surprise | a surprise | it was a surprise | i could tell | quick decision | i hesitated | just curious | curious | the voice | the photo | the photos |
         straight to sleep | the whole season | whole season | well behaved | naughty | quiet night | a quiet one | big party | calm week | a busy one | busy week | special today | always | always this kind | it came naturally | naturally | i practised |
-        i practiced | by choice | because of work | a little walk | a walk | everything | into tech | a second plate | seconds | the look | the smile | your attitude | the attitude | for the look | for the light | the weekend | nothing special""")) for x in SG._entradas(bloque)}
+        i practiced | by choice | because of work | first try | forty attempts | you got it | you got it right | you got me | exactly | correct | thats right | totally | youre right | guilty | watch first | i watch first | talk a lot | i talk a lot | with a list |
+        improvise | smiling | hiding it | eating | the same old one | i share | first to arrive | last to leave | front row | at the front | at the back | in the middle | in the corner | calmly | i shout at the tv | the pet | the pet is the boss | innocent face |
+        guilty face | loud | loudly | quietly | i make them up | make them up | i know the lyrics | by ear | sheet music | comfort | for comfort | subtitles | subtitled | dubbed | the big ones | the tiny ones | big ones | tiny ones | cuddly | with a story | in the sun |
+        straight into the water | the turns | guard the table | i negotiate | i snooze | very spicy | careful | pineapple | with pineapple | no pineapple | i lost count | lost count | one a day | once | the nice kind | the dangerous kind | words person | emoji person |
+        the food | the people | music | food | the views | for the views | for the food | brave | a little walk | a walk | everything | into tech | a second plate | seconds | the look | the smile | your attitude | the attitude | for the look | for the light | the weekend | nothing special""")) for x in SG._entradas(bloque)}
+_ADIVINA = re.compile(r"\b(?:le atin[eé]|did i get it right)\b", re.I)
+# "no" after a guess of hers ("dejame adivinar: ... ¿le atiné?") is part of the game; after any other question it stays out, as above
+FALLO = {x: lang for lang, bloque in (("es", "nop | para nada jaja | para nada jajaja | no para nada | jaja no | no jaja | jajaja no | para nada | nada que ver | fallaste | casi | casi casi | ni cerca | te rajaste | no le atinaste | no atinaste | error | frio frio"),
+                                      ("en", "nope | nope haha | nah | nah haha | not really | not at all | haha no | no haha | wrong | not even close | close | almost | you missed | you missed it")) for x in SG._entradas(bloque)}
+
+
+def pregunto(linea):
+    """Her last line to a person if it asked something, else ""."""
+    return linea if linea and "?" in linea else ""
+
+
+# Her own question lends its words: "¿compartís o mirás para otro lado?" -> "comparto siempre". Nothing in an answer may come from anywhere
+# else but these small words, and it goes through riesgo() and pesado() first like the rest. No "no" and no "nada", as in SIGUE.
+_CHICAS = _w("""yo me mi soy a al en de del la el lo los las le y o u con para por un una que muy mas pues siempre casi creo jaja jajaja obvio claro depende veces hoy ahora doy dejo pongo llevo veo hago voy ando es son uy ay ja bien
+    team vos tu i im am my me is it its the an to of in on and or with for very really more just always usually mostly sometimes definitely probably think guess haha lol oh so both kinda bit little do
+    todo toda todos todas noche dia tarde rato night day all time every""")
+
+
+def _de_su_pregunta(palabras, linea):
+    """Language when every word of an answer is one of her question or a small one, and at least one says which way; else ""."""
+    if not isinstance(linea, str) or "?" not in linea:
+        return ""
+    suyas = [x for x in re.findall(r"[a-z]+", L.plano(linea))]
+    igual = lambda x: x in suyas or len(x) > 3 and any(len(s) > 3 and s[:max(4, len(x) - 2)] == x[:max(4, len(x) - 2)] for s in suyas)  # noqa: E731  cocinás -> cocino
+    fichas = palabras.split()
+    if 0 < len(fichas) <= 12 and all(x in _CHICAS or igual(x) for x in fichas) and any(len(x) > 3 and x not in _CHICAS and igual(x) for x in fichas):
+        return "es" if "¿" in linea else "en"
+    return ""
+
+
 _ELOGIO = _w("""prettiest cutest loveliest hottest beautiful gorgeous stunning pretty lovely cute amazing perfect elegant adorable incredible breathtaking hermosa hermoso linda lindo bella bello preciosa precioso divina bonita bonito espectacular
     hermosura belleza guapa guapisima bellisima lindisima hermosisima preciosisima maravillosa deslumbrante radiante mamacita encanta fascina increible perfecta love adore radiant magnificent fabulous angel queen reina goddess diosa""")
 _MENCION = re.compile(r"(?<![\w.])@[\w.]{2,40}")
@@ -502,8 +543,8 @@ def sin_menciones(texto, yo=""):
 
 
 def clasificar(texto, usuario="", instagram=True, ahora=None, publico=False, pregunto=False, yo=""):
-    """(what it is, language): "ayuda", "escalate", "privado", a category of the banks, "tema:<id>", "mencion", "sigue" or "skip".
-    publico: a comment. instagram: "privado" counts (Close Friends is Instagram's). pregunto: her last line to this person asked something."""
+    """(what it is, language): "ayuda", "escalate", "privado", a category of the banks, "tema:<id>", "mencion", "sigue", "fallo" or "skip".
+    publico: a comment. instagram: "privado" counts (Close Friends is Instagram's). pregunto: what pregunto() says of her last line to this person."""
     texto = (texto or "").strip()
     r = riesgo(texto)
     if r:
@@ -562,6 +603,8 @@ def _clasificar(texto, usuario, instagram, ahora, publico, pregunto):
             return SG._DE_LA_LISTA[f], R.lang_of(f)
         if f in _ELOGIO_OTROS and cabe("praise"):
             return "praise", "en"
+        if isinstance(pregunto, str) and _ADIVINA.search(pregunto) and not animo and (f in FALLO or f == "no"):
+            return "fallo", FALLO.get(f) or R.lang_of(texto)
         if pregunto and f in SIGUE and not animo:
             return "sigue", SIGUE[f]
     # asks whether she is real in words the closed list does not have: the truth is always a safe answer
@@ -574,6 +617,9 @@ def _clasificar(texto, usuario, instagram, ahora, publico, pregunto):
         for hecho in (_tema(f, "?" in texto), None if crudo else _topico(f, pregunto)):
             if hecho and cabe(hecho[0]) and (not crudo or hecho[0] in ("boundary", "flirty")):
                 return ("meet_or_contact", hecho[1]) if hecho[0].startswith("tema:") and _INVITA.search(palabras) else hecho
+        suya = "" if crudo or animo else _de_su_pregunta(f, pregunto)
+        if suya:
+            return "sigue", suya
     return "skip", ""
 
 
@@ -637,12 +683,14 @@ class Suyas:
     def __init__(self, lotes=None, para_dm=lambda t: t):
         antiguas = {k: v for k, v in R.BANK.get("antiguas", {}).items() if isinstance(v, dict)}
         enteras, medios, aperturas, colas = {}, {}, set(), set()
-        for banco in (R.BANK["categories"], antiguas, DB.LINEAS["privado"], {k: LINEAS[k] for k in ("ayuda", "privado", "cierre", "mencion")}):
+        antes = LINEAS["antes"]
+        for banco in (R.BANK["categories"], antiguas, DB.LINEAS["privado"], {k: LINEAS[k] for k in ("ayuda", "privado", "cierre", "mencion")}, {"mencion": antes["mencion"]}):
             for c, v in banco.items():
                 enteras.setdefault(c, set()).update(y for x in _todas(v) for y in (_abierta(x), _abierta(para_dm(x))))
-        for tid, v in LINEAS["temas"].items():
+        for tid, v in list(LINEAS["temas"].items()) + list(antes["temas"].items()) + [(e["tema"], e) for e in LINEAS["eco"]]:
             enteras.setdefault("tema:" + tid, set()).update(_abierta(x) for x in _todas({k: v[k] for k in ("es", "en")}))
-        medios["sigue"] = {_abierta(x) for x in _todas(LINEAS["sigue"])}
+        medios["sigue"] = {_abierta(x) for x in _todas([LINEAS["sigue"], antes["sigue"]])}
+        medios["fallo"] = {_abierta(x) for x in _todas(LINEAS["fallo"])}
         medios["hilo"] = {_abierta(x) for h in R.CAL["hilos"] for lang in ("es", "en") for x in h.get(lang, [])}
         for lang in (lotes.general if lotes else {}).values():
             if not isinstance(lang, dict):
@@ -652,7 +700,7 @@ class Suyas:
             medios.setdefault("greeting", set()).update(_abierta(para_dm(x)) for g in ("tema", "franja") for x in _todas(lang.get(g) or {}))
             aperturas.update(_abierta(x) for x in _todas(lang.get("apertura") or {}))
             colas.update(_abierta(x) for g in ("pregunta", "guino", "bio") for x in _todas(lang.get(g) or {}) if _pl(x))
-        colas.update(_abierta(x) for x in _todas(LINEAS["preguntas"]))
+        colas.update(_abierta(x) for x in _todas([LINEAS["preguntas"], antes["preguntas"]]))
         ap, co = ("|".join(sorted(v, key=len, reverse=True)) or r"(?!)" for v in (aperturas, colas))
         self._vistos, self._rx = {}, {}
         for c in set(enteras) | set(medios):

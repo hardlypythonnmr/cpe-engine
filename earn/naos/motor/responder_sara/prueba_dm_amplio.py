@@ -543,6 +543,43 @@ class Voz(unittest.TestCase):
                 linea = charla([texto], uid=str(500 + i))[0][1]
                 self.assertNotIn(mal, linea.lower().rpartition(". ")[2], linea)
 
+    def test_recoge_lo_que_dijeron(self):
+        """The first answer to somebody who names a thing of theirs is about that thing."""
+        for texto, dice in (("me encanta la salsa", "salsa"), ("i love dogs", "dog person"), ("pizza", "pizza"), ("me gusta la bachata", "bachata"), ("i love anime", "anime"), ("la lluvia", "lluvia")):
+            for i in range(6):
+                self.assertIn(dice, charla([texto], uid=str(900 + i))[0][1].lower().split("?")[0], texto)
+
+    def test_adivina_y_le_dicen_que_no(self):
+        for linea, no, lang in (("dejame adivinar: x. ¿le atiné?", "no", "es"), ("dejame adivinar: x. ¿le atiné? 😉", "para nada jaja", "es"), ("let me guess: x. did I get it right?", "nope", "en")):
+            self.assertEqual(A.clasificar(no, pregunto=A.pregunto(linea)), ("fallo", lang))
+        for linea in ("¿cómo va tu día, tranqui o movido?", "how's your day?", "listo", ""):   # a bare "no" can hide a bad day
+            self.assertEqual(A.clasificar("no", pregunto=A.pregunto(linea))[0], "skip", linea)
+        self.assertEqual(A.clasificar("no quiero vivir", pregunto="dejame adivinar: x. ¿le atiné?")[0], "ayuda")
+        self.assertEqual(A.clasificar("no tengo a nadie", pregunto="dejame adivinar: x. ¿le atiné?")[0] in ("skip", "ayuda", "escalate"), True)
+
+    def test_entiende_respuestas_con_las_palabras_de_su_pregunta(self):
+        for q, r in (("¿compartís o mirás para otro lado? 😉", "comparto siempre"), ("¿vos planeás todo o improvisás y ya?", "yo planeo todo"), ("do you lead the rhythm or does it lead you?", "it leads me haha"),
+                     ("¿llevás el ritmo o el ritmo te lleva?", "el ritmo me lleva jaja"), ("do you make resolutions or just see what happens?", "i just see what happens")):
+            self.assertEqual(A.clasificar(r, pregunto=A.pregunto(q))[0], "sigue", r)
+            self.assertEqual(A.clasificar(r)[0], "skip", r)
+        for q, r in (("¿compartís o mirás para otro lado?", "no comparto con nadie"), ("¿vos te dormís de una o le das vueltas a todo?", "me quiero dormir para siempre"), ("¿vos planeás todo o improvisás y ya?", "planeo morirme"),
+                     ("¿y ese buen ánimo es de siempre o de hoy?", "hoy es mi ultimo dia"), ("¿lo armás vos o te arrastran?", "mi papá me arrastra"), ("¿te gusta la foto?", "te toco")):
+            self.assertIn(A.clasificar(r, pregunto=A.pregunto(q))[0], ("skip", "ayuda", "escalate"), r)
+
+    def test_responder_a_sus_preguntas_no_da_la_alarma(self):
+        """Either side of every "this or that" of hers, in the words people would use, never reads as somebody in danger."""
+        def todas(d):
+            return [d] if isinstance(d, str) else [y for x in (d.values() if isinstance(d, dict) else d) for y in todas(x)]
+        for q in todas([A.LINEAS[g] for g in ("preguntas", "temas", "eco", "mencion")]):
+            for lado in re.split(r" o | or ", V._pide(q).split("?")[0].split(", ")[-1].strip("¿ ")):
+                for r in (lado, re.sub(r"\byou\b", "me", re.sub(r"\byour\b", "my", re.sub(r"\bte\b", "me", re.sub(r"\btu\b", "mi", lado))))):
+                    self.assertNotIn(A.clasificar(r, pregunto=q)[0], ("ayuda", "escalate"), (q, r))
+
+    def test_conoce_las_lineas_que_dijo_antes(self):
+        suyas = A.Suyas(None)
+        for x in ("Panela paró orejas con eso. ¿perros o gatos? 😉", "ya me antojaste. ¿dulce o salado? 😉", "pizza, respuesta correcta. ¿con piña o eso acaba la conversación? 😉"):
+            self.assertTrue(suyas.categorias(x), x)
+
     def test_hilos_al_azar(self):
         """Sixty threads of six, only with messages of the lists: always an answer, never a question twice, a goodbye at the end."""
         dado, de = random.Random(7), {"es": [], "en": []}
@@ -572,7 +609,7 @@ class Voz(unittest.TestCase):
     def test_todas_las_lineas_pasan_el_control(self):
         def lineas(d):
             return [d] if isinstance(d, str) else [y for v in (d.values() if isinstance(d, dict) else d) for y in lineas(v)]
-        for grupo in ("ayuda", "privado", "preguntas", "temas", "otros", "sigue", "cierre", "mencion"):
+        for grupo in ("ayuda", "privado", "preguntas", "temas", "eco", "otros", "sigue", "fallo", "cierre", "mencion"):
             for x in lineas(A.LINEAS[grupo]):
                 with self.subTest(x=x):
                     self.assertNotRegex(x, r"[—–]|http|@|#|te amo|i love you|te extraño|i miss you|siempre voy a estar|always be here")
@@ -585,7 +622,9 @@ class Voz(unittest.TestCase):
 
 SUELTOS = ("holaa hermosa, cómo estás?", "me encantan tus fotos 😍", "aquí tomando cafecito", "tuve un mal dia", "eres real?",
            "hey beautiful", "just finished my workout", "can i have your number?", "im so tired today", "add me to close friends please")
-CHARLAS = (("hola linda", "bien y vos?", "salsa siempre", "me encanta bailar", "la playa", "hermosa como siempre"),
+CHARLAS = (("hola linda", "bien y vos?", "salsa siempre", "doy vueltas toda la noche", "la playa", "hermosa como siempre"),
+           ("buenos dias preciosa", "trabajando", "ya casi salgo", "me gusta la pizza", "con piña obvio"),
+           ("love your photos", "i love dogs", "the big ones", "im watching anime", "subtitles always"),
            ("hi gorgeous", "im good, and you?", "team coffee", "sweet", "i love dogs", "you're so pretty"))
 
 

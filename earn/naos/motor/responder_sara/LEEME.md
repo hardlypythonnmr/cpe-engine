@@ -6,7 +6,7 @@ N, 16-dic-2026: "have her start answering ... now"; then: "do whatever you have 
 |---|---|
 | `responder_sara.py` | the runner: reads her posts' top-level comments, picks a line, posts it as a reply (`POST /{comment-id}/replies`) |
 | `amplio.py` | what she answers and what gets silence or the help lines, messages and comments (below). Tests: `prueba_dm_amplio.py` |
-| `voz.py`, `voz.json` | how she says it: a line of the bank and one light question; everyday topics; the help message, the "privado" answer, the goodbyes |
+| `voz.py`, `voz.json` | how she says it: a line of the bank and one curious question; the thing they named, picked up and asked about (`eco`); everyday topics; a guess about them and what she says when it was wrong (`fallo`); `antes`: her lines until 29 December 16:00Z, so she still knows them as hers; the help message, the "privado" answer, the goodbyes |
 | `freno.py` | the brake: Meta refuses something about her account, everything stops until the `sara-freno` issue is closed |
 | `seguro.py` | the risk signals (danger to the person, other risks) and the first closed lists, which `amplio.py` widens. Tests: `prueba_seguro.py` |
 | `memoria.py` | who gets nothing (blocked for good, or held) and the notes for N |
@@ -40,6 +40,7 @@ with questions ... nurturing ... yet superficial".
   every round and opens one issue labelled `sara-freno`. While it is open nothing goes out, on any channel, comments and likes included.
 - **The log:** counts per reason code for comments, and for private messages when a round reads 3 conversations or fewer. Whatever has to
   do with risk is counted as `fuera_de_lista`; the log never says there was one.
+- **A new question of hers:** `test_responder_a_sus_preguntas_no_da_la_alarma` tries both sides of every "this or that" ("¿por gusto o porque te toca?" would have sent the help lines to whoever answered "porque me toca").
 - **Changing it:** a new whole message goes in `CORTAS` or `SIGUE`, a word in `VOCES` or `TOPICOS` (`amplio.py`), a line in `voz.json`.
   Then the four `prueba_*.py`; the traps in `prueba_dm_amplio.py` are the ones that matter.
 

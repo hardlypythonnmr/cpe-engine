@@ -247,7 +247,7 @@ def planear_comentarios(res, hilos, *, ahora, cupo, semilla, usuarios24, dijeron
         if not h["quien"] or h["t"] is None:
             om("sin_autor")
             continue
-        texto, t, suyas, pregunto = h["texto"], h["t"], [r for r in h["respuestas"] if r[0]], "?" in h["caption"]   # "both" answers a caption that asked
+        texto, t, suyas, pregunto = h["texto"], h["t"], [r for r in h["respuestas"] if r[0]], A.pregunto(h["caption"])   # "both" answers a caption that asked
         if suyas or h["cerrado"]:   # answered already: one more, when that same person wrote back to her and nobody else did
             sigue = [r for r in h["respuestas"] if suyas and not r[0] and r[3] and suyas[0][3] and r[3] > suyas[0][3]]
             if (h["cerrado"] or len(suyas) != 1 or not sigue or any(r[1] != h["quien"] for r in sigue)
@@ -255,7 +255,7 @@ def planear_comentarios(res, hilos, *, ahora, cupo, semilla, usuarios24, dijeron
                 om("ya_respondido")
                 continue
             sigue.sort(key=lambda r: r[3])
-            pregunto = "?" in (suyas[0][2] or "")
+            pregunto = A.pregunto(suyas[0][2])
             if any(A.clasificar(r[2], h["usuario"], False, ahora, True, pregunto, yo)[0] == "skip" for r in sigue[:-1]):
                 om("fuera_de_lista")
                 continue
@@ -666,7 +666,7 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
                                                     else any(dt.timedelta(0) <= cuando(m) - t <= FOTO_TRAS for t in de_banco)) for m in mias):
             om("humano_hace_poco")
             continue
-        pregunto = bool(mias) and "?" in dicho(mias[0])
+        pregunto = A.pregunto(dicho(mias[0])) if mias else ""
         pendientes = [m for m in suyos if not mias or cuando(m) > cuando(mias[0])]   # newest first
         tipos = [A.clasificar(dicho(m), usuario, cf, ahora, False, pregunto) if dicho(m) else ("", "") for m in pendientes]
         cat, lang = tipos[0]

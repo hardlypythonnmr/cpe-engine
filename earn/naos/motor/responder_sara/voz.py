@@ -3,7 +3,8 @@
 amplio.py decides whether she answers and to what; this puts the line together from text written ahead of time, no model. A line of
 the bank (banco_sara.py) and, most times, ONE light question from voz.json; an everyday topic has whole lines of its own. In public
 about one in four asks everybody. The last answer of the day to a person says goodbye and asks nothing, so nobody waits for an answer
-that will not come. Never two questions in one line, never the same question twice to one person.
+that will not come. Since 16:00Z that day ("more playful and asking and wondering about people and their interests and what they said"):
+when they name something of theirs she picks up that very thing (eco), and now and then she guesses something about them. Never two questions in one line, never the same question twice to one person.
 """
 import re
 
@@ -13,11 +14,11 @@ import debate as DB
 import responder as R
 
 L, V = BS.L, A.LINEAS
-UNA_SOLA = 0.2     # of the answers: a line of the bank and its wink to her bio, no question
+UNA_SOLA = 0.08     # of the answers: a line of the bank and its wink to her bio, no question
 UNA_A_TODOS = 0.25   # of the public ones: the question is for everybody
 # what these say stays said on the last answer too: the answer itself, without the question
 FIRMES = ("real_ai", "boundary", "money_or_gifts", "meet_or_contact", "bad_day", "link_ask", "ask_needs", "compute")
-A_SOLAS = FIRMES + ("night", "sigue", "mencion")   # nothing to ask everybody about
+A_SOLAS = FIRMES + ("night", "sigue", "fallo", "mencion")   # nothing to ask everybody about
 _YA_PIDE = re.compile(r"\?|\b(cont[aá](me)?|solt[aá]|explic[aá]me|ampliame|tell me|go on|spill|explain|catch me up|pon[eé]te al d[ií]a|continue|segu[ií])\b", re.I)
 MAX_LINEA = 230
 
@@ -83,6 +84,8 @@ def _repite(linea, dichas, texto):
 def _elige(lineas, rnd, dichas, recientes=(), texto="", publico=True):
     """One not yet said to this person, and if possible not among the last ones said to anybody."""
     libres = [x for x in lineas if not _usada(x, dichas) and not _repite(x, dichas, texto) and (publico or not _DE_LA_FOTO.search(x))]
+    hablado = {y.rstrip("s") for d in dichas for y in _temas_de(d)}   # "a dog person, I could tell" -> not "dogs or cats?" next
+    libres = [x for x in libres if not {y.rstrip("s") for y in _temas_de(_pide(x))} & hablado] or libres
     frescas = [x for x in libres if not _usada(x, recientes)]
     return rnd.choice(frescas or libres) if libres else ""
 
@@ -90,6 +93,14 @@ def _elige(lineas, rnd, dichas, recientes=(), texto="", publico=True):
 def _pregunta(cat, lang, rnd, dichas, recientes, texto, publico):
     return (_elige(V["preguntas"].get(cat, {}).get(lang, []), rnd, dichas, recientes, texto, publico)
             or _elige(V["preguntas"]["*"][lang], rnd, dichas, recientes, texto, publico))
+
+
+def _eco(tema, lang, texto):
+    """Whole lines about the very thing they named inside a topic ("salsa", "pizza", a dog)."""
+    t = L.plano(texto)
+    for rx, ficha in A._PROPIOS:
+        t = rx.sub(ficha, t)
+    return [x for e in V["eco"] if e["tema"] == tema and re.search(r"\b(?:" + "|".join(e["palabras"]) + r")\b", t) for x in e[lang]]
 
 
 def _partes(linea):
@@ -107,7 +118,7 @@ def componer(banco, cat, lang, *, texto, cuenta, historial, control, ahora, semi
     recientes = historial.ultimas(8)
     if cat == "mencion":
         lang = R.lang_of(caption) if caption else "es"
-    if lang not in ("es", "en") and (cat.startswith("tema:") or cat in ("sigue", "mencion", "privado")):
+    if lang not in ("es", "en") and (cat.startswith("tema:") or cat in ("sigue", "fallo", "mencion", "privado")):
         lang = "en"
     for i in range(30):
         rnd = L.dado(f"{semilla}:voz:{i}")
@@ -145,7 +156,8 @@ def _una(banco, cat, lang, rnd, dichas, recientes, publico, ultima, *, control, 
     a_todos = publico and cat not in A_SOLAS and rnd.random() < UNA_A_TODOS
     if cat.startswith("tema:"):
         tema = V["temas"][cat[5:]]
-        linea = _elige(tema[lang], rnd, dichas, recientes, texto, publico)
+        linea = (_elige(_eco(cat[5:], lang, texto), rnd, dichas, recientes, texto, publico)   # first what they said, then the topic
+                 or _elige(tema[lang], rnd, dichas, recientes, texto, publico))
         if not linea:   # nothing left to ask this person about it: something light, and another question
             return L.unir(_elige(V["sigue"][lang], rnd, dichas) or rnd.choice(V["sigue"][lang]), _pregunta("*", lang, rnd, dichas, recientes, texto, publico), guino)
         dice, pide = _partes(linea)
@@ -154,8 +166,8 @@ def _una(banco, cat, lang, rnd, dichas, recientes, publico, ultima, *, control, 
         return L.unir(dice, pide, guino)
     if cat == "mencion":
         return L.unir(_elige(V["mencion"][lang], rnd, dichas, recientes), guino)
-    if cat == "sigue":
-        return L.unir(_elige(V["sigue"][lang], rnd, dichas) or rnd.choice(V["sigue"][lang]), _pregunta("*", lang, rnd, dichas, recientes, texto, publico), guino)
+    if cat in ("sigue", "fallo"):
+        return L.unir(_elige(V[cat][lang], rnd, dichas) or rnd.choice(V[cat][lang]), _pregunta("*", lang, rnd, dichas, recientes, texto, publico), guino)
     if not a_todos and rnd.random() < UNA_SOLA:
         return del_banco(True)
     dice = del_banco(False)
