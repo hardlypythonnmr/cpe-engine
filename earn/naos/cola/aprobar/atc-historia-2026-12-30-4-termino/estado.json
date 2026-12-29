@@ -1,0 +1,25 @@
+{
+ "slug": "atc-historia-2026-12-30-4-termino",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-30T18:25:00Z",
+ "datos_utc": "2026-12-29T21:11:08Z",
+ "hash_contenido": "c3039227f86fa4cfcf2af975d2e0f94092cf9a15fa102610c98ab534d94836a8",
+ "hashes": {
+  "historia": "d8d52ba83b7d48f6b2acfd4307c7a1bc20ce69ee3621cd7ff03b6abddda54146"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "permanente",
+ "permanente": {
+  "fila": "SY-4",
+  "registrado_utc": "2026-12-29T21:12:34Z"
+ }
+}

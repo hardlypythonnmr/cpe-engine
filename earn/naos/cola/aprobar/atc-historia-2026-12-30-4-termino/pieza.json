@@ -1,0 +1,39 @@
+{
+ "slug": "atc-historia-2026-12-30-4-termino",
+ "titulo": "Hallucinated Alpha Story: Slippage",
+ "clave": "2026-12-30|atc-historia-2026-12-30-4-termino",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_termino",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: Slippage. Slippage is the gap between the price you expected and the price you got. Every fill the desks post carries it.",
+ "datos_utc": "2026-12-29T21:11:08Z",
+ "sin_cifras": true,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2026-12-30T18:25:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-30/atc-historia-2026-12-30-4-termino.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-30/atc-historia-2026-12-30-4-termino.mp4 sha256 b7c8a7a6736429011f820171522b298a3023fe85d428327574f6a5efd1b3bc6c"
+  },
+  {
+   "que": "Fact gate (D-677)",
+   "estado": "OK",
+   "nota": "every fact matched its dated source at 2026-12-29T21:11:08Z; read by the channels session (Claude) at 2026-12-29T21:12:23Z"
+  }
+ ],
+ "numeros": []
+}
