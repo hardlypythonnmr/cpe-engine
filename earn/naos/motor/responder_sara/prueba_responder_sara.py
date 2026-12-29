@@ -197,7 +197,7 @@ def foto_tests():
     ok = True
     IMG = S.IMG
     banco = IMG.cargar()
-    ok &= prueba("photos: the bank in the repo loads its photos, all https on the sara-site host, jpeg or png", len(banco) >= 27
+    ok &= prueba("photos: the bank in the repo loads its photos, all https on the sara-site host, jpeg or png", len(banco) >= 20
                  and all(x["url"].startswith("https://hardlypythonnmr.github.io/sara-site/assets/respuestas/") and IMG.url_ok(x["url"]) for x in banco))
     ok &= prueba("photos: no bank photo is tagged for money, meeting, real_ai, vote or sensitive",
                  all(set(x["categorias"]) <= IMG.CATEGORIAS for x in banco) and not IMG.CATEGORIAS & {"money_or_gifts", "meet_or_contact", "real_ai", "vote", "escalate", "skip"})
@@ -264,7 +264,7 @@ def foto_tests():
     api, r = dmf([conv("c1", "u1", "qué linda estás 😍")], modo_img="simulacro")
     out = S.resumen_dm(r)
     ok &= prueba("photos: simulacro sends no photo and prints the photo id and URL, never the person's words or name",
-                 not api.fotos and "+ foto dm-" in out and "https://hardlypythonnmr.github.io/sara-site/assets/respuestas/" in out
+                 not api.fotos and "+ foto dm" in out and "https://hardlypythonnmr.github.io/sara-site/assets/respuestas/" in out
                  and "qué linda" not in out and "uu1" not in out and "fotos · modo simulacro" in out)
     api, r = dmf([conv("c1", "u1", "qué linda estás 😍")], modo="simulacro", modo_img="enviar")
     ok &= prueba("photos: DMs in simulacro force photos to simulacro", not api.fotos and not api.enviados and r["modo_imagen"] == "simulacro")
@@ -934,10 +934,11 @@ def voz_tests():
     banco = S.IMG.cargar()
     ctg = R.sitios(local(2026, 12, 30))
     vistas = {S.IMG.elegir(banco, "whereabouts", "u%d" % i, local(2026, 12, 30).date(), sitios=ctg)["id"] for i in range(200)}
-    med = {S.IMG.elegir(banco, "whereabouts", "u%d" % i, AHORA.date(), sitios=R.sitios(AHORA))["id"] for i in range(200)}
+    # in Medellín no "where are you" photo is left (29 Dec 2026): the answer goes out as plain text
+    med = {(S.IMG.elegir(banco, c, "u%d" % i, AHORA.date(), sitios=R.sitios(AHORA)) or {}).get("id") for i in range(200) for c in ("whereabouts", "greeting")}
     lugares = {x["id"]: x.get("sitio") for x in banco}
     ok &= prueba("photos: in Cartagena week no Medellín, Bogotá or New York photo goes out; in Medellín none from elsewhere",
-                 all(lugares[i] in (None, "cartagena", "costa") for i in vistas) and all(lugares[i] in (None, "medellin") for i in med) and "dm-lugar-17" in vistas)
+                 all(lugares[i] in (None, "cartagena", "costa") for i in vistas) and all(lugares.get(i) in (None, "medellin") for i in med) and "dmo-04" in vistas)
     api, r = dmf([conv("c1", "u1", "tuve un día horrible"), conv("c2", "u2", "qué necesitas?"), conv("c3", "u3", "cómo estás?"), conv("c4", "u4", "send nudes")])
     ok &= prueba("photos: a bad day, the needs question and a request for nudes are answered without one; 'how are you' may carry a photo",
                  [u for u, _, _, _ in api.fotos] == ["u3"] and sorted(u for u, _, _ in api.enviados) == ["u1", "u2", "u3", "u4"])

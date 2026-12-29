@@ -69,8 +69,9 @@ with questions ... nurturing ... yet superficial".
   - Without it: a flag from a **private message** is noted here, as before (channel, time, keyed codes). A flag from a **comment
     writes nothing anywhere**: no note, no code, no count, no log line. The person stays silenced while the comment is on a post of
     the last 90 days (it is read again on every run); if it is deleted or the post gets older, the block is gone. **N is not told.**
-- **Listening:** every run reads the comments and replies, every page, of all posts of the last 90 days that have comments. She only
-  answers on the first page of posts (the latest 40 on Instagram, 30 on Facebook) and the first page of comments of each, as before.
+- **Listening:** every run reads the comments and replies, every page, of all posts of the last 90 days that have comments. On
+  Instagram she answers on any of those posts, comments up to 21 days old (until 29 December 2026 only on the latest 40 posts, a few
+  days' worth: that, more than the word lists, is why most comments got silence). On Facebook: the latest 30 posts, first page of comments.
   Conversations are read with their latest 20 messages, following every page back to 90 days.
 - **All or nothing:** if any read fails on any channel that is on (error, rate limit, missing permission, no Page id, a mode file
   with a typo, more pages than the limit), that run sends nothing on any channel, likes included, and turns red. What was heard is
@@ -138,7 +139,7 @@ N, 16 Dec 2026: "Sara should be posting as well as answering messages even answe
 - Switch: `modo_imagen.txt` = `enviar` (default) | `simulacro` | `apagado`. `enviar` also needs `PUBLICAR_SARA` = on and `modo_dm.txt` = `enviar`; otherwise photos run as simulacro, which prints the photo id and its URL (never a person's id, name or words) and sends nothing.
 - To stop the photos: set `modo_imagen.txt` to `apagado`. The texts keep going.
 
-Documented by Meta, not yet tested live (the DM edge returns 0 conversations today, a Meta-side setting): the attachment body above, jpeg or png up to 8 MB (the 27 photos are 195 to 412 KB, measured 16 Dec 2026), `messaging_type RESPONSE` for a message sent inside the 24 h window. Meta's pages do not say in so many words that a second message (the photo) in the same window is allowed; they say a response is any message sent in the window and recommend "a few separate messages instead of one long one". The first live run will show it; a refusal lands as an error line and the text has already gone. Sources: developers.facebook.com/docs/messenger-platform/instagram/features/send-message, /send-messages, /policy/policy-overview, /instagram/features/private-replies (read 16 Dec 2026).
+Documented by Meta, not yet tested live (the DM edge returns 0 conversations today, a Meta-side setting): the attachment body above, jpeg or png up to 8 MB (the 23 photos are 195 to 412 KB, measured 16 Dec 2026), `messaging_type RESPONSE` for a message sent inside the 24 h window. Meta's pages do not say in so many words that a second message (the photo) in the same window is allowed; they say a response is any message sent in the window and recommend "a few separate messages instead of one long one". The first live run will show it; a refusal lands as an error line and the text has already gone. Sources: developers.facebook.com/docs/messenger-platform/instagram/features/send-message, /send-messages, /policy/policy-overview, /instagram/features/private-replies (read 16 Dec 2026).
 
 ## Facebook: comments on her Page and Messenger
 

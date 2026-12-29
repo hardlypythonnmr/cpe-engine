@@ -793,13 +793,13 @@ class TodoElTrimestre(Corrida):
     def respondidos(self, cuenta):
         return sorted(r.split("/")[0] for q, r, _ in cuenta.enviado if q in ("post", "pg_post"))
 
-    def test_el_riesgo_en_otra_pagina_calla_y_solo_contesta_en_las_primeras(self):
+    def test_el_riesgo_en_otra_pagina_calla_y_contesta_en_todas(self):
         cuenta, gh = Larga(), GitHub()
         rc, out = self.correr(cuenta, gh)
         self.assertEqual(rc, 0, out)
         # a1: nothing against her. a2: a minor on the second comment page of an 80-day post. a4: risk in a second page of replies.
-        # fa2 and fa4: the same on Facebook. b1: fine, but on a post outside the first page, so no reply there
-        self.assertEqual(self.respondidos(cuenta), ["a1", "a3", "fa1", "fa3"])
+        # fa2 and fa4: the same on Facebook. b1: fine, on a post outside the first page: answered since 29 Dec 2026
+        self.assertEqual(self.respondidos(cuenta), ["a1", "a3", "b1", "fa1", "fa3"])
         self.assertEqual(gh.escrituras, [])
         self.assertNotIn("C/comments", cuenta.lecturas)
 

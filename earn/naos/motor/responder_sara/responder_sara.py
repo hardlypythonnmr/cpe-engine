@@ -331,11 +331,9 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
         t = ts(m.get("timestamp"))
         return bool(t and ahora - t > dt.timedelta(days=DIAS_POSTS))
 
-    medios, primeros = [], set()   # primeros: the posts she may answer on (the first page); the others are only listened to
-    for n, tanda in enumerate(paginas(api.get, "me/media", {"fields": "id,permalink,timestamp,comments_count,caption", "limit": "40"})):
+    medios = []   # she answers on every post of DIAS_POSTS: until 29 Dec 2026 only on the last 40, a few days' worth, and the rest got silence
+    for tanda in paginas(api.get, "me/media", {"fields": "id,permalink,timestamp,comments_count,caption", "limit": "40"}):
         medios += tanda
-        if not n:
-            primeros = {m.get("id") for m in tanda}
         if tanda and all(viejo(m) for m in tanda):
             break
     hilos, hechos24, usuarios24, dijeron = [], 0, {}, set()   # dijeron: told in the last 24 h that she is virtual
@@ -352,7 +350,7 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
         res["posts"] += 1
         try:
             tandas = paginas(api.get, f"{m['id']}/comments", {"fields": "id,text,timestamp,username,replies{id,text,timestamp,username}", "limit": "50"})
-            for n, cs in enumerate(tandas):
+            for cs in tandas:
                 for c in cs:   # remembered as it is read, before any early return: a risk signal silences the person everywhere
                     oir(c, "Instagram comment", m)
                     respuestas = (c.get("replies") or {}).get("data") or []
@@ -374,13 +372,12 @@ def ronda(api, modo, ahora, yo, dormir=time.sleep, pausa=PAUSA, rnd=None, hasta=
                                 usuarios24[c.get("username")] = usuarios24.get(c.get("username"), 0) + 1
                                 if SG.ya_dijo_virtual(r.get("text")):
                                     dijeron.add(c.get("username"))
-                    if not n and m["id"] in primeros:
-                        user = c.get("username") or ""
-                        hilos.append({"id": c["id"], "texto": (c.get("text") or "").strip(), "t": ts(c.get("timestamp")), "quien": user, "usuario": user,
-                                      "clave": f"ig:{user.lower()}", "mostrado": "", "caption": m.get("caption") or "", "media_id": m["id"], "post": m["id"],
-                                      "enlace": m.get("permalink", ""), "propio": user == yo, "cerrado": False,
-                                      "respuestas": [(r.get("username") == yo, r.get("username") or "", r.get("text") or "", ts(r.get("timestamp")))
-                                                     for r in respuestas]})
+                    user = c.get("username") or ""
+                    hilos.append({"id": c["id"], "texto": (c.get("text") or "").strip(), "t": ts(c.get("timestamp")), "quien": user, "usuario": user,
+                                  "clave": f"ig:{user.lower()}", "mostrado": "", "caption": m.get("caption") or "", "media_id": m["id"], "post": m["id"],
+                                  "enlace": m.get("permalink", ""), "propio": user == yo, "cerrado": False,
+                                  "respuestas": [(r.get("username") == yo, r.get("username") or "", r.get("text") or "", ts(r.get("timestamp")))
+                                                 for r in respuestas]})
         except Exception as e:  # one post failing must not stop the others
             res["errores"].append(f"leer comentarios de un post: {getattr(e, 'clase', type(e).__name__)}")
             if getattr(e, "clase", "") in FATALES:
