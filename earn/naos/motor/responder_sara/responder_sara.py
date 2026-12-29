@@ -601,6 +601,8 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
         return res   # a read failed: nothing is sent from a partial picture
     lineas = A.suyas(lotes, para_dm)
     motivos, cand = res["motivos"], []
+    if 0 < len(convs) <= DIAGNOSTICO_HASTA:
+        res["edades"] = [edades(c, suya, cuando, ahora) for c in convs]
 
     def om(k):   # reason codes only, never message text; whatever has to do with risk is counted as "fuera_de_lista"
         res["omitidos"] += 1
@@ -786,6 +788,15 @@ def ronda_dm(api, modo, ahora, yo_id, yo, dormir=time.sleep, pausa=PAUSA, rnd=No
     return res
 
 
+def edades(c, suya, cuando, ahora):
+    """Of one thread, while there are only N's own tests: minutes since the newest message of each side and whether it had text. Nothing else."""
+    msgs = sorted(((c.get("messages") or {}).get("data") or []), key=cuando, reverse=True)
+    partes = []
+    for quien, m in (("de la persona", next((m for m in msgs if not suya(m)), None)), ("de ella", next((m for m in msgs if suya(m)), None))):
+        partes.append(f"{quien}: " + (f"hace {int((ahora - cuando(m)).total_seconds() // 60)} min, {'con texto' if (m.get('message') or '').strip() else 'adjunto' if m.get('attachments') else 'vacío'}" if m else "nada"))
+    return f"{len(msgs)} mensajes; " + "; ".join(partes)
+
+
 DIAGNOSTICO_HASTA = 3   # with this many conversations or fewer (N's own test) the log also says why each got nothing
 
 
@@ -799,6 +810,7 @@ def resumen_dm(res, titulo="mensajes directos"):
         if len(visibles) < len(res["para_responder"]):
             m["fuera_de_lista"] = m.get("fuera_de_lista", 0) + len(res["para_responder"]) - len(visibles)
         l.append(linea_motivos({"motivos": m}))
+        l += [f"  conversación {i}: {e}" for i, e in enumerate(res.get("edades", []), 1)]
     if res.get("sin_tiempo"):
         l.append(f"  sin tiempo en esta corrida: {res['sin_tiempo']} (quedan para la próxima)")
     if res.get("lista"):
