@@ -1,0 +1,41 @@
+{
+ "slug": "naos-potato-pic",
+ "titulo": "NAOS potato",
+ "clave": "2027-01-18|naos-potato-pic",
+ "sale_utc": "2027-01-18T18:05:00Z",
+ "caption": "The artist asked for silence, and butter.\n\nWhat's on the stool in your museum?\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Marea, a white cat, sits in a museum beside a potato on a stool, under a whale skeleton. Words: Potato, 2026. Oil on potato. Please do not boil.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

@@ -1,0 +1,50 @@
+{
+ "slug": "naos-field-notes-pic",
+ "titulo": "NAOS field notes",
+ "clave": "2027-01-16|naos-field-notes-pic",
+ "sale_utc": "2027-01-16T18:05:00Z",
+ "caption": "Eleven years of watching you from the windowsill. The results are in.\n\nWhat should we add to the notes?\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "carrusel"
+ ],
+ "alt": "Pixel art in nine pictures. Field notes on humans, by a cat. They heat the house, then open a window. They blow on hot soup for each other. Conclusion: keep them.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg",
+  "8.jpg",
+  "9.jpg"
+ ]
+}

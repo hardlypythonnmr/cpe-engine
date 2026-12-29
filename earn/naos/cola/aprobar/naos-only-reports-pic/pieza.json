@@ -1,0 +1,41 @@
+{
+ "slug": "naos-only-reports-pic",
+ "titulo": "NAOS only reports",
+ "clave": "2027-01-07|naos-only-reports-pic",
+ "sale_utc": "2027-01-07T15:00:00Z",
+ "caption": "Mirrors, photos, people who love you. All of it secondhand.\n\nWhose report do you trust the most?\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Mango, an orange cat, sits in front of a mirror at sunset next to Brisa. Words: You have never seen your own face. Only reports.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

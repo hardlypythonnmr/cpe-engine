@@ -1,0 +1,31 @@
+{
+ "slug": "naos-train-of-thought-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-03T21:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "743e6df56ff4232835ce6c46e5217beefe2c8b6097cf8ae7921d7fe79c4d03ac",
+ "hashes": {
+  "imagen": "a613bf77befd61698962849319c249c1d94de5a837e7cec4de5ca052f8f7a691"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "743e6df56ff4232835ce6c46e5217beefe2c8b6097cf8ae7921d7fe79c4d03ac",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:14Z"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "naos-grandmother-pic",
+ "titulo": "NAOS grandmother",
+ "clave": "2027-01-12|naos-grandmother-pic",
+ "sale_utc": "2027-01-12T15:00:00Z",
+ "caption": "Nona looked for a long time. She only found the one, too.\n\nSay her name in the comments.\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Nona, a calico cat, sits in a desert and looks at the Milky Way. Words: Billions of galaxies. One of your grandmother.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

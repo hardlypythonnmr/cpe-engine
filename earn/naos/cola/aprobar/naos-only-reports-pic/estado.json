@@ -1,0 +1,31 @@
+{
+ "slug": "naos-only-reports-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-07T15:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "58f609635a30a5f1f5f298752bdb639d49712b15f9a2e71c434e3e235e5f38d6",
+ "hashes": {
+  "imagen": "0ac331cddb66ebd531982ea6a758daaced3f2138b9962c316b0e84b814c66ea5"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "58f609635a30a5f1f5f298752bdb639d49712b15f9a2e71c434e3e235e5f38d6",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:15Z"
+ }
+}

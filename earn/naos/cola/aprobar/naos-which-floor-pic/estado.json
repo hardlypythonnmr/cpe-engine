@@ -1,0 +1,31 @@
+{
+ "slug": "naos-which-floor-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-22T16:35:00Z",
+ "datos_utc": "",
+ "hash_contenido": "dfbb102097e205509e93cb5d89b4e7a287f084b16db3e18f1f22be0fef618622",
+ "hashes": {
+  "imagen": "4e5a4c3af8ff842d74fb69dfed6309d266a34affa1597eba52447e73a6b5d453"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "dfbb102097e205509e93cb5d89b4e7a287f084b16db3e18f1f22be0fef618622",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:20Z"
+ }
+}

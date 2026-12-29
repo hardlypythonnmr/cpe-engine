@@ -1,0 +1,31 @@
+{
+ "slug": "naos-birthdays-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-09T14:40:00Z",
+ "datos_utc": "",
+ "hash_contenido": "598e6a7b580acc9caedeb59025182bca24c6706513a0fed36b74084ee63df6e4",
+ "hashes": {
+  "carrusel": "21d63acae98c8baf8bc85d3edbb4b5cc46bf978a5f60871d7d6d247e8db656c0"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "598e6a7b580acc9caedeb59025182bca24c6706513a0fed36b74084ee63df6e4",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:16Z"
+ }
+}

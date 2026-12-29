@@ -1,0 +1,41 @@
+{
+ "slug": "naos-too-much-ocean-pic",
+ "titulo": "NAOS too much ocean",
+ "clave": "2027-01-25|naos-too-much-ocean-pic",
+ "sale_utc": "2027-01-25T18:05:00Z",
+ "caption": "Mango will be speaking to the manager of water.\n\nLeave your one line review of the sea.\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Mango, an orange cat, sits by a glowing blue bay at night. Two stars. Words: Too much ocean. The fish were busy.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "naos-late-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-11T18:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "98d6b65d1bb5af03cfbe3b4ab9024169d594d9b6af0e22e43c14748d479a1a27",
+ "hashes": {
+  "imagen": "4fb6e16cb2651b698b0cda2accd49127c840b7802529da82a83b76393c1720f3"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "98d6b65d1bb5af03cfbe3b4ab9024169d594d9b6af0e22e43c14748d479a1a27",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:16Z"
+ }
+}

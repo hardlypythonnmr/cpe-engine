@@ -1,0 +1,48 @@
+{
+ "slug": "naos-birthdays-pic",
+ "titulo": "NAOS birthdays",
+ "clave": "2027-01-09|naos-birthdays-pic",
+ "sale_utc": "2027-01-09T14:40:00Z",
+ "caption": "Send it to whoever has the next birthday.\n\nThey will not know what to do with their hands either.\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "carrusel"
+ ],
+ "alt": "Pixel art in seven pictures. A cat explains birthdays: once a year they set a cake on fire, everyone sings at one person, and then they eat the evidence.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "laminas": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "4.jpg",
+  "5.jpg",
+  "6.jpg",
+  "7.jpg"
+ ]
+}

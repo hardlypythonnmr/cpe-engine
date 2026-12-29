@@ -1,0 +1,31 @@
+{
+ "slug": "naos-first-day-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-01T14:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5a46b6fae94f52e0f3e2a66c1aaa238e79ad5ae1429b08ac845822174fc3f4ca",
+ "hashes": {
+  "imagen": "2103b1b7b5e844855e17a782740aa0c170fc9f8291fbe43ff41a34ef6ca0300f"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "5a46b6fae94f52e0f3e2a66c1aaa238e79ad5ae1429b08ac845822174fc3f4ca",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:13Z"
+ }
+}

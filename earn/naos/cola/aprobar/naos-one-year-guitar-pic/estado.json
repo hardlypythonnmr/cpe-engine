@@ -1,0 +1,31 @@
+{
+ "slug": "naos-one-year-guitar-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2026-12-31T19:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5133e7c5780574f87fed1efceb2f76f4a7e55ef99f3a842a95ef24fa61358812",
+ "hashes": {
+  "carrusel": "962e316dc5dbca67f063ef58d17c0aab65b1a298e2cb171566aaaae7ae478a1e"
+ },
+ "canales": [
+  "carrusel"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "5133e7c5780574f87fed1efceb2f76f4a7e55ef99f3a842a95ef24fa61358812",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:13Z"
+ }
+}

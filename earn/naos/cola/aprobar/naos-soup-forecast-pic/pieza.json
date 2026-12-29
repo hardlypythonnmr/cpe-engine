@@ -1,0 +1,41 @@
+{
+ "slug": "naos-soup-forecast-pic",
+ "titulo": "NAOS soup forecast",
+ "clave": "2027-01-04|naos-soup-forecast-pic",
+ "sale_utc": "2027-01-04T17:00:00Z",
+ "caption": "Monday's weather, from a cat with a bowl.\n\nWhat's the forecast in your kitchen?\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Bruno, a big brown cat, sits by a bowl of soup in an attic on a rainy day. Words: Tomorrow: soup, with a good chance of a second soup.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

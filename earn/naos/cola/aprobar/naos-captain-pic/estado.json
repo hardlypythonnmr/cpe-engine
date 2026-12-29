@@ -1,0 +1,31 @@
+{
+ "slug": "naos-captain-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-08T14:40:00Z",
+ "datos_utc": "",
+ "hash_contenido": "9726bc0b12b7c38ab6be1bce9646d7186ef52c1391ffd1168e21526941a8ab96",
+ "hashes": {
+  "imagen": "cc0a482baa2fe28691fbd8bca59c1a61bb0e5da31d6d8080f4c2a9da1c8ed510"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "9726bc0b12b7c38ab6be1bce9646d7186ef52c1391ffd1168e21526941a8ab96",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:15Z"
+ }
+}

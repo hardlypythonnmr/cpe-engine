@@ -1,0 +1,41 @@
+{
+ "slug": "naos-doctor-pic",
+ "titulo": "NAOS doctor",
+ "clave": "2027-01-13|naos-doctor-pic",
+ "sale_utc": "2027-01-13T18:05:00Z",
+ "caption": "Any other symptoms? Sun. A lot of sun.\n\nHow long have you been you?\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Pepino, a hairless cat, and Frac, a black and white cat, sit in a hospital corridor. Words: How long have you been a cat? Since the beginning, Doctor.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

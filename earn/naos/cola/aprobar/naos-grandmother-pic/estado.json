@@ -1,0 +1,31 @@
+{
+ "slug": "naos-grandmother-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-12T15:00:00Z",
+ "datos_utc": "",
+ "hash_contenido": "5e8af9f1ed1322d7b5bbf08d731d2f46744ba8044ad182e33f99bab58af3a618",
+ "hashes": {
+  "imagen": "b1a225df8399a1ac811484bf8af21310f9027c523971c126336de9ef6e003a2c"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "5e8af9f1ed1322d7b5bbf08d731d2f46744ba8044ad182e33f99bab58af3a618",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:17Z"
+ }
+}

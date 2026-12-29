@@ -1,0 +1,41 @@
+{
+ "slug": "naos-left-on-read-pic",
+ "titulo": "NAOS left on read",
+ "clave": "2027-01-14|naos-left-on-read-pic",
+ "sale_utc": "2027-01-14T18:05:00Z",
+ "caption": "It has been typing since the beginning of time. Go see what it wants.\n\nWhen did you last visit?\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Mocho, a dark cat, sits on a pier and looks at the sea at dusk. Words: the ocean left you on read. go in person.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

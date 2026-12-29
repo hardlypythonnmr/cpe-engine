@@ -1,0 +1,41 @@
+{
+ "slug": "naos-soup-on-the-moon-pic",
+ "titulo": "NAOS soup on the moon",
+ "clave": "2027-01-05|naos-soup-on-the-moon-pic",
+ "sale_utc": "2027-01-05T17:00:00Z",
+ "caption": "Every expert was new here once. The soup was always the plan.\n\nWho would you save a bowl for?\n\nMore small films: link in bio.",
+ "descripcion": "",
+ "sintetico": true,
+ "sin_cifras": true,
+ "canales": [
+  "imagen"
+ ],
+ "alt": "Pixel art. Cella sits on the moon next to a bowl of soup and looks at the Earth. Words: Nobody knows what we're doing here, but there is soup.",
+ "seccion": "humanity",
+ "marca": "naos",
+ "silencioso": false,
+ "revisiones": [
+  {
+   "que": "Source files",
+   "estado": "OK",
+   "nota": "our own pixel art, drawn by code: n-system earn/design-lab/naos-pixel/phrases"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true (D-636)"
+  },
+  {
+   "que": "N approval",
+   "estado": "OK",
+   "nota": "N, 29-dec-2026: \"Book the three posts ... make more and schedule up until the rest\"; \"Love them, go with all of them\"; standing yes D-684"
+  },
+  {
+   "que": "Links",
+   "estado": "OK",
+   "nota": "no addresses in the piece"
+  }
+ ],
+ "archivo": "imagen.jpg",
+ "aspecto": "4x5"
+}

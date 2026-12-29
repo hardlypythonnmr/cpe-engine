@@ -1,0 +1,31 @@
+{
+ "slug": "naos-one-year-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-24T18:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "fb72b9ed233a26f9d7e09af965301c15f0b46cc33a858f4d3c4fae38a5626aba",
+ "hashes": {
+  "imagen": "c7ecc705e07e971cde5dc1511ecd57c45bbbb5b147ffa128a57a23f5cbd3766c"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "fb72b9ed233a26f9d7e09af965301c15f0b46cc33a858f4d3c4fae38a5626aba",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:21Z"
+ }
+}

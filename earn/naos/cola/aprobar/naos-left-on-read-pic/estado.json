@@ -1,0 +1,31 @@
+{
+ "slug": "naos-left-on-read-pic",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-14T18:05:00Z",
+ "datos_utc": "",
+ "hash_contenido": "dc2063c23d85bb5c46083480b4551ec65a5cf904be525f0d13932bfabe3c7465",
+ "hashes": {
+  "imagen": "5ca4279418579e1257d582d239da3fee92e98420addff042521c12c495ef3c6b"
+ },
+ "canales": [
+  "imagen"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 12.0,
+ "preparado": "sin-issue",
+ "aprobacion": "mesa",
+ "aprobado_evento_utc": "2026-12-29T12:22:00Z",
+ "mesa": {
+  "decision": "aprobar",
+  "cita": "Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "decidido_utc": "2026-12-29T12:22:00Z",
+  "version": 1,
+  "hash_contenido": "dc2063c23d85bb5c46083480b4551ec65a5cf904be525f0d13932bfabe3c7465",
+  "leyenda": "aprobado por N en la mesa, 2026-12-29T12:22:00Z: Love them, go with all fo them and create ew ones in the future to keep the publshing going",
+  "registrado_utc": "2026-12-29T12:39:17Z"
+ }
+}
