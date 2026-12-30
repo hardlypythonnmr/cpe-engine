@@ -1,0 +1,45 @@
+{
+ "slug": "atc-historia-2026-12-31-3-agenda",
+ "titulo": "Hallucinated Alpha Story: Still to come today",
+ "clave": "2026-12-31|atc-historia-2026-12-31-3-agenda",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_agenda",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: Still to come today. ",
+ "datos_utc": "2026-12-30T21:11:14Z",
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.jpg",
+ "seccion": "atc",
+ "sale_utc": "2026-12-31T15:55:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-31/atc-historia-2026-12-31-3-agenda.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2026-12-31/atc-historia-2026-12-31-3-agenda.jpg sha256 b69bc93f7161e8a9d61c2defc39d01b2356b9aab6e3c02d0014931d62917ff5e"
+  }
+ ],
+ "numeros": [
+  {
+   "que": "ha-chain-01-ig time (ET)",
+   "valor": "12:45",
+   "fuente": "cpe-engine .github/workflows/publicar-una-vez-ha-chain-01-ig.yml (commit a86f6154)"
+  },
+  {
+   "que": "the piece's time in the CTA",
+   "valor": "12:45",
+   "fuente": "cpe-engine .github/workflows/publicar-una-vez-ha-chain-01-ig.yml (commit a86f6154)"
+  }
+ ]
+}
