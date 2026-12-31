@@ -1,0 +1,25 @@
+{
+ "slug": "atc-historia-2027-01-01-4-termino",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-01T18:25:00Z",
+ "datos_utc": "2026-12-31T21:10:56Z",
+ "hash_contenido": "b80b08b7072fb9a384624e9724da0c65b3754fb81b44aeb08c7d7346b1e4cadc",
+ "hashes": {
+  "historia": "04dcc64aa48b6244403b27519b2702368657fb283f1599841bf82b6daaa10b70"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": true,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "permanente",
+ "permanente": {
+  "fila": "SY-4",
+  "registrado_utc": "2026-12-31T21:12:23Z"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "atc-historia-2027-01-01-4-termino",
+ "titulo": "Hallucinated Alpha Story: Correlation",
+ "clave": "2027-01-01|atc-historia-2027-01-01-4-termino",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_termino",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: Correlation. Correlation is how closely two prices move together. When everything moves as one, spreading out stops protecting you.",
+ "datos_utc": "2026-12-31T21:10:56Z",
+ "sin_cifras": true,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2027-01-01T18:25:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2027-01-01/atc-historia-2027-01-01-4-termino.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2027-01-01/atc-historia-2027-01-01-4-termino.mp4 sha256 5a21219470ecb15b9ce00237407fe397b48b80a003e35be2dd89e91ee09b8349"
+  },
+  {
+   "que": "Fact gate (D-677)",
+   "estado": "OK",
+   "nota": "every fact matched its dated source at 2026-12-31T21:10:56Z; read by the channels session (Claude) at 2026-12-31T21:12:18Z"
+  }
+ ],
+ "numeros": []
+}
