@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "slug": "ha-blindfold-yt",
+ "videos": [],
+ "canal": "deedee",
+ "formato": "short",
+ "hecho_utc": "2026-12-31T11:43:41Z",
+ "brazos": {
+  "a": {
+   "hipotesis": "control",
+   "titulo": "The blindfold is winning by two",
+   "miniatura": "../portada.jpg",
+   "sha256": "02022c0d58d0daba2e9ef157907d10240732c8c0f0f24183c20e287311044e89"
+  },
+  "b": {
+   "hipotesis": "concreto",
+   "titulo": "Our AI against a twin that only guesses",
+   "miniatura": "b.jpg",
+   "sha256": "059f5181788c23eac05502291b906d39b8e8cf42ab0cdfb47f0c94b0d021251a",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": null,
+   "fuente": {
+    "origen": "clip.mp4@5.28s",
+    "sha256_cuadro": "e625b98cce24d8c7600dc856775f0285e458256248267e20f16231eb70670aad",
+    "detalle": 108.06,
+    "acercar": 1.6
+   }
+  },
+  "c": {
+   "hipotesis": "tu",
+   "titulo": "What would you race against a blindfold?",
+   "miniatura": "c.jpg",
+   "sha256": "dc80cee715d08e1283ccb7eb3fe4cdf0041bf2195b1861b9957b9fd44201f5af",
+   "tam": [
+    1080,
+    1920
+   ],
+   "rotulo": "who is ahead?",
+   "rotulo_info": {
+    "tam_letra": 111,
+    "lineas": [
+     "who is ahead?"
+    ],
+    "caja": [
+     75,
+     268,
+     825,
+     203
+    ],
+    "contraste": 18.9
+   },
+   "fuente": {
+    "origen": "clip.mp4@2.24s",
+    "sha256_cuadro": "5133bc76d329d968235ec83c1e8667bc44632eb54a3a3e38e239f5df8662026c",
+    "detalle": 89.34,
+    "acercar": 1.0
+   },
+   "letra": {
+    "archivo": "InterDisplay-Bold.otf",
+    "sha256": "4253eed76d9014a469d7449934e54250497ee007f4d58dab4ddefe9f759b1970"
+   }
+  }
+ },
+ "porque": {
+  "b": "names the two sides instead of the result",
+  "c": "asks the viewer instead of telling"
+ },
+ "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
+ "distancias": {
+  "b_c": 26,
+  "a_b": 19,
+  "a_c": 27
+ },
+ "regla": "01fe881199f3d331",
+ "hash": "e406ea0b083030ef"
+}

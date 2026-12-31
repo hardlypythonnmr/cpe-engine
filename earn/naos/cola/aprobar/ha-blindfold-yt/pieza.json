@@ -1,0 +1,49 @@
+{
+ "sale_utc": "2026-12-31T23:30:00Z",
+ "titulo": "The blindfold is winning by two",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-31T11:43:00Z",
+ "fuente_cifras": "n-system earn/design-lab/ha-month/scripts/c-up-against-a-blindfold.md (trade ledger, heron and its twin, counted to 24 December 18:41 UTC)",
+ "origen": "N, 25-dec-2026 UTC, HA channels chat: the blindfold on 31 December",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "main session's caption of 31 Dec, with 'heron' added so the 581 reads as one bird's trades; legal line"
+  },
+  {
+   "que": "Numbers",
+   "estado": "OK",
+   "nota": "581 trades, twin ahead by 2 (291 to 289), recounted from the ledger on 31 Dec"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "18 of 18 measured rules; frame sheet looked at on 31 Dec"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, N: with the AI label on"
+  }
+ ],
+ "alt": "Two painted herons fish for coins in one hole, one with a visor and one with a blindfold. The blindfolded one ends two ahead. The other stabs harder, is pulled into the hole, where a magpie sits with a fishing rod, and a new heron steps up.",
+ "silencioso": false,
+ "slug": "ha-blindfold-yt",
+ "clave": "2026-12-31|ha-blindfold-yt",
+ "canales": [
+  "short"
+ ],
+ "caption": "YouTube only (Short).",
+ "descripcion": "Every trade our birds make gets a twin: the same coin, the same side, at a moment drawn by lot. 581 heron trades later, on 24 December, the twin was ahead by two.\n\nThe twin would like to know when we start.\n\nWhat would you race against a blindfold?\n\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "tags_youtube": [
+  "Hallucinated Alpha",
+  "demo trading",
+  "heron"
+ ],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}
