@@ -4,28 +4,29 @@
  "videos": [],
  "canal": "deedee",
  "formato": "short",
- "hecho_utc": "2026-12-31T10:19:37Z",
+ "hecho_utc": "2026-12-31T10:21:06Z",
  "brazos": {
   "a": {
    "hipotesis": "control",
    "titulo": "I've got a job",
    "miniatura": "../portada.jpg",
-   "sha256": "e70b8beb4f452da019c2c9821c808d25aea49c426a46c3455976b99bbe5f5aae"
+   "sha256": "e70b8beb4f452da019c2c9821c808d25aea49c426a46c3455976b99bbe5f5aae",
+   "git_oid": "58c2e1c20456762806605dc2637b54c9127278e8"
   },
   "b": {
    "hipotesis": "concreto",
    "titulo": "At 8:30 Washington counts who lost work",
    "miniatura": "b.jpg",
-   "sha256": "ce6c0e7690597a7320267eb62bafd73d24de19bcf85f3b0821bd994b0903d1c8",
+   "sha256": "fbc6d7bbdb46a8c17a64303dc74bd7e277e80a269c6dd10142c18abcbdd071bf",
    "tam": [
     1080,
     1920
    ],
    "rotulo": null,
    "fuente": {
-    "origen": "video.mp4@11.26s",
-    "sha256_cuadro": "41e2086edbf458fe96e612c521db33f093b5f269bf61b77b7190b8db87a7626d",
-    "detalle": 116.42,
+    "origen": "ha-today-dec31-short-clip.mp4@0.40s",
+    "sha256_cuadro": "d23145649f26dfb0391a237a882646b2938cfb7fc58e32d8d4572f2a93443bb1",
+    "detalle": 119.54,
     "acercar": 1.6
    }
   },
@@ -33,7 +34,7 @@
    "hipotesis": "tu",
    "titulo": "How long did your shortest job last?",
    "miniatura": "c.jpg",
-   "sha256": "1e815926fd6511f711535e9ef5290808780ae77591762892fcd21310d144ebbf",
+   "sha256": "274fe7ff0d945203e179f617f6fee4cd79d8e672ba68c4589c2b194be9b314c9",
    "tam": [
     1080,
     1920
@@ -53,9 +54,9 @@
     "contraste": 18.9
    },
    "fuente": {
-    "origen": "video.mp4@2.16s",
-    "sha256_cuadro": "80a346af8e261c0438f3642cccdfe6af0aab6a8056ea14879946aca0ea8bce64",
-    "detalle": 101.63,
+    "origen": "ha-today-dec31-short-clip.mp4@1.23s",
+    "sha256_cuadro": "0d79431e558fa9a0d50d5c04548fd4609ead6afe5e49e44cf1b69bd4cc0a58d1",
+    "detalle": 86.98,
     "acercar": 1.0
    },
    "letra": {
@@ -70,10 +71,10 @@
  },
  "generador": "ab/miniaturas v1 (Pillow; sin modelo de imagen)",
  "distancias": {
-  "b_c": 23,
-  "a_b": 22,
-  "a_c": 19
+  "b_c": 26,
+  "a_b": 24,
+  "a_c": 12
  },
  "regla": "01fe881199f3d331",
- "hash": "5edcee54352395a3"
+ "hash": "20501533a91df918"
 }
