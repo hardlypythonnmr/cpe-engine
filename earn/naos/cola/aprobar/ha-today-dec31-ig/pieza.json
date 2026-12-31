@@ -1,0 +1,45 @@
+{
+ "sale_utc": "2026-12-31T12:30:00Z",
+ "titulo": "I've got a job",
+ "sintetico": true,
+ "sin_cifras": false,
+ "cifras_fijas": true,
+ "marca": "mercury",
+ "datos_utc": "2026-12-31T10:12:00Z",
+ "fuente_cifras": "US Department of Labor, weekly claims release of 23 December 2026; faireconomy calendar, 31 December 2026",
+ "origen": "N, 25-dec-2026 UTC, HA channels chat: the daily film every trading day",
+ "revisiones": [
+  {
+   "que": "Words",
+   "estado": "OK",
+   "nota": "check.py 18 pass, 0 fail; legal line"
+  },
+  {
+   "que": "Numbers",
+   "estado": "OK",
+   "nota": "181,000: Labor Department release of 23 Dec and the faireconomy calendar, both read on 31 Dec"
+  },
+  {
+   "que": "Pictures and video",
+   "estado": "OK",
+   "nota": "frame sheet looked at on 31 Dec; the voice transcribes word for word"
+  },
+  {
+   "que": "AI label",
+   "estado": "OK",
+   "nota": "sintetico true, N: with the AI label on"
+  }
+ ],
+ "alt": "A painted magpie takes an empty chair as its job. The chair is whisked away, the magpie stays sitting on nothing, then falls and lands back on the chair.",
+ "silencioso": false,
+ "slug": "ha-today-dec31-ig",
+ "clave": "2026-12-31|ha-today-dec31-ig",
+ "canales": [
+  "reel"
+ ],
+ "caption": "I've got a job\n\nToday at 8:30 am in New York (13:30 UTC) the US Labor Department publishes its weekly count of new jobless claims. The last one was 181,000, for the week to 19 December. We don't know today's number, so we don't guess.\n\nHow long did your shortest job last?\n\nSources: US Department of Labor.\nMore on YouTube: link in bio.\nDemo account, simulated dollars. Not financial advice. DYOR.",
+ "descripcion": "",
+ "tags_youtube": [],
+ "video": "video.mp4",
+ "portada": "portada.jpg"
+}
