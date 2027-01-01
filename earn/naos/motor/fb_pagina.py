@@ -48,7 +48,7 @@ Credenciales (solo del entorno; nunca se imprimen): DD_INSTAGRAM_TOKEN (o MERCUR
 sistema, del que sale el token de la Página, como en dd_perfil.py), DD_PAGES_BASE. Opcional: DD_FB_PAGE_ID (por defecto 1460531677137999).
 Sara: SARA_INSTAGRAM_TOKEN, SARA_PAGES_BASE. Opcional: SARA_FB_PAGE_ID (por defecto el pagina_id de canales.json, 1566111673246442).
 """
-import argparse, csv, datetime as dt, json, os, re, sys, urllib.parse
+import argparse, csv, datetime as dt, json, os, re, subprocess, sys, tempfile, urllib.parse, uuid
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -326,6 +326,23 @@ class Pagina(dp.Meta):
             raise ErrorFb("Facebook no devolvió el id de la foto: " + json.dumps(r)[:200])
         return r
 
+    def foto_archivo(self, ruta):
+        """POST /{page}/photos con el jpg como archivo (multipart, campo "source"), sin publicar: para un cuadro que no está servido en ninguna URL."""
+        tp = self.token_pagina()
+        borde = "----fb" + uuid.uuid4().hex
+        campos = {"published": "false", "no_story": "true", "access_token": tp}
+        cuerpo = "".join(f'--{borde}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in campos.items()).encode()
+        with open(ruta, "rb") as f:
+            cuerpo += (f'--{borde}\r\nContent-Disposition: form-data; name="source"; filename="{os.path.basename(ruta)}"\r\n'
+                       "Content-Type: image/jpeg\r\n\r\n").encode() + f.read() + f"\r\n--{borde}--\r\n".encode()
+        try:
+            r = self.http("POST", f"{GRAPH}/{self.pagina}/photos", cuerpo, {"Content-Type": f"multipart/form-data; boundary={borde}"})[1]
+        except ErrorFb as e:
+            raise ErrorFb(dp.limpiar(str(e), self.token, self._pt)) from None
+        if not r.get("id"):
+            raise ErrorFb("Facebook no devolvió el id de la foto: " + json.dumps(r)[:200])
+        return r
+
     def post_con_fotos(self, ids, mensaje):
         """POST /{page}/feed con attached_media[i]={"media_fbid": <id>} (las fotos subidas con published=false). AVISO: la referencia vigente de
         /feed (https://developers.facebook.com/docs/graph-api/reference/page/feed/, consultada 2026-11-13) NO documenta attached_media; es la forma
@@ -462,6 +479,28 @@ def falta_token(marca):
     return f"falta {t[0]}" + (f" (o {' o '.join(t[1:])})" if t[1:] else "")
 
 
+def es_carrusel_de_video(d):
+    return d["tipo"] == "carrusel" and all(a.lower().endswith(".mp4") for a in d["archivos"])
+
+
+def cuadros(archivos, carpeta):
+    """One full-size jpg from the middle of each video slide, in order. Her sound slides are still pictures with music (N, 29-dic-2026: her
+    carousels do not become Reels), so the Page gets the pictures as a photo carousel."""
+    out = []
+    try:
+        for i, a in enumerate(archivos, 1):
+            largo = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a],
+                                         check=True, capture_output=True, text=True, timeout=120).stdout.strip())
+            out.append(os.path.join(carpeta, f"{i}.jpg"))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{largo / 2:.3f}", "-i", a, "-frames:v", "1", "-q:v", "2", "-update", "1", out[-1]],
+                           check=True, capture_output=True, timeout=300)
+            if not os.path.getsize(out[-1]):
+                raise OSError("cuadro vacío")
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        raise ErrorFb(f"NO SE PUBLICA: no salió la foto de una lámina de video: {e}") from None
+    return out
+
+
 def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, publicados=None, fb=None, base=None, salida=print, marca="dd"):
     """Devuelve 0 si salió bien (o si el seco es válido). Lanza ErrorFb si se niega. marca: dd (por defecto) o sara."""
     if marca not in MARCAS_POST:
@@ -479,6 +518,10 @@ def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, p
     if d["tipo"] == "imagen":
         salida(f"  1. POST /{pagina}/photos  url={d['urls'][0]}  alt_text_custom={'sí' if d['alt'] else 'no'}")
         salida(f"     caption ({len(d['caption'])} caracteres):")
+    elif es_carrusel_de_video(d):
+        for i, a in enumerate(d["archivos"], 1):
+            salida(f"  {i}. un cuadro del medio de {os.path.basename(a)} -> POST /{pagina}/photos  source=<jpg> published=false")
+        salida(f"  {len(d['archivos']) + 1}. POST /{pagina}/feed  attached_media[0..{len(d['archivos']) - 1}]  message ({len(d['caption'])} caracteres), sin música")
     else:
         for i, u in enumerate(d["urls"], 1):
             salida(f"  {i}. POST /{pagina}/photos  url={u}  published=false  no_story=true")
@@ -496,11 +539,16 @@ def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, p
     token = token_de(marca)
     if not token:
         raise ErrorFb(falta_token(marca))
-    for u in d["urls"]:
+    video = es_carrusel_de_video(d)
+    for u in [] if video else d["urls"]:  # a video carousel goes up as frames taken from the approved files
         if not responde(u, http):
             raise ErrorFb(f"NO SE PUBLICA: la imagen no responde por su URL pública: {u}")
     meta = Pagina(token, pagina, http)
-    if d["tipo"] == "imagen":
+    if video:
+        with tempfile.TemporaryDirectory() as tmp:
+            ids = [meta.foto_archivo(j)["id"] for j in cuadros(d["archivos"], tmp)]  # every frame is taken before the first upload
+        post_id = meta.post_con_fotos(ids, d["caption"])
+    elif d["tipo"] == "imagen":
         r = meta.foto(d["urls"][0], d["caption"], d["alt"])
         post_id = r.get("post_id") or r["id"]
     else:

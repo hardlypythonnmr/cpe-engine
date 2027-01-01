@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pruebas de fb_pagina.py con dobles: sin red y sin credenciales.   python3 prueba_fb_pagina.py"""
+import unittest.mock
 import contextlib, csv, io, json, os, shutil, sys, tempfile, unittest, urllib.parse
 from unittest import mock
 
@@ -67,10 +68,10 @@ class Base(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.t, ignore_errors=True)
 
-    def pieza(self, slug="dd-prueba-imagen", tipo="imagen", canal="difficult-decision", aprobar=True, por=None, ig=True, caption="Texto.\n\nLink in bio.", estado="aprobado"):
+    def pieza(self, slug="dd-prueba-imagen", tipo="imagen", canal="difficult-decision", aprobar=True, por=None, ig=True, caption="Texto.\n\nLink in bio.", estado="aprobado", laminas=None):
         d = os.path.join(self.cola, slug)
         os.makedirs(d, exist_ok=True)
-        nombres = ["imagen.jpg"] if tipo == "imagen" else ["1.jpg", "2.jpg", "3.jpg"]
+        nombres = ["imagen.jpg"] if tipo == "imagen" else laminas or ["1.jpg", "2.jpg", "3.jpg"]
         for i, n in enumerate(nombres):
             with open(os.path.join(d, n), "wb") as f:
                 f.write(b"\xff\xd8jpg" + bytes([i]) * 50)
@@ -488,6 +489,31 @@ class Sara(Base):
         feed = [p for p in h.posts() if p[1].endswith("/feed")]
         self.assertEqual(len(feed), 1)
         self.assertEqual([p[2]["is_ai_generated"] for p in h.posts() if p[1].endswith(f"/{PAGINA_SARA}_77")], ["true"])
+
+    def test_carrusel_de_video_sale_como_carrusel_de_fotos_sin_reel(self):
+        s = self.pieza_sara(slug="sara-carrusel-video", tipo="carrusel", laminas=["1.mp4", "2.mp4"])
+        h = HttpSara()
+
+        def falsos(archivos, carpeta):
+            out = []
+            for i, a in enumerate(archivos, 1):
+                out.append(os.path.join(carpeta, f"{i}.jpg"))
+                with open(out[-1], "wb") as f:
+                    f.write(b"cuadro de " + os.path.basename(a).encode())
+            return out
+
+        with unittest.mock.patch.object(fb, "cuadros", falsos):
+            self.assertEqual(self.correr_sara(s, True, h), 0)
+        fotos = [p for p in h.posts() if p[1].endswith("/photos")]
+        self.assertEqual(len(fotos), 2)
+        for p, n in zip(fotos, ("1.mp4", "2.mp4")):
+            self.assertIn(b'name="source"', p[2])
+            self.assertIn(b"cuadro de " + n.encode(), p[2])
+            self.assertIn(b'name="published"\r\n\r\nfalse', p[2])
+        self.assertEqual(len([p for p in h.posts() if p[1].endswith("/feed")]), 1)
+        self.assertFalse([l for l in h.llamadas if "video" in l[1]])
+        self.assertEqual([p[2]["is_ai_generated"] for p in h.posts() if p[1].endswith(f"/{PAGINA_SARA}_77")], ["true"])
+        self.assertEqual(list(csv.DictReader(open(self.fbcsv)))[0]["post_id"], f"{PAGINA_SARA}_77")
 
     def test_sin_etiqueta_avisa_anota_y_se_puede_repetir(self):
         s = self.pieza_sara()

@@ -27,7 +27,7 @@ class GitHub:
 
     def __init__(self):
         self.copiadas, self.runs, self.refs, self.fin, self.eventos, self.enviados = [], [], [], {}, [], []
-        self.sin_fila, self.roto = set(), ""
+        self.sin_fila, self.roto, self.de_video = set(), "", set()
         self.n = 100
 
     def corrida(self, slug, conclusion="success", status="completed", creada="2026-12-23T15:00:00Z", seco=False):
@@ -60,6 +60,9 @@ class GitHub:
                 return 1, "", "HTTP 403: Resource not accessible by integration"
             self.corrida(slug, status="queued", creada=registro.a_utc(AHORA))["nueva"] = slug
             return 0, "", ""
+        if "/pieza.json" in ruta:
+            slug = ruta.split("/pieza.json")[0].rsplit("/", 1)[1]
+            return 0, json.dumps({"laminas": ["1.mp4"] if slug in self.de_video else ["1.jpg"]}), ""
         if "/contents/" in ruta:
             return 0, "slug,post_id,permalink,publicado_utc\n" + "".join(f"{s},1,u,t\n" for s in self.copiadas), ""
         if "/runs?" in ruta:
@@ -106,15 +109,11 @@ class Copias(unittest.TestCase):
         self.assertEqual(self.enviados(), ["sara-img", "sara-car", "sara-reel-x"])  # oldest Instagram post first
         self.assertEqual(set(fbc.TIPOS), set(publicar.FB_TIPOS["sara"]))
 
-    def test_a_carousel_with_video_slides_is_not_copied(self):
-        cola = os.path.join(os.path.dirname(self.csv), "cola")
-        for slug, laminas in (("sara-sound", ["1.mp4", "2.mp4"]), ("sara-still", ["1.jpg", "2.jpg"])):
-            os.makedirs(os.path.join(cola, slug))
-            with open(os.path.join(cola, slug, "pieza.json"), "w", encoding="utf-8") as f:
-                json.dump({"laminas": laminas}, f)
-        with mock.patch.object(registro, "COLA_APROBAR", cola):
-            self.correr([fila("sara-sound", canal="carrusel"), fila("sara-still", canal="carrusel")], "--apply")
-        self.assertEqual(self.enviados(), ["sara-still"])
+    def test_a_failed_video_carousel_copy_warns_and_the_pass_goes_on(self):
+        self.gh.de_video, self.gh.fin["sara-sound"] = {"sara-sound"}, "failure"
+        rc, out = self.correr([fila("sara-sound", canal="carrusel"), fila("sara-b", salio="2026-12-23T15:00:00Z")], "--apply")
+        self.assertEqual((rc, self.enviados()), (0, ["sara-sound", "sara-b"]))
+        self.assertIn("::warning::sara-sound: the run ended failure", out)
 
     def test_a_newer_approved_version_not_yet_on_instagram_is_not_copied(self):
         self.correr([fila("sara-a"), fila("sara-a", version="2", url="", salio="")], "--apply")

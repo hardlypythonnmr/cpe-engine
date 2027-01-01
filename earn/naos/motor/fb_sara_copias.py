@@ -3,8 +3,8 @@
 
 N, 22-dec-2026: "Same posts as Instagram, from Tue 22". The line does not schedule Facebook posts (publicar.py), so this pass fires
 publicar.yml with donde=facebook, one run at a time, for each Sara carousel, image or Reel with an Instagram link in publicados.csv,
-posted from DESDE on, with no row in fb-publicados.csv. Stories stay on Instagram, and so do carousels with video slides (the Page
-refuses them as photos, run 52532336204). sara-facebook.yml runs it.
+posted from DESDE on, with no row in fb-publicados.csv. Stories stay on Instagram. A carousel with video slides (still pictures with
+music) goes to the Page as a carousel of photos (fb_pagina.py); if its copy fails, the pass warns and goes on. sara-facebook.yml runs it.
 
   python3 earn/naos/motor/fb_sara_copias.py            # dry: what it would fire and what it leaves (reads GitHub, writes nothing)
   python3 earn/naos/motor/fb_sara_copias.py --apply    # fires, at most 6
@@ -14,7 +14,7 @@ A piece is LEFT (listed, not fired) when:
   - a publicar.yml run of it is queued or running
   - a run of it started after its Instagram post and failed (a person looks)
   - it has a claim (reel-claim/<slug>-facebook-v<N>): a run got as far as posting it, so firing again could post it twice
-The pass stops at the first run that does not end in success with the piece's row in fb-publicados.csv on main. What cannot be read
+Except for a video carousel, the pass stops at the first run that does not end in success with the piece's row in fb-publicados.csv on main. What cannot be read
 stops the pass too. publicar.py checks everything again (valve, approval, keys, claim).
 """
 import argparse, csv, datetime as dt, io, json, os, subprocess, sys, time
@@ -52,12 +52,12 @@ def copiados(gh, repo):
     return {r["slug"] for r in csv.DictReader(io.StringIO(texto))}
 
 
-def con_video(slug):
-    """A carousel with video slides (the ones with sound, 29-dic-2026): her Page takes only photos, so there is nothing to copy."""
+def con_video(gh, repo, slug):
+    """A carousel with video slides. Read from GitHub: the job's checkout has no queue folder. What cannot be read counts as no."""
+    rc, out, _ = gh(f"repos/{repo}/contents/earn/naos/cola/aprobar/{slug}/pieza.json?ref=main", "-H", "Accept: application/vnd.github.raw+json")
     try:
-        with open(os.path.join(registro.COLA_APROBAR, slug, "pieza.json"), encoding="utf-8") as f:
-            return any(str(n).lower().endswith(".mp4") for n in json.load(f).get("laminas") or [])
-    except (OSError, ValueError):
+        return not rc and any(str(n).lower().endswith(".mp4") for n in json.loads(out).get("laminas") or [])
+    except (ValueError, AttributeError):
         return False
 
 
@@ -67,7 +67,7 @@ def piezas(filas):
     for slug, tipo in {(r["slug"], r["canal"]) for r in filas if r["slug"].startswith("sara-") and r["canal"] in TIPOS}:
         v = registro.vigente(slug, tipo, filas)
         salio = v and registro.de_utc(v.get("publicado_utc"))
-        if salio and salio >= registro.de_utc(DESDE) and "instagram.com" in (v.get("url_reel") or "") and not con_video(slug):
+        if salio and salio >= registro.de_utc(DESDE) and "instagram.com" in (v.get("url_reel") or ""):
             out.append(v)
     return sorted(out, key=lambda v: (v["publicado_utc"], v["slug"]))
 
@@ -152,6 +152,9 @@ def main(argv=None, gh=gh, ahora=registro.ahora, dormir=time.sleep):
             print(f"dry: would fire {slug} (on Instagram {v['publicado_utc']}, approval until {v['vence_utc']})")
             continue
         falla = disparar(gh, a.repo, slug, dormir)
+        if falla and con_video(gh, a.repo, slug):
+            print(f"::warning::{slug}: {falla}. A video carousel: the pass goes on.")
+            continue
         if falla:
             print(f"::error::{slug}: {falla}. Stopped: nothing else fires in this pass.")
             return 1
