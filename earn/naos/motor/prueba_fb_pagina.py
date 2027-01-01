@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Pruebas de fb_pagina.py con dobles: sin red y sin credenciales.   python3 prueba_fb_pagina.py"""
+import unittest.mock
 import contextlib, csv, io, json, os, shutil, sys, tempfile, unittest, urllib.parse
 from unittest import mock
 
@@ -67,10 +68,10 @@ class Base(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.t, ignore_errors=True)
 
-    def pieza(self, slug="dd-prueba-imagen", tipo="imagen", canal="difficult-decision", aprobar=True, por=None, ig=True, caption="Texto.\n\nLink in bio.", estado="aprobado"):
+    def pieza(self, slug="dd-prueba-imagen", tipo="imagen", canal="difficult-decision", aprobar=True, por=None, ig=True, caption="Texto.\n\nLink in bio.", estado="aprobado", laminas=None):
         d = os.path.join(self.cola, slug)
         os.makedirs(d, exist_ok=True)
-        nombres = ["imagen.jpg"] if tipo == "imagen" else ["1.jpg", "2.jpg", "3.jpg"]
+        nombres = ["imagen.jpg"] if tipo == "imagen" else laminas or ["1.jpg", "2.jpg", "3.jpg"]
         for i, n in enumerate(nombres):
             with open(os.path.join(d, n), "wb") as f:
                 f.write(b"\xff\xd8jpg" + bytes([i]) * 50)
@@ -488,6 +489,36 @@ class Sara(Base):
         feed = [p for p in h.posts() if p[1].endswith("/feed")]
         self.assertEqual(len(feed), 1)
         self.assertEqual([p[2]["is_ai_generated"] for p in h.posts() if p[1].endswith(f"/{PAGINA_SARA}_77")], ["true"])
+
+    def test_carrusel_de_video_sale_como_un_reel_con_etiqueta(self):
+        s = self.pieza_sara(slug="sara-carrusel-video", tipo="carrusel", laminas=["1.mp4", "2.mp4"])
+        pagina, llamadas, unidas = PAGINA_SARA, [], []
+
+        class HttpReel(HttpSara):
+            def __call__(h, metodo, url, datos=None, cab=None):
+                llamadas.append((metodo, url, datos))
+                if url.endswith("/video_reels"):
+                    return 200, ({"video_id": "55", "upload_url": "https://rupload.facebook.com/video-upload/v25.0/55"}
+                                 if datos["upload_phase"] == "START" else {"success": True, "post_id": f"{pagina}_88"})
+                if "rupload" in url:
+                    return 200, {"success": True}
+                if url.endswith(f"/{pagina}_88") and metodo == "POST":
+                    raise fb.ErrorFb(fb.SIN_PERMISO_EDITAR)
+                return super().__call__(metodo, url, datos, cab)
+
+        def falsa(archivos, destino):
+            unidas.extend(os.path.basename(a) for a in archivos)
+            with open(destino, "wb") as f:
+                f.write(b"mp4 unido")
+
+        with unittest.mock.patch.object(fb, "unir_laminas", falsa):
+            self.assertEqual(self.correr_sara(s, True, HttpReel()), 0)
+        self.assertEqual(unidas, ["1.mp4", "2.mp4"])
+        self.assertFalse([l for l in llamadas if l[1].endswith("/photos") or l[1].endswith("/feed")])
+        fin = [l for l in llamadas if l[1].endswith("/video_reels") and l[2]["upload_phase"] == "FINISH"]
+        self.assertEqual([(l[2]["is_ai_generated"], l[2]["video_state"]) for l in fin], [("true", "PUBLISHED")])
+        self.assertEqual(list(csv.DictReader(open(self.fbcsv)))[0]["post_id"], f"{pagina}_88")
+        self.assertIn("ETIQUETA-IA", "\n".join(self.salida))
 
     def test_sin_etiqueta_avisa_anota_y_se_puede_repetir(self):
         s = self.pieza_sara()
