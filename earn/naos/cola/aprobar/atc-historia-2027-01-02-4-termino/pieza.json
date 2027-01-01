@@ -1,0 +1,39 @@
+{
+ "slug": "atc-historia-2027-01-02-4-termino",
+ "titulo": "Hallucinated Alpha Story: Leverage",
+ "clave": "2027-01-02|atc-historia-2027-01-02-4-termino",
+ "caption": "",
+ "descripcion": "",
+ "sintetico": true,
+ "marca": "mercury",
+ "formato_marca": "historia_termino",
+ "origen": "historias.py (n-system atc/lanzamiento/historias), D-677",
+ "alt": "Pixel art, 9:16, Arcade A look: Leverage. Leverage means holding positions worth more than the money in the account. It makes every move bigger, the bad ones too.",
+ "datos_utc": "2027-01-01T21:11:29Z",
+ "sin_cifras": true,
+ "cifras_fijas": true,
+ "canales": [
+  "historia"
+ ],
+ "archivo": "historia.mp4",
+ "seccion": "atc",
+ "sale_utc": "2027-01-02T18:25:00Z",
+ "revisiones": [
+  {
+   "que": "Checks (historias.py)",
+   "estado": "OK",
+   "nota": "safe zone, contrast, legal lines, CTA (cta.py), a receipt per figure; earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2027-01-02/atc-historia-2027-01-02-4-termino.revision.json"
+  },
+  {
+   "que": "Source file",
+   "estado": "OK",
+   "nota": "earn/content-production-enterprise/atc/lanzamiento/historias/salidas/2027-01-02/atc-historia-2027-01-02-4-termino.mp4 sha256 d1b1e981e6063bc8d4bff45275c4e7237a414166cc595dd38adc62fb6fb1eac2"
+  },
+  {
+   "que": "Fact gate (D-677)",
+   "estado": "OK",
+   "nota": "every fact matched its dated source at 2027-01-01T21:11:29Z; read by the channels session (Claude) at 2027-01-01T21:12:35Z"
+  }
+ ],
+ "numeros": []
+}

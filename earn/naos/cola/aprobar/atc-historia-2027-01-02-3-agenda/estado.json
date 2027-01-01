@@ -1,0 +1,25 @@
+{
+ "slug": "atc-historia-2027-01-02-3-agenda",
+ "issue": null,
+ "version": 1,
+ "estado": "aprobado",
+ "sale_utc": "2027-01-02T15:55:00Z",
+ "datos_utc": "2027-01-01T21:11:29Z",
+ "hash_contenido": "c11e153ef2427d66a487531df712eb04064154a66a926a89824e935288b9d9b9",
+ "hashes": {
+  "historia": "65f9404b7bff971daf0cc552b1137ff1dd3df5a48b0b54940f9046d47e726ebc"
+ },
+ "canales": [
+  "historia"
+ ],
+ "fix": false,
+ "aprobador": "N",
+ "sin_cifras": false,
+ "datos_max_h": 0,
+ "preparado": "sin-issue",
+ "aprobacion": "permanente",
+ "permanente": {
+  "fila": "SY-4",
+  "registrado_utc": "2027-01-01T21:12:41Z"
+ }
+}
