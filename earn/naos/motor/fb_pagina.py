@@ -48,7 +48,7 @@ Credenciales (solo del entorno; nunca se imprimen): DD_INSTAGRAM_TOKEN (o MERCUR
 sistema, del que sale el token de la Página, como en dd_perfil.py), DD_PAGES_BASE. Opcional: DD_FB_PAGE_ID (por defecto 1460531677137999).
 Sara: SARA_INSTAGRAM_TOKEN, SARA_PAGES_BASE. Opcional: SARA_FB_PAGE_ID (por defecto el pagina_id de canales.json, 1566111673246442).
 """
-import argparse, csv, datetime as dt, json, os, re, subprocess, sys, tempfile, urllib.parse
+import argparse, csv, datetime as dt, json, os, re, sys, urllib.parse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -462,26 +462,6 @@ def falta_token(marca):
     return f"falta {t[0]}" + (f" (o {' o '.join(t[1:])})" if t[1:] else "")
 
 
-def es_carrusel_de_video(d):
-    return d["tipo"] == "carrusel" and all(a.lower().endswith(".mp4") for a in d["archivos"])
-
-
-def unir_laminas(archivos, destino):
-    """The video slides of a carousel, in order, as one 9:16 mp4 for a Page Reel: each slide whole, over a blurred copy of itself."""
-    entradas = [x for a in archivos for x in ("-i", a)]
-    pares = "".join(f"[{i}:v][{i}:a]" for i in range(len(archivos)))
-    filtro = (f"{pares}concat=n={len(archivos)}:v=1:a=1[v][a];[v]split[x][y];"
-              "[x]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:5[bg];"
-              "[y]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[out]")
-    orden = ["ffmpeg", "-v", "error", "-y", *entradas, "-filter_complex", filtro, "-map", "[out]", "-map", "[a]",
-             "-c:v", "libx264", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", destino]
-    try:
-        subprocess.run(orden, check=True, capture_output=True, timeout=600)
-    except (OSError, subprocess.SubprocessError) as e:
-        detalle = (getattr(e, "stderr", b"") or b"").decode(errors="replace")[-300:]
-        raise ErrorFb(f"NO SE PUBLICA: ffmpeg no pudo unir las láminas de video: {detalle or e}") from None
-
-
 def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, publicados=None, fb=None, base=None, salida=print, marca="dd"):
     """Devuelve 0 si salió bien (o si el seco es válido). Lanza ErrorFb si se niega. marca: dd (por defecto) o sara."""
     if marca not in MARCAS_POST:
@@ -499,10 +479,6 @@ def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, p
     if d["tipo"] == "imagen":
         salida(f"  1. POST /{pagina}/photos  url={d['urls'][0]}  alt_text_custom={'sí' if d['alt'] else 'no'}")
         salida(f"     caption ({len(d['caption'])} caracteres):")
-    elif es_carrusel_de_video(d):
-        salida(f"  1. Unir las {len(d['archivos'])} láminas de video en un solo mp4 9:16 (Facebook no toma video por /photos)")
-        salida(f"  2. POST /{pagina}/video_reels  START, subir el archivo, FINISH PUBLISHED  description ({len(d['caption'])} caracteres)"
-               + (f"  is_ai_generated=true ({VERSION_IA})" if ia else ""))
     else:
         for i, u in enumerate(d["urls"], 1):
             salida(f"  {i}. POST /{pagina}/photos  url={u}  published=false  no_story=true")
@@ -520,20 +496,11 @@ def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, p
     token = token_de(marca)
     if not token:
         raise ErrorFb(falta_token(marca))
-    video = es_carrusel_de_video(d)
-    for u in [] if video else d["urls"]:  # a video carousel goes up from the approved files themselves
+    for u in d["urls"]:
         if not responde(u, http):
             raise ErrorFb(f"NO SE PUBLICA: la imagen no responde por su URL pública: {u}")
     meta = Pagina(token, pagina, http)
-    video_id = None
-    if video:
-        with tempfile.TemporaryDirectory() as tmp:
-            unido = os.path.join(tmp, slug + ".mp4")
-            unir_laminas(d["archivos"], unido)
-            video_id, upload_url = meta.reel_iniciar()
-            meta.reel_subir_archivo(upload_url, unido)
-            post_id = meta.reel_terminar(video_id, d["caption"], "PUBLISHED", ia=ia)
-    elif d["tipo"] == "imagen":
+    if d["tipo"] == "imagen":
         r = meta.foto(d["urls"][0], d["caption"], d["alt"])
         post_id = r.get("post_id") or r["id"]
     else:
@@ -547,15 +514,10 @@ def publicar(slug, de_verdad=False, pagina=None, http=dp.http_real, cola=None, p
         salida(f"  ERROR salió el post {post_id} ({enlace}) pero no pude anotarlo: {e}. Anotarlo a mano en fb-publicados.csv antes de repetir.")
         return 1
     salida(f"  Publicado: {enlace} (post_id {post_id})")
-    if ia and video and post_id == video_id:
-        salida("  Etiqueta de IA: enviada en FINISH (is_ai_generated=true); FINISH no devolvió post_id para releerla")
-    elif ia:
+    if ia:
         try:
             meta.etiqueta_ia(post_id)
         except ErrorFb as e:
-            if video and SIN_PERMISO_EDITAR in str(e):  # as with her Reels: the flag went in FINISH, only this second edit is refused
-                salida(f"::warning::ETIQUETA-IA Reel {post_id} ({enlace}): label sent in FINISH; Meta refused the confirm edit (app permission).")
-                return 0
             salida(f"  ERROR el post {post_id} ({enlace}) salió SIN la etiqueta de IA: {dp.limpiar(str(e), token, meta._pt)}. "
                    f"Repetir solo la etiqueta: fb_pagina.py etiquetar {slug} --marca {marca} --de-verdad, o ponerla a mano en Meta "
                    "Business Suite (el post > Editar > AI info).")
